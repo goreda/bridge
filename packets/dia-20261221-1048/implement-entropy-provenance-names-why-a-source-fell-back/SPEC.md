@@ -23,8 +23,7 @@ catches answer all of them with one string:
 So the provenance a caller can read says the same thing whether the source was unreachable, slow, or lying. The file's own header
 already treats provenance as the thing that matters; the four reasons are thrown and then dropped.
 
-The scan scope, named: `random.js` whole, 183 lines at `92beefc85b` (sha256
-`e244bbab829d2942da9916076de41afe0b5c8d7e0dfcdc20d0687340b0d7efdc`), searched for throw sites feeding these two catches (4),
+The scan scope, named: `random.js` whole, 183 lines at `92beefc85b` (its digest in the payload), searched for throw sites feeding these two catches (4),
 catch bodies writing the source label (2), and any field carrying a reason (0). Nothing else was searched.
 
 ## What the change must do
@@ -57,5 +56,13 @@ a sha is not a candidate: bytes the desk cannot open are a declaration, and the 
 
 **Deliverable.** One patch, `implement-entropy-provenance-names-why-a-source-fell-back.patch`, applicable to middots `92beefc85b`,
 carrying the acceptance tests named above and one LEDGER row; its name, byte count and sha256 travel with it in the return.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `92beefc85b`, the acceptance tests named above, and one LEDGER row.

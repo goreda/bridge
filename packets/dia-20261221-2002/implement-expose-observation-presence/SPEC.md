@@ -7,7 +7,7 @@ Base: gor 18e767792
 
 Expose whether a value was ever published without changing the existing value-only read or notification contract.
 
-The baseline is the previously reviewed bridge packet `none-means-two-things` at `3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a`. Its source slice is carried in this packet at `files/slices/ObservationSurface.swift`: 5851 bytes, sha256 `0c7a3becba9f56c8b05d5ce819f467d8bff753e8eec8d5e9a3a4e1d523cef1fc`, 163 lines, with six named line anchors in `files/anchors.tsv` and one pins row in `files/pins.tsv`. This card asks for a product change; no implementation is supplied here.
+The baseline is the previously reviewed bridge packet `none-means-two-things` at `3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a`. Its source slice is carried in this packet at `files/slices/ObservationSurface.swift`: 5851 bytes, its digest in the payload, 163 lines, with six named line anchors in `files/anchors.tsv` and one pins row in `files/pins.tsv`. This card asks for a product change; no implementation is supplied here.
 
 ## Requested change
 
@@ -33,4 +33,12 @@ The product lane must return the actual changed revision and run the appropriate
 
 **Deliverable.** One patch, `implement-expose-observation-presence.patch`, carrying the change to the pinned `ObservationSurface.swift`, the acceptance tests named above, and exactly one LEDGER row.
 
-Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `0c7a3becba9f56c8b05d5ce819f467d8bff753e8eec8d5e9a3a4e1d523cef1fc`, the acceptance tests named above, and one LEDGER row.
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
+
+Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `(digest in the payload)`, the acceptance tests named above, and one LEDGER row.

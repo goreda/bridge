@@ -1267,7 +1267,6 @@ packets/dia-20261219-0637/1ns-403-r2/MANIFEST.tsv	class 3: this record's subject
 packets/dia-20261219-0637/1ns-403-r2/TASK.md	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261219-0811/in2-324-r2/MANIFEST.tsv	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261219-0811/in2-324-r2/TASK.md	class 3: this record's subject is the product tree	r4:content
-packets/dia-20261219-1020/in2-324-r3/TASK.md	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261219-1031/in2-facade-parity-01/files/parity/inventory.py	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261219-1031/in2-facade-parity-01/files/parity/mpv-surface-notes.md	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261219-1031/in2-facade-parity-01/files/parity/mpv-surface.tsv	class 3: this record's subject is the product tree	r4:content
@@ -1688,11 +1687,8 @@ packets/dia-20261221-0417/implement-emitglsl-typed-refusal/files/pins.tsv	class 
 packets/dia-20261221-0531/implement-multiplier-reports-why-it-is-one/SPEC.md	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-0531/implement-multiplier-reports-why-it-is-one/files/pins.tsv	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-0539/report-delivered-hud-grain-bytes/files/pins.tsv	class 3: this record's subject is the product tree	r4:content
-packets/dia-20261221-0639/report-hls-vod-refusals/SPEC.md	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-0639/report-hls-vod-refusals/files/pins.tsv	class 3: this record's subject is the product tree	r4:content
-packets/dia-20261221-0639/report-node-source-refusals/SPEC.md	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-0639/report-node-source-refusals/files/pins.tsv	class 3: this record's subject is the product tree	r4:content
-packets/dia-20261221-0657/implement-audio-selection-wiring-receipt/SPEC.md	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-0657/implement-audio-selection-wiring-receipt/files/pins.tsv	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families/MANIFEST.tsv	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families/SPEC.md	class 3: this record's subject is the product tree	r4:content
@@ -1759,10 +1755,7 @@ packets/dia-20261221-1353/implement-work-line-counts-its-own-samples/SPEC.md	cla
 packets/dia-20261221-1353/implement-work-line-counts-its-own-samples/files/pins.tsv	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-1355/implement-interval-walk-starts-at-the-window-edge/SPEC.md	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-1355/implement-interval-walk-starts-at-the-window-edge/files/pins.tsv	class 3: this record's subject is the product tree	r4:content
-packets/dia-20261221-1410/implement-aspect-fit-publishes-one-fit/SPEC.md	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-1410/implement-aspect-fit-publishes-one-fit/files/pins.tsv	class 3: this record's subject is the product tree	r4:content
-packets/dia-20261221-1951/implement-s2-exempts-the-engine-it-declares/MANIFEST.tsv	class 3: this record's subject is the product tree	r4:content
-packets/dia-20261221-1951/implement-s2-exempts-the-engine-it-declares/SPEC.md	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-1951/implement-s2-exempts-the-engine-it-declares/files/check-structure-after-declaration-only.sh	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-1951/implement-s2-exempts-the-engine-it-declares/files/check-structure-after.sh	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-1951/implement-s2-exempts-the-engine-it-declares/files/check-structure-before.sh	class 3: this record's subject is the product tree	r4:content
@@ -1772,7 +1765,6 @@ packets/dia-20261221-1951/implement-s2-exempts-the-engine-it-declares/files/s2-a
 packets/dia-20261221-1951/implement-s2-exempts-the-engine-it-declares/files/s2-after.txt	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-1951/implement-s2-exempts-the-engine-it-declares/files/s2-before.txt	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-1951/implement-s2-exempts-the-engine-it-declares/files/s2-files.txt	class 3: this record's subject is the product tree	r4:content
-packets/dia-20261221-2017/implement-f2-exemption-reads-the-modules-own-spelling/MANIFEST.tsv	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-2017/implement-f2-exemption-reads-the-modules-own-spelling/README.md	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-2017/implement-f2-exemption-reads-the-modules-own-spelling/SPEC.md	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261221-2017/implement-f2-exemption-reads-the-modules-own-spelling/files/check-structure-after.sh	class 3: this record's subject is the product tree	r4:content

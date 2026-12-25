@@ -32,8 +32,7 @@ stored record is silently replaced by a shorter one instead of being left alone.
 | the callers | `admin-code.js:640`, `admin-code.js:686`, `admin.js:727` |
 | no answer distinguishes the cases | `stashBackupState` appears zero times |
 
-The scan scope, named: `admin-shared.js` whole, 127 lines at `a9bb2dfc` (sha256
-`a5211c3b914c3b4628479db6f38a110c7b36f28f36b0ae8e7267329918f50e4b`), searched for reads of the backups key (1), writes of it (2),
+The scan scope, named: `admin-shared.js` whole, 127 lines at `a9bb2dfc` (its digest in the payload), searched for reads of the backups key (1), writes of it (2),
 catch blocks in the stash (3) and any answer the stash gives (1, which is "none"); plus the two caller files searched for
 `stashBackup` (3 calls). Nothing else was searched.
 
@@ -52,5 +51,13 @@ catch blocks in the stash (3) and any answer the stash gives (1, which is "none"
 
 The key name (`:16`); the depth cap of three (`:21`) for a healthy write; the single-key write; the export list (`:31`, `:127`);
 and the three call sites' behaviour when they ignore the answer.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `a9bb2dfc`, the acceptance tests named above, and one LEDGER row.

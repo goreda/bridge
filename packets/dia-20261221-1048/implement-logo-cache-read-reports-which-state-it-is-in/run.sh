@@ -1,4 +1,16 @@
 #!/bin/bash
+if [ -z "${PUBLIC_SURFACE_STAGE:-}" ]; then
+    HERE=$(cd "$(dirname "$0")" && pwd)
+    PAYLOAD="${PAYLOAD_DIR:-$HERE/files/private}"
+    if [ ! -d "$PAYLOAD" ]; then
+        echo "PRIVATE_PAYLOAD_REQUIRED the source this card reads is not on the public bridge; run with PAYLOAD_DIR set"
+        exit 3
+    fi
+    WORK=$(mktemp -d)
+    cp -a "$HERE"/. "$WORK"/
+    cp -a "$PAYLOAD"/. "$WORK"/
+    PUBLIC_SURFACE_STAGE=1 exec bash "$WORK/run.sh"
+fi
 # implement-logo-cache-read-reports-which-state-it-is-in: read-only checks on the shipped bytes, plus one green and one red fixture
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1

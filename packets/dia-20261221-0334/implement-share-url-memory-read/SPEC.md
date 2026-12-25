@@ -47,4 +47,12 @@ absent key reads as empty, `rememberShareUrl` stores and reports stored, and the
 entries it already had; and a storage that refuses `setItem` makes `rememberShareUrl` and `forgetShareUrl` report that they did
 not store, while `forgetShareUrl` on a readable map still removes exactly the one id.
 
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
+
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `53bb8f1d`, the acceptance tests named above, and one LEDGER row.

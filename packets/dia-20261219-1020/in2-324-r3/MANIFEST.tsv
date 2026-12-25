@@ -1,2 +1,3 @@
 path	bytes	sha256	role
-files/Package.swift	367	daeb69c77dabb07067cecd0e010f7786225bc72a16d57672c5b44356ca1e8748	build
+TASK.md	3299	0d50b7ef45871ab2231994159d22f5c7c03c9d7da9f9e9922b4e057ee20ac231	card
+run.sh	572	c614e1a0caac4dfe44aebdded1c4c4cdf933b59c321a148b7e56c99713146cd3	check

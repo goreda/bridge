@@ -25,8 +25,7 @@ Three different states therefore leave the same value behind: nothing stored, st
 `:92` swallows the write, an owner who chose `beta` on a device whose storage refuses the write is silently back on `main` at the
 next load, with nothing anywhere saying so.
 
-The scan scope, named: `logo-library.js` whole, 909 lines at `92beefc85b` (sha256
-`2e91c7f99576cbf6f861d22644fd5623d8ae53fa2555e6b44a6cb92c3bff5d4b`), searched for reads of the cache key (1), writes (1),
+The scan scope, named: `logo-library.js` whole, 909 lines at `92beefc85b` (its digest in the payload), searched for reads of the cache key (1), writes (1),
 and any symbol that names the state (0). Nothing else was searched.
 
 ## What the change must do
@@ -57,5 +56,13 @@ a sha is not a candidate: bytes the desk cannot open are a declaration, and the 
 
 **Deliverable.** One patch, `implement-logo-cache-read-reports-which-state-it-is-in.patch`, applicable to middots `92beefc85b`,
 carrying the acceptance tests named above and one LEDGER row; its name, byte count and sha256 travel with it in the return.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `92beefc85b`, the acceptance tests named above, and one LEDGER row.

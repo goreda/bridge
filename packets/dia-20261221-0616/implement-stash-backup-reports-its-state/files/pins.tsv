@@ -1,4 +1,4 @@
 source	shipped_file	lines	bytes	sha256	what
-goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 admin-shared.js (repository API read, 06:16 +0300; identical at main and at that commit)	files/slices/admin-shared.js	1-127	9287	a5211c3b914c3b4628479db6f38a110c7b36f28f36b0ae8e7267329918f50e4b	the file at main
+goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 admin-shared.js (repository API read, 06:16 +0300; identical at main and at that commit)	-	1-127	-	-	the file at main
 goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 admin-shared.js (whole file)	-	-	-	a5211c3b914c3b4628479db6f38a110c7b36f28f36b0ae8e7267329918f50e4b	the whole-file digest the slice is cut from
 scan of the shipped range	files/slices/scan.tsv	1-6	175	ae00ec61de2ccdaab966d78171e7e4cff60da94551f13b3f76f58146959feeb6	member references per row

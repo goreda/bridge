@@ -4,7 +4,7 @@ Project: middots. Kind: change.
 Base: middots 6db9794
 
 The base is middots main `39e0dd75` **with the lane commit `6db9794` on top**: the card is cut against the lane snapshot on the
-bridge at `snapshots/middots-lane1-6db9794`; the file the card reads is `sync.js`, sha256 `2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744`, and the patch must apply to
+bridge at `snapshots/middots-lane1-6db9794`; the file the card reads is `sync.js`, its digest in the payload, and the patch must apply to
 exactly those bytes.
 
 **Who calls this today (rule 172).** `recoveryRecordsScoped()` is called by `pull()` at `:447`, inside the `401` branch, to decide
@@ -30,7 +30,7 @@ When the scope cannot be read - no token, an unreadable store, a failed digest -
 list, so `:447` concludes there is nothing unsent and `:451` clears the device copy. That is the one path the file's own comment
 promises will never happen, and it fails open in the case it exists for.
 
-The scan scope, named: `sync.js` whole, 639 lines, sha256 `2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744`, searched for the scoped reader (1), its caller (1), the leave
+The scan scope, named: `sync.js` whole, 639 lines, its digest in the payload, searched for the scoped reader (1), its caller (1), the leave
 path (2) and the comment (1). Nothing else was searched.
 
 ## What the change must do
@@ -68,4 +68,12 @@ candidate bytes and drive them with a stubbed `profileScope()` and `recAll()`.
 the acceptance tests named above and exactly one LEDGER row; the card carries no peer id, and the return's receipt line is prefixed
 `desk receipt:`.
 
-Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744`, the acceptance tests named above, and one LEDGER row.
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
+
+Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `(digest in the payload)`, the acceptance tests named above, and one LEDGER row.

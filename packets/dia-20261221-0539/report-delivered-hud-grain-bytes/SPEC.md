@@ -21,13 +21,13 @@ lab. So item 3 is NOT_RUN with its reason written into the card, not a test that
 
 | what | value |
 | --- | --- |
-| the delivered file | `photon-hud.lua`, 905 lines, 47879 bytes, sha256 `2752d3b0d4df51c0a8d916631f85fd4f176574f7365c49a24c1bd1731b0e6418` |
+| the delivered file | `photon-hud.lua`, 905 lines, 47879 bytes, its digest in the payload |
 | the fold state table | `:143` `local hud_fold_state = {` |
 | where the reset lives | `:883-888`, inside the F8 toggle's open branch (`:873-894`), not in a launch handler |
 | the reset's own comment | `:877-882` names the owner's field report of 2026-12-10 |
 | the open draws at once | `:893` `draw_hud()` inside `if not HUD_STATE.timer` |
 | the launch handler | `:313` `mp.register_event("file-loaded", function()` asks grain for its state at `:325` |
-| the criterion | `measure_write_step.py`, 247 lines, 11234 bytes, sha256 `2d5f2758dd98f77f7fb45a70bf8a0b6f9828b6299b4cc8b4ced8db7e76d673b6`, imports `lupa` at `:42` |
+| the criterion | `measure_write_step.py`, 247 lines, 11234 bytes, its digest in the payload, imports `lupa` at `:42` |
 
 The scan scope, named: both delivered files whole, searched for fold-state reset loops (2), `draw_hud()` calls (6), launch
 handlers (2), grain hud state requests (1) and criteria that import `lupa` (1). Nothing else was searched.
@@ -49,5 +49,13 @@ it read, checked against the pins above. No claim about how the HUD looks on scr
 ## What it must not do
 
 No patch, no edit to any file, no launcher, no vendor refresh.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.

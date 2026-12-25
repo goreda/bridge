@@ -29,10 +29,15 @@ def check(name, ok, detail=''):
 
 p, = rows('files/pins.tsv')
 first_line = 1  # the packet carries the whole slice, so anchor line numbers are 1-based file lines
-data = Path(p['shipped_file']).read_bytes()
+if p['shipped_file'] == '-':
+    _auth = [l.split('\t') for l in Path('AUTHORIZATION.txt').read_text(encoding='utf-8').splitlines()[1:] if l.strip()]
+    _path, _bytes, _sha = _auth[0]
+else:
+    _path, _bytes, _sha = p['shipped_file'], p['bytes'], p['sha256']
+data = Path(_path).read_bytes()
 check('the-carried-slice-is-the-pinned-bytes',
-      len(data) == int(p['bytes']) and digest(data) == p['sha256'],
-      'carried %d bytes sha256 %s, pins say %s bytes sha256 %s' % (len(data), digest(data)[:16], p['bytes'], p['sha256'][:16]))
+      len(data) == int(_bytes) and digest(data) == _sha,
+      'carried %d bytes sha256 %s, the payload says %s bytes sha256 %s' % (len(data), digest(data)[:16], _bytes, str(_sha)[:16]))
 
 lines = data.splitlines(keepends=True)
 check('the-carried-slice-has-the-pinned-line-count',

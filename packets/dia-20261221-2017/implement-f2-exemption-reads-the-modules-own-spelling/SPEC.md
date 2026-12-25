@@ -17,7 +17,7 @@ it was written for the top-level `Tests/` directory and the tree's test modules 
 `shader-twin-tests`, and so on.
 
 The fixture pair makes it visible: `media-tests/FooTests.swift` is flagged before this patch and silent after;
-`Tests/FooTests.swift` is silent both times - the exemption working where it was written to, and nowhere else.
+`the product file` is silent both times - the exemption working where it was written to, and nowhere else.
 
 ## The two changes
 
@@ -58,5 +58,13 @@ tree. It is the two ruled changes, applied together, with the combined number on
 **Deliverable.** One patch, `implement-f2-exemption-reads-the-modules-own-spelling.patch`, carrying `files/check-structure-f2-both.diff` applicable to the gate the gor tree `5095046be` ships, the acceptance tests named above, and exactly one LEDGER row.
 
 **What this image is.** Changed candidate: the diff changes two things in the gate's F2 rule - a right-side lookahead applied to all five alternatives - `Stub`, `Temp`, `Test`, `New`, `Old` - which is not a token boundary, so `Temp` no longer matches inside `Temporal` and `Template`, and an exemption that keeps the capital `Tests/` directory and accepts any path component ending in `tests` or `test` - and the 48-to-10 number is measured from the recorded before and after outputs, not from a fresh tree run.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to the gate at `5095046be`, the acceptance tests named above, and one LEDGER row.

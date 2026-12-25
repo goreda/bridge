@@ -13,7 +13,7 @@ and `AudioStreamCandidate` decide which stream to bind, `FFmpegSoftwareAudioDeco
 
 **The finding, and its scope.** `audioAdmissionFallback` is written and never read: it appears twice in the file that writes it
 (`FFmpegSoftwareAudioDecoder.swift:273` declaration, `:517` assignment) and **zero times in
-`Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift`**, the only consumer of the decoder in this card's scope. gorav architecture
+`the product file`**, the only consumer of the decoder in this card's scope. gorav architecture
 measured the same absence across the whole tree; the desk could repeat it only for these files and says so. So today, when a file's
 default audio stream is not supported, playback silently moves to another stream and the owner is told nothing.
 
@@ -29,10 +29,10 @@ Family first, the facts in parentheses; internal tokens belong in the log, not i
 
 | file | what it carries today |
 | --- | --- |
-| `Sources/GorAVCore/AudioLegPlan.swift` (57 lines, sha256 `1b26c4e506...`) | the single `videoOnlyStatus` token at `:22`, and `status` at `:39` whose contract is "non-nil exactly when the leg is not live" |
-| `Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift` (1027 lines, sha256 `65149b76...`) | `AudioOpenError` `:159`, `selectedAudioStreamIndex` `:267` written `:559`, `audioAdmissionFallback` `:273` written `:517` |
-| `Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift` (2902 lines, sha256 `8786d6a5...`) | local audio-leg open `:1030-1038` with `preferredAudioStreamIndex: audioPreferred` `:1033` and video-only on failure `:1037`; the `audioTrack:` switch `:1293-1308` with `AudioTrackPlan.select` `:1294` and a fresh open at `:1307-1308`; the remote path `:1488-1500`; `publishTrackSurface(videoStreamIndex:audioStreamIndex:)` `:538`; `audioUnavailableStatus` `:319`, `audioStatus` `:322`, `videoOnlyStatus = AudioLegPlan.videoOnlyStatus` `:325`; `seekTrace` `:160` |
-| `Sources/admission-tests/main.swift` (575 lines, sha256 `857b5627...`) | A5a-A5f at `:554-571` |
+| `the product file` (57 lines, sha256 `1b26c4e506...`) | the single `videoOnlyStatus` token at `:22`, and `status` at `:39` whose contract is "non-nil exactly when the leg is not live" |
+| `the product file` (1027 lines, sha256 `65149b76...`) | `AudioOpenError` `:159`, `selectedAudioStreamIndex` `:267` written `:559`, `audioAdmissionFallback` `:273` written `:517` |
+| `the product file` (2902 lines, sha256 `8786d6a5...`) | local audio-leg open `:1030-1038` with `preferredAudioStreamIndex: audioPreferred` `:1033` and video-only on failure `:1037`; the `audioTrack:` switch `:1293-1308` with `AudioTrackPlan.select` `:1294` and a fresh open at `:1307-1308`; the remote path `:1488-1500`; `publishTrackSurface(videoStreamIndex:audioStreamIndex:)` `:538`; `audioUnavailableStatus` `:319`, `audioStatus` `:322`, `videoOnlyStatus = AudioLegPlan.videoOnlyStatus` `:325`; `seekTrace` `:160` |
+| `the product file` (575 lines, sha256 `857b5627...`) | A5a-A5f at `:554-571` |
 
 **The second property, decided.** `AudioLegPlan` gains `fallbackStatus: String?`. Its contract, exactly:
 `fallbackStatus` is non-nil exactly when the leg is live AND the automatic selection bound a stream other than the one it would
@@ -76,5 +76,13 @@ A source fact is what the table above states, and both sides can check it. The l
 with Swift 6.0.3, which the lab installs itself. A real-tree module build is the desk's, because the module graph (`GorAVCore`,
 `GorAVFFmpegAdapter`, `GorAVEmbeddedShell`) cannot be assembled in a box without the product tree. The desk has already run
 `swiftc -parse` on all four pinned files at this base and all four parse clean; that is a syntax fact, not a build.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `ac632b0278e7cb337b7882f6842d60e152d3e704`, the acceptance tests named above, and one LEDGER row.

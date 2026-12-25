@@ -1,4 +1,16 @@
 #!/bin/bash
+if [ -z "${PUBLIC_SURFACE_STAGE:-}" ]; then
+    HERE=$(cd "$(dirname "$0")" && pwd)
+    PAYLOAD="${PAYLOAD_DIR:-$HERE/files/private}"
+    if [ ! -d "$PAYLOAD" ]; then
+        echo "PRIVATE_PAYLOAD_REQUIRED the source this card reads is not on the public bridge; run with PAYLOAD_DIR set"
+        exit 3
+    fi
+    WORK=$(mktemp -d)
+    cp -a "$HERE"/. "$WORK"/
+    cp -a "$PAYLOAD"/. "$WORK"/
+    PUBLIC_SURFACE_STAGE=1 exec bash "$WORK/run.sh"
+fi
 # report-delivered-hud-grain-bytes: read the delivered HUD bytes and the criterion, name what cannot run
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1

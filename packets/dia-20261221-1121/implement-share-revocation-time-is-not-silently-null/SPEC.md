@@ -22,8 +22,7 @@ Two different states leave the same value: a 410 whose body carries no `revokedA
 server did not say" from "we could not hear it". The error object carries `code: 'revoked'` and `status: 410` for both, and nothing
 else.
 
-The scan scope, named: `share.js` whole, 218 lines at `92beefc85b` (sha256
-`f59766d0da650c3f4539030b7d1166b121e4411c1fc10e45db06b9627b4108f9`), searched for reads of a 410 body (1), answers that carry the revocation time (1), and any field naming an
+The scan scope, named: `share.js` whole, 218 lines at `92beefc85b` (its digest in the payload), searched for reads of a 410 body (1), answers that carry the revocation time (1), and any field naming an
 unreadable body (0). Nothing else was searched.
 
 ## What the change must do
@@ -53,5 +52,13 @@ a sha is not a candidate: bytes the desk cannot open are a declaration, and the 
 
 **Deliverable.** One patch, `implement-share-revocation-time-is-not-silently-null.patch`, applicable to middots `92beefc85b`,
 carrying the acceptance tests named above and one LEDGER row; its name, byte count and sha256 travel with it in the return.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `92beefc85b`, the acceptance tests named above, and one LEDGER row.

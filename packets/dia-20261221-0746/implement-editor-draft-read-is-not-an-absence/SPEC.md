@@ -25,8 +25,7 @@ file (`:631-632`), which is correct only when the read succeeded.
 | the removal | `:631-632`, `local === fresh` then `removeItem` |
 | no answer distinguishes the cases | `draftReadState` appears zero times |
 
-The scan scope, named: `admin-code.js` whole, 865 lines at `92beefc85b7218edb0feb09c5e18345e8f334cff` (sha256
-`c4c098f0f78cfafd8b3ad4c4a9b1449a3266866511ea77c8bc2b26ac172653dc`), searched for reads of the draft slot (2), writes (2),
+The scan scope, named: `admin-code.js` whole, 865 lines at `92beefc85b7218edb0feb09c5e18345e8f334cff` (its digest in the payload), searched for reads of the draft slot (2), writes (2),
 removals (1) and any answer that distinguishes an unreadable draft (0). Nothing else was searched.
 
 ## What the change must do
@@ -56,8 +55,8 @@ The precedence at `:541`; the draft/file fallback at `:533-537`; the dirty compu
 ## Requests carried with this card
 
 Two earlier in2 returns reached the desk as prose and a bundle sha, with no bytes attached: `implement-shelf-load-distinguishes-a-missing-archive`
-(bundle `3af1af8492829dc2c69c20e37947aab7a77d6135fb41cfeb04f0e7fab4f250d5`) and `implement-token-read-reports-its-failure`
-(bundle `c186fe0d6291b7a12614ad43aa651e893b553e4f607f1bf4076484b704243f8c`). Attach both ZIPs with their shas when this card comes back. This is
+(bundle `(digest in the payload)`) and `implement-token-read-reports-its-failure`
+(bundle `(digest in the payload)`). Attach both ZIPs with their shas when this card comes back. This is
 not a re-do of either piece of work and it changes nothing in this card's acceptance - it is the bytes already produced, so the two receipts can
 rest on a candidate instead of a declaration. If the bundles no longer exist, say so in the return and both receipts stand on declaration
 permanently, with that reason in them.
@@ -67,5 +66,13 @@ a sha is not a candidate: bytes the desk cannot open are a declaration, and the 
 
 **Deliverable.** One patch, `implement-editor-draft-read-is-not-an-absence.patch`, applicable to middots `92beefc85b7218edb0feb09c5e18345e8f334cff`, carrying the
 acceptance tests named above and one LEDGER row; its name, byte count and sha256 travel with it in the return.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `92beefc85b7218edb0feb09c5e18345e8f334cff`, the acceptance tests named above, and one LEDGER row.

@@ -2,7 +2,7 @@
 
 Re-cut by the desk at 2026-12-19T10:20:49+0300. First cut by docs/feed/feed.py at 2026-12-19T08:11:47+0300; r2 at packets/dia-20261219-0811/in2-324-r2.
 Lab in2. Base vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd.
-Gap: Sources/GorAVCore/PresentSampler.swift: - heartbeatLine() answers nil for four different silences - nothing noted yet, every sample aged out, every note dropped as invalid, and a now that is not a time - so a caller that stayed silent cannot say which
+Gap: the product file: - heartbeatLine() answers nil for four different silences - nothing noted yet, every sample aged out, every note dropped as invalid, and a now that is not a time - so a caller that stayed silent cannot say which
 Platform: none beyond Foundation
 Consumer: 25 call site(s) of the symbol in the product tree this round read (vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd)
 
@@ -43,8 +43,17 @@ Run: NOT_RUN here: no Swift toolchain on this host; the seat's run is the number
 ## Files
 
 - `files/Package.swift`
-- `files/Sources/GorAVCore/GorAVLogLines.swift`
-- `files/Sources/GorAVCore/PresentSampler.swift`
-- `files/Sources/run/HEARTBEATSILENCE-tests.swift`
+- `files/the product file`
+- `files/the product file`
+- `files/the product file`
 
 Return path `returns/in2-324-r3/`.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
+

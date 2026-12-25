@@ -27,7 +27,7 @@ silently stays the public one (`:120` returns false and nothing loads). Nothing 
 | the file never writes the key | no `setItem`, no `removeItem` in 158 lines |
 | no answer distinguishes the two cases | `tokenReadFailed` appears zero times |
 
-The scan scope, named: `pieces.js` whole, 158 lines at `a9bb2dfc` (sha256 `ccaad5679612716a14c00b56ac0dd84b5057c722cfe88da777172d63f676963e`),
+The scan scope, named: `pieces.js` whole, 158 lines at `a9bb2dfc` (its digest in the payload),
 searched for reads of the token key (1), call sites of the read (3), writes of the key (0) and any answer that distinguishes the
 cases (0). Nothing outside this file was searched; the screens that would show a status are NOT_RUN on this side.
 
@@ -49,5 +49,13 @@ cases (0). Nothing outside this file was searched; the screens that would show a
 `''` for an absent token (`:35`); the join message for a genuinely absent token (`:96`); `loadPrivate`'s answer for an absent token
 (`:120`); the cache key `privateLoad` and its reuse at `:121`; the mid-flight comparison at `:135`; the public shelf load at
 `:29-31`; the audio loader at `:45`; and the file still writing no storage of any kind.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `a9bb2dfc`, the acceptance tests named above, and one LEDGER row.

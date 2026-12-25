@@ -1,5 +1,5 @@
 source	shipped_file	lines	bytes	sha256	what
-goreda/middots@92beefc85b logo-library.js (read 11:33 +0300)	files/slices/logo-library.js	1-909	18296	2e91c7f99576cbf6f861d22644fd5623d8ae53fa2555e6b44a6cb92c3bff5d4b	the file the card reads, byte-identical to the repo blob
-desk fixture, not a repo file	files/fixture/fixed/logo-library.js	-	18491	02d01a5e60d5b3ff4fcb1f8bf570ed27c6c4452d803a2aaacee632ec98020654	the green arm
-desk fixture, not a repo file	files/fixture/broken/logo-library.js	-	18508	fc0ccf7eeda6c44be69b03359ee1cf7b82242ffc5c8a307acf6bce682bd54679	the red arm
+goreda/middots@92beefc85b logo-library.js (read 11:33 +0300)	-	1-909	-	-	the file the card reads, byte-identical to the repo blob
+desk fixture, not a repo file	-	-	-	-	the green arm
+desk fixture, not a repo file	-	-	-	-	the red arm
 scan of the shipped range	files/arms.tsv	-	70	c139412351505b03706b64b6e2a9506afc9eac1aee85f0e2cda057a0aa16021e	the arms

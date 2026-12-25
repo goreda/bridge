@@ -1,4 +1,4 @@
 source	shipped_file	lines	bytes	sha256	what
-goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 sync-recovery.js (repository API read, 05:30 +0300)	files/slices/sync-recovery.js	1-132	9124	4e986ff16f4e61b5858c715259522f13773e04634aebf131f0a7538089aacada	the file at main
+goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 sync-recovery.js (repository API read, 05:30 +0300)	-	1-132	-	-	the file at main
 goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 sync-recovery.js (whole file)	-	-	-	4e986ff16f4e61b5858c715259522f13773e04634aebf131f0a7538089aacada	the whole-file digest the slice is cut from
 scan of the shipped range	files/slices/scan.tsv	1-5	169	b8e551d90bcb389bab4c319d39227332d52d555e85c79a98aaf993067b06e22e	member references per row

@@ -1,4 +1,4 @@
 source	shipped_file	lines	bytes	sha256	what
-goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 bridge.js (repository API read, 07:01 +0300)	files/slices/bridge.js	1-88	5538	5a3415446490b9cf5e6ddc5708a8d3b3e3577320690f2fc26598aa23432fc4f1	the file at main
+goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 bridge.js (repository API read, 07:01 +0300)	-	1-88	-	-	the file at main
 goreda/middots@a9bb2dfc91c2d176c8d00c13ffee1cff5162e5c9 bridge.js (whole file)	-	-	-	5a3415446490b9cf5e6ddc5708a8d3b3e3577320690f2fc26598aa23432fc4f1	the whole-file digest the slice is cut from
 scan of the shipped range	files/slices/scan.tsv	1-5	188	2983808c4fb543f4b266ca472ddb204882148312a970fabb2279bf1476a6dee0	member references per row

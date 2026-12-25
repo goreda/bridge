@@ -1,6 +1,6 @@
 source	shipped_file	lines	bytes	sha256	what
-middots lane snapshot 6db9794 sync.js (read 2026-12-21 13:53 +0300)	files/slices/sync.js	1-639	33266	2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744	the file the card reads, the bytes the desk read
-desk fixture, not a repo file	files/fixture/fixed/sync.js	-	33844	de5a509896182d48ed4c9afce5814298b9ee0131ae0a5b37b97b0d74242cdc04	the green arm
-desk fixture, not a repo file	files/fixture/caller-still-counts/sync.js	-	33831	06a5493ac6d105992e74e97a37d82bf8a35dae09c896086d113ec934e32659f3	text arm: the caller still counts records only
-desk fixture, not a repo file	files/fixture/known-is-a-literal/sync.js	-	33843	52e48a470ec049827f9830f3282e52edb23f16dcf64be402e1721e620e785987	payload arm: an unreadable scope answers known true
+middots lane snapshot 6db9794 sync.js (read 2026-12-21 13:53 +0300)	-	1-639	-	-	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	-	-	-	-	the green arm
+desk fixture, not a repo file	-	-	-	-	text arm: the caller still counts records only
+desk fixture, not a repo file	-	-	-	-	payload arm: an unreadable scope answers known true
 desk fixture, not a repo file	files/arms.tsv	-	161	d7c6cf9a201ed7e2404ae0eac69a271fd0bc0779795d374894e5a921d4c9ed19	the arms and their kind

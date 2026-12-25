@@ -1,8 +1,8 @@
 source	shipped_file	lines	bytes	sha256	what
-middots 1157 merged base (lane 6db9794 + the scope-hash card) sync.js (read 2026-12-21 14:04 +0300)	files/slices/sync.js	1-644	33598	ee2fa691fc58cd660a50101181545bf241f57c00fa30aa226a8bafb7f98a382a	the file the card reads, the bytes the desk read
-desk fixture, not a repo file	files/fixture/failure-is-an-empty-list/sync.js	-	33866	ec0e6a61b9bc97d283d10b14f8651c79a138caf57539c0f4c21bcd84341c3360	the failure-is-an-empty-list arm
-desk fixture, not a repo file	files/fixture/fixed/sync.js	-	33865	0c872053fe74a9379fec9b2bff4fdd51612c89f8009543e73987a56e6806c81a	the fixed arm
-desk fixture, not a repo file	files/fixture/recall-loses-its-shape/sync.js	-	33844	411736fa4dcbf1ea1f7e24961585e91356a6ffad1bd92db36d77b8da4cb1ffa8	the recall-loses-its-shape arm
+middots 1157 merged base (lane 6db9794 + the scope-hash card) sync.js (read 2026-12-21 14:04 +0300)	-	1-644	-	-	the file the card reads, the bytes the desk read
+desk fixture, not a repo file	-	-	-	-	the failure-is-an-empty-list arm
+desk fixture, not a repo file	-	-	-	-	the fixed arm
+desk fixture, not a repo file	-	-	-	-	the recall-loses-its-shape arm
 desk file, not a repo file	files/arms.tsv	-	176	4be299ef7e929ee03cd2540f1dfab06c2f18a95697d056cbb9a879cc81a42cfb	the arms and the checks each breaks
 desk file, not a repo file	files/check.mjs	-	3673	ba39b29f601994120e39776953147c3a636e05ff237da90fc241ea912b781b74	the checker
 desk file, not a repo file	README.md	-	657	2b4ff3cde6db6c466db7c97de8b39fad96c09667f01e2b22147411ea8ab477ac	the archive readme

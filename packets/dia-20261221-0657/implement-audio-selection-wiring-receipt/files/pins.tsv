@@ -1,6 +1,6 @@
 source	shipped_file	lines	bytes	sha256	what
-goreda/gorav@ac632b0278e7cb337b7882f6842d60e152d3e704 Sources/GorAVCore/AudioLegPlan.swift (repository API read at that commit, 06:57 +0300)	files/slices/AudioLegPlan.swift	1-57	2981	1b26c4e5061ae2b80c16c806c2fdf1ff8c7e7609acaddcdd66618c7ab4346bc0	the file at the base
-goreda/gorav@ac632b0278e7cb337b7882f6842d60e152d3e704 Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift (repository API read at that commit, 06:57 +0300)	files/slices/FFmpegSoftwareAudioDecoder.swift	1-1027	64457	65149b76ecaf02d83fb8ad2ac88cbb84325fb5bfd52549e2e5df4f7147f94dde	the file at the base
-goreda/gorav@ac632b0278e7cb337b7882f6842d60e152d3e704 Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift (repository API read at that commit, 06:57 +0300)	files/slices/GorAVEmbeddedSession.swift	1-2902	160060	8786d6a5f1538b37d3cf791c9aa018e7cb511c1db9fcdcbae83f0015f26d0602	the file at the base
-goreda/gorav@ac632b0278e7cb337b7882f6842d60e152d3e704 Sources/admission-tests/main.swift (repository API read at that commit, 06:57 +0300)	files/slices/admission-tests-main.swift	1-575	47812	857b562774e737638f873442978cc9877f73d68ba8548b8baf7d3c2665a78ddc	the file at the base
+goreda/gorav@ac632b0278e7cb337b7882f6842d60e152d3e704 Sources/GorAVCore/AudioLegPlan.swift (repository API read at that commit, 06:57 +0300)	-	1-57	-	-	the file at the base
+goreda/gorav@ac632b0278e7cb337b7882f6842d60e152d3e704 Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift (repository API read at that commit, 06:57 +0300)	-	1-1027	-	-	the file at the base
+goreda/gorav@ac632b0278e7cb337b7882f6842d60e152d3e704 Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift (repository API read at that commit, 06:57 +0300)	-	1-2902	-	-	the file at the base
+goreda/gorav@ac632b0278e7cb337b7882f6842d60e152d3e704 Sources/admission-tests/main.swift (repository API read at that commit, 06:57 +0300)	-	1-575	-	-	the file at the base
 scan of the shipped range	files/slices/scan.tsv	1-7	275	501fc80f496f64bbd8fbb2f31c7f20048819f89c8e8e4106f25228290f6a7445	member references per row

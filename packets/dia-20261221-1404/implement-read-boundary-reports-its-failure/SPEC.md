@@ -4,7 +4,7 @@ Project: middots. Kind: change.
 Base: middots 6db9794
 
 The card is cut on the **1157 merged base**: the lane snapshot `6db9794` with `implement-scope-hash-failure-is-not-a-null-scope`
-applied, where `profileScope()` answers `{ scope, failed }`. The file the card reads is `sync.js`, sha256 `ee2fa691fc58cd660a50101181545bf241f57c00fa30aa226a8bafb7f98a382a`, 644 lines; the
+applied, where `profileScope()` answers `{ scope, failed }`. The file the card reads is `sync.js`, its digest in the payload, 644 lines; the
 patch must apply to exactly those bytes.
 
 **What this card is, and what it is not.** It is the read boundary only: the recovery READ starts answering whether it failed, and
@@ -57,4 +57,12 @@ array. Six checks measure the patched bytes (two read the source, four run the r
 acceptance tests named above and exactly one LEDGER row; the card carries no peer id, and the return's receipt line is prefixed
 `desk receipt:`.
 
-Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `ee2fa691fc58cd660a50101181545bf241f57c00fa30aa226a8bafb7f98a382a`, the acceptance tests named above, and one LEDGER row.
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
+
+Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `(digest in the payload)`, the acceptance tests named above, and one LEDGER row.

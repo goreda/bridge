@@ -30,8 +30,7 @@ failed read destroys what was there.
 | the in-memory fallback | `:18-19`, `:32-35` |
 | no answer distinguishes the cases | `lastRecoveryRead` appears zero times |
 
-The scan scope, named: this file whole, 132 lines at `a9bb2dfc` (sha256
-`4e986ff16f4e61b5858c715259522f13773e04634aebf131f0a7538089aacada`), searched for reads of the key (1), writes of the key (1),
+The scan scope, named: this file whole, 132 lines at `a9bb2dfc` (its digest in the payload), searched for reads of the key (1), writes of the key (1),
 paths that read before they write (2) and any answer that distinguishes the cases (0). Nothing outside this file was searched.
 
 ## What the change must do
@@ -48,5 +47,13 @@ paths that read before they write (2) and any answer that distinguishes the case
 
 The cap of six (`:7`, `:10`); the oldest-dropped-first order (`:10`); the readback comparison (`:11`); the fallback path (`:18-19`,
 `:32-35`); `listRecovery()` (`:40`) and `piecesOf` (`:39`); the single-key write (`:11`); and the note path from `:45` on.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `a9bb2dfc`, the acceptance tests named above, and one LEDGER row.

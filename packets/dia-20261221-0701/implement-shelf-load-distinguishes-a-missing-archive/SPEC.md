@@ -26,8 +26,7 @@ must not answer the same way. A load whose token changed is dropped silently at 
 | the stale load is dropped | `:68` `if (!active || owner !== token()) return;` |
 | no answer distinguishes the cases | `shelfLoadState` appears zero times |
 
-The scan scope, named: `bridge.js` whole, 88 lines at `a9bb2dfc` (sha256
-`5a3415446490b9cf5e6ddc5708a8d3b3e3577320690f2fc26598aa23432fc4f1`), searched for reads of the shelf endpoints (2), the note the
+The scan scope, named: `bridge.js` whole, 88 lines at `a9bb2dfc` (its digest in the payload), searched for reads of the shelf endpoints (2), the note the
 load can set (1), fallbacks that treat a missing answer as empty (2) and any answer that distinguishes the cases (0). Nothing else
 was searched.
 
@@ -53,5 +52,13 @@ involved; the desk's own acceptance is `bash run.sh` on the pinned bytes.
 
 `bridgeShelf`'s folder and piece mapping (`:8-34`); the 404-means-absent reading for `state`; the stale-load drop at `:68`; the note
 element's `role="status"` contract at `:74`; and the audio `src` rewrite at `:28-32`.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `a9bb2dfc`, the acceptance tests named above, and one LEDGER row.

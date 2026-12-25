@@ -28,7 +28,7 @@ The ruling, written into the rule: a file that declares the engine it uses is no
 | no header at all, speaks mpv | fires | fires | an unreadable declaration is not an exemption |
 | declares `Engine: none`, speaks mpv | fires | fires | declaring none and using one is a breach |
 
-Four Swift fixture roots, and all four exercise the mpv reference (`MPVCommand` in `Sources/gor/Playback/Probe.swift`); there is no separate GorAV-import fixture - the `Engine: gorav` fixture speaks mpv too, which is the case that separates the two readings. Corrected 2026-12-21 20:05: an earlier desk message said six fixtures; the packet has always carried four, and `files/` holds two text lists beside them.
+Four Swift fixture roots, and all four exercise the mpv reference (`MPVCommand` in `the product file`); there is no separate GorAV-import fixture - the `Engine: gorav` fixture speaks mpv too, which is the case that separates the two readings. Corrected 2026-12-21 20:05: an earlier desk message said six fixtures; the packet has always carried four, and `files/` holds two text lists beside them.
 
 ## On the real tree: 23 findings become 11, and the edge the ruling leaves open
 
@@ -49,5 +49,13 @@ It does not touch the snapshot, does not decide whether the 11 remaining finding
 **What the nine checks are.** `files/check.py` asserts the gate's `VIOLATION S2` output lines, not its exit status: `run()` captures `returncode` and no check reads it, so the green run is a line-claim analysis over the recorded outputs rather than an exit-status gate.
 
 **Deliverable.** One patch, `implement-s2-exempts-the-engine-it-declares.patch`, carrying `files/check-structure-s2A.diff` applicable to the gate the gor tree `c63ca1be5` ships, the acceptance tests named above, and exactly one LEDGER row.
+
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
 
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to the gate at `c63ca1be5`, the acceptance tests named above, and one LEDGER row.

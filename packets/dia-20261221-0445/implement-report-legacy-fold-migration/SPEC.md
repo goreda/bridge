@@ -66,4 +66,12 @@ flag and leaves the old key in place; the return value is the presets object in 
 already-migrated profile returns early and `lastFoldMigration()` still answers the previous real attempt's status, not a new one;
 and the patch touches `ui-presets.js` only - an edit to `app.js` is out of scope and is not an acceptance.
 
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
+
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `a9bb2dfc`, the acceptance tests named above, and one LEDGER row.

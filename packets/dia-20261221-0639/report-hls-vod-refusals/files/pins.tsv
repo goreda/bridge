@@ -1,4 +1,4 @@
 source	shipped_file	lines	bytes	sha256	what
-goreda/gorav@ac632b0278e7cb337b7882f6842d60e152d3e704 Sources/GorAVPlaybackCore/HLSVODSource.swift (repository API read at that commit, 06:23 +0300)	files/slices/HLSVODSource.swift	1-190	11601	7c9d5553a11200192aece2ba59c00361d27d0cd398ee6f30390e10c923cd85e6	the prepare path the witness drives
-goreda/gorav@ac632b0278e7cb337b7882f6842d60e152d3e704 Sources/GorAVPlaybackCore/LabHLSPlaylist.swift (repository API read at that commit, 06:23 +0300)	files/slices/LabHLSPlaylist.swift	1-362	16870	e1a19f495d4130416273170c33799a9b9cc48ada0eb1b92b4344ca3d3dd8a36d	the playlist state machine the witness drives
+goreda/gorav@ac632b0278e7cb337b7882f6842d60e152d3e704 Sources/GorAVPlaybackCore/HLSVODSource.swift (repository API read at that commit, 06:23 +0300)	-	1-190	-	-	the prepare path the witness drives
+goreda/gorav@ac632b0278e7cb337b7882f6842d60e152d3e704 Sources/GorAVPlaybackCore/LabHLSPlaylist.swift (repository API read at that commit, 06:23 +0300)	-	1-362	-	-	the playlist state machine the witness drives
 scan of the shipped range	files/slices/scan.tsv	1-6	177	af7863b07cd915ed4273c519206a89bffef7463e8b8bb0ba5f19d2c48f5b6478	member references per row

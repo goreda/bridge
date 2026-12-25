@@ -5,10 +5,10 @@ lands on the bridge and is not dispatched to a lab until a product caller appear
 Base: gorav 052d96f6f
 
 **Who calls this today (rule 172).** Nobody in the product. Across the whole vendored gorav tree the only references to `AspectFit`
-are `Sources/photon-measurement-tests/main.swift` (AF1-AF5) and one comment in `GorAVSubtitles/SubtitlePlan.swift:500`; no source in
+are `the product file` (AF1-AF5) and one comment in `GorAVSubtitles/SubtitlePlan.swift:500`; no source in
 the app or presenter path constructs it.
 
-The file this card reads is `Sources/GorAVMetalPresenter/core/AspectFit.swift`, sha256 `ab801e88906ef010ed3b92cf7e3603a012a2076e8f869edfa37c9023d005f467`, 65 lines; the patch must apply to
+The file this card reads is `the product file`, its digest in the payload, 65 lines; the patch must apply to
 exactly those bytes.
 
 **The crop rule is absolute and untouched.** Every source gets the same fit logic, the image is never cropped, and a manual crop is
@@ -64,4 +64,12 @@ exact values for a 640x480 drawable over a 640x360 frame.
 acceptance tests named above and exactly one LEDGER row; the card carries no peer id, and the return's receipt line is prefixed
 `desk receipt:`.
 
-Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `ab801e88906ef010ed3b92cf7e3603a012a2076e8f869edfa37c9023d005f467`, the acceptance tests named above, and one LEDGER row.
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
+
+Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `(digest in the payload)`, the acceptance tests named above, and one LEDGER row.

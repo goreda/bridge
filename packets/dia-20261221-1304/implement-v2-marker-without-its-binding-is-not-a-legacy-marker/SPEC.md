@@ -4,7 +4,7 @@ Project: middots. Kind: change.
 Base: middots 6db9794
 
 The base is middots main `39e0dd75` **with the lane commit `6db9794` on top**, not main alone: the card is cut against the lane
-snapshot on the bridge at `snapshots/middots-lane1-6db9794`. The file the card reads is `wipe-recovery.js`, sha256 `36ef9dccd8e16e41098e34b56dcbe82149e67839f58efb500a4bc0552b9709af`, and the
+snapshot on the bridge at `snapshots/middots-lane1-6db9794`. The file the card reads is `wipe-recovery.js`, its digest in the payload, and the
 patch must apply to exactly those bytes.
 
 **Which landed card this completes.** None. The 1121 card changed the share-revocation surface; this card changes `compute()` in
@@ -29,7 +29,7 @@ digest failed, a marker edited or truncated in storage - `:65` is false and the 
 version-1 markers. The page then answers `notice` for a v2 marker that was written to block, and nothing in the answer says the
 binding was lost: two different facts, one answer. The fix is one line of discrimination and one field, not a new state machine.
 
-The scan scope, named: `wipe-recovery.js` whole, 239 lines, sha256 `36ef9dccd8e16e41098e34b56dcbe82149e67839f58efb500a4bc0552b9709af`, searched for the six answers above (6) and any field
+The scan scope, named: `wipe-recovery.js` whole, 239 lines, its digest in the payload, searched for the six answers above (6) and any field
 naming a lost binding (0). Nothing else was searched.
 
 ## What the change must do
@@ -69,4 +69,12 @@ input in `accountHash` (`:17`) do not change.
 `wipe-recovery.js`, carrying the acceptance tests named above and exactly one LEDGER row; the card carries no peer id, and the
 return's receipt line is prefixed `desk receipt:`.
 
-Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `36ef9dccd8e16e41098e34b56dcbe82149e67839f58efb500a4bc0552b9709af`, the acceptance tests named above, and one LEDGER row.
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
+
+Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `(digest in the payload)`, the acceptance tests named above, and one LEDGER row.

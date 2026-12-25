@@ -7,7 +7,7 @@ Base: gor 938f29ea0
 
 Add an opt-in diagnostic for a refused video source replacement while retaining the existing Bool API and playback behavior.
 
-The baseline is the previously reviewed bridge packet `video-source-refusal-reasons` at `c4afa28232ab6e7b9f779a6b50b4cd6a8d5db37e`. Its source slice is carried in this packet at `files/slices/PlaybackCore.swift`: 91489 bytes, sha256 `e96d93b8b16c466f6986bf6d1741ebba9c56fa84399d73c6ebb2bff2fb533dff`, 1690 lines, with nine named line anchors in `files/anchors.tsv` and one pins row in `files/pins.tsv`. This card asks for a product change; no implementation is supplied here.
+The baseline is the previously reviewed bridge packet `video-source-refusal-reasons` at `c4afa28232ab6e7b9f779a6b50b4cd6a8d5db37e`. Its source slice is carried in this packet at `files/slices/PlaybackCore.swift`: 91489 bytes, its digest in the payload, 1690 lines, with nine named line anchors in `files/anchors.tsv` and one pins row in `files/pins.tsv`. This card asks for a product change; no implementation is supplied here.
 
 ## Requested change
 
@@ -35,4 +35,12 @@ The product lane must return the actual changed revision and run the appropriate
 
 **What this image is.** Baseline, not a changed candidate: the packet carries the pinned baseline bytes and nine line anchors, the desk's four checks are line-claim checks over those bytes, and no implementation of the requested change is supplied here. The product change is NOT_RUN.
 
-Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `e96d93b8b16c466f6986bf6d1741ebba9c56fa84399d73c6ebb2bff2fb533dff`, the acceptance tests named above, and one LEDGER row.
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
+
+Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `(digest in the payload)`, the acceptance tests named above, and one LEDGER row.

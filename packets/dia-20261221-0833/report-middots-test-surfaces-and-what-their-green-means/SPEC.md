@@ -55,4 +55,12 @@ The real-tree module build is not in this card: nothing here is compiled.
 One line per finding: confirmed with the line numbers in the delivered bytes, or not present, or NOT_RUN with the reason. Plus any
 runner this card missed, named by path - a missing runner is a finding, not a gap.
 
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
+
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.

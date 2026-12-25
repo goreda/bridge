@@ -44,4 +44,12 @@ on 52 specifiers (45 in `app.js`, 7 in `sync.js`); the 49 distinct module paths 
 `sync-recovery.js`, `admin-transcribe-durability.js` and `pieces.js` each carry that one token in both files; and the patch
 touches only those 52 lines, changing nothing after the `?` but the token.
 
+## Payload (private)
+
+The source this card reads is not on this public surface. It travels in the private
+assignment with the card, with a line naming the file, the pin and the authority to use it; that payload is
+the only source for this card. The public half carries the card's text, the acceptance shape and the desk's
+own tools, and `bash run.sh` without a payload prints `PRIVATE_PAYLOAD_REQUIRED` and exits 3 rather than
+passing on files it cannot read.
+
 Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `53bb8f1d`, the acceptance tests named above, and one LEDGER row.
