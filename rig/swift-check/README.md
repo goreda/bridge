@@ -141,3 +141,17 @@ On 2026-12-22 this lane went red on a real source error that had blocked three i
 Bucket 3 is the only bucket that matters for the product. Bridging (CFString/CFDictionary, 65) and
 missing framework members (746) are Linux's own limits. The 43 "is a get-only property" diagnostics are
 one stub gap - a stub declaring a property without a setter where macOS has one - not source defects.
+
+### Three buckets, and they add up to the file count
+
+The summary line's file counts are `clean`, `red` and `diagnostics-not-real`. `clean` is a file whose
+frontend said nothing at all; `red` is a file carrying at least one product diagnostic; `diagnostics-not-real`
+is a file that produced diagnostics and none of them a product defect - stub gaps, the Linux platform surface,
+objc sites, cascades, unresolved names. Each such file gets one `NOT-REAL` line naming the classes that took
+its diagnostics, and a run where the three buckets do not add up to the file count is refused (`BUCKET-MISMATCH`,
+exit 2) instead of printing a sentence that describes fewer files than were measured. `perfile` has three exit
+states and no fourth: 0 judged and clean, 1 judged and red, 2 could not judge and says why (this bucket mismatch,
+a class bill that does not add up, a missing toolchain or stub set, a witness that compiled clean). Measured 2026-12-25 on the
+five-file delivery manifest at `05f37acd05`: `clean=1 red=2 diagnostics-not-real=2`, Torrent.swift's 85
+diagnostics and Files.swift's 24 both inside the third bucket, real=0 in each. `--progress` prints the same three
+words per file, so a run cut short cannot report a not-real file as clean.

@@ -15,8 +15,22 @@ Three classes, reported apart because they mean different things:
           the symbol so the surface the gate does not cover is visible instead of silent.
   (nothing) the file is clean.
 
-Output: one line per red file, one line per objc site, then a summary with clean/red/objc counts and the
-first diagnostic. Exit 0 when every file in the range is clean, 1 when any file has an error.
+Output: one line per red file, one line per objc site, one NOT-REAL line per file whose diagnostics are
+all of another class, then a summary. The summary's file counts are three buckets that add up to the file
+count: `clean` (the frontend said nothing about the file), `red` (at least one product diagnostic) and
+`diagnostics-not-real` (diagnostics, none of them a product defect - a stub gap, the Linux platform surface,
+an objc site, a cascade, an unresolved name). A file with 85 stub-gap lines is not a file this gate found
+nothing in, and the summary says so instead of leaving it out of both counts.
+
+Exit codes, three states and no fourth:
+
+  0  judged, and every file in the range is clean.
+  1  judged, and at least one file is red.
+  2  could not judge, and says why: the instrument's own arithmetic disagrees with itself (BUCKET-MISMATCH,
+     CLASSIFY-MISMATCH, the class bill), the toolchain or the stub set is missing, or the run-validity
+     witness compiled clean. A caller that reads 2 as "red" is safe; a caller that reads it as "clean" is
+     not. A fourth code would let every caller that reads 2 as cannot-judge mistake this one for something
+     else.
 """
 import argparse
 import hashlib
@@ -388,7 +402,13 @@ def main():
     stub_types = {typ for (typ, _m) in stubidx}
     stub_member_index_file = {k: v for k, v in stubidx.items()}
     ambig_cache = {}
-    clean = red = objc_files = 0
+    clean = red = notreal = objc_files = 0
+    # A file whose diagnostics all belong to another class - a stub gap, the Linux platform surface, an
+    # objc site, a cascade, an unresolved name - is neither clean nor red: it produced diagnostics and
+    # none of them is a product defect. The summary names that bucket, because a reader who adds clean
+    # and red and gets fewer than files has been told an incomplete sentence (main, 2026-12-25:
+    # clean=1 red=2 on five files, and Torrent.swift's 85 diagnostics fell in neither).
+    notreal_files = []
     cascade = 0
     cascade_after_platform = 0
     first_platform_line = ""
@@ -449,6 +469,9 @@ def main():
         f_orig = rev.get(f, f)
         platform_at_file_start = platform   # this file's own platform diagnostics, for the cascade rule below
         first_platform_line = ""            # and this file's own first one: a per-file rule needs a per-file reason
+        # This file's own class counts, taken before it is processed: the NOT-REAL line names the classes
+        # that took its diagnostics, and a difference against these is the only way to say which they were.
+        snap = (stubgap, platform, cascade, context, unresolved, len(objc_sites))
         others = [x for x in every if x != f]
         cmd = [str(swiftc), "-frontend", "-typecheck", "-primary-file", f] + others + common
         try:
@@ -463,6 +486,8 @@ def main():
                if DIAG.match(l) and ": error: " in l and l.startswith(f_orig + ":")]
         objc = [l for l in own if OBJC.search(l)]
         real = [l for l in own if l not in objc]
+        # Every diagnostic the frontend attributed to this file, before any class carves one out.
+        own_count = len(own)
         if BASE_SET:
             kept = []
             for e in real:
@@ -659,7 +684,7 @@ def main():
                       "context %d, unresolved %d); a diagnostic was counted twice or lost, so no number "
                       "here is safe" % (f_orig, len(real), len(prod) + len(ctx) + len(unres),
                                          len(prod), len(ctx), len(unres)))
-                return 3
+                return 2
             unresolved += len(unres)
             context += len(ctx)
             real = prod
@@ -676,16 +701,24 @@ def main():
                     printed += 1
                 if len(real) > 40:
                     omitted += len(real) - 40
-        elif objc:
-            pass
-        elif platform_files and plat and not real:
-            pass
-        else:
+        elif own_count == 0:
             clean += 1
+        else:
+            # Diagnostics, none of them a product defect. Named, counted, and kept apart from clean: a file
+            # with 85 stub-gap and cascade lines is not a file this gate found nothing in.
+            notreal += 1
+            notreal_files.append((f_orig, own_count,
+                                  stubgap - snap[0], platform - snap[1], cascade - snap[2],
+                                  context - snap[3], unresolved - snap[4], len(objc_sites) - snap[5]))
         if args.progress:
-            print("perfile: file %s %s errors=%d" % (
-                f_orig, "red" if (real or objc or (hard and p.returncode != 0)) else "clean",
-                len(real) if real else 0), flush=True)
+            print("perfile: file %s %s diagnostics=%d" % (
+                f_orig, "red" if real else ("not-real" if own_count else "clean"),
+                len(real) if real else own_count), flush=True)
+
+    for (nf, nd, sg, pl, ca, cx, un, ob) in notreal_files:
+        print("perfile: NOT-REAL %s diagnostics=%d real=0 (stub-gaps=%d platform=%d cascade=%d context=%d "
+              "unresolved=%d objc=%d) - every diagnostic here belongs to another class, so this file is "
+              "neither clean nor red" % (nf, nd, sg, pl, ca, cx, un, ob))
 
     for f, line_no, sym in objc_sites[:40]:
         print("perfile: objc-site %s:%d symbol=%s" % (f, line_no, sym))
@@ -724,7 +757,7 @@ def main():
         print("perfile: CLASSIFY-MISMATCH the classes bill more diagnostics than the run saw (classes=%d "
               "billed=%d); the block and the breakdown have drifted apart and no number here is safe"
               % (carve, total))
-        return 3
+        return 2
 
     # The printed set and the billed set are two different numbers, and a reader who quotes the first as
     # the second reports nearly three times what this gate attributes (measured 2026-12-25: 875 printed
@@ -732,8 +765,16 @@ def main():
     print("perfile: printed-diagnostics=%d omitted=%d (the printed set is the first 40 of each red file; the "
           "count this gate stands behind is errors=%d, and the classes below; objc-sites are diagnostics of "
           "their own class and are already inside errors, so do not add them again)" % (printed, omitted, total))
-    print("perfile: files=%d population=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d (of them ambiguity-after-platform=%d) platform=%d platform-files=%d errors=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] stub-gaps=%d context=%d unresolved=%d first=%s" % (
-        len(files), len(every), clean, red, objc_files, len(objc_sites), cascade, cascade_after_platform,
+    # clean + red + diagnostics-not-real must be the file count. A bucket that loses a file makes the
+    # summary read as a complete sentence about fewer files than were measured, which is the one thing a
+    # reader cannot see for themselves.
+    if clean + red + notreal != len(files):
+        print("perfile: BUCKET-MISMATCH clean=%d red=%d diagnostics-not-real=%d over %d file(s); a file "
+              "fell out of every bucket, so no count in this summary is complete" % (
+                  clean, red, notreal, len(files)))
+        return 2
+    print("perfile: files=%d population=%d clean=%d red=%d diagnostics-not-real=%d objc-files=%d objc-sites=%d cascade=%d (of them ambiguity-after-platform=%d) platform=%d platform-files=%d errors=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] stub-gaps=%d context=%d unresolved=%d first=%s" % (
+        len(files), len(every), clean, red, notreal, objc_files, len(objc_sites), cascade, cascade_after_platform,
         platform, platform_files,
         total, accepted_total, max(0, total - platform - cascade - stubgap - context - unresolved - len(objc_sites)), platform,
         len(objc_sites), cascade, stubgap,
