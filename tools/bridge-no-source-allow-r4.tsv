@@ -1,7 +1,8 @@
 # Rule-4 allow-list (tools/check-bridge-no-source.py, rule PRODUCT_PATH_IN_RECORD).
 # One row per file, enumerated: a file that is not on this list is a finding. Three reasons, and no entry
 # without one: class 1 the path is the subject, class 2 the snapshots mirror, class 3 the record's subject
-# is the product tree. Measured 2026-12-25: 7430 files.
+# is the product tree. Measured 2026-12-25: 7430 files, 7429 after the stubs-e MANIFEST reword at e31ce443f
+# took its entry with it - the record names the file now, not the tree's path.
 .github/workflows/rig-swift-check.yml	class 3: this record's subject is the product tree
 BACKLOG-1NS.md	class 3: this record's subject is the product tree
 BACKLOG-IN2TINCT.md	class 3: this record's subject is the product tree
@@ -2465,7 +2466,6 @@ review/scores/SCORES-in2.md	class 3: this record's subject is the product tree
 rig/README.md	class 1: the path is the subject - the rig documents the tree it judges
 rig/swift-check/README.md	class 3: this record's subject is the product tree
 rig/swift-check/run.sh	class 3: this record's subject is the product tree
-rig/swift-check/stubs-e/MANIFEST.md	class 1: the path is the subject - the stub set manifest names the modules it stubs
 rig/swift-check/swiftcheck.py	class 3: this record's subject is the product tree
 rig/syntaxgate-manifest.txt	class 3: this record's subject is the product tree
 snapshots/052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd/FILES.tsv	class 2: a path inside the bridge's own snapshot mirror is not a location in the product tree
