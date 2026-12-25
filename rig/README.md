@@ -224,11 +224,21 @@ ran and went red is `FAIL`, and a red is moved to `MISMATCH` only when the gate 
 symbol or member is declared in the tree, and the suite's own shim or compile line does not carry it. Unprovable
 stays `FAIL`. The stage line carries four counts and the tree's own size against its own manifest:
 
-    portable NOTRUN suites=19 pass=3 fail=0 notrun=13 mismatch=3 properties=34 mutants=7 elapsed=32s tree-sources=76/106
+    portable NOTRUN suites=19 pass=3 fail=0 notrun=13 mismatch=3 properties=34 mutants=7 elapsed=32s tree-sources=76/76 unmeasured-sources=15 (dir-absent=13 dir-partial=2)
 
-Measured 2026-12-25 on the delivery package at `05f37acd05`: the tree's `architecture/manifest.tsv` declares 106
-product `.swift` paths and the package carries 76 of them, so 13 suites name a product file it does not carry
-(`grep: ./Sources/gor/Stereo/Source.swift: No such file or directory` and the like) and are NOT_RUN. Three reds
+`tree-sources` is read from the PATH COLUMN of the tree's own `architecture/manifest.tsv`, counted against what is
+on disk. A regex over the whole file counts paths inside candidate and delivery rows as well, which reports a
+population the tree never had (measured 2026-12-25: 76 became 106 and a self-consistent tree read as 30 files
+short). On the delivery package at `05f37acd05` the two agree at 76/76.
+
+What the tree does not carry is written out instead, one row per product file its own suites require, in
+`architecture/rig-unmeasured-sources.tsv` (path, wanted-by, classification, evidence). 15 rows: 13 name a file
+whose whole directory the tree lacks (`dir-absent`), 2 name a file in a directory it carries in part
+(`dir-partial`). The classification is the measured part only; a file that needs its own source to be called
+Mac-only or portable is written `unclassified-needs-source` rather than guessed, because that guess would become
+the reason a green is believed.
+
+Measured 2026-12-25: 13 suites name a product file the package does not carry (`grep: ./Sources/gor/Stereo/Source.swift: No such file or directory` and the like) and are NOT_RUN. Three reds
 are proven suite coverage: `SelectionOwner` compiles `EmbeddedVolumeState.swift` without the file that declares
 `ObservationStore` (declared in the tree at `Packages/gorav/Sources/GorAVPlaybackCore/ObservationSurface.swift`),
 `ExportContainerPlanTS` carries a harness shim for `ExportSourceStream` without the `evidence` member the tree's
@@ -238,3 +248,18 @@ fileprivate. Each row's note names the proof.
 The stage and the command have three exit states and no fourth: 0 every suite passed, 1 a suite ran and failed,
 2 nothing failed but something could not be judged (a suite without its input, or a proven mismatch) - printed
 with its counts.
+
+## The verdict says where its tree came from
+
+`--source-root` (repeatable) names the delivery package the tree came from - a tarball, a directory, or a
+`git:repo@sha` claim - and the verdict carries one line about it:
+
+    source=packet:gor-05f37acd05-part1.tar-c59ec63e.gz+... sha256=c03d197baa2c+... swift-members=687 product-swift=76 in-tree=76 not-in-source=0
+
+The line counts the product files the sources carry against the product files the tree holds. `in-tree` equal to
+`product-swift` and `not-in-source=0` is the sentence that the measurement read its whole input from the package it
+names; anything else says the run read part of its tree from somewhere it did not declare. A `git:` source this
+host cannot materialise is recorded as a claim and says so, rather than implying a checkout nobody can see.
+
+Without `--source-root` the line reads `source=unrecorded`, because a measurement that does not say where its input
+came from is not a measurement.

@@ -142,6 +142,67 @@ def make_manifest(tree: Path, sha: str, out: Path):
     return files
 
 
+def measure_tree_source(paths, tree):
+    """Where this tree came from, in one line: package names, their sha256, and what they hold.
+
+    A measurement that does not say where its input came from is not a measurement (main, 2026-12-25). The rig
+    has no product source root of its own: the tree is handed in with --tree, and until this line existed nothing
+    in a verdict recorded which package it was. Sources are tarballs or directories, repeatable, because a
+    delivery arrives in parts.
+
+    The line also counts the product files the sources carry against the product files the tree holds, so a run
+    that silently read part of its input from somewhere else shows up as `not-in-source`.
+    """
+    import hashlib as _h
+    names, shas, members, claims = [], [], set(), []
+    for path in paths or []:
+        if str(path).startswith("git:"):
+            # A tree materialised from a repository names the repo and the commit; this host records the claim
+            # and says it did not materialise it, rather than implying a checkout nobody can see.
+            claims.append(str(path)[4:])
+            continue
+        p = Path(path)
+        if not p.exists():
+            names.append("%s:missing" % p.name)
+            continue
+        if p.is_dir():
+            shas.append(_h.sha256(b"dir:" + str(p).encode()).hexdigest()[:12])
+            names.append(p.name)
+            for f in p.rglob("*.swift"):
+                members.add(str(f.relative_to(p)))
+            continue
+        h = _h.sha256()
+        with p.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(1 << 20), b""):
+                h.update(chunk)
+        shas.append(h.hexdigest()[:12])
+        names.append(p.name)
+        try:
+            listing = subprocess.run(["tar", "-tf", str(p)], capture_output=True, text=True, timeout=600)
+            for line in (listing.stdout or "").splitlines():
+                if not line.endswith(".swift"):
+                    continue
+                # A package carries its tree under a prefix (`archive/gor/...`); the comparison is against the
+                # tree's own relative paths, so the prefix comes off here and nowhere else.
+                cut = line.find("Sources/gor/")
+                members.add(line[cut:] if cut >= 0 else line.lstrip("./"))
+        except Exception:
+            pass
+    if not paths:
+        return "source=unrecorded (no --source-root: this verdict does not say where its tree came from)"
+    product = {str(f.relative_to(tree)) for f in (Path(tree) / "Sources" / "gor").rglob("*.swift")}
+    src_product = {m for m in members if m.startswith("Sources/gor/") and m.endswith(".swift")}
+    in_source = len(product & src_product)
+    not_in_source = len(product - src_product)
+    parts = []
+    if names:
+        parts.append("source=packet:%s sha256=%s" % ("+".join(names), "+".join(shas)))
+    for c in claims:
+        parts.append("source=git:%s (claimed, not materialised on this host)" % c)
+    return ("%s swift-members=%d product-swift=%d in-tree=%d not-in-source=%d"
+            % (" ".join(parts), len(members), len(src_product), in_source, not_in_source))
+
+
 def stage_syntax(tree, manifest, swift_home, jobs):
     """Two runs, because they answer two different questions: the population check (does the manifest still
     describe the tree) needs no toolchain, and the parse (does every file parse) needs one."""
@@ -280,13 +341,21 @@ def stage_portable(tree, swift_home="", jobs=1, sha=""):
     declared = None
     man = Path(tree) / "architecture" / "manifest.tsv"
     if man.is_file():
-        declared = len(set(re.findall(r"Sources/gor/[A-Za-z0-9_/.-]*\.swift", man.read_text(errors="replace"))))
+        # The PATH COLUMN only. A regex over the whole file counts paths inside other columns (candidate and
+        # delivery snapshots) and reports a population the tree never had: measured 2026-12-25, that turned
+        # 76 into 106 and made a self-consistent tree read as 30 files short.
+        declared = len({l.split("\t")[0] for l in man.read_text(errors="replace").splitlines()
+                        if l.startswith("Sources/gor/") and l.split("\t")[0].endswith(".swift")})
     detail = ("suites=%d pass=%d fail=%d notrun=%d mismatch=%d properties=%d mutants=%d elapsed=%.0fs "
               "tree-sources=%d/%s"
               % (len(suites), len(passed), len(failed), len(notrun), len(mismatch), props, mutants, elapsed,
                  sources, declared if declared else "unknown"))
     if missing:
         detail += " unaccounted=%s" % ",".join(missing)
+    unmeasured = write_unmeasured_sources(tree, sha)
+    if unmeasured[1]:
+        detail += " unmeasured-sources=%d (dir-absent=%d dir-partial=%d) %s" % (
+            unmeasured[1], unmeasured[2], unmeasured[3], unmeasured[0])
     receipt = write_suite_receipt(tree, out, verdicts, expected, sha, elapsed, sources)
     detail += " receipt=%s rows=%d" % (receipt[0], receipt[1])
     if failed or missing:
@@ -388,6 +457,42 @@ def prove_mismatch(tree, body):
                           % (name, line.split(name)[0].strip() or "with that access level",
                              d[0].relative_to(Path(tree))))
     return False, ""
+
+
+def write_unmeasured_sources(tree, sha=""):
+    """One row per product file the tree's own suites require and the tree does not carry.
+
+    (path, wanted-by, classification, evidence) into architecture/rig-unmeasured-sources.tsv. The classification
+    is the measured part only: `dir-absent` when the tree carries nothing in that file's directory, `dir-partial`
+    when it carries some of the directory. Anything else needs the file itself, so the row says
+    `unclassified-needs-source` instead of guessing a side - a guess here would become the reason a green is
+    believed.
+    """
+    root = Path(tree)
+    wanted = {}
+    for f in sorted((root / "Tests" / "portable").glob("*/run.sh")):
+        for m in re.finditer(r"(?:\./)?(Sources/gor/[A-Za-z0-9_/]+\.swift)", f.read_text(errors="replace")):
+            wanted.setdefault(m.group(1), set()).add(f.parent.name)
+    rows, dir_absent, dir_partial = [], 0, 0
+    for path, suites in sorted(wanted.items()):
+        if (root / path).is_file():
+            continue
+        d = (root / path).parent
+        sibs = sorted(d.glob("*.swift")) if d.is_dir() else []
+        if not sibs:
+            cls, evidence = "dir-absent", "the tree carries no .swift file in %s" % d.relative_to(root)
+            dir_absent += 1
+        else:
+            cls, evidence = "dir-partial", ("the tree carries %d .swift file(s) in %s and not this one"
+                                            % (len(sibs), d.relative_to(root)))
+            dir_partial += 1
+        rows.append((path, ",".join(sorted(suites)), cls, evidence))
+    out = root / "architecture" / "rig-unmeasured-sources.tsv"
+    header = "path\twanted-by\tclassification\tevidence"
+    if rows or out.is_file():
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text("\n".join([header] + ["\t".join(r) for r in rows]) + "\n")
+    return (str(out), len(rows), dir_absent, dir_partial)
 
 
 def write_suite_receipt(tree, out, verdicts, expected, sha="", elapsed=0.0, sources=0):
@@ -697,6 +802,9 @@ def main():
     ap.add_argument("--stub-set", default="gor-stubs-20261222e")
     ap.add_argument("--work", default=str(HERE / ".swiftcheck"))
     ap.add_argument("--out", default="")
+    ap.add_argument("--source-root", action="append", default=[],
+                    help="the delivery package (tarball or directory) this tree came from; repeatable for parts. "
+                         "The verdict carries one line naming it, its sha256, and how much of the tree it holds")
     ap.add_argument("--stages", default=",".join(STAGES))
     ap.add_argument("--jobs", default="2")
     ap.add_argument("--ffmpeg", default=os.environ.get("SWIFT_CHECK_FFMPEG", ""))
@@ -822,6 +930,7 @@ def main():
     for item in not_run:
         lines.append("not-run %s" % item)
     lines += [
+        measure_tree_source(a.source_root, tree),
         "verdict %s" % verdict,
         "provenance %s" % (provenance or "not measured"),
         "boundary %s" % BOUNDARY,
