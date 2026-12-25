@@ -176,3 +176,9 @@ took the card. Where the written record and the lab's own sentence disagree, the
 current record is to read prose for words like "refused", and 11 of the backfilled cards carry such a word in a line
 that is about a refusal the card implemented, not about a return the desk refused. A field is not decided by a
 sentence, so the value exists and waits for a record that states it in a field.
+
+**`not-accepted` is written at refusal time; it is never derived retroactively** (main, 2026-12-25 11:37). When a lab
+refuses a card, the refusal goes into this column on the day it happens, with its date. A refusal that is not recorded
+when it happens cannot be recovered afterwards, and a record reconstructed from prose is the defect this column exists
+to end. The 785 `unrecorded` rows stay `unrecorded` permanently: that is the correct and final state for them, not a
+backlog to clear.
