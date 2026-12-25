@@ -200,7 +200,9 @@ def check_packet(pdir):
             found.append("a file:line reference")
         if found:
             fail(name, "a card whose coordinates are private carries %s in its public files" % ", ".join(sorted(set(found))))
-    else:
+    elif base:
+        # A card whose base is unreproducible reaches this point with no base sha line, and the block below reads
+        # one: on 2026-12-25 that shape raised IndexError instead of a verdict, and a crash is not a check.
         product, got = re.split(r"\s+", base[0].split(":", 1)[1].strip())
         got = got.strip("`")
         seen = []

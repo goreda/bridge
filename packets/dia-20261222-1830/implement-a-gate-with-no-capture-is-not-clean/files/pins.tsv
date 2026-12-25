@@ -1,5 +1,5 @@
 source	shipped_file	lines	bytes	sha256	what
-private payload, named not carried	files/PRIVATE-PAYLOAD.tsv	-	449	05e0f9a161557857f88218a9c9fb36c78673ae4134c8b2c68b45909287ccc8a8	the manifest of the payload: the tarball's name, bytes and digest
+private payload, named not carried	files/PRIVATE-PAYLOAD.tsv	-	545	4bf2269adf539a26b3b0de5bcfc9d9904394e0fb234c44b784101ab5883d418d	the manifest of the payload: the tarball's name, bytes and digest
 the packet carries the shape capture the witness prints on a green path	files/fixtures/capture-shape.txt	-	421	fa0c303aae1b807edde5cc04f6db62c95cf46475f86f87b7c0ac21572369e3fd	shape only: claim, one CHECK line per situation
 desk, the five arms applied to the capture	files/mutate.py	-	1633	d8c786b1aee99fb611ae7e6982c9c6e63e4400aae561fb2e13450108026b51c7	each arm as one field edit
 desk, the arm map	files/arms.tsv	-	213	c77000c06e2b939a33fa92f1836a0876344fa89ada1a5fd5a568ca37690bd480	which rule each arm breaks
