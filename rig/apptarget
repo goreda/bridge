@@ -69,6 +69,62 @@ def ffmpeg_major(inc):
     return None
 
 
+IMPORT_RE = re.compile(r"^\s*(?:@_exported\s+)?import\s+"
+                         r"(?:struct\s+|class\s+|enum\s+|protocol\s+|func\s+|var\s+|let\s+|typealias\s+)?"
+                         r"([A-Za-z_][A-Za-z0-9_]*)", re.M)
+
+
+def declared_imports(files):
+    """The module names a stub module declares it imports.
+
+    A stub set is data, so the builder must not carry an order for one set. What it can rely on is what
+    the files themselves say: `import X` and `@_exported import X`, with or without a kind prefix.
+    """
+    names = set()
+    for f in files:
+        try:
+            text = Path(f).read_text(errors="replace")
+        except OSError:
+            continue
+        for m in IMPORT_RE.finditer(text):
+            names.add(m.group(1))
+    return names
+
+
+def stub_build_order(edges):
+    """A topological order over the stub set's own imports, or the cycle that stops one existing.
+
+    edges: module name -> the set of names it imports that are themselves in the set. Returns
+    (order, cycle). cycle is a closed walk such as [A, B, A] naming every module on it, never an
+    arbitrary order that happens to terminate: a set whose imports form a cycle cannot be built by
+    ordering, and saying so is the only honest answer.
+    """
+    order, mark = [], {}          # mark: 0 = on the stack, 1 = done
+
+    def visit(name, stack):
+        mark[name] = 0
+        stack.append(name)
+        for dep in sorted(edges.get(name, ())):
+            st = mark.get(dep)
+            if st == 0:
+                return stack[stack.index(dep):] + [dep]
+            if st is None:
+                found = visit(dep, stack)
+                if found:
+                    return found
+        stack.pop()
+        mark[name] = 1
+        order.append(name)
+        return None
+
+    for name in sorted(edges):
+        if mark.get(name) is None:
+            found = visit(name, [])
+            if found:
+                return [], found
+    return order, None
+
+
 def run(cmd, timeout=600):
     try:
         p = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
@@ -224,34 +280,49 @@ def main():
         # each stubs/<Module>/<Module>.swift is compiled to a .swiftmodule, retried in rounds because a
         # framework stub may import another one.
         stub_files = sorted(Path(args.stubs).glob("*/*.swift"))
-        pending = [(f.stem, [str(f)]) for f in stub_files if f.stem == f.parent.name]
+        pending = {f.stem: [str(f)] for f in stub_files if f.stem == f.parent.name}
+        # The order comes from the set's own declarations, never from a list kept here: a stub set is
+        # data, and the next one has a different shape. What holds for any set is the property, not a
+        # sequence - "any set whose imports form a DAG builds" (main, 2026-12-25: the new set
+        # @_exported-imports across modules, so a fixed walk put AppKit before CoreGraphics and the
+        # build failed on a set that was fine).
+        imports = {name: declared_imports(files) & set(pending) - {name}
+                   for name, files in pending.items()}
+        order, cycle = stub_build_order(imports)
+        if cycle:
+            print("apptarget: REFUSED - the stub set's imports form a cycle: %s" % " -> ".join(cycle),
+                  file=sys.stderr)
+            for name in cycle[:-1]:
+                print("apptarget:   %s imports %s" % (name, ", ".join(sorted(imports[name]))),
+                      file=sys.stderr)
+            stamp_stubmod(stubmod, "failed", Path(args.stubs), "0/%d" % len(pending),
+                          "stub set imports form a cycle: " + " -> ".join(cycle))
+            return 2
         built_stubs, failed_stubs = [], []
-        for _ in range(8):
-            if not pending:
-                break
-            progress = False
-            rest = []
-            for name, files in pending:
-                rc_s, out_s = run([str(swiftc), "-emit-module", "-parse-as-library",
-                                   "-module-name", name,
-                                   "-emit-module-path", str(stubmod / (name + ".swiftmodule")),
-                                   "-I", str(stubmod), "-module-cache-path", str(cache)] + files)
-                if rc_s == 0:
-                    built_stubs.append(name); progress = True
-                else:
-                    rest.append((name, files))
-            pending = rest
-            if not progress:
-                break
-        failed_stubs = [n for n, _ in pending]
+        for name in order:
+            rc_s, out_s = run([str(swiftc), "-emit-module", "-parse-as-library",
+                               "-module-name", name,
+                               "-emit-module-path", str(stubmod / (name + ".swiftmodule")),
+                               "-I", str(stubmod), "-module-cache-path", str(cache)] + pending[name])
+            if rc_s == 0:
+                built_stubs.append(name)
+            else:
+                failed_stubs.append(name)
+                # Its imports were built first, so this is the module's own error, not a missing order.
+                first = next((ln for ln in out_s.splitlines() if ": error:" in ln),
+                             (out_s.strip().splitlines() or [""])[0])
+                print("apptarget: stub module %s failed after its in-set imports (%s): %s" % (
+                    name, ", ".join(sorted(imports[name])) or "none", first.strip()[:200]),
+                    file=sys.stderr)
         if not (stubmod / "AppKit.swiftmodule").is_file():
             print("apptarget: stub set failed to build: %s" % ", ".join(failed_stubs[:8]), file=sys.stderr)
             stamp_stubmod(stubmod, "failed", Path(args.stubs),
                           "%d/%d" % (len(built_stubs), len(built_stubs) + len(failed_stubs)),
                           "stub set did not build: " + ", ".join(failed_stubs[:8]))
             return 2
-        print("apptarget: stub set built %d module(s)%s" % (
-            len(built_stubs), (", failed: " + ", ".join(failed_stubs)) if failed_stubs else ""), file=sys.stderr)
+        print("apptarget: stub set built %d/%d module(s) in the order their imports resolve%s" % (
+            len(built_stubs), len(pending),
+            (", failed: " + ", ".join(failed_stubs)) if failed_stubs else ""), file=sys.stderr)
         stamp_stubmod(stubmod, "partial" if failed_stubs else "ok", Path(args.stubs),
                       "%d/%d" % (len(built_stubs), len(built_stubs) + len(failed_stubs)),
                       ("stub set built; failed: " + ", ".join(failed_stubs)) if failed_stubs
