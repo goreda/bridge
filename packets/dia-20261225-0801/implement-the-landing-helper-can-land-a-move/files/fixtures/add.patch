@@ -1,0 +1,7 @@
+diff --git a/d/added.txt b/d/added.txt
+new file mode 100644
+index 0000000..3e75765
+--- /dev/null
++++ b/d/added.txt
+@@ -0,0 +1 @@
++new
