@@ -916,13 +916,20 @@ def main():
     # A verdict is a claim about what a return said, so it carries where it was read. The status column holds both
     # dispatch states and verdicts; a verdict is the one that starts with `returned`, and it must name a returns file
     # and line whose own row names the same card. A filled verdict with no provenance is a rumour (main, 2026-12-21).
-    vbad = vresolved = vunresolved = vecho = qresult = 0
+    vbad = vresolved = vunresolved = vecho = qresult = vunrecorded = 0
     cache = {}
     for r in disp:
         card = r[d_card]
         status = r[d_status] if len(r) > d_status else ''
         src = r[d_src] if len(r) > d_src else ''
         if not status.startswith('returned'):
+            continue
+        # A cell that says why it has no source is a recorded absence, not a rumour: it names what was searched, and it
+        # is counted apart from a cell that claims a source and fails. Writing a guess into an empty cell would be the
+        # worst repair this ledger allows - a source that is not a source (main, 2026-12-25 10:01).
+        if src.strip().lower().startswith('not recorded:'):
+            print('DISPATCH_VERDICT_UNRECORDED', card, src.strip()[:220])
+            vunrecorded += 1
             continue
         if not src.strip():
             print('VERDICT_NO_SOURCE', card, '(status says returned, verdict_source is empty)')
@@ -981,6 +988,11 @@ def main():
             if not ROUTING.search(q[:220]):
                 qresult += 1
                 continue
+            # An empty cell has nothing to echo: `q.startswith('')` is true for every quote, so a bare `returned`
+            # status would fail every line that quotes its own result. Found 2026-12-25 while citing the 35 verdict
+            # rows. The quote is still counted above as read-as-result, so the number does not move.
+            if not cell:
+                continue
             if q.startswith(cell[:160]) or (len(cell.split()) >= 6 and cell.split()[:6] == q.split()[:6]):
                 print('VERDICT_ECHOES_DISPATCH', card, src,
                       '(the cell repeats the dispatch text that return quotes, not its result)')
@@ -988,8 +1000,8 @@ def main():
                 vecho += 1
                 break
         vresolved += 1
-    print('dispatch verdicts checked=%d unresolved=%d bad=%d echoes=%d quotes-read-as-result=%d'
-          % (vresolved, vunresolved, vbad, vecho, qresult))
+    print('dispatch verdicts checked=%d unresolved=%d bad=%d unrecorded=%d echoes=%d quotes-read-as-result=%d'
+          % (vresolved, vunresolved, vbad, vunrecorded, vecho, qresult))
     if vbad:
         dwrong.append(('verdict provenance', '', '', '%d bad' % vbad))
     # Every item, not the first twenty: on 2026-12-25 this printed 20 of 32 and said nothing about the other 12, so a
