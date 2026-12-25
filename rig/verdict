@@ -830,6 +830,14 @@ def update_path_state(tree):
     test = Path(tree) / "Tests" / "Architecture" / "manifest_tree_test.py"
     if not test.is_file():
         return "NOTRUN", "the tree carries no Tests/Architecture/manifest_tree_test.py: the update path was not checked"
+    # The test needs a git checkout, and a tree unpacked from an archive is not one. That is a missing input for
+    # this arm, not a product defect: on 2026-12-25 a tree with no .git made the test die with
+    # CalledProcessError on `git rev-parse --show-toplevel` and the arm reported FAIL, which reads as the
+    # product failing its own update path (main, 2026-12-25).
+    rc_git, _out_git = run(["git", "-C", str(tree), "rev-parse", "--show-toplevel"], timeout=60)
+    if rc_git != 0:
+        return "NOTRUN", ("the tree is not a git checkout, so the update path was not checked: the test resolves "
+                          "the repository root with git rev-parse and this tree has none")
     rc, out = run([sys.executable, test], cwd=tree, timeout=1800)
     if rc == 0 and not re.search(r"^FAIL", out, re.M):
         return "PASS", "the tree's own record test passes"
