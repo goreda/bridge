@@ -1,64 +1,106 @@
 #!/usr/bin/env python3
 """A packet's MANIFEST.tsv describes its own bytes, or the packet is not a packet.
 
-Usage: tools/check-packet-manifest.py <packet-dir> [...]
+Usage: tools/check-packet-manifest.py <packet-dir> [...]        check the packets named
+       tools/check-packet-manifest.py --all [<packet-dir> ...]  also sweep every packet in the tree
+       tools/check-packet-manifest.py --all --root <dir>        sweep another tree (its packets/ directory)
+
+Every pass line names its scope and its count, because "PACKET_MANIFEST_OK rows=1" read like a tree-wide green and
+was not one (main, 2026-12-25): scope=dir with the directory named, or scope=tree with the packets and rows swept.
 
 For every row: the file exists, its byte count equals the row's, and its sha256 equals the row's. Every file in the
 packet except MANIFEST.tsv itself must have a row. A packet that was edited after its manifest was written fails here,
 which is the only way a reader can tell that the bytes on the bridge are the bytes the card was cut from.
 """
 import hashlib
+import io
 import pathlib
 import sys
 
-def check(packet: pathlib.Path) -> int:
+def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
+    """(rc, rows) for one packet. The scope label rides on every line so a reader knows what was measured."""
     man = packet / 'MANIFEST.tsv'
     if not man.is_file():
-        print('PACKET_MANIFEST_FAIL %s no MANIFEST.tsv' % packet)
-        return 1
+        print('PACKET_MANIFEST_FAIL scope=%s dir=%s no MANIFEST.tsv' % (scope, packet))
+        return 1, 0
     rows = [l.rstrip('\n').split('\t') for l in man.read_text(encoding='utf-8').splitlines() if l.strip()]
     if not rows or rows[0] != ['path', 'bytes', 'sha256', 'role']:
-        print('PACKET_MANIFEST_FAIL %s bad header %r' % (packet, rows[0] if rows else None))
-        return 1
+        print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad header %r' % (scope, packet, rows[0] if rows else None))
+        return 1, 0
     bad = 0
     listed = set()
     for row in rows[1:]:
         if len(row) < 4:
-            print('BAD_ROW %s %r' % (packet, row)); bad += 1; continue
+            print('BAD_ROW scope=%s dir=%s %r' % (scope, packet, row)); bad += 1; continue
         rel, size, digest = row[0], row[1], row[2]
         listed.add(rel)
         f = packet / rel
         if not f.is_file():
-            print('MISSING %s' % rel); bad += 1; continue
+            print('MISSING scope=%s dir=%s %s' % (scope, packet, rel)); bad += 1; continue
         b = f.read_bytes()
         got = hashlib.sha256(b).hexdigest()
         if str(len(b)) != size or got != digest:
-            print('MISMATCH %s live=%d/%s manifest=%s/%s' % (rel, len(b), got[:12], size, digest[:12]))
+            print('MISMATCH scope=%s dir=%s %s live=%d/%s manifest=%s/%s' % (scope, packet, rel, len(b), got[:12], size, digest[:12]))
             bad += 1
     for f in sorted(p for p in packet.rglob('*') if p.is_file()):
         rel = str(f.relative_to(packet))
         if rel != 'MANIFEST.tsv' and rel not in listed:
-            print('UNLISTED %s' % rel); bad += 1
+            print('UNLISTED scope=%s dir=%s %s' % (scope, packet, rel)); bad += 1
     if bad:
-        print('PACKET_MANIFEST_FAIL %s bad=%d rows=%d' % (packet, bad, len(rows) - 1))
-        return 1
-    print('PACKET_MANIFEST_OK %s rows=%d' % (packet, len(rows) - 1))
-    return 0
+        print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad=%d rows=%d' % (scope, packet, bad, len(rows) - 1))
+        return 1, len(rows) - 1
+    print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d' % (scope, packet, len(rows) - 1))
+    return 0, len(rows) - 1
 
-rc = 0
+FLAGS = {"--all", "--root"}
+argv = sys.argv[1:]
 # An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09).
-_bad = [a for a in sys.argv[1:] if a.startswith("--")]
+_bad = [a for a in argv if a.startswith("--") and a not in FLAGS]
 if _bad:
-    print("BAD_ARG %s: this gate takes no flags and does not understand %s, so it did not run"
+    print("BAD_ARG %s: this gate understands --all and --root and does not understand %s, so it did not run"
           % (__file__.rsplit("/", 1)[-1], ", ".join(_bad)))
     sys.exit(2)
-_packets = 0
-for arg in sys.argv[1:]:
-    _packets += 1
-    rc |= check(pathlib.Path(arg))
-if _packets == 0:
+sweep = "--all" in argv
+root = pathlib.Path(argv[argv.index("--root") + 1]) if "--root" in argv else pathlib.Path(__file__).resolve().parent.parent
+if "--root" in argv and argv.index("--root") + 1 >= len(argv):
+    print("BAD_ARG check-packet-manifest.py: --root needs a directory, so it did not run")
+    sys.exit(2)
+dirs = [a for i, a in enumerate(argv)
+        if not a.startswith("--") and not (i and argv[i - 1] == "--root")]
+rc = 0
+rows_named = 0
+for arg in dirs:
+    _rc, _rows = check(pathlib.Path(arg), 'dir')
+    rc |= _rc
+    rows_named += _rows
+if sweep:
+    # The sweep is the number the pass line could not give before: how many packets the tree holds and how many
+    # manifest rows they carry, beside whatever directory was named on the command line.
+    packets = sorted({p.parent for p in (root / 'packets').rglob('MANIFEST.tsv')})
+    bad_packets = 0
+    rows_tree = 0
+    for packet in packets:
+        # Only the failures are named here; a sweep that printed 423 pass lines would bury them.
+        _buf = io.StringIO()
+        _out = sys.stdout
+        sys.stdout = _buf
+        try:
+            _rc, _rows = check(packet, 'tree')
+        finally:
+            sys.stdout = _out
+        rows_tree += _rows
+        if _rc:
+            bad_packets += 1
+            rc |= _rc
+            sys.stdout.write(_buf.getvalue())
+    if bad_packets:
+        print("PACKET_MANIFEST_FAIL scope=tree packets=%d rows=%d bad_packets=%d root=%s"
+              % (len(packets), rows_tree, bad_packets, root))
+    else:
+        print("PACKET_MANIFEST_OK scope=tree packets=%d rows=%d root=%s" % (len(packets), rows_tree, root))
+if not dirs and not sweep:
     # 2026-12-25 (main): with no argument this gate printed nothing and exited 0, so "no packet in scope" and
-    # "every packet clean" were the same output. The empty scope is named with its count, the way
+    # "every packet clean" were the same output. The empty scope is named with its count and its own token, the way
     # PACKET_BASE_NO_CUT and PACKET_NO_BASE_BYTES_NOTHING already are.
-    print("PACKET_MANIFEST_OK packets=0 rows=0 (no packet in scope: this gate takes packet directories as arguments)")
+    print("PACKET_MANIFEST_NOTHING scope=none packets=0 rows=0 (no packet in scope: name packet directories, or --all for the tree)")
 sys.exit(rc)
