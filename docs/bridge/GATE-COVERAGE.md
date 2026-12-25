@@ -46,3 +46,11 @@ Each line is one run, its exit code read without a pipe.
 - a line deleted from the list while its id is still in the surface: `rc=1`, refused as a new id
 - that id removed from the surface and its line deleted with it: `rc=0`, object_gone=30
 - after each revert: `rc=0`, the numbers back where they started
+
+## The gate needs its private input, and that is the design
+
+`check-public-coordinates.py` reads its two baselines - the object ids and the coordinate digests - from the private
+gate input through `BRIDGE_GATE_INPUT`. A host without it cannot push: the gate reports NOT_RUN and exits 2, which
+outranks a finding so it can never read as a green. That is the design and not a break - a baseline that publishes
+the values it withholds is a publication, and a gate that passes without reading its input is a gate that measured
+nothing. Set both `BRIDGE_PRIVACY_VALUES` and `BRIDGE_GATE_INPUT` before a pre-push run.

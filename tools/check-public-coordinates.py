@@ -308,8 +308,9 @@ def token_digest(kind, token):
 
 
 def surface_tokens():
-    """class -> {digest: (token, first location)} over the discovered surface."""
+    """class -> {digest: (token, first location)} over the discovered surface, and class -> occurrence count."""
     seen = {k: {} for k in COUNTING}
+    occurrences = {k: 0 for k in COUNTING}
     for name in docs_files():
         try:
             lines = (ROOT / name).read_text(encoding='utf-8', errors='replace').split('\n')
@@ -319,13 +320,14 @@ def surface_tokens():
             h = hits(scan_text(name, line))
             for k in COUNTING:
                 for tok in h.get(k, []):
+                    occurrences[k] += 1
                     seen[k].setdefault(token_digest(k, tok), (tok, '%s:%d' % (name, n)))
-    return seen
+    return seen, occurrences
 
 
 def read_coord_baseline():
-    path = ROOT / COORD_BASELINE
-    if not path.is_file():
+    path, _why = gate_input(COORD_DIGESTS_FILE)
+    if path is None:
         return None
     out = set()
     for line in path.read_text(encoding='utf-8').split('\n'):
@@ -338,30 +340,32 @@ def read_coord_baseline():
     return out
 
 
-def write_coord_baseline(pairs):
+def write_coord_baseline(pairs, occurrences=None):
+    """The digests go to the private input; this file keeps the per-class numbers, so the debt stays visible."""
     path = ROOT / COORD_BASELINE
-    body = ['# Flagged tokens in the desk records, one per line as class<TAB>digest-of-token.',
-            '# This baseline is a measured backlog to migrate, not an allowance to keep.',
-            '# It may only shrink: a token not on this list is refused, and a line is deleted when its token has left',
-            '# the surface. It must shrink by a real migration, never as a side effect of a measurement - six ids left',
-            '# the object-id baseline on 2026-12-25 only because a fetch brought their objects into a clone.',
-            '# The token is not written here: a product path in this file would be a product path in a record.',
-            '# Regenerate with: python3 tools/check-public-coordinates.py --write-baseline']
-    body += ['%s\t%s' % (k, d) for k, d in sorted(pairs)]
+    body = ['# The coordinate baseline is held in the private gate input; the gate reads it from there',
+            '# (%s, %s). No digest, no prefix and no token is written here: a digest of a short'
+            % (GATE_INPUT_ENV, COORD_DIGESTS_FILE),
+            '# token does not hide the token, it delays it.',
+            '# This baseline is a measured backlog to migrate, not an allowance to keep, and it may only go down.',
+            '# Per class, as measured on the run that wrote this file: pattern occurrences / distinct tokens.']
+    if occurrences:
+        for k in COUNTING:
+            body.append('# %-12s %5d / %5d' % (k, occurrences[k], len([1 for (kk, _d) in pairs if kk == k])))
+    body.append('# Regenerate with: python3 tools/check-public-coordinates.py --write-baseline')
     path.write_text('\n'.join(body) + '\n')
     return len(pairs)
 
 
 def coord_baseline_at(rev):
-    p = subprocess.run(['git', 'show', '%s:%s' % (rev, COORD_BASELINE)], cwd=str(ROOT),
-                       capture_output=True, text=True)
-    if p.returncode != 0:
+    path, _why = gate_input(COORD_DIGESTS_FILE)
+    if path is None:
+        return None
+    ids = gate_input_history(path, rev)
+    if ids is None:
         return None
     out = set()
-    for line in p.stdout.split('\n'):
-        line = line.strip()
-        if not line or line.startswith('#'):
-            continue
+    for line in ids:
         parts = line.split('\t')
         if len(parts) == 2:
             out.add((parts[0], parts[1]))
@@ -369,18 +373,31 @@ def coord_baseline_at(rev):
 
 
 def coord_baseline_classes(write=False):
-    seen = surface_tokens()
+    seen, occurrences = surface_tokens()
     current = {(k, d) for k in COUNTING for d in seen[k]}
     baseline = read_coord_baseline()
     if write:
-        n = write_coord_baseline(current)
-        print('PUBLIC_COORDINATES_COORD_BASELINE written=%d path=%s' % (n, COORD_BASELINE))
+        path, why = gate_input(COORD_DIGESTS_FILE)
+        if path is None:
+            print('PUBLIC_COORDINATES_%s' % why)
+            return 2
+        body = ['# Digests of the flagged tokens, one per line as class<TAB>digest.',
+                '# This baseline is a measured backlog to migrate, not an allowance to keep, and it may only go down.']
+        body += ['%s\t%s' % (k, d) for k, d in sorted(current)]
+        path.write_text('\n'.join(body) + '\n')
+        n = write_coord_baseline(current, occurrences)
+        print('PUBLIC_COORDINATES_COORD_BASELINE written=%d private=%s public=%s' % (n, path, COORD_BASELINE))
         baseline = current
     if baseline is None:
-        print('PUBLIC_COORDINATES_COORD_BASELINE missing=%s - every token below is new by construction' % COORD_BASELINE)
-        baseline = set()
+        path, why = gate_input(COORD_DIGESTS_FILE)
+        print('PUBLIC_COORDINATES_%s' % why)
+        return 2
     head = coord_baseline_at('HEAD')
     prev = coord_baseline_at('HEAD~1')
+    if head is None:
+        print('PUBLIC_COORDINATES_NOT_RUN the private coordinate input has no readable history, so a line added to it '
+              'could not be told from a line already there')
+        return 2
     added = []
     if head is not None:
         added += [(k, d, 'this change') for (k, d) in baseline if (k, d) not in head]
