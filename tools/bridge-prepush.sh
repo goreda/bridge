@@ -27,6 +27,18 @@ EXEMPT_PATHS=""
 # one line, no count, exit 1. A gate that cannot resolve its base is red and prints no number - "could not resolve
 # its base" is a distinct outcome from pass and from fail.
 base_ref="${CUT_BASE_REF:-origin/main}"
+# 2026-12-25 (main): a base read from a stale ref measures the wrong range and then reports a verdict about it. That
+# happened twice today - the croupier's clone and this one - so the ref is refreshed before it is resolved, and the
+# line says whether it was. A fetch that fails does not stop the run, because a clone with no network is not a lie;
+# it changes what the line claims, and the line says so.
+refreshed="not-refreshed (no push URL to fetch from)"
+if [ -n "${BRIDGE_PUSH_URL:-}" ]; then
+    if git fetch -q "$BRIDGE_PUSH_URL" "main:refs/remotes/origin/main" 2>/dev/null; then
+        refreshed="refreshed now from the push URL"
+    else
+        refreshed="NOT refreshed: the fetch failed, so this base is this clone's own ref and may be behind"
+    fi
+fi
 if ! base_sha=$(git rev-parse --verify --quiet "${base_ref}^{commit}"); then
     echo "PREPUSH_REFUSED base unresolved: $base_ref"
     echo "  no gate ran and no count is printed: a gate that cannot resolve its base has measured nothing."
@@ -34,7 +46,7 @@ if ! base_sha=$(git rev-parse --verify --quiet "${base_ref}^{commit}"); then
 fi
 export GATE_BASE_SHA="$base_sha"
 export CUT_REF_RANGE="$base_sha...HEAD"
-echo "PREPUSH base $base_ref = $base_sha"
+echo "PREPUSH base $base_ref = $base_sha ($refreshed)"
 touched=$( { git diff --name-only "$CUT_REF_RANGE"; git diff --name-only; git ls-files --others --exclude-standard; } | sort -u )
 if [ -z "$touched" ]; then
     echo "PREPUSH_REFUSED no changed path: a push that measured nothing has not passed"

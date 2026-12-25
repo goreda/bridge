@@ -219,6 +219,19 @@ def redaction(base):
     m = re.search(r"\bblocks=(\d+)", g.stdout)
     if not m or int(m.group(1)) != 0:
         return False, set(), blocks, lines, "the product-source gate still reads blocks=%s" % (m.group(1) if m else "?")
+    # The count has one meaning or it is not a count: the markers this diff adds must equal the markers in the tree.
+    # On 2026-12-25 a commit recorded 906 while the gate counted 900 - the six came from the desk's own script counting
+    # blocks it replaced rather than lines it wrote - and a reader comparing the two would have found a gap that meant
+    # nothing (main). A disagreement is a refusal, not a footnote.
+    in_tree = 0
+    for f in list((ROOT / "packets").rglob("*.md")) + list((ROOT / "receipts").rglob("*.md")) + list((ROOT / "returns").rglob("*.md")):
+        try:
+            in_tree += sum(1 for line in f.read_text(encoding="utf-8", errors="replace").split("\n") if REDACTION_MARKER.match(line))
+        except OSError:
+            continue
+    if in_tree != blocks:
+        return False, set(), blocks, lines, ("the diff adds %d marker line(s) and the tree holds %d: the count has "
+                                             "two meanings, so it is refused" % (blocks, in_tree))
     # condition 4: the commit records itself
     msg = subprocess.run(["git", "log", "-1", "--format=%B"], capture_output=True, text=True, cwd=str(ROOT)).stdout
     if not re.search(r"REDACTION blocks=%d lines=%d" % (blocks, lines), msg):
