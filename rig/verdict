@@ -1130,6 +1130,31 @@ def restore_tree():
     return removed, restored, removed_dirs
 
 
+def tree_identity(tree, given):
+    """(git tree sha, source, note) for the tree being measured.
+
+    "tree" in this file means a git TREE object, and the label has to be true: on 2026-12-25 a verdict header
+    read `tree 05f37acd05...` while that value was a COMMIT sha, and the tree it described had been unpacked from
+    three tar parts, so no tree object existed at all. A mislabelled field outlives a wrong number, because the
+    next reader cannot tell what it measured (main, 2026-12-25).
+    """
+    t = Path(tree)
+    rc, _ = run(["git", "-C", str(t), "rev-parse", "--show-toplevel"], timeout=60)
+    if rc != 0:
+        return ("unrecorded", "unpacked-copy",
+                "the tree is not a git checkout, so no tree object exists for it; it was unpacked from the "
+                "delivery parts and its identity is the file inventory (files-manifest line), not a git sha")
+    rc, out = run(["git", "-C", str(t), "rev-parse", "--verify", "%s^{tree}" % (given or "HEAD")], timeout=60)
+    if rc == 0 and out.strip():
+        return (out.strip().splitlines()[0].strip(), "git-checkout",
+                "git tree object resolved with rev-parse %s^{tree}" % (given or "HEAD"))
+    rc, out = run(["git", "-C", str(t), "rev-parse", "--verify", "HEAD^{tree}"], timeout=60)
+    if rc == 0 and out.strip():
+        return (out.strip().splitlines()[0].strip(), "git-checkout",
+                "the given id did not resolve to a commit in this checkout; HEAD^{tree} is recorded instead")
+    return ("unrecorded", "git-checkout", "the checkout has no commit, so no tree object could be resolved")
+
+
 def write_verdict(path, lines):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n")
@@ -1145,6 +1170,8 @@ def compare(a: Path, b: Path):
                 d["stages"][parts[1]] = parts[2]
             elif line.startswith("tree "):
                 d["tree"] = line.split(None, 1)[1].strip()
+            elif line.startswith("measured-id "):
+                d["measured-id"] = line.split(None, 1)[1].strip()
             elif line.startswith("stub-set "):
                 d["stub-set"] = line.split(None, 2)[1]
             elif line.startswith("verdict "):
@@ -1290,10 +1317,13 @@ def main():
     red = [s for s in stages if results.get(s, ("NOTRUN",))[0] != "PASS"]
     verdict = "GREEN" if not red else "RED"
 
+    tree_sha, tree_source, tree_note = tree_identity(tree, sha)
     out_path = Path(a.out) if a.out else (HERE / "verdicts" / ("VERDICT-%s-%s.txt" % (sha[:12], socket.gethostname())))
     lines = [
         "RIG VERDICT v1",
-        "tree %s" % sha,
+        "tree %s" % tree_sha,
+        "tree-source %s %s" % (tree_source, tree_note),
+        "measured-id %s" % (sha or "unrecorded"),
         "tree-path %s" % tree,
         "stub-set %s files=%d sha1=%s" % (set_name, set_files, set_sha1),
         "declared-gaps %s holes=%d stubbed-modules=%d stub-symbols=%s"
@@ -1357,7 +1387,8 @@ def main():
     # exists: the delivery tree has been a tree with no verdict of its own since 02:35Z on 2026-12-25, which is
     # how "which gate ran on this sha" became unanswerable (main, 2026-12-25).
     record = Path(tree) / "architecture" / ("gor-perfile-verdict-%s-%s.txt"
-                                            % (sha[:10] or "unrecorded", socket.gethostname()))
+                                            % ((tree_sha if tree_sha != "unrecorded" else sha)[:10] or "unrecorded",
+                                               socket.gethostname()))
     try:
         record.parent.mkdir(parents=True, exist_ok=True)
         record.write_text("\n".join(lines) + "\n")
