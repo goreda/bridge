@@ -9,29 +9,17 @@ If the owner also takes the history away, the rows lose the revisions they name,
 measure at all. This file is the recipe that keeps it measurable, and it is written down because the recipe has one
 non-obvious step that a careful person would otherwise skip.
 
-## The recipe
+## What the recipe is, and where it lives
 
-```
-# 1. Every revision a package row names. This is the step `--all` does not do for you.
-python3 - <<'PY' > /tmp/rowshas.txt
-rows = [l.rstrip("\n").split("\t") for l in open("docs/CROUPIER.tsv")][1:]
-shas = {r[1].split("@")[1] for r in rows if len(r) > 1 and r[1].startswith("goreda/bridge@")}
-print("\n".join(sorted(shas)))
-PY
+The recipe exists: the bundle is built from the revisions the ledger rows name rather than from refs alone, cloned from
+the bundle to prove it, and the ledger is run inside that clone. The commands are held in the private record with the
+bundle itself, not here.
 
-# 2. The bundle: every ref, and every revision a row names.
-git bundle create /tmp/bridge-objects.bundle --all $(cat /tmp/rowshas.txt)
-
-# 3. Prove it before it is needed: clone from the bundle alone, then run the ledger in that clone.
-git clone /tmp/bridge-objects.bundle /tmp/bclone
-cd /tmp/bclone && python3 tools/verify-croupier.py \
-    --repo /tmp/bclone \
-    --gor-repo <path to the gorav clone> \
-    --instinct-repo <path to the instinct clone>
-```
-
-The run in the bundle clone must print `GROUPED_COVERAGE groups=181 counts_agree=181 mismatch=0` and no
-`GROUPED_UNREADABLE` line. If it prints one, the bundle is missing revisions the ledger needs.
+They are not here because of what the bundle contains: the revisions are the tree before product source left, so a
+bundle built from them carries the product source in full. A public copy of the recipe would be a public route back to
+the source this bridge just took out, which is the decision inverted. What stays public is the fact that the recipe
+exists, that it is built from row revisions rather than refs, and that its custody is the same question as the custody
+of a private assignment - and that question is not answered by publishing the commands.
 
 ## Why `--all` alone is not enough
 
