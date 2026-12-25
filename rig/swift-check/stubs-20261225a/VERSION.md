@@ -11,6 +11,11 @@ the diagnostic that asked for it.
 | 1 | `autoreleasepool(invoking:)` | ObjectiveC | `TorrentSession.swift:58:36: error: cannot find 'autoreleasepool' in scope` | that file: 1 diagnostic -> 0 |
 | 2 | `NSWindow.ignoresMouseEvents`, `NSWindow.alphaValue` as settable stored properties (they were get-only computed in an extension) | AppKit | `Torrent.swift:750:14` and three more: `cannot assign to property: 'ignoresMouseEvents' is a get-only property` | Torrent.swift: 92 diagnostics -> 85, real 11 -> 5 |
 | 3 | `NSString.DrawingOptions` with `usesLineFragmentOrigin` and `usesFontLeading`, and `NSAttributedString.boundingRect(with:options:)` | AppKit | `Torrent.swift:1000:28: reference to member 'usesLineFragmentOrigin' cannot be resolved without a contextual type` (and `:1000:53` for the second) | same run as 2 |
+| 4 | `NSWindowController` as a class: `init(window: NSWindow?)` and a settable `window: NSWindow?` | AppKit | `Gates.swift:130:40`, `:212:30`, `:325:37`: `value of type 'GorAVPlayerHost' has no member 'window'`, and, with that file as the primary file, `Gorav.swift:243:9: error: 'super' members cannot be referenced in a root class` on `super.init(window: nil)` | `errors` 129 -> 127 and `stub-gaps` 48 -> 46: the three `GorAVPlayerHost.window` lines leave and one new gap appears in their place (`NSScreen.colorSpace`, Gates.swift:213:143, which the resolved `window?.screen` exposes); `real` stays 8 because those three were already stub gaps |
+
+Evidence for 4: the receiver is the app target's own subclass (`final class GorAVPlayerHost: NSWindowController`),
+so the missing member is inherited, and the compiler's own root-class message names the cause: the superclass was
+not declared. The set now declares it; nothing was removed from the tree.
 
 `autoreleasepool` is an Apple API, not a declared gap: on a Mac it comes from the ObjectiveC module, and this rig
 carries an ObjectiveC module, so a `#if canImport(ObjectiveC)` branch in the tree is live here. Without the

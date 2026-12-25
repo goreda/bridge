@@ -492,10 +492,10 @@ def main():
         set never declares; then the member lookup fails for the instrument's reason, not the tree's. The
         chain stops at a type the set DOES declare (the existing MEMBER_GAP rule owns that case) and at a
         tree declaration with no superclass (nothing is inherited, so the missing member is the tree's).
-        Measured 2026-12-25: GorAVPlayerHost (Sources/gor/Playback/Gorav.swift:20) is a tree subclass of
-        NSWindowController, which this set never declares, and `host.window` read as a product error until
-        this rule existed - the same run reports `'super' members cannot be referenced in a root class`
-        at Gorav.swift:243, which is the compiler saying it treats the class as a root class.
+        Measured 2026-12-25: GorAVPlayerHost (Gorav.swift:20) is a tree subclass of NSWindowController,
+        which this set never declares, and `host.window` read as a product error until this rule existed -
+        the same run reports `'super' members cannot be referenced in a root class` at Gorav.swift:243,
+        which is the compiler saying it treats the class as a root class.
         """
         if depth > 8:
             return None

@@ -63,6 +63,18 @@ open class NSResponder: NSObject {
     open func tryToPerform(_ action: Selector, with object: Any?) -> Bool { false }
 }
 
+// MARK: - Window controller
+// Established by: Apple's AppKit documentation, NSWindowController.init(window: NSWindow?) and
+// NSWindowController.window: NSWindow?. The app target subclasses this class and reads `window` on it; while
+// the class was absent from this set the compiler treated the subclass as a root class ("'super' members
+// cannot be referenced in a root class") and every inherited member read back as "has no member".
+// A window controller's `window` is settable on macOS, so it is stored here, not computed.
+open class NSWindowController: NSResponder {
+    public init(window: NSWindow?) { self.window = window; super.init() }
+    public required init?(coder: NSCoder) { super.init() }
+    open var window: NSWindow?
+}
+
 // MARK: - View
 // Established by: the app target's call sites for this surface (not named here: this file is public).
 // layer, wantsLayer, convert(_:from:), hitTest, tracking areas, layout and drawing overrides).
