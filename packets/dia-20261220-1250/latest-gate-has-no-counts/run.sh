@@ -7,5 +7,8 @@ printf '%s\n' "$out"
 checks=$(printf '%s\n' "$out" | grep -c '^CHECK ')
 fails=$(printf '%s\n' "$out" | grep -c '^CHECK .* FAIL ' || true)
 echo "RECEIPT latest-gate-has-no-counts checks=$checks fail=$fails"
-[ "$rc" -eq 0 ] && exit 0
+# The exit follows the receipt as well as the checker: a receipt that reports failures and returns success is worse
+# than no receipt, because the caller reads the exit code and not the line (main, 2026-12-25). checks= is a count of
+# what ran, fail= is a count of what failed, and only a run with no failures is a pass.
+[ "$rc" -eq 0 ] && [ "$fails" -eq 0 ] && exit 0
 exit 1
