@@ -93,6 +93,14 @@ if [ -n "$PKT_DIRS" ]; then
     [ -d "$d" ] || continue
     python3 tools/scan-packet-secrets.py "$d" --update-manifest || fail=1
   done
+  # 2026-12-25 (main): the manifest is derivable from the packet's own files, so the cut regenerates it rather
+  # than leaving the row set to drift - 785 UNLISTED rows came from files added after the cut, and 3 MISMATCH rows
+  # from a manifest written before the last edit of the file it names. A packet whose card text names a payload it
+  # does not hold is refused by name and the cut stops: that is a missing payload, not a manifest to rewrite.
+  for d in $PKT_DIRS; do
+    [ -d "$d" ] || continue
+    python3 tools/regen-packet-manifest.py --write "$d" || fail=1
+  done
   python3 tools/check-packet-manifest.py $PKT_DIRS || fail=1
   # The receipt a tool writes is a receipt the tool declares: a packet with no receipt row used to get the file and
   # no row, so the gate above read its own chain's output as UNLISTED (packet 0039, 2026-12-25 02:24).

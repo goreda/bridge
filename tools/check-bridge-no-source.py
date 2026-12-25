@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """The public bridge carries no product source (block 2536 item 6, owner 2026-12-25 01:23).
 
+WHEN THIS RULE REMOVES A PAYLOAD, IT REMOVES THE MANIFEST ROWS IN THE SAME COMMIT (2026-12-25, main). The two
+removals that took the product source off this tree - 07174882 (2,570 files) and cb10ff48 (block 2536) - deleted
+payloads and left their MANIFEST.tsv rows behind, and a tree-wide sweep on the same day counted 1,740 MISSING rows
+from exactly that: the packet said it held a file it did not hold. A removal is not finished until the manifest
+agrees with the packet, and the tool that keeps that agreement is tools/regen-packet-manifest.py, which refuses a
+packet whose card text still names a payload the packet does not hold rather than writing a manifest that hides it.
+
 Three rules, each refusing rather than warning, because each is the shape the owner took off this tree:
 
   1. WHOLE_SOURCE_FILE   a source file of a product language - .swift .c .h .m .mm .mjs .lua - or a .py whose path
