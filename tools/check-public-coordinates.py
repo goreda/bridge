@@ -267,6 +267,8 @@ def write_object_baseline(ids):
     path = ROOT / OBJECT_BASELINE
     body = ['# Object ids the docs surface names and this repository cannot show (measured, not assumed).',
             '# One id per line. This baseline may only go DOWN: a new id is refused, and a cleanup lowers it.',
+            '# The gor tree the desk measures is fetched from the instinct remote: gor and instinct are one',
+            '# remote here, so an id found in either is one resolution, not two.',
             '# Regenerate with: python3 tools/check-public-coordinates.py --write-baseline']
     body += sorted(set(ids))
     path.write_text('\n'.join(body) + '\n')
