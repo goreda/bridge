@@ -244,6 +244,24 @@ cut and left waiting had to be cut again before they could land. So every patch 
 and its cutting time, and at the moment of landing the base is compared with the current tip: different means
 re-cut, not re-use. A patch that cannot say which tip it was cut against cannot be landed at all.
 
+## 29. A patch whose code hunks are absent from the tree is asked "is it already in" before "does it fit"
+
+A patch's code hunks can be missing from a tree for two opposite reasons: the patch does not apply, or the patch
+has already landed. `git apply --check` names the files it would fail on, and that answer settles it: if the
+failures are only record tables, the code is already in and the patch needs nothing. The cheap test is a grep for
+a phrase from the patch's own added text. Measured on 2026-12-25: a wording patch was treated as stale and a
+re-cut was ordered, when it had landed hours earlier and was an ancestor of the tip - the re-cut was unnecessary
+work handed to another seat for a patch that needed nothing.
+
+## 30. An assertion is written only with the place it came from
+
+Before an assertion goes into a gate, the thing it asserts is shown in the tree, with the file and line that show
+it. Measured on 2026-12-25: "the wrapper is called from one place" was carried over from a sentence rather than
+from the source, and the source had three call sites - the compile call, the build-tests call, and the install
+call. A patch cut against that sentence would have produced a gate that fails on the tree as it is, or worse, a
+gate shaped until it passes and therefore guards nothing. The rule is not "measure twice": it is that an assertion
+without a source is a hypothesis, and a hypothesis belongs in the question, not in the gate.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
