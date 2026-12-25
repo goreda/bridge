@@ -82,6 +82,38 @@ def batch_check(repo, specs):
     return res
 
 
+def commit_present(repo, sha):
+    """Is this commit object in this clone at all?"""
+    try:
+        git(repo, "cat-file", "-e", sha + "^{commit}")
+        return True
+    except RuntimeError:
+        return False
+
+
+def origin_main_ref(repo):
+    """The ref this clone can ask ancestry against, or None when it has none."""
+    for ref in ("refs/remotes/origin/main", "origin/main"):
+        try:
+            git(repo, "rev-parse", "--verify", "--quiet", ref + "^{commit}")
+            return ref
+        except RuntimeError:
+            pass
+    return None
+
+
+def ancestor_of(repo, sha, ref):
+    """True/False for `sha` being an ancestor of `ref`; a non-answer is raised, never guessed."""
+    cp = subprocess.run(["git", "-C", repo, "merge-base", "--is-ancestor", sha, ref],
+                        capture_output=True, text=True)
+    if cp.returncode == 0:
+        return True
+    if cp.returncode == 1:
+        return False
+    raise RuntimeError(cp.stderr.strip() or "merge-base failed")
+
+
+
 def find_root(explicit):
     if explicit:
         return os.path.abspath(explicit)
@@ -612,13 +644,21 @@ def main():
     dfetched = 0
     if dmissing:
         shas = sorted({spec.split(":", 1)[0] for spec in dmissing})
+        dfetchfailed = 0
         for i in range(0, len(shas), 20):
             chunk = shas[i:i + 20]
             try:
-                subprocess.run(["git", "-C", BR, "fetch", "--no-tags", "--quiet", "origin"] + chunk,
-                               capture_output=True, text=True, timeout=120)
+                cp = subprocess.run(["git", "-C", BR, "fetch", "--no-tags", "--quiet", "origin"] + chunk,
+                                    capture_output=True, text=True, timeout=120)
+                if cp.returncode != 0:
+                    dfetchfailed += 1
             except subprocess.TimeoutExpired:
-                pass
+                dfetchfailed += 1
+        if dfetchfailed:
+            # The remedy below cannot run without a remote named origin, and swallowing that made the gate report
+            # the clone's own blindness as the row's defect (measured 2026-12-25: a clone that fetches by URL).
+            print(f"fetch from origin failed for {dfetchfailed} of {(len(shas) + 19) // 20} batch(es): "
+                  f"this clone may carry no origin remote")
         refetched = batch_check(BR, dmissing)
         for spec in dmissing:
             if refetched.get(spec) is not None:
@@ -627,30 +667,59 @@ def main():
     dwrong = []
     dwrong.extend(dspec_ambiguous)
     dunverified = 0
-    dabsent = []
+    dnotclone = []
+    dnotancestor = []
+    dancestry = []
+    dpathless = []
+    ancestry = origin_main_ref(BR)
     for card, p, pc in dspecs:
         oid = dout.get(f"{pc}:{p}")
         if oid is None and shallow:
             dunverified += 1
             continue
         if oid is None:
-            # Not "does not carry the path": the commit itself is not on origin, so nothing was read at all.
-            dabsent.append((card, p, pc))
-            dunverified += 1
+            # Three facts, three sentences (main, 2026-12-25 07:06). The single old line said "commit not on origin"
+            # for all of them, and that morning the eight rows it named were in the clone, were ancestors of
+            # origin/main, and only lacked the path. A diagnosis says what it measured, not what it concluded.
+            if not commit_present(BR, pc):
+                dnotclone.append((card, p, pc))
+                dunverified += 1
+            elif ancestry is None:
+                dancestry.append((card, p, pc))
+                dunverified += 1
+            elif not ancestor_of(BR, pc, ancestry):
+                dnotancestor.append((card, p, pc))
+                dunverified += 1
+            else:
+                # The commit is here, it is an ancestor of origin/main, and it does not carry the card's path:
+                # nothing went unread, the pin is stale. A re-cut card is already counted in stale_cut, so this
+                # bucket is a finding only for a card that is not.
+                dpathless.append((card, p, pc))
             continue
         if oid != head[p]:
             dwrong.append((card, p, pc, "packet_commit is stale"))
-    for card, p, pc in dabsent[:20]:
-        print(f"UNVERIFIED {card} {pc} commit not on origin")
+    for card, p, pc in dnotclone[:20]:
+        print(f"UNVERIFIED {card} {pc} commit-not-in-this-clone")
+    for card, p, pc in dnotancestor[:20]:
+        print(f"UNVERIFIED {card} {pc} commit-not-an-ancestor-of-origin-main")
+    for card, p, pc in dancestry[:20]:
+        print(f"UNVERIFIED {card} {pc} commit-ancestry-unmeasured no origin/main in this clone")
+    for card, p, pc in dpathless[:20]:
+        print(f"DISPATCH_NO_PATH {card} {pc} commit-carries-no-path {p}")
+    dabsent = dnotclone + dnotancestor + dancestry
+    dpathnew = [x for x in dpathless if x[0] not in stale_cut]
     print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} "
           f"(missing={dskip_missing} pointer+card={len(pointer_card)} ambiguous={len(ambiguous)} "
           f"recut={len(recut)} superseded_missing={len(superseded_missing)} stale_cut={len(stale_cut)} "
           f"cut_unreadable={len(cut_unreadable)} "
           f"first: {', '.join(dskip_names) or '-'}) wrong {len(dwrong)}"
+          + (f" no_path {len(dpathless)}" if dpathless else "")
           + (f" unverified {dunverified}" if dunverified else "")
           + (f" (fetched {dfetched} commits this clone did not carry)" if dfetched else ""))
     if dabsent:
-        print(f"commits not on origin: {len(dabsent)}")
+        print(f"commits unread: not-in-this-clone {len(dnotclone)} "
+              f"not-an-ancestor-of-origin-main {len(dnotancestor)} "
+              f"ancestry-unmeasured {len(dancestry)}")
 
     # A verdict is a claim about what a return said, so it carries where it was read. The status column holds both
     # dispatch states and verdicts; a verdict is the one that starts with `returned`, and it must name a returns file
@@ -738,7 +807,7 @@ def main():
     # placed, and the promise the row makes is its path (main, 2026-12-22 12:07).
     # A package this clone could not measure is not a pass: the coverage number above is over the packages it
     # could read, and the run says so in the same breath.
-    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified or unreadable)
+    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified or unreadable or dpathnew)
     return 1 if bad else 0
 
 
