@@ -23,7 +23,31 @@ missing_unexplained on the tree line is a `present` row whose file is not there:
 import hashlib
 import io
 import pathlib
+import subprocess
 import sys
+
+_TRACKED = {}
+
+
+def repo_root_of(path):
+    """The checkout that holds <path>, or None when it holds none."""
+    out = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True, cwd=str(path))
+    return pathlib.Path(out.stdout.strip()) if out.returncode == 0 and out.stdout.strip() else None
+
+
+def tracked_files(repo):
+    """The paths git tracks at HEAD in <repo>, or None when the call failed.
+
+    2026-12-25 (main): a `present` row satisfied by an untracked file is a false green - the packet is complete on the
+    machine that wrote it and incomplete for a lab that clones it. The croupier found one such artefact today (a
+    418-byte SECRET-SCAN.txt nobody had committed) making a packet pass on bytes that were not in the repository.
+    """
+    key = str(repo)
+    if key not in _TRACKED:
+        out = subprocess.run(["git", "ls-files"], capture_output=True, text=True, cwd=str(repo))
+        _TRACKED[key] = None if out.returncode != 0 else set(out.stdout.split("\n"))
+    return _TRACKED[key]
+
 
 def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
     """(rc, rows) for one packet. The scope label rides on every line so a reader knows what was measured."""
@@ -82,6 +106,20 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
             print('BAD_STATE scope=%s dir=%s %s state=%r' % (scope, packet, rel, state)); bad += 1; continue
         if not f.is_file():
             print('MISSING scope=%s dir=%s %s state=%s' % (scope, packet, rel, state)); bad += 1; continue
+        if f.is_file():
+            repo = repo_root_of(packet)
+            tracked = tracked_files(repo) if repo else None
+            if tracked is None:
+                # Rule 7: a check that did not run is never green. It is named once per packet, not counted as a pass.
+                print('PACKET_MANIFEST_TRACKED_NOT_RUN scope=%s dir=%s (no git checkout holds this packet, so whether '
+                      'a present row names a tracked file was not checked)' % (scope, packet))
+            else:
+                rel_repo = str(f.resolve().relative_to(repo.resolve()))
+                if rel_repo not in tracked:
+                    print('PRESENT_BUT_UNTRACKED scope=%s dir=%s %s the row says present and git does not track the '
+                          'file' % (scope, packet, rel))
+                    bad += 1
+                    continue
         b = f.read_bytes()
         got = hashlib.sha256(b).hexdigest()
         if str(len(b)) != size or got != digest:
@@ -163,11 +201,27 @@ if sweep:
     if nested:
         print("PACKET_MANIFEST_NOT_A_PACKET %d manifest(s) sit inside a packet rather than at a packet path and are "
               "not counted as packets: %s" % (len(nested), ", ".join(nested)))
-    if bad_packets:
-        print("PACKET_MANIFEST_FAIL scope=tree packets=%d rows=%d bad_packets=%d root=%s"
-              % (len(packets), rows_tree, bad_packets, root))
+    # 2026-12-25 (main): a sweep run while a write is in progress reports a tree that was changing underneath it, and
+    # the desk read one such total as a state (4587 rows for a tree that held 4588). Every sweep now stamps the
+    # revision it read and how many paths under packets/ were uncommitted when it read them.
+    stamp = ""
+    rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, cwd=str(root))
+    dirty = subprocess.run(["git", "status", "--porcelain", "packets"], capture_output=True, text=True, cwd=str(root))
+    if rev.returncode == 0 and rev.stdout.strip():
+        stamp = " rev=%s" % rev.stdout.strip()
+        if dirty.returncode == 0:
+            n = len([l for l in dirty.stdout.split("\n") if l.strip()])
+            stamp += " dirty=%d" % n
+            if n:
+                print("PACKET_MANIFEST_SWEEP_DIRTY %d path(s) under packets/ were uncommitted when this sweep read "
+                      "them, so these totals describe a working tree and not a revision" % n)
     else:
-        print("PACKET_MANIFEST_OK scope=tree packets=%d rows=%d root=%s" % (len(packets), rows_tree, root))
+        stamp = " rev=none"
+    if bad_packets:
+        print("PACKET_MANIFEST_FAIL scope=tree packets=%d rows=%d bad_packets=%d root=%s%s"
+              % (len(packets), rows_tree, bad_packets, root, stamp))
+    else:
+        print("PACKET_MANIFEST_OK scope=tree packets=%d rows=%d root=%s%s" % (len(packets), rows_tree, root, stamp))
 if not dirs and not sweep:
     # 2026-12-25 (main): with no argument this gate printed nothing and exited 0, so "no packet in scope" and
     # "every packet clean" were the same output. The empty scope is named with its count and its own token, the way
