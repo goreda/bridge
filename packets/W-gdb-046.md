@@ -5,40 +5,7 @@ reviewer lab: unclaimed
 id: W-gdb-046
 
 ```packet-json
-{
- "packet_id": "W-gdb-046",
- "writer": "gdb",
- "code_owner": "gdb integrator (gorav lane)",
- "product_repo": "goreda/gorav",
- "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
- "scope": "product",
- "touched_files": [
-  {
-   "path": "Sources/GorAVSubtitles/SubtitleCue.swift",
-   "excerpt_block": "source1"
-  }
- ],
- "interface": {
-  "signatures": "pinned anchor: SubtitleCue { index, startSeconds, endSeconds, lines, styleName?, contains(seconds:) }; additive: PGSBitmapCue { index, startSeconds, endSeconds, width, height, palette: [RGBA], pixels: [UInt8] }",
-  "types": "palette entry = 4 x UInt8 RGBA; pixels = one palette index per pixel, row-major; timing Double seconds, contains(seconds:) half-open per the pinned text cue rule",
-  "ownership_lifetime": "each cue owns its decoded pixel buffer; cues immutable; no shared mutable palette state",
-  "caller": "subtitle rendering seam (controller), additive",
-  "callee": "the lab PGS parser producing [PGSBitmapCue]"
- },
- "test": {
-  "command": "python3 kits/b1-pgs-pin/check.py kits/b1-pgs-pin/fixtures.json",
-  "expected": "exit 0; stdout 'b1-pgs-pin: 3/3 cues PASS'; truncated segment row is a typed refusal, never a partial bitmap",
-  "fixture_block": "fixtures1"
- },
- "target": {
-  "branch": "ohal/gorav",
-  "paths": [
-   "Sources/GorAVSubtitles/",
-   "kits/b1-pgs-pin/"
-  ],
-  "return_form": "patch"
- }
-}
+[product source removed 2026-12-25: 34 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails for the user)
@@ -64,38 +31,7 @@ python3 kits/b1-pgs-pin/check.py kits/b1-pgs-pin/fixtures.json exits 0; fixture 
 ## pinned excerpts (gorav-src @ 2112af0d60df16c5473173b664903f76ce54173e)
 ### Sources/GorAVSubtitles/SubtitleCue.swift (sha256 2311ed30, lines 1-32 of 32)
 ```swift id=source1
-import Foundation
-
-/// One timed subtitle cue over the half-open interval [startSeconds, endSeconds).
-/// Format-neutral: produced by the SRT (L5) and ASS (L6) parsers and consumed
-/// by the future presenter hook (trunk-owned wiring, block-78 L8 allocation:
-/// Sources/GorAVSubtitles is a new path; no trunk files touched here).
-public struct SubtitleCue: Equatable, Sendable {
-    public let index: Int
-    public let startSeconds: Double
-    public let endSeconds: Double
-    public let lines: [String]
-    /// ASS Dialogue Style association, preserved for the future renderer.
-    /// nil for SRT and for ASS events whose Format carries no Style field.
-    /// This is an association record, not styling support.
-    public let styleName: String?
-
-    public init(index: Int, startSeconds: Double, endSeconds: Double, lines: [String], styleName: String? = nil) {
-        self.index = index
-        self.startSeconds = startSeconds
-        self.endSeconds = endSeconds
-        self.lines = lines
-        self.styleName = styleName
-    }
-
-    /// Cue text with original line breaks.
-    public var text: String { lines.joined(separator: "\n") }
-
-    /// Membership test on the half-open interval; inverted cues hold nothing.
-    public func contains(seconds t: Double) -> Bool {
-        t >= startSeconds && t < endSeconds
-    }
-}
+[product source removed 2026-12-25: 28 lines of product code; BLOCK 2536(a)]
 ```
 
 

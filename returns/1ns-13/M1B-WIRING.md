@@ -59,53 +59,7 @@ Label for everything below: read-only text. NOT_COMPILED. Nothing executed on Li
 The closure runs inside `coordinateSeekAudio` and is awaited by the same call, so it normally cannot outlive its seek. The tag only matters for a superseded seek. Capture `correlation` (already in scope) and feed the machine with it.
 
 ```swift
-// BEFORE (E:1023-1038)
-            firstFrameAnchor: { [weak self] in
-                guard let self else { return nil }
-                let wall = ContinuousClock()
-                // 10s bounds keyframe-distance decode catch-up at serial software-decode rates.
-                let deadline = wall.now.advanced(by: .seconds(10))
-                while wall.now < deadline {
-                    if let anchor = await pump.currentPaceAnchor {
-                        self.traceSeek("frame0Presented media=\(anchor.mediaSeconds)")
-                        return anchor
-                    }
-                    if self.tornDown || Task.isCancelled { return nil }
-                    try? await Task.sleep(nanoseconds: 20_000_000)
-                }
-                self.onEvent?(.failed("seekFrame0Timeout"))
-                return nil
-            },
-
-// AFTER
-            firstFrameAnchor: { [weak self] in
-                guard let self else { return nil }
-                let wall = ContinuousClock()
-                let started = wall.now
-                // 10s bounds keyframe-distance decode catch-up at serial software-decode rates.
-                let deadline = started.advanced(by: .seconds(10))
-                while wall.now < deadline {
-                    if let anchor = await pump.currentPaceAnchor {
-                        // [BC] a superseded seek must not hand its anchor to coordinateSeekAudio
-                        if self.seekCounter != correlation { return nil }
-                        self.traceSeek("frame0Presented media=\(anchor.mediaSeconds)")
-                        return anchor
-                    }
-                    if self.tornDown || Task.isCancelled { return nil }
-                    // machine feed: one poll per 20 ms tick, tagged with this seek's counter
-                    let now = await pump.landingCounters()
-                    let poll = Frame0Poll(tornDown: self.tornDown, cancelled: Task.isCancelled,
-                                          shown: now.presented - baseline.presented,
-                                          submitted: 0, nilSubmitIDs: 0,          // no pump source found, see Open items
-                                          refusalCount: now.fenced - baseline.fenced, stalePulls: 0)
-                    _ = self.seekMachine.advance(
-                        .gatePoll(poll, elapsedSeconds: Double((wall.now - started).components.seconds)),
-                        taggedGeneration: correlation)
-                    try? await Task.sleep(nanoseconds: 20_000_000)
-                }
-                ...  // row 5 hunk replaces the timeout line
-                return nil
-            },
+[product source removed 2026-12-25: 46 lines of product code; BLOCK 2536(a)]
 ```
 
 - Behaviour-changing lines: only the one marked `[BC]`. It cannot fire while the plane refuses re-entrant seeks (1ns-10 Finding 1), so today it is a no-op guard.

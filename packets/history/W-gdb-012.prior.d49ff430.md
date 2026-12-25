@@ -110,47 +110,7 @@ the atlas replays green against the pinned detector; one mutated expected rect f
 ## pinned excerpts (gorav-src @ 2112af0d60df16c5473173b664903f76ce54173e)
 ### Sources/GorAVPlaybackCore/TapCropDetector.swift (sha256 648d03d4, lines 80-120 of 235)
 ```swift id=source1
-        return (n > 0 ? sum / n : 0, peak)
-    }
-
-    /// Detect letterbox/pillarbox bars. nil = no crop suggestion (no bars,
-    /// dark frame, or a degenerate/over-aggressive result). Deterministic:
-    /// same plane and config always give the same answer.
-    public static func detect(_ p: LumaPlane, config: BorderScanConfig = BorderScanConfig())
-        -> CropSuggestion? {
-        guard config.isValid else { return nil }
-        let step = config.sampleStride
-        func isBarRow(_ y: Int) -> Bool {
-            let s = scan(p, horizontal: true, index: y, step: step)
-            return s.mean <= config.barMaxLuma && s.peak <= config.barMaxPeak
-        }
-        func isBarColumn(_ x: Int) -> Bool {
-            let s = scan(p, horizontal: false, index: x, step: step)
-            return s.mean <= config.barMaxLuma && s.peak <= config.barMaxPeak
-        }
-        var top = 0
-        while top < p.height, isBarRow(top) { top += 1 }
-        var bottom = 0
-        while bottom < p.height - top, isBarRow(p.height - 1 - bottom) { bottom += 1 }
-        var left = 0
-        while left < p.width, isBarColumn(left) { left += 1 }
-        var right = 0
-        while right < p.width - left, isBarColumn(p.width - 1 - right) { right += 1 }
-        if top < config.minBarPx { top = 0 }
-        if bottom < config.minBarPx { bottom = 0 }
-        if left < config.minBarPx { left = 0 }
-        if right < config.minBarPx { right = 0 }
-        guard top + bottom + left + right > 0 else { return nil }
-        // Fraction guards: refuse to read a dark scene as bars, and refuse
-        // to leave a degenerate sliver.
-        if Double(top + bottom) > config.maxBarFraction * Double(p.height) { return nil }
-        if Double(left + right) > config.maxBarFraction * Double(p.width) { return nil }
-        let innerW = p.width - left - right, innerH = p.height - top - bottom
-        guard innerW >= 1, innerH >= 1 else { return nil }
-        if Double(innerW) < config.minRemainFraction * Double(p.width) { return nil }
-        if Double(innerH) < config.minRemainFraction * Double(p.height) { return nil }
-        // Dark-frame guard: an inner region that is itself bar-dark is a dark
-        // frame, not a crop.
+[product source removed 2026-12-25: 40 lines of product code; BLOCK 2536(a)]
 ```
 
 ### Sources/GorAVPlaybackCore/CropStage.swift (sha256 f42207d0, lines 1-129 of 129)

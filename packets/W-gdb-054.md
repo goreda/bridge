@@ -5,36 +5,7 @@ reviewer lab: gdb integrator (gorav lane)
 id: W-gdb-054
 
 ```packet-json
-{
- "packet_id": "W-gdb-054",
- "writer": "gdb",
- "code_owner": "1nstinct (owning lab, transport allocation)",
- "product_repo": "goreda/gorav",
- "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
- "scope": "product",
- "touched_files": [
-  {"path": "kits/b7-transport-flake/tests/run_e2e.sh", "excerpt_block": "source1"},
-  {"path": "kits/b7-transport-flake/tests/test_wire.c", "excerpt_block": "source2"},
-  {"path": "kits/b7-transport-flake/gen_mutants.py", "excerpt_block": "source3"}
- ],
- "interface": {
-  "signatures": "run_e2e.sh orchestration (source1): python3 synth_server.py $PORT & sleep 1; then e2e_client scenarios + test_wire $PORT; test_wire W1-W6 assertions (source2: W2/W3/W4, the failing sites)",
-  "types": "test_wire CHECK(cond) prints FAIL file:line; WIRE RESULT: FAIL (n); e2e E2E RESULT: PASS|FAIL",
-  "ownership_lifetime": "synth server process owned by the script (kill at exit); carrier files verbatim from the G0746 archive with CARRIER.sha256",
-  "caller": "gorav lane ingest gate (kits/b7-transport-flake/check.py)",
-  "callee": "1nstinct w0286 kit (rt_transport + rt_wire_posix + synth_server.py)"
- },
- "test": {
-  "command": "cd kits/b7-transport-flake && python3 check.py",
-  "expected": "exit 0; stdout 'b7-transport-flake: 4/4 checks PASS' (carrier integrity, build, mutant-A-no-server exactly the 6 observed FAIL sites, mutant-B-fixed-e2e WIRE+E2E PASS)",
-  "fixture_block": "fixtures1"
- },
- "target": {
-  "branch": "ohal/gorav",
-  "paths": ["kits/b7-transport-flake/"],
-  "return_form": "patch"
- }
-}
+[product source removed 2026-12-25: 30 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails)
@@ -82,102 +53,11 @@ exit $F
 ```
 ### kits/b7-transport-flake/tests/test_wire.c (carrier, lines 41-90: W2/W3/W4 - the six failing assertion sites)
 ```c id=source2
-    {
-        RTWire w; rt_wire_posix_open(&w, 2000);
-        char url[4200];
-        snprintf(url, sizeof url, "http://127.0.0.1:%d/", port);
-        size_t base = strlen(url);
-        memset(url + base, 'a', 4000); url[base + 4000] = 0;
-        RTTransport *t = NULL;
-        int rc = rt_open(&t, &w, url, NULL);
-        CHECK(rc == RT_ERR_PROTOCOL && t == NULL);
-        rt_wire_posix_free(&w);
-    }
-    /* W3: 3000-char extra header fits -> normal fetch works byte-exact */
-    {
-        RTWire w; rt_wire_posix_open(&w, 2000);
-        static char big[3001]; memset(big, 'H', 2990); big[2990] = 0;
-        memcpy(big, "X-Pad: ", 7);
-        const char *hdrs[1] = { big };
-        RTOptions o = {0}; o.extra_headers = hdrs; o.n_extra_headers = 1;
-        char url[64]; snprintf(url, sizeof url, "http://127.0.0.1:%d/norange", port);
-        RTTransport *t = NULL;
-        CHECK(rt_open(&t, &w, url, &o) == RT_OK);
-        uint8_t b[8192]; size_t got = 0; ptrdiff_t n; int okd = 1;
-        while ((n = rt_read(t, b, sizeof b)) > 0)
-            for (ptrdiff_t i = 0; i < n; i++)
-                if (b[i] != (uint8_t)((got++) * 131u + 17u)) okd = 0;
-        CHECK(n == 0 && okd && got == 150000);
-        rt_close(t);
-        rt_wire_posix_free(&w);
-    }
-    /* W4: bare-LF response lines parse correctly (read_line CR strip fix) */
-    {
-        RTWire w; rt_wire_posix_open(&w, 2000);
-        char url[64]; snprintf(url, sizeof url, "http://127.0.0.1:%d/barelf", port);
-        RTTransport *t = NULL;
-        CHECK(rt_open(&t, &w, url, NULL) == RT_OK);
-        RTCapabilities c; rt_get_capabilities(t, &c);
-        CHECK(c.size_known && c.size == 50000);
-        uint8_t b[8192]; size_t got = 0; ptrdiff_t n; int okd = 1;
-        while ((n = rt_read(t, b, sizeof b)) > 0)
-            for (ptrdiff_t i = 0; i < n; i++)
-                if (b[i] != (uint8_t)((got++) * 131u + 17u)) okd = 0;
-        CHECK(n == 0 && okd && got == 50000);
-        rt_close(t);
-        rt_wire_posix_free(&w);
-    }
-    /* W5: connect timeout bounds an unreachable host */
-    {
-        RTWire w; RTWirePosixConfig cfg = { 500, 300, NULL, NULL };
-        rt_wire_posix_open_cfg(&w, &cfg);
-        RTTransport *t = NULL;
+[product source removed 2026-12-25: 50 lines of product code; BLOCK 2536(a)]
 ```
 ### kits/b7-transport-flake/gen_mutants.py (executable mutant generator, full file)
 ```python id=source3
-#!/usr/bin/env python3
-"""gen_mutants.py - W-gdb-054: produce the two executable mutants.
-
-Mutant A (no-server): nothing to generate - check.py runs tests/test_wire
-with no synthetic server listening (observed cause of the 6 FAILs).
-
-Mutant B (fix): tests/run_e2e_fix.sh - the carrier run_e2e.sh with the fixed
-`sleep 1` startup window replaced by a bounded readiness poll (deadline 5s,
-hard fail with a named error), on a distinct port to avoid collisions.
-"""
-import pathlib
-import sys
-
-ROOT = pathlib.Path(__file__).resolve().parent
-src = (ROOT / "tests" / "run_e2e.sh").read_text()
-
-POLL = (
-    "python3 - \"$PORT\" <<'PYEOF'\n"
-    "import socket, sys, time\n"
-    "port = int(sys.argv[1]); deadline = time.monotonic() + 5.0\n"
-    "while True:\n"
-    "    s = socket.socket()\n"
-    "    try:\n"
-    "        s.connect((\"127.0.0.1\", port)); s.close(); break\n"
-    "    except OSError:\n"
-    "        s.close()\n"
-    "        if time.monotonic() > deadline:\n"
-    "            print(\"readiness-timeout: synth server not listening after 5.0s\", file=sys.stderr)\n"
-    "            sys.exit(2)\n"
-    "        time.sleep(0.1)\n"
-    "PYEOF\n"
-)
-
-if "sleep 1\n" not in src:
-    print("carrier run_e2e.sh does not contain the expected `sleep 1` line", file=sys.stderr)
-    sys.exit(2)
-
-mutant = src.replace("PORT=8971", "PORT=8973")
-mutant = mutant.replace("sleep 1\n", POLL)
-out = ROOT / "tests" / "run_e2e_fix.sh"
-out.write_text(mutant)
-out.chmod(0o755)
-print("wrote tests/run_e2e_fix.sh (port 8973, bounded readiness poll 5.0s)")
+[product source removed 2026-12-25: 37 lines of product code; BLOCK 2536(a)]
 ```
 
 

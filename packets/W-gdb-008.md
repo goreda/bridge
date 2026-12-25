@@ -5,47 +5,7 @@ reviewer lab: unclaimed
 id: W-gdb-008
 
 ```packet-json
-{
- "packet_id": "W-gdb-008",
- "writer": "gdb",
- "code_owner": "gdb integrator (gorav lane)",
- "product_repo": "goreda/gorav",
- "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
- "touched_files": [
-  {
-   "path": "Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift",
-   "excerpt_block": "source1"
-  },
-  {
-   "path": "Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift",
-   "excerpt_block": "source2"
-  },
-  {
-   "path": "Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift",
-   "excerpt_block": "source2_1"
-  }
- ],
- "interface": {
-  "signatures": "snapshot() -> EmbeddedSnapshot (additive audioOnly/artwork/renderBackground); artwork detection via MediaInventory.Track.isAttachedPicture",
-  "types": "ArtworkInfo { trackIndex: Int, codec: String, byteCount: Int? }; RenderBackground { black, artwork(trackIndex: Int), hostManaged }",
-  "ownership_lifetime": "engine carries artwork IDENTITY only (trackIndex/codec/byteCount); image bytes stay host-side",
-  "caller": "host music screen + gate harness via session.snapshot()",
-  "callee": "EmbeddedSnapshot additive audioOnly/artwork/renderBackground (pinned below); artwork detection via MediaInventory.Track.isAttachedPicture"
- },
- "test": {
-  "command": "swift run audio-only-model-tests",
-  "expected": "exit 0; final line matches '^audio-only-model-tests: [1-9][0-9]* PASS, 0 FAIL$'; corrupt/absent-artwork rows assert the typed fallbacks",
-  "fixture_block": "fixtures1"
- },
- "target": {
-  "branch": "ohal/gorav",
-  "paths": [
-   "Sources/audio-only-model-tests/",
-   "Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift"
-  ],
-  "return_form": "patch"
- }
-}
+[product source removed 2026-12-25: 41 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails for the user)
@@ -80,32 +40,7 @@ model tests PASS on Linux including the corrupt/artwork-absent typed fallbacks; 
 ## pinned excerpts (gorav-src @ 2112af0d60df16c5473173b664903f76ce54173e)
 ### Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift (sha256 558ab8a4, lines 375-400 of 1537)
 ```swift id=source1
-    public func open(path: String) async throws {
-        guard !tornDown, !fenced else { throw EmbeddedRefusal.illegalState("tornDownOrFenced") }
-        guard plane.state == .idle, session == nil else { throw EmbeddedRefusal.alreadyOpen }
-        guard FileManager.default.fileExists(atPath: path), !path.contains("://") else {
-            throw EmbeddedRefusal.unsupportedSource("v0 admits local files only")
-        }
-        applyOrReport(.beginLoad)
-        do {
-            // S4 identity order: issued BEFORE audio.start; the audio leg
-            // SHARES the one identity (no second mint).
-            guard let issued = PlaybackIdentityAuthority.shared.issue() else {
-                throw EmbeddedRefusal.identityExhausted
-            }
-            session = issued
-            let clock = ShellClock()
-            self.clock = clock
-            guard let audio = AudioUnitSink() else { throw EmbeddedRefusal.audioRefused }
-            self.audio = audio
-            audio.ledgerSession = issued.epoch
-            guard audio.attachPacing(hostClock: { clock.rawWallSeconds() }) else {
-                throw EmbeddedRefusal.pacingRefused
-            }
-            clock.attachAudioMaster(audio.pacingClock)
-            try audio.start()
-            // R6: re-apply the persisted user delay on the fresh pacing policy.
-            if audioDelaySeconds != 0 { audio.pacingPolicy?.setDelay(seconds: audioDelaySeconds) }
+[product source removed 2026-12-25: 26 lines of product code; BLOCK 2536(a)]
 ```
 
 ### Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift (sha256 558ab8a4, lines 127-146 of 1537)

@@ -5,76 +5,7 @@ reviewer lab: unclaimed
 id: W-gdb-003
 
 ```packet-json
-{
-  "packet_id": "W-gdb-003",
-  "writer": "gdb",
-  "code_owner": "gdb integrator (gorav lane)",
-  "product_repo": "goreda/gorav",
-  "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
-  "touched_files": [
-    {
-      "path": "Sources/GorAVPlaybackCore/WindowModePlan.swift",
-      "excerpt_block": "source1"
-    }
-  ],
-  "interface": {
-    "signatures": "transition(to: WindowMode, currentWindowedFrame: WindowFrame?, contentSize: (width: Double, height: Double)?) -> Result<WindowModeDecision, WindowModeRefusal>; PipSize.fit(contentWidth:contentHeight:maxWidth:maxHeight:) -> Result<PipSize, WindowModeRefusal>",
-    "types": "WindowMode { windowed, fullscreen, pictureInPicture }; WindowModeRefusal { alreadyInMode, requiresWindowedFirst, noRestoreFrame, degenerateContentSize }; WindowModeDecision 4 cases; WindowFrame; PipSize max 480x270",
-    "ownership_lifetime": "value types only; no window server objects cross the seam",
-    "caller": "WindowModeController (AppKit shell, Darwin-only) calling WindowModeState.transition",
-    "callee": "WindowModeState.transition(to:currentWindowedFrame:contentSize:) + PipSize.fit (WindowModePlan.swift)"
-  },
-  "test": {
-    "command": "swift run window-mode-tests",
-    "expected": "exit 0; final line 'window-mode-tests: N PASS, 0 FAIL' with N >= 21 (existing W1-W21) + the new edge rows; any failed check prints one 'FAIL <label>' line",
-    "fixture_block": "fixtures1"
-  },
-  "target": {
-    "branch": "ohal/gorav",
-    "paths": [
-      "Sources/window-mode-tests/",
-      "Sources/GorAVPlaybackCore/WindowModePlan.swift"
-    ],
-    "return_form": "patch"
-  },
-  "run_recipe": {
-    "inline_files": [
-      {
-        "path": "Sources/window-mode-tests/main.swift",
-        "block": "rf1"
-      }
-    ]
-  },
-  "run_proof": {
-    "version": 1,
-    "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
-    "command": "swift run window-mode-tests",
-    "system": "Linux",
-    "clean_checkout": true,
-    "ran_at": "2026-11-15T22:17:17.856606+00:00",
-    "kind": "module",
-    "expected_exit": 0,
-    "exit_code": 0,
-    "expected_log_contains": "window-mode-tests: 21 PASS, 0 FAIL",
-    "inline_files": [
-      {
-        "path": "Sources/window-mode-tests/main.swift",
-        "block": "rf1",
-        "sha256": "09640617ae9065cf34ce0f0c42b44fdb92c59e69e1dbc16aca0aaf430b1b5a20"
-      }
-    ],
-    "log_block": "actual_run_log",
-    "log_sha256": "b198612d8b093ac29e6fb890bf2dae059afa978b3ea8fb2ae3253007a2b3f510",
-    "last_5_lines": [
-      "PASS W18 box-aspect content fills the PiP box",
-      "PASS W19 tall content capped by height, aspect kept",
-      "PASS W20 NaN content refused",
-      "PASS W21 pip size rounded to 3 decimals",
-      "window-mode-tests: 21 PASS, 0 FAIL"
-    ],
-    "receipt_sha256": "793be46f59fae0c04b6f85e456b11f9dc468bee8401e72574864609eefef3cde"
-  }
-}
+[product source removed 2026-12-25: 70 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails for the user)
@@ -110,64 +41,7 @@ swift run window-mode-tests stays green AND the new edge fixtures pass; a seeded
 ## pinned excerpts (gorav-src @ 2112af0d60df16c5473173b664903f76ce54173e)
 ### Sources/GorAVPlaybackCore/WindowModePlan.swift (sha256 cce8e9b8, lines 104-161 of 163)
 ```swift id=source1
-public struct WindowModeState: Equatable, Sendable {
-    public private(set) var mode: WindowMode
-    /// The windowed frame captured on the last exit from .windowed; restored
-    /// when returning to .windowed. nil until the first transition away.
-    public private(set) var windowedRestore: WindowFrame?
-
-    public init(mode: WindowMode = .windowed, windowedRestore: WindowFrame? = nil) {
-        self.mode = mode
-        self.windowedRestore = windowedRestore
-    }
-
-    /// Request a transition. currentWindowedFrame is the window's frame NOW,
-    /// required when leaving .windowed so it can be restored later; content
-    /// size is required when entering PiP. The state only advances on
-    /// success; a refusal leaves it untouched.
-    public mutating func transition(to target: WindowMode,
-                                    currentWindowedFrame: WindowFrame?,
-                                    contentSize: (width: Double, height: Double)? = nil
-    ) -> Result<WindowModeDecision, WindowModeRefusal> {
-        if target == mode { return .failure(.alreadyInMode(mode)) }
-        // Direct fullscreen <-> PiP hops are refused (documented choice).
-        if (mode == .fullscreen && target == .pictureInPicture) ||
-           (mode == .pictureInPicture && target == .fullscreen) {
-            return .failure(.requiresWindowedFirst(from: mode, to: target))
-        }
-        switch target {
-        case .fullscreen:
-            guard mode == .windowed else {
-                return .failure(.requiresWindowedFirst(from: mode, to: target))
-            }
-            guard let frame = currentWindowedFrame else { return .failure(.noRestoreFrame) }
-            mode = .fullscreen
-            windowedRestore = frame
-            return .success(.enterFullscreen(saveRestore: frame))
-        case .pictureInPicture:
-            guard mode == .windowed else {
-                return .failure(.requiresWindowedFirst(from: mode, to: target))
-            }
-            guard let frame = currentWindowedFrame else { return .failure(.noRestoreFrame) }
-            guard let size = contentSize else { return .failure(.noRestoreFrame) }
-            let fit = PipSize.fit(contentWidth: size.width, contentHeight: size.height)
-            switch fit {
-            case .failure(let r): return .failure(r)
-            case .success(let pip):
-                mode = .pictureInPicture
-                windowedRestore = frame
-                return .success(.enterPiP(pipFrameSize: pip, saveRestore: frame))
-            }
-        case .windowed:
-            let previous = mode
-            mode = .windowed
-            let restore = windowedRestore
-            switch previous {
-            case .fullscreen: return .success(.exitFullscreen(restore: restore))
-            case .pictureInPicture: return .success(.exitPiP(restore: restore))
-            case .windowed: return .failure(.alreadyInMode(.windowed))  // unreachable
-            }
-        }
+[product source removed 2026-12-25: 56 lines of product code; BLOCK 2536(a)]
 ```
 
 ## roles and state

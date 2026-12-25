@@ -5,88 +5,7 @@ reviewer lab: unclaimed
 id: W-gdb-030
 
 ```packet-json
-{
-  "packet_id": "W-gdb-030",
-  "writer": "gdb",
-  "code_owner": "gdb integrator (gorav lane)",
-  "product_repo": "goreda/gorav",
-  "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
-  "touched_files": [
-    {
-      "path": "Sources/GorAVPlaybackCore/PlaybackCore.swift",
-      "excerpt_block": "source1"
-    },
-    {
-      "path": "Sources/GorAVPlaybackCore/PlaybackCore.swift",
-      "excerpt_block": "source2"
-    }
-  ],
-  "interface": {
-    "signatures": "pump terminal -> (reason: PumpEndReason, frozen counters); session event .ended(reason: String)",
-    "types": "PumpEndReason cases (excerpt in packet); frozen { presented, dropped } persist after finish",
-    "ownership_lifetime": "candidate pump log replay; synthetic frames; virtual clock",
-    "caller": "pump terminal checker",
-    "callee": "PumpEndReason cases + frozen terminal counters (PlaybackCore excerpt in packet) + session reason strings"
-  },
-  "test": {
-    "command": "python3 kits/pump-terminal/check.py",
-    "expected": "exit 0; stdout 'pump-terminal: all vectors PASS'; each vector matches its expected reason + frozen counters; a perturbed reason mapping fails",
-    "fixture_block": "fixtures1"
-  },
-  "target": {
-    "branch": "ohal/gorav",
-    "paths": [
-      "kits/pump-terminal/"
-    ],
-    "return_form": "full-files"
-  },
-  "run_recipe": {
-    "inline_files": [
-      {
-        "path": "kits/pump-terminal/check.py",
-        "block": "rf1"
-      },
-      {
-        "path": "kits/pump-terminal/vectors.json",
-        "block": "rf2"
-      }
-    ]
-  },
-  "run_proof": {
-    "version": 1,
-    "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
-    "command": "python3 kits/pump-terminal/check.py",
-    "system": "Linux",
-    "clean_checkout": true,
-    "ran_at": "2026-11-15T22:05:53.366079+00:00",
-    "kind": "module",
-    "expected_exit": 0,
-    "exit_code": 0,
-    "expected_log_contains": "pump-terminal: all vectors PASS",
-    "inline_files": [
-      {
-        "path": "kits/pump-terminal/check.py",
-        "block": "rf1",
-        "sha256": "33c5a78d9c9e7403346b4085ef05972f05e71875ab78e0ff7233aedfa47231ac"
-      },
-      {
-        "path": "kits/pump-terminal/vectors.json",
-        "block": "rf2",
-        "sha256": "4fdc5179bc5601707b647fbde2d2a14d22a7e5dbc7844865f7a18dba2e10b797"
-      }
-    ],
-    "log_block": "actual_run_log",
-    "log_sha256": "3c303dd681086baef1d8f48504c245c4fe7f17f569b47afdfbc18dc7d57bfab4",
-    "last_5_lines": [
-      "PASS source-ended-explicit (reason=sourceEnded, frozen={'presented': 40, 'dropped': 0})",
-      "PASS user-cancel (reason=cancelled, frozen={'presented': 12, 'dropped': 1})",
-      "PASS decode-failure (reason=failed:17, frozen={'presented': 33, 'dropped': 5})",
-      "PASS counters-frozen-after-finish (reason=endOfStream, frozen={'presented': 96, 'dropped': 2})",
-      "pump-terminal: all vectors PASS"
-    ],
-    "receipt_sha256": "1b88aca78868d6d86d91cf7f7d416891aeee0e97b3091cceb9c149c4955eab2d"
-  }
-}
+[product source removed 2026-12-25: 82 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails for the user)
@@ -156,60 +75,7 @@ secret scan: clean
 ```
 
 ```text id=rf1
-#!/usr/bin/env python3
-"""pump-terminal vector checker: replays a candidate pump event log model and
-asserts terminal reason + frozen counters per vector. Stdlib only, deterministic.
-Usage: python3 kits/pump-terminal/check.py [--perturb-reason]
-Model: events drive a finite terminal mapping; the FIRST terminal event pair
-completes the pump; counters freeze at finish; post-finish events cannot change
-frozen counters (persist check)."""
-import json,sys,pathlib
-
-def replay(events, counters):
-    v_eof = a_eof = False
-    for ev in events:
-        if ev == "videoEOF": v_eof = True
-        elif ev == "audioEOF": a_eof = True
-        elif ev == "sourceEnded": return ("sourceEnded", True)
-        elif ev == "cancel": return ("cancelled", True)
-        elif ev.startswith("fail:"): return ("failed:" + ev.split(":",1)[1], True)
-        elif ev.startswith("presented:+"): 
-            if v_eof and a_eof: pass  # post-finish: frozen counters must not move
-            else: counters["presented"] += int(ev.split("+")[1])
-        if v_eof and a_eof:
-            return ("endOfStream", True)
-    return ("none", False)
-
-def main():
-    root = pathlib.Path(__file__).parent
-    spec = json.loads((root/"vectors.json").read_text())
-    perturb = "--perturb-reason" in sys.argv
-    failures = []
-    for v in spec["vectors"]:
-        counters = dict(v["expectFrozen"])
-        reason, finished = replay(v["events"], counters)
-        if perturb and v["name"] == "video-audio-joint-eof":
-            reason = spec["negative_controls"][0]["map"]["videoEOF+audioEOF"]
-        ok = finished and reason == v["expectReason"]
-        if ok and v.get("expectPersistAfterFinish"):
-            ok = counters == v["expectFrozen"]
-        if ok:
-            print(f"PASS {v['name']} (reason={reason}, frozen={counters})")
-        else:
-            print(f"FAIL reason mismatch: {v['name']} expected {v['expectReason']} got {reason}")
-            failures.append(v["name"])
-    if failures:
-        print(f"pump-terminal: {len(failures)} vector(s) FAIL: {', '.join(failures)}")
-        return 1
-    print("pump-terminal: all vectors PASS")
-    if perturb:
-        print("negative-control ERROR: perturbed reason mapping passed (must fail)")
-        return 1
-    return 0
-
-if __name__ == "__main__":
-    sys.exit(main())
-
+[product source removed 2026-12-25: 50 lines of product code; BLOCK 2536(a)]
 ```
 
 ```text id=rf2

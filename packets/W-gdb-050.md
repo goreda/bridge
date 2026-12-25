@@ -5,40 +5,7 @@ reviewer lab: unclaimed
 id: W-gdb-050
 
 ```packet-json
-{
- "packet_id": "W-gdb-050",
- "writer": "gdb",
- "code_owner": "gdb integrator (gorav lane)",
- "product_repo": "goreda/gorav",
- "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
- "scope": "product",
- "touched_files": [
-  {
-   "path": "Sources/GorAVCore/OpenURLRouter.swift",
-   "excerpt_block": "source1"
-  }
- ],
- "interface": {
-  "signatures": "OpenURLRouter.route(_ url: String) -> OpenURLRoute (pinned excerpt); additive adapter: resolve(url: String) -> Result<ResolvedRemote, AdapterRefusal>; subprocess: fixed argv, timeout, output cap, process-group cancel",
-  "types": "ResolvedRemote { url: admitted http(s), headers redacted, durationSeconds? }; AdapterRefusal { timeout, outputCapExceeded, extractorFailed(code), cancelled }",
-  "ownership_lifetime": "child process reaped on every path; output buffer bounded and freed; no credentials retained past redaction",
-  "caller": "app-side resolver feeding the admitted remote open path",
-  "callee": "the lab adapter behind resolve; the router unchanged"
- },
- "test": {
-  "command": "python3 kits/b6-ytdlp-pin/check.py kits/b6-ytdlp-pin/fixtures.json",
-  "expected": "exit 0; stdout 'b6-ytdlp-pin: 3/3 rows PASS'; oversized output is capped and refused; credential-looking fields redacted and counted",
-  "fixture_block": "fixtures1"
- },
- "target": {
-  "branch": "ohal/gorav",
-  "paths": [
-   "Sources/GorAVCore/",
-   "kits/b6-ytdlp-pin/"
-  ],
-  "return_form": "patch"
- }
-}
+[product source removed 2026-12-25: 34 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails for the user)
@@ -64,58 +31,7 @@ python3 kits/b6-ytdlp-pin/check.py kits/b6-ytdlp-pin/fixtures.json exits 0; cap/
 ## pinned excerpts (gorav-src @ 2112af0d60df16c5473173b664903f76ce54173e)
 ### Sources/GorAVCore/OpenURLRouter.swift (sha256 8b60f350, lines 11-62 of 101)
 ```swift id=source1
-public enum OpenURLRoute: Equatable, Sendable {
-    /// Admitted remote open: the URL goes to the admitted remote path as-is
-    /// (avformat follows redirects, e.g. transfer.it share links).
-    case directRemote(id: String, seekable: Bool)
-    /// mega.nz / mega.co.nz link: the external mega step must resolve and
-    /// decrypt to an admitted http(s) URL before the engine can open it.
-    case needsMegaResolver
-    /// magnet: URI or .torrent URL: the wt_server bridge must serve an
-    /// admitted http(s) URL first. `subject` is the normalized btih
-    /// infohash (40-hex lowercased, or 32-char base32 uppercased) for
-    /// magnet:, or the original .torrent URL.
-    case needsWebTorrentBridge(subject: String)
-    /// Typed refusal; reason is a token, never URL content.
-    case refused(Reason)
-
-    public enum Reason: String, Equatable, Sendable {
-        case unparseable
-        case schemeNotAdmitted
-        case emptyHost
-        case magnetMissingBtih
-        case magnetBadInfoHash
-        case megaLinkShape
-    }
-}
-
-public enum OpenURLRouter {
-    /// Lowercased host of an admitted-scheme URL: userinfo and port
-    /// stripped, nil when no "://" or the authority is empty.
-    static func host(of url: String, schemeEnd: String.Index) -> String? {
-        let rest = url[schemeEnd...].dropFirst(3)   // past "://"
-        var authority = rest.prefix { $0 != "/" && $0 != "?" && $0 != "#" }
-        if let at = authority.lastIndex(of: "@") { authority = authority[authority.index(after: at)...] }
-        let host = authority.prefix { $0 != ":" }
-        guard !host.isEmpty else { return nil }
-        return host.lowercased()
-    }
-
-    static func hostMatches(_ host: String, _ domain: String) -> Bool {
-        host == domain || host.hasSuffix("." + domain)
-    }
-
-    /// Normalize a btih infohash: 40-char hex (lowercased) or 32-char
-    /// base32 (uppercased); nil otherwise.
-    static func normalizeInfoHash(_ raw: String) -> String? {
-        if raw.count == 40, raw.allSatisfy({ $0.isHexDigit }) { return raw.lowercased() }
-        if raw.count == 32, raw.allSatisfy({ ("A"..."Z").contains($0) || ("a"..."z").contains($0) || ("2"..."7").contains($0) }) {
-            return raw.uppercased()
-        }
-        return nil
-    }
-
-    public static func route(_ url: String) -> OpenURLRoute {
+[product source removed 2026-12-25: 47 lines of product code; BLOCK 2536(a)]
 ```
 
 

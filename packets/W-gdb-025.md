@@ -5,42 +5,7 @@ reviewer lab: unclaimed
 id: W-gdb-025
 
 ```packet-json
-{
- "packet_id": "W-gdb-025",
- "writer": "gdb",
- "code_owner": "gdb integrator (gorav lane)",
- "product_repo": "goreda/gorav",
- "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
- "touched_files": [
-  {
-   "path": "Sources/GorAVPlaybackCore/SPSC.swift",
-   "excerpt_block": "source1"
-  },
-  {
-   "path": "Sources/GorAVMacShell/AudioUnitSink.swift",
-   "excerpt_block": "source2"
-  }
- ],
- "interface": {
-  "signatures": "push(_ pcm: UnsafeBufferPointer<UInt8>) -> (admittedFrames: UInt64, droppedFrames: UInt64, droppedTailBytes: UInt64); resetForNewGeneration()",
-  "types": "RTEvent { kind: underrunStart | underrunEnd | staleFenced, generation: UInt64, tEvent: Double, payload }; AdmissionCell { enter/exit/retire/readers/isRetired }; AtomicU64",
-  "ownership_lifetime": "RT plane; AdmissionCell is a LOCAL payload lifetime fence, no provider-quiescence claim",
-  "caller": "ring model tests (Linux)",
-  "callee": "SPSCPCMRing.push/resetForNewGeneration + AdmissionCell + RTEvent vocabulary (pinned below)"
- },
- "test": {
-  "command": "swift run ring-model-tests",
-  "expected": "exit 0; final line matches '^ring-model-tests: [1-9][0-9]* PASS, 0 FAIL$'; deterministic seeds printed; a seeded stale-generation write is caught (negative control shown)",
-  "fixture_block": "fixtures1"
- },
- "target": {
-  "branch": "ohal/gorav",
-  "paths": [
-   "kits/ring-model/"
-  ],
-  "return_form": "full-files"
- }
-}
+[product source removed 2026-12-25: 36 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails for the user)
@@ -73,86 +38,12 @@ property tests PASS on Linux across seeds; a seeded stale-generation write is ca
 ## pinned excerpts (gorav-src @ 2112af0d60df16c5473173b664903f76ce54173e)
 ### Sources/GorAVPlaybackCore/SPSC.swift (sha256 fcba3646, lines 260-290 of 333)
 ```swift id=source1
-            pushCount.fetchAdd(1)
-            admittedBytes.fetchAdd(admit &* UInt64(SPSCPCMRing.bytesPerFrame))
-        }
-        if drop > 0 {
-            droppedFrames.fetchAdd(drop)
-            droppedBytes.fetchAdd(drop &* UInt64(SPSCPCMRing.bytesPerFrame))
-            droppedAnything.store(1)
-        }
-        return (admit, drop, tail)
-    }
-    private var bufCount: Int { Int(capacityFrames) &* SPSCPCMRing.bytesPerFrame }
-    /// Consumer side (RT). Renders `frames` frames DIRECTLY into `dst`:
-    /// real frames copied, shortfall zero-filled and counted as underrun.
-    /// No allocation, no lock, no Array subscript. Returns underrun frames.
-    /// v4-5: frames is UInt32 (the AudioUnit unit); byte arithmetic is
-    /// range-checked, no UInt64->Int narrowing.
-    @discardableResult
-    public func render(into dst: UnsafeMutablePointer<UInt8>, frames: UInt32) -> UInt32 {
-        let want = UInt64(frames)
-        let ri = r.load()                    // own: exact
-        let wi = w.load()                    // producer's: acquire; may equal/exceed ri
-        let avail = wi >= ri ? wi - ri : 0   // saturating: never underflows
-        let real = Swift.min(avail, want)
-        if real > 0 {
-            var idx = Int(ri % capacityFrames) &* SPSCPCMRing.bytesPerFrame
-            var i = 0
-            let n = Int(real) &* SPSCPCMRing.bytesPerFrame // real <= UInt32.max frames
-            while i < n {
-                dst[i] = buf[idx]
-                idx = (idx &+ 1) == bufCount ? 0 : idx &+ 1
-                i &+= 1
+[product source removed 2026-12-25: 31 lines of product code; BLOCK 2536(a)]
 ```
 
 ### Sources/GorAVMacShell/AudioUnitSink.swift (sha256 22cb8c69, lines 634-678 of 1284)
 ```swift id=source2
-        guard let p = AudioPacingPolicy(hostClock: hostClock,
-                                        sampleRate: AudioUnitSink.pcmSampleRate,
-                                        consistencyTolerance: consistencyTolerance) else { return false }
-        pacingHostClock = hostClock
-        pacingPolicy = p
-        pacingClock = AudioMasterPacingClock(policy: p, hostClock: hostClock)
-        return true
-    }
-
-    /// M1 typed pause (condition (a)): quiesce the render path. The ring
-    /// residual is HELD (no consumption), intentional silence is NOT
-    /// underrun/overrun (its own counter), and no clock-drift decisions
-    /// run while quiesced. Typed false when not active, unattached, or
-    /// already paused. The J3 pause path calls this.
-    /// The WHOLE pause is one stateLock section (20:40 lifecycle race):
-    /// lifecycle check + policy pause + RT flag store are atomic against
-    /// stop()/start(), so a teardown can never orphan a quiesce into the
-    /// next session. Boundary contract (architect 20:12) unchanged:
-    /// pushIfUnpaused holds the same lock across admission + pause check
-    /// + ring write, so once pauseAudio() returns true no admitted push
-    /// can enter the ring; J3's async pre-push audioPaused check is an
-    /// optimization, correctness does not depend on it.
-    @discardableResult
-    public func pauseAudio() -> Bool {
-        stateLock.lock(); defer { stateLock.unlock() }
-        guard case .active = lifecycle.current, let p = pacingPolicy, pausedFlag?.load() == 0 else {
-            return false
-        }
-        guard p.pause(atHost: hostSeconds()) else { return false }
-        pausedFlag?.store(1)
-        return true
-    }
-
-    /// M1 typed resume: a NEW clock generation (8.5) anchored on the
-    /// device-consumed counter frozen over the pause BEFORE consumption
-    /// resumes - the anchor is exact and the value continues from the
-    /// frozen point (no jump).
-    /// One stateLock section, symmetric with pauseAudio (20:40): the
-    /// policy resume (new generation on the frozen device-consumed
-    /// counter), the receipt fold, and the RT flag clear are atomic
-    /// against stop()/start(). The RT thread is lock-free by design, so
-    /// the silence fold carries a one-callback slack at this edge;
-    /// receipts reconcile at transition granularity (condition (d)).
-    @discardableResult
-    public func resumeAudio() -> Bool {
+[product source removed 2026-12-25: 43 lines of product code; BLOCK 2536(a)]
 ```
 
 ## roles and state

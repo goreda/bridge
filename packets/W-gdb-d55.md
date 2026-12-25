@@ -5,63 +5,7 @@ MediaInventory.extract copies chapters straight from the container: no ordering 
 Not in scope: changing extract(), the ActiveMediaInventory identity types, native forwarding, chapter UI. Excerpts are verbatim lines from the pinned product sha; the first comment line of each block is a label added by the packet writer and is not part of the excerpt hash. Fixture blocks are new text proposed by this packet.
 
 ```packet-json
-{
- "packet": "W-gdb-d55",
- "code_owner": "gdb gorav integrator (decoder lane), owner of Sources/GorAVPlaybackCore and Sources/GorAVFFmpegAdapter on gorav/engine",
- "scope": "implementation",
- "product_repo": "goreda/gorav",
- "product_branch": "engine",
- "product_sha": "8eaffc75b331a9d65ddce404266738a9d42043ed",
- "touched_files": [
-  {
-   "path": "Sources/GorAVFFmpegAdapter/MediaInventory.swift",
-   "excerpt_block": "ex_chapter_type",
-   "lines": "38-52"
-  },
-  {
-   "path": "Sources/GorAVFFmpegAdapter/MediaInventory.swift",
-   "excerpt_block": "ex_chapter_extract",
-   "lines": "170-179"
-  },
-  {
-   "path": "Sources/media-inventory-tests/main.swift",
-   "excerpt_block": "ex_test_head",
-   "lines": "1-16"
-  },
-  {
-   "path": "Sources/media-inventory-tests/main.swift",
-   "excerpt_block": "ex_test_image_series",
-   "lines": "43-58"
-  }
- ],
- "excerpt_sha256_8": {
-  "ex_chapter_type": "240ea34c",
-  "ex_chapter_extract": "92b581c6",
-  "ex_test_head": "fd9a5095",
-  "ex_test_image_series": "99661792"
- },
- "interface": {
-  "signatures": "extension MediaInventory { public func normalizedChapters() -> [Chapter] }",
-  "types": "MediaInventory.Chapter(index: Int, title: String?, startSeconds: Double, endSeconds: Double), unchanged. Return value is a new array; self is not mutated.",
-  "ownership_lifetime": "Pure function on an immutable Sendable struct; no state, no lock, no escape of pointers.",
-  "caller": "Future chapter consumers on any thread; the existing extract(fromOpenedContext:) and ActiveMediaInventorySnapshot are not changed.",
-  "callee": "Foundation only. Rules: drop a chapter when start or end is non-finite, start < 0, or end < start; when durationSeconds is finite and >= 0, drop chapters with start >= duration and clamp end to duration; keep zero-length chapters whose start < duration; sort by startSeconds ascending, ties by index ascending; keep original index and title."
- },
- "test": {
-  "command": "swift run media-inventory-tests",
-  "expected": "Exit 0. Output contains PASS N1 through PASS N9 and ends with the line \"media-inventory-tests: all pass\". The M, A, I, X series PASS lines are unchanged (the M and A series need the repo fixtures e1-h264-aac-10s.mp4 and tone-48k.wav).",
-  "fixture_block": "fx_chapter_tests",
-  "note": "Run by the integrator on Linux with the pinned provider; a lab without the repo returns the patch and states \"unrun\"."
- },
- "target": {
-  "branch": "lane/gdb-196p-decoder (integrator creates it from product_sha; never ohal/gorav main or PR 3)",
-  "paths": [
-   "Sources/GorAVFFmpegAdapter/MediaInventory.swift",
-   "Sources/media-inventory-tests/main.swift"
-  ],
-  "return_form": "patch"
- }
-}
+[product source removed 2026-12-25: 57 lines of product code; BLOCK 2536(a)]
 ```
 
 ## Excerpt ex_chapter_type
@@ -148,28 +92,5 @@ do {
 ## Fixture fx_chapter_tests
 
 ```swift id=fx_chapter_tests
-// Append to Sources/media-inventory-tests/main.swift before the final print/exit lines.
-func ch(_ i: Int, _ s: Double, _ e: Double, _ t: String? = nil) -> MediaInventory.Chapter {
-    MediaInventory.Chapter(index: i, title: t, startSeconds: s, endSeconds: e)
-}
-func inv(_ chapters: [MediaInventory.Chapter], duration: Double?) -> MediaInventory {
-    MediaInventory(tracks: [], chapters: chapters, metadata: [:], durationSeconds: duration,
-                   durationProvenance: duration == nil ? .unknown : .container)
-}
-let n1 = inv([ch(0, 30, 60), ch(1, 0, 30), ch(2, 60, 90)], duration: 90).normalizedChapters()
-check("N1 sorted by start, original indexes kept", n1.map { $0.index } == [1, 0, 2])
-let n2 = inv([ch(0, 0, 10), ch(1, 10, 5), ch(2, .nan, 20), ch(3, 20, .infinity)], duration: 90).normalizedChapters()
-check("N2 end<start and non-finite entries dropped", n2.map { $0.index } == [0])
-let n3 = inv([ch(0, 0, 100), ch(1, 95, 120)], duration: 90).normalizedChapters()
-check("N3 end clamped to duration, start>=duration dropped", n3.count == 1 && n3[0].endSeconds == 90 && n3[0].index == 0)
-let n4 = inv([ch(0, 0, 100), ch(1, 95, 120)], duration: nil).normalizedChapters()
-check("N4 unknown duration: no clamp, nothing dropped for range", n4.count == 2 && n4[1].endSeconds == 120)
-let n5 = inv([ch(3, 10, 20, "b"), ch(1, 10, 25, "a")], duration: 90).normalizedChapters()
-check("N5 equal starts ordered by original index", n5.map { $0.index } == [1, 3])
-let n6 = inv([ch(0, -5, 10)], duration: 90).normalizedChapters()
-check("N6 negative start dropped", n6.isEmpty)
-let n7 = inv([ch(0, 0, 0)], duration: 90).normalizedChapters()
-check("N7 zero-length chapter kept (container may mark a point)", n7.count == 1)
-check("N8 titles pass through untouched", n5.map { $0.title } == ["a", "b"])
-check("N9 raw chapters property unchanged by normalization", inv([ch(1, 5, 1)], duration: 9).chapters.count == 1)
+[product source removed 2026-12-25: 24 lines of product code; BLOCK 2536(a)]
 ```

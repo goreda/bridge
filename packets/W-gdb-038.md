@@ -5,38 +5,7 @@ reviewer lab: unclaimed
 id: W-gdb-038
 
 ```packet-json
-{
- "packet_id": "W-gdb-038",
- "writer": "gdb",
- "code_owner": "gdb integrator (gorav lane)",
- "product_repo": "goreda/gorav",
- "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
- "touched_files": [
-  {
-   "path": "Sources/GorAVDolbyVision/DVRPUSideData.swift",
-   "excerpt_block": "source1"
-  }
- ],
- "interface": {
-  "signatures": "DVRPUSideData.syncRead<B: DVRPUFrameBorrow>(_: B) -> DVRPUReadResult; dvFnv1a64(_ bytes: [UInt8]) -> UInt64",
-  "types": "DVRPUSideDataFetch 5 cases; DVRPUReadResult { absent, corrupt, rejectedOversize, unavailable, ok(DVRPUObservation) }; DVRPUObservation { bytes, byteCount, fnv1a64, context, headerStatus }; DVRPUHeaderStatus 5 cases",
-  "ownership_lifetime": "observation owns a bounded copy (<= 1048576 bytes); oversize input yields nil, never a trap",
-  "caller": "HDR round-trip checker",
-  "callee": "DVRPUSideData.syncRead + dvFnv1a64 + DVRPUObservation typed construction (pinned below)"
- },
- "test": {
-  "command": "python3 kits/hdr-roundtrip/check.py",
-  "expected": "exit 0; stdout 'hdr-roundtrip: all fixtures bytes+fnv identical PASS'; truncated/CRC-broken fixtures yield .ok with degraded headerStatus (malformed/crcMismatch), never a trap; .corrupt only on producer-malformed/empty fetch",
-  "fixture_block": "fixtures1"
- },
- "target": {
-  "branch": "ohal/gorav",
-  "paths": [
-   "kits/hdr-roundtrip/"
-  ],
-  "return_form": "full-files"
- }
-}
+[product source removed 2026-12-25: 32 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails for the user)
@@ -70,56 +39,7 @@ every fixture preserves bytes + fnv1a64 exactly and matches its headerStatus gol
 ## pinned excerpts (gorav-src @ 2112af0d60df16c5473173b664903f76ce54173e)
 ### Sources/GorAVDolbyVision/DVRPUSideData.swift (sha256 cffc14e1, lines 1-50 of 246)
 ```swift id=source1
-// DVRPUSideData.swift - gorav block 78 L6: RPU via FFmpeg side data (primary path).
-// Base: gorav trunk main c5f06bd (v1.4 exact base, FFmpeg n8.0.1 @ 894da5ca).
-// STATUS r4.1: TYPECHECKED + LIVE-RUN on Linux Swift 6.0.3 against the real
-// GorAVDVRPU C core and a fake borrow (dovi-selftest/swift, clearly marked).
-// NOT YET RUN against the real L3 decoder: L3 v4 is UNCOMPILED upstream
-// (R2Y compile + safety review pending; runtime hold stays). Mac build via
-// swift build on the trunk is STILL UNRUN.
-//
-// r4 (architect review part 1/2 findings 1-2):
-// - Typed producer fetch: a nil/absent conflation can no longer classify a
-//   producer error or an oversize refusal as "non-DV content". .absent is
-//   emitted ONLY when the producer proves absence; L3 v3.1's sideDataCopy
-//   cannot prove it, so the v3.1 bridge maps nil -> .unavailable.
-// - No precondition traps: a nonconforming producer returning more than the
-//   bound gets a typed refusal, never a crash.
-// - Kind binding: the RPU side-data kind is a pinned constant of this
-//   module, not a caller-supplied Int32, so no caller can relabel non-RPU
-//   bytes as an RPU receipt. The integration bridge checks the constant
-//   against the real AVFrameSideDataType at startup.
-// - Semantic receipt: the observation carries the C core's header-parse
-//   outcome (not just bytes), so .ok is a parsed-RPU receipt, and parse
-//   failure degrades the receipt instead of hiding it.
-// Consumer scope (unchanged): never sees an AVFrame pointer, never wraps
-// pointer+UInt64, hashes the OWNED copy after it leaves the lease, stores
-// nothing borrowed. The borrow protocol does NOT prove producer
-// enforcement - budget/scope/token/stream/PTS identity enforcement remains
-// L3 v4 producer work.
-
-import Foundation
-import GorAVDVRPU
-
-/// AV_FRAME_DATA_DOVI_RPU_BUFFER in the pinned FFmpeg n8.0.1 @ 894da5ca
-/// (libavutil/frame.h enum position 23), VERIFIED by a compiled assert
-/// against the pinned headers (dovi-selftest/swift/kindcheck.c output in
-/// TESTLOG). The integration bridge MUST check this against the real
-/// CFFmpeg constant at startup (see DVRPUL3Bridge.swift).
-public let dvRPUBufferSideDataKind: Int32 = 23
-
-/// Hard bound on one RPU side-data buffer. RPUs are typically 150-400 B
-/// (dolby_vision crate comment); 1 MiB is deliberately generous and turns
-/// anything larger into a typed refusal instead of an unbounded copy.
-/// This is the LANE's consumer bound, independent of producer copy caps
-/// (L3 v4.3: 32 MiB per copy, 128 MiB aggregate per borrow) - the tighter
-/// bound wins on this path by design.
-public let dvRPUMaxBytes: Int = 1_048_576
-
-/// Standard FNV-1a 64. Receipt hash only, NOT a cryptographic integrity
-/// claim. Matches DVRPUAnnexB.c exactly (pinned by standard vectors).
-@inline(__always)
-public func dvFnv1a64(_ bytes: [UInt8]) -> UInt64 {
+[product source removed 2026-12-25: 46 lines of product code; BLOCK 2536(a)]
 ```
 
 ## roles and state

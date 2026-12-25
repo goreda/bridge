@@ -124,28 +124,7 @@ scenarios; parity.py (sha256 981f95b5) is the python side; run_parity.sh
 ### Sources/GorAVPlaybackCore/LabPTSDuration.swift (sha256 40f58920, lines 161-183 of 404; 22 excerpt lines, trailing blank omitted)
 
 ```swift id=source1
-    public struct TimeHeader {
-        public let timescale: Int
-        public let durationTicks: Int
-        public let duration: LabRational
-    }
-
-    public static func times(_ b: Data?) throws -> TimeHeader? {
-        guard let b = b else { return nil }
-        let ver = b[b.startIndex]
-        let scale: Int, duration: Int
-        if ver == 0 {
-            scale = try u32(b, 12)
-            duration = try u32(b, 16)
-        } else if ver == 1 {
-            scale = try u32(b, 20)
-            duration = try u64(b, 24)
-        } else {
-            throw LabPTSError.invalid("unsupported time header version")
-        }
-        if scale <= 0 { throw LabPTSError.invalid("zero timescale") }
-        return TimeHeader(timescale: scale, durationTicks: duration, duration: try LabRational(duration, scale))
-    }
+[product source removed 2026-12-25: 21 lines of product code; BLOCK 2536(a)]
 ```
 
 ### kits/n4-ptsdur/run_parity.sh (sha256 8acff1c1, whole file)

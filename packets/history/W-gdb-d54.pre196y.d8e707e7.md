@@ -5,128 +5,13 @@ Rev 2 after the ops semantic gate. The 195b-54 witness covers blocked headers (D
 Not in scope: video decoder, HTTPS/TLS, cache state, hardware audio. Excerpts are verbatim lines from the pinned product sha; the first comment line of each block is a label added by the packet writer and is not part of the excerpt hash. Fixture blocks are new text proposed by this packet.
 
 ```packet-json
-{
-  "packet": "W-gdb-d54",
-  "code_owner": "gdb gorav integrator (decoder lane), owner of Sources/GorAVPlaybackCore and Sources/GorAVFFmpegAdapter on gorav/engine",
-  "scope": "implementation",
-  "product_repo": "goreda/gorav",
-  "product_branch": "engine",
-  "product_sha": "8eaffc75b331a9d65ddce404266738a9d42043ed",
-  "touched_files": [
-    {
-      "path": "Sources/audio-interrupt-tests/main.swift",
-      "excerpt_block": "ex_test_head",
-      "lines": "1-22"
-    },
-    {
-      "path": "Sources/audio-interrupt-tests/main.swift",
-      "excerpt_block": "ex_d3",
-      "lines": "139-151"
-    },
-    {
-      "path": "Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift",
-      "excerpt_block": "ex_interrupt_box",
-      "lines": "195-215"
-    },
-    {
-      "path": "Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift",
-      "excerpt_block": "ex_request_interrupt",
-      "lines": "224-227"
-    }
-  ],
-  "excerpt_sha256_8": {
-    "ex_test_head": "f24858c8",
-    "ex_d3": "627b2ae1",
-    "ex_interrupt_box": "45ea6926",
-    "ex_request_interrupt": "8e880efb"
-  },
-  "interface": {
-    "signatures": "No new product API. Existing: FFmpegSoftwareAudioDecoder.remoteOpenOptions, open(source:session:) async throws, nextEvent(session:) async returning an optional event with cases .opened, .pcm, .failed, .endOfStream, requestInterrupt(session:), close(session:) async. New test-only helpers: watchdog(_:_:) -> DispatchWorkItem, final class Flag, secondsSince(_:).",
-    "types": "SessionID(uncheckedEpoch:), SourceOpenOptions(openDeadlineSeconds:), SourceDescriptor, as used by D1..D7.",
-    "ownership_lifetime": "Per-check decoder instances; python server killed by the existing process teardown. The interrupt slot is committed to the session on successful open and cleared on close. Each watchdog is cancelled on normal completion.",
-    "caller": "audio-interrupt-tests top-level script (top-level await).",
-    "callee": "FFmpegSoftwareAudioDecoder read loop and its AudioInterruptBox shouldAbort callback."
-  },
-  "test": {
-    "command": "swift run audio-interrupt-tests",
-    "expected": "Exit 0. Output contains the existing PASS lines, then PASS D8, PASS D9a, PASS D9b, PASS D9c (D9c detail shows terminal=failed or terminal=nil and an elapsed time under 5 s), and ends with the existing final line reporting 0 FAIL. A hang prints \"FAIL D8 ...\" or \"FAIL D9 ... watchdog expired\" and exits 1 within 20 s. Requires the repo fixture used by the existing routes.",
-    "fixture_block": "fx_audio_d8_d9_swift",
-    "note": "Run by the integrator on Linux with the pinned provider; a lab without the repo returns the patch and states \"unrun\"."
-  },
-  "target": {
-    "branch": "lane/gdb-196p-decoder (integrator creates it from product_sha; never ohal/gorav main or PR 3)",
-    "paths": [
-      "Sources/audio-interrupt-tests/main.swift",
-      "Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift"
-    ],
-    "return_form": "patch"
-  },
-  "run_recipe": {
-    "inline_files": [
-      {
-        "path": "Sources/audio-interrupt-tests/main.swift",
-        "block": "merged_main"
-      }
-    ]
-  },
-  "run_proof": {
-    "version": 1,
-    "product_sha": "8eaffc75b331a9d65ddce404266738a9d42043ed",
-    "command": "swift run audio-interrupt-tests",
-    "system": "Linux",
-    "clean_checkout": true,
-    "ran_at": "2026-11-15T22:20:10.372471+00:00",
-    "kind": "module",
-    "expected_exit": 0,
-    "exit_code": 0,
-    "expected_log_contains": "audio-interrupt-tests: all pass",
-    "inline_files": [
-      {
-        "path": "Sources/audio-interrupt-tests/main.swift",
-        "block": "merged_main",
-        "sha256": "28ad2961abf6b022306a542bd610b67a100c712a7193bc5f53411410a7544cdf"
-      }
-    ],
-    "log_block": "actual_run_log",
-    "log_sha256": "4c7aefd974b5303b156229828a035d424747a295f6096518a620ccb222fe128e",
-    "last_5_lines": [
-      "PASS D5 interrupted named plainly",
-      "PASS D5 no credential or URL leak",
-      "PASS D6 invalid options refused",
-      "PASS D7 plain remote open decodes wav",
-      "audio-interrupt-tests: all pass"
-    ],
-    "receipt_sha256": "51cc7122033994897d2d96a09cc011fcb4275b9c8c11752dd40b0c03b4d41d90"
-  }
-}
+[product source removed 2026-12-25: 94 lines of product code; BLOCK 2536(a)]
 ```
 
 ## Excerpt ex_test_head
 
 ```swift id=ex_test_head
-// Sources/audio-interrupt-tests/main.swift lines 1-22 @ 8eaffc75b331a9d65ddce404266738a9d42043ed
-import Foundation
-import GorAVCore
-import GorAVFFmpegAdapter
-
-// 195b-54 witness: bounded cancellation/deadline for remote audio open and
-// stream-info through the provider interrupt path, per-open immutable
-// validated options, credential-free diagnostics. Local python http fixtures
-// (delayed headers, dribbled body) prove cancellation lands in bounded time.
-// No HTTPS-provider or cache-state claim: loopback http only.
-
-var failures = 0
-func check(_ name: String, _ ok: Bool, _ info: String = "") {
-    print((ok ? "PASS " : "FAIL ") + name + (ok || info.isEmpty ? "" : " \(info)"))
-    if !ok { failures += 1 }
-}
-
-func validationError(_ o: SourceOpenOptions) -> SourceOpenOptionsError? {
-    do { _ = try o.validatedForOpen(); return nil }
-    catch let e as SourceOpenOptionsError { return e }
-    catch { return nil }
-}
-
+[product source removed 2026-12-25: 23 lines of product code; BLOCK 2536(a)]
 ```
 
 ## Excerpt ex_d3
@@ -151,28 +36,7 @@ do {
 ## Excerpt ex_interrupt_box
 
 ```swift id=ex_interrupt_box
-// Sources/GorAVFFmpegAdapter/FFmpegSoftwareAudioDecoder.swift lines 195-215 @ 8eaffc75b331a9d65ddce404266738a9d42043ed
-    private final class AudioInterruptBox {
-        private let lock = NSLock()
-        private var flag = false
-        private var deadlineNanos: UInt64?
-        func set() { lock.lock(); flag = true; lock.unlock() }
-        func reset(deadlineNanos: UInt64?) { lock.lock(); flag = false; self.deadlineNanos = deadlineNanos; lock.unlock() }
-        func clearDeadline() { lock.lock(); deadlineNanos = nil; lock.unlock() }
-        var isSet: Bool { lock.lock(); defer { lock.unlock() }; return flag }
-        var deadlineExceeded: Bool {
-            lock.lock(); defer { lock.unlock() }
-            guard !flag, let d = deadlineNanos else { return false }
-            return DispatchTime.now().uptimeNanoseconds >= d
-        }
-        var shouldAbort: Bool {
-            lock.lock(); defer { lock.unlock() }
-            if flag { return true }
-            guard let d = deadlineNanos else { return false }
-            return DispatchTime.now().uptimeNanoseconds >= d
-        }
-    }
-    private let interruptBox = AudioInterruptBox()
+[product source removed 2026-12-25: 22 lines of product code; BLOCK 2536(a)]
 ```
 
 ## Excerpt ex_request_interrupt

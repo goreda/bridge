@@ -87,93 +87,11 @@ PATH-CONTRACT: top-level fixtures -> Tests/Fixtures; kits -> archive/kits. No di
 ```
 
 ```swift id=source1
-import Foundation
-
-/// 189k PERMANENT ENGINE RULE (owner block 189k, 2026-11-07 01:50 +03):
-/// the audio clock starts only after frame 0 is decoded AND presented;
-/// after every seek: flush the queue, present the first frame, then
-/// restart the clock. Frame 0 of each generation is the readiness anchor
-/// and never receives a scheduler decision. maxLate and all downstream
-/// asserts are unchanged by this type; it owns ONLY the ordering state so
-/// no harness or shell can reimplement (or skip) the rule.
-///
-/// The session is deliberately small and platform-neutral (Linux-testable):
-/// callers perform the real decode/present/clock work and move the session
-/// through its typed gates. A clock start requested before the anchor is
-/// presented is REFUSED (typed), never silently permitted.
-public struct ReadinessAnchorSession: Sendable, Equatable {
-    /// Seek fence: bumped on every seek; frames from older generations are stale.
-    public private(set) var generation: UInt64 = 0
-    /// True while the current generation's first frame has not been both
-    /// decoded and presented. An anchor-pending frame takes NO scheduler
-    /// decision: it IS the timeline zero.
-    public private(set) var anchorPending = true
-    /// True after requestClockStart() succeeded for the current generation.
-    public private(set) var clockRunning = false
-    public init() {}
-
-    /// Start of playback (generation 0).
-    public mutating func begin() {
-        generation = 0; anchorPending = true; clockRunning = false
-    }
-
-    /// The readiness anchor frame for the current generation was decoded
-    /// AND presented. Idempotent within a generation.
-    public mutating func anchorPresentedNow() { anchorPending = false }
-
-    /// Typed clock-start gate: succeeds only after the anchor is presented.
-    /// Returns false (refusal) when the anchor is still pending.
-    public mutating func requestClockStart() -> Bool {
-        guard !anchorPending else { return false }
-        clockRunning = true
-        return true
-    }
-
-    /// Seek: the queue is flushed by the caller; the clock stops; the first
-    /// frame of the new generation is again a readiness anchor that must be
-    /// presented before the clock restarts. Returns the new generation.
-    @discardableResult
-    public mutating func seek() -> UInt64 {
-        generation &+= 1
-        anchorPending = true
-        clockRunning = false
-        return generation
-    }
-}
-
+[product source removed 2026-12-25: 48 lines of product code; BLOCK 2536(a)]
 ```
 
 ```python id=fixtures1
-from pathlib import Path
-import sys,json,subprocess,tempfile,os,shutil,resource
-resource.setrlimit(resource.RLIMIT_CORE,(0,0))
-ROOT=Path(__file__).resolve().parents[5 if 'archive/gor/Tests' in str(Path(__file__)) else 3]
-cfg=json.loads(Path(__file__).with_suffix('.json').read_text())
-swift=os.environ.get('SWIFTC') or shutil.which('swiftc')
-if not swift:print('NOT_RUN compiler absent');sys.exit(77)
-def declaration(s,marker):
- start=s.index(marker);i=s.index('{',start)+1;depth=1
- while depth:
-  if s[i]=='{':depth+=1
-  elif s[i]=='}':depth-=1
-  i+=1
- return s[start:i]
-with tempfile.TemporaryDirectory() as td:
- td=Path(td);inputs=[]
- if cfg['markers']:
-  s=(ROOT/cfg['source']).read_text();selected='\n'.join(declaration(s,m) for m in cfg['markers'])
-  if cfg['wrapper']:selected=cfg['wrapper']+' {\n'+selected+'\n}'
-  source=td/'Production.swift';source.write_text('import Foundation\n'+cfg['support']+'\n'+selected+'\n');inputs=[str(source)]
- else:
-  inputs=[str(ROOT/cfg['source'])]+[str(ROOT/p) for p in cfg['deps']]
-  if cfg['support']:
-   source=td/'Support.swift';source.write_text('import Foundation\n'+cfg['support']+'\n');inputs.append(str(source))
- main=td/'main.swift';main.write_text((source.read_text()+'\n' if cfg['source'].endswith(('ArchiveLibrary.swift','TorrentManager.swift')) else '')+cfg['test_source']);exe=td/'test'
- if cfg['source'].endswith(('ArchiveLibrary.swift','TorrentManager.swift')):inputs=[]
- c=subprocess.run([swift]+inputs+[str(main),'-o',str(exe)],capture_output=True,text=True,timeout=90);print('compile_exit='+str(c.returncode));print(c.stdout+c.stderr)
- if c.returncode:sys.exit(2)
- c=subprocess.run([str(exe)],capture_output=True,text=True,timeout=30);print('semantic_exit='+str(c.returncode));print(c.stdout+c.stderr);sys.exit(0 if c.returncode==0 else 1)
-
+[product source removed 2026-12-25: 29 lines of product code; BLOCK 2536(a)]
 ```
 
 ```json id=fixtures2

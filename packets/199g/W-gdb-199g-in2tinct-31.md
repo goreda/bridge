@@ -97,36 +97,7 @@ PATH-CONTRACT: top-level fixtures -> Tests/Fixtures; kits -> archive/kits. No di
 as a SOURCE PACKET <project>@<sha12> over i2i, not on this page (2536 item 4)]
 
 ```python id=fixtures1
-from pathlib import Path
-import sys,json,subprocess,tempfile,os,shutil,resource
-resource.setrlimit(resource.RLIMIT_CORE,(0,0))
-ROOT=Path(__file__).resolve().parents[5 if 'archive/gor/Tests' in str(Path(__file__)) else 3]
-cfg=json.loads(Path(__file__).with_suffix('.json').read_text())
-swift=os.environ.get('SWIFTC') or shutil.which('swiftc')
-if not swift:print('NOT_RUN compiler absent');sys.exit(77)
-def declaration(s,marker):
- start=s.index(marker);i=s.index('{',start)+1;depth=1
- while depth:
-  if s[i]=='{':depth+=1
-  elif s[i]=='}':depth-=1
-  i+=1
- return s[start:i]
-with tempfile.TemporaryDirectory() as td:
- td=Path(td);inputs=[]
- if cfg['markers']:
-  s=(ROOT/cfg['source']).read_text();selected='\n'.join(declaration(s,m) for m in cfg['markers'])
-  if cfg['wrapper']:selected=cfg['wrapper']+' {\n'+('private let fenceLock = NSLock()\nprivate var fence: SeekFenceBinding?\npublic init() {}\n' if cfg['source'].endswith('ShellSeekBridge.swift') else '')+selected+'\n}'
-  source=td/'Production.swift';source.write_text('import Foundation\n'+cfg['support']+'\n'+selected+'\n');inputs=[str(source)]
- else:
-  inputs=[str(ROOT/cfg['source'])]+[str(ROOT/p) for p in cfg['deps']]
-  if cfg['support']:
-   source=td/'Support.swift';source.write_text('import Foundation\n'+cfg['support']+'\n');inputs.append(str(source))
- main=td/'main.swift';main.write_text((source.read_text()+'\n' if cfg['source'].endswith('ArchiveLibrary.swift') else '')+cfg['test_source']);exe=td/'test'
- if cfg['source'].endswith('ArchiveLibrary.swift'):inputs=[]
- c=subprocess.run([swift]+inputs+[str(main),'-o',str(exe)],capture_output=True,text=True,timeout=90);print('compile_exit='+str(c.returncode));print(c.stdout+c.stderr)
- if c.returncode:sys.exit(2)
- c=subprocess.run([str(exe)],capture_output=True,text=True,timeout=30);print('semantic_exit='+str(c.returncode));print(c.stdout+c.stderr);sys.exit(0 if c.returncode==0 else 1)
-
+[product source removed 2026-12-25: 29 lines of product code; BLOCK 2536(a)]
 ```
 
 ```json id=fixtures2

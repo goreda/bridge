@@ -119,65 +119,7 @@ goldens replay green against the pinned function; a +/-1ms flip is caught.
 ## pinned excerpts (gorav-src @ 2112af0d60df16c5473173b664903f76ce54173e)
 ### Sources/GorAVPlaybackCore/PlaybackCore.swift (sha256 0a128f51, lines 17-75 of 1382)
 ```swift id=source1
-public enum FrameDecision: Equatable, Sendable { case show, drop, wait(Double) }
-
-/// Shared post-seek media/wall anchor (M4): ONE authority maps media pts to
-/// wall time for BOTH video frame scheduling and the audio resume, so a
-/// legitimate media offset (e.g. +100ms edit-list audio start) is preserved
-/// as an actual A/V offset, never collapsed by independent arrival anchoring.
-public struct MediaWallAnchor: Sendable, Equatable {
-    public let mediaSeconds: Double
-    public let wallSeconds: Double
-    public init(mediaSeconds: Double, wallSeconds: Double) {
-        self.mediaSeconds = mediaSeconds; self.wallSeconds = wallSeconds
-    }
-    public func scheduledWall(forMediaSeconds pts: Double) -> Double {
-        wallSeconds + (pts - mediaSeconds)
-    }
-}
-
-/// Sync master visibility (K6 review r2 item 5): audio-master sync is
-/// NOT_IMPLEMENTED. mpv masters sync to audio when an audio track is live;
-/// gorav's core currently decides against the wall/display clock only. The
-/// seam is explicit so the shell cannot silently assume audio-mastered pts.
-public enum SyncMaster: Sendable, Equatable {
-    case clock
-    case audioNotImplemented // NOT_IMPLEMENTED: do not select
-}
-
-public struct AVSyncDecider: Sendable {
-    public let maxWaitSeconds: Double
-    public let master: SyncMaster
-    public init(maxWaitSeconds: Double = 1.0, master: SyncMaster = .clock) {
-        self.maxWaitSeconds = maxWaitSeconds
-        self.master = master
-    }
-    // mpv-flavored thresholds: a frame more than half a frame-duration late
-    // is dropped; more than half early waits (clamped, K6 review r2 item 2);
-    // inside the window it shows.
-    public func decide(ptsSeconds: Double, nowSeconds: Double, frameDuration: Double) -> FrameDecision {
-        let delta = ptsSeconds - nowSeconds
-        if delta < -frameDuration / 2 { return .drop }
-        if delta > frameDuration / 2 { return .wait(Swift.min(delta, maxWaitSeconds)) }
-        return .show
-    }
-}
-
-/// Optional pixel payload for display sinks. Pure value type; Linux tests
-/// leave it nil, the macOS shell's FrameSource wrapper attaches RGBA bytes.
-public struct PixelPayload: Sendable {
-    public let width: Int
-    public let height: Int
-    public let bytes: [UInt8] // RGBA, width*4 stride
-    public init(width: Int, height: Int, bytes: [UInt8]) {
-        self.width = width; self.height = height; self.bytes = bytes
-    }
-}
-
-public struct SourceFrame: Sendable {
-    public let ptsSeconds: Double
-    public let durationSeconds: Double
-    public let digest: String
+[product source removed 2026-12-25: 54 lines of product code; BLOCK 2536(a)]
 ```
 
 ## roles and state
@@ -197,50 +139,7 @@ run_recipe.inline_files added by the code owner: avsync-golden-tests target sour
 
 
 ```text id=rf0
-import Foundation
-import GorAVPlaybackCore
-
-func bitsDouble(_ v: Any?) -> Double { Double(bitPattern: UInt64(v as? String ?? "", radix: 16) ?? 0x7ff8000000000000) }
-
-/// Named tolerance constant: the goldens sit at +/-AVSYNC_TOLERANCE_MS around each half-frame threshold.
-let AVSYNC_TOLERANCE_MS: Double = 1
-
-func avsyncDecisionString(_ d: FrameDecision) -> String {
-    switch d { case .show: return "show"; case .drop: return "drop"; case .wait(let w): return "wait(\(w))" }
-}
-func avsyncExpectString(_ e: [String: Any]) -> String {
-    switch e["decision"] as? String ?? "" {
-    case "wait": return "wait(\(bitsDouble(e["waitBits"])))"
-    case let s: return s
-    }
-}
-
-/// flipMs: negative control. Shifts every `now` by flipMs; a shift of +/-AVSYNC_TOLERANCE_MS must flip boundary rows.
-func runAVSyncGoldens(path: String, flipMs: Double) -> (pass: Int, fail: Int) {
-    var pass = 0, fail = 0
-    guard let data = FileManager.default.contents(atPath: path),
-          let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-          let maxWait = (root["maxWaitSeconds"] as? NSNumber)?.doubleValue,
-          let tol = (root["toleranceMs"] as? NSNumber)?.doubleValue else { print("FAIL cannot load \(path)"); return (0, 1) }
-    if tol != AVSYNC_TOLERANCE_MS { print("FAIL toleranceMs \(tol) != AVSYNC_TOLERANCE_MS"); fail += 1 }
-    let decider = AVSyncDecider(maxWaitSeconds: maxWait)
-    func check(_ label: String, _ t: [String: Any]) {
-        let pts = bitsDouble(t["ptsBits"])
-        let now = bitsDouble(t["nowBits"]) + flipMs / 1000.0
-        let fd = bitsDouble(t["fdBits"])
-        let got = avsyncDecisionString(decider.decide(ptsSeconds: pts, nowSeconds: now, frameDuration: fd))
-        let want = avsyncExpectString(t["expect"] as! [String: Any])
-        if got == want { pass += 1 } else { fail += 1; print("FAIL \(label): pts=\(pts) now=\(now) fd=\(fd) want=\(want) got=\(got)") }
-    }
-    for (i, t) in (root["thresholdRows"] as? [[String: Any]] ?? []).enumerated() { check("threshold[\(i)] \(t["group"] ?? "") \(t["offsetMs"] ?? "")ms", t) }
-    for key in ["straddlingSequences", "dropBurstRecovery"] {
-        for s in root[key] as? [[String: Any]] ?? [] {
-            for (i, t) in (s["ticks"] as? [[String: Any]] ?? []).enumerated() { check("\(s["name"] ?? "?")[\(i)] \(t["note"] ?? "")", t) }
-        }
-    }
-    return (pass, fail)
-}
-
+[product source removed 2026-12-25: 39 lines of product code; BLOCK 2536(a)]
 ```
 
 ```text id=rf1

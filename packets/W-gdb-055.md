@@ -5,36 +5,7 @@ reviewer lab: gdb integrator (gorav lane)
 id: W-gdb-055
 
 ```packet-json
-{
- "packet_id": "W-gdb-055",
- "writer": "gdb",
- "code_owner": "in2tinct (owning lab, demux/seek/timing allocation)",
- "product_repo": "goreda/gorav",
- "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
- "scope": "product",
- "touched_files": [
-  {"path": "kits/n03-negstart-mismatch/seek_ref_v4.c", "excerpt_block": "source1"},
-  {"path": "kits/n03-negstart-mismatch/seek_ref_v4.c", "excerpt_block": "source2"},
-  {"path": "kits/n03-negstart-mismatch/gen_fixtures.sh", "excerpt_block": "source3"}
- ],
- "interface": {
-  "signatures": "seek_ref FILE info|naive|oracle|verify [target_ms...] (source1 header contract; source2 main/verify dispatch); verify exits 3 on any MISMATCH",
-  "types": "verify = seek pass on one context vs an INDEPENDENT fresh-open no-seek sequential reference, compared on the common ms timeline (stream ticks -> ms via stream timebase num/den)",
-  "ownership_lifetime": "fixture bytes are generated media only (no owner media), carried in the kit with the pinned sha256",
-  "caller": "gorav lane ingest gate (kits/n03-negstart-mismatch/check.py)",
-  "callee": "in2tinct seek-landing reference (W-0274/N03)"
- },
- "test": {
-  "command": "cd kits/n03-negstart-mismatch && python3 check.py --prefix /path/to/ffinstall  (or FFMPEG_PREFIX=...)",
-  "expected": "exit 0; stdout 'n03-negstart-mismatch rev3: 5/5 checks PASS' (carrier integrity, fixture sha256 pin, pinned 7.1 build contract present, AUXILIARY 8.0.1 log non-gating, STRICT 7.1: exact-version probe libavformat 61.7.x/libavcodec 61.19.x/libavutil 59.39.x then the lab's own STRICT command failing with the documented signature exit 3, audio MISMATCH -1023/-500/-5000, MATCH +500, video MATCH). Without --prefix the strict leg is NOT RUN and check.py exits 77.",
-  "fixture_block": "fixtures1"
- },
- "target": {
-  "branch": "ohal/gorav",
-  "paths": ["kits/n03-negstart-mismatch/"],
-  "return_form": "patch"
- }
-}
+[product source removed 2026-12-25: 30 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails)
@@ -87,74 +58,7 @@ cd kits/n03-negstart-mismatch && python3 check.py --prefix <7.1 install> exits 0
 ```
 ### kits/n03-negstart-mismatch/seek_ref_v4.c (carrier, lines 233-300: main + verify dispatch; exit 3 on MISMATCH)
 ```c id=source2
-int main(int argc, char **argv) {
-    if (argc < 3) { fprintf(stderr, "usage: seek_ref FILE info|naive|oracle|verify [target_ms...]\n"); return 2; }
-    const char *path = argv[1], *mode = argv[2];
-    int is_verify = !strcmp(mode, "verify");
-    if (strcmp(mode, "info") && strcmp(mode, "naive") && strcmp(mode, "oracle") && !is_verify) {
-        fprintf(stderr, "bad mode\n"); return 2;
-    }
-    if (strcmp(mode, "info") && argc < 4) { fprintf(stderr, "no target_ms given\n"); return 2; }
-
-    /* validate all targets before any I/O side effects */
-    int64_t targets[64]; int nt = 0;
-    for (int i = 3; i < argc && nt < 64; i++) {
-        char *end = NULL; errno = 0;
-        long long t = strtoll(argv[i], &end, 10);
-        if (errno || !end || *end) { fprintf(stderr, "invalid target_ms '%s'\n", argv[i]); return 2; }
-        targets[nt++] = t;
-    }
-
-    AVFormatContext *fmt = NULL;
-    if (avformat_open_input(&fmt, path, NULL, NULL) < 0) { fprintf(stderr, "open failed\n"); return 1; }
-    if (avformat_find_stream_info(fmt, NULL) < 0) { fprintf(stderr, "stream info failed\n"); return 1; }
-    if (!strcmp(mode, "info")) { print_stream_info(fmt); return 0; }
-
-    Stream v = {0}, a = {0};
-    int rv = open_stream(fmt, AVMEDIA_TYPE_VIDEO, &v);
-    int ra = open_stream(fmt, AVMEDIA_TYPE_AUDIO, &a);
-    if (rv < 0 || ra < 0) { fprintf(stderr, "stream open error\n"); return 1; }
-    if (rv == 1 && ra == 1) { fprintf(stderr, "no usable streams\n"); return 1; }
-    printf("opened: video=%s audio=%s\n", rv == 0 ? "yes" : "no", ra == 0 ? "yes" : "no");
-
-    int rc = 0, mismatches = 0;
-    for (int i = 0; i < nt; i++) {
-        int64_t t = targets[i];
-        printf("=== target %" PRId64 " ms (%s mode) ===\n", t, mode);
-        if (!is_verify) {
-            if (rv == 0 && run_pass(&v, t, !strcmp(mode, "naive"), 1, "video").err) rc = 1;
-            if (!strcmp(mode, "oracle") && ra == 0 && run_pass(&a, t, 0, 1, "audio").err) rc = 1;
-        } else {
-            /* seqref: per stream per target, a FRESH avformat_open_input with
-               a fresh decoder, read from the initial demux position, no seek
-               and no avformat_find_stream_info on the seqref context. */
-            static const struct { int type; const char *name; } chans[2] = {
-                { AVMEDIA_TYPE_VIDEO, "video" }, { AVMEDIA_TYPE_AUDIO, "audio" }
-            };
-            Stream *sv[2] = { &v, &a }; int have[2] = { rv == 0, ra == 0 };
-            for (int c = 0; c < 2; c++) {
-                if (!have[c]) continue;
-                PassRes s1 = run_pass(sv[c], t, 0, 1, c ? "audio/seek" : "video/seek");
-                AVFormatContext *f2 = NULL; Stream s2s = {0};
-                if (avformat_open_input(&f2, path, NULL, NULL) < 0 ||
-                    avformat_find_stream_info(f2, NULL) < 0 ||
-                    open_stream(f2, chans[c].type, &s2s) != 0) {
-                    fprintf(stderr, "seqref open failed\n"); rc = 1;
-                    if (f2) avformat_close_input(&f2);
-                    continue;
-                }
-                PassRes s2 = run_pass(&s2s, t, 0, 0, c ? "audio/seqref" : "video/seqref");
-                avcodec_free_context(&s2s.cc);
-                avformat_close_input(&f2);
-                if (s1.err || s2.err) rc = 1;
-                else { int m = same_sel(&s1, &s2); printf("[%s] seek-vs-seqref: %s\n", chans[c].name, m ? "MATCH" : "MISMATCH"); if (!m) mismatches++; }
-            }
-        }
-    }
-    if (rc) return 1;
-    if (mismatches) return 3;
-    return 0;
-}
+[product source removed 2026-12-25: 64 lines of product code; BLOCK 2536(a)]
 ```
 ### kits/n03-negstart-mismatch/gen_fixtures.sh (carrier, f_negstart.mkv generator section)
 ```sh id=source3

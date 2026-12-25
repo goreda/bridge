@@ -5,46 +5,7 @@ reviewer lab: unclaimed
 id: W-gdb-029
 
 ```packet-json
-{
- "packet_id": "W-gdb-029",
- "writer": "gdb",
- "code_owner": "gdb integrator (gorav lane)",
- "product_repo": "goreda/gorav",
- "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
- "touched_files": [
-  {
-   "path": "Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift",
-   "excerpt_block": "source1"
-  },
-  {
-   "path": "Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift",
-   "excerpt_block": "source1_1"
-  },
-  {
-   "path": "Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift",
-   "excerpt_block": "source1_2"
-  }
- ],
- "interface": {
-  "signatures": "read(clockNow: Double, durationSeconds: Double?) -> Double?; seekCommitted(anchor: Double?, clockNow: Double, wasPaused: Bool); offer(_ value: Double?, clockNow: Double, newGeneration: Bool) -> Double?",
-  "types": "PlayheadTracker { generation increments per seek }; TimePosGate(maxPerSecond: 4); EmbeddedSnapshot field set (excerpt in packet)",
-  "ownership_lifetime": "value snapshot; virtual clock; nil = honest absence",
-  "caller": "snapshot property kit",
-  "callee": "EmbeddedSnapshot field surface + PlayheadTracker/TimePosGate semantics (pinned below)"
- },
- "test": {
-  "command": "swift run snapshot-property-tests",
-  "expected": "exit 0; final line matches '^snapshot-property-tests: [1-9][0-9]* PASS, 0 FAIL$'; every invariant asserted per op step; a seeded counter regression is caught",
-  "fixture_block": "fixtures1"
- },
- "target": {
-  "branch": "ohal/gorav",
-  "paths": [
-   "kits/snapshot-property/"
-  ],
-  "return_form": "full-files"
- }
-}
+[product source removed 2026-12-25: 40 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails for the user)
@@ -111,29 +72,7 @@ public struct EmbeddedSnapshot: Sendable, Equatable {
 
 ### Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift (sha256 558ab8a4, lines 156-178 of 1537)
 ```swift id=source1_2
-    /// pump while open, the terminal PumpStats.shown once the pump ended.
-    public var presentedFrames: Int?
-    /// Real AudioUnit render callbacks (every buffer render, all silence
-    /// forms included). nil while no audio unit exists.
-    public var audioCallbacks: UInt64?
-    /// Intentional-pause silence frames rendered while quiesced (the real
-    /// pause contract's own counter, AudioUnitSink.pausedSilenceFrames).
-    public var audioIntentionalSilenceFrames: UInt64?
-    /// Real ring content frames delivered to the unit (underrun shortfall
-    /// excluded). nil while no audio unit exists.
-    public var audioNonSilenceFrames: UInt64?
-    /// Seeks committed this session. Pair with seekTrace and
-    /// audioLandingFirstSampleSeconds for the landing witnesses.
-    public var seekCommittedCount: UInt64 = 0
-    /// The pump reached its typed endOfStream terminal reason. Never
-    /// inferred from counters or playhead position.
-    public var eofReached = false
-    /// The pump's typed terminal reason (rawValue); nil while running.
-    public var pumpEndReason: String?
-    public init() {}
-}
-
-@MainActor
+[product source removed 2026-12-25: 22 lines of product code; BLOCK 2536(a)]
 ```
 
 ## roles and state

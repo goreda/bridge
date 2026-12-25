@@ -5,40 +5,7 @@ reviewer lab: unclaimed
 id: W-gdb-052
 
 ```packet-json
-{
- "packet_id": "W-gdb-052",
- "writer": "gdb",
- "code_owner": "gdb integrator (gorav lane)",
- "product_repo": "goreda/gorav",
- "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
- "scope": "product",
- "touched_files": [
-  {
-   "path": "Sources/GorAVFFmpegAdapter/MediaInventory.swift",
-   "excerpt_block": "source1"
-  }
- ],
- "interface": {
-  "signatures": "MediaInventory.Track { index, kind, codec, language?, title?, isDefault, isAttachedPicture, durationSeconds? } (pinned excerpt); additive music-session classification + artwork PRESENCE identity (track index + declared codec) from isAttachedPicture; NO artwork byte read API is introduced at this pin",
-  "types": "TrackKind { video, audio, subtitle, data, other }; music-session = audio present AND NO non-attached-picture video track (an attached-picture artwork track does not disqualify music mode); artwork bytes are NOT part of the pinned inventory ABI (Track carries identity only) and byte extraction is OUT OF SCOPE at this pin (no pinned read API exists to pin it against)",
-  "ownership_lifetime": "inventory values immutable; no byte copies in scope (identity only); no retained demux references",
-  "caller": "session/inventory surface (GorAVEmbeddedSession metadata path)",
-  "callee": "the lab music-mode module behind the pinned inventory surface"
- },
- "test": {
-  "command": "python3 kits/b10-music-pin/check.py kits/b10-music-pin/fixtures.json",
-  "expected": "exit 0; stdout 'b10-music-pin: 3/3 rows PASS'; artwork presence reported as track identity (index + codec) only; absence stays nil",
-  "fixture_block": "fixtures1"
- },
- "target": {
-  "branch": "ohal/gorav",
-  "paths": [
-   "Sources/GorAVFFmpegAdapter/",
-   "kits/b10-music-pin/"
-  ],
-  "return_form": "patch"
- }
-}
+[product source removed 2026-12-25: 34 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails for the user)
@@ -64,41 +31,7 @@ python3 kits/b10-music-pin/check.py kits/b10-music-pin/fixtures.json exits 0; th
 ## pinned excerpts (gorav-src @ 2112af0d60df16c5473173b664903f76ce54173e)
 ### Sources/GorAVFFmpegAdapter/MediaInventory.swift (sha256 bbc46476, lines 11-45 of 210)
 ```swift id=source1
-public struct MediaInventory: Equatable, Sendable {
-
-    public enum TrackKind: String, Equatable, Sendable { case video, audio, subtitle, data, other }
-
-    public struct Track: Equatable, Sendable {
-        public let index: Int
-        public let kind: TrackKind
-        public let codec: String
-        public let language: String?
-        public let title: String?
-        public let isDefault: Bool
-        public let isAttachedPicture: Bool
-        /// Container-reported duration, nil when the stream reports none.
-        public let durationSeconds: Double?
-
-        public init(index: Int, kind: TrackKind, codec: String, language: String?, title: String?, isDefault: Bool, isAttachedPicture: Bool, durationSeconds: Double?) {
-            self.index = index
-            self.kind = kind
-            self.codec = codec
-            self.language = language
-            self.title = title
-            self.isDefault = isDefault
-            self.isAttachedPicture = isAttachedPicture
-            self.durationSeconds = durationSeconds
-        }
-    }
-
-    public struct Chapter: Equatable, Sendable {
-        public let index: Int
-        public let title: String?
-        public let startSeconds: Double
-        public let endSeconds: Double
-
-        public init(index: Int, title: String?, startSeconds: Double, endSeconds: Double) {
-            self.index = index
+[product source removed 2026-12-25: 30 lines of product code; BLOCK 2536(a)]
 ```
 
 

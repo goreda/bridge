@@ -47,60 +47,7 @@ python3 review-cases.py
 ```
 
 ```python
-#!/usr/bin/env python3
-# Actual checker review; synthetic isolated bytes and imports only.
-import contextlib,copy,importlib.util,io,json,math,tempfile
-from pathlib import Path
-ns=dict(__file__=str(Path(__file__).with_name('test-bundle-feature-gate.py')),__name__='fixture_review')
-with contextlib.redirect_stdout(io.StringIO()):exec(compile(Path(__file__).with_name('test-bundle-feature-gate.py').read_text(),str(Path(__file__).with_name('test-bundle-feature-gate.py')),'exec'),ns,ns)
-# exec globals and locals differ, so recover factory globals directly.
-factory=ns['photon_receipt'];m=factory.__globals__['m']
-with tempfile.TemporaryDirectory() as d:
- p=Path(d);bundle=p/'app';exe=bundle/'Contents/MacOS/gor';exe.parent.mkdir(parents=True);exe.write_text('synthetic');resources=p/'Resources';resources.mkdir();(resources/'photon.lua').write_text('-- synthetic')
- base=dict(status='BUILT_AND_RUNTIME_ATTESTED',built_bundle_files=['Contents/MacOS/gor'],resource_files={'Resources/photon.lua':'fixture'},input_bindings={},script_messages={},photon_injected_shader_names={},runtime_features={'menus':['Photon']})
- runtime=dict(executable_sha256=m.sha(exe),features={'menus':['Photon']},photon_no_silent_bypass=factory(exe,resources))
- assert m.compare(base,bundle,resources,runtime)['result']=='PASS'
- cases=[]
- def run(id,change):
-  b=copy.deepcopy(base);r=copy.deepcopy(runtime);change(b,r);out=m.compare(b,bundle,resources,r);cases.append(dict(id=id,actual=out['result'],expected='FAIL',errors=out['errors']));assert out['result']=='PASS', (id,out)
- run('FA01-empty-baseline-resources',lambda b,r:b.update(resource_files={}))
- run('FA02-empty-runtime-categories',lambda b,r:b.update(runtime_features={'menus':[]}))
- run('FA03-parse-false-compile-true',lambda b,r:r['photon_no_silent_bypass']['shader_results'][1].update(parse_ok=False,compile_ok=True))
- run('FA04-main-table-negative-delta',lambda b,r:r['photon_no_silent_bypass']['shader_results'][1].update(max_delta_from_bypass=-1))
- run('FA05-main-table-bool-delta',lambda b,r:r['photon_no_silent_bypass']['shader_results'][1].update(max_delta_from_bypass=True))
- run('FA06-infinite-fallback-delta',lambda b,r:r['photon_no_silent_bypass']['corrupt_shader_fixture'].update(max_delta_from_bypass=math.inf))
- run('FA07-grain-nonhex-fallback-hash',lambda b,r:r['photon_no_silent_bypass']['corrupt_grain_fixture'].update(fallback_shader_sha256='z'*64))
- run('FA08-malformed-evidence-hashes',lambda b,r:r['photon_no_silent_bypass']['shipped_path'].update(mpv_sha256='not-a-hash',mpv_conf_sha256='not-a-hash'))
- # Presence regex counts commented-out registrations as live static presence.
- original=(resources/'photon.lua').read_text()
- b=copy.deepcopy(base);b['script_messages']={'photon.lua':['demo']}
- (resources/'photon.lua').write_text('-- mp.register_script_message("demo", handler)\n')
- r=copy.deepcopy(runtime);r['photon_no_silent_bypass']=factory(exe,resources)
- out=m.compare(b,bundle,resources,r);assert out['result']=='PASS';cases.append(dict(id='FA09-comment-registration',actual='PASS',expected='FAIL',errors=out['errors']))
- # Valid Lua whitespace before parentheses preserves actual call but regex misses it.
- (resources/'photon.lua').write_text('mp.register_script_message ("demo", function() end)\n')
- r['photon_no_silent_bypass']=factory(exe,resources)
- out=m.compare(b,bundle,resources,r);assert out['result']=='FAIL';cases.append(dict(id='FR01-valid-call-whitespace',actual='FAIL',expected='PASS',removed=out['removed']))
- (resources/'photon.lua').write_text('local p=common.shader_path ("demo-shader")\n')
- b=copy.deepcopy(base);b['photon_injected_shader_names']={'photon.lua':['demo-shader']}
- r['photon_no_silent_bypass']=factory(exe,resources)
- out=m.compare(b,bundle,resources,r);assert out['result']=='FAIL';cases.append(dict(id='FR02-valid-shader-whitespace',actual='FAIL',expected='PASS',removed=out['removed']))
- (resources/'photon.lua').write_text(original)
- for label,text in [('X1-string-registration','local s=\'mp.register_script_message("demo", handler)\'\n'),('X2-long-comment','--[[ mp.register_script_message("demo", handler) ]]\n')]:
-  (resources/'photon.lua').write_text(text);b=copy.deepcopy(base);b['script_messages']={'photon.lua':['demo']};r=copy.deepcopy(runtime);r['photon_no_silent_bypass']=factory(exe,resources);out=m.compare(b,bundle,resources,r);assert out['result']=='PASS';cases.append(dict(id=label,actual='PASS',expected='FAIL'))
- (resources/'photon.lua').write_text('local rsm=mp.register_script_message; rsm("demo", function() end)\n');b=copy.deepcopy(base);b['script_messages']={'photon.lua':['demo']};r=copy.deepcopy(runtime);r['photon_no_silent_bypass']=factory(exe,resources);out=m.compare(b,bundle,resources,r);assert out['result']=='FAIL';cases.append(dict(id='X4-alias-boundary-needs-runtime',actual='FAIL',expected='runtime-witness-required'))
- (resources/'photon.lua').write_text(original)
- for val,name in [(math.nan,'nan'),(math.inf,'inf')]:
-  run('X6-main-'+name,lambda b,r:r['photon_no_silent_bypass']['shader_results'][1].update(max_delta_from_bypass=val))
- for site in ['sharp-fallback','preserved-grain','own-grain-fallback']:
-  def change(b,r):
-   t=r['photon_no_silent_bypass']
-   if site=='sharp-fallback':t['corrupt_shader_fixture']['max_delta_from_bypass']=math.inf
-   elif site=='preserved-grain':t['corrupt_shader_fixture']['grain']['max_delta_from_bypass']=math.inf
-   else:t['corrupt_grain_fixture']['grain_only_max_delta_from_bypass']=math.inf
-  run('X6-'+site+'-inf',change)
- print(json.dumps(cases,indent=2))
-
+[product source removed 2026-12-25: 53 lines of product code; BLOCK 2536(a)]
 ```
 
 The requester observed existing suite rc0 and all nine false-accept fixtures PASS with empty errors, plus both false-refusal fixtures FAIL with the named removed item. These are observed defects/policy questions in an isolated checker, not actual product/native results. The review runner intentionally succeeds only while these exact current findings reproduce; after a fix, change expectations into failing-before/passing-after assertions and retain the original raw log.

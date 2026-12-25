@@ -14,90 +14,7 @@ Informational measurement by the writer, ffprobe from ffmpeg 4.4.2: plain png/jp
 Not in scope: any change to effectiveDurationSeconds or the image-duration rule, still-image or sequence detection, frame counting, UI, playlist/autoload. Excerpts are verbatim lines from the pinned product sha; the first comment line of each block is a label added by the packet writer and is not part of the excerpt hash. Fixture blocks are new text proposed by this packet.
 
 ```packet-json
-{
-  "packet": "W-gdb-d61",
-  "code_owner": "gdb gorav integrator (decoder lane), owner of Sources/GorAVPlaybackCore and Sources/GorAVFFmpegAdapter on gorav/engine",
-  "scope": "implementation",
-  "product_repo": "goreda/gorav",
-  "product_branch": "engine",
-  "product_sha": "5b448b89394709decd046d5bea214ac19c05f11f",
-  "touched_files": [
-    {
-      "path": "Sources/GorAVFFmpegAdapter/MediaInventory.swift",
-      "excerpt_block": "ex_inventory_fields_init",
-      "lines": "62-78"
-    },
-    {
-      "path": "Sources/GorAVFFmpegAdapter/MediaInventory.swift",
-      "excerpt_block": "ex_effective_duration_unchanged",
-      "lines": "79-90"
-    },
-    {
-      "path": "Sources/GorAVFFmpegAdapter/MediaInventory.swift",
-      "excerpt_block": "ex_extract_tail",
-      "lines": "187-190"
-    },
-    {
-      "path": "Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift",
-      "excerpt_block": "ex_format_name_precedent",
-      "lines": "840-840"
-    },
-    {
-      "path": "Sources/media-inventory-tests/main.swift",
-      "excerpt_block": "ex_existing_image_tests",
-      "lines": "43-58"
-    },
-    {
-      "path": "Sources/media-inventory-tests/main.swift",
-      "excerpt_block": "ex_test_tail",
-      "lines": "76-79"
-    }
-  ],
-  "excerpt_sha256_8": {
-    "ex_inventory_fields_init": "6e24beb1",
-    "ex_effective_duration_unchanged": "b0feffd4",
-    "ex_extract_tail": "ea51824a",
-    "ex_format_name_precedent": "15571fec",
-    "ex_existing_image_tests": "99661792",
-    "ex_test_tail": "41d0efad"
-  },
-  "interface": {
-    "signatures": "MediaInventory.init(tracks:chapters:metadata:durationSeconds:durationProvenance:containerFormat: String? = nil) with the new defaulted last parameter (existing 5-argument call sites compile unchanged); public let containerFormat: String?. extract(fromOpenedContext:) passes the demuxer name when fc.pointee.iformat is non-nil. effectiveDurationSeconds is untouched.",
-    "types": "MediaInventory stays Equatable and Sendable; containerFormat is an immutable String? holding a demuxer name such as png_pipe, avi or matroska,webm.",
-    "ownership_lifetime": "Value copied from the opened context on the format owner queue inside extract; no pointer escapes; survives context teardown. No I/O, seek or probe is added.",
-    "caller": "MediaInventory.load and the active decoder snapshot path (extract).",
-    "callee": "String(cString: fc.pointee.iformat.pointee.name) in extract; the MediaInventory memberwise init."
-  },
-  "test": {
-    "command": "swift run media-inventory-tests",
-    "expected": "Exit 0. PASS I1..I6 unchanged, PASS C1 through C5, four R lines for the two repo fixtures (containerFormat captured for e1-h264-aac-10s.mp4 containing 'mov' and active-inventory-chapters.mkv containing 'matroska'; effective duration provenance .container for both), ends with 'media-inventory-tests: all pass'. Still-image rows are not asserted: the pinned provider build has no image2/mjpeg demuxer (env-typed note, not a forced pass).",
-    "fixture_block": "fx_format_capture_tests",
-    "note": "Run by the integrator on Linux with the pinned provider; a lab without the repo returns the patch and states \"unrun\"."
-  },
-  "target": {
-    "branch": "lane/gdb-196p-decoder (integrator creates it from product_sha; never ohal/gorav main or PR 3)",
-    "paths": [
-      "Sources/GorAVFFmpegAdapter/MediaInventory.swift",
-      "Sources/media-inventory-tests/main.swift",
-      "fixtures/still-png.png",
-      "fixtures/still-jpg.jpg",
-      "fixtures/short-png-seq.mkv"
-    ],
-    "return_form": "patch"
-  },
-  "run_recipe": {
-    "inline_files": [
-      {
-        "path": "Sources/media-inventory-tests/main.swift",
-        "block": "merged_main"
-      },
-      {
-        "path": "Sources/GorAVFFmpegAdapter/MediaInventory.swift",
-        "block": "fx_containerformat_patch"
-      }
-    ]
-  }
-}
+[product source removed 2026-12-25: 84 lines of product code; BLOCK 2536(a)]
 ```
 
 ## Excerpt ex_inventory_fields_init
@@ -193,31 +110,7 @@ exit(failures == 0 ? 0 : 1)
 ## Fixture fx_format_capture_tests
 
 ```swift id=fx_format_capture_tests
-// Append to Sources/media-inventory-tests/main.swift before the final print/exit lines.
-// Capture-only: containerFormat is informational and must NOT change any duration behavior.
-let baseTrack = MediaInventory.Track(index: 0, kind: .video, codec: "png", language: nil, title: nil, isDefault: true, isAttachedPicture: false, durationSeconds: nil)
-let withFmt = MediaInventory(tracks: [baseTrack], chapters: [], metadata: [:], durationSeconds: nil, durationProvenance: .unknown, containerFormat: "png_pipe")
-let noFmt = MediaInventory(tracks: [baseTrack], chapters: [], metadata: [:], durationSeconds: nil, durationProvenance: .unknown)
-check("C1 five-argument init still compiles and defaults containerFormat to nil", noFmt.containerFormat == nil)
-check("C2 containerFormat is stored verbatim", withFmt.containerFormat == "png_pipe")
-check("C3 equality includes containerFormat", withFmt != noFmt && withFmt == MediaInventory(tracks: [baseTrack], chapters: [], metadata: [:], durationSeconds: nil, durationProvenance: .unknown, containerFormat: "png_pipe"))
-let ew = withFmt.effectiveDurationSeconds(), en = noFmt.effectiveDurationSeconds()
-check("C4 effective duration is identical with and without containerFormat (no behavior change)", ew.seconds == en.seconds && ew.provenance == en.provenance && ew.seconds == nil && ew.provenance == .unknown)
-let picWith = MediaInventory(tracks: [MediaInventory.Track(index: 0, kind: .video, codec: "mjpeg", language: nil, title: nil, isDefault: true, isAttachedPicture: true, durationSeconds: nil)], chapters: [], metadata: [:], durationSeconds: nil, durationProvenance: .unknown, containerFormat: "mp3")
-check("C5 attached-picture rule unchanged when a format is recorded", picWith.effectiveDurationSeconds().provenance == .imageDurationRule && picWith.effectiveDurationSeconds().seconds == MediaInventory.defaultImageDurationSeconds)
-
-// R-series: the real opened context records a demuxer name (informational; the value is printed, not interpreted).
-for (name, mustContain) in [("still-png.png", ""), ("still-jpg.jpg", ""), ("short-png-seq.mkv", "matroska")] {
-    do {
-        let real = try MediaInventory.load(path: root + "/fixtures/" + name, pinnedRoots: pins)
-        let f = real.containerFormat ?? ""
-        check("R \(name) containerFormat captured from the real demuxer", !f.isEmpty && f.contains(mustContain), "format=\(f)")
-        let e = real.effectiveDurationSeconds()
-        check("R \(name) effective duration identical to the pre-change rule", real.tracks.count == 1 && (name == "short-png-seq.mkv" ? e.provenance == .container : (e.seconds == nil && e.provenance == .unknown)), "dur=\(String(describing: real.durationSeconds)) \(e)")
-    } catch {
-        check("R \(name) load", false, "\(error)")
-    }
-}
+[product source removed 2026-12-25: 24 lines of product code; BLOCK 2536(a)]
 ```
 
 ## Fixture fx_fixtures_shell

@@ -5,80 +5,7 @@ reviewer lab: unclaimed
 id: W-gdb-012
 
 ```packet-json
-{
-  "packet_id": "W-gdb-012",
-  "writer": "gdb",
-  "code_owner": "gdb integrator (gorav lane)",
-  "product_repo": "goreda/gorav",
-  "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
-  "touched_files": [
-    {
-      "path": "Sources/GorAVPlaybackCore/TapCropDetector.swift",
-      "excerpt_block": "source1"
-    },
-    {
-      "path": "Sources/GorAVPlaybackCore/CropStage.swift",
-      "excerpt_block": "source2"
-    }
-  ],
-  "interface": {
-    "signatures": "TapCropDetector.detect(_ p: LumaPlane, config: BorderScanConfig) -> CropSuggestion?; CropController.autoApply(frame: NativeFrame) -> AutoVerdict",
-    "types": "BorderScanConfig defaults barMaxLuma 16 / barMaxPeak 48 / minBarPx 2 / maxBarFraction 0.45 / minRemainFraction 0.20 / sampleStride 8; AutoVerdict { applied(CropGeometry), noSuggestion, rejected(CropStageError), refusedStaleSession }; minimumEdgePx = 1; single-pass apply at confidence >= autoThreshold",
-    "ownership_lifetime": "LumaPlane borrows frame bytes for the call; CropGeometry value out",
-    "caller": "CropController.autoApply(frame:)",
-    "callee": "TapCropDetector.detect(_:config:) -> CropSuggestion? + CropStage.resolve"
-  },
-  "test": {
-    "command": "swift run crop-tests",
-    "expected": "exit 0; final line 'crop-tests: N PASS, 0 FAIL' with N >= 18; atlas rows replay green; one mutated expected rect fails with its row id",
-    "fixture_block": "fixtures1"
-  },
-  "target": {
-    "branch": "ohal/gorav",
-    "paths": [
-      "kits/crop-atlas/",
-      "Sources/crop-tests/main.swift"
-    ],
-    "return_form": "patch"
-  },
-  "run_recipe": {
-    "inline_files": [
-      {
-        "path": "Sources/crop-tests/main.swift",
-        "block": "rf1"
-      }
-    ]
-  },
-  "run_proof": {
-    "version": 1,
-    "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
-    "command": "swift run crop-tests",
-    "system": "Linux",
-    "clean_checkout": true,
-    "ran_at": "2026-11-15T22:17:43.770351+00:00",
-    "kind": "module",
-    "expected_exit": 0,
-    "exit_code": 0,
-    "expected_log_contains": "crop-tests: 35 PASS, 0 FAIL",
-    "inline_files": [
-      {
-        "path": "Sources/crop-tests/main.swift",
-        "block": "rf1",
-        "sha256": "d674aedd33dd5e64d7eb5b793de7802e3ac3a1f2609ea113ee20e598ad5f78b2"
-      }
-    ],
-    "log_block": "actual_run_log",
-    "log_sha256": "2aa16f53d5d339266c2139b3a14797f5535298e5141f6ae1a9656ca2fa97f72f",
-    "last_5_lines": [
-      "[58/61] Wrapping AST for crop-tests for debugging",
-      "[59/61] Write Objects.LinkFileList",
-      "[60/61] Linking crop-tests",
-      "Build complete! (6.45s)",
-      "crop-tests: 35 PASS, 0 FAIL"
-    ],
-    "receipt_sha256": "8f266f33341d9dbf9edc227bb52d1cd0581728744c1b78e9eddeb4d41689b396"
-  }
-}
+[product source removed 2026-12-25: 74 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails for the user)
@@ -110,47 +37,7 @@ the atlas replays green against the pinned detector; one mutated expected rect f
 ## pinned excerpts (gorav-src @ 2112af0d60df16c5473173b664903f76ce54173e)
 ### Sources/GorAVPlaybackCore/TapCropDetector.swift (sha256 648d03d4, lines 80-120 of 235)
 ```swift id=source1
-        return (n > 0 ? sum / n : 0, peak)
-    }
-
-    /// Detect letterbox/pillarbox bars. nil = no crop suggestion (no bars,
-    /// dark frame, or a degenerate/over-aggressive result). Deterministic:
-    /// same plane and config always give the same answer.
-    public static func detect(_ p: LumaPlane, config: BorderScanConfig = BorderScanConfig())
-        -> CropSuggestion? {
-        guard config.isValid else { return nil }
-        let step = config.sampleStride
-        func isBarRow(_ y: Int) -> Bool {
-            let s = scan(p, horizontal: true, index: y, step: step)
-            return s.mean <= config.barMaxLuma && s.peak <= config.barMaxPeak
-        }
-        func isBarColumn(_ x: Int) -> Bool {
-            let s = scan(p, horizontal: false, index: x, step: step)
-            return s.mean <= config.barMaxLuma && s.peak <= config.barMaxPeak
-        }
-        var top = 0
-        while top < p.height, isBarRow(top) { top += 1 }
-        var bottom = 0
-        while bottom < p.height - top, isBarRow(p.height - 1 - bottom) { bottom += 1 }
-        var left = 0
-        while left < p.width, isBarColumn(left) { left += 1 }
-        var right = 0
-        while right < p.width - left, isBarColumn(p.width - 1 - right) { right += 1 }
-        if top < config.minBarPx { top = 0 }
-        if bottom < config.minBarPx { bottom = 0 }
-        if left < config.minBarPx { left = 0 }
-        if right < config.minBarPx { right = 0 }
-        guard top + bottom + left + right > 0 else { return nil }
-        // Fraction guards: refuse to read a dark scene as bars, and refuse
-        // to leave a degenerate sliver.
-        if Double(top + bottom) > config.maxBarFraction * Double(p.height) { return nil }
-        if Double(left + right) > config.maxBarFraction * Double(p.width) { return nil }
-        let innerW = p.width - left - right, innerH = p.height - top - bottom
-        guard innerW >= 1, innerH >= 1 else { return nil }
-        if Double(innerW) < config.minRemainFraction * Double(p.width) { return nil }
-        if Double(innerH) < config.minRemainFraction * Double(p.height) { return nil }
-        // Dark-frame guard: an inner region that is itself bar-dark is a dark
-        // frame, not a crop.
+[product source removed 2026-12-25: 40 lines of product code; BLOCK 2536(a)]
 ```
 
 ### Sources/GorAVPlaybackCore/CropStage.swift (sha256 f42207d0, lines 1-129 of 129)

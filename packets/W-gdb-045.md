@@ -5,40 +5,7 @@ reviewer lab: unclaimed
 id: W-gdb-045
 
 ```packet-json
-{
- "packet_id": "W-gdb-045",
- "writer": "gdb",
- "code_owner": "gdb integrator (gorav lane)",
- "product_repo": "goreda/gorav",
- "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
- "scope": "product",
- "touched_files": [
-  {
-   "path": "Sources/GorAVPlaybackCore/TapCropDetector.swift",
-   "excerpt_block": "source1"
-  }
- ],
- "interface": {
-  "signatures": "LumaPlane init?(bytes:width:height:strideBytes:); BorderScanConfig { barMaxLuma, barMaxPeak, minBarPx, maxBarFraction, minRemainFraction, sampleStride } + isValid; scan semantics (mean, peak) per pinned excerpt",
-  "types": "luma values Int 0...255; bar/remainder fractions Double; typed config refusal via isValid",
-  "ownership_lifetime": "plane bytes borrowed for the scan; detector returns value-type results; no retained plane references",
-  "caller": "CropStage (the crop consumer) via TapCropDetector",
-  "callee": "the lab detector behind the pinned surface"
- },
- "test": {
-  "command": "python3 kits/n10-crop-pin/check.py kits/n10-crop-pin/fixtures.json",
-  "expected": "exit 0; stdout 'n10-crop-pin: 3/3 planes PASS'; content-above-threshold and over-fraction rows are no-crop; negative control fails on mutation",
-  "fixture_block": "fixtures1"
- },
- "target": {
-  "branch": "ohal/gorav",
-  "paths": [
-   "Sources/GorAVPlaybackCore/",
-   "kits/n10-crop-pin/"
-  ],
-  "return_form": "patch"
- }
-}
+[product source removed 2026-12-25: 34 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails for the user)
@@ -64,48 +31,7 @@ python3 kits/n10-crop-pin/check.py kits/n10-crop-pin/fixtures.json exits 0; the 
 ## pinned excerpts (gorav-src @ 2112af0d60df16c5473173b664903f76ce54173e)
 ### Sources/GorAVPlaybackCore/TapCropDetector.swift (sha256 648d03d4, lines 14-55 of 235)
 ```swift id=source1
-public struct LumaPlane: Equatable, Sendable {
-    public let bytes: [UInt8]
-    public let width: Int
-    public let height: Int
-    public let strideBytes: Int
-    public init?(bytes: [UInt8], width: Int, height: Int, strideBytes: Int) {
-        guard width > 0, height > 0, strideBytes >= width else { return nil }
-        let (lastRow, overflow) = strideBytes.multipliedReportingOverflow(by: height - 1)
-        let (needed, overflow2) = lastRow.addingReportingOverflow(width)
-        guard !overflow, !overflow2, bytes.count >= needed else { return nil }
-        self.bytes = bytes; self.width = width; self.height = height
-        self.strideBytes = strideBytes
-    }
-}
-
-public struct BorderScanConfig: Equatable, Sendable {
-    /// Inclusive mean-luma ceiling for a row/column to count as a black bar.
-    public var barMaxLuma: Int = 16
-    /// No sampled pixel inside a bar row/column may exceed this (letterbox
-    /// bars with noise/logo residue stay bars; bright content does not).
-    public var barMaxPeak: Int = 48
-    /// Bars thinner than this are ignored (1px edge noise is not a bar).
-    public var minBarPx: Int = 2
-    /// Per-dimension cap: bar share beyond this means dark content, not bars.
-    public var maxBarFraction: Double = 0.45
-    /// The remaining inner region must keep at least this share per dimension.
-    public var minRemainFraction: Double = 0.20
-    /// Pixel sampling step inside one row/column scan. >= 1.
-    public var sampleStride: Int = 8
-    public init(barMaxLuma: Int = 16, barMaxPeak: Int = 48, minBarPx: Int = 2,
-                maxBarFraction: Double = 0.45, minRemainFraction: Double = 0.20,
-                sampleStride: Int = 8) {
-        self.barMaxLuma = barMaxLuma; self.barMaxPeak = barMaxPeak
-        self.minBarPx = minBarPx; self.maxBarFraction = maxBarFraction
-        self.minRemainFraction = minRemainFraction; self.sampleStride = sampleStride
-    }
-    public var isValid: Bool {
-        (0...255).contains(barMaxLuma) && (0...255).contains(barMaxPeak)
-            && barMaxLuma <= barMaxPeak && minBarPx >= 1 && sampleStride >= 1
-            && maxBarFraction.isFinite && maxBarFraction > 0 && maxBarFraction < 0.5
-            && minRemainFraction.isFinite && minRemainFraction > 0 && minRemainFraction <= 1
-    }
+[product source removed 2026-12-25: 41 lines of product code; BLOCK 2536(a)]
 ```
 
 

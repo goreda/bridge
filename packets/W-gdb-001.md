@@ -5,44 +5,7 @@ reviewer lab: unclaimed
 id: W-gdb-001
 
 ```packet-json
-{
- "packet_id": "W-gdb-001",
- "writer": "gdb",
- "code_owner": "gdb integrator (gorav lane)",
- "product_repo": "goreda/gorav",
- "product_sha": "2112af0d60df16c5473173b664903f76ce54173e",
- "touched_files": [
-  {
-   "path": "Sources/b-gate-tests/main.swift",
-   "excerpt_block": "source1"
-  },
-  {
-   "path": "Sources/GorAVSeekComposition/SeekComposition.swift",
-   "excerpt_block": "source2"
-  }
- ],
- "interface": {
-  "signatures": "check.py bounds.json -> exit 0; row keys {name,value,unit,kind,citation,confidence}; harness B1/B2 waitFor bounds read named constants sourced from kits/bounds-table/bounds.json, never inline uncited literals",
-  "types": "bounds row schema (fixture block); b-gate bounds entries PROPOSED vs GROUNDED; scope product",
-  "ownership_lifetime": "bounds.json + check.py owned by kits/bounds-table; the harness consumes the table read-only",
-  "caller": "b-gate harness (Sources/b-gate-tests/main.swift bounds block: B1 resume waitFor, B2 audio-landing waitFor)",
-  "callee": "kits/bounds-table/bounds.json cited table + kits/bounds-table/check.py row verifier"
- },
- "scope": "product",
- "test": {
-  "command": "python3 kits/bounds-table/check.py kits/bounds-table/bounds.json",
-  "expected": "exit 0; stdout 'bounds-check: 2/2 rows cited, 0 uncited PASS'; a row missing value+unit+public citation prints its name and exits 1 (negative control in fixture); the swapped harness stays swiftc -parse clean",
-  "fixture_block": "fixtures1"
- },
- "target": {
-  "branch": "ohal/gorav",
-  "paths": [
-   "kits/bounds-table/",
-   "Sources/b-gate-tests/main.swift"
-  ],
-  "return_form": "full-files"
- }
-}
+[product source removed 2026-12-25: 38 lines of product code; BLOCK 2536(a)]
 ```
 
 ## problem (what fails for the user)
@@ -105,60 +68,7 @@ python3 kits/bounds-table/check.py kits/bounds-table/bounds.json exits 0 with bo
 
 ### Sources/GorAVSeekComposition/SeekComposition.swift (sha256 6c43336c, lines 232-285 of 312)
 ```swift id=source2
-    public static func coordinateSeekAudio(
-        audioBinding: AudioSourceBinding,
-        audioCorrelation: UInt64?,
-        videoSeek: () async -> Bool,                     // true = committed (pump in seek-landing)
-        firstFrameAnchor: () async -> MediaWallAnchor?,  // RULES.md:69 gate: first PRESENTED frame's anchor, nil on timeout
-        decoder: FFmpegSoftwareAudioDecoder,
-        session: SessionID,
-        sink: any AudioSinkControlling,
-        target: RationalTime,
-        targetSeconds: Double,
-        correlation: UInt64,
-        /// PARKED seek (video paused): frame0 cannot present before resume
-        /// and the render path is quiesced, so the RULES.md:69 render-order
-        /// gate is vacuous until resume. Blocking on it stalls the seek for
-        /// the full gate window and then MUTES audio
-        /// (firstFrameTimeoutMuted) for a seek that is legal while paused.
-        /// When true the gate is skipped and the producer is rearmed with a
-        /// nil shared anchor (the same supported shape as the
-        /// video-refused-resumed path); the pump's landing discipline
-        /// re-arms the presentation anchor at the first accepted present
-        /// after resume, and the resume path's first-frame watch delivers
-        /// acceptFirstFrame there.
-        parkedVideo: Bool = false,
-        stopAndJoinProducer: () async -> Void,
-        resumeProducer: (AudioSourceBinding, UInt64?, MediaWallAnchor?, UInt64) -> Bool,
-        closeAudio: () async -> Void,
-        onAudioRingReset: (() -> Void)? = nil,
-        onAudioSeekDone: ((AudioSeekResult) -> Void)? = nil
-    ) async -> SeekAudioOutcome {
-        let originalFence = sink.currentFenceGeneration
-        await stopAndJoinProducer()
-        guard await videoSeek() else {
-            // Video refused PRE-mutation: resume with ring INTACT - truly
-            // nothing mutated (provider cursors AND sink state).
-            guard resumeProducer(audioBinding, audioCorrelation, nil, originalFence) else {
-                await closeAudio()
-                return .resumeRefusedMuted
-            }
-            return .videoRefusedResumed
-        }
-        // A committed seek must present frame0 before any audio mutation
-        // (skipped parked: the gate is vacuous while the render path is
-        // quiesced - see parkedVideo above).
-        let anchor: MediaWallAnchor?
-        if parkedVideo {
-            anchor = nil
-        } else {
-            guard let a = await firstFrameAnchor() else {
-                await closeAudio()
-                return .firstFrameTimeoutMuted
-            }
-            anchor = a
-        }
-        // Video COMMITTED and frame0 accepted: reset the quiesced ring.
+[product source removed 2026-12-25: 54 lines of product code; BLOCK 2536(a)]
 ```
 
 ## roles and state
