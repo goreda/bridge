@@ -122,7 +122,10 @@ def main(argv):
             except ValueError:
                 specs.append(str(f))
     if not specs:
+        # 2026-12-25 (main): this branch printed NO_SPEC and no OK line at all, so a clean run and an empty scope
+        # were told apart only by reading the wording. Both lines print now, and the pass line carries the count.
         print('SPEC_ABSOLUTES_NO_SPEC nothing to read')
+        print('SPEC_ABSOLUTES_OK specs=0 fail=0 (no spec file in scope)')
         return 0
     fail = 0
     for p in specs:

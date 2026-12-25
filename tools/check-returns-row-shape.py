@@ -20,6 +20,9 @@ import sys
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 
 
+SEPARATOR = __import__("re").compile(r"^\|[\s\-:|]+\|$")
+
+
 def cells(line):
     return len(line.split("|")) - 2
 
@@ -70,14 +73,24 @@ def main(argv):
             if not path.is_file():
                 continue
             head = header_cells(path)
-            for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            # The header is the first line that starts with a pipe, which is not line 1 in these files: both carry
+            # prose above the table. `n == 1` skipped nothing and the header was counted as a row examined
+            # (2026-12-25). The header line and the separator are skipped by shape, not by position.
+            lines = path.read_text(encoding="utf-8").splitlines()
+            head_line = next((l for l in lines if l.startswith("|")), None)
+            for n, line in enumerate(lines, 1):
                 if not line.startswith("|"):
                     continue
-                if n == 1 or cells(line) == head:
+                if line == head_line or SEPARATOR.match(line.strip()):
+                    continue
+                # 2026-12-25 (main): `checked` used to move only on a failure, so --all printed rows_checked=0 and
+                # the same NOTHING token as a run that had nothing to look at. Every row examined is counted now,
+                # and the pass line says which mode and how many files it read.
+                checked += 1
+                if cells(line) == head:
                     continue
                 print("ROW_SHAPE_FAIL %s:%d has %d cells, the header has %d" % (f, n, cells(line), head))
                 bad += 1
-                checked += 1
     else:
         for f, line in changed_rows(files):
             if not f:
@@ -89,13 +102,15 @@ def main(argv):
             if cells(line) != head:
                 print("ROW_SHAPE_FAIL %s has %d cells, the header has %d: %s" % (f, cells(line), head, line[:90]))
                 bad += 1
+    mode = "all" if all_mode else "cut"
     if bad:
-        print("RETURNS_ROW_SHAPE_RED rows_checked=%d bad=%d" % (checked, bad))
+        print("RETURNS_ROW_SHAPE_RED rows_checked=%d bad=%d files=%d mode=%s" % (checked, bad, len(files), mode))
         return 1
     if checked == 0:
-        print("RETURNS_ROW_SHAPE_NOTHING rows_checked=0 no returns row in the cut in hand, so this gate did not run")
+        print("RETURNS_ROW_SHAPE_NOTHING rows_checked=0 files=%d mode=%s no returns row in scope, so this gate had "
+              "nothing to look at" % (len(files), mode))
         return 0
-    print("RETURNS_ROW_SHAPE_OK rows_checked=%d" % checked)
+    print("RETURNS_ROW_SHAPE_OK rows_checked=%d files=%d mode=%s" % (checked, len(files), mode))
     return 0
 
 
