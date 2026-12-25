@@ -146,7 +146,10 @@ def main():
     print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d object_set=%s'
           % (len([l for l in lines[1:] if l.strip()]), closed, empty, len(need), len(need & set(baseline)), len(baseline), len(findings),
              ','.join(os.path.basename(os.path.abspath(d)) or d for d in trees) or 'NONE'))
-    print('DISPATCH_VERDICT_RED' if findings else 'DISPATCH_VERDICT_OK')
+    # 2026-12-25 (main): bare pass token; the row count and the finding count go on the verdict line.
+    print(('DISPATCH_VERDICT_RED rows=%d findings=%d' % (len([l for l in lines[1:] if l.strip()]), len(findings)))
+          if findings else
+          ('DISPATCH_VERDICT_OK rows=%d findings=0' % len([l for l in lines[1:] if l.strip()])))
     return 1 if findings else 0
 
 if __name__ == '__main__':

@@ -106,7 +106,9 @@ def main():
     if bad:
         print("DISPATCH_CLEARANCE_RED")
         return 1
-    print("DISPATCH_CLEARANCE_OK")
+    # 2026-12-25 (main): bare pass token; the counts go on the verdict line with the scope they describe.
+    print("DISPATCH_CLEARANCE_OK rows=%d dispatched=%d pre_rule=%d cleared=%d bad=0"
+          % (len(rows), len(dispatched), pre, len(clear)))
     return 0
 
 

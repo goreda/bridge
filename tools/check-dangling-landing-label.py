@@ -35,7 +35,8 @@ def main(argv):
     if bad:
         print("DANGLING_LANDING_LABEL_RED")
         return 1
-    print("DANGLING_LANDING_LABEL_OK")
+    # 2026-12-25 (main): bare pass token; the count was printed on the line above and not on the verdict line.
+    print("DANGLING_LANDING_LABEL_OK rows=%d dangling=0" % checked)
     return 0
 
 

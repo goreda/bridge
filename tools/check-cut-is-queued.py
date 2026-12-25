@@ -235,7 +235,10 @@ def main(argv):
                 print(f"CUT_QUEUED_MISSING {card}: no row in {want} (cut in {d})")
                 bad += 1
     print(f"cut_queued cards={cards} violations={bad} no_lab_queue={internal}")
-    print("CUT_QUEUED_RED" if bad else "CUT_QUEUED_OK")
+    # 2026-12-25 (main): the token line was bare and the numbers sat on the line above it, so a green read as a
+    # green about nothing in particular. Count and scope go on the pass line, the way PLACED_OK carries its own.
+    print(("CUT_QUEUED_RED cards=%d violations=%d no_lab_queue=%d" % (cards, bad, internal)) if bad
+          else ("CUT_QUEUED_OK cards=%d violations=0 no_lab_queue=%d" % (cards, internal)))
     return 1 if bad else 0
 
 

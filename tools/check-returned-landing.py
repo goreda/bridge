@@ -106,7 +106,9 @@ def check(path, baseline):
     if bad or grew:
         print("RETURNED_LANDING_RED")
         return 1
-    print("RETURNED_LANDING_OK")
+    # 2026-12-25 (main): bare pass token; rows, unlanded returns and pointed rows go on the verdict line.
+    print("RETURNED_LANDING_OK rows=%d returned_unlanded=%d pointed=%d violations=0"
+          % (len(rows), unlanded, len(pointed_rows)))
     return 0
 
 

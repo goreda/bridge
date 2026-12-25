@@ -108,7 +108,9 @@ def main(argv):
     if all_mode:
         print("PACKET_NO_BASE_BYTES_ALL_REPORT (historical corpus: reported, not blocking)")
         return 0
-    print("PACKET_NO_BASE_BYTES_RED" if bad else "PACKET_NO_BASE_BYTES_OK")
+    # 2026-12-25 (main): bare pass token; the files examined and the violations go on the verdict line.
+    print(("PACKET_NO_BASE_BYTES_RED files=%d violations=%d" % (checked, bad)) if bad
+          else ("PACKET_NO_BASE_BYTES_OK files=%d violations=0" % checked))
     return 1 if bad else 0
 
 

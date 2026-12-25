@@ -647,7 +647,8 @@ def main():
     if SCOPE["state"] == "re-dated":
         print("LANDING_TARGET_RED")
         return 1
-    print("LANDING_TARGET_OK")
+    # 2026-12-25 (main): bare pass token; the live rows this run evaluated go on the verdict line.
+    print("LANDING_TARGET_OK rows=%d violations=0" % live_in_scope)
     return 0
 
 

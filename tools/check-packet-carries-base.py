@@ -148,7 +148,9 @@ def main(argv):
         print("# exact finding lines that are baselined: an old packet that ships bytes other than the base it names")
         for line in lines:
             print(line)
+        # 2026-12-25 (main): the pass token below carried no count; the baseline mode says what it read instead.
         print(f"packet_carries_base files={checked} baseline_dirs={len(dirs)} baseline_lines={len(lines)}")
+        print(f"PACKET_BASE_OK files={checked} violations=0 (baseline mode)")
         return 0
 
     if a.all:
@@ -159,19 +161,23 @@ def main(argv):
         for _, _, line in bad:
             print(line)
         print(f"packet_carries_base files={checked} baselined={len(found) - len(bad)} violations={len(bad)}")
-        print("PACKET_BASE_RED" if bad else "PACKET_BASE_OK")
+        print(("PACKET_BASE_RED files=%d violations=%d" % (checked, len(bad))) if bad
+              else ("PACKET_BASE_OK files=%d violations=0 (all cuts)" % checked))
         return 1 if bad else 0
 
     dirs = [pathlib.Path(d) for d in a.dirs] if a.dirs else cut_dirs_this_tree()
     if not dirs:
+        # 2026-12-25 (main): this printed NO_CUT and then a bare OK, which is the green-about-nothing shape the
+        # gate exists to refuse. The pass line now says the scope was empty and why.
         print("PACKET_BASE_NO_CUT no cut directory this tree adds or changes")
-        print("PACKET_BASE_OK")
+        print("PACKET_BASE_OK files=0 violations=0 (no cut directory this tree adds or changes)")
         return 0
     found, checked = findings(dirs)
     for _, _, line in found:
         print(line)
     print(f"packet_carries_base files={checked} violations={len(found)}")
-    print("PACKET_BASE_RED" if found else "PACKET_BASE_OK")
+    print(("PACKET_BASE_RED files=%d violations=%d" % (checked, len(found))) if found
+          else ("PACKET_BASE_OK files=%d violations=0" % checked))
     return 1 if found else 0
 
 

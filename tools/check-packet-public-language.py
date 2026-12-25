@@ -331,7 +331,9 @@ def main(argv):
     if failed_cards and not report:
         print("PUBLIC_LANGUAGE_RED")
         return 1
-    print("PUBLIC_LANGUAGE_OK")
+    # 2026-12-25 (main): bare pass token; the counts it already printed above go on the verdict line too, with
+    # the scope (packets, cards, files read) in the same breath.
+    print("PUBLIC_LANGUAGE_OK packets=%d cards=%d files_read=%d findings=0" % (len(packets), cards, files_read))
     return 0
 
 

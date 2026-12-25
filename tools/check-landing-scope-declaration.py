@@ -94,7 +94,8 @@ def main():
     if bad:
         print("SCOPE_DECLARATION_RED")
         return 1
-    print("SCOPE_DECLARATION_OK")
+    # 2026-12-25 (main): bare pass token; rows, declared lines and the base go on the verdict line.
+    print("SCOPE_DECLARATION_OK rows=%d declared=%d bad=0 base=%s" % (len(rows), len(declared), args.base))
     return 0
 
 
