@@ -727,10 +727,10 @@ gor-fade-completion-01	in2	2026-12-19T23:10:00+0300	2b3b85b908ad68509db20407d1ee
 gor-retention-conditions-01	in2	2026-12-19T23:10:00+0300	2b3b85b908ad68509db20407d1ee0fe5b8b82831	45622e3ead9b52f6137c7bddae73bccb1d1ef7b7	withdrawn								no				not-asked	-
 1ns-2502e	1ns	2026-12-20T02:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ae37f4a766da1cddb5551824ecd2a41f974bb3c9	withdrawn								no				not-asked	-
 1ns-2502h	1ns	2026-12-20T03:12:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	616c619a624fc37de6261c4fb120e793fdc100e1	withdrawn								no				not-asked	-
-gor-hdr-ramp-callers-01	1ns	2026-12-20T03:21:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f5880853820f1328927120dfc6508a5a3a05f2b5	returned	RETURNS-1NS.md:39		gor-lane	gor				no				not-asked	-
+gor-hdr-ramp-callers-01	1ns	2026-12-20T03:21:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f5880853820f1328927120dfc6508a5a3a05f2b5	landed	RETURNS-1NS.md:39		gor-lane	gor		yes		no				not-asked	-
 gor-reclaim-gate-01	in2	2026-12-20T03:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	6c9e54a26c4916cd088930daf92773d69deba2af	withdrawn								no				not-asked	-
-gor-subtitle-cue-integrity-01	1ns	2026-12-20T03:30:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	7b916da19d5dae41b9acb1b96cc8708bda9b657e	returned	RETURNS-1NS.md:40		gor-lane	gor				no				not-asked	-
-gor-delivery-tool-fidelity-01	1ns	2026-12-20T03:32:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	0a23055705ab1de8c6e210cccf7c5aa9521c4008	returned	RETURNS-1NS.md:41		gor-lane	gor				no				not-asked	-
+gor-subtitle-cue-integrity-01	1ns	2026-12-20T03:30:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	7b916da19d5dae41b9acb1b96cc8708bda9b657e	landed	RETURNS-1NS.md:40		gor-lane	gor		yes		no				not-asked	-
+gor-delivery-tool-fidelity-01	1ns	2026-12-20T03:32:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	0a23055705ab1de8c6e210cccf7c5aa9521c4008	landed	RETURNS-1NS.md:41		gor-lane	gor		yes		no				not-asked	-
 gor-export-speed-02	in2	2026-12-20T03:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	0a23055705ab1de8c6e210cccf7c5aa9521c4008	withdrawn								no				not-asked	-
 middots-check-files	in2	2026-12-20T03:40:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	dcac23dc0c788272b6a63cd20b7a25d7f4321d37	superseded	desk run 22:08 + peer record 12-20 04:10							no				not-asked	-
 gorav-check-manifest	1ns	2026-12-20T03:41:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	9e743f790433ad48c1c5115b68747c3db17883f6	unrecorded								no				not-asked	-
@@ -746,7 +746,7 @@ middots-mail-probe-endpoints	in2	2026-12-20T04:31:00+0300	a85db27cacd5170b9a8425
 middots-join-refusal-live	in2	2026-12-20T04:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f890ee0c9c18091b242ce849a5ba943c4988ba47	withdrawn								no				not-asked	-
 middots-job-lock-routes	in2	2026-12-20T04:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f890ee0c9c18091b242ce849a5ba943c4988ba47	withdrawn								no				not-asked	-
 kni-joiner-page-counters	1ns	2026-12-20T04:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f890ee0c9c18091b242ce849a5ba943c4988ba47	returned	RETURNS-1NS.md:47		kni-lane	kni				no				not-asked	-
-gorav-subtitle-targets	1ns	2026-12-20T04:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f890ee0c9c18091b242ce849a5ba943c4988ba47	returned	RETURNS-1NS.md:48		gorav-mimari	gorav				no				not-asked	-
+gorav-subtitle-targets	1ns	2026-12-20T04:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f890ee0c9c18091b242ce849a5ba943c4988ba47	landed	RETURNS-1NS.md:48		gorav-mimari	gorav		yes		no				not-asked	-
 transcode-manifest-digests	1ns	2026-12-20T04:32:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a4f5e20edf70a67ae95f57cf8230d2df380a6ac6	returned	RETURNS-1NS.md:49		the middots seat	middots				no				not-asked	-
 gorav-named-type-lines	1ns	2026-12-20T04:35:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	4483a36d4b7397e827c4c44ccdf3039e3b70b30f	returned	RETURNS-1NS.md:50		gorav-mimari	gorav				no				not-asked	-
 gorav-return-shape	1ns	2026-12-20T04:35:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	4483a36d4b7397e827c4c44ccdf3039e3b70b30f	returned	RETURNS-1NS.md:51		gorav-mimari	gorav				no				not-asked	-
