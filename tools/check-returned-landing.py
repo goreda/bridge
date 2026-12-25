@@ -70,7 +70,10 @@ def check(path, baseline):
             if first == "landed" and ver != "yes":
                 bad.append(f"{card}: landed but landing_verified={ver!r} - a landed row is backed by an "
                            f"authorized check (landing_verified=yes)")
-            elif first == "returned" and ver not in ("no", "not-asked", ""):
+            elif first == "returned" and ver not in ("no", "unmeasured", "not-asked", ""):
+                # 2026-12-25: `unmeasured` joins the values a returned row may carry. A returned row that nobody has
+                # looked for in the product is not a `no`; forcing it to say `no` is what produced nine verdicts with
+                # no measurement behind them (docs/bridge/LANDING-VALUES.tsv).
                 bad.append(f"{card}: returned but landing_verified={ver!r} - a returned row has not landed")
             elif first == "returned" and row[idx["landing_commit"]].strip():
                 # integrator and target_tree describe where the work would land, not that it did; only

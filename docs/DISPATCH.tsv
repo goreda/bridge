@@ -621,7 +621,7 @@ in2-324	in2	2026-12-19T06:18:06+03:00	a8e9639aef8caf6cd085186c750d68762b263a42		
 in2-324-r2	in2	2026-12-19T08:18:57+03:00	99e9645ce485ed60a6b223721c4ff61b3bd982d5	f16d1669de868e82f4f89ab88cbfda0317055e55	retired								no				not-asked	-		unrecorded
 1ns-harness-01	1ns	2026-12-19T08:52:22+03:00	dc41a75991bc6d963842093d2bbdc34cec742909		unrecorded								no				not-asked	-		unrecorded
 1ns-harness-02	1ns	2026-12-19T09:23:06+03:00	989d03a1eb7ba89c35c9d2b4dff15ee67cb34801		unrecorded								no				not-asked	-		unrecorded
-in2-324-r3	in2	2026-12-19T10:27:49+03:00	6a371f0a605a802a83cb3a9c4a827cce394b92b5	58c94e043c06daee7f151c2990007014ac44f4d6	returned	not recorded: no returns row in RETURNS-IN2TINCT.md or RETURNS-1NS.md names this card; INBOX-IN2TINCT.md:203-205 and QUEUE-IN2TINCT.md:1365-1377 record the cut and the expected result, not the answer; the answer was read from a private entry on 2026-12-19 10:30 that is not public					no		no				not-asked	-		accepted
+in2-324-r3	in2	2026-12-19T10:27:49+03:00	6a371f0a605a802a83cb3a9c4a827cce394b92b5	58c94e043c06daee7f151c2990007014ac44f4d6	returned	not recorded: no returns row in RETURNS-IN2TINCT.md or RETURNS-1NS.md names this card; INBOX-IN2TINCT.md:203-205 and QUEUE-IN2TINCT.md:1365-1377 record the cut and the expected result, not the answer; the answer was read from a private entry on 2026-12-19 10:30 that is not public					unmeasured		no				not-asked	-		accepted
 1ns-harness-03	1ns	2026-12-19T10:30:00+03:00	4896ea2950dc6dde509c0bae7a05eacc0920f4d0		withdrawn								no				not-asked	-		unrecorded
 1ns-harness-04	1ns	2026-12-19T10:32:19+03:00	2342ef0fc81ebfcd89b4a95a4915410b114c4325		unrecorded								no				not-asked	-		unrecorded
 1ns-harness-05	1ns	2026-12-19T10:32:19+03:00	63f138c6f7127a39ca1824efce68a27208374a33		unrecorded								no				not-asked	-		unrecorded
@@ -650,7 +650,7 @@ in2-facade-ledger-01	in2	2026-12-19T11:37:00+0300	2a3ba66fcf41ba5f6913b8b5687450
 1ns-harness-17-r3	1ns	2026-12-19T11:46:00+0300	d56151d6a2d49e2d932df002ddd5a43b15518a6c		unrecorded								no				not-asked	-		unrecorded
 1ns-harness-17-r4	1ns	2026-12-19T11:50:00+0300	707349776e2076ff3940632055c92b1b052c837d		unrecorded								no				not-asked	-		unrecorded
 1ns-bridge-ledger-audit-01	1ns	2026-12-19T12:00:00+0300	1dfa1b964f2f97aa66b00cc232d182f28c27e608		withdrawn								no				not-asked	-		unrecorded
-in2-facade-disagreements-01	in2	2026-12-19T12:15:00+0300	48f3e6ffea8a95aed15be1361e96f73c46d0f37d		returned	RETURNS-IN2TINCT.md:38		gor-lane	gor				no				not-asked	-		accepted
+in2-facade-disagreements-01	in2	2026-12-19T12:15:00+0300	48f3e6ffea8a95aed15be1361e96f73c46d0f37d		returned	RETURNS-IN2TINCT.md:38		gor-lane	gor		unmeasured		no				not-asked	-		accepted
 1ns-glyphs-key-probe-01	1ns	2026-12-19T12:53:00+0300	d400f9aa27bb69e3560343d0b81c0c84a1d3ad6c		unrecorded								no				not-asked	-		unrecorded
 in2-1101-warning-budget-double-list	in2	2026-12-19T14:20:00+0300	8672a57aba36940a70b0ebcceb7b4354eddb7f9d	0c34820a5ae0aae98c81362279044228be3bf8d2	withdrawn								no				not-asked	-		unrecorded
 1ns-ring-area-blindspot-01	1ns	2026-12-19T13:36:00+0300	4db11f6ff2557155bf2c2969a9a6fac990763239		unrecorded								no				not-asked	-		unrecorded
@@ -733,10 +733,10 @@ gor-subtitle-cue-integrity-01	1ns	2026-12-20T03:30:00+0300	a85db27cacd5170b9a842
 gor-delivery-tool-fidelity-01	1ns	2026-12-20T03:32:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	0a23055705ab1de8c6e210cccf7c5aa9521c4008	landed	RETURNS-1NS.md:41		gor-lane	gor		yes		no				not-asked	-		accepted
 gor-export-speed-02	in2	2026-12-20T03:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	0a23055705ab1de8c6e210cccf7c5aa9521c4008	withdrawn								no				not-asked	-		unrecorded
 middots-check-files	in2	2026-12-20T03:40:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	dcac23dc0c788272b6a63cd20b7a25d7f4321d37	superseded	desk run 22:08 + peer record 12-20 04:10							no				not-asked	-		unrecorded
-gorav-check-manifest	1ns	2026-12-20T03:41:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	9e743f790433ad48c1c5115b68747c3db17883f6	returned	peer record 2026-12-20T03:47 #1							no				not-asked	-		accepted
+gorav-check-manifest	1ns	2026-12-20T03:41:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	9e743f790433ad48c1c5115b68747c3db17883f6	returned	peer record 2026-12-20T03:47 #1					unmeasured		no				not-asked	-		accepted
 middots-route-coverage	in2	2026-12-20T03:42:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	dcac23dc0c788272b6a63cd20b7a25d7f4321d37	unrecorded								no				not-asked	-		unrecorded
-gorav-named-absences	1ns	2026-12-20T03:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f7e764e4aaf5b3711effc58410ef52c779e2782a	returned	peer record 2026-12-20T04:04 #1							no				not-asked	-		accepted
-gorav-module-counts	1ns	2026-12-20T03:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f7e764e4aaf5b3711effc58410ef52c779e2782a	returned	peer record 2026-12-20T04:04 #1							no				not-asked	-		accepted
+gorav-named-absences	1ns	2026-12-20T03:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f7e764e4aaf5b3711effc58410ef52c779e2782a	returned	peer record 2026-12-20T04:04 #1					unmeasured		no				not-asked	-		accepted
+gorav-module-counts	1ns	2026-12-20T03:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f7e764e4aaf5b3711effc58410ef52c779e2782a	returned	peer record 2026-12-20T04:04 #1					unmeasured		no				not-asked	-		accepted
 middots-main-sha-blobs	in2	2026-12-20T03:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	dfdee8849c3a901b4a1caaf6fef85fc8d1a12251	superseded	record							no				not-asked	-	packets/dia-20261220-0355/middots-main-sha-blobs/SPEC.md	unrecorded
 gorav-two-digests	1ns	2026-12-20T04:30:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	35f83f5f520297f8012072d0bbd61a94746ca14d	superseded	gorav architect return, returns/HISTORY.md commit 85d48f4, measured against packet slice 35f83f5							no				not-asked	-		accepted
 gorav-import-closure	1ns	2026-12-20T04:30:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	35f83f5f520297f8012072d0bbd61a94746ca14d	superseded	gorav architect return, returns/HISTORY.md commit 85d48f4, measured against packet slice 35f83f5							no				not-asked	-		accepted
@@ -745,115 +745,115 @@ middots-two-digests	in2	2026-12-20T04:30:00+0300	a85db27cacd5170b9a842560aca95b9
 middots-mail-probe-endpoints	in2	2026-12-20T04:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f890ee0c9c18091b242ce849a5ba943c4988ba47	withdrawn								no				not-asked	-		unrecorded
 middots-join-refusal-live	in2	2026-12-20T04:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f890ee0c9c18091b242ce849a5ba943c4988ba47	withdrawn								no				not-asked	-		unrecorded
 middots-job-lock-routes	in2	2026-12-20T04:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f890ee0c9c18091b242ce849a5ba943c4988ba47	withdrawn								no				not-asked	-		unrecorded
-kni-joiner-page-counters	1ns	2026-12-20T04:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f890ee0c9c18091b242ce849a5ba943c4988ba47	returned	RETURNS-1NS.md:47		kni-lane	kni				no				not-asked	-		accepted
+kni-joiner-page-counters	1ns	2026-12-20T04:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f890ee0c9c18091b242ce849a5ba943c4988ba47	returned	RETURNS-1NS.md:47		kni-lane	kni		unmeasured		no				not-asked	-		accepted
 gorav-subtitle-targets	1ns	2026-12-20T04:31:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	f890ee0c9c18091b242ce849a5ba943c4988ba47	landed	RETURNS-1NS.md:48		gorav-mimari	gorav		yes		no				not-asked	-		accepted
-transcode-manifest-digests	1ns	2026-12-20T04:32:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a4f5e20edf70a67ae95f57cf8230d2df380a6ac6	returned	RETURNS-1NS.md:49		the middots seat	middots				no				not-asked	-		accepted
-gorav-named-type-lines	1ns	2026-12-20T04:35:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	4483a36d4b7397e827c4c44ccdf3039e3b70b30f	returned	RETURNS-1NS.md:50		gorav-mimari	gorav				no				not-asked	-		accepted
-gorav-return-shape	1ns	2026-12-20T04:35:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	4483a36d4b7397e827c4c44ccdf3039e3b70b30f	returned	RETURNS-1NS.md:51		gorav-mimari	gorav				no				not-asked	-		accepted
+transcode-manifest-digests	1ns	2026-12-20T04:32:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a4f5e20edf70a67ae95f57cf8230d2df380a6ac6	returned	RETURNS-1NS.md:49		the middots seat	middots		unmeasured		no				not-asked	-		accepted
+gorav-named-type-lines	1ns	2026-12-20T04:35:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	4483a36d4b7397e827c4c44ccdf3039e3b70b30f	returned	RETURNS-1NS.md:50		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+gorav-return-shape	1ns	2026-12-20T04:35:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	4483a36d4b7397e827c4c44ccdf3039e3b70b30f	returned	RETURNS-1NS.md:51		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
 middots-short-ref	in2	2026-12-20T04:35:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	07c6f1caea4a7654ffb4c194433abe30cfdddfa6	superseded	record							no				not-asked	-		unrecorded
-gorav-absence-claim	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:52					no						not-asked	-		accepted
-gorav-atomics-export-use	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:53					no						not-asked	-		accepted
-gorav-declared-count	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:54					no						not-asked	-		accepted
-gorav-look-count	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:55					no						not-asked	-		accepted
-gorav-maxdim-inconsistency	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:56					no						not-asked	-		accepted
-gorav-playbackcore-blob	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:57					no						not-asked	-		accepted
-middots-manifest-row	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:58					no						not-asked	-		accepted
-middots-main-sha-ref-binding	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:59					no						not-asked	-		accepted
-gorav-import-order	1ns	2026-12-20T05:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	eb2554c0e57de77c4289a6be51ed77dcc88d99d0	returned	RETURNS-1NS.md:60		gorav-mimari	gorav				no				not-asked	-		accepted
-gorav-atomics-triplet	1ns	2026-12-20T05:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	e0ff26ece7d34061b12818e699d175d7ce38af15	returned	RETURNS-1NS.md:61		gorav-mimari	gorav				no				not-asked	-		accepted
-gorav-manifest-coverage	1ns	2026-12-20T05:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	e0ff26ece7d34061b12818e699d175d7ce38af15	returned	RETURNS-1NS.md:62		gorav-mimari	gorav				no				not-asked	-		accepted
-gorav-module-nonempty	1ns	2026-12-20T05:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	e0ff26ece7d34061b12818e699d175d7ce38af15	returned	RETURNS-1NS.md:63		gorav-mimari	gorav				no				not-asked	-		accepted
+gorav-absence-claim	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:52					unmeasured						not-asked	-		accepted
+gorav-atomics-export-use	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:53					unmeasured						not-asked	-		accepted
+gorav-declared-count	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:54					unmeasured						not-asked	-		accepted
+gorav-look-count	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:55					unmeasured						not-asked	-		accepted
+gorav-maxdim-inconsistency	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:56					unmeasured						not-asked	-		accepted
+gorav-playbackcore-blob	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:57					unmeasured						not-asked	-		accepted
+middots-manifest-row	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:58					unmeasured						not-asked	-		accepted
+middots-main-sha-ref-binding	1ns	2026-12-20T05:23:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	a41bc9f9d046b1777256e154be001d9bb48877bb	returned	RETURNS-1NS.md:59					unmeasured						not-asked	-		accepted
+gorav-import-order	1ns	2026-12-20T05:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	eb2554c0e57de77c4289a6be51ed77dcc88d99d0	returned	RETURNS-1NS.md:60		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+gorav-atomics-triplet	1ns	2026-12-20T05:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	e0ff26ece7d34061b12818e699d175d7ce38af15	returned	RETURNS-1NS.md:61		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+gorav-manifest-coverage	1ns	2026-12-20T05:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	e0ff26ece7d34061b12818e699d175d7ce38af15	returned	RETURNS-1NS.md:62		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+gorav-module-nonempty	1ns	2026-12-20T05:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	e0ff26ece7d34061b12818e699d175d7ce38af15	returned	RETURNS-1NS.md:63		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
 middots-eight-files	in2	2026-12-20T05:25:00+0300	655862c466ba1502fb0e2af9b118a15f9bb63d2e	a85db27cacd5170b9a842560aca95b93edbfcf07	unrecorded	RETURNS-IN2TINCT.md:31		the middots seat	middots				no				not-asked	-		accepted
 middots-export-unique	in2	2026-12-20T05:25:00+0300	655862c466ba1502fb0e2af9b118a15f9bb63d2e	a85db27cacd5170b9a842560aca95b93edbfcf07	unrecorded	RETURNS-IN2TINCT.md:32		the middots seat	middots				no				not-asked	-		accepted
 middots-ref-binding	in2	2026-12-20T05:25:00+0300	655862c466ba1502fb0e2af9b118a15f9bb63d2e	a85db27cacd5170b9a842560aca95b93edbfcf07	unrecorded	RETURNS-IN2TINCT.md:33		the middots seat	middots				no				not-asked	-		accepted
 middots-test-coverage	in2	2026-12-20T05:25:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	d454abc745640157062dae5919b8fa5bd5559c53	unrecorded	RETURNS-IN2TINCT.md:34		the middots seat	middots				no				not-asked	-		accepted
-gorav-manifest-bytes	1ns	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:64		gorav-mimari	gorav				no				not-asked	-		accepted
-gorav-decl-unique	1ns	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:65		gorav-mimari	gorav				no				not-asked	-		accepted
-gorav-platform-imports	1ns	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:66		gorav-mimari	gorav				no				not-asked	-		accepted
-gorav-import-edges	1ns	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:67		gorav-mimari	gorav				no				not-asked	-		accepted
-gorav-file-shape	1ns	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:68		gorav-mimari	gorav				no				not-asked	-		accepted
+gorav-manifest-bytes	1ns	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:64		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+gorav-decl-unique	1ns	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:65		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+gorav-platform-imports	1ns	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:66		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+gorav-import-edges	1ns	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:67		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+gorav-file-shape	1ns	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:68		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
 middots-cache-token	in2	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	4fcbf5bdd28a1f5511fd26c26064689079a5b3a7	unrecorded	RETURNS-IN2TINCT.md:35		the middots seat	middots				no				not-asked	-		accepted
 middots-import-resolution	in2	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	4fcbf5bdd28a1f5511fd26c26064689079a5b3a7	unrecorded	RETURNS-IN2TINCT.md:36		the middots seat	middots				no				not-asked	-		accepted
-delivery-manifest-selfcheck	1ns	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:69		gorav-mimari	gorav				no				not-asked	-		accepted
-gor-provider-recipe-order	1ns	2026-12-20T07:00:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:70		gor-lane	gor				no				not-asked	-		accepted
-gor-whisper-pin	1ns	2026-12-20T07:00:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:71		gor-lane	gor				no				not-asked	-		accepted
-gor-installed-version-record	1ns	2026-12-20T07:00:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	not-landed	RETURNS-1NS.md:72		gor-lane	gor		no		no				not-asked	-		accepted
-gor-import-gate-scope	1ns	2026-12-20T07:05:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	not-landed	RETURNS-1NS.md:73		gor-lane	gor		no		no				not-asked	-		accepted
-gor-sub-end-property	1ns	2026-12-20T07:45:00+0300	3a49822e82e482628092cfc583a872818341c376	5d4ca337f1af0afbf71e107efc8692cad39c1320	returned	RETURNS-1NS.md:74		gorav-mimari	gorav				no				not-asked	-		accepted
-gor-vendor-pack-line	1ns	2026-12-20T07:45:00+0300	dee999bbd789a41b2e9bfc3cd423def6053f56a6	5d4ca337f1af0afbf71e107efc8692cad39c1320	not-landed	RETURNS-1NS.md:75		gor-lane	gor		no		no				not-asked	-		accepted
-gor-vendor-verify-pack-gate	1ns	2026-12-20T07:45:00+0300	dee999bbd789a41b2e9bfc3cd423def6053f56a6	5d4ca337f1af0afbf71e107efc8692cad39c1320	returned	RETURNS-1NS.md:76		gor-lane	gor				no				not-asked	-		accepted
-middots-wipe-marker-binding	1ns	2026-12-20T09:51:00+0300	619b00fd591ba87337ef6f8305e8592b6c5eba42		returned	peer record 2026-12-20T09:56 #1		the middots seat	middots				no				not-asked	-		accepted
-middots-grant-shape-gate	in2	2026-12-20T09:51:00+0300	619b00fd591ba87337ef6f8305e8592b6c5eba42		returned	RETURNS-IN2TINCT.md:37		the middots seat	middots				no				not-asked	-		accepted
-middots-recovery-scope	1ns	2026-12-20T12:00:00+0300	91fdef6aa006ebd3cd07e98e9d83eb0a110e100a		returned	RETURNS-1NS.md:89		the middots seat	middots				no				not-asked	-		accepted
+delivery-manifest-selfcheck	1ns	2026-12-20T06:55:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:69		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+gor-provider-recipe-order	1ns	2026-12-20T07:00:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:70		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+gor-whisper-pin	1ns	2026-12-20T07:00:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	returned	RETURNS-1NS.md:71		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+gor-installed-version-record	1ns	2026-12-20T07:00:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	not-landed	RETURNS-1NS.md:72		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+gor-import-gate-scope	1ns	2026-12-20T07:05:00+0300	a85db27cacd5170b9a842560aca95b93edbfcf07	ad5684d765e378364011d18035050ce9e0199a01	not-landed	RETURNS-1NS.md:73		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+gor-sub-end-property	1ns	2026-12-20T07:45:00+0300	3a49822e82e482628092cfc583a872818341c376	5d4ca337f1af0afbf71e107efc8692cad39c1320	returned	RETURNS-1NS.md:74		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+gor-vendor-pack-line	1ns	2026-12-20T07:45:00+0300	dee999bbd789a41b2e9bfc3cd423def6053f56a6	5d4ca337f1af0afbf71e107efc8692cad39c1320	not-landed	RETURNS-1NS.md:75		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+gor-vendor-verify-pack-gate	1ns	2026-12-20T07:45:00+0300	dee999bbd789a41b2e9bfc3cd423def6053f56a6	5d4ca337f1af0afbf71e107efc8692cad39c1320	returned	RETURNS-1NS.md:76		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+middots-wipe-marker-binding	1ns	2026-12-20T09:51:00+0300	619b00fd591ba87337ef6f8305e8592b6c5eba42		returned	peer record 2026-12-20T09:56 #1		the middots seat	middots		unmeasured		no				not-asked	-		accepted
+middots-grant-shape-gate	in2	2026-12-20T09:51:00+0300	619b00fd591ba87337ef6f8305e8592b6c5eba42		returned	RETURNS-IN2TINCT.md:37		the middots seat	middots		unmeasured		no				not-asked	-		accepted
+middots-recovery-scope	1ns	2026-12-20T12:00:00+0300	91fdef6aa006ebd3cd07e98e9d83eb0a110e100a		returned	RETURNS-1NS.md:89		the middots seat	middots		unmeasured		no				not-asked	-		accepted
 kni-absent-identifier-claim	1ns	2026-12-20T04:30:00+0300	35f83f5f520297f8012072d0bbd61a94746ca14d		unrecorded								no				not-asked	-		unrecorded
 pins-eight	1ns	2026-12-20T05:23:00+0300	c48e535927115cfb02e8c6ae324bdee959da1a39		not-a-card												not-asked	-		unrecorded
-in2-facade-routed-kind-cell	in2	2026-12-20T12:05:00+0300	4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0		returned	RETURNS-IN2TINCT.md:39		gor-lane	gor				no				not-asked	-		accepted
-part-text-strict-header-units	1ns	2026-12-20T12:30:00+0300	cef922f6cb80e2c2078920150e2a886438c83e6a		returned	RETURNS-1NS.md:100		gor-lane	gor				no				not-asked	-		accepted
+in2-facade-routed-kind-cell	in2	2026-12-20T12:05:00+0300	4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0		returned	RETURNS-IN2TINCT.md:39		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+part-text-strict-header-units	1ns	2026-12-20T12:30:00+0300	cef922f6cb80e2c2078920150e2a886438c83e6a		returned	RETURNS-1NS.md:100		gor-lane	gor		unmeasured		no				not-asked	-		accepted
 latest-snapshot-stale	1ns	2026-12-20T12:35:00+0300	cef922f6cb80e2c2078920150e2a886438c83e6a		withdrawn								no				not-asked	-		accepted
-livecaption-namesake	1ns	2026-12-20T12:40:00+0300	cef922f6cb80e2c2078920150e2a886438c83e6a		returned	peer record 2026-12-20T13:43 #1											not-asked	-		accepted
-violation-classification	1ns	2026-12-20T12:45:00+0300	77473de0b67fa21d380a37817b02758e8ed1fba8		returned	peer record 2026-12-20T14:29 #2											not-asked	-		accepted
-latest-gate-has-no-counts	1ns	2026-12-20T12:50:00+0300	84006b728ac6c53fd627e23e55ff8dd180d5de4e		returned	RETURNS-1NS.md:101		gor-lane	gor				no				not-asked	-		accepted
+livecaption-namesake	1ns	2026-12-20T12:40:00+0300	cef922f6cb80e2c2078920150e2a886438c83e6a		returned	peer record 2026-12-20T13:43 #1					unmeasured						not-asked	-		accepted
+violation-classification	1ns	2026-12-20T12:45:00+0300	77473de0b67fa21d380a37817b02758e8ed1fba8		returned	peer record 2026-12-20T14:29 #2					unmeasured						not-asked	-		accepted
+latest-gate-has-no-counts	1ns	2026-12-20T12:50:00+0300	84006b728ac6c53fd627e23e55ff8dd180d5de4e		returned	RETURNS-1NS.md:101		gor-lane	gor		unmeasured		no				not-asked	-		accepted
 equal-sum-two-populations	1ns	2026-12-20T12:55:00+0300	10e18a58287a958187bafc232941b832d5374617	84006b728ac6c53fd627e23e55ff8dd180d5de4e	superseded	RETURNS-1NS.md:102							no				not-asked	-		accepted
-gate-pair-disagreement	1ns	2026-12-20T13:00:00+0300	894a0cf3dbcdc2a6e0385afb47d16d96602632d2		returned	RETURNS-1NS.md:103		gorav-mimari	gorav				no				not-asked	-		accepted
-hyphen-topic-defect	1ns	2026-12-20T13:05:00+0300	8af67ec32599a559306d5a1d25e504badaad3548		returned	RETURNS-1NS.md:104		gor-lane	gor				no				not-asked	-		accepted
-f1-hidden-by-header	1ns	2026-12-20T13:10:00+0300	ae4d8d3cc002f53c3bd1a786e7c393ed260966d6		returned	RETURNS-1NS.md:105		gor-lane	gor				no				not-asked	-		accepted
-capture-includes	1ns	2026-12-20T13:15:00+0300	646ef57f43f1f817dc9348c81ec011a37fe942ae		returned	RETURNS-1NS.md:106		gorav-mimari	gorav				no				not-asked	-		accepted
-engine-field-ignored	1ns	2026-12-20T12:47:00+0300	1cfa05eda3774cdd71a726cc8f2a45fed5de2e68		returned	RETURNS-1NS.md:108		gor-lane	gor				no				not-asked	-		accepted
-s2-engine-declared	1ns	2026-12-20T12:47:00+0300	87f96a627b7cb87a80389a2ad98784b4ba428a1b		returned	RETURNS-1NS.md:109		gor-lane	gor				no				not-asked	-		accepted
+gate-pair-disagreement	1ns	2026-12-20T13:00:00+0300	894a0cf3dbcdc2a6e0385afb47d16d96602632d2		returned	RETURNS-1NS.md:103		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+hyphen-topic-defect	1ns	2026-12-20T13:05:00+0300	8af67ec32599a559306d5a1d25e504badaad3548		returned	RETURNS-1NS.md:104		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+f1-hidden-by-header	1ns	2026-12-20T13:10:00+0300	ae4d8d3cc002f53c3bd1a786e7c393ed260966d6		returned	RETURNS-1NS.md:105		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+capture-includes	1ns	2026-12-20T13:15:00+0300	646ef57f43f1f817dc9348c81ec011a37fe942ae		returned	RETURNS-1NS.md:106		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+engine-field-ignored	1ns	2026-12-20T12:47:00+0300	1cfa05eda3774cdd71a726cc8f2a45fed5de2e68		returned	RETURNS-1NS.md:108		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+s2-engine-declared	1ns	2026-12-20T12:47:00+0300	87f96a627b7cb87a80389a2ad98784b4ba428a1b		returned	RETURNS-1NS.md:109		gor-lane	gor		unmeasured		no				not-asked	-		accepted
 s2-rule-a	1ns	2026-12-20T12:48:00+0300	c63ca1be5b60bf3ef2c48a9b5967822f4108c072		unrecorded								no				not-asked	-		unrecorded
 f2-token-false-positives	1ns	2026-12-20T12:50:00+0300	154f36a6767d1329ffe4fe3f68fd29be2f66413c		unrecorded								no				not-asked	-		unrecorded
 f2-both-changes	1ns	2026-12-20T12:51:00+0300	5095046be1842afb78d5b5efe9f350fca487aadf		unrecorded								no				not-asked	-		unrecorded
-identifier-is-a-locator	1ns	2026-12-20T12:53:00+0300	f79a4a67a0be51d83084c12aac557d427dea4977		returned	RETURNS-1NS.md:93		desk	bridge				no				not-asked	-		accepted
+identifier-is-a-locator	1ns	2026-12-20T12:53:00+0300	f79a4a67a0be51d83084c12aac557d427dea4977		returned	RETURNS-1NS.md:93		desk	bridge		unmeasured		no				not-asked	-		accepted
 routed-table-stale-paths	in2	2026-12-20T12:59:00+0300	ec989c6387abae7406f884c3ae04c09fee71ac4d		unrecorded	RETURNS-IN2TINCT.md:43		gor-lane	gor				no				not-asked	-		accepted
-s2-rule-a-discriminators	1ns	2026-12-20T13:02:00+0300	5670ead8ede5d770307e233979166fc1a1b0e838		returned	RETURNS-1NS.md:110		gor-lane	gor				no				not-asked	-		accepted
-f2-discriminators	1ns	2026-12-20T13:03:00+0300	859c13cfcbe7ce7fbce62c45bd641a8e7a389583		returned	RETURNS-1NS.md:98		gor-lane	gor				no				not-asked	-		accepted
+s2-rule-a-discriminators	1ns	2026-12-20T13:02:00+0300	5670ead8ede5d770307e233979166fc1a1b0e838		returned	RETURNS-1NS.md:110		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+f2-discriminators	1ns	2026-12-20T13:03:00+0300	859c13cfcbe7ce7fbce62c45bd641a8e7a389583		returned	RETURNS-1NS.md:98		gor-lane	gor		unmeasured		no				not-asked	-		accepted
 stem-hyphen-defect	1ns	2026-12-20T13:02:00+0300	859c13cfcbe7ce7fbce62c45bd641a8e7a389583		superseded								no				not-asked	-		accepted
 middots-recovery-write-paths	in2	2026-12-20T13:04:00+0300	9bdc115799d0c92f83386e95f419f4f82fc0843b		unrecorded	RETURNS-IN2TINCT.md:44		the middots seat	middots				no				not-asked	-		accepted
 middots-eviction-scope	in2	2026-12-20T13:05:00+0300	9bdc115799d0c92f83386e95f419f4f82fc0843b		unrecorded	RETURNS-IN2TINCT.md:45		the middots seat	middots				no				not-asked	-		accepted
-f2-plain-tests-component	1ns	2026-12-20T13:08:00+0300	d4be499dde6f4b7ed85fdd223057b86998006c1c		not-landed	RETURNS-1NS.md:99		gor-lane	gor		no		no				not-asked	-		accepted
-stem-hyphen-defect-r2	1ns	2026-12-20T13:44:00+0300	1179e364de5ba7d0c3177b12c9ee0133c4d53c3c		returned	RETURNS-1NS.md:92		gor-lane	gor				no				not-asked	-		accepted
-f1-namesake-hyphen	1ns	2026-12-20T14:29:00+0300	1aaeffb3f0a82ccee9d47cb920d5916684f8abed		returned	RETURNS-1NS.md:111		gor-lane	gor				no				not-asked	-		accepted
+f2-plain-tests-component	1ns	2026-12-20T13:08:00+0300	d4be499dde6f4b7ed85fdd223057b86998006c1c		not-landed	RETURNS-1NS.md:99		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+stem-hyphen-defect-r2	1ns	2026-12-20T13:44:00+0300	1179e364de5ba7d0c3177b12c9ee0133c4d53c3c		returned	RETURNS-1NS.md:92		gor-lane	gor		unmeasured		no				not-asked	-		accepted
+f1-namesake-hyphen	1ns	2026-12-20T14:29:00+0300	1aaeffb3f0a82ccee9d47cb920d5916684f8abed		returned	RETURNS-1NS.md:111		gor-lane	gor		unmeasured		no				not-asked	-		accepted
 middots-ack-reset-on-change	in2	2026-12-20T14:29:00+0300	1aaeffb3f0a82ccee9d47cb920d5916684f8abed		unrecorded	RETURNS-IN2TINCT.md:46		the middots seat	middots				no				not-asked	-		accepted
 equal-sum-two-populations	1ns	2026-12-20T16:00:00+0300	10e18a58287a958187bafc232941b832d5374617	84006b728ac6c53fd627e23e55ff8dd180d5de4e	superseded	RETURNS-1NS.md:102							no				not-asked	-		accepted
 admin-probe-deadline-armed	in2	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		unrecorded	RETURNS-IN2TINCT.md:49		the middots seat	middots				no				not-asked	-		accepted
-fetch-without-deadline	in2	2026-12-20T16:33:00+0300	d4fe9d3ed641b2824aea347b6d0fa4e11554ea63		returned	RETURNS-IN2TINCT.md:47		the middots seat	middots				no				not-asked	-		accepted
+fetch-without-deadline	in2	2026-12-20T16:33:00+0300	d4fe9d3ed641b2824aea347b6d0fa4e11554ea63		returned	RETURNS-IN2TINCT.md:47		the middots seat	middots		unmeasured		no				not-asked	-		accepted
 gate-counts-key-coverage	1ns	2026-12-20T15:12:00+0300	0c4100db193cbf1021964b6961c58469d218df2a		unrecorded								no				not-asked	-		unrecorded
 mail-failure-has-no-outcome-line	in2	2026-12-20T16:33:00+0300	d4fe9d3ed641b2824aea347b6d0fa4e11554ea63		unrecorded	RETURNS-IN2TINCT.md:48		the middots seat	middots				no				not-asked	-		accepted
 middots-base-ancestor-guard	in2	2026-12-20T15:11:00+0300	8bdff8888b8b6719ec4524b7bbc5eeabbdb455f4		unrecorded								no				not-asked	-		unrecorded
 one-import-token-differs	in2	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		unrecorded	RETURNS-IN2TINCT.md:51		the middots seat	middots				no				not-asked	-		accepted
-prop-audio-cases-unpublished	1ns	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		returned	RETURNS-1NS.md:116		gorav-mimari	gorav				no				not-asked	-		accepted
-prop-fps-pair-unread	1ns	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		returned	RETURNS-1NS.md:115		gorav-mimari	gorav				no				not-asked	-		accepted
-prop-frame-drop-unread	1ns	2026-12-20T16:33:00+0300	d4fe9d3ed641b2824aea347b6d0fa4e11554ea63		returned	RETURNS-1NS.md:113		gorav-mimari	gorav				no				not-asked	-		accepted
-prop-override-policy-no-caller	1ns	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		returned	RETURNS-1NS.md:117		gorav-mimari	gorav				no				not-asked	-		accepted
-prop-sub-scale-unreachable	1ns	2026-12-20T16:33:00+0300	d4fe9d3ed641b2824aea347b6d0fa4e11554ea63		returned	RETURNS-1NS.md:112		gorav-mimari	gorav				no				not-asked	-		accepted
-prop-video-params-unread	1ns	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		returned	RETURNS-1NS.md:114		gorav-mimari	gorav				no				not-asked	-		accepted
-reserve-link-delivery-indeterminate	in2	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		returned	RETURNS-IN2TINCT.md:50		the middots seat	middots				no				not-asked	-		accepted
-video-source-refusal-reasons	1ns	2026-12-20T17:20:00+0300	c4afa28232ab6e7b9f779a6b50b4cd6a8d5db37e		returned	RETURNS-1NS.md:118		gorav-mimari	gorav				yes				not-asked	-		accepted
+prop-audio-cases-unpublished	1ns	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		returned	RETURNS-1NS.md:116		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+prop-fps-pair-unread	1ns	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		returned	RETURNS-1NS.md:115		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+prop-frame-drop-unread	1ns	2026-12-20T16:33:00+0300	d4fe9d3ed641b2824aea347b6d0fa4e11554ea63		returned	RETURNS-1NS.md:113		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+prop-override-policy-no-caller	1ns	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		returned	RETURNS-1NS.md:117		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+prop-sub-scale-unreachable	1ns	2026-12-20T16:33:00+0300	d4fe9d3ed641b2824aea347b6d0fa4e11554ea63		returned	RETURNS-1NS.md:112		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+prop-video-params-unread	1ns	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		returned	RETURNS-1NS.md:114		gorav-mimari	gorav		unmeasured		no				not-asked	-		accepted
+reserve-link-delivery-indeterminate	in2	2026-12-20T16:38:00+0300	d17ed602c8493d744acf9fbf4639343f2acca83a		returned	RETURNS-IN2TINCT.md:50		the middots seat	middots		unmeasured		no				not-asked	-		accepted
+video-source-refusal-reasons	1ns	2026-12-20T17:20:00+0300	c4afa28232ab6e7b9f779a6b50b4cd6a8d5db37e		returned	RETURNS-1NS.md:118		gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
 merge-records-every-divergence	in2	2026-12-20T17:27:00+0300	eddf68c869232051318fd0ee1be60dfe3c7fa00b		unrecorded	RETURNS-IN2TINCT.md:52		the middots seat	middots				yes				not-asked	-		accepted
-prop-metadata-unread	1ns	2026-12-20T17:27:00+0300	eddf68c869232051318fd0ee1be60dfe3c7fa00b		returned	RETURNS-1NS.md:119		gorav-mimari	gorav				yes				not-asked	-		accepted
-prop-playback-state-unread	1ns	2026-12-20T17:27:00+0300	eddf68c869232051318fd0ee1be60dfe3c7fa00b		returned	RETURNS-1NS.md:120		gorav-mimari	gorav				yes				not-asked	-		accepted
+prop-metadata-unread	1ns	2026-12-20T17:27:00+0300	eddf68c869232051318fd0ee1be60dfe3c7fa00b		returned	RETURNS-1NS.md:119		gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+prop-playback-state-unread	1ns	2026-12-20T17:27:00+0300	eddf68c869232051318fd0ee1be60dfe3c7fa00b		returned	RETURNS-1NS.md:120		gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
 recovery-store-bounded	in2	2026-12-20T17:27:00+0300	eddf68c869232051318fd0ee1be60dfe3c7fa00b		unrecorded	RETURNS-IN2TINCT.md:53		the middots seat	middots				yes				not-asked	-		accepted
-sub-ass-override-unwired	1ns	2026-12-20T17:27:00+0300	eddf68c869232051318fd0ee1be60dfe3c7fa00b		returned	RETURNS-1NS.md:121		gorav-mimari	gorav				yes				not-asked	-		accepted
-unsent-store-has-no-cap	in2	2026-12-20T17:27:00+0300	eddf68c869232051318fd0ee1be60dfe3c7fa00b		returned	RETURNS-IN2TINCT.md:54		the middots seat	middots				yes				not-asked	-		accepted
+sub-ass-override-unwired	1ns	2026-12-20T17:27:00+0300	eddf68c869232051318fd0ee1be60dfe3c7fa00b		returned	RETURNS-1NS.md:121		gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+unsent-store-has-no-cap	in2	2026-12-20T17:27:00+0300	eddf68c869232051318fd0ee1be60dfe3c7fa00b		returned	RETURNS-IN2TINCT.md:54		the middots seat	middots		unmeasured		yes				not-asked	-		accepted
 drop-discards-a-rejected-font	in2	2026-12-20T18:14:00+0300	3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a		landed	RETURNS-IN2TINCT.md:56		the middots seat	middots		yes		yes				not-asked	-		accepted
 fence-refusal-aborts	1ns	2026-12-20T18:14:00+0300	3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a		landed	RETURNS-1NS.md:122		gorav-mimari	gorav		yes		yes				not-asked	-		accepted
-hls-state-stays-failed	1ns	2026-12-20T18:14:00+0300	3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a		returned	RETURNS-1NS.md:124		gorav-mimari	gorav				yes				not-asked	-		accepted
-none-means-two-things	1ns	2026-12-20T18:14:00+0300	3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a		returned	RETURNS-1NS.md:123		gorav-mimari	gorav				yes				not-asked	-		accepted
-parent-message-path-cannot-run	in2	2026-12-20T18:14:00+0300	3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a		returned	RETURNS-IN2TINCT.md:57		the middots seat	middots				yes				not-asked	-		accepted
+hls-state-stays-failed	1ns	2026-12-20T18:14:00+0300	3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a		returned	RETURNS-1NS.md:124		gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+none-means-two-things	1ns	2026-12-20T18:14:00+0300	3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a		returned	RETURNS-1NS.md:123		gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+parent-message-path-cannot-run	in2	2026-12-20T18:14:00+0300	3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a		returned	RETURNS-IN2TINCT.md:57		the middots seat	middots		unmeasured		yes				not-asked	-		accepted
 wipe-loop-aborts-on-throw	in2	2026-12-20T18:14:00+0300	3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a		landed	RETURNS-IN2TINCT.md:55		the middots seat	middots		yes		yes				not-asked	-		accepted
 custody-read-fails-as-nothing-held	in2	2026-12-20T18:24:00+0300	d0092b10d4f8058ea0c2ace84b5dd9c4733d874a		landed	RETURNS-IN2TINCT.md:59		the middots seat	middots		yes		yes				not-asked	-		accepted
 hls-vod-cleanup-swallowed	1ns	2026-12-20T18:24:00+0300	d0092b10d4f8058ea0c2ace84b5dd9c4733d874a		landed	RETURNS-1NS.md:126		gorav-mimari	gorav		yes		yes				not-asked	-		accepted
-lease-close-ignores-cancellation	1ns	2026-12-20T18:24:00+0300	d0092b10d4f8058ea0c2ace84b5dd9c4733d874a		returned	RETURNS-1NS.md:127		gorav-mimari	gorav				yes				not-asked	-		accepted
+lease-close-ignores-cancellation	1ns	2026-12-20T18:24:00+0300	d0092b10d4f8058ea0c2ace84b5dd9c4733d874a		returned	RETURNS-1NS.md:127		gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
 mail-action-loses-the-server-answer	in2	2026-12-20T18:24:00+0300	d0092b10d4f8058ea0c2ace84b5dd9c4733d874a		landed	RETURNS-IN2TINCT.md:58		the middots seat	middots		yes		yes				not-asked	-		accepted
 mailing-default-switches-on-storage-failure	in2	2026-12-20T18:24:00+0300	d0092b10d4f8058ea0c2ace84b5dd9c4733d874a		landed	RETURNS-IN2TINCT.md:60		the middots seat	middots		yes		yes				not-asked	-		accepted
-shader-bake-returns-its-input	1ns	2026-12-20T18:24:00+0300	d0092b10d4f8058ea0c2ace84b5dd9c4733d874a		returned	RETURNS-1NS.md:125		gorav-mimari	gorav				yes				not-asked	-		accepted
+shader-bake-returns-its-input	1ns	2026-12-20T18:24:00+0300	d0092b10d4f8058ea0c2ace84b5dd9c4733d874a		returned	RETURNS-1NS.md:125		gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
 align-the-conflict-banner-token	in2	2026-12-20T18:59:00+0300	2bf318e49b2d65f490d09a728e0d576cdea9461b		landed	return record		the middots seat	middots		yes		yes				not-asked	-		accepted
 cap-the-unsent-store	in2	2026-12-20T18:59:00+0300	2bf318e49b2d65f490d09a728e0d576cdea9461b		superseded	RETURNS-IN2TINCT.md:61							yes				not-asked	-		accepted
-pass-the-override-policy	1ns	2026-12-20T18:59:00+0300	2bf318e49b2d65f490d09a728e0d576cdea9461b		returned	RETURNS-1NS.md:129		gorav-mimari	gorav				yes				not-asked	-		accepted
-publish-the-audio-state	1ns	2026-12-20T18:59:00+0300	2bf318e49b2d65f490d09a728e0d576cdea9461b		returned	RETURNS-1NS.md:128		gorav-mimari	gorav				yes				not-asked	-		accepted
+pass-the-override-policy	1ns	2026-12-20T18:59:00+0300	2bf318e49b2d65f490d09a728e0d576cdea9461b		returned	RETURNS-1NS.md:129		gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+publish-the-audio-state	1ns	2026-12-20T18:59:00+0300	2bf318e49b2d65f490d09a728e0d576cdea9461b		returned	RETURNS-1NS.md:128		gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
 count-unread-custody-entries	in2	2026-12-20T19:20:00+0300	8ccd1c08e49c66b6d1acf298cdd0d996813a78f6		landed	RETURNS-IN2TINCT.md:64		the middots seat	middots		yes		yes				not-asked	-		accepted
 keep-the-mail-status	in2	2026-12-20T19:20:00+0300	8ccd1c08e49c66b6d1acf298cdd0d996813a78f6		landed	RETURNS-IN2TINCT.md:63		the middots seat	middots		yes		yes				not-asked	-		accepted
-report-close-cancellation	1ns	2026-12-20T19:20:00+0300	8ccd1c08e49c66b6d1acf298cdd0d996813a78f6		returned	RETURNS-1NS.md:130	report	gorav-mimari	gorav				yes				not-asked	-		accepted
+report-close-cancellation	1ns	2026-12-20T19:20:00+0300	8ccd1c08e49c66b6d1acf298cdd0d996813a78f6		returned	RETURNS-1NS.md:130	report	gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
 report-what-cleanup-left	1ns	2026-12-20T19:20:00+0300	170bf71bc3e7e6ec7a9243be4818518afd877c5b	8ccd1c08e49c66b6d1acf298cdd0d996813a78f6	superseded	record	bytes=present	gorav-mimari	gorav		yes		no				not-asked	-		accepted
 expose-observation-presence	1ns	2026-12-20T22:04:00+0300	18e767792753bbbce8215504a051d3478ec1e555		unrecorded								no				not-asked	-		unrecorded
 keep-preview-on-mailing-storage-error	in2	2026-12-20T22:04:00+0300	18e767792753bbbce8215504a051d3478ec1e555		unrecorded								no				not-asked	-		unrecorded
@@ -871,37 +871,37 @@ report-what-cleanup-left	1ns	2026-12-20T23:35:00+0300	170bf71bc3e7e6ec7a9243be48
 cap-the-unsent-store	in2	2026-12-20T23:35:00+0300	170bf71bc3e7e6ec7a9243be4818518afd877c5b	2bf318e49b2d65f490d09a728e0d576cdea9461b	withdrawn	peer record 2026-12-23 03:20 (middots seat): unsent-keep.js has no cap or eviction, its one removeItem at :22 is a readback rollback; not in the tree							yes				not-asked	-		accepted
 implement-close-termination-reason	1ns	2026-12-21T00:59:00+0300	599c9de97417072f7c9d8a17eb694a2f20ea4fec	cd70aa3875c6714f228bb815c41da874aa6a8b8a	landed	peer record 22:09:39	implement	gorav-mimari	gorav		yes	2026-12-25T15:44:00+03:00	yes				not-asked	-		accepted
 implement-mail-status-answer	in2	2026-12-21T00:59:00+0300	cd70aa3875c6714f228bb815c41da874aa6a8b8a	8a7381dfc92b043012751b290a3c34e89df1bb35	withdrawn								yes				not-asked	-		unrecorded
-implement-override-policy-sites	1ns	2026-12-21T02:29:00+0300	7599c2edb8e56eeb5776b5e719c3dc47829249b1		returned	peer record 02:33:27		gorav-mimari	gorav				yes				not-asked	-		unrecorded
+implement-override-policy-sites	1ns	2026-12-21T02:29:00+0300	7599c2edb8e56eeb5776b5e719c3dc47829249b1		returned	peer record 02:33:27		gorav-mimari	gorav		unmeasured		yes				not-asked	-		unrecorded
 implement-custody-unread-report	in2	2026-12-21T02:29:00+0300	7599c2edb8e56eeb5776b5e719c3dc47829249b1		landed	peer record 02:33:34		the middots seat	middots		yes		yes				not-asked	-		unrecorded
-implement-none-publish-is-stored	1ns	2026-12-21T03:16:00+0300	92dd34ceaa8f87937ba58a70024bbfaa93c70c77		returned	RETURNS-1NS.md:135	bytes=present	gorav-mimari	gorav				yes				not-asked	-		accepted
-implement-one-client-version-token	in2	2026-12-21T03:18:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:65	implement		middots				yes				cleared	-		accepted
-implement-shader-bake-refusal	1ns	2026-12-21T03:31:00+0300	a5ed5ec9d3b0d1cdcabef5e548da001f72a77918		returned	RETURNS-1NS.md:136	bytes=present	gorav-mimari	gorav				yes				not-asked	-		accepted
+implement-none-publish-is-stored	1ns	2026-12-21T03:16:00+0300	92dd34ceaa8f87937ba58a70024bbfaa93c70c77		returned	RETURNS-1NS.md:135	bytes=present	gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+implement-one-client-version-token	in2	2026-12-21T03:18:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:65	implement		middots		unmeasured		yes				cleared	-		accepted
+implement-shader-bake-refusal	1ns	2026-12-21T03:31:00+0300	a5ed5ec9d3b0d1cdcabef5e548da001f72a77918		returned	RETURNS-1NS.md:136	bytes=present	gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
 implement-bound-the-unsent-store	in2	2026-12-21T03:31:00+0300	a5ed5ec9d3b0d1cdcabef5e548da001f72a77918		withdrawn												not-asked	-		unrecorded
-implement-share-url-memory-read	in2	2026-12-21T03:34:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:66	implement		middots				yes				cleared	-		accepted
-implement-command-refusal-truth	1ns	2026-12-21T04:02:00+0300	33f3096edc27b4847dc72d0f6d31ce101b4173f6	4dc5a3d0b9cf4e401449574e44d4a45bdda5d4b0	returned	RETURNS-1NS.md:137	bytes=present	gorav-mimari	gorav				yes				not-asked	-		accepted
-implement-reload-guard-without-storage	in2	2026-12-21T04:02:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	4dc5a3d0b9cf4e401449574e44d4a45bdda5d4b0	returned	RETURNS-IN2TINCT.md:67	implement		middots				yes				cleared	-		accepted
-implement-emitglsl-typed-refusal	1ns	2026-12-21T04:17:00+0300	3b29866563097efd8e9ad4634972e288bda7e881	70d37ea33f56f088ee25e079a7db4276f98d7f00	returned	RETURNS-1NS.md:138	bytes=present	gorav-mimari	gorav				yes				not-asked	-		accepted
-implement-report-unsaved-mailing-layout	in2	2026-12-21T04:17:00+0300	ce643ad75b781a023bdbff99cdedb7e8fdf859e8	70d37ea33f56f088ee25e079a7db4276f98d7f00	returned	RETURNS-IN2TINCT.md:68	implement		middots				yes				cleared	-		accepted
-implement-bake-reports-its-rewrite-count	1ns	2026-12-21T04:45:00+0300	ea67e22c442b78f35b8f48f3ff202bf06a372bcf	319a501e7797c86387a8332dbda952d81e784294	returned	RETURNS-1NS.md:139	bytes=present	gorav-mimari	gorav				yes				not-asked	-		accepted
-implement-report-legacy-fold-migration	in2	2026-12-21T04:45:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	319a501e7797c86387a8332dbda952d81e784294	returned	RETURNS-IN2TINCT.md:69	implement		middots				yes				cleared	-		accepted
-implement-recovery-read-reports-a-corrupt-record	in2	2026-12-21T05:31:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:70	implement		middots				yes				cleared	-		accepted
-implement-multiplier-reports-why-it-is-one	1ns	2026-12-21T05:31:00+0300	86bfe44c491e7c0bae2407e05aaa87f94770722f		returned	RETURNS-1NS.md:140	bytes=present	gorav-mimari	gorav				yes				not-asked	-		accepted
-implement-token-read-reports-its-failure	in2	2026-12-21T05:20:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:71	implement		middots				yes				cleared	-		accepted
-report-delivered-hud-grain-bytes	1ns	2026-12-21T05:39:00+0300	ce643ad75b781a023bdbff99cdedb7e8fdf859e8	275bc837601f7ff1c2a51f9940389c80da74b415	returned	RETURNS-1NS.md:141	report						yes				cleared	-		accepted
-implement-stash-backup-reports-its-state	in2	2026-12-21T06:16:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:72	implement		middots				yes				cleared	-		accepted
+implement-share-url-memory-read	in2	2026-12-21T03:34:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:66	implement		middots		unmeasured		yes				cleared	-		accepted
+implement-command-refusal-truth	1ns	2026-12-21T04:02:00+0300	33f3096edc27b4847dc72d0f6d31ce101b4173f6	4dc5a3d0b9cf4e401449574e44d4a45bdda5d4b0	returned	RETURNS-1NS.md:137	bytes=present	gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+implement-reload-guard-without-storage	in2	2026-12-21T04:02:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	4dc5a3d0b9cf4e401449574e44d4a45bdda5d4b0	returned	RETURNS-IN2TINCT.md:67	implement		middots		unmeasured		yes				cleared	-		accepted
+implement-emitglsl-typed-refusal	1ns	2026-12-21T04:17:00+0300	3b29866563097efd8e9ad4634972e288bda7e881	70d37ea33f56f088ee25e079a7db4276f98d7f00	returned	RETURNS-1NS.md:138	bytes=present	gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+implement-report-unsaved-mailing-layout	in2	2026-12-21T04:17:00+0300	ce643ad75b781a023bdbff99cdedb7e8fdf859e8	70d37ea33f56f088ee25e079a7db4276f98d7f00	returned	RETURNS-IN2TINCT.md:68	implement		middots		unmeasured		yes				cleared	-		accepted
+implement-bake-reports-its-rewrite-count	1ns	2026-12-21T04:45:00+0300	ea67e22c442b78f35b8f48f3ff202bf06a372bcf	319a501e7797c86387a8332dbda952d81e784294	returned	RETURNS-1NS.md:139	bytes=present	gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+implement-report-legacy-fold-migration	in2	2026-12-21T04:45:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	319a501e7797c86387a8332dbda952d81e784294	returned	RETURNS-IN2TINCT.md:69	implement		middots		unmeasured		yes				cleared	-		accepted
+implement-recovery-read-reports-a-corrupt-record	in2	2026-12-21T05:31:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:70	implement		middots		unmeasured		yes				cleared	-		accepted
+implement-multiplier-reports-why-it-is-one	1ns	2026-12-21T05:31:00+0300	86bfe44c491e7c0bae2407e05aaa87f94770722f		returned	RETURNS-1NS.md:140	bytes=present	gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+implement-token-read-reports-its-failure	in2	2026-12-21T05:20:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:71	implement		middots		unmeasured		yes				cleared	-		accepted
+report-delivered-hud-grain-bytes	1ns	2026-12-21T05:39:00+0300	ce643ad75b781a023bdbff99cdedb7e8fdf859e8	275bc837601f7ff1c2a51f9940389c80da74b415	returned	RETURNS-1NS.md:141	report				unmeasured		yes				cleared	-		accepted
+implement-stash-backup-reports-its-state	in2	2026-12-21T06:16:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:72	implement		middots		unmeasured		yes				cleared	-		accepted
 implement-node-source-refusal-witness	1ns	2026-12-21T06:23:00+0300	3d8ebe58639f1d53477222b0e7e3d6453edcd2e9		withdrawn												not-asked	-		unrecorded
 implement-hls-vod-refusal-witness	in2	2026-12-21T06:23:00+0300	3d8ebe58639f1d53477222b0e7e3d6453edcd2e9		withdrawn												not-asked	-		unrecorded
-report-node-source-refusals	1ns	2026-12-21T06:39:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-1NS.md:142	report		gorav				yes				cleared	-		accepted
-report-hls-vod-refusals	in2	2026-12-21T06:39:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:73	report		gorav				yes				cleared	-		accepted
-implement-audio-selection-wiring-receipt	1ns	2026-12-21T06:57:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	02d4dae6c0835d6d7080e107cb369ba67668fd51	returned	RETURNS-1NS.md:143	implement		gorav				yes				cleared	-		accepted
-implement-shelf-load-distinguishes-a-missing-archive	in2	2026-12-21T07:01:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:74	implement		middots				yes				cleared	-		accepted
+report-node-source-refusals	1ns	2026-12-21T06:39:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-1NS.md:142	report		gorav		unmeasured		yes				cleared	-		accepted
+report-hls-vod-refusals	in2	2026-12-21T06:39:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:73	report		gorav		unmeasured		yes				cleared	-		accepted
+implement-audio-selection-wiring-receipt	1ns	2026-12-21T06:57:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	02d4dae6c0835d6d7080e107cb369ba67668fd51	returned	RETURNS-1NS.md:143	implement		gorav		unmeasured		yes				cleared	-		accepted
+implement-shelf-load-distinguishes-a-missing-archive	in2	2026-12-21T07:01:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:74	implement		middots		unmeasured		yes				cleared	-		accepted
 report-dead-tests-in-the-audio-crop-timing-families	1ns	2026-12-21T07:52:00+0300	a3ec788fef2512b781f25d2a1a9c90c5322cd9c5	678f45634cb29d73b3c8af0ff313b2b1957dbe31	superseded	record	bytes=not-applicable						yes				not-asked	-		unrecorded
-implement-editor-draft-read-is-not-an-absence	in2	2026-12-21T08:35:23+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	b07214a885aad12417ceda745a73d6b90118df48	returned	RETURNS-IN2TINCT.md:75	implement		middots				yes				cleared	-		accepted
-report-middots-test-surfaces-and-what-their-green-means	in2	2026-12-21T08:35:27+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:76	report		middots				yes				cleared	-		accepted
-implement-logo-cache-read-reports-which-state-it-is-in	in2	2026-12-21T10:49:57+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:77	implement		middots				yes				cleared	-		accepted
-implement-entropy-provenance-names-why-a-source-fell-back	in2	2026-12-21T10:49:57+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	45331817b540aba57f6c4bdb9a16e340ff0eb81a	returned	RETURNS-IN2TINCT.md:78	implement		middots				yes				not-asked	-		accepted
-implement-share-revocation-time-is-not-silently-null	in2	2026-12-21T11:22:18+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:79	implement		middots				yes				cleared	-		accepted
-implement-library-load-failure-is-not-readiness	in2	2026-12-21T11:34:25+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	d4233b00bd38a66e5f822bb412f20be4bfb7e6ac	returned	RETURNS-IN2TINCT.md:80	implement		middots				yes				cleared	-		accepted
+implement-editor-draft-read-is-not-an-absence	in2	2026-12-21T08:35:23+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	b07214a885aad12417ceda745a73d6b90118df48	returned	RETURNS-IN2TINCT.md:75	implement		middots		unmeasured		yes				cleared	-		accepted
+report-middots-test-surfaces-and-what-their-green-means	in2	2026-12-21T08:35:27+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:76	report		middots		unmeasured		yes				cleared	-		accepted
+implement-logo-cache-read-reports-which-state-it-is-in	in2	2026-12-21T10:49:57+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:77	implement		middots		unmeasured		yes				cleared	-		accepted
+implement-entropy-provenance-names-why-a-source-fell-back	in2	2026-12-21T10:49:57+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	45331817b540aba57f6c4bdb9a16e340ff0eb81a	returned	RETURNS-IN2TINCT.md:78	implement		middots		unmeasured		yes				not-asked	-		accepted
+implement-share-revocation-time-is-not-silently-null	in2	2026-12-21T11:22:18+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	RETURNS-IN2TINCT.md:79	implement		middots		unmeasured		yes				cleared	-		accepted
+implement-library-load-failure-is-not-readiness	in2	2026-12-21T11:34:25+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	d4233b00bd38a66e5f822bb412f20be4bfb7e6ac	returned	RETURNS-IN2TINCT.md:80	implement		middots		unmeasured		yes				cleared	-		accepted
 implement-scope-hash-failure-is-not-a-null-scope	in2	2026-12-21T13:07:33+0300	315f12fb582e61918ea775814e611d6c1fe8d59e	90e4e242791008348d6f0ce072cac0effbff7041	landed	peer record		the middots seat	middots		yes		yes				not-asked	-		unrecorded
 implement-lease-acquire-refusal-names-its-reason	1ns	2026-12-21T12:03:16+0300	9701319586ae70a774f5ce5621d5f330eefc5461	5668a7e89e5b5b53030d9170d4c09297ab47d1e7	superseded	record	implement	gorav seat	gorav				yes				not-asked	-		accepted
 implement-late-handoff-is-a-recorded-violation	1ns	2026-12-21T13:07:07+0300	dcb141386624da8269f6d9da7b62af3697bea6db		landed	peer record 13:09:10 (isolated run 13:10:30)		gorav-mimari	gorav		yes		yes				not-asked	-		unrecorded
@@ -928,22 +928,22 @@ implement-report-shader-rewrite-unavailable	1ns	2026-12-21T20:09:39+03:00	808308
 implement-explain-video-source-refusal	1ns	2026-12-21T20:12:23+03:00	302600eacf8798f31e33d43d48378ebc76ba958d		unrecorded				gor				no				cleared	-		accepted
 implement-f2-exemption-reads-the-modules-own-spelling	1ns	2026-12-21T20:18:05+03:00	a4c184482eccd343d73f90b940a80038204ca1b1	741ec9965f161adf73cd2704b92ed1b3da13d655	unrecorded				gor				no				cleared	-		accepted
 implement-f2-counts-its-own-false-positives	1ns	2026-12-21T20:20:41+03:00	35688a4eb81669900242cd519e7b9315e9fc92d0		unrecorded								no				cleared	-		accepted
-implement-counts-mode-names-its-unmapped-families	1ns	2026-12-21T20:32:57+03:00	6f7cc1d58cab9a36a0c327c8160b9d6b5bb8a46c		returned	peer record 2026-12-21T20:46 #1							no				not-asked	-		accepted
-implement-media-title-reads-with-its-own-fallback	1ns	2026-12-21T20:35:52+03:00	982564ee9f1e2b5e0162f65d30cb0cfefe5824e9		returned	peer record 2026-12-21T20:46 #1							no				not-asked	-		accepted
+implement-counts-mode-names-its-unmapped-families	1ns	2026-12-21T20:32:57+03:00	6f7cc1d58cab9a36a0c327c8160b9d6b5bb8a46c		returned	peer record 2026-12-21T20:46 #1					unmeasured		no				not-asked	-		accepted
+implement-media-title-reads-with-its-own-fallback	1ns	2026-12-21T20:35:52+03:00	982564ee9f1e2b5e0162f65d30cb0cfefe5824e9		returned	peer record 2026-12-21T20:46 #1					unmeasured		no				not-asked	-		accepted
 1ns-306	1ns	2026-12-12T07:20:00+03:00	872c7abdbc65a69a73fa09a9a8252ad12cee29d8		withdrawn	record							no				not-asked	-		unrecorded
 team2-01	in2	2026-12-09T05:42:32+03:00	83c9bb887d19f1080c7259cde55d187c19e2c345		not-a-card	"its own TASK.md says ""Not a lab card, does not count against any lab cap""; the mapping returned under returns/team2-01/ and was pulled 2026-12-12"							no				not-asked	-		unrecorded
 demuxer-guard-branches	in2	2026-11-22T23:36:37+03:00	459bd3f515e5a96c3d0a069511b3ff5fbe8a5fa7		withdrawn	standing predecessor of in2-7 (dispatched); the demuxer branch-test work travelled as in2-7, so this packet is not a separate card							no				not-asked	-		unrecorded
 harness	1ns	2026-10-27T18:33:08+03:00	ff50c890f3f12d7d0f1fcc724c29f06d8c22e99c		not-a-card	packets/w-0218-photon-source-noise/harness (run.py, observer.lua, run.sh) is a harness subdirectory, not a card packet; its parent packet carries its own CROUPIER rows											not-asked	-		unrecorded
 implement-counts-rows-wait-for-a-complete-count	1ns	2026-12-21T21:20:39+03:00	10b71220d44d28ef915c4908ff4a99895aa0da4e		landed	peer record 21:25	implement	gor-lane	gor		yes	2026-12-25T15:44:00+03:00	no				not-asked	-		accepted
 implement-media-title-display-reads-the-property	1ns	2026-12-21T21:20:39+03:00	10b71220d44d28ef915c4908ff4a99895aa0da4e		unrecorded	peer record 21:25	implement	gorav-mimari	gorav				no				not-asked	-		accepted
-implement-termination-reason-snapshots-its-exit-decision	1ns	2026-12-21T22:20:50+03:00	540608fd1ae096e8fdaefac546f352c0f15c37e9	f5d5088a4becb6bb992ec8248650d7bae75378a1	returned	RETURNS-1NS.md:147	implement	gorav-mimari	gorav				yes				not-asked	-		accepted
+implement-termination-reason-snapshots-its-exit-decision	1ns	2026-12-21T22:20:50+03:00	540608fd1ae096e8fdaefac546f352c0f15c37e9	f5d5088a4becb6bb992ec8248650d7bae75378a1	returned	RETURNS-1NS.md:147	implement	gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
 implement-interval-walk-starts-at-the-window-edge	1ns	2026-12-21T22:23:02+0300	c45d33a13be624e25179a0e20d6674d71ad78649	d06f84fed1502c8e49fb13d45eefdd1f6646d1ec	superseded	peer record 22:25:26	implement						yes				not-asked	-		accepted
-implement-srt-missing-end-is-not-a-bad-timestamp	1ns	2026-12-21T22:35:00+03:00	0430da359e9401a236d9ceb1c0eae5d80f2d8a1e		returned	RETURNS-1NS.md:150	implement	gorav-mimari	gorav				yes				not-asked	-		accepted
-implement-present-record-refusal-names-its-reason	1ns	2026-12-21T22:56:00+03:00	a02a22c08fa90ec5e924895916339e1fc8f720cb	6e0ce1f00106ea729edad0a20c61f713134cf29d	returned	RETURNS-1NS.md:151	implement	gorav-mimari	gorav				yes				not-asked	-		accepted
-implement-export-line-failure-names-itself	in2	2026-12-21T23:50:00+03:00	cb6e5f7fc92d2f8748934bbc03a225040ad1d557		returned	RETURNS-1NS.md:152	implement	gorav-mimari	gorav				yes				not-asked	-		accepted
+implement-srt-missing-end-is-not-a-bad-timestamp	1ns	2026-12-21T22:35:00+03:00	0430da359e9401a236d9ceb1c0eae5d80f2d8a1e		returned	RETURNS-1NS.md:150	implement	gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+implement-present-record-refusal-names-its-reason	1ns	2026-12-21T22:56:00+03:00	a02a22c08fa90ec5e924895916339e1fc8f720cb	6e0ce1f00106ea729edad0a20c61f713134cf29d	returned	RETURNS-1NS.md:151	implement	gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+implement-export-line-failure-names-itself	in2	2026-12-21T23:50:00+03:00	cb6e5f7fc92d2f8748934bbc03a225040ad1d557		returned	RETURNS-1NS.md:152	implement	gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
 implement-embedded-cue-refusals-name-their-cause	1ns	2026-12-22T00:18:00+03:00	77d2113e24a58526c45b6277d2d9b739a397438d		withdrawn	peer record 00:18							yes				not-asked	-		unrecorded
-implement-windowed-restore-clamps-to-the-visible-frame	1ns	2026-12-22T00:37:00+03:00	a02a22c08fa90ec5e924895916339e1fc8f720cb	92173baec2c7da17056bfacf2c85120baf63d057	returned	RETURNS-1NS.md:153	implement	gorav-mimari	gorav				yes				not-asked	-		accepted
-report-zoomed-rail-origin-against-the-ceiling	1ns	2026-12-22T00:39:00+03:00	a02a22c08fa90ec5e924895916339e1fc8f720cb	993ad8070225e98011afb7f179f5cea6b165714c	returned	peer record 2026-12-22T00:43 #2	report	gor-lane	gor				yes				not-asked	-		accepted
+implement-windowed-restore-clamps-to-the-visible-frame	1ns	2026-12-22T00:37:00+03:00	a02a22c08fa90ec5e924895916339e1fc8f720cb	92173baec2c7da17056bfacf2c85120baf63d057	returned	RETURNS-1NS.md:153	implement	gorav-mimari	gorav		unmeasured		yes				not-asked	-		accepted
+report-zoomed-rail-origin-against-the-ceiling	1ns	2026-12-22T00:39:00+03:00	a02a22c08fa90ec5e924895916339e1fc8f720cb	993ad8070225e98011afb7f179f5cea6b165714c	returned	peer record 2026-12-22T00:43 #2	report	gor-lane	gor		unmeasured		yes				not-asked	-		accepted
 implement-swift-typecheck-gate-says-clean-only-when-the-compiler-is	1ns	2026-12-22T02:14:00+03:00	d838442c17c6b20b1cd5c85d2ddf809545326b16		withdrawn	peer record 02:21							yes				not-asked	-		unrecorded
 implement-overlay-trace-reports-the-edge-it-leaves	in2	2026-12-22T02:14:00+03:00	b192638ee490ca546a19d6a33291b903de627fbd	d838442c17c6b20b1cd5c85d2ddf809545326b16	parked	-							yes				not-asked	-		unrecorded
 implement-colour-refusal-names-its-cause	1ns	2026-12-22T05:40:00+03:00	021d40470cda455938987679b61ac8d1c13e14d8		landed	RETURNS-1NS.md:155	implement	gorav-mimari	gorav		yes	2026-12-25T15:44:00+03:00	yes				not-asked	-		accepted
@@ -994,31 +994,31 @@ report-the-publish-site-test-counts-one	1ns	2026-12-22T15:05:00+03:00	9fd6f92855
 report-the-witness-scope-test-blind-to-scope	1ns	2026-12-22T15:05:00+03:00	42bba844070918f90b50fbef0823ad35c24a7d06		unrecorded	-							no				not-asked	-		unrecorded
 report-the-one-tree-test-subset-only	1ns	2026-12-22T15:05:00+03:00	623fc1ad540c861721013e4f14f39297bac1ea06		unrecorded	-							no				not-asked	-		unrecorded
 implement-a-refused-selection-names-why	1ns	2026-12-22T15:33:00+03:00	d4d703acd71ea58576beb7064389fabd76d51f3a		unrecorded	record							yes				not-asked	-		unrecorded
-implement-a-backend-refusal-keeps-its-code	in2	2026-12-22T16:00:00+03:00	525550aa9f0d15d44eff210c41ae16c5951c2d8b	c8f38d58b071ba692ed01b036bcc56a7dc3b57a3	superseded	record		the gorav architect	goreda/gorav main		no		yes				not-asked	-		accepted
+implement-a-backend-refusal-keeps-its-code	in2	2026-12-22T16:00:00+03:00	525550aa9f0d15d44eff210c41ae16c5951c2d8b	c8f38d58b071ba692ed01b036bcc56a7dc3b57a3	superseded	record		the gorav architect	goreda/gorav main		unmeasured		yes				not-asked	-		accepted
 implement-a-fontsize-refusal-names-its-cause	1ns	2026-12-22T18:00:00+03:00	c8f38d58b071ba692ed01b036bcc56a7dc3b57a3		unrecorded	record		the gorav architect	goreda/gorav main				yes				not-asked	-		unrecorded
-implement-a-missing-transfer-is-not-an-out-of-route-value	in2	2026-12-22T18:05:00+03:00	bc87eb88ba60329d222e8653a5febbcb7f7fe3c7	44baff7bda16da6c8578807b1232342a36b9e960	superseded	record		the gorav architect	goreda/gorav main		no		yes				not-asked	-		accepted
+implement-a-missing-transfer-is-not-an-out-of-route-value	in2	2026-12-22T18:05:00+03:00	bc87eb88ba60329d222e8653a5febbcb7f7fe3c7	44baff7bda16da6c8578807b1232342a36b9e960	superseded	record		the gorav architect	goreda/gorav main		unmeasured		yes				not-asked	-		accepted
 implement-a-failed-load-can-be-retried	in2	2026-12-22T10:32:00+03:00	2a9023efa9d6f82eadad01198504c03b8e9987de		retired		implement	the middots seat	middots				yes				not-asked	-		unrecorded
 implement-a-gate-with-no-capture-is-not-clean	in2		e6e40e6722500a5bd373caadc72dc2c13e66349d		unrecorded			gorav architect	gorav								cleared	-		accepted
 review-the-receipt-line-resolves	1ns	2026-12-23T00:30:00+03:00	a48edbd2d75d238a68752bb68cdbf430e433ecd8		unrecorded								no				not-asked	-		unrecorded
 review-what-a-status-line-must-carry	1ns	2026-12-23T01:00:00+03:00	c7a31cf2c6de2df97e802cbf055bbc7467c0e241		unrecorded								no				not-asked	-		unrecorded
 implement-expire-trims-the-cadence-samples	1ns	2026-12-23T03:19:04+03:00	f396ae681714e3f38a09f2b3f08df21f8a9fdeaf		landed			gorav-mimari	gorav		yes						not-asked	-		unrecorded
-implement-fetch-calls-carry-their-deadline	in2	2026-12-23T03:35:54+03:00	d715b3046b2bf191d051baf982bd14a3b7a5040e	2eb75789a1328a92aa032e42c6e63ee940429db7	returned	RETURNS-IN2TINCT.md:98		the middots seat	middots								not-asked	-		accepted
+implement-fetch-calls-carry-their-deadline	in2	2026-12-23T03:35:54+03:00	d715b3046b2bf191d051baf982bd14a3b7a5040e	2eb75789a1328a92aa032e42c6e63ee940429db7	returned	RETURNS-IN2TINCT.md:98		the middots seat	middots		unmeasured						not-asked	-		accepted
 implement-expire-is-idempotent	1ns	2026-12-23T04:29:41+03:00	c1468d4fced94802c7647da72e5e1b1c0e178ed8		unrecorded												cleared	-		accepted
 implement-join-path-carries-its-status	in2	2026-12-23T04:32:11+03:00	7e75bdd8711c782e82dc63d444ccaa70e1d1814e		unrecorded			middots seat	middots								cleared	-		accepted
-implement-admin-probe-read-has-its-own-deadline	in2	2026-12-23T05:13:23+03:00	45ed1bfceaf16c8b75d5e02bd8ebda97731ed2a5		returned	docs/bridge/RETURN-CORRECTIONS-20261224.tsv:5		middots seat	middots								not-asked	-		accepted
+implement-admin-probe-read-has-its-own-deadline	in2	2026-12-23T05:13:23+03:00	45ed1bfceaf16c8b75d5e02bd8ebda97731ed2a5		returned	docs/bridge/RETURN-CORRECTIONS-20261224.tsv:5		middots seat	middots		unmeasured						not-asked	-		accepted
 implement-a-check-that-cannot-check-does-not-exit-clean	in2	2026-12-23T18:57:28+03:00	3355da9de9b86c8efaebd30fba76cbdef4b657a6		returned	docs/bridge/RETURN-CORRECTIONS-20261224.tsv:6	patch + isolated measurement (no product run, no integration, no push)	in2	gor			2026-12-23T19:00:00+03:00	yes	no slice is carried: the base this card is read against, the file, its bytes and its line ranges are private and travel in the private attachment (rule 196)			cleared	-		accepted
 implement-lease-acquire-refusal-names-its-reason	1ns	2026-12-23T06:08:00+03:00	9701319586ae70a774f5ce5621d5f330eefc5461	5668a7e89e5b5b53030d9170d4c09297ab47d1e7	unrecorded	RETURNS-1NS.md:157		gorav-mimari	gorav					record			not-asked	-		disputed
 implement-scale-refusal-names-which-bound	1ns	2026-12-23T06:03:00+03:00	1eb54d06b48e0c73375f4833a48a52a90e31a281	12c41fdbf4a1e9257ec9efb6c076fc2529cb8ad6	unrecorded	RETURNS-1NS.md:158		gorav-mimari	gorav					record			not-asked	-		disputed
-implement-a-backend-refusal-keeps-its-code	in2		525550aa9f0d15d44eff210c41ae16c5951c2d8b	c8f38d58b071ba692ed01b036bcc56a7dc3b57a3	superseded			in2 seat	gorav		no						not-asked	-		accepted
-implement-a-missing-transfer-is-not-an-out-of-route-value	in2		bc87eb88ba60329d222e8653a5febbcb7f7fe3c7	44baff7bda16da6c8578807b1232342a36b9e960	superseded			in2 seat	gor		no						not-asked	-		accepted
+implement-a-backend-refusal-keeps-its-code	in2		525550aa9f0d15d44eff210c41ae16c5951c2d8b	c8f38d58b071ba692ed01b036bcc56a7dc3b57a3	superseded			in2 seat	gorav		unmeasured						not-asked	-		accepted
+implement-a-missing-transfer-is-not-an-out-of-route-value	in2		bc87eb88ba60329d222e8653a5febbcb7f7fe3c7	44baff7bda16da6c8578807b1232342a36b9e960	superseded			in2 seat	gor		unmeasured						not-asked	-		accepted
 implement-lease-acquire-refusal-names-its-reason	1ns	2026-12-23T06:42:00+03:00	9701319586ae70a774f5ce5621d5f330eefc5461	5668a7e89e5b5b53030d9170d4c09297ab47d1e7	unrecorded	RETURNS-1NS.md:157		gorav-mimari	gorav								not-asked	-		disputed
 implement-scale-refusal-names-which-bound	1ns	2026-12-23T06:44:00+03:00	1eb54d06b48e0c73375f4833a48a52a90e31a281	12c41fdbf4a1e9257ec9efb6c076fc2529cb8ad6	unrecorded	RETURNS-1NS.md:158		gorav-mimari	gorav								not-asked	-		disputed
 implement-a-leak-is-named-not-counted	1ns	2026-12-23T07:29:00+03:00			retired												not-asked	-		unrecorded
-implement-a-feed-refusal-names-which-refusal	1ns	2026-12-23			returned	RETURNS-1NS.md:159		the 1ns seat	gorav								not-asked	-		accepted
+implement-a-feed-refusal-names-which-refusal	1ns	2026-12-23			returned	RETURNS-1NS.md:159		the 1ns seat	gorav		unmeasured						not-asked	-		accepted
 implement-a-tests-job-prints-its-own-totals	1ns	2026-12-23T23:34:33+03:00	f0993fff48f21a3821775244b1b354e78bafbf8c		unrecorded	record		goreda	gorav						intake seat	2026-12-23T23:29:00+03:00	cleared	-		accepted
 implement-a-discard-that-cannot-be-accepted-is-counted	1ns	2026-12-23T07:50:00+03:00	b8941f52c84aff99b89671029d3c670a1fd2f58f	5ee17daf721fdaf34e79a85c386e73423acdc222	not-landed				gorav								not-asked	-		unrecorded
 report-returns-rows-read-back-into-their-columns	1ns	2026-12-23T08:04:00+03:00			unrecorded	record											not-asked	-		unrecorded
-report-an-export-assertion-that-may-not-be-true	1ns	2026-12-23T09:43:00+03:00			returned	peer record 10:32		gorav-mimari	gorav								not-asked	-		accepted
+report-an-export-assertion-that-may-not-be-true	1ns	2026-12-23T09:43:00+03:00			returned	peer record 10:32		gorav-mimari	gorav		unmeasured						not-asked	-		accepted
 implement-an-outage-is-not-a-missing-flow	in2	2026-12-23T13:05:00+03:00		f47fd02e0545e1f0f4181599a693e16dd3383d70	superseded			the middots seat	goreda/middots main								not-asked	-		accepted
 report-whether-the-wireframe-expected-value-or-the-measurement-is-wrong	1ns	2026-12-23T15:02:00+03:00	6e12ffe00f9abb91d0eff82e05550462e101f704	bc398892893598d434c756fd630d2bbdbbb738e1	superseded			1ns	instinct			2026-12-23T15:30:00+03:00	yes				not-asked	-		accepted
 implement-overlay-trace-names-fractional-and-two-edge-overflow	in2		c3bad5c67cb529dc875d08ef69893192f070cfa0	1b1a9409ae4027193b53c026b9e03e14ad8e5958	unrecorded			1ns	gor				yes				cleared	-		accepted
