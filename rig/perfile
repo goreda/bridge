@@ -191,6 +191,17 @@ SELECTOR = re.compile(r"#selector\(([^)]*)\)")
 CANNOT = re.compile(r"cannot find (?:type )?'([^']+)' in scope")
 
 
+PRINTED_CLASSES = {"real": 0}
+CLASS_MISMATCH = [False]
+
+
+def pcls(kind):
+    PRINTED_CLASSES[kind] = PRINTED_CLASSES.get(kind, 0) + 1
+printed_platform = 0
+printed_stubgap = 0
+printed_objc = 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True)
@@ -623,6 +634,7 @@ def main():
             if gaps:
                 for e, typ, member, why in gaps:
                     d = DIAG.match(e)
+                    pcls("stub-gap")
                     print("perfile: stub-gap %s:%s:%s symbol=%s.%s stub=%s" % (
                         f, d.group(2) if d else "", d.group(3) if d else "", typ, member,
                         why or stub_member_index_file.get((typ, member), "stubs")))
@@ -635,6 +647,7 @@ def main():
             if moved:
                 for e in moved:
                     d = DIAG.match(e)
+                    pcls("platform")
                     print("perfile: platform %s:%s:%s member=%s stub=Foundation (Linux'te yok, macOS'ta var)" % (
                         f, d.group(2) if d else "", d.group(3) if d else "",
                         (MOVED.search(e).group(0) if MOVED.search(e) else "")[:60]))
@@ -649,6 +662,7 @@ def main():
                     ctype = u.group(1)
                     if ctype_declared_in_glibc(ctype, swiftc, common, ambig_cache):
                         d = DIAG.match(e)
+                        pcls("platform")
                         print("perfile: platform %s:%s:%s member=%s stub=Glibc (Linux'ta pointer, macOS'ta struct)" % (
                             f, d.group(2) if d else "", d.group(3) if d else "", ctype))
                         amb.append(e)
@@ -657,6 +671,7 @@ def main():
                 g = MEMBER_GAP.search(e)
                 if g and g.group(2) in MACOS_ONLY:
                     d = DIAG.match(e)
+                    pcls("platform")
                     print("perfile: platform %s:%s:%s member=%s.%s stub=Foundation (macOS-only: %s)" % (
                         f, d.group(2) if d else "", d.group(3) if d else "", g.group(1), g.group(2), MACOS_ONLY[g.group(2)]))
                     amb.append(e)
@@ -668,6 +683,7 @@ def main():
                     mods = ambiguous_modules(name, swiftc, common, ambig_cache)
                     if len(mods) > 1:
                         d = DIAG.match(e)
+                        pcls("platform")
                         print("perfile: platform %s:%s:%s member=%s stub=%s (iki Clang modulu)" % (
                             f, d.group(2) if d else "", d.group(3) if d else "", name, "+".join(mods)))
                         amb.append(e)
@@ -689,6 +705,7 @@ def main():
                     first_platform_line = plat[0][0].split(": error: ", 1)[-1][:110]
                 for e, why in plat:
                     m = DIAG.match(e)
+                    pcls("platform")
                     print("perfile: platform %s:%s:%s member=%s" % (f, m.group(2) if m else "", m.group(3) if m else "", why))
                 platform += len(plat)
                 platform_files += 1
@@ -777,11 +794,14 @@ def main():
             print("perfile: RED %s errors=%d unresolved=%d first=%s" % (
                 f_orig, len(real), len(unres), real[0].split(": error: ", 1)[-1][:120]))
             if args.names:
-                for e in real[:40]:
-                    print("perfile:   " + e)
+                # Printed from the CLASSIFIED list, with its class on the line, and every one of them: a
+                # printer that dumps the pre-classification list printed 105 REAL lines under owners[real=6]
+                # (ops, 2026-12-25), and a printer that stops at 40 leaves the count with no name. Each
+                # diagnostic carries exactly one class, so no site is printed twice.
+                for e in real:
+                    print("perfile: real " + e)
                     printed += 1
-                if len(real) > 40:
-                    omitted += len(real) - 40
+                    PRINTED_CLASSES["real"] += 1
         elif own_count == 0:
             clean += 1
         else:
@@ -801,7 +821,8 @@ def main():
               "unresolved=%d objc=%d) - every diagnostic here belongs to another class, so this file is "
               "neither clean nor red" % (nf, nd, sg, pl, ca, cx, un, ob))
 
-    for f, line_no, sym in objc_sites[:40]:
+    for f, line_no, sym in objc_sites:
+        pcls("objc-site")
         print("perfile: objc-site %s:%d symbol=%s" % (f, line_no, sym))
 
     if args.classify:
@@ -864,6 +885,20 @@ def main():
           "+ unresolved=%d = %d = errors=%d" % (
               real_billed, platform, len(objc_sites), cascade, stubgap, context, unresolved,
               real_billed + carve, total))
+    # The check the printer owes the number: a class whose count is printed must have that many lines with
+    # its name on them. "Sayi var ad yok" and "ad var sayi yok" are the same defect seen from two sides, and
+    # this line refuses both (main, 2026-12-25).
+    printed_real = PRINTED_CLASSES.get("real", 0)
+    named = {"real": printed_real, "platform": PRINTED_CLASSES.get("platform", 0),
+             "stub-gaps": PRINTED_CLASSES.get("stub-gap", 0), "objc": PRINTED_CLASSES.get("objc-site", 0)}
+    declared = {"real": real_billed, "platform": platform, "stub-gaps": stubgap, "objc": len(objc_sites)}
+    mismatch = [(k, named[k], declared[k]) for k in named if named[k] != declared[k]]
+    print("perfile: printed-class %s" % " ".join(
+        "%s=%d/%d" % (k, named[k], declared[k]) for k in ("real", "platform", "stub-gaps", "objc")))
+    if mismatch:
+        print("perfile: FAIL - a class was counted without being named: %s"
+              % ", ".join("%s printed=%d declared=%d" % m for m in mismatch))
+        CLASS_MISMATCH[0] = True
     # Provenance, on every run: a count without the tree and the stub set it was measured against
     # reads as a contradiction the moment someone else measures a different tree (2026-12-22).
     def _tree_id():
@@ -939,6 +974,8 @@ def main():
             return 1
     print("perfile: boundary: primary-file typecheck against stub surfaces on Linux, not a Mac build; "
           "objc sites are outside what this gate can check.")
+    if CLASS_MISMATCH[0]:
+        return 1
     return 0 if red == 0 else 1
 
 
