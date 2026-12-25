@@ -354,6 +354,11 @@ def full_tree_count(root, allow, allow_r4=None):
     for rel in tracked(root):
         low = rel.lower()
         if low.endswith(SOURCE_EXT) or (low.endswith('.py') and PRODUCT_PATH.search(rel)):
+            if rel in allow:
+                # The allow list exempts this path, so it is not a refusal here either: counting it made the
+                # note every push prints disagree with the verdict it rides with (measured at bfbcb0852:
+                # full_tree=13 while the same tree's full run said findings=0, allow=15).
+                continue
             if PRODUCT_PATH.search(rel):
                 n += 1
                 continue
