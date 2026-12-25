@@ -621,8 +621,12 @@ def main():
           + (" | last 2h " + " ".join(f"{k} {v}" for k, v in sorted(unreachable_hot.items()))
              if unreachable_hot else " | last 2h bridge 0"))
     if no_route:
+        # A run that could not read its input is red, not a state of the code (main, 2026-12-25): NOT_RUN read as
+        # a verdict is how a gate that never ran looks exactly like a tree that passed. The rows these clones would
+        # have checked are unchecked, so the run says so and exits non-zero.
         print("VERIFY_NO_ROUTE " + " ".join(f"{k}={v}" for k, v in sorted(no_route.items()))
-              + " (this box has no clone of that repo; pass --gor-repo / --instinct-repo. Not a finding about the tree.)")
+              + " (this box has no clone of that repo; pass --gor-repo / --instinct-repo. Those rows were NOT "
+                "checked, and this run is red for that reason - not green, and not a finding about the tree.)")
     if unreadable_here:
         print("VERIFY_UNREADABLE_HERE " + " ".join(f"{k}={v}" for k, v in sorted(unreadable_here.items()))
               + " (the clone exists but cannot read those commits - shallow or unfetched. Not a finding about the tree.)")
@@ -1019,6 +1023,7 @@ def main():
     # A package this clone could not measure is not a pass: the coverage number above is over the packages it
     # could read, and the run says so in the same breath.
     bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified or unreadable or dpathnew
+               or no_route
                or (asset_rows and dpinunpinned) or (asset_rows and dsk_unpinned))
     return 1 if bad else 0
 

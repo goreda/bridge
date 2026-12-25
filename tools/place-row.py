@@ -95,6 +95,23 @@ def write_ledger(path, head, rows):
     open(path, "w", encoding="utf-8").write("\n".join(out) + "\n")
 
 
+
+def _git(*args):
+    """stdout of a git call in the ledger's own tree, or "" when it cannot answer."""
+    try:
+        r = subprocess.run(["git", "-C", str(pathlib.Path(__file__).resolve().parent.parent)] + list(args),
+                           capture_output=True, text=True)
+    except OSError:
+        return ""
+    return r.stdout.strip() if r.returncode == 0 else ""
+
+
+def _landing_ref():
+    """The ref this row is landing on: the branch's upstream, else origin/main."""
+    up = _git("rev-parse", "--abbrev-ref", "--symbolic-full-name", "@{u}")
+    return up or "origin/main"
+
+
 def main(argv):
     ap = argparse.ArgumentParser(description="place a row, or re-point one that exists")
     ap.add_argument("--action", choices=("place", "repoint"), required=True)
@@ -130,7 +147,11 @@ def main(argv):
         row[i["placed_at"]] = when
         rows.append(row)
         write_ledger(a.ledger, head, rows)
-        print("STAMP_PLACED %s placed_at=%s" % (a.path, when))
+        # The landing writes what it landed against, on its own line (main, 2026-12-25): a tree and a ref read
+        # here are the landing's own output, where a value filled in later by hand is a second measurement that
+        # can disagree with the first - which is how a cell came to say "no" for cards that were in the product.
+        print("STAMP_PLACED %s placed_at=%s tree=%s ref=%s"
+              % (a.path, when, _git("rev-parse", "HEAD") or "unknown", _landing_ref()))
         return 0
 
     if not hits:
