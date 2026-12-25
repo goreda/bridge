@@ -1,9 +1,9 @@
 {
   "card": "cand-in2-233",
   "lab": "in2",
-  "title": "TODO: one line, what the product does wrong at Sources/GorAVCore/GorAVLogLines.swift:64",
+  "title": "TODO: one line, what the product does wrong at GorAVLogLines.swift:64",
   "files": [
-    "Sources/GorAVCore/GorAVLogLines.swift"
+    "GorAVLogLines.swift"
   ],
   "tests": [
     "ACCEPTANCE-tests.swift"

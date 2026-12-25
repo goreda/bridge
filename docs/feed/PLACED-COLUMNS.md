@@ -35,7 +35,7 @@ next tool to read the column - the ledger audit among them - cannot tell the two
 above are the ones that did not follow it.
 
 For the record, and not as a correction: in `1ns-400` the legacy value is the sha256 of
-`files/Sources/GorAVSubtitles/SubtitleCueDelivery.swift`, which is why `1ns-400` and `1ns-400-r3`
+`SubtitleCueDelivery.swift`, which is why `1ns-400` and `1ns-400-r3`
 carried the same number for two different packets. The payload file behind the other eleven legacy
 values was not identified; they were checked only against the manifest digests, at the packet's
 current tree and at the commit the placement ledger names, and matched neither.

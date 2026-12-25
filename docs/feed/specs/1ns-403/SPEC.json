@@ -3,7 +3,7 @@
   "lab": "1ns",
   "title": "a dropped sidecar candidate says whether its path or its format was empty",
   "files": [
-    "Sources/GorAVSubtitles/SubtitleSidecarPlan.swift"
+    "SubtitleSidecarPlan.swift"
   ],
   "tests": [
     "CANDIDATE-tests.swift"

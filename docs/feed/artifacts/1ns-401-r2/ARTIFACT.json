@@ -5,6 +5,6 @@
   "merge": "exact",
   "post_sha256": "f646672fbbd79200925e1a8a0397f5c4226f8aa0a42c4a6b6304d3505354a566",
   "product_ref": "052d96f6",
-  "target": "Sources/GorAVSubtitles/EmbeddedCuePacket.swift",
+  "target": "EmbeddedCuePacket.swift",
   "written": "2026-12-19T06:30:57+0300"
 }

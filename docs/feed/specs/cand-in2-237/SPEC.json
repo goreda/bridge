@@ -1,9 +1,9 @@
 {
   "card": "cand-in2-237",
   "lab": "in2",
-  "title": "TODO: one line, what the product does wrong at Sources/GorAVCore/PhotonExportReadbackCore.swift:469",
+  "title": "TODO: one line, what the product does wrong at PhotonExportReadbackCore.swift:469",
   "files": [
-    "Sources/GorAVCore/PhotonExportReadbackCore.swift"
+    "PhotonExportReadbackCore.swift"
   ],
   "tests": [
     "ACCEPTANCE-tests.swift"

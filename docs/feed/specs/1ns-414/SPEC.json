@@ -3,7 +3,7 @@
   "candidate": "cand-1ns-414",
   "lab": "1ns",
   "title": "an ASS colour field that cannot be decoded names why, instead of answering nil for an absent field and for a malformed one alike",
-  "files": ["Sources/GorAVSubtitles/ASSParser.swift"],
+  "files": ["ASSParser.swift"],
   "tests": ["ASSCOLOURREFUSAL-tests.swift"],
   "include_modules": ["GorAVSubtitles"],
   "module": "GorAVSubtitles",
@@ -20,7 +20,7 @@
   "gap": "parseColour answers nil for an absent colour field and for a malformed one alike, so a caller cannot tell a style that carries no colour from a style whose colour is garbage",
   "base_ref": "vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd",
   "base_sha256": "82549e219ef01fb69472b42d3b760a8ba5dd5f9eafc435daeb84485ac16d7d23",
-  "live_ref": "gor's vendored archive/gor/Packages/gorav at 052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd (596 files), on the bridge at snapshots/052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd/archive/gor/Packages/gorav; Sources/GorAVSubtitles/ASSParser.swift sha256 82549e219ef01fb69472b42d3b760a8ba5dd5f9eafc435daeb84485ac16d7d23",
+  "live_ref": "gor's vendored gorav at 052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd (596 files), on the bridge at snapshots/052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd/archive/gor/Packages/gorav; ASSParser.swift sha256 82549e219ef01fb69472b42d3b760a8ba5dd5f9eafc435daeb84485ac16d7d23",
   "post_sha256": "4d705f72a73f97d73e6577fba5a3ec8e0d90bc93926693594355fb796362f839",
   "consumer_call_sites": "137"
 }

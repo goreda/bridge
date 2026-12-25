@@ -3,7 +3,7 @@
   "lab": "in2",
   "title": "a decode path that changes mid-session is nameable instead of invisible",
   "files": [
-    "Sources/GorAVCore/DecodePathCounter.swift"
+    "DecodePathCounter.swift"
   ],
   "tests": [
     "ACCEPTANCE-tests.swift"

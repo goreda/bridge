@@ -1,9 +1,9 @@
 {
   "card": "cand-in2-001",
   "lab": "in2",
-  "title": "TODO: one line, what the product does wrong at Sources/GorAVCore/AdmissionTable.swift:58",
+  "title": "TODO: one line, what the product does wrong at AdmissionTable.swift:58",
   "files": [
-    "Sources/GorAVCore/AdmissionTable.swift"
+    "AdmissionTable.swift"
   ],
   "tests": [
     "ACCEPTANCE-tests.swift"

@@ -41,16 +41,16 @@ card or lab, and the fix this round attempted.
 
 | link | subject | detail | fix attempted |
 | --- | --- | --- | --- |
-| cut | cand-1ns-011 | Sources/GorAVSubtitles/SubtitleSidecarPlan.swift:35 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-1ns-009 | Sources/GorAVSubtitles/SubtitlePlan.swift:267 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-1ns-008 | Sources/GorAVSubtitles/SubtitleCueOutput.swift:96 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-1ns-006 | Sources/GorAVSubtitles/SubtitleController.swift:135 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-1ns-005 | Sources/GorAVSubtitles/SubtitleAutoLoad.swift:34 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-1ns-003 | Sources/GorAVSubtitles/EmbeddedCueSession.swift:68 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-1ns-001 | Sources/GorAVSubtitles/ASSParser.swift:269 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-in2-011 | Sources/GorAVCore/StereoStreamMetadataTransport.swift:267 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-in2-010 | Sources/GorAVCore/PhotonExportReadbackCore.swift:466 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-in2-009 | Sources/GorAVCore/PhotonExportReadback.swift:141 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-011 | SubtitleSidecarPlan.swift:35 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-009 | SubtitlePlan.swift:267 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-008 | SubtitleCueOutput.swift:96 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-006 | SubtitleController.swift:135 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-005 | SubtitleAutoLoad.swift:34 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-003 | EmbeddedCueSession.swift:68 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-001 | ASSParser.swift:269 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-in2-011 | StereoStreamMetadataTransport.swift:267 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-in2-010 | PhotonExportReadbackCore.swift:466 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-in2-009 | PhotonExportReadback.swift:141 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
 | cut | 13 candidates | older than one round with no packet | the 10 oldest are listed; all need an acceptance test |
 
 # Stalls
@@ -61,15 +61,15 @@ card or lab, and the fix this round attempted.
 
 | link | subject | detail | fix attempted |
 | --- | --- | --- | --- |
-| cut | cand-1ns-011 | Sources/GorAVSubtitles/SubtitleSidecarPlan.swift:35 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-1ns-009 | Sources/GorAVSubtitles/SubtitlePlan.swift:267 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-1ns-008 | Sources/GorAVSubtitles/SubtitleCueOutput.swift:96 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-1ns-006 | Sources/GorAVSubtitles/SubtitleController.swift:135 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-1ns-005 | Sources/GorAVSubtitles/SubtitleAutoLoad.swift:34 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-1ns-003 | Sources/GorAVSubtitles/EmbeddedCueSession.swift:68 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-1ns-001 | Sources/GorAVSubtitles/ASSParser.swift:269 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-in2-011 | Sources/GorAVCore/StereoStreamMetadataTransport.swift:267 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-in2-010 | Sources/GorAVCore/PhotonExportReadbackCore.swift:466 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
-| cut | cand-in2-009 | Sources/GorAVCore/PhotonExportReadback.swift:141 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-011 | SubtitleSidecarPlan.swift:35 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-009 | SubtitlePlan.swift:267 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-008 | SubtitleCueOutput.swift:96 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-006 | SubtitleController.swift:135 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-005 | SubtitleAutoLoad.swift:34 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-003 | EmbeddedCueSession.swift:68 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-1ns-001 | ASSParser.swift:269 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-in2-011 | StereoStreamMetadataTransport.swift:267 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-in2-010 | PhotonExportReadbackCore.swift:466 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
+| cut | cand-in2-009 | PhotonExportReadback.swift:141 candidate 15 min, no packet | skeleton present: the acceptance test is the missing part, operator writes it |
 | cut | 13 candidates | older than one round with no packet | the 10 oldest are listed; all need an acceptance test |
 

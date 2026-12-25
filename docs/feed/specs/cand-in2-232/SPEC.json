@@ -1,9 +1,9 @@
 {
   "card": "cand-in2-232",
   "lab": "in2",
-  "title": "TODO: one line, what the product does wrong at Sources/GorAVCore/DecoderInventory.swift:106",
+  "title": "TODO: one line, what the product does wrong at DecoderInventory.swift:106",
   "files": [
-    "Sources/GorAVCore/DecoderInventory.swift"
+    "DecoderInventory.swift"
   ],
   "tests": [
     "ACCEPTANCE-tests.swift"

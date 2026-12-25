@@ -1,9 +1,9 @@
 {
   "card": "cand-in2-235",
   "lab": "in2",
-  "title": "TODO: one line, what the product does wrong at Sources/GorAVCore/OpenURLRouter.swift:125",
+  "title": "TODO: one line, what the product does wrong at OpenURLRouter.swift:125",
   "files": [
-    "Sources/GorAVCore/OpenURLRouter.swift"
+    "OpenURLRouter.swift"
   ],
   "tests": [
     "ACCEPTANCE-tests.swift"

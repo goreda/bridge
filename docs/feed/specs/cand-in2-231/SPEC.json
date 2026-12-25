@@ -1,9 +1,9 @@
 {
   "card": "cand-in2-231",
   "lab": "in2",
-  "title": "TODO: one line, what the product does wrong at Sources/GorAVCore/Boundary.swift:48",
+  "title": "TODO: one line, what the product does wrong at Boundary.swift:48",
   "files": [
-    "Sources/GorAVCore/Boundary.swift"
+    "Boundary.swift"
   ],
   "tests": [
     "ACCEPTANCE-tests.swift"

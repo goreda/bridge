@@ -4,10 +4,10 @@
   "lab": "in2",
   "title": "the present heartbeat names why it has no line, instead of answering nil for four different silences",
   "files": [
-    "Sources/GorAVCore/PresentSampler.swift"
+    "PresentSampler.swift"
   ],
   "extra_files": [
-    "Sources/GorAVCore/GorAVLogLines.swift"
+    "GorAVLogLines.swift"
   ],
   "tests": [
     "HEARTBEATSILENCE-tests.swift"
@@ -29,7 +29,7 @@
   "base_ref": "vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd",
   "base_sha256": "1ed5e934eed887a3893e2cc17ca6879637eb76747c252bc60bd4f870776bf799",
   "post_sha256": "e9d6f4e91338e8f96292a82d8dd8bb22d975985dbd5a3f9782a40c7674e3da2",
-  "live_ref": "gor's vendored archive/gor/Packages/gorav at 052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd (596 files), on the bridge at snapshots/052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd/archive/gor/Packages/gorav; Sources/GorAVCore/PresentSampler.swift sha256 1ed5e934",
+  "live_ref": "gor's vendored gorav at 052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd (596 files), on the bridge at snapshots/052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd/archive/gor/Packages/gorav; PresentSampler.swift sha256 1ed5e934",
   "consumer_call_sites": "25",
   "packet_note": "GorAVCore is copied as the two files this card needs (PresentSampler.swift patched, GorAVLogLines.swift base), not whole: the module's other files import CoreVideo and GorAVCAtomics, and a packet that cannot build on the lab's Linux host is not a card. Cut as in2-324: the feed issues in2-3xx, and in2-316 is in the desk's block.",
   "recut_reason": "the lab's build of in2-324 exited 1: PresentSampler.swift:49:50 - type 'PresentHeartbeatRefusal' does not conform to protocol 'Error'. Result's failure type must conform, and the r1 enum declared Equatable, Sendable and CustomStringConvertible only. r2 adds Error and nothing else; the test file is byte-identical."

@@ -73,12 +73,12 @@ LABS = ("1ns", "in2")
 
 # Lane routing: which lab owns which product tree.  A path matches the first prefix that fits.
 LANE_PREFIX = [
-    ("1ns", "Sources/GorAVSubtitles"),
-    ("in2", "Sources/GorAVPlaybackCore"),
-    ("in2", "Sources/GorAVNativeProbeKit"),
-    ("in2", "Sources/GorAVMetalPresenter"),
-    ("in2", "Sources/GorAVCore"),
-    ("in2", "Sources/GorAVEmbeddedShell"),
+    ("1ns", "GorAVSubtitles"),
+    ("in2", "GorAVPlaybackCore"),
+    ("in2", "GorAVNativeProbeKit"),
+    ("in2", "GorAVMetalPresenter"),
+    ("in2", "GorAVCore"),
+    ("in2", "GorAVEmbeddedShell"),
 ]
 
 # The seam classes the desk already works in: a failure that arrives as a plausible value.
@@ -229,7 +229,7 @@ def product_tree(explicit=None):
             return cand, f"gorav@{branch}:{sha}", sha
     # The product compiles gor's vendored tree, not goreda/gorav. A card cut from a gorav snapshot
     # lands on a line the product does not build - measured 2026-12-19: gor's
-    # archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleCueDelivery.swift is 9265 B / 190 L
+    # SubtitleCueDelivery.swift is 9265 B / 190 L
     # (sha256 14490ed7, carrying CueSampleRefusal / CueSampleOutcome / CueSampleCounters from
     # 1ns-300 and 1ns-301) while the gorav snapshot's is 4949 B / 96 L. The vendored tree therefore
     # wins over every gorav snapshot, and when none is on the bridge the round says so instead of
@@ -264,7 +264,7 @@ def product_tree(explicit=None):
                 snaps.append((os.path.getmtime(p), p, name))
     if not snaps:
         return None, ("no product tree: no vendored gor tree on the bridge "
-                      "(snapshots/*/archive/gor/Packages/gorav) and no gorav snapshot"), "unknown"
+                      "(snapshots/*gorav) and no gorav snapshot"), "unknown"
     # A snapshot can be a partial capture for one module (the desk refreshes those for single
     # cards). Mining one of those would silently shrink the pool to one lane, so prefer a full
     # capture: the newest snapshot that carries at least 100 Swift files, else the largest.
@@ -306,14 +306,14 @@ def parse_package(root):
     """Target name -> {path, deps} read from the product's Package.swift."""
     pkg = os.path.join(root, "Package.swift")
     if not os.path.exists(pkg):
-        # A byte snapshot carries Sources/ but not the manifest.  The SwiftPM layout is the
-        # evidence then: one module per directory under Sources/.
+        # A byte snapshot carries  but not the manifest.  The SwiftPM layout is the
+        # evidence then: one module per directory under .
         out = {}
         src = os.path.join(root, "Sources")
         if os.path.isdir(src):
             for name in sorted(os.listdir(src)):
                 if os.path.isdir(os.path.join(src, name)):
-                    out[name] = {"path": f"Sources/{name}", "deps": []}
+                    out[name] = {"path": f"{name}", "deps": []}
         return out
     text = open(pkg, encoding="utf-8").read()
     targets = {}
@@ -334,7 +334,7 @@ def parse_package(root):
         pm = re.search(r"path:\s*\"([^\"]+)\"", block)
         deps = re.findall(r"\"([A-Za-z0-9_.]+)\"", block.split("dependencies:", 1)[1]) \
             if "dependencies:" in block else []
-        targets[name] = {"path": pm.group(1) if pm else f"Sources/{name}", "deps": deps}
+        targets[name] = {"path": pm.group(1) if pm else f"{name}", "deps": deps}
     return targets
 
 
@@ -932,9 +932,9 @@ def build_packet(card, lab, spec, root, packet_dir, test_paths, patched_paths):
            '    targets: [']
     tdecl = []
     for mod in sorted(declared):
-        tdecl.append(f'        .target(name: "{mod}", path: "Sources/{mod}")')
+        tdecl.append(f'        .target(name: "{mod}", path: "{mod}")')
     run_deps = ", ".join(f'"{m}"' for m in sorted(declared))
-    tdecl.append(f'        .executableTarget(name: "run", dependencies: [{run_deps}], path: "Sources/run")')
+    tdecl.append(f'        .executableTarget(name: "run", dependencies: [{run_deps}], path: "run")')
     pkg.append(",\n".join(tdecl))
     pkg.append('    ]')
     pkg.append(')')
@@ -1409,7 +1409,7 @@ def recut(args):
         if f'name: "{missing}"' not in text:
             text = text.replace("    targets: [",
                                 f'    targets: [\n        .target(name: "{missing}", '
-                                f'path: "Sources/{missing}"),', 1)
+                                f'path: "{missing}"),', 1)
             text = text.replace(f'dependencies: [{", ".join(chr(34) + m + chr(34) for m in [])}]', "dependencies: []")
             write_if_changed(pkg_path, text)
     manifest = ["path\tbytes\tsha256\trole"]

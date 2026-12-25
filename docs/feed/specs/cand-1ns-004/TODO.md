@@ -1,6 +1,6 @@
 # cand-1ns-004
 
-Gap: Sources/GorAVSubtitles/SRTParser.swift:81
+Gap: SRTParser.swift:81
 
 a refusal is answered without a reason: guard !s.isEmpty, s.allSatisfy({ $0 >= "0" && $0 <= "9" }), let v = Int(s), v > 0 else { return false }
 
@@ -8,7 +8,7 @@ Module: GorAVSubtitles. Base snapshot:gorav-4b651d8d-modules@4b651d8d, sha256 56
 
 Two edits and this is a card:
 
-1. Edit `patched/Sources/GorAVSubtitles/SRTParser.swift` in place. The cut refuses a file identical to the base.
+1. Edit `SRTParser.swift` in place. The cut refuses a file identical to the base.
 2. Write `tests/ACCEPTANCE-tests.swift`: top-level code in one file, one
    PASS/FAIL line per check, `ALL_CHECKS_PASS n=<count>` at the end, and
    exit 1 with `NO_CHECKS_MEASURED` when nothing ran. The test imports the

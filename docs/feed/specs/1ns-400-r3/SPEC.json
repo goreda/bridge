@@ -2,7 +2,7 @@
   "card": "1ns-400-r3",
   "lab": "1ns",
   "title": "a refused cue sample names why instead of answering nil for four different reasons (re-cut: the live byte is the r1 base)",
-  "files": ["Sources/GorAVSubtitles/SubtitleCueDelivery.swift"],
+  "files": ["SubtitleCueDelivery.swift"],
   "tests": ["SAMPLEREFUSAL-tests.swift"],
   "include_modules": ["GorAVSubtitles"],
   "module": "GorAVSubtitles",
@@ -17,7 +17,7 @@
   "gap": "a refused sample answers nil for four different reasons: closed, foreign session, stale generation, non-finite film time",
   "base_ref": "snapshot:gorav-4b651d8d-modules@4b651d8d",
   "base_sha256": "8f8d3906f5affce5fbdff864be0ad8f6b54fc8de58e5d72363645b5687e2e779",
-  "live_ref": "gorav 7a353238743367701e7d84fc97eee1791b5d6ffe, Sources/GorAVSubtitles/SubtitleCueDelivery.swift sha256 8f8d3906 (4949 B, blob 0ac2e7908) - byte-identical to this cut's base, on the bridge at snapshots/main-bytes/gorav-7a3532387-extra/",
+  "live_ref": "gorav 7a353238743367701e7d84fc97eee1791b5d6ffe, SubtitleCueDelivery.swift sha256 8f8d3906 (4949 B, blob 0ac2e7908) - byte-identical to this cut's base, on the bridge at snapshots/main-bytes/gorav-7a3532387-extra/",
   "consumer_call_sites": "13",
   "recut_reason": "the r1 cut was marked `recut` because apply.tsv believed the live product file was c6eb6c2b; the live byte at gorav 7a3532387 is 8f8d3906, which is r1's own base, so the change sits on live bytes with no merge. The 04:13 packet's post-image 402736ee is the result, it is on the bridge, and the lane's G1312 run measured 11 of 11 on exactly these bytes. The card's stated 9 was wrong; the count is 11."
 }

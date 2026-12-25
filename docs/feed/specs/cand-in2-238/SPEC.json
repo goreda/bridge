@@ -1,9 +1,9 @@
 {
   "card": "cand-in2-238",
   "lab": "in2",
-  "title": "TODO: one line, what the product does wrong at Sources/GorAVNativeProbeKit/DemuxerPolicy.swift:45",
+  "title": "TODO: one line, what the product does wrong at DemuxerPolicy.swift:45",
   "files": [
-    "Sources/GorAVNativeProbeKit/DemuxerPolicy.swift"
+    "DemuxerPolicy.swift"
   ],
   "tests": [
     "ACCEPTANCE-tests.swift"

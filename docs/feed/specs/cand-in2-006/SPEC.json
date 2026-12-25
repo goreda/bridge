@@ -1,9 +1,9 @@
 {
   "card": "cand-in2-006",
   "lab": "in2",
-  "title": "TODO: one line, what the product does wrong at Sources/GorAVCore/LabSwrConverter.swift:101",
+  "title": "TODO: one line, what the product does wrong at LabSwrConverter.swift:101",
   "files": [
-    "Sources/GorAVCore/LabSwrConverter.swift"
+    "LabSwrConverter.swift"
   ],
   "tests": [
     "ACCEPTANCE-tests.swift"

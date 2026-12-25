@@ -727,9 +727,9 @@ def run_area_one(args, card, module, tree, swift, env, name, src_dir, tag):
     open(os.path.join(atree, "Package.swift"), "w", encoding="utf-8").write(
         "// swift-tools-version:5.9\nimport PackageDescription\n"
         f"let package = Package(name: \"area-{name}\", targets: ["
-        f".target(name: \"{module}\", path: \"Sources/{module}\"), "
+        f".target(name: \"{module}\", path: \"{module}\"), "
         f".executableTarget(name: \"{name}\", dependencies: [\"{module}\"], "
-        f"path: \"Sources/{name}\")])\n")
+        f"path: \"{name}\")])\n")
     aenv = dict(env)
     if args.fixtures:
         aenv["VTT_FIXTURES"] = args.fixtures
@@ -795,9 +795,9 @@ def synthesize_packet(card, args, sp):
     open(os.path.join(files, "Package.swift"), "w", encoding="utf-8").write(
         "// swift-tools-version:5.9\nimport PackageDescription\n"
         f"let package = Package(name: \"{card}\", targets: ["
-        f".target(name: \"{module}\", path: \"Sources/{module}\"), "
+        f".target(name: \"{module}\", path: \"{module}\"), "
         f".executableTarget(name: \"run\", dependencies: [\"{module}\"], "
-        f"path: \"Sources/run\")])\n")
+        f"path: \"run\")])\n")
     os.makedirs(os.path.join(files, "Sources", module), exist_ok=True)
     live_mod = os.path.join(args.product, "Sources", module)
     if os.path.isdir(live_mod):

@@ -2,7 +2,7 @@
   "card": "1ns-402",
   "lab": "1ns",
   "title": "a slot with no cue says whether it is hidden, empty or between cues",
-  "files": ["Sources/GorAVSubtitles/SubtitleController.swift"],
+  "files": ["SubtitleController.swift"],
   "tests": ["ACTIVECUE-tests.swift"],
   "include_modules": ["GorAVSubtitles"],
   "module": "GorAVSubtitles",

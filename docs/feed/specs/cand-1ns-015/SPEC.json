@@ -1,9 +1,9 @@
 {
   "card": "cand-1ns-015",
   "lab": "1ns",
-  "title": "TODO: one line, what the product does wrong at Sources/GorAVSubtitles/SRTParser.swift:90",
+  "title": "TODO: one line, what the product does wrong at SRTParser.swift:90",
   "files": [
-    "Sources/GorAVSubtitles/SRTParser.swift"
+    "SRTParser.swift"
   ],
   "tests": [
     "ACCEPTANCE-tests.swift"

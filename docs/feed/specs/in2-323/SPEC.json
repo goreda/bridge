@@ -4,7 +4,7 @@
   "lab": "in2",
   "title": "an audio track record that cannot be built names why, instead of answering nil for a negative container stream index",
   "files": [
-    "Sources/GorAVPlaybackCore/AudioTrackPlan.swift"
+    "AudioTrackPlan.swift"
   ],
   "tests": [
     "TRACKINDEXREFUSAL-tests.swift"
@@ -22,7 +22,7 @@
   "base_ref": "vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd",
   "base_sha256": "59a3f0a95268041c97f1d693c3471eaa5696d3c3475d88bc51a21a22ef61edba",
   "post_sha256": "93d7450cc8dd158f2c66bc158118122f039a1192ef27e1ef3adb630eb7ce0b40",
-  "live_ref": "gor's vendored archive/gor/Packages/gorav at 052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd (596 files); Sources/GorAVPlaybackCore/AudioTrackPlan.swift sha256 59a3f0a9",
+  "live_ref": "gor's vendored gorav at 052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd (596 files); AudioTrackPlan.swift sha256 59a3f0a9",
   "consumer_call_sites": "25",
   "packet_note": "GorAVPlaybackCore is copied as the one file this card needs: the module's other files import CoreVideo, Metal and the FFmpeg adapter, and a packet that cannot build on the lab's Linux host is not a card."
 }

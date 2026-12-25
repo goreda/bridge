@@ -1,6 +1,6 @@
 # cand-1ns-007
 
-Gap: Sources/GorAVSubtitles/SubtitleCueDelivery.swift:30
+Gap: SubtitleCueDelivery.swift:30
 
 absence is indistinguishable from failure: guard !closed, session == self.session, generation == self.generation, filmTime.isFinite else { return nil }
 
@@ -8,7 +8,7 @@ Module: GorAVSubtitles. Base snapshot:gorav-4b651d8d-modules@4b651d8d, sha256 8f
 
 Two edits and this is a card:
 
-1. Edit `patched/Sources/GorAVSubtitles/SubtitleCueDelivery.swift` in place. The cut refuses a file identical to the base.
+1. Edit `SubtitleCueDelivery.swift` in place. The cut refuses a file identical to the base.
 2. Write `tests/ACCEPTANCE-tests.swift`: top-level code in one file, one
    PASS/FAIL line per check, `ALL_CHECKS_PASS n=<count>` at the end, and
    exit 1 with `NO_CHECKS_MEASURED` when nothing ran. The test imports the

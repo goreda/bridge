@@ -1,9 +1,9 @@
 {
   "card": "cand-1ns-001",
   "lab": "1ns",
-  "title": "TODO: one line, what the product does wrong at Sources/GorAVSubtitles/ASSParser.swift:269",
+  "title": "TODO: one line, what the product does wrong at ASSParser.swift:269",
   "files": [
-    "Sources/GorAVSubtitles/ASSParser.swift"
+    "ASSParser.swift"
   ],
   "tests": [
     "ACCEPTANCE-tests.swift"

@@ -3,7 +3,7 @@
 **Verdict: no consumer.** The card adds `subStartOutcome` beside `subStart` in `SubtitleCueOutput`, and nothing in the product
 reads either. Measured 2026-12-19 05:47 +03 against `snapshot:gorav-4b651d8d-modules@4b651d8d`:
 
-- `subStart` appears once in the whole module - its own declaration at `Sources/GorAVSubtitles/SubtitleCueOutput.swift:94`.
+- `subStart` appears once in the whole module - its own declaration at `SubtitleCueOutput.swift:94`.
   Zero call sites.
 - `subStartOutcome`, the symbol this card would add, appears nowhere in the tree.
 

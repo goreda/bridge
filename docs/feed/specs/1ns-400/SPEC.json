@@ -2,7 +2,7 @@
   "card": "1ns-400",
   "lab": "1ns",
   "title": "a refused cue sample names why instead of answering nil for four different reasons",
-  "files": ["Sources/GorAVSubtitles/SubtitleCueDelivery.swift"],
+  "files": ["SubtitleCueDelivery.swift"],
   "tests": ["SAMPLEREFUSAL-tests.swift"],
   "include_modules": ["GorAVSubtitles"],
   "module": "GorAVSubtitles",

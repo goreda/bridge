@@ -3,8 +3,8 @@
   "lab": "1ns",
   "title": "a packet that produces no cue says why instead of returning an empty array (re-cut: the refusal conforms to Error)",
   "files": [
-    "Sources/GorAVSubtitles/EmbeddedCuePacket.swift",
-    "Sources/GorAVSubtitles/EmbeddedCueSession.swift"
+    "EmbeddedCuePacket.swift",
+    "EmbeddedCueSession.swift"
   ],
   "tests": [
     "CUEREFUSAL-tests.swift"

@@ -1,9 +1,9 @@
 {
   "card": "cand-1ns-002",
   "lab": "1ns",
-  "title": "TODO: one line, what the product does wrong at Sources/GorAVSubtitles/EmbeddedCuePacket.swift:39",
+  "title": "TODO: one line, what the product does wrong at EmbeddedCuePacket.swift:39",
   "files": [
-    "Sources/GorAVSubtitles/EmbeddedCuePacket.swift"
+    "EmbeddedCuePacket.swift"
   ],
   "tests": [
     "ACCEPTANCE-tests.swift"

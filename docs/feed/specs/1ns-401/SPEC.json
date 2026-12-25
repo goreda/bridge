@@ -3,8 +3,8 @@
   "lab": "1ns",
   "title": "a packet that produces no cue says why instead of returning an empty array",
   "files": [
-    "Sources/GorAVSubtitles/EmbeddedCuePacket.swift",
-    "Sources/GorAVSubtitles/EmbeddedCueSession.swift"
+    "EmbeddedCuePacket.swift",
+    "EmbeddedCueSession.swift"
   ],
   "tests": ["CUEREFUSAL-tests.swift"],
   "include_modules": ["GorAVSubtitles"],

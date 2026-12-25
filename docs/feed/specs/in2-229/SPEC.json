@@ -3,7 +3,7 @@
   "lab": "in2",
   "title": "a lifecycle mark answers what it did instead of silently doing nothing",
   "files": [
-    "Sources/GorAVCore/DecoderInventory.swift"
+    "DecoderInventory.swift"
   ],
   "tests": [
     "MARKOUTCOME-tests.swift"

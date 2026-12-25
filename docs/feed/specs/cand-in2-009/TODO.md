@@ -1,6 +1,6 @@
 # cand-in2-009
 
-Gap: Sources/GorAVCore/PhotonExportReadback.swift:141
+Gap: PhotonExportReadback.swift:141
 
 absence is indistinguishable from failure: guard compositedOverlay else { return nil }
 
@@ -8,7 +8,7 @@ Module: GorAVCore. Base snapshot:gorav-4b651d8d-modules@4b651d8d, sha256 44c598f
 
 Two edits and this is a card:
 
-1. Edit `patched/Sources/GorAVCore/PhotonExportReadback.swift` in place. The cut refuses a file identical to the base.
+1. Edit `PhotonExportReadback.swift` in place. The cut refuses a file identical to the base.
 2. Write `tests/ACCEPTANCE-tests.swift`: top-level code in one file, one
    PASS/FAIL line per check, `ALL_CHECKS_PASS n=<count>` at the end, and
    exit 1 with `NO_CHECKS_MEASURED` when nothing ran. The test imports the
