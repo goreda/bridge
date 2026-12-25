@@ -39,6 +39,10 @@ import pathlib
 import re
 import os
 import subprocess
+import sys as _sys
+
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import gatebase  # noqa: E402
 import sys
 
 ROOT = pathlib.Path(os.environ.get("RECEIPT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
@@ -263,6 +267,11 @@ def check_line(path, line):
     return [], False
 
 
+# 2026-12-25 (main): the comparison base, resolved once in --changed mode. A literal 'origin/main' here was a ref
+# name the gate never resolved: with the base missing, "no receipt in this cut" was a consequence of not having looked.
+BASE = 'origin/main'
+
+
 def added_lines(paths):
     """(file, new-lineno, text) for every line this tree adds or changes on the surfaces."""
     out = []
@@ -271,7 +280,7 @@ def added_lines(paths):
     # --cached), which reported an edited row twice: once in its committed form and once as it now stands. The
     # committed form is not in the tree being pushed, so a row that could not pass was refused for text nobody
     # would ship, and a row fixed in the working tree stayed red for its own old self (2026-12-24).
-    d = git(*('diff', '-U0', 'origin/main', '--') + tuple(paths))
+    d = git(*('diff', '-U0', BASE, '--') + tuple(paths))
     if d:
         diffs.append(d)
     for d in diffs:
@@ -302,7 +311,7 @@ def origin_dispatch():
     global _ORIGIN
     if _ORIGIN is None:
         _ORIGIN = {}
-        text = git('show', 'origin/main:docs/DISPATCH.tsv') or ''
+        text = git('show', BASE + ':docs/DISPATCH.tsv') or ''
         for ln in text.split('\n'):
             if not ln.strip():
                 continue
@@ -365,7 +374,7 @@ _ORIGIN_HEAD = None
 def origin_dispatch_header():
     global _ORIGIN_HEAD
     if _ORIGIN_HEAD is None:
-        text = git('show', 'origin/main:docs/DISPATCH.tsv') or ''
+        text = git('show', BASE + ':docs/DISPATCH.tsv') or ''
         _ORIGIN_HEAD = dispatch_header(text.splitlines()[0]) if text.splitlines() else dispatch_header()
     return _ORIGIN_HEAD
 
@@ -419,6 +428,13 @@ def main(argv):
     paths = a.paths or SURFACES
     base = baseline()
     if a.changed:
+        # 2026-12-25 (main): --changed is base-shaped, so it goes through the resolver and refuses without one. A
+        # base that does not resolve used to read as "no receipt in this cut", which is a green about nothing.
+        global BASE
+        try:
+            BASE = gatebase.resolve()
+        except gatebase.BaseUnresolved as exc:
+            return gatebase.refuse("check-receipt-manifests.py", exc)
         candidates = [(f, n, t) for (f, n, t) in added_lines(paths) if f in paths]
         mode = 'changed'
     else:
@@ -462,6 +478,12 @@ def main(argv):
         print('RECEIPT_MANIFEST_RED mode=%s receipts=%d fail=%d packets_resolved=%d baselined=%d withheld=%d'
               % (mode, len(receipts), fail, resolved, baselined, withheld))
         return 1
+    # 2026-12-25 (main): OK over a count of zero is a green about nothing. The word is the one the other gates
+    # already use for this case - NOTHING, as in PACKET_NO_BASE_BYTES_NOTHING and RETURNS_ROW_SHAPE_NOTHING - and the
+    # exit stays 0: an empty scope is not a failure, it is a statement that there was nothing to look at.
+    if not receipts:
+        print('RECEIPT_MANIFEST_NOTHING mode=%s receipts=0 (no receipt in scope)' % mode)
+        return 0
     print('RECEIPT_MANIFEST_OK mode=%s receipts=%d fail=0 packets_resolved=%d baselined=%d withheld=%d'
           % (mode, len(receipts), resolved, baselined, withheld))
     return 0

@@ -9,6 +9,28 @@ this page. A row that still names files is marked as a list, with the reason it 
 | --- | --- | --- |
 | `tools/check-bridge-no-source.py` | a whole source file, a product diff, a long code block, a product path in a record cell, a sha that names no path | every tracked file at HEAD (`git ls-tree -r`), by DEFINITION: nothing is enumerated, so a file added tomorrow is measured. It refuses only on the paths a push changes; the full-tree count rides along as one number. |
 | `tools/check-public-coordinates.py` | product coordinates in the desk's records (product sha, product file, `file:line`, `Symbol :NN`, a product directory path, a camelCase case name), and, since 2026-12-25, two classes that may not be present at all: a ref name that is not the default branch, and an object id this repository cannot show | every tracked file under `docs/bridge/`, discovered with `git ls-files`, plus the root desk records discovered by name (`QUEUE*`, `RETURNS*`, `INBOX*`, `LAB-BOARD*`) and `docs/DISPATCH.tsv`. By DEFINITION: a new document is in the surface with no edit to the gate. |
+### An empty scope is not a pass and not a failure
+
+Written 2026-12-25 (main), after a day of greens that were about nothing. A gate has three outcomes, not two:
+
+- **pass** - it looked, and what it found was clean. The verdict line carries the count and the scope it read.
+- **red** - it looked, and what it found was not clean, or it could not look. A base that does not resolve is red and
+  prints no count (`BASE_UNRESOLVED`, `tools/gatebase.py`): "could not resolve its base" is its own outcome.
+- **empty scope** - there was nothing to look at. Not a pass, not a failure, and exit 0. The verdict word is `NOTHING`
+  and it carries the reason: `PACKET_NO_BASE_BYTES_NOTHING files=0`, `PACKET_BASE_NOTHING files=0 (no cut directory
+  this tree adds or changes)`, `RETURNS_ROW_SHAPE_NOTHING rows_checked=0`, `RECEIPT_MANIFEST_NOTHING receipts=0`,
+  `SPEC_ABSOLUTES_NOTHING specs=0`.
+
+The rule that decides between the last two: **if the empty scope is a consequence of not having looked, it is red; if
+it is a fact about the tree, it is NOTHING.** `check-packet-carries-base` and `check-packet-no-base-bytes` are red with
+`BASE_UNRESOLVED` when a cut is present and the base is missing, because that is "I could not look"; the same gates
+say NOTHING when the tree holds no cut, because that is "there was nothing to look at". The two must not be collapsed:
+a reader has to be able to tell them apart from the line alone.
+
+`tools/bridge-prepush.sh` counts the NOTHING verdicts and prints them on the pass line - `PREPUSH_OK gates=7
+nothing=4` - because a green over four gates that had nothing to do is a different animal from a green over seven
+real verdicts, and until 2026-12-25 nobody could tell them apart.
+
 | `tools/check-rule-examples.py` | a rule illustrated with a real coordinate instead of an invented one | a LIST: `docs/bridge/DESK-RULES.md` and `docs/bridge/CUT-SOURCE-RULES.md`. Not yet moved to a definition; a third rules document would be unread. |
 | `tools/check-no-desk-locators.py` | a locator into a private record inside a public row | a LIST of six surfaces (`docs/DISPATCH.tsv`, `docs/bridge/CLEARANCE.tsv`, `RETURN-CORRECTIONS-20261224.tsv`, `SOURCE-BASIS.tsv`, `UNDISPATCHED-PACKETS.tsv`, `BLOCKED-ON-FREEZE.tsv`). Not yet moved; the rows it reads are the desk's tables, not prose. |
 

@@ -15,6 +15,10 @@ Usage: check-returns-row-shape.py [--all] [file ...]
 import os
 import pathlib
 import subprocess
+import sys as _sys
+
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import gatebase  # noqa: E402
 import sys
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
@@ -60,11 +64,19 @@ def header_cells(path):
     return None
 
 
-def changed_rows(files):
-    """(file, line text) for every table row this cut adds, from the diff against origin/main plus the working tree."""
+def changed_rows(files, base):
+    """(file, line text) for every table row this cut adds, from the diff against the base sha plus the working tree.
+
+    2026-12-25 (main): the base read skipped its return code, so an unresolvable base read as "this cut changed no
+    rows" and the gate reported a scope of zero over a cut it had not looked at. A failed read raises now.
+    """
     out = []
-    diff = subprocess.run(["git", "diff", "-U0", "origin/main...HEAD", "--"] + files,
-                          capture_output=True, text=True, cwd=str(ROOT)).stdout
+    r = subprocess.run(["git", "diff", "-U0", gatebase.range_args(base), "--"] + files,
+                       capture_output=True, text=True, cwd=str(ROOT))
+    if r.returncode != 0:
+        raise gatebase.BaseUnresolved("git diff %s failed: %s"
+                                      % (gatebase.range_args(base), (r.stderr or "").strip()[:200]))
+    diff = r.stdout
     diff += subprocess.run(["git", "diff", "-U0", "--cached", "--"] + files,
                            capture_output=True, text=True, cwd=str(ROOT)).stdout
     diff += subprocess.run(["git", "diff", "-U0", "--"] + files,
@@ -93,6 +105,12 @@ def main(argv):
     argv = [a for a in argv if not a.startswith("--")]
     files = argv or [str(p.relative_to(ROOT)) for p in sorted(ROOT.glob("RETURNS-*.md"))]
     bad = checked = 0
+    base = None
+    if not all_mode:
+        try:
+            base = gatebase.resolve()
+        except gatebase.BaseUnresolved as exc:
+            return gatebase.refuse("check-returns-row-shape.py", exc)
     if all_mode:
         for f in files:
             path = ROOT / f
@@ -139,7 +157,7 @@ def main(argv):
                           % (f, n, state[:70], "/".join(sorted(STATE_TOKENS))))
                     bad += 1
     else:
-        for f, line in changed_rows(files):
+        for f, line in changed_rows(files, base):
             if not f:
                 continue
             head = header_cells(ROOT / f)

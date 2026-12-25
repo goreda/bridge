@@ -75,13 +75,29 @@ if [ ! -r "$values" ]; then
 fi
 # Block 2536 item 6: the public bridge carries no product source. This gate refuses a whole source file, a
 # product diff and a code block over 20 lines before the push leaves the box.
-python3 tools/gen-acceptance-doc.py --check || { echo "PREPUSH_REFUSED the acceptance vocabulary and the doc disagree; edit docs/bridge/ACCEPTANCE-VALUES.tsv and run tools/gen-acceptance-doc.py"; exit 1; }
-python3 tools/check-bridge-no-source.py --changed || { echo "PREPUSH_REFUSED check-bridge-no-source.py found product source in this push; it does not go on the public bridge"; exit 1; }
-BRIDGE_PRIVACY_VALUES="$values" python3 tools/check-bridge-privacy.py || { echo "PREPUSH_REFUSED check-bridge-privacy.py found a hit; a hit is a stop"; exit 1; }
+# 2026-12-25 (main): the pass line counts the gates that ran and the ones that had nothing to look at. A green over
+# four NOTHING verdicts and a green over four real verdicts are different animals, and until now the run could not
+# tell them apart: `PREPUSH_OK` read the same either way.
+gates=0
+nothing=0
+run_gate() {
+    gates=$((gates + 1))
+    local _out _rc
+    _out=$("$@" 2>&1); _rc=$?
+    [ -n "$_out" ] && printf '%s\n' "$_out"
+    if printf '%s\n' "$_out" | grep -qE '_(NOTHING|NO_CUT|NO_CUT_PENDING|NO_SPEC)\b'; then
+        nothing=$((nothing + 1))
+    fi
+    return $_rc
+}
+
+run_gate python3 tools/gen-acceptance-doc.py --check || { echo "PREPUSH_REFUSED the acceptance vocabulary and the doc disagree; edit docs/bridge/ACCEPTANCE-VALUES.tsv and run tools/gen-acceptance-doc.py"; exit 1; }
+run_gate python3 tools/check-bridge-no-source.py --changed || { echo "PREPUSH_REFUSED check-bridge-no-source.py found product source in this push; it does not go on the public bridge"; exit 1; }
+BRIDGE_PRIVACY_VALUES="$values" run_gate python3 tools/check-bridge-privacy.py || { echo "PREPUSH_REFUSED check-bridge-privacy.py found a hit; a hit is a stop"; exit 1; }
 # A rule may not illustrate itself with a real coordinate (2026-12-23, three times in one day). The gate runs its own
 # proof first, so a gate that stopped being able to go red is caught here rather than trusted.
-python3 tools/test-check-rule-examples.py >/dev/null 2>&1 || { echo "PREPUSH_REFUSED the rule-example gate's own proof fails"; exit 1; }
-python3 tools/check-rule-examples.py || { echo "PREPUSH_REFUSED check-rule-examples.py found a rule illustrated with a real coordinate; a hit is a stop"; exit 1; }
+run_gate python3 tools/test-check-rule-examples.py >/dev/null || { echo "PREPUSH_REFUSED the rule-example gate's own proof fails"; exit 1; }
+run_gate python3 tools/check-rule-examples.py || { echo "PREPUSH_REFUSED check-rule-examples.py found a rule illustrated with a real coordinate; a hit is a stop"; exit 1; }
 # The rig's decision functions (red_class, delivery_disposition) decide every verdict, and their tests run on Linux
 # with no toolchain - but until 2026-12-25 nothing invoked them, so a broken rule and a passing rule had the same
 # output: nothing. A runnable thing nobody runs is indistinguishable from a passing one (main, 2026-12-25). Wired
@@ -98,5 +114,5 @@ fi
 # examples, and none of them reads packets/ for a card nobody queued. --ref is the flag that makes the gate
 # read the cut directories THIS push adds (bridge-push.sh has already fetched and rebased onto origin/main,
 # so origin/main...HEAD is exactly this push), and a push that carries a cut carries its queue row or stops.
-python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED check-cut-is-queued.py --ref found a cut in this push whose card has no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
-echo "PREPUSH_OK"
+run_gate python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED check-cut-is-queued.py --ref found a cut in this push whose card has no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
+echo "PREPUSH_OK gates=$gates nothing=$nothing"

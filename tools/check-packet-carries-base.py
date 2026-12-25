@@ -187,8 +187,10 @@ def main(argv):
     if not dirs:
         # 2026-12-25 (main): this printed NO_CUT and then a bare OK, which is the green-about-nothing shape the
         # gate exists to refuse. The pass line now says the scope was empty and why.
-        print("PACKET_BASE_NO_CUT no cut directory this tree adds or changes")
-        print("PACKET_BASE_OK files=0 violations=0 (no cut directory this tree adds or changes)")
+        # 2026-12-25 (main): the parenthetical said the scope was empty and the verdict word still said OK, so the
+        # comment above claimed a fix the line did not make. An empty scope is not a pass and not a failure: the
+        # word is NOTHING and it carries the scope, so no reader can take a green from a run that looked at nothing.
+        print("PACKET_BASE_NOTHING files=0 (no cut directory this tree adds or changes)")
         return 0
     found, checked = findings(dirs)
     for _, _, line in found:
