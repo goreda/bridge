@@ -1,1 +1,0 @@
-[['pose', 499], ['key', 'pause'], ['quit']]

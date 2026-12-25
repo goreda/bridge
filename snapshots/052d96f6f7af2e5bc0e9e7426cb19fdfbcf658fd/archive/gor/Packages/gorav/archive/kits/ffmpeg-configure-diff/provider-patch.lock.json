@@ -1,7 +1,0 @@
-{
-  "http_c_sha256": "7917283a8df54b3616565bcf8cc849f638df24acb0e1a594b63926f41f19f38d",
-  "patch": "gorav-7.1-http-redirect-crosshost.patch",
-  "patch_sha256": "49a3e4ff822dd081d1694632c370500db46e3d7d9cc39c2d5d403c71600a7a4a",
-  "schema": 1,
-  "source_version": "7.1"
-}

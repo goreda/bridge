@@ -1,9 +1,0 @@
-path	reason	commit
-Sources/CGorExport/gor_export.c	renamed to gorexport then gorencode on 2026-12-10; no delivery carries this path	fb6b572f76
-Sources/CGorExport/include/gor_export.h	renamed to gorexport then gorencode on 2026-12-10; no delivery carries this path	fb6b572f76
-Tests/Architecture/cgorexport_delivery_test.py	renamed to gorexport_delivery_test.py then gorencode_delivery_test.py on 2026-12-10; no delivery carries this path	fb6b572f76
-Tests/ExportE0/	no delivery row carries any path under it; installed leftover, removed so the installed tree equals the delivered tree	0eb3cd18dc
-Tests/FirstMacKit/	no delivery row carries any path under it; installed leftover, removed so the installed tree equals the delivered tree	0eb3cd18dc
-Tests/HeadCameraLifecycle/	no delivery row carries any path under it; installed leftover, removed so the installed tree equals the delivered tree	0eb3cd18dc
-Tests/StereoCanvasMapping/	no delivery row carries any path under it; installed leftover, removed so the installed tree equals the delivered tree	0eb3cd18dc
-Tests/gorTests/UIContainmentPairTests.swift	the test measures the wave rule (PhotonFont.chromeRail) that the 2026-12-16 fork removed with the wave; the file goes with it	d75d3c4124
