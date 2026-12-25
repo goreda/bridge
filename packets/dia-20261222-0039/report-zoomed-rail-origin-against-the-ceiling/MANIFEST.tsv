@@ -1,7 +1,7 @@
 path	bytes	sha256	role	state	removed_by
 README.md	1573	7430281f13477227df9066ffdf0c0e6ea7269d90692168b5a21cd24c2717b3b7	payload	present	
 SPEC.md	3432	66cb807eaf1a1409ceafa4d3e4cc5e219a294dacecf7444efd42e959c052d1dd	card	present	
-files/SECRET-SCAN.txt	418	924025f41f87077858892e9bd74e867fd7353ae4aa3f57f393545dd5cf53d9e2	payload	present	
+files/SECRET-SCAN.txt	250	a4e63eaf4eb740fec96e0a7d29659d5c1e9ead872b7848ed0813278d66d87e9d	payload	present	
 files/arms.tsv	151	f0e0a985ef00b33d131406f572004df72846a22d029c0b8546852b0c96e72277	evidence	present	
 files/check.py	1547	12e9960e9dd3851ac14e586a14d553597c7757161a5c7857a5bca9c971149611	evidence	present	
 files/claim-fields.txt	313	bc105435cd3f6301c3bb250eaf3cf6ab491cb2a651ae5c8447c81acc3c839c53	evidence	present	
