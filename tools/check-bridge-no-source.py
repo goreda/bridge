@@ -69,6 +69,14 @@ ALLOW = pathlib.Path(__file__).with_name('bridge-no-source-allow.tsv')
 # a rule that reddened the corpus it was measured on would be turned off in a day.
 ALLOW_SHA = pathlib.Path(__file__).with_name('bridge-no-source-sha-allow.tsv')
 INVENTORY = pathlib.Path(__file__).with_name('bridge-no-source-inventory.tsv')
+# The baseline is the gate's own measurement: it is never part of the measured set, and never part of a
+# removal set. Delete the artifact and the gate loses the only record of what the tree still carries.
+INVENTORY_REL = 'tools/' + INVENTORY.name
+# How far the record may sit above the tree before the record itself is the finding: 25 files, or 1% of the
+# recorded count, whichever is larger. Removal happens in batches, so a little slack is expected; a baseline
+# left standing after a batch is not, because it would work as permission to put the files back.
+STALE_MIN_FILES = 25
+STALE_MIN_BYTES = 65536
 SHA_TOKEN = re.compile(r'(?<![0-9a-zA-Z])[0-9a-f]{12,64}(?![0-9a-zA-Z])')
 PIN_WORD = re.compile(r'(?i)\bpin|pinned|pins\.tsv|PIN-UPDATE')
 ROW_PATH = re.compile(r'[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-/]+')
@@ -282,6 +290,8 @@ def product_inventory(root, allow):
             continue
         if rel.startswith('rig/'):
             continue        # the rig is the instrument that measures the product; its own source is not the product
+        if rel == INVENTORY_REL:
+            continue        # the baseline measures the tree; it is not the tree, and it is never removed with it
         try:
             size = (root / rel).stat().st_size
         except OSError:
@@ -322,7 +332,9 @@ def write_inventory(swift, files, total, dirs):
     lines = ['# The product-source inventory of this tree: measured, not asserted (2026-12-25).',
              '# One row per top directory: files and bytes of every tracked product-source file outside the allow list.',
              '# The total row is what the gate compares against, and this baseline may only go down: growth refuses,',
-             '# and a tree that shrank is recorded by running --write-inventory again. At zero the gate is in its',
+             '# and a tree that shrank is recorded by running --write-inventory again, in the same commit as the',
+             '# removal - a baseline left standing above the tree is itself a finding (BASELINE-STALE). This file is',
+             '# never part of the measured set and never part of a removal set. At zero the gate is in its',
              '# "no product source" state and stays there.',
              'dir\tfiles\tbytes']
     for d in sorted(dirs):
@@ -419,9 +431,23 @@ def main(argv=None):
         print('NO_SOURCE_REFUSED inventory: PRODUCT_SOURCE_GREW %d file(s) over the baseline%s - this tree carries more '
               'product source than it did, and the baseline may only go down'
               % (growth, (': ' + '; '.join(grown[:5])) if grown else ''))
-    elif growth < 0:
-        print('inventory: the tree carries %d file(s) fewer than the baseline; the baseline may only go down, so record '
-              'the removal with --write-inventory' % -growth)
+    elif growth < 0 or inv_bytes < base_total[1]:
+        over_files = base_total[0] - len(inv_files)
+        over_bytes = base_total[1] - inv_bytes
+        stale_files = max(STALE_MIN_FILES, round(base_total[0] * 0.01))
+        stale_bytes = max(STALE_MIN_BYTES, round(base_total[1] * 0.01))
+        if over_files > stale_files or over_bytes > stale_bytes:
+            findings += 1
+            print('NO_SOURCE_REFUSED inventory: BASELINE-STALE recorded=%d current=%d files_diff=%d files_tolerance=%d '
+                  'bytes_recorded=%d bytes_current=%d bytes_diff=%d bytes_tolerance=%d - the record stands %d file(s) '
+                  'and %d bytes above the tree, so a run that says "nothing grew" would also say nothing while the '
+                  'removed files came back; stage the removal and --write-inventory in the same commit'
+                  % (base_total[0], len(inv_files), over_files, stale_files, base_total[1], inv_bytes, over_bytes,
+                     stale_bytes, over_files, over_bytes))
+        else:
+            print('inventory: the tree carries %d file(s) / %d bytes fewer than the baseline, within the %d-file and '
+                  '%d-byte tolerance; record the removal with --write-inventory in the same commit as the removal'
+                  % (over_files, over_bytes, stale_files, stale_bytes))
     if not inv_files:
         print('inventory: this tree carries no product source, so the gate is in its "no source" state')
     if a.incoming:
