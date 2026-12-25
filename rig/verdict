@@ -70,7 +70,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-DEFAULT_STUB_SET = "gor-stubs-20261222d"
+DEFAULT_STUB_SET = "gor-stubs-20261225a"
 STAGES = ("syntax", "typecheck", "testtarget", "architecture", "portable", "replay")
 
 BOUNDARY = (
@@ -917,6 +917,23 @@ def delivery_disposition(stages, results, context):
     return (not blocking), blocking, not_run
 
 
+def stubset_defect(path, label):
+    """Why this stub set cannot be measured, or "" when it can.
+
+    A set that does not write down what it stubs has undeclared gaps, and a green measured on undeclared gaps
+    is not a green. This is a defect of the SET, not of the product, so it is refused at resolution: the
+    typecheck does not run and the stage says which set and why. Reporting it as a product FAIL would put an
+    instrument fault and a product fault in the same red, which is the one thing this gate exists to prevent
+    (main, 2026-12-25).
+    """
+    if path is None or not Path(path).is_dir():
+        return "stub set %s is not in this checkout" % label
+    if not (Path(path) / "DECLARED-GAPS.txt").is_file():
+        return ("stub set %s carries no DECLARED-GAPS.txt: the set does not declare what it stubs, so it "
+                "cannot be measured - a set defect, not a product defect" % label)
+    return ""
+
+
 def resolve_stubset(name):
     """A set's name is not its directory name: the tree calls the set gor-stubs-20261222e and keeps it in
     swift-check/stubs-e, and the default set gor-stubs-20261222d in swift-check/stubs. Both spellings are
@@ -1125,7 +1142,7 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tree", default=os.environ.get("GOR_TREE", ""), help="product tree to measure")
     ap.add_argument("--sha", default="", help="the tree's identity; defaults to git HEAD, else the path name")
-    ap.add_argument("--stub-set", default="gor-stubs-20261222e")
+    ap.add_argument("--stub-set", default=DEFAULT_STUB_SET)
     ap.add_argument("--work", default=str(HERE / ".swiftcheck"))
     ap.add_argument("--out", default="")
     ap.add_argument("--source-root", action="append", default=[],
@@ -1184,6 +1201,7 @@ def main():
         return 2
 
     _, set_files, set_sha1 = stub_set_identity(stubset)
+    set_defect = stubset_defect(stubset, a.stub_set)
     set_name = a.stub_set
     symbols = declared_gap_symbols(stubset)
     holes = 0
@@ -1199,10 +1217,15 @@ def main():
     if "syntax" in stages:
         results["syntax"] = stage_syntax(tree, manifest, a.swift_home, a.jobs)
     if "typecheck" in stages:
-        status, detail, extra = stage_typecheck(tree, manifest, stubset, work, a.stub_set, a.jobs, a.ffmpeg, a.swift_home)
-        results["typecheck"] = (status, detail)
-        stubbed_modules = extra.get("stub-modules", [])
-        provenance = extra.get("provenance", "")
+        if set_defect:
+            results["typecheck"] = ("NOTRUN", set_defect)
+            stubbed_modules, provenance = [], ""
+        else:
+            status, detail, extra = stage_typecheck(tree, manifest, stubset, work, a.stub_set, a.jobs,
+                                                    a.ffmpeg, a.swift_home)
+            results["typecheck"] = (status, detail)
+            stubbed_modules = extra.get("stub-modules", [])
+            provenance = extra.get("provenance", "")
     else:
         stubbed_modules, provenance = [], ""
     if "testtarget" in stages:
@@ -1217,11 +1240,7 @@ def main():
         results["replay"] = stage_replay()
 
     if symbols is None:
-        # No declaration file: the set's gaps are undeclared, and an undeclared gap is what a green rests on.
-        if "typecheck" in results:
-            st, det = results["typecheck"]
-            results["typecheck"] = ("FAIL" if st == "PASS" else st,
-                                    det + "; the stub set declares no DECLARED-GAPS.txt, so its gaps are undeclared")
+        # Only reachable when the typecheck did not run: an undeclared set is refused at resolution above.
         gap_count = "unrecorded"
     else:
         gap_count = str(holes + len(stubbed_modules) + len(symbols))
