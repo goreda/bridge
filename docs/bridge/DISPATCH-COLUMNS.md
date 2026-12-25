@@ -150,13 +150,13 @@ design, and a sparse column is a different thing: it means the fact is recorded 
 
 ## Column 21, `acceptance`: a written record, not a directory
 
-One of three values, on every row, and no empty cell: `accepted`, `not-accepted`, `unrecorded`.
+One of four values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed`, `unrecorded`.
 
 Decision 12-25 (main, 2026-12-25 11:34): **acceptance is a written record, not a directory.** A `returns/<card>/`
 directory is not a record of acceptance. The privacy purge of 071748820 emptied 250 of them to keep product source
 off the public bridge, so a count that reads directories falls for a reason that has nothing to do with work, and the
 weekly "returns received equals returns held" arithmetic was resting on that. It reads this column now:
-`python3 tools/dispatch-status.py --acceptance` prints `ACCEPTANCE rows=1052 accepted=267 not-accepted=0
+`python3 tools/dispatch-status.py --acceptance` prints `ACCEPTANCE rows=1052 accepted=265 not-accepted=0 disputed=2
 unrecorded=785 unrecognised=0` and refuses a value it does not know.
 
 Backfill, measured 2026-12-25: 267 rows are `accepted`, each because a written source names the card - `RETURNS-1NS.md`
@@ -164,6 +164,13 @@ or `RETURNS-IN2TINCT.md` row, `docs/bridge/CLEARANCE.tsv`, `docs/review/CARD-LAN
 The source of every one of them is in `docs/bridge/ACCEPTANCE-BACKFILL.tsv`, one row per card with its file and line.
 The other 785 rows are `unrecorded`, which says "no written record names this card's acceptance" and does not say
 "it was refused".
+
+`disputed` was added 2026-12-25 (main) for the case where our own record says `accepted` and the lab's own word
+contradicts it. Two rows carry it: `in2-219` and `in2-223`, both backfilled `accepted` from a desk clearance row
+(`docs/bridge/CLEARANCE.tsv` 20 and 24), and both named in the peer message of 2026-12-25 07:23 that says the lab
+cannot confirm it still holds the packet. A clearance row is the desk checking the pin; it is not the lab saying it
+took the card. Where the written record and the lab's own sentence disagree, the record does not speak: the row says
+`disputed` until a source settles it, and the desk count of accepted-and-not-returned reads 104, not 106.
 
 `not-accepted` has no rows today, and that is a finding rather than an omission: the only way to derive it from the
 current record is to read prose for words like "refused", and 11 of the backfilled cards carry such a word in a line

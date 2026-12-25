@@ -161,7 +161,7 @@ def main():
         # a directory is not one, and the privacy purge of 071748820 emptied 250 returns directories, so any count that
         # reads them falls for a reason that has nothing to do with work.
         i = need(header, 'acceptance', a.dispatch)
-        tally = {'accepted': 0, 'not-accepted': 0, 'unrecorded': 0}
+        tally = {'accepted': 0, 'not-accepted': 0, 'disputed': 0, 'unrecorded': 0}
         bad = 0
         for r in rows:
             v = (r[i].strip() if len(r) > i else '')
@@ -169,10 +169,11 @@ def main():
                 tally[v] += 1
             else:
                 bad += 1
-                print('ACCEPTANCE_UNRECOGNISED %s %r (one of accepted / not-accepted / unrecorded)'
+                print('ACCEPTANCE_UNRECOGNISED %s %r (one of accepted / not-accepted / disputed / unrecorded)'
                       % (r[idx['card']] if len(r) > idx['card'] else '?', v[:40]))
-        print('ACCEPTANCE rows=%d accepted=%d not-accepted=%d unrecorded=%d unrecognised=%d'
-              % (len(rows), tally['accepted'], tally['not-accepted'], tally['unrecorded'], bad))
+        print('ACCEPTANCE rows=%d accepted=%d not-accepted=%d disputed=%d unrecorded=%d unrecognised=%d'
+              % (len(rows), tally['accepted'], tally['not-accepted'], tally['disputed'],
+                 tally['unrecorded'], bad))
         return 0 if bad == 0 else 1
     pdirs, rdirs, rnv = packet_dirs(), return_dirs(), rnv_cards()
     detail = {k: [] for k in counts}
