@@ -174,3 +174,23 @@ not replace the sha256 verification above it.
 **What this is and is not.** It is a command the desk runs, not a hook, so it is only as good as the round that
 runs it. The push workflow is the half that cannot be skipped; this is the half that keeps a return off the tree
 in the first place, which is the cheaper of the two by the whole cost of a withdrawal.
+
+## The first line of a return is its verdict (2026-12-25)
+
+`RETURN.md` opens with one verdict word from a closed set - `PASS`, `FAIL`, `NOT_RUN`, `REFUSED`, `HELD` - and the rest of
+the return follows it. Nothing comes before it: no title, no card id, no "executed:" line. The card id, what changed, the
+count and what was run all belong below it, where they already have their place.
+
+The reason is measured, not stylistic. On 2026-12-25 the desk read all 495 directories under `returns/` and found a summary
+marker in 142 of them (`ALL_CHECKS_PASS` 103, `VERDICT` 39, `RESULT` 28, a bare `ACCEPT`/`REFUSE` 1, `RECEIPT` 1, with
+overlap) and nothing at all in the other 353. Those 353 are prose reports: the work is described, the result is implied, and
+no line states it. So a reader cannot say what the lab found, and 237 cards sit with a return in hand and a status the desk
+cannot derive. A return the desk cannot read is not a lab's failure to write; it is the desk's own reading problem, and the
+fix belongs in the format rather than in a cleverer reader.
+
+What the rule does not change: a return is still bytes or words and still says which, the verdict is still the lab's own
+sentence and not the desk's, and a private return still carries its verdict on the private channel. A return whose work
+could not be run says `NOT_RUN` and names its prerequisite - that is a verdict, not an absence.
+
+`tools/derive-status.py` reads that first line first and falls back to the older keyword sweep only for returns written
+before this rule.
