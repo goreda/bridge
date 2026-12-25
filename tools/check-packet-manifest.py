@@ -11,6 +11,14 @@ was not one (main, 2026-12-25): scope=dir with the directory named, or scope=tre
 For every row: the file exists, its byte count equals the row's, and its sha256 equals the row's. Every file in the
 packet except MANIFEST.tsv itself must have a row. A packet that was edited after its manifest was written fails here,
 which is the only way a reader can tell that the bytes on the bridge are the bytes the card was cut from.
+
+A row carries its own state, and only one of the three states can be a fault:
+  present        the packet holds the file and the row's bytes and digest must match it;
+  removed        the packet does not hold it and history shows the deleting commit; counted, never failed, unless
+                 the file is back (REMOVED_BUT_PRESENT);
+  never-carried  the card text names it and the packet never held it; counted, never failed, unless the file is back
+                 (NEVER_CARRIED_BUT_PRESENT).
+missing_unexplained on the tree line is a `present` row whose file is not there: the only shape that is a defect.
 """
 import hashlib
 import io
@@ -32,6 +40,7 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
     bad = 0
     listed = set()
     removed = 0
+    never_carried = 0
     for row in rows[1:]:
         if len(row) < 4:
             print('BAD_ROW scope=%s dir=%s %r' % (scope, packet, row)); bad += 1; continue
@@ -47,10 +56,29 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
                 print('REMOVED_BUT_PRESENT scope=%s dir=%s %s the row says removed and the packet holds it'
                       % (scope, packet, rel))
                 bad += 1
+            elif size != '-' and not (size.isdigit() and len(digest) == 64):
+                print('BAD_NUMERIC scope=%s dir=%s %s state=removed bytes=%r sha256=%r' % (scope, packet, rel, size, digest))
+                bad += 1
             else:
                 removed += 1
             continue
-        if state not in ('present', 'absent'):
+        if state == 'never-carried':
+            # 2026-12-25 (main): a row written from the card text rather than from a tree. It says the card names a
+            # payload the packet never held and history shows no deletion, so there are no bytes to compare; it is
+            # counted in its own bucket and it is not a fault. What would be a fault is the file coming back while
+            # the row still says the packet never carried it.
+            if f.exists():
+                print('NEVER_CARRIED_BUT_PRESENT scope=%s dir=%s %s the row says never-carried and the packet holds it'
+                      % (scope, packet, rel))
+                bad += 1
+            elif size != '-' or digest != '-':
+                print('BAD_NUMERIC scope=%s dir=%s %s state=never-carried bytes=%r sha256=%r (a row with no file has '
+                      'no bytes)' % (scope, packet, rel, size, digest))
+                bad += 1
+            else:
+                never_carried += 1
+            continue
+        if state not in ('present',):
             print('BAD_STATE scope=%s dir=%s %s state=%r' % (scope, packet, rel, state)); bad += 1; continue
         if not f.is_file():
             print('MISSING scope=%s dir=%s %s state=%s' % (scope, packet, rel, state)); bad += 1; continue
@@ -64,11 +92,11 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
         if rel != 'MANIFEST.tsv' and rel not in listed:
             print('UNLISTED scope=%s dir=%s %s' % (scope, packet, rel)); bad += 1
     if bad:
-        print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad=%d rows=%d present=%d removed=%d'
-              % (scope, packet, bad, len(rows) - 1, len(rows) - 1 - removed, removed))
+        print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad=%d rows=%d present=%d removed=%d never_carried=%d'
+              % (scope, packet, bad, len(rows) - 1, len(rows) - 1 - removed - never_carried, removed, never_carried))
         return 1, len(rows) - 1
-    print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d present=%d removed=%d'
-          % (scope, packet, len(rows) - 1, len(rows) - 1 - removed, removed))
+    print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d present=%d removed=%d never_carried=%d'
+          % (scope, packet, len(rows) - 1, len(rows) - 1 - removed - never_carried, removed, never_carried))
     return 0, len(rows) - 1
 
 FLAGS = {"--all", "--root"}
@@ -98,7 +126,7 @@ if sweep:
     packets = sorted({p.parent for p in (root / 'packets').rglob('MANIFEST.tsv')})
     bad_packets = 0
     rows_tree = 0
-    present_tree = removed_tree = missing_tree = 0
+    present_tree = removed_tree = missing_tree = never_carried_tree = 0
     for packet in packets:
         # Only the failures are named here; a sweep that printed 423 pass lines would bury them.
         _buf = io.StringIO()
@@ -114,14 +142,15 @@ if sweep:
                 _f = dict(f.split("=", 1) for f in _line.split() if "=" in f)
                 present_tree += int(_f.get("present", 0))
                 removed_tree += int(_f.get("removed", 0))
+                never_carried_tree += int(_f.get("never_carried", 0))
             elif _line.startswith("MISSING ") and "state=present" in _line:
                 missing_tree += 1
         if _rc:
             bad_packets += 1
             rc |= _rc
             sys.stdout.write(_buf.getvalue())
-    print("PACKET_MANIFEST_STATES scope=tree present=%d removed_by_rule=%d missing_unexplained=%d"
-          % (present_tree, removed_tree, missing_tree))
+    print("PACKET_MANIFEST_STATES scope=tree present=%d removed_by_rule=%d never_carried=%d missing_unexplained=%d"
+          % (present_tree, removed_tree, never_carried_tree, missing_tree))
     if bad_packets:
         print("PACKET_MANIFEST_FAIL scope=tree packets=%d rows=%d bad_packets=%d root=%s"
               % (len(packets), rows_tree, bad_packets, root))

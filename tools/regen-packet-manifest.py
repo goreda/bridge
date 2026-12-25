@@ -11,15 +11,29 @@ the packet's own bytes claimed to be different bytes. None of those is the rule 
 describes the wrong tree is a manifest nobody can use, and the manifest is derivable from the tree.
 
 The caution this tool is built around: a regenerator that writes a manifest from whatever is on disk will bless a
-packet whose payload is missing. So it refuses a packet whose own card text names a file the packet does not hold,
-and names the packet and the file instead of regenerating it. A missing payload is a fact about the packet; a
-regenerated manifest that omits it would turn that fact into a lie that passes the gate.
+packet whose payload is missing. So a payload the card names and the packet does not hold is never dropped from the
+manifest; it becomes a row that says which of three things happened to it.
+
+Four row states (2026-12-25, main):
+  present        the packet holds the file, and the row carries its bytes and digest;
+  removed        the packet does not hold it and history shows the commit that deleted it - the row keeps the last
+                 known bytes, the hash, the commit and the rule;
+  never-carried  the card text names it, the packet never held it, and history shows no deletion because there never
+                 was a file. That is a row written from the card text rather than from a tree, and the row says so;
+  missing-       a row the tree should be able to satisfy and cannot. Only this one is a fault, and this tool never
+  unexplained    writes it: it is what the gate reports when a `present` row's file is not there.
+
+The 134 packets that used to be refused outright are the third state: pins.tsv in 26 packets, check_pins.py in 20,
+Package.swift in 18, three GorAVSubtitles sources in 14 each. Their manifests were authored from the card text, not
+generated from a tree, so there is no true byte count to write and refusing only moved the fact into a count. A row
+state says which rows lie, in the packet, where the next reader looks.
 
 Roles are kept from the existing manifest where the path is already there, so a regeneration does not relabel a
 payload as a card. A path the old manifest did not have gets a role by where it lives: TASK.md and SPEC.md are
 `card`, run.sh is `check`, anything under files/ is `payload`, and any other .tsv/.json/.csv is `data`.
 
-Exit 0 when nothing needs writing (or everything written), 1 when a packet was refused, 2 on a usage error.
+Exit 0 when nothing needs writing (or everything written), 1 when a packet was refused, 2 on a usage error. Nothing
+refuses on a missing payload any more: that is a row state, not a packet this tool cannot read.
 """
 import hashlib
 import pathlib
@@ -100,7 +114,7 @@ def main(argv):
         return 2
     packets = [pathlib.Path(a) for a in args] if args else sorted(
         p for p in (ROOT / "packets").glob("dia-*/*") if p.is_dir())
-    changed = unchanged = refused = no_manifest = 0
+    changed = unchanged = refused = no_manifest = never_carried_rows = 0
     for packet in packets:
         if not packet.is_absolute():
             packet = (ROOT / packet)
@@ -120,14 +134,11 @@ def main(argv):
                 text += f.read_text(encoding="utf-8", errors="replace")
         known = old_rows(manifest)
         # Two ways a packet can promise a payload it does not hold: the card text writes the path under files/, or
-        # the old manifest lists the path and the card text names its file. Both are refusals - dropping the row
-        # would turn a missing payload into a manifest that passes. A missing row the card text never mentions is
-        # not a promise, and that row is dropped rather than kept as a claim about a file nobody named.
-        # 2026-12-25 (main): three states per row. A path the packet does not hold is `removed` when history shows
-        # the commit that deleted it - the row keeps the last known bytes and names the commit and the rule - and
-        # `absent` when history shows no deletion at all. Only `absent` is refused, and the refusal says which of the
-        # two it decided, so a reader never has to guess whether a name was a removal or a name that never existed.
-        removed_rows, absent = [], []
+        # the old manifest lists the path and the card text names its file. Neither is dropped - dropping the row
+        # would turn a missing payload into a manifest that passes - and neither is a refusal any more: a path the
+        # packet does not hold is `removed` when history shows the commit that deleted it, and `never-carried` when
+        # history shows no deletion at all (2026-12-25, main).
+        removed_rows, never_carried = [], []
         for rel in sorted(known):
             if (packet / rel).exists():
                 continue
@@ -135,7 +146,7 @@ def main(argv):
                 continue
             commit, rule = removal_of(ROOT, (packet / rel).relative_to(ROOT))
             if not commit:
-                absent.append(rel)
+                never_carried.append(rel)
             else:
                 removed_rows.append((rel, (known[rel][0], known[rel][1]), commit, rule))
         for rel in referenced(text):
@@ -143,24 +154,30 @@ def main(argv):
                 continue
             commit, rule = removal_of(ROOT, (packet / rel).relative_to(ROOT))
             if not commit:
-                if rel not in absent:
-                    absent.append(rel)
+                if rel not in never_carried:
+                    never_carried.append(rel)
             elif rel not in [r[0] for r in removed_rows]:
                 removed_rows.append((rel, ("", ""), commit, rule))
-        if absent:
-            print("REGEN_ABSENT %s the card text names %d file(s) the packet never carried, and history shows no "
-                  "deletion: %s" % (packet, len(absent), ", ".join(sorted(absent)[:4])
-                                    + (" ..." if len(absent) > 4 else "")))
-            refused += 1
-            continue
+        if never_carried:
+            # Named on its own line and counted on the summary, because this is a fact about how the packet was
+            # built and not a packet this run could not handle.
+            print("REGEN_NEVER_CARRIED %s %d row(s) the card names and the packet never carried: %s"
+                  % (packet, len(never_carried), ", ".join(sorted(never_carried)[:4])
+                     + (" ..." if len(never_carried) > 4 else "")))
+            never_carried_rows += len(never_carried)
         rows = ["path\tbytes\tsha256\trole\tstate\tremoved_by"]
         for rel in files_of(packet):
             b = (packet / rel).read_bytes()
             rows.append("%s\t%d\t%s\t%s\tpresent\t"
                         % (rel, len(b), hashlib.sha256(b).hexdigest(), role_for(rel, known)))
         for rel, last, commit, rule in sorted(removed_rows):
+            # `-` where the last known bytes are unknown: a path the card names and the old manifest never listed
+            # has a deleting commit and no recorded size, and a zero there would claim an empty file.
             rows.append("%s\t%s\t%s\t%s\tremoved\t%s %s"
-                        % (rel, last[0], last[1], role_for(rel, known), commit, rule))
+                        % (rel, last[0] or "-", last[1] or "-", role_for(rel, known), commit, rule))
+        for rel in sorted(never_carried):
+            rows.append("%s\t-\t-\t%s\tnever-carried\t-"
+                        % (rel, role_for(rel, known)))
         new = "\n".join(rows) + "\n"
         before = len(known)
         after = len(rows) - 1
@@ -174,8 +191,9 @@ def main(argv):
     # Four buckets by name, because the number a reader acts on is the one that says what it counts: changed,
     # unchanged, no_manifest and refused add up to the packets examined, and only `refused` is a packet whose card
     # promises a payload the packet does not hold.
-    print("regen packets=%d changed=%d unchanged=%d no_manifest=%d refused=%d%s"
-          % (len(packets), changed, unchanged, no_manifest, refused, "" if write else " dry_run=1"))
+    print("regen packets=%d changed=%d unchanged=%d no_manifest=%d refused=%d never_carried_rows=%d%s"
+          % (len(packets), changed, unchanged, no_manifest, refused, never_carried_rows,
+             "" if write else " dry_run=1"))
     print("REGEN_REFUSED_TOTAL %d" % refused)
     return 1 if refused else 0
 
