@@ -158,14 +158,20 @@ def fresh_stubmod_dir(work: Path):
     return cand
 
 
-def instrument_line(diag, set_sha1, stubmod, built, stub_build=""):
+def instrument_line(diag, set_sha1, set_files, modules_compiled, stubmod, built, stub_build=""):
     """The instrument that produced a diagnostic count, on the same line as the count.
 
     "Ayni dosya, ayni set, farkli modul durumlari: 16, 11, 12. Fark olculmedi; sebep modul durumu, sembol
     degil" (main, 2026-12-25). A count without the module it was measured against cannot be checked or
     reproduced, so every typecheck line carries diag=, stubset=, stubmod= and built=.
     """
+    # set_files and modules_compiled side by side: a 45-file set that compiles to 34 modules is the whole
+    # finding, and either number alone hides it. On 2026-12-25 the module pass built the DEFAULT set (34
+    # modules) while the line named gor-stubs-20261225a (45 files) - the two numbers on one line would have
+    # shown it before a verdict was written (main, 2026-12-25).
     parts = ["diag=%s" % (diag or "unrecorded"), "stubset=%s" % (set_sha1 or "unrecorded"),
+             "set_files=%s" % (set_files or "unrecorded"),
+             "modules_compiled=%s" % (modules_compiled or "unrecorded"),
              "stubmod=%s" % stubmod, "built=%s" % built]
     if stub_build and stub_build != "ok":
         parts.append("stub-build=%s" % stub_build)
@@ -193,6 +199,25 @@ def stamp_run(stubmod, status, stubset, modules, diag):
                 socket.gethostname()))
     except OSError as e:
         print("verdict: could not stamp %s: %s" % (stubmod, e), file=sys.stderr)
+
+
+def excluded_count(tree, override=""):
+    """How many paths the delivery ref carries that this measured tree does not.
+
+    Read from the tree's own EXCLUDED-SOURCE.tsv (a header row, then path/bytes/reason), never typed into the
+    rig: the count is a property of the packet, and a number copied here would be a claim about a packet
+    nobody re-read.
+    """
+    cands = [Path(override)] if override else [Path(tree) / "EXCLUDED-SOURCE.tsv",
+                                              Path(tree).parent / "EXCLUDED-SOURCE.tsv"]
+    for f in cands:
+        if f.is_file():
+            rows = [l for l in f.read_text(errors="replace").splitlines()
+                    if l.strip() and not l.startswith("#")]
+            if rows and rows[0].split("\t")[0].strip() == "path":
+                rows = rows[1:]
+            return str(len(rows))
+    return "unrecorded"
 
 
 def make_manifest(tree: Path, sha: str, out: Path):
@@ -371,7 +396,7 @@ def stage_syntax(tree, manifest, swift_home, jobs):
 
 
 def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="", swift_home="",
-                    set_sha1=""):
+                    set_sha1="", set_files=0):
     """The module pass, then the gate. Both are needed: perfile cannot attribute a file whose module
     never built, and a module pass alone cannot attribute a diagnostic to one file."""
     work = Path(work)
@@ -380,7 +405,12 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
     # rebuilding into it destroys the instrument that number belongs to.
     stubmod = fresh_stubmod_dir(work)
     mp_cmd = [sys.executable, HERE / "apptarget", "--tree", tree, "--module-pass", "--stub-missing",
-              "--work", work, "--stub-modules", str(stubmod)]
+              "--work", work, "--stub-modules", str(stubmod), "--stubs", str(stubset)]
+    # The module pass builds the stub modules, so it must be given the set this run names. Left to its default
+    # it builds rig/swift-check/stubs and the per-file gate then typechecks against the DEFAULT set's modules
+    # while the line says gor-stubs-20261225a: measured 2026-12-25, 34 modules from stubs/ under a line naming a
+    # 45-file set (main, 2026-12-25: "her olcum, stub setinin kimligini yaninda tasisin").
+    #
     # The module pass compiles, so it needs the same toolchain the syntax stage was given: without this the
     # pass silently falls back to apptarget's default (~/.swift-check/...) and a missing toolchain there reads
     # as "modules=?/?" - a rig gap wearing the shape of a tree that would not compile.
@@ -404,8 +434,8 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
         # next reader cannot take it for a finished instrument.
         stamp_run(stubmod_used, "killed", stubset, "module-pass=no-report", "unrecorded")
         return "NOTRUN", ("the module pass did not report: " + (first(out, "apptarget:") or "no output")
-                          + "; " + instrument_line("unrecorded", set_sha1, stubmod_used, "oom-killed",
-                                                   read_stub_build(stubmod_used))), \
+                          + "; " + instrument_line("unrecorded", set_sha1, set_files, "", stubmod_used,
+                                                   "oom-killed", read_stub_build(stubmod_used))), \
                {"stubmod": stubmod_used}
 
     perfile_cmd = " ".join([sys.executable, str(HERE / "perfile"),
@@ -445,7 +475,8 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
         diag = m2.group(1)
     stub_build = read_stub_build(stubmod_used)
     stamp_run(stubmod_used, "ok" if diag else "unreported", stubset, module_line, diag or "unrecorded")
-    instr = instrument_line(diag, set_sha1, stubmod_used, built_at, stub_build)
+    instr = instrument_line(diag, set_sha1, set_files, mods.group(1) if mods else "", stubmod_used, built_at,
+                            stub_build)
     return status, module_line + "; " + detail + "; " + instr, {"stub-modules": stubbed_names,
                                                                 "counts": counts, "provenance": prov.strip(),
                                                                 "stubmod": stubmod_used}
@@ -1346,6 +1377,15 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--tree", default=os.environ.get("GOR_TREE", ""), help="product tree to measure")
     ap.add_argument("--sha", default="", help="the subject this verdict is about (a commit, a delivery id)")
+    ap.add_argument("--instrument-note", default="",
+                    help="what produced this verdict, in the verdict: the patch, its sha256, its base, "
+                         "and what it was and was not tested on - a verdict that cannot be attributed "
+                         "is not a verdict")
+    ap.add_argument("--delivery-tree", default="",
+                    help="the delivery ref's tree sha, named beside the measured tree; the two are not "
+                         "the same object and a verdict that names one of them must say which")
+    ap.add_argument("--excluded-tsv", default="",
+                    help="the packet's EXCLUDED-SOURCE.tsv (default: the tree, then its parent)")
     ap.add_argument("--tree-sha", default="",
                     help="the git TREE object of the measured tree; a commit id is refused here, because the "
                          "field is named tree and a reader will take it for one")
@@ -1429,7 +1469,7 @@ def main():
             stubbed_modules, provenance, typecheck_stubmod = [], "", ""
         else:
             status, detail, extra = stage_typecheck(tree, manifest, stubset, work, a.stub_set, a.jobs,
-                                                    a.ffmpeg, a.swift_home, set_sha1)
+                                                    a.ffmpeg, a.swift_home, set_sha1, set_files)
             results["typecheck"] = (status, detail)
             stubbed_modules = extra.get("stub-modules", [])
             provenance = extra.get("provenance", "")
@@ -1461,8 +1501,14 @@ def main():
     out_path = Path(a.out) if a.out else (HERE / "verdicts" / ("VERDICT-%s-%s.txt" % (sha[:12], socket.gethostname())))
     lines = [
         "RIG VERDICT v1",
-        "tree %s" % tree_sha,
+        # Two trees, one line: the delivery ref's tree carries the 551 binary paths this measured tree does
+        # not, and naming only one of them names a tree the run did not measure (main, 2026-12-25).
+        ("tree %s (delivery) / measured %s (%s binary paths excluded, listed in EXCLUDED-SOURCE.tsv)"
+         % (a.delivery_tree, tree_sha, excluded_count(tree, a.excluded_tsv))) if a.delivery_tree
+        else ("tree %s" % tree_sha),
         "tree-source %s %s" % (tree_source, tree_note),
+        ("instrument %s" % a.instrument_note) if a.instrument_note else
+        "instrument unrecorded (no --instrument-note: this verdict does not say what measured it)",
         "measured-id %s" % (sha or "unrecorded"),
         "tree-path %s" % tree,
         "stub-set %s files=%d sha1=%s" % (set_name, set_files, set_sha1),
