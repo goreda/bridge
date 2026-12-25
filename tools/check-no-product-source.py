@@ -30,6 +30,12 @@ A product-source path is not in the table at all: blessing it is the failure thi
 it. Those paths stay red until the owner decides, so the red line says `owner_pending=1` rather than presenting
 them as an unexplained failure.
 
+THE THREE-CLASS RULE (standing, main 2026-12-25): product code is recognised by identifier or syntax shape; tool
+output is recognised by transcript shape (a command and its stdout, gate lines, tabular rows); everything else is a
+list rather than a decision - its own file, with the reason it could not be classified, and no deletion and no
+allow-list row until someone says which it is. The rule exists because a person reading a block under a directory
+called fixture and deciding it was not product is how the middots files stayed invisible.
+
 Usage: check-no-product-source.py [packet dir ...]   (default: all of packets/)
        check-no-product-source.py --self-test        (the four controls, in both directions)
 """
@@ -377,9 +383,13 @@ def scan(dirs, root):
         bad += 1
         lines.append("DEBT_FIXED %s %s (this finding is gone: remove its row from %s, the list may only shrink)"
                      % (cls, rel, DEBT))
-    if declared is not None and len(debt) > declared:
+    if declared is not None and len(debt) != declared:
+        # The declared count and the rows must agree, in both directions: a file whose count line says 437 over 439
+        # rows is a reader reconstructing arithmetic that does not close, which is exactly the failure this list
+        # exists to prevent (main, 2026-12-25).
         bad += 1
-        lines.append("DEBT_GREW %d row(s) against a declared count of %d: the list may only shrink" % (len(debt), declared))
+        lines.append("DEBT_COUNT_MISMATCH %d row(s) against a declared count of %d: the count line and the rows must "
+                     "agree, and the list may only shrink" % (len(debt), declared))
     histories = [h for h in (os.environ.get("PRODUCT_HISTORIES") or "").split(":") if h]
     prov_checked, prov_failed, prov_lines, prov_not_checked = provenance(table, histories, sizes)
     lines.extend(prov_lines)
@@ -391,6 +401,7 @@ def scan(dirs, root):
     bad += len(unseen)
     counts = {"files": checked, "violations": violations, "excused": excused, "changed": changed,
               "debt_carried": carried, "debt_fixed": len(fixed), "debt_rows": len(debt),
+              "debt_declared": declared if declared is not None else -1,
               "allowlisted": allowlisted, "diff_findings": diff_findings, "block_findings": block_findings,
               "unseen": len(unseen), "table_rows": len(table), "bad": bad,
               "provenance_checked": prov_checked, "provenance_failed": prov_failed,
@@ -534,11 +545,12 @@ def main(argv):
               "not passed" % ", ".join(str(d) for d in dirs))
         return 1
     print("no_product_source files=%d violations=%d excused=%d changed=%d unseen=%d table_rows=%d "
-          "allowlisted=%d diffs=%d blocks=%d debt_carried=%d debt_fixed=%d debt_rows=%d "
+          "allowlisted=%d diffs=%d blocks=%d debt_carried=%d debt_rows=%d debt_declared=%d "
+          "debt_fixed=%d "
           "provenance_checked=%d provenance_failed=%d provenance_not_checked=%d"
           % (counts["files"], counts["violations"], counts["excused"], counts["changed"], counts["unseen"],
              counts["table_rows"], counts["allowlisted"], counts["diff_findings"], counts["block_findings"],
-             counts["debt_carried"], counts["debt_fixed"], counts["debt_rows"],
+             counts["debt_carried"], counts["debt_rows"], counts["debt_declared"], counts["debt_fixed"],
              counts["provenance_checked"], counts["provenance_failed"],
              counts["provenance_not_checked"]))
     if rc:
@@ -549,8 +561,10 @@ def main(argv):
               "but excused' is the thing this gate exists to prevent)"
               % (counts["violations"], counts["changed"], counts["unseen"]))
     else:
-        print("NO_PRODUCT_SOURCE_OK debt_carried=%d debt_rows=%d (a debt that may only shrink, printed on every run)"
-              % (counts["debt_carried"], counts["debt_rows"]))
+        print("NO_PRODUCT_SOURCE_OK debt_carried=%d debt_rows=%d debt_declared=%d (a debt that may only shrink; "
+              "debt_fixed counts rows whose finding is gone but whose row is still listed, so a row deleted from the "
+              "file in the same commit is not counted here - the movement is the file's own history)"
+              % (counts["debt_carried"], counts["debt_rows"], counts["debt_declared"]))
     return 1 if rc else 0
 
 
