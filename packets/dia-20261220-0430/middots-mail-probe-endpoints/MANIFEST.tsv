@@ -1,5 +1,5 @@
 path	bytes	sha256	role
+TASK.md	3229	eec2f390d4f2fb1084860227630a4aa5ff485310ff9e157f9d9ad654260ef6de	card
 files/check-middots-mail-probe-endpoints.py	2562	84102724c14d4816a348ade932a4cfb25d8c5e350ab4751a22aeb488c0beb51e	payload
 files/pins.tsv	511	4e77b52bb4fa5051e1a712dc15aba21362ff4d2c82eeeae7de25ceb57c50c411	payload
-TASK.md	3229	eec2f390d4f2fb1084860227630a4aa5ff485310ff9e157f9d9ad654260ef6de	card
 run.sh	2693	424c03b439b22586aaf631a35b1d50d03b8a6b885d164619e5b52ce653eb672c	check

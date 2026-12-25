@@ -1,5 +1,5 @@
 path	bytes	sha256	role
+TASK.md	3243	dff30a947153de33b3948e0e8ab15c8999e30751c268e3c9c90d1a3f3493ee6b	card
 files/check-kni-joiner-page-counters.py	2554	3e5869fc1697cd95fd6268e89d0fc02e5714f93860fc308e77f90d735beb8650	payload
 files/pins.tsv	618	f7c152fdf47f04da1c002f62b658715b7a75ebae58313f7a2c7e8f84eab1b68f	payload
-TASK.md	3243	dff30a947153de33b3948e0e8ab15c8999e30751c268e3c9c90d1a3f3493ee6b	card
 run.sh	2653	6a3e6525d82c820775a5824d2ca8f8b8f98d4ecf3d8b3279bc9bba11b9c5cea1	check

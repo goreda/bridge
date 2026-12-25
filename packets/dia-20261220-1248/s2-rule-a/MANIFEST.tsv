@@ -6,13 +6,9 @@ files/check-structure-after.sh	28026	2c2fac8b1e5cbdaf9d7f993e91881b62bcf57460b6d
 files/check-structure-before.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload
 files/check-structure-s2A-declaration-only.diff	851	b5918dfa9b8da8972d632e5046845750c9ec43a4135ac5ba23dbc524f92e1788	patch
 files/check-structure-s2A.diff	1357	a8e46e0db708163dbb4f87718cd00c2eaa1c3fcdcafc7ce89400adc169368b4f	patch
-files/fx-declares-both/Sources/gor/Playback/Probe.swift	161	55c005adc8baf63a4fa36fcf09de1acffdcb7f9c8491632d1dbf1a86eac58e48	payload
 files/fx-declares-both/docs/STATIONS.tsv	9	f26a0a9bbe7b18acb2fd04854f2fe5ab0bfdb66102a24983823d47b41ff761b1	payload
-files/fx-declares-gorav-uses-mpv/Sources/gor/Playback/Probe.swift	175	7883305a992610c6e258b4d2d0afb34634c30608674c9539e88f7b64a1d6f49e	payload
 files/fx-declares-gorav-uses-mpv/docs/STATIONS.tsv	9	f26a0a9bbe7b18acb2fd04854f2fe5ab0bfdb66102a24983823d47b41ff761b1	payload
-files/fx-declares-none-uses-mpv/Sources/gor/Playback/Probe.swift	178	e6b8d70581085aa5de2adf426c19e6baa20ca8ad1c2d3606dd851848921deb40	payload
 files/fx-declares-none-uses-mpv/docs/STATIONS.tsv	9	f26a0a9bbe7b18acb2fd04854f2fe5ab0bfdb66102a24983823d47b41ff761b1	payload
-files/fx-no-header/Sources/gor/Playback/Probe.swift	64	b7514bb4dbeec694b2c774fefa0a9d31f7a1aa1a722731fbd29017c1aa5f9d0b	payload
 files/fx-no-header/docs/STATIONS.tsv	9	f26a0a9bbe7b18acb2fd04854f2fe5ab0bfdb66102a24983823d47b41ff761b1	payload
 files/one-file.txt	33	298cdcadb1e5b541adb3ac0661297b852b04dc6be954f4195ab3d1956d852b66	data
 files/s2-after-declaration-only.txt	492	e4c7b99255c9cab9b227a4295ec239ab104793a6a794c9f19fb145357502630f	data
