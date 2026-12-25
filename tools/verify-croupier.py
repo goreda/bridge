@@ -242,13 +242,23 @@ def main():
     tree_cache = {}
 
     def tree_at(sha):
+        """The paths a revision carries, or None when this clone does not hold it.
+
+        A ledger keeps reading the entries it can read and counts the ones it cannot (main, 2026-12-25 06:43). Before
+        this, a revision the clone did not hold raised out of git() and the whole run died with a traceback - which
+        says nothing about the 180 packages it could have measured, and says nothing about which revision was missing.
+        """
         if sha not in tree_cache:
-            tree_cache[sha] = {p for p in git(BR, "ls-tree", "-r", "--name-only", sha).split("\n") if p}
+            try:
+                tree_cache[sha] = {p for p in git(BR, "ls-tree", "-r", "--name-only", sha).split("\n") if p}
+            except RuntimeError:
+                tree_cache[sha] = None
         return tree_cache[sha]
 
     covered_files = set()
     mismatched = []
     dup_rows = []
+    unreadable = []
     head_remainder = 0
     # Longest path first: a nested package dir is its own package, so a parent row is measured over the files the
     # nested row does not already account for. Counting a nested tree twice would invent a mismatch in the parent.
@@ -258,6 +268,9 @@ def main():
         declared = sum(x[0] for x in grouped[d])
         sha = grouped[d][0][1]
         tree = tree_at(sha)
+        if tree is None:
+            unreadable.append((d, sha))
+            continue
         under = [p for p in tree
                  if p.startswith(d + "/") and prod_re.search(p) and p not in rowed
                  and p not in covered_files]
@@ -268,7 +281,9 @@ def main():
         else:
             mismatched.append((d, declared, len(under)))
     placed = sorted({p for p in head_packets if prod_re.search(p)} - rowed - covered_files)
-    grouped_ok = len(grouped) - len(mismatched)
+    # A package this clone could not read is neither agreed nor mismatched: counting it as agreed was a green that
+    # had not looked, which is the defect this whole night has been about.
+    grouped_ok = len(grouped) - len(mismatched) - len(unreadable)
     files_under_mismatch = sum(meas for _d, _dec, meas in mismatched)
     placed_deliveries = sorted(head_deliveries - rowed)
 
@@ -441,6 +456,10 @@ def main():
     # Informational, never a mismatch: product files in HEAD that the row's own revision did not carry. After the
     # 2026-12-25 deletion this is what is left of a package in the public tree, not a count the row got wrong.
     print("HEAD_REMAINDER files=%d (product files in HEAD outside the revision their package row names)" % head_remainder)
+    if unreadable:
+        # Not a crash and not a silence: the number of packages this clone could not measure, and one name to chase.
+        print("GROUPED_UNREADABLE unreachable=%d of %d example=%s (this clone does not hold that revision)"
+              % (len(unreadable), len(grouped), unreadable[0][1]))
     for d, decls in dup_rows:
         print("DUP-GROUP-ROWS %s declared=%s" % (d, ",".join(str(x) for x in decls)))
     if mismatched:
@@ -634,7 +653,9 @@ def main():
 
     # `unreachable_hot` is printed and is not the gate any more: the named commit is a record of what was
     # placed, and the promise the row makes is its path (main, 2026-12-22 12:07).
-    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified)
+    # A package this clone could not measure is not a pass: the coverage number above is over the packages it
+    # could read, and the run says so in the same breath.
+    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified or unreadable)
     return 1 if bad else 0
 
 
