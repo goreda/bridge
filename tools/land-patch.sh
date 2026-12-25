@@ -14,7 +14,7 @@
 #      print STAT-MISMATCH, leave the tree staged, and exit 3 without committing
 #   4. commit, push, then print `git show --stat` so the numbers land in the record too
 #
-# Exit: 0 landed, 2 usage/apply problem, 3 stat mismatch, 4 push problem.
+# Exit: 0 landed, 2 usage/apply problem, 3 stat mismatch, 4 push problem, 5 the no-source gate refused the commit.
 set -uo pipefail
 PATCH="${1:?usage: land-patch.sh PATCH MSGFILE [--skip-push]}"
 MSG="${2:?usage: land-patch.sh PATCH MSGFILE [--skip-push]}"
@@ -73,6 +73,24 @@ if [ "$expected" != "$actual" ]; then
   exit 3
 fi
 echo "STAT-OK $actual"
+
+# The no-source gate does not live in a git hook. core.hooksPath is /dev/null on the boxes that cut these
+# patches (measured 2026-12-25), so the hook there is not a gate at all, and a check someone remembers to run
+# is not one either. The same checker runs here, on the paths this commit carries, before the commit exists:
+# a patch that would put product source, or a product path in a record, on the public bridge cannot land.
+NO_SOURCE=tools/check-bridge-no-source.py
+if [ -f "$NO_SOURCE" ]; then
+  mapfile -t staged_paths < <(git diff --cached --name-only)
+  if [ "${#staged_paths[@]}" -gt 0 ]; then
+    if ! python3 "$NO_SOURCE" --paths "${staged_paths[@]}"; then
+      echo "land-patch: NO-SOURCE GATE REFUSED this commit - a path above carries product source or a product path in a record; nothing was committed, nothing was pushed"
+      exit 5
+    fi
+    echo "NO-SOURCE GATE PASS ${#staged_paths[@]} path(s)"
+  fi
+else
+  echo "land-patch: NO-SOURCE GATE NOT RUN - $NO_SOURCE is not in this repository, so this is not the bridge"
+fi
 
 git commit -q -F "$MSG" || { echo "land-patch: commit failed"; exit 2; }
 echo "COMMITTED $(git rev-parse HEAD)"

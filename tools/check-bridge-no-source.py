@@ -222,6 +222,9 @@ def main(argv=None):
                     help='a directory whose files are judged as if they were about to be added')
     ap.add_argument('--changed', action='store_true',
                     help='pre-push mode: judge only the paths this push changes, and report the full-tree count as a note')
+    ap.add_argument('--paths', nargs='*', default=None,
+                    help='judge exactly these repository-relative paths and nothing else - the mode a landing helper '
+                         'calls on the paths it is about to commit, so the check does not depend on a git hook')
     a = ap.parse_args(argv)
     root = pathlib.Path(a.root)
     allow = allow_list()
@@ -237,6 +240,13 @@ def main(argv=None):
     elif a.changed:
         targets = [p for p in changed_paths(root) if (root / p).is_file()]
         base = root
+    elif a.paths is not None:
+        targets = [p for p in a.paths if (root / p).is_file()]
+        base = root
+        if not targets:
+            # Nothing readable means nothing measured, and a run that could not read its input never exits zero.
+            print('NO_SOURCE_NOT_RUN --paths named no file this tree has, so nothing was measured')
+            return 2
     else:
         targets = tracked(root)
         base = root
@@ -293,7 +303,8 @@ def main(argv=None):
     # component, is a finding - that is how the list follows the tree instead of outliving it. In the pre-push
     # mode only the rows on the paths this push touches are re-measured, so the mode stays cheap without letting
     # a changed file keep an exemption nobody checked.
-    allow_rows = allow_r4.items() if not a.changed else [(rel, allow_r4[rel]) for rel in targets if rel in allow_r4]
+    full = not a.changed and a.paths is None and not a.incoming
+    allow_rows = allow_r4.items() if full else [(rel, allow_r4[rel]) for rel in targets if rel in allow_r4]
     for rel, row in sorted(allow_rows):
         if not row['rule']:
             findings += 1
