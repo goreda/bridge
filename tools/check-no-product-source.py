@@ -22,6 +22,11 @@ SOURCE_EXT = {".mjs", ".js", ".ts", ".tsx", ".lua", ".c", ".h", ".rs"}
 GUARDED = {".swift", ".py"}
 HARNESS = re.compile(r"^(check\.py|mutate\.py|arm-gate\.py|check_[a-z0-9_]+\.py|mutate_[a-z0-9_]+\.py|witness-[a-z0-9_-]+\.swift)$")
 BASELINE = ROOT / "tools/no-product-source-baseline.txt"
+# A baseline may only fall (main, 2026-12-25). The list was a per-path allow-list with no ceiling, so a known
+# violation and a newly excused one looked identical from outside. The ceiling is pinned here the way the record
+# pins its row count: raising it is a visible act in a diff, and a run over the pin goes red instead of quietly
+# excusing more of the tree.
+BASELINE_MAX_ROWS = 145
 
 
 def baseline():
@@ -101,6 +106,10 @@ def main(argv):
               "not passed" % ", ".join(str(d) for d in dirs))
         return 1
     print(f"no_product_source files={checked} violations={bad} baselined={len(frozen)}")
+    if len(frozen) > BASELINE_MAX_ROWS:
+        print("BASELINE_CEILING_EXCEEDED %d row(s) against a pinned ceiling of %d: a baseline may only fall"
+              % (len(frozen), BASELINE_MAX_ROWS))
+        bad += 1
     # A shape that excused nothing is a stale claim, and a baseline nobody re-reads is how an excuse outlives its
     # reason. Printed with its count; the count is the proof the row is doing work.
     for shape, _reason in frozen:
