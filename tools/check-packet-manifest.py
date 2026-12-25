@@ -65,6 +65,7 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
     listed = set()
     removed = 0
     never_carried = 0
+    unclassified = 0
     for row in rows[1:]:
         if len(row) < 4:
             print('BAD_ROW scope=%s dir=%s %r' % (scope, packet, row)); bad += 1; continue
@@ -102,6 +103,21 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
             else:
                 never_carried += 1
             continue
+        if state == 'unclassified':
+            # 2026-12-25 (main): a row the tree and the record cannot classify - no file, no deletion in history, and
+            # the old manifest recorded bytes for it. Counted in its own bucket, named per packet by the tool that
+            # wrote it, never failed here: a total that grows by something nobody can classify is the honest total.
+            if f.exists():
+                print('UNCLASSIFIED_BUT_PRESENT scope=%s dir=%s %s the row says unclassified and the packet holds it'
+                      % (scope, packet, rel))
+                bad += 1
+            elif not (size.isdigit() and len(digest) == 64):
+                print('BAD_NUMERIC scope=%s dir=%s %s state=unclassified bytes=%r sha256=%r (the recorded bytes are '
+                      'what the row keeps)' % (scope, packet, rel, size, digest))
+                bad += 1
+            else:
+                unclassified += 1
+            continue
         if state not in ('present',):
             print('BAD_STATE scope=%s dir=%s %s state=%r' % (scope, packet, rel, state)); bad += 1; continue
         if not f.is_file():
@@ -130,11 +146,14 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
         if rel != 'MANIFEST.tsv' and rel not in listed:
             print('UNLISTED scope=%s dir=%s %s' % (scope, packet, rel)); bad += 1
     if bad:
-        print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad=%d rows=%d present=%d removed=%d never_carried=%d'
-              % (scope, packet, bad, len(rows) - 1, len(rows) - 1 - removed - never_carried, removed, never_carried))
+        print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad=%d rows=%d present=%d removed=%d never_carried=%d '
+              'unclassified=%d'
+              % (scope, packet, bad, len(rows) - 1, len(rows) - 1 - removed - never_carried - unclassified, removed,
+                 never_carried, unclassified))
         return 1, len(rows) - 1
-    print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d present=%d removed=%d never_carried=%d'
-          % (scope, packet, len(rows) - 1, len(rows) - 1 - removed - never_carried, removed, never_carried))
+    print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d present=%d removed=%d never_carried=%d unclassified=%d'
+          % (scope, packet, len(rows) - 1, len(rows) - 1 - removed - never_carried - unclassified, removed,
+             never_carried, unclassified))
     return 0, len(rows) - 1
 
 FLAGS = {"--all", "--root"}
@@ -173,7 +192,7 @@ if sweep:
                     if m.parent not in packets)
     bad_packets = 0
     rows_tree = 0
-    present_tree = removed_tree = missing_tree = never_carried_tree = 0
+    present_tree = removed_tree = missing_tree = never_carried_tree = unclassified_tree = 0
     for packet in packets:
         # Only the failures are named here; a sweep that printed 423 pass lines would bury them.
         _buf = io.StringIO()
@@ -190,14 +209,16 @@ if sweep:
                 present_tree += int(_f.get("present", 0))
                 removed_tree += int(_f.get("removed", 0))
                 never_carried_tree += int(_f.get("never_carried", 0))
+                unclassified_tree += int(_f.get("unclassified", 0))
             elif _line.startswith("MISSING ") and "state=present" in _line:
                 missing_tree += 1
         if _rc:
             bad_packets += 1
             rc |= _rc
             sys.stdout.write(_buf.getvalue())
-    print("PACKET_MANIFEST_STATES scope=tree present=%d removed_by_rule=%d never_carried=%d missing_unexplained=%d"
-          % (present_tree, removed_tree, never_carried_tree, missing_tree))
+    print("PACKET_MANIFEST_STATES scope=tree present=%d removed_by_rule=%d never_carried=%d unclassified_kept=%d "
+          "missing_unexplained=%d"
+          % (present_tree, removed_tree, never_carried_tree, unclassified_tree, missing_tree))
     if nested:
         print("PACKET_MANIFEST_NOT_A_PACKET %d manifest(s) sit inside a packet rather than at a packet path and are "
               "not counted as packets: %s" % (len(nested), ", ".join(nested)))
