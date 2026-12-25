@@ -917,16 +917,16 @@ implement-interval-walk-starts-at-the-window-edge	1ns	2026-12-21T14:03:09+0300	c
 implement-unreadable-status-is-not-nothing-held	in2	2026-12-21T14:03:09+0300	900fedf7f693364efa9d4bfb5f8f4c9c2d104a1f	c5cdf8ec95f1d68697e6b92d3034826ebda4ce87	superseded	desk run 22:08							yes				not-asked	-
 implement-unreadable-401-reaches-the-handler	in2	2026-12-21T14:03:09+0300	c5cdf8ec95f1d68697e6b92d3034826ebda4ce87		withdrawn												not-asked	-
 implement-read-boundary-reports-its-failure	in2	2026-12-21T14:06:49+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		parked								yes				cleared	-
-implement-aspect-fit-publishes-one-fit	1ns	2026-12-21T14:10:05+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	ccda634781ff7bc7ef97c5ff0e2570d2e8edea78	returned				gorav				yes				cleared	-
+implement-aspect-fit-publishes-one-fit	1ns	2026-12-21T14:10:05+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	ccda634781ff7bc7ef97c5ff0e2570d2e8edea78	unrecorded				gorav				yes				cleared	-
 implement-mail-failure-keeps-its-own-answer	in2	2026-12-21T14:13:28+03:00	3777cb67d761f1fc0cbc7c71e7353748145c8c74		blocked	record							yes				not-asked	-
 implement-geometry-refusal-names-its-reason	1ns	2026-12-21T18:13:56+03:00	ccf822075f5063e1941c04a8e30fab6c9ad3dcfd		unrecorded								yes				not-asked	-
 implement-mail-family-guards-the-other-three-reads	in2	2026-12-21T14:48:21+03:00	5953a26af21bd9f8cb32cb0c986788a3a53f1d37	439043a50b2ec158034c753066bd387bf1575be1	superseded	peer record 14:51:10		the middots seat	middots				yes				not-asked	-
 implement-push-refusal-names-why-it-did-not-land	in2	2026-12-21T15:00:24+03:00	3c1e6bda80924b385f87446e01a7e90f8c51e7b9		withdrawn								yes				not-asked	-
-implement-s2-exempts-the-engine-it-declares	1ns	2026-12-21T19:54:47+03:00	a4c184482eccd343d73f90b940a80038204ca1b1	fb8d704ae8df6608d7c9f77e2a0f37b2ef1b296e	returned				gor				no				cleared	-
-implement-expose-observation-presence	1ns	2026-12-21T20:04:11+03:00	302600eacf8798f31e33d43d48378ebc76ba958d		returned				gor				no				cleared	-
+implement-s2-exempts-the-engine-it-declares	1ns	2026-12-21T19:54:47+03:00	a4c184482eccd343d73f90b940a80038204ca1b1	fb8d704ae8df6608d7c9f77e2a0f37b2ef1b296e	unrecorded				gor				no				cleared	-
+implement-expose-observation-presence	1ns	2026-12-21T20:04:11+03:00	302600eacf8798f31e33d43d48378ebc76ba958d		unrecorded				gor				no				cleared	-
 implement-report-shader-rewrite-unavailable	1ns	2026-12-21T20:09:39+03:00	808308ec85c945e1a83c71e8f8bdb63acb42d06b		unrecorded	record	bytes=unknown	gor-lane	gor				no				not-asked	-
-implement-explain-video-source-refusal	1ns	2026-12-21T20:12:23+03:00	302600eacf8798f31e33d43d48378ebc76ba958d		returned				gor				no				cleared	-
-implement-f2-exemption-reads-the-modules-own-spelling	1ns	2026-12-21T20:18:05+03:00	a4c184482eccd343d73f90b940a80038204ca1b1	741ec9965f161adf73cd2704b92ed1b3da13d655	returned				gor				no				cleared	-
+implement-explain-video-source-refusal	1ns	2026-12-21T20:12:23+03:00	302600eacf8798f31e33d43d48378ebc76ba958d		unrecorded				gor				no				cleared	-
+implement-f2-exemption-reads-the-modules-own-spelling	1ns	2026-12-21T20:18:05+03:00	a4c184482eccd343d73f90b940a80038204ca1b1	741ec9965f161adf73cd2704b92ed1b3da13d655	unrecorded				gor				no				cleared	-
 implement-f2-counts-its-own-false-positives	1ns	2026-12-21T20:20:41+03:00	35688a4eb81669900242cd519e7b9315e9fc92d0		unrecorded								no				cleared	-
 implement-counts-mode-names-its-unmapped-families	1ns	2026-12-21T20:32:57+03:00	6f7cc1d58cab9a36a0c327c8160b9d6b5bb8a46c		unrecorded								no				not-asked	-
 implement-media-title-reads-with-its-own-fallback	1ns	2026-12-21T20:35:52+03:00	982564ee9f1e2b5e0162f65d30cb0cfefe5824e9		unrecorded								no				not-asked	-
