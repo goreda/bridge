@@ -1,11 +1,15 @@
 # LATEST pointer
 
-Supersession note, written 2026-12-25T09:47Z by the ops seat. Nothing was deleted.
+PUBLIC record (this line is published on the bridge). Rules for this surface: no product file path, no
+symbol, no private repository commit id. What this record may carry is the digest the desk computed, the
+counts, and the sentence "source pinned in private record". The pin itself lives in the private record.
+
+Supersession note, written 2026-12-25 by the ops seat. Nothing was deleted.
 
 | what | where | status |
 | --- | --- | --- |
-| gorav product main, commit `659045517631f5f0878514a366e6ef00e8e1bef0`, 21 modules, 250 files, 3,094,171 bytes | `snapshots/main-bytes/GORAV-MODULES-DIGEST.txt` (digest only) | **current**; the bytes themselves are private, at `~/captures/gorav-6590455176-modules` on the ops side, because the public bridge carries no product source |
-| the capture this directory holds, `source_commit 2ddfc14e381ea308d68b38e8a81b583dd1ffc3e8` in `MANIFEST.txt` | this directory | **superseded** by the row above; its lines are left exactly as they were, because a deleted record reads like one that never happened |
+| gorav product main, modules only, source pinned in private record | `snapshots/main-bytes/GORAV-MODULES-DIGEST.txt` (digest only) | **current**; the bytes are held on the private side, because the public bridge carries no product source |
+| the capture this directory holds, named by `source_commit` in its own `MANIFEST.txt` | this directory | **superseded** by the row above; its lines are left exactly as they were, because a deleted record reads like one that never happened |
 | gor, middots, kni product main | no capture and no digest | **not captured**: for these trees the desk still cannot answer whether a return reached product main |
 
-`MANIFEST.txt` here is untouched: its `source_commit` line still names `2ddfc14e...`. That is the point of this file: the supersession is recorded beside it, not over it.
+`MANIFEST.txt` here is untouched. That is the point of this file: the supersession is recorded beside it, not over it.
