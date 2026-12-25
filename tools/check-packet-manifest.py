@@ -52,6 +52,13 @@ if _bad:
     print("BAD_ARG %s: this gate takes no flags and does not understand %s, so it did not run"
           % (__file__.rsplit("/", 1)[-1], ", ".join(_bad)))
     sys.exit(2)
+_packets = 0
 for arg in sys.argv[1:]:
+    _packets += 1
     rc |= check(pathlib.Path(arg))
+if _packets == 0:
+    # 2026-12-25 (main): with no argument this gate printed nothing and exited 0, so "no packet in scope" and
+    # "every packet clean" were the same output. The empty scope is named with its count, the way
+    # PACKET_BASE_NO_CUT and PACKET_NO_BASE_BYTES_NOTHING already are.
+    print("PACKET_MANIFEST_OK packets=0 rows=0 (no packet in scope: this gate takes packet directories as arguments)")
 sys.exit(rc)

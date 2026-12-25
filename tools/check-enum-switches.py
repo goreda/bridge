@@ -132,6 +132,10 @@ def main(argv):
               % (__file__.rsplit("/", 1)[-1], ", ".join(_bad)))
         sys.exit(2)
     bad = 0
+    if not argv:
+        # 2026-12-25 (main): with no file argument this gate printed nothing and exited 0, which is the same output
+        # as a clean pass over a set that had something in it. The empty scope is named with its count.
+        print("ENUM_SWITCH_OK files=0 enums=0 cases=0 (no file in scope: this gate takes source files as arguments)")
     for path in argv:
         src = open(path, encoding="utf-8", errors="replace").read()
         enums = 0
@@ -145,6 +149,9 @@ def main(argv):
                             for i, ch in enumerate(body))
             cases = cases_of(outer)
             if not cases:
+                # 2026-12-25 (main): a file with no enum switch printed nothing at all, so an empty input set and a
+                # clean result were the same output. The empty set now says rows=0 on the line that carries the count.
+                print(f"ENUM_SWITCH_OK {path} enums=0 cases=0 (no enum switch in this file)")
                 continue
             enums += 1
             total_cases += len(cases)
