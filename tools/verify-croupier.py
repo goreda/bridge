@@ -601,6 +601,7 @@ def main():
     dspec_ambiguous = []
     dskip_missing = 0
     dskip_names = []
+    dskipped = []
     pointer_card = set()
     ambiguous = set()
     recut = set()
@@ -671,6 +672,8 @@ def main():
                           % (card, len(cand), ", ".join(cand)))
             else:
                 dskip_missing += 1
+            if pc:
+                dskipped.append((card, pc))
             if len(dskip_names) < 3:
                 dskip_names.append("%s(%s)" % (card, "duplicate" if cand else "missing"))
             continue
@@ -728,6 +731,27 @@ def main():
                 anc_cache[sha] = None
         return anc_cache[sha]
 
+    # A row the gate cannot name a card file for is still a row with a pin, and a pin that nobody measured reads as
+    # a pass. The path cannot be checked (the card file is gone), but the pin can: is it here, is it pre-rewrite, and
+    # is it carried by a ref or by PIN-ASSETS.tsv (main, 2026-12-25 07:09).
+    dskipped_measured = []
+    for card, pc in dskipped:
+        present = commit_present(BR, pc)
+        pre = on_origin_line(pc) if present else None
+        held = (pin_ref_present(BR, pc) or pinned_by_asset(BR, pc)) if present else None
+        dskipped_measured.append((card, pc, present, pre, held))
+    dsk_absent = [x for x in dskipped_measured if not x[2]]
+    dsk_unpinned = [x for x in dskipped_measured if x[2] and x[3] is False and not x[4]]
+    if dskipped_measured:
+        print(f"skipped pins: {len(dskipped_measured)} rows carry a commit and no card file; "
+              f"in-this-clone {len(dskipped_measured) - len(dsk_absent)}, "
+              f"pre-rewrite {sum(1 for x in dskipped_measured if x[3] is False)}, "
+              f"unpinned {len(dsk_unpinned)}, unmeasured {len(dsk_absent)}")
+    for card, pc, _p, _pre, _h in dsk_unpinned[:20]:
+        print(f"DISPATCH_SKIPPED_PIN_UNPINNED {card} {pc} carried by no ref and not named in PIN-ASSETS.tsv")
+    for card, pc, _p, _pre, _h in dsk_absent[:20]:
+        print(f"DISPATCH_SKIPPED_PIN_UNMEASURED {card} {pc} not-in-this-clone "
+              f"(the fetch remedy needs an origin remote; measured 2026-12-25: two of eight arrived by URL)")
     dpre = []
     for card, p, pc in dspecs:
         oid = dout.get(f"{pc}:{p}")
@@ -895,7 +919,7 @@ def main():
     # A package this clone could not measure is not a pass: the coverage number above is over the packages it
     # could read, and the run says so in the same breath.
     bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified or unreadable or dpathnew
-               or (asset_rows and dpinunpinned))
+               or (asset_rows and dpinunpinned) or (asset_rows and dsk_unpinned))
     return 1 if bad else 0
 
 
