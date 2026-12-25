@@ -94,6 +94,16 @@ Measured on 2026-12-25 over the whole ledger: 680 live rows are missing one of t
 rows are missing both. Of those 8, one card's own SPEC names its tree (kni) and the seat can be derived; seven name no tree
 anywhere, and those are recorded as `no integrator was ever recorded` rather than filled with a guess.
 
+## A card names where it applies, or says its coordinates are private
+
+`tools/check-card-product-path.py` runs in `docs/bridge/precut.sh`: a new packet's card text names at least one product
+path (a path with a code extension, not counting the packet's own `files/...`), or it declares that its coordinates travel
+privately. A private card must not name a path on a public surface, so the marker is the alternative and not a loophole:
+either the desk can say where the change goes, or it has said, in the card, why it cannot.
+
+Measured on 2026-12-25: of 112 `returned-unlanded` cards, 35 carried "the card names no product path and no commit message
+names it". A card with nowhere to apply itself is a request to go looking, and the integrator pays for it.
+
 ## Why the rule is here and not in the TSV
 
 A `#` comment line inside `docs/DISPATCH.tsv` breaks the desk card-pointer gate: its resolver reads line 0 as the header
