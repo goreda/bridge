@@ -236,6 +236,14 @@ on 2026-12-20 and 2026-12-21 (`gorav-absence-claim`, `gorav-atomics-export-use`,
 base; their dispatch rows stay red for a missing target tree, and the fix is the card schema, not the gate. Writing the
 project name into the tree cell would be the desk answering a question the card did not answer.
 
+## 28. A patch carries its base and the minute it was cut, and is re-cut if the base moved
+
+A patch cut against an older tip is stale the moment the tip moves, and "it is ready and waiting" is not the same
+as ready. Measured on 2026-12-25: the delivery tip moved four times in one day, and two gate fixes that had been
+cut and left waiting had to be cut again before they could land. So every patch is written beside its base commit
+and its cutting time, and at the moment of landing the base is compared with the current tip: different means
+re-cut, not re-use. A patch that cannot say which tip it was cut against cannot be landed at all.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
