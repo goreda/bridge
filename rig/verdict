@@ -222,7 +222,15 @@ def measure_test_dirs(tree):
     out = []
     for d in ("Tests/gorTests/", "Tests/portable/"):
         carried = sum(1 for f in (Path(tree) / d).rglob("*") if f.is_file()) if (Path(tree) / d).is_dir() else 0
-        out.append("tests %s declared=%d carried=%d%s" % (d.rstrip("/").split("/")[-1], declared.get(d, 0), carried,
+        # declared=0 and "declared unknown" are different facts and must not print as the same number: a
+        # source-only bundle carries no testtarget manifest, so on that tree the declared count is unrecorded,
+        # not zero (main, 2026-12-25).
+        name = d.rstrip("/").split("/")[-1]
+        if not declared:
+            out.append("tests %s declared=unrecorded (this tree carries no testtarget manifest) carried=%d"
+                       % (name, carried))
+            continue
+        out.append("tests %s declared=%d carried=%d%s" % (name, declared.get(d, 0), carried,
                                                           " (not carried)" if carried == 0 and declared.get(d) else ""))
     return out
 
