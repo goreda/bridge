@@ -110,7 +110,7 @@ def stamp_ok(d):
     return True, ""
 
 
-MANIFEST_ONLY = set()
+MANIFEST_ONLY = {}
 
 
 def cut_dirs_from_paths(paths):
@@ -123,17 +123,22 @@ def cut_dirs_from_paths(paths):
     The line is drawn on the file instead of the status: a manifest is a record of a payload, and renewing a record
     is not cutting a card. TASK.md, SPEC.md and every payload file still count, added or modified.
     """
-    cuts, manifest_only = set(), set()
+    cuts, manifest_only = set(), {}
     for path in paths:
         parts = path.split("/")
         if len(parts) < 3 or parts[0] != "packets":
             continue
         d = "/".join(parts[:2])
         if pathlib.PurePosixPath(path).name == "MANIFEST.tsv":
-            manifest_only.add(d)
+            manifest_only.setdefault(d, set()).add("/".join(parts[:3]))
         else:
             cuts.add(d)
-    MANIFEST_ONLY.update(manifest_only - cuts)
+    # Both units are kept. A manifest renewal is counted per packet, because a packet is what a reader hears when
+    # the line says a renewal, and per date directory, because that is the unit the selection runs in. On the push
+    # that renewed 92 packets the line said "52 directories" and a reader took it for 52 packets (main, 2026-12-25).
+    for d, packets in manifest_only.items():
+        if d not in cuts:
+            MANIFEST_ONLY.setdefault(d, set()).update(packets)
     return sorted(cuts)
 
 
@@ -215,9 +220,10 @@ def cut_dirs(argv, use_ref=False, window=0):
 def note_manifest_only():
     """Named, counted, and on every pass line: a directory this run did not read is not a directory it cleared."""
     if MANIFEST_ONLY:
-        print("CUT_QUEUED_MANIFEST_ONLY %d director%s changed only MANIFEST.tsv and %s not read as a cut: renewing "
-              "a record is not cutting a card (newest %s)"
-              % (len(MANIFEST_ONLY), "y" if len(MANIFEST_ONLY) == 1 else "ies",
+        pkts = sum(len(v) for v in MANIFEST_ONLY.values())
+        print("CUT_QUEUED_MANIFEST_ONLY %d date-director%s (%d packet%s) changed only MANIFEST.tsv and %s not read "
+              "as a cut: renewing a record is not cutting a card (newest %s)"
+              % (len(MANIFEST_ONLY), "y" if len(MANIFEST_ONLY) == 1 else "ies", pkts, "" if pkts == 1 else "s",
                  "was" if len(MANIFEST_ONLY) == 1 else "were", sorted(MANIFEST_ONLY)[-1]))
 
 
@@ -288,13 +294,15 @@ def main(argv):
                 print(f"CUT_QUEUED_MISSING {card}: no row in {want} (cut in {d})")
                 bad += 1
     note_manifest_only()
-    print(f"cut_queued cards={cards} violations={bad} no_lab_queue={internal} manifest_only={len(MANIFEST_ONLY)}")
+    print(f"cut_queued cards={cards} violations={bad} no_lab_queue={internal} "
+          f"manifest_only={len(MANIFEST_ONLY)} date-directories ({sum(len(v) for v in MANIFEST_ONLY.values())} packets)")
     # 2026-12-25 (main): the token line was bare and the numbers sat on the line above it, so a green read as a
     # green about nothing in particular. Count and scope go on the pass line, the way PLACED_OK carries its own.
-    print(("CUT_QUEUED_RED cards=%d violations=%d no_lab_queue=%d manifest_only=%d"
-           % (cards, bad, internal, len(MANIFEST_ONLY))) if bad
-          else ("CUT_QUEUED_OK cards=%d violations=0 no_lab_queue=%d manifest_only=%d"
-                % (cards, internal, len(MANIFEST_ONLY))))
+    _mo = "%d date-directories (%d packets)" % (len(MANIFEST_ONLY), sum(len(v) for v in MANIFEST_ONLY.values()))
+    print(("CUT_QUEUED_RED cards=%d violations=%d no_lab_queue=%d manifest_only=%s"
+           % (cards, bad, internal, _mo)) if bad
+          else ("CUT_QUEUED_OK cards=%d violations=0 no_lab_queue=%d manifest_only=%s"
+                % (cards, internal, _mo)))
     return 1 if bad else 0
 
 
