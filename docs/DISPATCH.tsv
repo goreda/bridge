@@ -621,7 +621,7 @@ in2-324	in2	2026-12-19T06:18:06+03:00	a8e9639aef8caf6cd085186c750d68762b263a42		
 in2-324-r2	in2	2026-12-19T08:18:57+03:00	99e9645ce485ed60a6b223721c4ff61b3bd982d5	f16d1669de868e82f4f89ab88cbfda0317055e55	retired								no				not-asked	-		unrecorded
 1ns-harness-01	1ns	2026-12-19T08:52:22+03:00	dc41a75991bc6d963842093d2bbdc34cec742909		unrecorded								no				not-asked	-		unrecorded
 1ns-harness-02	1ns	2026-12-19T09:23:06+03:00	989d03a1eb7ba89c35c9d2b4dff15ee67cb34801		unrecorded								no				not-asked	-		unrecorded
-in2-324-r3	in2	2026-12-19T10:27:49+03:00	6a371f0a605a802a83cb3a9c4a827cce394b92b5	58c94e043c06daee7f151c2990007014ac44f4d6	returned	record H-0993: in2 returned the card and the desk closed it without a rerun; H-0993 is the receipt and lives on the Bridge File, whose link stays out of the public tree. Paraphrased, not quoted: the lab's message is private correspondence. The row is in RETURNS-IN2TINCT.md.					unmeasured		no				not-asked	-		accepted
+in2-324-r3	in2	2026-12-19T10:27:49+03:00	6a371f0a605a802a83cb3a9c4a827cce394b92b5	58c94e043c06daee7f151c2990007014ac44f4d6	returned	RETURNS-IN2TINCT.md:99					unmeasured		no				not-asked	-		accepted
 1ns-harness-03	1ns	2026-12-19T10:30:00+03:00	4896ea2950dc6dde509c0bae7a05eacc0920f4d0		withdrawn								no				not-asked	-		unrecorded
 1ns-harness-04	1ns	2026-12-19T10:32:19+03:00	2342ef0fc81ebfcd89b4a95a4915410b114c4325		unrecorded								no				not-asked	-		unrecorded
 1ns-harness-05	1ns	2026-12-19T10:32:19+03:00	63f138c6f7127a39ca1824efce68a27208374a33		unrecorded								no				not-asked	-		unrecorded
