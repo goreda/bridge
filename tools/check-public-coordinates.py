@@ -35,6 +35,7 @@ which no ordinary sentence carries; and a backticked bare identifier (`make`, `L
 card may call itself clean only when this section reports zero for it (main, 2026-12-24).
 """
 import argparse
+import hashlib
 import re
 import subprocess
 import sys
@@ -75,6 +76,12 @@ REF_NAME = re.compile(r'\b(?:origin|refs/heads|refs/tags|refs/remotes)/[\w][\w./
 # the shape a reader follows into the private tree, and the shape EXPOSURE.md published four times.
 OBJECT_ID = re.compile(r'\b(?:commit|blob|tree|sha)\b[`\s:]*`?([0-9a-f]{8,40})`?', re.I)
 OBJECT_BASELINE = Path('docs/bridge/OBJECT-ID-BASELINE.tsv')
+# The counting classes get the same treatment: a LIST per class, not a number, because a number stays green when one
+# event leaves and another arrives. The list holds a digest of each flagged token rather than the token itself: a
+# product path written into this file would be refused by check-bridge-no-source as a product path in a record, and
+# adding an allow line to make that gate pass is the one thing this desk does not do.
+COORD_BASELINE = Path('docs/bridge/COORDINATE-BASELINE.tsv')
+COUNTING = ('product_sha', 'code_case', 'file_line', 'product_file', 'sources_path', 'symbol_line')
 # Root desk records are discovered by name, not enumerated: the desk's own ledgers at the root, whatever their
 # date or suffix. A record added tomorrow is in the surface without an edit to this file.
 ROOT_RECORD = re.compile(r'^(?:QUEUE|RETURNS|INBOX|LAB-BOARD)[^/]*\.(?:md|tsv)$')
@@ -254,6 +261,107 @@ def read_object_baseline():
     return ids
 
 
+def token_digest(kind, token):
+    return hashlib.sha1(('%s\t%s' % (kind, token)).encode('utf-8')).hexdigest()[:16]
+
+
+def surface_tokens():
+    """class -> {digest: (token, first location)} over the discovered surface."""
+    seen = {k: {} for k in COUNTING}
+    for name in docs_files():
+        try:
+            lines = (ROOT / name).read_text(encoding='utf-8', errors='replace').split('\n')
+        except OSError:
+            continue
+        for n, line in enumerate(lines, 1):
+            h = hits(scan_text(name, line))
+            for k in COUNTING:
+                for tok in h.get(k, []):
+                    seen[k].setdefault(token_digest(k, tok), (tok, '%s:%d' % (name, n)))
+    return seen
+
+
+def read_coord_baseline():
+    path = ROOT / COORD_BASELINE
+    if not path.is_file():
+        return None
+    out = set()
+    for line in path.read_text(encoding='utf-8').split('\n'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        parts = line.split('\t')
+        if len(parts) == 2:
+            out.add((parts[0], parts[1]))
+    return out
+
+
+def write_coord_baseline(pairs):
+    path = ROOT / COORD_BASELINE
+    body = ['# Flagged tokens in the desk records, one per line as class<TAB>digest-of-token.',
+            '# This baseline is a measured backlog to migrate, not an allowance to keep.',
+            '# It may only shrink: a token not on this list is refused, and a line is deleted when its token has left',
+            '# the surface. It must shrink by a real migration, never as a side effect of a measurement - six ids left',
+            '# the object-id baseline on 2026-12-25 only because a fetch brought their objects into a clone.',
+            '# The token is not written here: a product path in this file would be a product path in a record.',
+            '# Regenerate with: python3 tools/check-public-coordinates.py --write-baseline']
+    body += ['%s\t%s' % (k, d) for k, d in sorted(pairs)]
+    path.write_text('\n'.join(body) + '\n')
+    return len(pairs)
+
+
+def coord_baseline_at(rev):
+    p = subprocess.run(['git', 'show', '%s:%s' % (rev, COORD_BASELINE)], cwd=str(ROOT),
+                       capture_output=True, text=True)
+    if p.returncode != 0:
+        return None
+    out = set()
+    for line in p.stdout.split('\n'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        parts = line.split('\t')
+        if len(parts) == 2:
+            out.add((parts[0], parts[1]))
+    return out
+
+
+def coord_baseline_classes(write=False):
+    seen = surface_tokens()
+    current = {(k, d) for k in COUNTING for d in seen[k]}
+    baseline = read_coord_baseline()
+    if write:
+        n = write_coord_baseline(current)
+        print('PUBLIC_COORDINATES_COORD_BASELINE written=%d path=%s' % (n, COORD_BASELINE))
+        baseline = current
+    if baseline is None:
+        print('PUBLIC_COORDINATES_COORD_BASELINE missing=%s - every token below is new by construction' % COORD_BASELINE)
+        baseline = set()
+    head = coord_baseline_at('HEAD')
+    prev = coord_baseline_at('HEAD~1')
+    added = []
+    if head is not None:
+        added += [(k, d, 'this change') for (k, d) in baseline if (k, d) not in head]
+    if head is not None and prev is not None:
+        added += [(k, d, 'HEAD') for (k, d) in head if (k, d) not in prev]
+    new = sorted((k, d) for (k, d) in current if (k, d) not in baseline)
+    paid = sorted((k, d) for (k, d) in baseline if (k, d) not in current)
+    for k, d in new:
+        tok, loc = seen[k][d]
+        print('PUBLIC_COORDINATES_NEW %s %s at %s' % (k, tok, loc))
+    for k, d, where in added:
+        print('PUBLIC_COORDINATES_COORD_BASELINE_GREW %s %s (%s) - the baseline may only shrink' % (k, d, where))
+    for k, d in paid:
+        print('PUBLIC_COORDINATES_COORD_BASELINE_PAID %s %s - gone from the surface; delete the line' % (k, d))
+    for k in COUNTING:
+        total = len(seen[k])
+        kept = len([1 for d in seen[k] if (k, d) in baseline])
+        print('PUBLIC_COORDINATES_CLASS %s tokens=%d baselined=%d new=%d' % (k, total, kept, total - kept))
+    print('PUBLIC_COORDINATES_COORD_SUMMARY tokens=%d baselined=%d new=%d baseline=%d grew=%d paid=%d'
+          % (len(current), len(current) - len(new), len(new), len(baseline), len(added), len(paid)))
+    return 1 if (new or added) else 0
+
+
 def baseline_at(rev):
     """The baseline as a revision of this repository carries it, or None when that revision has no such file."""
     p = subprocess.run(['git', 'show', '%s:%s' % (rev, OBJECT_BASELINE)], cwd=str(ROOT),
@@ -331,6 +439,8 @@ def main():
     if _refused:
         return _refused
     ap = argparse.ArgumentParser()
+    ap.add_argument('--lines', action='store_true',
+                    help='one line per flagged row (1288 of them on 2026-12-25); off by default so a run is readable')
     ap.add_argument('--write-baseline', action='store_true',
                     help='rewrite docs/bridge/OBJECT-ID-BASELINE.tsv from this run, after a cleanup')
     args = ap.parse_args()
@@ -346,18 +456,20 @@ def main():
             if not any(h.values()):
                 continue
             red_lines += 1
-            found = ', '.join('%s=%d' % (k, len(v)) for k, v in h.items() if v)
-            print('PUBLIC_COORDINATES %s:%d %s' % (name, n, found))
             for k, v in h.items():
                 totals[k] += len(v)
+            if args.lines:
+                found = ', '.join('%s=%d' % (k, len(v)) for k, v in h.items() if v)
+                print('PUBLIC_COORDINATES %s:%d %s' % (name, n, found))
     print('PUBLIC_COORDINATES_TOTALS lines=%d product_sha=%d product_file=%d file_line=%d symbol_line=%d sources_path=%d files=%d code_case=%d'
           % (red_lines, totals['product_sha'], totals['product_file'], totals['file_line'],
              totals['symbol_line'], totals['sources_path'], len(FILES), totals['code_case']))
+    coord_rc = coord_baseline_classes(args.write_baseline)
     surface_rc = docs_surface_classes(args.write_baseline)
     packets_rc = packets()
     # The counting classes above stay green on purpose: they measure a legacy surface whose size is the point. The
     # two classes below are the ones that may not be present at all, and they are the only reason this exits 1.
-    return 1 if (surface_rc or packets_rc) else 0
+    return 1 if (surface_rc or packets_rc or coord_rc) else 0
 
 
 
