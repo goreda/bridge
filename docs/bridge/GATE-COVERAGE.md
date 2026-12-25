@@ -9,6 +9,25 @@ this page. A row that still names files is marked as a list, with the reason it 
 | --- | --- | --- |
 | `tools/check-bridge-no-source.py` | a whole source file, a product diff, a long code block, a product path in a record cell, a sha that names no path | every tracked file at HEAD (`git ls-tree -r`), by DEFINITION: nothing is enumerated, so a file added tomorrow is measured. It refuses only on the paths a push changes; the full-tree count rides along as one number. |
 | `tools/check-public-coordinates.py` | product coordinates in the desk's records (product sha, product file, `file:line`, `Symbol :NN`, a product directory path, a camelCase case name), and, since 2026-12-25, two classes that may not be present at all: a ref name that is not the default branch, and an object id this repository cannot show | every tracked file under `docs/bridge/`, discovered with `git ls-files`, plus the root desk records discovered by name (`QUEUE*`, `RETURNS*`, `INBOX*`, `LAB-BOARD*`) and `docs/DISPATCH.tsv`. By DEFINITION: a new document is in the surface with no edit to the gate. |
+### A step skipped because the step before it failed is not a pass
+
+Written 2026-12-26 by the ops seat, from the workflow's own run list and its step log. The `bridge privacy gate` workflow
+has failed at step 5, `python3 tools/test-check-card-privacy.py`, on every push since 2026-12-25T13:06:33Z; its last green
+run was 2026-12-25T13:03:59Z, and of the last hundred runs 42 failed and 53 succeeded. Step 6,
+`python3 tools/check-bridge-privacy.py --root .` - the whole-tree product-source and commit-message scan - is SKIPPED
+whenever step 5 fails, so it has not run in CI since then. What covered the gap is prepush's own run of
+`tools/check-bridge-no-source.py`, and that measures only the paths a push changes.
+
+The cause was the self-test, not the gate it tests. Its fixture repository carried no base ref at all, and until the base
+resolution change of 2026-12-25 a gate with an unresolved base printed a green line with a zero in it. So the self-test had
+been green while measuring nothing, and the commit that made an unresolved base red turned that into five reds saying the
+same thing about the fixture. The fixture now carries the base ref the gate reads, that ref moves when the fixture's cut
+lands, and the self-test checks the ref resolves before it runs the cases that need one - so a fixture that loses it fails
+once, under its own name, instead of five times under the gate's.
+
+A workflow whose failing step hides the step behind it has to say so in the record until the first is green again: in a
+summary, a skipped step and a passing step look the same.
+
 ### A hot file gets one writer, or one patch
 
 Written 2026-12-25 (main), after one file was cut against three times in an evening. `tools/check-packet-manifest.py`

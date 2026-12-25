@@ -72,6 +72,11 @@ open(os.path.join(_repo, 'packets', 'old-card', 'SPEC.md'), 'w').write(
     '# old card\n\n' + '/Users/' + 'realname' + '/Downloads/x\n')
 _git('add', '-A')
 _git('commit', '-qm', 'a legacy packet already on the bridge')
+# The gate resolves its base with `git rev-parse --verify origin/main`, and this fixture had no origin at all, so every
+# --changed case below ran against a base that did not resolve. Until 9773ac204 an unresolvable base printed green with a
+# zero in it, which is why this test was green while measuring nothing; that commit made the gate honest and this fixture
+# the thing that fails. The fixture now carries the ref the gate reads, and the check below fails loudly if it loses it.
+_git('update-ref', 'refs/remotes/origin/main', _git('rev-parse', 'HEAD').stdout.strip())
 os.makedirs(os.path.join(_repo, 'packets', 'new-card'))
 _new_spec = os.path.join(_repo, 'packets', 'new-card', 'SPEC.md')
 open(_new_spec, 'w').write('# new card\n\nthe routed table fills two of the five cells.\n')
@@ -80,6 +85,17 @@ open(_new_spec, 'w').write('# new card\n\nthe routed table fills two of the five
 def _changed():
     p = _sp2.run([sys.executable, CHECK, '--changed'], cwd=_repo, capture_output=True, text=True)
     return p.returncode, p.stdout
+
+# A fixture whose base does not resolve turns every case below into the same BASE_UNRESOLVED, five times, and says
+# nothing about the gate. That is what this test did from 13:06Z on 2026-12-25, so the fixture is checked first.
+_base_probe = _sp2.run(['git', '-C', _repo, 'rev-parse', '--verify', '--quiet', 'origin/main^{commit}'],
+                       capture_output=True, text=True)
+_ok = _base_probe.returncode == 0 and bool(_base_probe.stdout.strip())
+print('OK the fixture has an origin/main for --changed to read' if _ok
+      else 'FAIL the fixture has no origin/main, so every --changed case below measures nothing: rc=%d %s'
+           % (_base_probe.returncode, _base_probe.stderr.strip()))
+if not _ok:
+    fails += 1
 
 
 rc, out = _changed()
@@ -99,6 +115,9 @@ if not ok:
 
 _git('add', '-A')
 _git('commit', '-qm', 'the cut lands')
+# The cut has landed, so the base moves with it. A fixture that leaves origin/main at the first commit keeps the landed
+# card inside every later range, and the two cases below then read a card that is no longer pending.
+_git('update-ref', 'refs/remotes/origin/main', _git('rev-parse', 'HEAD').stdout.strip())
 rc, out = _changed()
 ok = rc == 0 and 'CARD_PRIVACY_NO_CUT_PENDING' in out
 print('OK --changed with nothing pending is no cut, and green' if ok
@@ -127,7 +146,7 @@ print('OK --changed refuses a cut path with no card under packets/' if ok
 if not ok:
     fails += 1
 
-print('checks=12 fails=%d' % fails)
+print('checks=13 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL'); sys.exit(1)
 print('SELFTEST_OK')
