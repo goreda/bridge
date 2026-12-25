@@ -28,6 +28,11 @@ import subprocess
 import sys
 
 SOURCE_EXT = ('.swift', '.c', '.h', '.m', '.mm', '.js', '.mjs', '.jsx', '.ts', '.tsx', '.lua')
+# .py and .sh are source only when they sit under slices/ or fixture/, because the desk's own checkers are .py and .sh
+# at the packet root and counting them would flag every card the desk writes. A copy of a product script under
+# slices/ is the product's, whatever its extension - the 2026-12-25 audit found measure_write_step.py left behind
+# in a packet whose card had been closed as source-free, because .py was not in this list at all.
+SLICED_EXT = ('.py', '.sh', '.rb', '.pl')
 DESK_TOOLS = {'run.sh', 'check.sh', 'check.py', 'check.mjs', 'mutate.py', 'verify.py', 'precut.sh',
               'check.js', 'arms.py', 'witness.py', 'regen.py'}
 PRIVATE_DECL = ('private payload', 'private assignment', 'private send', 'held privately',
@@ -72,6 +77,8 @@ def blob(rev, path):
 
 def is_source(f):
     low = f.lower()
+    if low.endswith(SLICED_EXT):
+        return ('/slices/' in low or '/fixture/' in low) and os.path.basename(low) not in DESK_TOOLS
     if not low.endswith(SOURCE_EXT):
         return False
     base = os.path.basename(low)
