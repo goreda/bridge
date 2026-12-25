@@ -596,3 +596,23 @@ round 349 | 2026-12-25 16:12 +03 | desk seat (croupier) | **the commit that reco
 The shape of the error is the one that recurred all day, in this seat and in others: a check looked for `manifest.json`, found none, and drew a conclusion about all manifests. A packet that carries `MANIFEST.tsv` and no `manifest.json` is not a packet with no manifest; it is a packet whose manifest carries the name the rest of the tooling reads. The conclusion - "there is no row to mark there" - was drawn from a filename that was never the only name for the thing.
 
 The rows are marked in 0069 (`state=removed`, `removed_by=e81f5b034`), and the tree reads `missing_unexplained=0`. This round is the record of the false sentence, kept beside the commit it corrects rather than rewritten into it: history is not rewritten to fix a claim, and the claim is not left standing either. A reader who takes 7b4f9158's message at face value will believe six packets carry no manifest and that a missing row cannot exist there; the next reader of this file will not.
+
+round 350 | 2026-12-26 01:35 +03 | desk seat (croupier) | **the cell I rewrote tonight is prose where the dispatch gate accepts only a citation or a named measurement, and the gate is right.**
+
+Base `7e97ad4a2`. packets 6005 unrowed 0, deliveries 22 unrowed 0, returns 494 unmarked 0, wrong sha 0, unbound_pin 0/0,
+acceptance rows=1056 accepted=261 not-accepted=0 disputed=6 unrecorded=789, cuts_last_2h=0 (newest `packets/dia-20261225-1615`,
+age 560 min), cut: 0 cards - `QUEUE-DESK.md` holds no un-cut row and `check-cut-is-queued --window 24` reads cards=9
+violations=0.
+
+The red is mine and it is one row: `dispatch verdicts checked=98 unresolved=11 bad=1 unrecorded=0`, and
+`VERDICT_SOURCE_SHAPE in2-324-r3 record H-0993: in2 returned the card and the desk closed it without a rerun; ...`. The
+gate's rule is that a verdict's provenance is either a citation that resolves in the public tree (`<file>:<line>`) or a
+named measurement (`measured <date> <time>`, `desk run <time>`, `peer record <stamp>`). Tonight I wrote that cell as a
+sentence about the disposition, which is true and is not a citation, so the gate has nothing to resolve and says so.
+
+Two things follow, and only the first is mine to decide. The cell should cite the record it describes -
+`RETURNS-IN2TINCT.md:99` - and the disposition stays in the returns row, which is where a reader will look for it. The
+second is that the same shape test would have caught this at the moment of the edit if it had run then: it lives in
+`verify-croupier.py`, which is a round-time measurement, not a prepush gate, so a cell can be rewritten at 00:50 and not
+be read by anything until the next round. That is the "which mode does the routine path call" question again, one file
+over.
