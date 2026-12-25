@@ -1,5 +1,25 @@
 # swift-check
 
+## A stub set may never shadow a module the toolchain already provides
+
+If a module is present in the toolchain, the set does not carry it. The rule is not stylistic: on
+2026-12-25 a CoreFoundation stub was added to a set to fix a build failure, and it did the opposite. The
+toolchain already ships CoreFoundation as a Clang module, so the stub shadowed it and replaced real
+declarations with thin fakes: the same tree, the same instrument and the same per-file run went from 1432
+diagnostics to 1533 (real 322 -> 389, platform 90 -> 41). Two probes on one file showed the mechanism: with
+the stub absent, `CFRelease` answers "unavailable: Core Foundation objects are automatically memory
+managed" (the real module, which knows the symbol); with the stub ahead of it on the import path, the same
+line answers "cannot find 'CFRelease' in scope" (the stub, which does not).
+
+The set named `gor-stubs-20261226b` was withdrawn for this reason. Before adding a module to a set, ask the
+compiler whether the module is already there:
+
+    swiftc -typecheck <(echo 'import <Module>')      # resolves from the toolchain alone
+
+A module missing from a build of the set is usually an ORDER problem, not a missing module: a framework stub
+that imports another one fails if it is compiled first, and the fix belongs in the builder's order
+(`rig/apptarget` reads the order out of the declared imports), not in a new stub file.
+
 Run a Swift tree's logic on Linux, so a Mac is needed only for what a Mac alone can prove.
 
     ./run.sh --manifest LIST [--mode parse|typecheck] [--root DIR] [--asm] [--swift-home DIR]

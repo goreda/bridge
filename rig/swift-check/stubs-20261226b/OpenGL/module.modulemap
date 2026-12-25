@@ -1,9 +1,0 @@
-// OpenGL is imported as OpenGL.GL3 by Export/LibmpvSource.swift, which only a Clang module can
-// provide. The declarations are the C calls that file makes, with the signatures in gl3.h.
-module OpenGL {
-  module GL3 {
-    header "gl3.h"
-    export *
-  }
-  export *
-}
