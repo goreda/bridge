@@ -133,6 +133,12 @@ APPLE_MODULE = re.compile(r"^(Darwin|Foundation|FoundationNetworking|AppKit|UIKi
 GET_ONLY = re.compile(r"cannot assign to property: '([A-Za-z_][A-Za-z0-9_]*)' is a get-only property|"
                       r"cannot assign to property: '([A-Za-z_][A-Za-z0-9_]*)' is a let constant")
 
+# Linux's SOCK_DGRAM is an enum (__socket_type) where Darwin's is an Int32, so the same call needs a conversion
+# on Linux and none on a Mac. The tree builds on the Mac; this is a platform difference, not a defect in it
+# (measured 2026-12-25 on Torrent.swift:2854 and :2862).
+SOCKET_TYPE = re.compile(r"cannot convert value of type '__socket_type' to expected argument type 'Int32'"
+                         r"|cannot assign value of type '__socket_type' to type 'Int32'")
+
 MOVED = re.compile(r"has moved to the FoundationNetworking module|has moved to the FoundationXML module"
                    r"|is not convertible to 'CFString'|'CFString' is not convertible to 'String'"
                    r"|'CFString' does not conform to protocol 'Hashable'|is not convertible to 'CFDictionary'")
@@ -507,7 +513,7 @@ def main():
                 real = keep0
                 stubgap += len(gaps)
         if real:
-            moved = [e for e in real if MOVED.search(e)]
+            moved = [e for e in real if MOVED.search(e) or SOCKET_TYPE.search(e)]
             if moved:
                 for e in moved:
                     d = DIAG.match(e)

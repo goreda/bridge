@@ -1,0 +1,11 @@
+// IOKit is imported as IOKit.ps (a submodule), which only a Clang module can
+// provide. The declarations the tree uses are not written yet; an empty module
+// makes the import resolve and every symbol stays a counted gap.
+module IOKit {
+    header "iokit.h"
+    module ps {
+        header "ps.h"
+        export *
+    }
+    export *
+}
