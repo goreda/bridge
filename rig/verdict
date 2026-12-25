@@ -691,8 +691,7 @@ def write_unmeasured_sources(tree, sha=""):
     out = root / "architecture" / "rig-unmeasured-sources.tsv"
     header = "path\twanted-by\tclassification\tevidence"
     if rows or out.is_file():
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text("\n".join([header] + ["\t".join(r) for r in rows]) + "\n")
+        tree_write(root, out, "\n".join([header] + ["\t".join(r) for r in rows]) + "\n")
     return (str(out), len(rows), n_path, n_mark, n_macos, n_none, macos_suites)
 
 
@@ -775,8 +774,7 @@ def write_suite_receipt(tree, out, verdicts, expected, sha="", elapsed=0.0, sour
             if not line.strip() or line.split("\t", 1)[0] in [r[0] for r in rows] or line == header:
                 continue
             kept.append(line)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text("\n".join([header] + kept + ["\t".join(r) for r in rows]) + "\n")
+    tree_write(tree, path, "\n".join([header] + kept + ["\t".join(r) for r in rows]) + "\n")
     return (str(path), len(rows))
 
 
@@ -958,6 +956,52 @@ def swift_version(swift_home):
     rc, out = run([Path(swift_home) / "usr" / "bin" / "swiftc", "--version"], timeout=60)
     m = re.search(r"Swift version (\S+)", out)
     return m.group(1) if m else "absent"
+
+
+TREE_WRITES = {}   # path -> the bytes it held before this run, or None when the run created it
+
+
+def tree_write(root, path, text):
+    """Write inside the measured tree, remembering what was there first.
+
+    A run that does not end GREEN has to leave the tree byte-identical: an artefact left behind by a failed
+    run is read by the next gate as part of the tree it measures, and on 2026-12-25 a timed-out run's
+    VERDICT file did exactly that - a later patch passed its STAT check because the tree carried one file
+    more than it should have (main, 2026-12-25).
+    """
+    p = Path(path)
+    if str(p) not in TREE_WRITES:
+        try:
+            inside = p.resolve().is_relative_to(Path(root).resolve())
+        except (AttributeError, OSError):
+            inside = str(p.resolve()).startswith(str(Path(root).resolve()) + os.sep)
+        if not inside:
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(text)
+            return p
+        TREE_WRITES[str(p)] = p.read_bytes() if p.is_file() else None
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(text)
+    return p
+
+
+def restore_tree():
+    """Put the measured tree back the way the run found it: created files removed, overwritten ones restored.
+
+    The evidence of a red run is its verdict text and its work directory, not a file in the tree it just
+    refused to approve.
+    """
+    removed = restored = 0
+    for name, before in TREE_WRITES.items():
+        p = Path(name)
+        if before is None:
+            if p.is_file():
+                p.unlink()
+                removed += 1
+        elif not p.is_file() or p.read_bytes() != before:
+            p.write_bytes(before)
+            restored += 1
+    return removed, restored
 
 
 def write_verdict(path, lines):
@@ -1148,7 +1192,15 @@ def main():
         "provenance %s" % (provenance or "not measured"),
         "boundary %s" % BOUNDARY,
     ]
+    # A verdict that is not GREEN leaves the tree as it found it. When --out points inside the tree, the file
+    # goes to the work directory instead, so the evidence survives without the tree carrying it.
+    inside_out = str(Path(out_path).resolve()).startswith(str(Path(tree).resolve()) + os.sep)
+    if verdict != "GREEN" and inside_out:
+        out_path = Path(work) / Path(out_path).name
     write_verdict(out_path, lines)
+    if verdict != "GREEN":
+        removed, restored = restore_tree()
+        print("verdict: tree restored to its pre-run bytes: %d created removed, %d restored" % (removed, restored))
 
     print("verdict: %s tree=%s stages=%s -> %s" % (verdict, sha, ",".join(stages), out_path))
     for s in stages:
