@@ -125,6 +125,33 @@ def pin_ref_present(repo, sha):
     return cp.returncode == 0
 
 
+def pinned_by_asset(repo, sha):
+    """True/False for a pin named in docs/bridge/PIN-ASSETS.tsv, or None when the file is absent.
+
+    A pin that no ref carries can still be permanent: the 6 commits GitHub refuses without `workflow` scope live in
+    a release asset, and that file says so. Permanence is measured where it is recorded, not where a person
+    remembers it (main, 2026-12-25 07:08).
+    """
+    text = None
+    cp = subprocess.run(["git", "-C", repo, "show", "HEAD:docs/bridge/PIN-ASSETS.tsv"],
+                        capture_output=True, text=True)
+    if cp.returncode == 0:
+        text = cp.stdout
+    else:
+        path = os.path.join(repo, "docs", "bridge", "PIN-ASSETS.tsv")
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+    if text is None:
+        return None
+    for line in text.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if line.split("\t")[0].strip() == sha:
+            return True
+    return False
+
+
 def find_root(explicit):
     if explicit:
         return os.path.abspath(explicit)
@@ -736,12 +763,19 @@ def main():
         print(f"UNVERIFIED {card} {pc} commit-not-in-this-clone")
     dpinunpinned = []
     dpinunmeasured = []
+    dpinasset = 0
+    asset_rows = pinned_by_asset(BR, "\0none") is not None
     for card, p, pc in dpre:
         held = pin_ref_present(BR, pc)
-        if held is None:
-            dpinunmeasured.append((card, p, pc))
-        elif not held:
-            dpinunpinned.append((card, p, pc))
+        if not held:
+            by_asset = pinned_by_asset(BR, pc)
+            if by_asset:
+                dpinasset += 1
+                continue
+            if held is None and by_asset is None:
+                dpinunmeasured.append((card, p, pc))
+            else:
+                dpinunpinned.append((card, p, pc))
     for card, p, pc in dpinunmeasured[:20]:
         print(f"PRE_REWRITE_PIN_UNMEASURED {card} {pc} pin permanence not readable here: no refs/pins in this clone")
     for card, p, pc in dpinunpinned[:20]:
@@ -752,6 +786,10 @@ def main():
         print(f"DISPATCH_NO_PATH {card} {pc} commit-carries-no-path {p}")
     dabsent = dnotclone + dancestry
     dpathnew = [x for x in dpathless if x[0] not in stale_cut and x[0] not in {c for c, _, _ in dpre}]
+    # Once PIN-ASSETS.tsv exists, an unpinned pre-rewrite pin is no longer a warning: the record now says where
+    # every losable pin lives, so a pin that is in neither place really can be lost (main, 2026-12-25 07:08).
+    if asset_rows and dpinunpinned:
+        print(f"PRE_REWRITE_PIN_LOST {len(dpinunpinned)} pre-rewrite pins are in neither refs/pins nor PIN-ASSETS.tsv")
     print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} "
           f"(missing={dskip_missing} pointer+card={len(pointer_card)} ambiguous={len(ambiguous)} "
           f"recut={len(recut)} superseded_missing={len(superseded_missing)} stale_cut={len(stale_cut)} "
@@ -766,8 +804,9 @@ def main():
               f"ancestry-unmeasured {len(dancestry)}")
     if dpre:
         print(f"pre-rewrite pins: {len(dpre)} rows name a commit that is not an ancestor of origin/main; "
-              f"carried by a ref {len(dpre) - len(dpinunpinned) - len(dpinunmeasured)}, "
-              f"unpinned {len(dpinunpinned)}, permanence unmeasured {len(dpinunmeasured)}")
+              f"carried by a ref {len(dpre) - len(dpinunpinned) - len(dpinunmeasured) - dpinasset}, "
+              f"named in PIN-ASSETS.tsv {dpinasset}, unpinned {len(dpinunpinned)}, "
+              f"permanence unmeasured {len(dpinunmeasured)}")
 
     # A verdict is a claim about what a return said, so it carries where it was read. The status column holds both
     # dispatch states and verdicts; a verdict is the one that starts with `returned`, and it must name a returns file
@@ -855,7 +894,8 @@ def main():
     # placed, and the promise the row makes is its path (main, 2026-12-22 12:07).
     # A package this clone could not measure is not a pass: the coverage number above is over the packages it
     # could read, and the run says so in the same breath.
-    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified or unreadable or dpathnew)
+    bad = bool(placed or placed_deliveries or pulled or wrong or dwrong or unverified or unreadable or dpathnew
+               or (asset_rows and dpinunpinned))
     return 1 if bad else 0
 
 
