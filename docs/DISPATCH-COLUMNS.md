@@ -15,6 +15,8 @@ The `status` cell takes exactly one of these words:
     parked        set aside on purpose, with the reason in the unpublished column
     cleared       cleared for delivery; delivery state is not a landing state
     unrecorded    nothing has been said about this row yet
+    superseded    another row carries this card now, and this row says which
+    closed        the card is closed without a landing of its own, with the reason in the unpublished record
 
 Anything else is a finding. `tools/check-dispatch-verdict.py` fails on a value outside this set.
 
