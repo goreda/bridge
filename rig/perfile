@@ -19,6 +19,7 @@ Output: one line per red file, one line per objc site, then a summary with clean
 first diagnostic. Exit 0 when every file in the range is clean, 1 when any file has an error.
 """
 import argparse
+import hashlib
 import os
 import re
 import subprocess
@@ -146,6 +147,13 @@ MOVED = re.compile(r"has moved to the FoundationNetworking module|has moved to t
 UNWRAP = re.compile(r"value of optional type '[^']*' \(aka 'Optional<([A-Za-z_][A-Za-z0-9_]*)>'\) must be unwrapped")
 MEMBER_GAP = re.compile(r"type '([A-Za-z_][A-Za-z0-9_.]*)' has no member '([A-Za-z_][A-Za-z0-9_]*)'")
 
+# An ambiguity that follows a platform diagnostic in the same file is a cascade of it, not a defect of its
+# own. Measured 2026-12-25 with a six-line probe (MagnetDHT.lookup): with Linux's SOCK_DGRAM passed straight to
+# socket(), the three "type of expression is ambiguous" lines appear; with the one conversion that a Mac does not
+# need, all three vanish and nothing else changes. So a file whose diagnostics include a platform class reports
+# its ambiguities as cascade, the same way an objc site's inference failures are already reported.
+AMBIGUOUS_EXPR = re.compile(r"type of expression is ambiguous without a type annotation")
+
 CASCADE = re.compile(r"cannot infer contextual base|cannot infer type of closure parameter|requires a contextual type|cannot infer type of expression")
 OBJC = re.compile(r"#selector'? can only be used with the Objective-C runtime"
                   r"|Objective-C interoperability is disabled"
@@ -179,6 +187,8 @@ def main():
     ap.add_argument("--witness-fixture", default="",
                     help="file to use as the witness (default: a generated fixture with a type error); "
                          "point it at a clean file to prove the INVALID branch")
+    ap.add_argument("--tree-sha", default="",
+                    help="the tree's identity when the tree is not a git checkout (a package unpacked from a tarball)")
     ap.add_argument("--stub-set", default=None,
                     help="name of the stub set these files are (gor-stubs-20261222d); the tree sha1 "
                          "in the provenance line is the identity, this is the label a reader knows")
@@ -380,6 +390,8 @@ def main():
     ambig_cache = {}
     clean = red = objc_files = 0
     cascade = 0
+    cascade_after_platform = 0
+    first_platform_line = ""
     platform = 0
     stubgap = 0
     context = 0
@@ -435,6 +447,8 @@ def main():
     objc_sites = []
     for f in files:
         f_orig = rev.get(f, f)
+        platform_at_file_start = platform   # this file's own platform diagnostics, for the cascade rule below
+        first_platform_line = ""            # and this file's own first one: a per-file rule needs a per-file reason
         others = [x for x in every if x != f]
         cmd = [str(swiftc), "-frontend", "-typecheck", "-primary-file", f] + others + common
         try:
@@ -514,6 +528,8 @@ def main():
                 stubgap += len(gaps)
         if real:
             moved = [e for e in real if MOVED.search(e) or SOCKET_TYPE.search(e)]
+            if moved and not first_platform_line:
+                first_platform_line = moved[0].split(": error: ", 1)[-1][:110]
             if moved:
                 for e in moved:
                     d = DIAG.match(e)
@@ -567,6 +583,8 @@ def main():
                 else:
                     keep.append(e)
             if plat:
+                if not first_platform_line:
+                    first_platform_line = plat[0][0].split(": error: ", 1)[-1][:110]
                 for e, why in plat:
                     m = DIAG.match(e)
                     print("perfile: platform %s:%s:%s member=%s" % (f, m.group(2) if m else "", m.group(3) if m else "", why))
@@ -583,6 +601,23 @@ def main():
             print("perfile: RED %s MODULE-LOAD errors=%d first=%s" % (
                 f_orig, len(hard), hard[0].split(": error: ", 1)[-1][:120]))
             continue
+        if real and platform > platform_at_file_start:
+            # This file carries a platform diagnostic, so its ambiguities are downstream of it. Measured with
+            # the probe in rig/probes/20261225-sock-dgram: the three ambiguity lines appear with Linux's
+            # SOCK_DGRAM passed straight to socket() and vanish with the one conversion a Mac does not need,
+            # and nothing else moves. Each moved line is printed with the platform diagnostic it is attached
+            # to, so the number can be checked instead of trusted (main, 2026-12-25).
+            amb = [e for e in real if AMBIGUOUS_EXPR.search(e)]
+            if amb:
+                why = first_platform_line
+                for e in amb:
+                    d = DIAG.match(e)
+                    print("perfile: cascade-after-platform %s:%s:%s - this file carries a platform diagnostic, "
+                          "so an ambiguity here is downstream of it: %s"
+                          % (f_orig, d.group(2) if d else "", d.group(3) if d else "", why[:110]))
+                real = [e for e in real if e not in amb]
+                cascade += len(amb)
+                cascade_after_platform += len(amb)
         if real:
             # The last two classes, decided HERE so there is one rule and one number: a name the tree
             # declares but this run cannot see (the gate typechecks one file at a time) is CONTEXT, and a
@@ -697,8 +732,9 @@ def main():
     print("perfile: printed-diagnostics=%d omitted=%d (the printed set is the first 40 of each red file; the "
           "count this gate stands behind is errors=%d, and the classes below; objc-sites are diagnostics of "
           "their own class and are already inside errors, so do not add them again)" % (printed, omitted, total))
-    print("perfile: files=%d population=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d platform=%d platform-files=%d errors=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] stub-gaps=%d context=%d unresolved=%d first=%s" % (
-        len(files), len(every), clean, red, objc_files, len(objc_sites), cascade, platform, platform_files,
+    print("perfile: files=%d population=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d (of them ambiguity-after-platform=%d) platform=%d platform-files=%d errors=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] stub-gaps=%d context=%d unresolved=%d first=%s" % (
+        len(files), len(every), clean, red, objc_files, len(objc_sites), cascade, cascade_after_platform,
+        platform, platform_files,
         total, accepted_total, max(0, total - platform - cascade - stubgap - context - unresolved - len(objc_sites)), platform,
         len(objc_sites), cascade, stubgap,
         context, unresolved, first or "-"))
@@ -709,16 +745,31 @@ def main():
     # Provenance, on every run: a count without the tree and the stub set it was measured against
     # reads as a contradiction the moment someone else measures a different tree (2026-12-22).
     def _tree_id():
-        rc_t, out_t = (0, ""), None
+        """The tree's identity, and never a path standing in for one.
+
+        A provenance line that says `tree=/tmp/...` and `stub-set unrecorded` does not say which tree or which
+        set it measured, so a second host cannot compare its run with this one (main, 2026-12-25). The sha comes
+        from --tree-sha, else from the tree's own git checkout; when neither exists the line says so instead of
+        printing a path that looks like an identity.
+        """
+        if getattr(args, "tree_sha", ""):
+            return args.tree_sha
         import subprocess as _sp
         try:
-            p = _sp.run(["git", "-C", str(args.tree), "rev-parse", "--short=12", "HEAD"],
+            p = _sp.run(["git", "-C", str(args.tree), "rev-parse", "HEAD"],
                         capture_output=True, text=True, timeout=20)
             if p.returncode == 0 and p.stdout.strip():
                 return p.stdout.strip()
         except Exception:
             pass
-        return str(args.tree)
+        return "unrecorded (not a git checkout; pass --tree-sha)"
+
+    def _set_name():
+        """The set's name as the run knows it: --stub-set when given, else the directory's own name."""
+        name = args.stub_set or Path(args.stubs).name
+        if name.startswith("stubs-"):
+            name = "gor-" + name          # the tree's own spelling: swift-check/stubs-e is gor-stubs-20261222e
+        return name
 
     def _stub_id():
         import hashlib as _h
@@ -737,10 +788,12 @@ def main():
         _tool = (_p.stdout or _p.stderr).splitlines()[0].strip()
     except Exception:
         pass
-    print("perfile: stub-set %s" % (getattr(args, "stub_set", None) or "unrecorded"))
-    print("perfile: provenance tree=%s stubs=%s (%s) stub-modules=%s modules=%s cache=%s "
+    print("perfile: stub-set %s sha1=%s" % (_set_name(), _stub_id().rsplit("sha1 ", 1)[-1]))
+    print("perfile: provenance tree=%s stubs=%s sha1=%s perfile-sha1=%s stub-modules=%s modules=%s cache=%s "
           "toolchain=%r locale=%r tz=%r hashing=deterministic witness=%s" % (
-              _tree_id(), args.stubs, _stub_id(), args.stub_modules or (str(work / "stubmod")),
+              _tree_id(), _set_name(), _stub_id().rsplit("sha1 ", 1)[-1],
+              hashlib.sha1(Path(__file__).read_bytes()).hexdigest()[:12],
+              args.stub_modules or (str(work / "stubmod")),
               args.modules or (str(work / "appmod")), str(cache.resolve()), _tool,
               os.environ.get("LC_ALL") or os.environ.get("LANG") or "unset",
               os.environ.get("TZ") or "unset", WITNESS_STATE[0]))
