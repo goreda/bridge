@@ -1473,6 +1473,10 @@ def main():
     _install_restore_handlers()
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("target", nargs="*",
+                    help="the two-positional form the block asked for: <tree> [<tree-sha>]. Fills --tree "
+                         "and --tree-sha when they are not given; a positional and a flag that disagree are "
+                         "an error, not a silent preference")
     ap.add_argument("--tree", default=os.environ.get("GOR_TREE", ""), help="product tree to measure")
     ap.add_argument("--sha", default="", help="the subject this verdict is about (a commit, a delivery id)")
     ap.add_argument("--instrument-stale", action="append", default=[],
@@ -1504,6 +1508,25 @@ def main():
         "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
     ap.add_argument("--compare", nargs=2, metavar=("A", "B"), default=None)
     a = ap.parse_args()
+    # BLOCK 2538 item 3 asked for one command of the shape `rig/verdict <tree> <sha>`. The flags stay, because
+    # every other caller passes them; the positional form fills what the flags left empty and refuses to
+    # guess when the two disagree (main, 2026-12-25).
+    if a.target:
+        if len(a.target) > 2:
+            print("verdict: %d positional arguments; the form is <tree> [<tree-sha>]" % len(a.target),
+                  file=sys.stderr)
+            return 2
+        if a.tree and os.path.abspath(a.tree) != os.path.abspath(a.target[0]):
+            print("verdict: --tree %s and the positional tree %s disagree" % (a.tree, a.target[0]),
+                  file=sys.stderr)
+            return 2
+        a.tree = a.tree or a.target[0]
+        if len(a.target) == 2:
+            if a.tree_sha and a.tree_sha != a.target[1]:
+                print("verdict: --tree-sha %s and the positional sha %s disagree" % (a.tree_sha, a.target[1]),
+                      file=sys.stderr)
+                return 2
+            a.tree_sha = a.tree_sha or a.target[1]
     # Before anything is measured: the rules every stage is read through are tested first, and a failure stops the
     # run here rather than producing a verdict built on a rule nobody pinned (main, 2026-12-25).
     if not decisions_self_test():
