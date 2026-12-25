@@ -12,9 +12,10 @@ Four classes, and every row lands in exactly one of the first four or in `other`
                      the card's row in `QUEUE-1NS.md` (or its own status cell) says `returned-not-verified`: the lab
                      returned a read-only verdict and the executable acceptance was never run. A return that was not
                      verified is not a return, and it is not "never sent" either.
-  cut-unrecorded     the status cell is empty, a packet directory exists on disk for this card id, and no
-                     returns/<card> directory exists: the card was cut and nothing records a send or a return.
-  placed-unaccepted  the status cell is empty and no packet directory exists for this card id - rule 23's
+  cut-unrecorded     the status says `unrecorded` (an empty cell reads the same, for rows that predate the word),
+                     a packet directory exists on disk for this card id, and no returns/<card> directory exists:
+                     the card was cut and nothing records a send or a return.
+  placed-unaccepted  the status says `unrecorded` and no packet directory exists for this card id - rule 23's
                      "placed and not accepted".
   other              a terminal row (returned / closed / landed / superseded / retired / not-a-card-directory /
                      withdrawn / invalid-packet / unresolved-historical) or a row this run could not classify.
@@ -88,7 +89,10 @@ def classify(r, pdirs, rdirs, rnv):
     status = get(r, 5).strip()
     if status.startswith('returned-not-verified') or (not status and get(r, 0).strip() in rnv):
         return 'returned-not-verified'
-    if not status:
+    # The bucket looks at the WORD, not at an empty cell. On 2026-12-25 the 608 blank cells became `unrecorded`,
+    # and a check that only recognised emptiness went blind: cut-unrecorded 198 -> 0 and placed-unaccepted 410 -> 0
+    # while not one row changed (main, 2026-12-25 08:25). An empty cell still reads as unrecorded, for old rows.
+    if not status or status.startswith('unrecorded'):
         card = get(r, 0).strip()
         if card in pdirs and card not in rdirs:
             return 'cut-unrecorded'
