@@ -114,6 +114,76 @@
       "path": "source/import-storage-graph-6b337ef.txt",
       "sha256_8": "e08cd718",
       "note": "generated import + storage-call listing from the pinned tree, 20:08; an aid, not a hand-written contract"
+    },
+    {
+      "path": "source/account.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/admin-profile-state.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/admin-transcribe-durability.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/admin.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/app-applyremote.excerpt.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/app.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/draft-storeget-storeset.excerpt.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/draft-storesetchecked.excerpt.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/draft.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/pieces.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/state-merge.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/state-scope.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/sync-recovery.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/sync.js",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
     }
   ],
   "secret_scan": "clean",
@@ -125,5 +195,6 @@
     "state": "frozen, 10 proposed, zero executed; section B reviewer-authored, NOT owner requirements",
     "file_url": "https://files.instinct.com/czh5shihem5e-w-0222-blind-cases-frozen"
   },
-  "regression_context": "the 47 consuming regressions per the release commit record at 6b337ef893c1 (held-keys 15, independent-f6 15, key-hold 4, edit-epoch 4, merge 9) live in the five test/ suites above; no file named test/selective-quota-blackbox.mjs exists at this commit - the requested name does not match the repo and no path is invented"
+  "regression_context": "the 47 consuming regressions per the release commit record at 6b337ef893c1 (held-keys 15, independent-f6 15, key-hold 4, edit-epoch 4, merge 9) live in the five test/ suites above; no file named test/selective-quota-blackbox.mjs exists at this commit - the requested name does not match the repo and no path is invented",
+  "removal_note": "14 product source file(s) removed by 09ffa9f8a8: this packet carried product source and it was taken out on purpose. owner 2026-12-25 01:23: product source stays off the public bridge. Removed in 09ffa9f8a8; the file is still in the commits before it, and this is undone by a revert, not a force push."
 }

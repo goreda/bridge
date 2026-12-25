@@ -11,6 +11,7 @@ desk writes for itself (check.py, mutate.py, arm-gate.py, check_*.py, witness-*.
 
 Usage: check-no-product-source.py [packet dir ...]   (default: all of packets/)
 """
+import fnmatch
 import os
 import pathlib
 import re
@@ -24,9 +25,36 @@ BASELINE = ROOT / "tools/no-product-source-baseline.txt"
 
 
 def baseline():
+    """Excused shapes, with their reason.
+
+    A baseline row is a shape and a reason, not only an exact path (main, 2026-12-25): 614 individual exceptions is
+    not a record anyone maintains, and the three classes this gate has - packet harness, synthetic fixture, and a
+    test fixture that happens to live in lib/ - are each one row with a written reason. A shape is matched exactly,
+    as a directory prefix when it ends in '/', or as a glob (fnmatch).
+    """
     if not BASELINE.exists():
-        return set()
-    return {l.split("\t")[0].strip() for l in BASELINE.read_text(encoding="utf-8").split("\n") if l.strip() and not l.startswith("#")}
+        return []
+    rows = []
+    for line in BASELINE.read_text(encoding="utf-8").split("\n"):
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        shape, _, reason = line.partition("\t")
+        if shape.strip():
+            rows.append((shape.strip(), reason.strip()))
+    return rows
+
+
+def excused_by(path, rows):
+    """The baseline shape that excuses this path, or None."""
+    for shape, _reason in rows:
+        if shape == path or (shape.endswith("/") and path.startswith(shape)):
+            return shape
+        # A directory shape is a prefix, and fnmatch's '*' does not cross '/', so `packets/*/returns/` has to be
+        # tried as a prefix glob as well - measured 2026-12-25: without this the row excused nothing and the gate
+        # stayed red on the class it was written for.
+        if fnmatch.fnmatch(path, shape) or (shape.endswith("/") and fnmatch.fnmatch(path, shape + "*")):
+            return shape
+    return None
 
 
 def main(argv):
@@ -48,6 +76,7 @@ def main(argv):
               % ", ".join(missing))
         return 1
     frozen = baseline()
+    used = {}
     bad = checked = 0
     for d in dirs:
         for f in sorted((ROOT / d).rglob("*")):
@@ -59,7 +88,9 @@ def main(argv):
             in_sources = "files" in parts and "Sources" in parts
             ext = f.suffix.lower()
             if in_sources or ext in SOURCE_EXT or (ext in GUARDED and not HARNESS.match(f.name)):
-                if rel in frozen:
+                shape = excused_by(rel, frozen)
+                if shape:
+                    used[shape] = used.get(shape, 0) + 1
                     continue
                 print(f"PRODUCT_SOURCE {rel}")
                 bad += 1
@@ -70,6 +101,14 @@ def main(argv):
               "not passed" % ", ".join(str(d) for d in dirs))
         return 1
     print(f"no_product_source files={checked} violations={bad} baselined={len(frozen)}")
+    # A shape that excused nothing is a stale claim, and a baseline nobody re-reads is how an excuse outlives its
+    # reason. Printed with its count; the count is the proof the row is doing work.
+    for shape, _reason in frozen:
+        print("BASELINE_SHAPE %s excused=%d" % (shape, used.get(shape, 0)))
+    unused = [sh for sh, _ in frozen if sh not in used]
+    if unused:
+        print("BASELINE_SHAPE_UNUSED %s (a shape that excuses nothing; the reason it names may no longer hold)"
+              % " ".join(unused))
     print("NO_PRODUCT_SOURCE_RED" if bad else "NO_PRODUCT_SOURCE_OK")
     return 1 if bad else 0
 

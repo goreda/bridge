@@ -1,0 +1,21 @@
+# Excused shapes for tools/check-no-product-source.py, one class per row: shape<TAB>reason.
+# A shape is an exact path, a directory prefix ending in '/', or a glob. Each row is a class with a written reason,
+# not a file list, and the gate prints how many paths each shape excused so a stale excuse cannot sit here unseen.
+# Product source has no row and never will: it is removed from the tree, not excused (main, 2026-12-25).
+packets/*/returns/	packet harness: the deliverable scripts a card's packet carries for the lab to run, written by the desk
+packets/*/fix-starters/	packet harness: starter trees the desk hands the solver, not product source
+packets/*/Tests/	packet harness: the packet's own test files, written for the card
+*/run.py	packet harness: a packet's entry script
+*/test_*.py	packet harness: a packet's own test file
+*/check_*.py	packet harness: a packet's own checker
+*/check-*.py	packet harness: a packet's own checker
+*/harness*.py	packet harness: a packet's own harness
+*/mutate*.py	packet harness: a packet's own mutation script
+packets/*/fixture*/	synthetic fixture: fixture bytes built for the packet, not a product file
+packets/*/slices/	synthetic fixture: slices cut for the packet, not a product tree
+*synthetic-fixture*	synthetic fixture: a fixture tree built for the packet
+*/materialize.py	synthetic fixture: builds the fixture tree
+*/drive_prompt.py	synthetic fixture: drives the fixture
+packets/w-0*-ca-*/lib/	CA test fixture: the CA suites' library files, fixtures that live in lib/ rather than under a fixture path
+packets/w-0*-ca-*/test/	CA test fixture: the CA suites' test files, same reason
+Resources/vendor/*	vendored third party: upstream bytes shipped with a packet, not ours

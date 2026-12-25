@@ -30,6 +30,21 @@
     {
       "path": "source/excluded-media-manifest-420c2280.txt",
       "note": "name + sha256 per excluded media fixture"
+    },
+    {
+      "path": "source/src/cubic_fit.rs",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/src/fit_search.rs",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
+    },
+    {
+      "path": "source/tests/fit_search.rs",
+      "state": "removed",
+      "removed_by": "09ffa9f8a822443c282fe6441dda287338041f4e"
     }
   ],
   "secret_scan": "clean",
@@ -40,5 +55,6 @@
     "entry": "H-0358",
     "state": "frozen v2, 25 proposed, zero executed",
     "file_url": "https://files.instinct.com/udmrqz9csjvw-w-0220-blind-cases-v2-frozen"
-  }
+  },
+  "removal_note": "3 product source file(s) removed by 09ffa9f8a8: this packet carried product source and it was taken out on purpose. owner 2026-12-25 01:23: product source stays off the public bridge. Removed in 09ffa9f8a8; the file is still in the commits before it, and this is undone by a revert, not a force push."
 }
