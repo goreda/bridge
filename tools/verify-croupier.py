@@ -233,24 +233,38 @@ def main():
     grouped = collections.defaultdict(list)
     for r in rows:
         if len(r) > 8 and r[8].strip().isdigit():
-            grouped[r[0].rstrip("/")].append(int(r[8]))
+            grouped[r[0].rstrip("/")].append((int(r[8]), r[1].split("@")[-1]))
     prod_re = re.compile(r"/(Sources|Tests|apps|archive)/")
-    # Placed areas the ledger covers. A grouped row may sit in any of them, not only under packets/.
-    area_files = {p for p in head
-                  if p.split("/")[0] in ("packets", "deliveries", "returns", "inputs") and prod_re.search(p)}
+    # A grouped row's count describes the package AS IT WAS CUT, so it is measured at the row's own sha, not at
+    # HEAD (main, 2026-12-25 03:53). Measuring it at HEAD turned every package whose product source later left the
+    # public bridge into a mismatch: 15,133 files went in one commit and 181 rows went red for a deletion they
+    # describe correctly. What is left in HEAD is a different number and is printed apart, never as a mismatch.
+    tree_cache = {}
+
+    def tree_at(sha):
+        if sha not in tree_cache:
+            tree_cache[sha] = {p for p in git(BR, "ls-tree", "-r", "--name-only", sha).split("\n") if p}
+        return tree_cache[sha]
+
     covered_files = set()
     mismatched = []
     dup_rows = []
+    head_remainder = 0
     # Longest path first: a nested package dir is its own package, so a parent row is measured over the files the
     # nested row does not already account for. Counting a nested tree twice would invent a mismatch in the parent.
     for d in sorted(grouped, key=lambda x: -x.count("/")):
         if len(grouped[d]) > 1:
-            dup_rows.append((d, sorted(grouped[d])))
-        declared = sum(grouped[d])
-        under = [p for p in area_files
-                 if p.startswith(d + "/") and p not in covered_files and p not in rowed]
+            dup_rows.append((d, sorted(x[0] for x in grouped[d])))
+        declared = sum(x[0] for x in grouped[d])
+        sha = grouped[d][0][1]
+        tree = tree_at(sha)
+        under = [p for p in tree
+                 if p.startswith(d + "/") and prod_re.search(p) and p not in rowed
+                 and p not in covered_files]
+        head_remainder += len([p for p in head
+                               if p.startswith(d + "/") and prod_re.search(p) and p not in tree])
         if declared == len(under):
-            covered_files.update(under)
+            covered_files.update(p for p in under if p in head)
         else:
             mismatched.append((d, declared, len(under)))
     placed = sorted({p for p in head_packets if prod_re.search(p)} - rowed - covered_files)
@@ -424,6 +438,9 @@ def main():
           f"returns {len(ret_dirs)} unmarked {len(pulled)}")
     print("GROUPED_COVERAGE groups=%d counts_agree=%d mismatch=%d files_covered=%d files_under_mismatch=%d dup_rows=%d"
           % (len(grouped), grouped_ok, len(mismatched), len(covered_files), files_under_mismatch, len(dup_rows)))
+    # Informational, never a mismatch: product files in HEAD that the row's own revision did not carry. After the
+    # 2026-12-25 deletion this is what is left of a package in the public tree, not a count the row got wrong.
+    print("HEAD_REMAINDER files=%d (product files in HEAD outside the revision their package row names)" % head_remainder)
     for d, decls in dup_rows:
         print("DUP-GROUP-ROWS %s declared=%s" % (d, ",".join(str(x) for x in decls)))
     if mismatched:
