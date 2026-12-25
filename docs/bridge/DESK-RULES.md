@@ -291,6 +291,15 @@ desk's own dates and the card's facts, and it may not carry when a private excha
 or that we asked a question privately. Timing is provenance too. A row that needs a date to place it takes the
 desk's own date for the row, never the exchange's.
 
+## 34. A cell carries the meaning its column names, and a note that does not fit is moved, not squeezed in
+
+A row 98 date cell read `2026-12-23 PACKET_MANIFEST digest withheld (private packet)`: a date column carrying a
+disclosure note, and a reader looking for the evidence found it in the one place they had no reason to look. The
+fix is not to drop the note and not to widen the column. The note moves to the cell whose column names it. The
+same test applies to prose above a table: when the prose described eight columns and the table had nine, every
+column reference read from the prose was one cell out. A column's meaning lives in its header and nowhere else
+(2026-12-26, main).
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
