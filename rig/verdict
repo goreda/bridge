@@ -71,7 +71,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DEFAULT_STUB_SET = "gor-stubs-20261225a"
-STAGES = ("syntax", "typecheck", "testtarget", "architecture", "portable", "replay")
+STAGES = ("syntax", "typecheck", "testtarget", "architecture", "portable", "settle", "replay")
 
 BOUNDARY = (
     "a typecheck and a parse against stub surfaces on Linux, plus the tree's own structural checks; "
@@ -1012,6 +1012,75 @@ def stage_architecture(tree):
     return "FAIL", "integrity-only exit %d: %s" % (rc, (tail[-1][:200] if tail else "no output"))
 
 
+def stage_settle(tree):
+    """The settle acceptance, run where it can run: python and lupa, no Swift and no Mac frameworks.
+
+    This was a hosted-ubuntu workflow until 2026-12-25 and it ran on every push that touched the photon files.
+    Hosted minutes on this private repository stopped being available (a push-triggered run failed in 8 seconds
+    with no steps and a billing annotation), and paying for them is not allowed, so the check moves here and the
+    workflow is disabled rather than deleted. The rig is the gate that runs where it can.
+
+    Two numbers travel in the line, and neither is allowed to hide the other: the shipped rule judged at its own
+    rho, and the written step at the cut-scale ratios. A cut case that lands outside the criterion because the
+    cap, not the ratio, sets the step is printed with its own count and the word `cap-limited` - a green that
+    keeps a number beside it quiet is the same fault as a green that measured nothing.
+
+    NOTRUN, never PASS, when the tree carries no tool, when lupa is missing, or when a tool could not read a
+    constant it needs: a settle gate that cannot judge must say so, because a skip that looks like a pass is
+    exactly what it exists to stop.
+    """
+    root = Path(tree)
+    rule = root / "Tests" / "Photon" / "settle_rule.py"
+    step = root / "Tests" / "Photon" / "measure_write_step.py"
+    lua = root / "Resources" / "vendor" / "mpv" / "scripts" / "photon.lua"
+    for f in (rule, step, lua):
+        if not f.is_file():
+            return "NOTRUN", ("the tree carries no %s, so the settle acceptance has nothing to judge"
+                              % f.relative_to(root))
+    try:
+        import lupa  # noqa: F401
+    except Exception as e:
+        return "NOTRUN", ("lupa is not installed on this host (%s), and the rule is Lua: the settle acceptance "
+                          "cannot run here" % type(e).__name__)
+
+    rc, out = run([sys.executable, rule, lua], timeout=600)
+    if rc == 3:
+        return "NOTRUN", ("settle_rule could not read a constant it needs from photon.lua: %s"
+                          % (first(out, "NOT_RUN") or first(out, "NOTRUN") or "named on its own NOT_RUN line"))
+    if rc != 0:
+        bad = [l.strip() for l in out.splitlines() if "violation" in l.lower() or "FAIL" in l]
+        return "FAIL", ("settle_rule exit %d: %s" % (rc, (bad[-1][:220] if bad else "no failing row named")))
+
+    rc2, out2 = run([sys.executable, step, lua, "--cuts"], timeout=600)
+    if rc2 != 0:
+        bad2 = [l.strip() for l in out2.splitlines() if "OUTSIDE" in l or "FAIL" in l]
+        return "FAIL", ("measure_write_step exit %d: %s" % (rc2, (bad2[-1][:220] if bad2 else "no failing row named")))
+
+    cuts = {}
+    for line in out2.splitlines():
+        m = re.search(r"(SDR|HDR)\s+cut\s+([0-9.]+)->([0-9.]+)\s+writes=\s*\d+\s+walk\s+([0-9.]+)\s*s"
+                      r".*?over=(\d+)/(\d+)\s+(inside|OUTSIDE)", line)
+        if m:
+            kind, a, b, walk, over, total, where = m.groups()
+            cuts["%s %s->%s" % (kind, a, b)] = (walk, over, total, where)
+
+    def pick(kind, want):
+        for k, v in cuts.items():
+            if k.startswith(kind + " " + want):
+                walk, over, total, where = v
+                return "%s %s s over %s/%s%s" % (k, walk, over, total, "" if where == "inside" else " cap-limited")
+        return "%s %s not printed" % (kind, want)
+
+    sdr_keys = [k for k in cuts if k.startswith("SDR ")]
+    sdr_line = pick("SDR", sdr_keys[0].split(" ", 1)[1]) if sdr_keys else "SDR cut not printed"
+    detail = ("settle_rule %s violations=0 | write_step %s | %s | %s | %s | the cap, not the ratio, sets the step "
+              "on the cap-limited case"
+              % ("GREEN" if "GREEN" in out else "UNSTATED",
+                 "GREEN" if "GREEN" in out2 else "UNSTATED",
+                 sdr_line, pick("HDR", "17.5->300"), pick("HDR", "300->17.5")))
+    return "PASS", detail
+
+
 def stage_replay():
     rc, out = run(["sh", HERE / "rig", "run"], timeout=1800)
     counts = first(out, "scenarios ")
@@ -1548,6 +1617,8 @@ def main():
     if "portable" in stages:
         po_status, po_detail, _po_extra = stage_portable(tree, a.swift_home, a.jobs, sha)
         results["portable"] = (po_status, po_detail)
+    if "settle" in stages:
+        results["settle"] = stage_settle(tree)
     if "replay" in stages:
         results["replay"] = stage_replay()
 
