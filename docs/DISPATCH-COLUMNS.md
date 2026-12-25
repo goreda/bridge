@@ -18,9 +18,21 @@ The `status` cell takes exactly one of these words:
 
 Anything else is a finding. `tools/check-dispatch-verdict.py` fails on a value outside this set.
 
-`landed` requires `landing_commit`: a filled cell that resolves in the target tree. The verdict is read from the
-column, not from the sentence - a row that says "landed 3635a20 per the tree map" while the column is empty is
-`not-landed`, because the column is the record and the sentence is a claim.
+`landed` requires `landing_verified=yes`. The verdict is read from the column, not from the sentence.
+
+## `landing_commit` is not published; `landing_verified` is
+
+A product commit id is not published in this table. middots and gorav are private repositories, so a sha is no
+use to a reader without access: publishing it verifies nothing and leaks something. The sha lives in the
+unpublished record, and the published cell carries only whether an authorized check backed the claim:
+
+    landing_verified=yes        the commit was resolved in the product repository and it backs the landing
+    landing_verified=no         the commit does not resolve there, or does not back the claim
+    landing_verified=not-asked  no check was made
+
+`landing_commit` is empty in every row, and a value there is a finding (`LANDING_SHA_PUBLISHED`).
+`packet_commit` and `superseded_packet_commit` DO carry Bridge pins and are expected to: they say which packet a
+card was measured against, and the Bridge is public. The gate looks at the field, not at the string.
 
 ## Where the sentences go
 

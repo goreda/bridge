@@ -40,6 +40,7 @@ def main():
     hdr = lines[0].split('\t')
     try:
         ci, li = hdr.index('status'), hdr.index('landing_commit')
+        vi = hdr.index('landing_verified') if 'landing_verified' in hdr else None
     except ValueError as e:
         print('DISPATCH_VERDICT_NOTHING the header has no such column (%s): %s' % (e, hdr))
         return 2
@@ -74,6 +75,12 @@ def main():
             findings.append('%s:%d ROW_SHORT %d cells' % (a.dispatch, n, len(cells)))
             continue
         card, status, landing = cells[0], cells[ci].strip(), cells[li].strip()
+        verified = cells[vi].strip() if vi is not None and len(cells) > vi else ''
+        if landing:
+            # the published table never carries a product commit id: a sha in a private repository is no use to
+            # a reader without access, so publishing it verifies nothing and leaks something. The sha lives in
+            # the unpublished record; the published cell carries only whether an authorized check backed it.
+            findings.append('%s:%d LANDING_SHA_PUBLISHED %s landing_commit carries %r' % (a.dispatch, n, card, landing[:12]))
         if status == '':
             empty += 1
             status = 'unrecorded'
@@ -87,12 +94,12 @@ def main():
                                 % (a.dispatch, n, card, cells[ci][:60]))
             continue
         closed += 1
-        if status == 'landed' and not landing:
-            findings.append('%s:%d LANDED_WITHOUT_COMMIT %s the verdict says landed and landing_commit is empty'
-                            % (a.dispatch, n, card))
-        elif status == 'landed' and not resolves(landing):
-            findings.append('%s:%d LANDED_UNRESOLVED %s landing_commit %s does not resolve in the object set'
-                            % (a.dispatch, n, card, landing[:12]))
+        if status == 'landed' and verified != 'yes':
+            findings.append('%s:%d LANDED_NOT_VERIFIED %s verdict landed but landing_verified=%r'
+                            % (a.dispatch, n, card, verified))
+        # resolution is not asked of the published cell any more: the sha is not published, so this gate cannot
+        # resolve it. It asks landing_verified, which the seat fills from its own resolution in the product
+        # repository, and it refuses a published sha outright (LANDING_SHA_PUBLISHED above).
     for card in sorted(set(baseline) - need):
         findings.append('%s BASELINE_STALE %s the row no longer needs the exception' % (a.baseline, card))
     for f in findings:
