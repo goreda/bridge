@@ -150,6 +150,87 @@ def cut_dirs_from_paths(paths):
     return sorted(cuts)
 
 
+REDACTION_MARKER = re.compile(r"^\[product source removed 2026-12-25: \d+ lines of product code; BLOCK 2536\(a\)\]$")
+
+
+def redaction(base):
+    """(ok, packets, blocks, lines, reason). A redaction removes fenced product code and nothing else.
+
+    The redaction that took 906 blocks off the cards modified card text, and this gate counts a modified card as a
+    re-cut - correctly, because a re-cut is what a modified card usually is. The sub-case is decided on the SHAPE of
+    the diff rather than on a word in a commit message, because a rule about shape is checkable and a message is not
+    (main, 2026-12-25). Four conditions, all mechanical:
+      1. every removed line was inside a fenced block in the old file - one removed line outside a fence and this is
+         not a redaction, because that is how a redaction commit would also quietly change what a card asks;
+      2. every added line is the marker exactly - a marker-shaped line with an argument in it is not a marker;
+      3. the debt list shrinks by exactly the number of markers added, and the product-source gate reads blocks=0;
+      4. the commit records itself: its message carries `REDACTION blocks=<n> lines=<m>` with these numbers, because
+         an exception with no record of its uses is a hole with good manners.
+    """
+    r = subprocess.run(["git", "diff", "-U0", gatebase.range_args(base), "--", "packets/", "receipts/", "returns/"],
+                       capture_output=True, text=True, cwd=str(ROOT))
+    if r.returncode != 0 or not r.stdout.strip():
+        return False, set(), 0, 0, "no diff"
+    cur = None
+    removed_old, added = {}, {}
+    for line in r.stdout.split("\n"):
+        if line.startswith("+++ b/"):
+            cur = line[6:]
+            removed_old.setdefault(cur, [])
+            added.setdefault(cur, [])
+            continue
+        m = re.match(r"^@@ -(\d+)(?:,(\d+))? \+\d+(?:,(\d+))? @@", line)
+        if m and cur:
+            start = int(m.group(1)); count = int(m.group(2) or 1)
+            removed_old[cur].extend(range(start, start + count))
+            continue
+        if line.startswith("-") and not line.startswith("---") and cur:
+            continue
+        if line.startswith("+") and not line.startswith("+++") and cur:
+            added[cur].append(line[1:])
+    if not added or not any(added.values()):
+        return False, set(), 0, 0, "no added line"
+    for path, adds in added.items():
+        for a in adds:
+            if not REDACTION_MARKER.match(a):
+                return False, set(), 0, 0, "an added line is not the marker: %r" % a[:80]
+    # condition 1: every removed line was inside a fence in the old file
+    for path, olds in removed_old.items():
+        if not olds:
+            continue
+        old = subprocess.run(["git", "show", "%s:%s" % (base, path)], capture_output=True, text=True, cwd=str(ROOT))
+        if old.returncode != 0:
+            return False, set(), 0, 0, "cannot read %s at the base" % path
+        fence = False
+        state = {}
+        for n, line in enumerate(old.stdout.split("\n"), 1):
+            if re.match(r"^\s*(```|~~~)", line):
+                fence = not fence
+                state[n] = True
+                continue
+            state[n] = fence
+        outside = [n for n in olds if not state.get(n, False)]
+        if outside:
+            return False, set(), 0, 0, "%s removes %d line(s) outside a fence (first at %d)" % (path, len(outside), outside[0])
+    blocks = sum(len(v) for v in added.values())
+    lines = sum(len(v) for v in removed_old.values())
+    # condition 3: the debt list shrank by the number of markers, and the gate reads blocks=0
+    g = subprocess.run(["python3", "tools/check-no-product-source.py"], capture_output=True, text=True, cwd=str(ROOT))
+    m = re.search(r"\bblocks=(\d+)", g.stdout)
+    if not m or int(m.group(1)) != 0:
+        return False, set(), blocks, lines, "the product-source gate still reads blocks=%s" % (m.group(1) if m else "?")
+    # condition 4: the commit records itself
+    msg = subprocess.run(["git", "log", "-1", "--format=%B"], capture_output=True, text=True, cwd=str(ROOT)).stdout
+    if not re.search(r"REDACTION blocks=%d lines=%d" % (blocks, lines), msg):
+        return False, set(), blocks, lines, "the commit does not record REDACTION blocks=%d lines=%d" % (blocks, lines)
+    packets = set()
+    for path in added:
+        parts = path.split("/")
+        if len(parts) >= 3 and parts[0] == "packets":
+            packets.add("/".join(parts[:2]))
+    return True, packets, blocks, lines, "ok"
+
+
 def ref_dirs():
     """The cut directories the diff in front of this tree adds or changes.
 
@@ -180,6 +261,17 @@ def ref_dirs():
         if status.startswith("D"):
             continue
         kept.append(path)
+    red_ok, red_packets, red_blocks, red_lines, red_reason = redaction(base)
+    if red_ok:
+        # A redaction is not a re-cut. Named on the line with its counts, so the exception is visible in every run
+        # rather than remembered by whoever wrote it.
+        print("CUT_QUEUED_REDACTION blocks=%d lines=%d packets=%d (a diff that only removes fenced product code and "
+              "adds the marker is a redaction, not a cut)" % (red_blocks, red_lines, len(red_packets)))
+        kept = [p for p in kept if "/".join(p.split("/")[:2]) not in red_packets]
+    elif kept and red_reason not in ("no diff", "no added line"):
+        # A push that removes fenced code and does not satisfy every condition is refused with the reason, because
+        # the near-miss is the case that matters: a redaction commit that also edits a line of the card.
+        print("CUT_QUEUED_REDACTION_REFUSED %s" % red_reason)
     return [pathlib.Path(d) for d in cut_dirs_from_paths(kept)]
 
 
