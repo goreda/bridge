@@ -68,6 +68,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+DEFAULT_STUB_SET = "gor-stubs-20261222d"
 STAGES = ("syntax", "typecheck", "testtarget", "architecture", "portable", "replay")
 
 BOUNDARY = (
@@ -298,6 +299,12 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
                             "--prepend-import", "FoundationNetworking",
                             "--xcc-flag=-fmodule-map-file=%s" % (stubset / "OpenGL" / "module.modulemap"),
                             "--xcc-flag=-I%s" % (stubset / "OpenGL")])
+    # The C shim needs the same include path the module pass was given: a per-file typecheck of a file that
+    # imports CFFmpeg cannot find the C headers otherwise, and every one of those files reads as a product
+    # error (measured 2026-12-25: real=487 with the module pass at 14/17, against 317 with the flag by hand).
+    # perfile_cmd is a command string, not a list: it is handed to rig/gate as one line.
+    if ffmpeg:
+        perfile_cmd += " --xcc-flag=-I%s --xcc-flag=-I%s" % (ffmpeg, Path(ffmpeg) / "libavformat")
     rc, out = run([sys.executable, HERE / "gate", "--tree", tree, "--perfile", perfile_cmd,
                    "--manifest", manifest, "--stub-set", stub_set_name], timeout=7200)
     gline = first(out, "rig gate: ")
@@ -882,14 +889,23 @@ def resolve_stubset(name):
     direct = HERE / "swift-check" / name
     if direct.is_dir():
         return direct
+    # A dated set is kept as `swift-check/stubs-20261225a` and named `gor-stubs-20261225a`: the label and the
+    # directory differ by the `gor-` prefix, and an older spelling is `stubs-<letter>` for a lettered set.
     m = re.search(r"-(\d{8})([a-z])$", name)
     if m:
-        lettered = HERE / "swift-check" / ("stubs-" + m.group(2))
-        if lettered.is_dir():
-            return lettered
-    default = HERE / "swift-check" / "stubs"
-    if default.is_dir():
-        return default
+        for cand in (HERE / "swift-check" / ("stubs-" + m.group(1) + m.group(2)),
+                     HERE / "swift-check" / ("stubs-" + m.group(2))):
+            if cand.is_dir():
+                return cand
+    # The one set whose directory really is `swift-check/stubs` keeps working, and only that one.
+    if name == DEFAULT_STUB_SET:
+        default = HERE / "swift-check" / "stubs"
+        if default.is_dir():
+            return default
+    # No fallback to the default set: measuring the default set while the line prints another set's name is the
+    # one thing a provenance line must never do (measured 2026-12-25: `gor-stubs-20261225a` resolved to
+    # `swift-check/stubs`, sha1 066970d2..., while the header printed the 20261225a label). An unresolved name
+    # is a missing input, and the caller stops with it.
     return direct
 
 
