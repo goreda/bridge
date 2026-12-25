@@ -59,9 +59,18 @@ def check(path, baseline):
             # the gate was to write a private record's name into a public cell. A gate may never require something
             # the public surface cannot carry. A returned row that is not fully landed is restated as
             # `returned-unlanded <reason>`, which is the same fact with no locator, and that state is checked above.
-            if len(filled) != 3:
-                bad.append(f"{card}: {first} but {', '.join(f for f in THREE if f not in filled)} empty - fill the "
-                           f"three landing fields, or restate the row as `returned-unlanded <reason>`")
+            # 2026-12-25: the status cell became a closed vocabulary (docs/DISPATCH-COLUMNS.md), so this gate no
+            # longer asks where the reason is written - it asks whether the verdict and the landing fields agree.
+            # `landed` needs all three fields; `returned` needs none of them, because a row that both came back and
+            # landed says two things at once. The reason lives in the return record, which is not published.
+            if first == "landed" and len(filled) != 3:
+                bad.append(f"{card}: landed but {', '.join(f for f in THREE if f not in filled)} empty - a landed "
+                           f"row names the commit, the tree and the verification")
+            elif first == "returned" and row[idx["landing_commit"]].strip():
+                # integrator and target_tree describe where the work would land, not that it did; only
+                # landing_commit (and the verification that goes with it) says a landing happened.
+                bad.append(f"{card}: returned but landing_commit {row[idx['landing_commit']].strip()[:12]} filled - "
+                           f"a returned row has not landed")
         elif first == "returned-unlanded":
             unlanded += 1
             reason = word(row, idx, 1)
