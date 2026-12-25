@@ -379,6 +379,10 @@ def main():
     context = 0
     unresolved = 0
     unresolved_names = set()
+    # Every unresolved diagnostic, with its file and why it is unresolved. A count that cannot name its
+    # own items is a number nobody can check: unresolved=208 is only a finding once each site is named
+    # (main, 2026-12-25). Print only - the classification rule above is untouched.
+    unresolved_sites = []
     product_names, context_names, stub_names = set(), set(), set()
     from collections import Counter
     product_counts = Counter()
@@ -590,6 +594,7 @@ def main():
                     # (measured 2026-12-25).
                     unres.append(e)
                     unresolved_names.add(name)
+                    unresolved_sites.append((f_orig, name, 'an Apple symbol this stub set does not carry'))
                 elif m and name_declared_in_tree(name):
                     ctx.append(e)
                     context_names.add(name)
@@ -597,7 +602,9 @@ def main():
                     # Positive evidence: the name is in the source of a module this run stubbed, so the run
                     # could not see its declaration. The module is named with the symbol.
                     unres.append(e)
-                    unresolved_names.add("%s (%s)" % (name, name_in_stubbed_module(name)))
+                    unres_mod = name_in_stubbed_module(name)
+                    unresolved_names.add("%s (%s)" % (name, unres_mod))
+                    unresolved_sites.append((f_orig, name, 'declared in the stubbed module %s, whose source this run could not see' % unres_mod))
                 else:
                     prod.append(e)
                     if m:
@@ -654,6 +661,8 @@ def main():
         for kind, names in (("product", product_names), ("stub", stub_names), ("context", context_names)):
             if names:
                 print("perfile:   %s: %s" % (kind, ", ".join(sorted(names))))
+        for site_file, site_sym, site_why in sorted(unresolved_sites):
+            print("perfile: unresolved-site %s symbol=%s why=%s" % (site_file, site_sym, site_why))
     # The billed set is every diagnostic this run saw, not the ones left after the carve-outs: the block
     # below subtracts each class from it, and subtracting a class from a total that already excluded it is
     # how the block came to report real=0 while --classify named 36 product symbols (main, 2026-12-25).
