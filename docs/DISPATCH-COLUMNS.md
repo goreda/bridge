@@ -6,21 +6,42 @@ return note, a seat's internal detail, an application quote, a shortened digest,
 
 ## `status` is a closed vocabulary
 
-The `status` cell takes exactly one of these words:
+The `status` cell takes exactly one of these fourteen words. Each is a distinct state and none substitutes for
+another: `unlanded` and `returned` are not the same thing - one says the work is not in the tree, the other says it
+came back - and both can be true at once, which is why `unlanded` is not folded into `returned`.
 
-    landed        the work is in the target tree, and `landing_commit` names the commit that carries it
-    not-landed    the work is not in the target tree, or `landing_commit` is empty and the claim is unsupported
-    returned      a return came back and it has not been landed
+    landed        the work is in the target tree and an authorized check backs it (`landing_verified=yes`)
+    not-landed    the work is not in the target tree
+    returned      a return came back and it has not been landed (`landing_verified=no`)
+    unlanded      the work is not in the tree, said without saying it came back
+    held          waiting on a decision from a seat or the owner
+    refused       a gate or a reviewer refused it, with the cause in the unpublished record
     blocked       waiting on an external decision or an external party
-    parked        set aside on purpose, with the reason in the unpublished column
+    parked        set aside on purpose
     cleared       cleared for delivery; delivery state is not a landing state
     unrecorded    nothing has been said about this row yet
+    withdrawn     the card was withdrawn; `dropped ...` and the former `closed` map here
     superseded    another row carries this card now, and this row says which
-    closed        the card is closed without a landing of its own, with the reason in the unpublished record
+    not-a-card    it never was a card (`not-a-card-directory ...` maps here)
+    retired       retired (`retired: ...` maps here)
+
+Mapping applied on 2026-12-25, in one pass, with the counts it touched:
+
+    withdrawn (65)            -> withdrawn
+    superseded by the row ... -> superseded
+    not-a-card[-directory]    -> not-a-card
+    retired: ...              -> retired
+    invalid-packet: ...       -> unrecorded
+    returned-unlanded ...     -> returned, with landing_verified=no carrying the `unlanded` half
+    dropped ...               -> withdrawn
+    closed                    -> withdrawn   (34 cells; `closed` was this desk's own word, never in the list)
 
 Anything else is a finding. `tools/check-dispatch-verdict.py` fails on a value outside this set.
 
-`landed` requires `landing_verified=yes`. The verdict is read from the column, not from the sentence.
+`landed` requires `landing_verified=yes`; `returned` requires `landing_verified=no`. Both
+`check-dispatch-verdict.py` and `check-returned-landing.py` read those two fields, so the two gates cannot ask
+different questions about one row. Filling `landing_commit` back in to satisfy the old question would reopen what
+emptying that column closed.
 
 ## `landing_commit` is not published; `landing_verified` is
 
