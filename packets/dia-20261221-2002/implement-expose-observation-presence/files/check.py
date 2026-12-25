@@ -30,7 +30,10 @@ def check(name, ok, detail=''):
 p, = rows('files/pins.tsv')
 first_line = 1  # the packet carries the whole slice, so anchor line numbers are 1-based file lines
 if p['shipped_file'] == '-':
-    _auth = [l.split('\t') for l in Path('AUTHORIZATION.txt').read_text(encoding='utf-8').splitlines()[1:] if l.strip()]
+    # the payload's AUTHORIZATION.txt opens with two named pin lines and then one member row per file; read the
+    # rows that carry three fields rather than assuming the first line is a header.
+    _auth = [l.split('\t') for l in Path('AUTHORIZATION.txt').read_text(encoding='utf-8').splitlines()
+             if l.count('\t') == 2 and l.strip()]
     _path, _bytes, _sha = _auth[0]
 else:
     _path, _bytes, _sha = p['shipped_file'], p['bytes'], p['sha256']
