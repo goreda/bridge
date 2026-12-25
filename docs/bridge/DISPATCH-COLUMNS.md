@@ -182,24 +182,11 @@ The other 785 rows are `unrecorded`, which says "no written record names this ca
 "it was refused".
 
 `disputed` was added 2026-12-25 (main) for the case where our own record says `accepted` and the lab's own word
-contradicts it. Four rows carry it, in two pairs. `in2-219` and `in2-223` were backfilled `accepted` from a desk
-clearance row (`docs/bridge/CLEARANCE.tsv` 20 and 24), and the peer message of 2026-12-25 07:23 says the lab cannot
-confirm it still holds the packet. `implement-lease-acquire-refusal-names-its-reason` and
-`implement-scale-refusal-names-which-bound` each carry two dispatch rows, and the peer message of 2026-12-23 06:27
-(`peer record 2026-12-23T06:27`) does not confirm receipt: it asks which cards are assigned. A clearance row is
-the desk checking the pin; it is not the lab saying it took the card. Where the written record and the lab's own
-sentence disagree, the record does not speak: the row says `disputed` until a source settles it, and the desk count of
-accepted-and-not-returned reads 91.
-
-Pin join is a hypothesis, not a bond. A peer message that names a packet commit can be joined to the rows that pin
-that commit, and on 2026-12-25 that join reached 183 cards from 138 messages. Six of the desk cards it reached were
-wrong bonds: the named pin belonged to a service commit or to another card's packet, and the message did not name the
-card. A join that is wrong six times in 183 is a candidate list, not evidence that the lab holds the card, and a
-reader confirms each one against the message. The nine rows moved to `returned` on 2026-12-25 were read that way, and each row's
-`verdict_source` carries the peer record's timestamp rather than a quote. Three gates meet on that cell: the privacy
-gate refuses a message id, the source gate refuses a product path and refuses a bare hash of twelve hex or more, and
-the verdict's own words carry a path. A timestamp is none of the three and still resolves, because the peer record is
-ordered by time; it is weaker than a hash, since two messages in one minute cannot be told apart by the cell alone.
+contradicts it. Two rows carry it: `in2-219` and `in2-223`, both backfilled `accepted` from a desk clearance row
+(`docs/bridge/CLEARANCE.tsv` 20 and 24), and both named in the peer message of 2026-12-25 07:23 that says the lab
+cannot confirm it still holds the packet. A clearance row is the desk checking the pin; it is not the lab saying it
+took the card. Where the written record and the lab's own sentence disagree, the record does not speak: the row says
+`disputed` until a source settles it, and the desk count of accepted-and-not-returned reads 104, not 106.
 
 `not-accepted` has no rows today, and that is a finding rather than an omission: the only way to derive it from the
 current record is to read prose for words like "refused", and 11 of the backfilled cards carry such a word in a line
