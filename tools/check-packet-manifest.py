@@ -65,6 +65,7 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
     listed = set()
     removed = 0
     never_carried = 0
+    tracked_ok = tracked_untracked = 0
     unclassified = 0
     for row in rows[1:]:
         if len(row) < 4:
@@ -134,8 +135,10 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
                 if rel_repo not in tracked:
                     print('PRESENT_BUT_UNTRACKED scope=%s dir=%s %s the row says present and git does not track the '
                           'file' % (scope, packet, rel))
+                    tracked_untracked += 1
                     bad += 1
                     continue
+                tracked_ok += 1
         b = f.read_bytes()
         got = hashlib.sha256(b).hexdigest()
         if str(len(b)) != size or got != digest:
@@ -147,13 +150,14 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
             print('UNLISTED scope=%s dir=%s %s' % (scope, packet, rel)); bad += 1
     if bad:
         print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad=%d rows=%d present=%d removed=%d never_carried=%d '
-              'unclassified=%d'
+              'unclassified=%d tracked_ok=%d tracked_untracked=%d'
               % (scope, packet, bad, len(rows) - 1, len(rows) - 1 - removed - never_carried - unclassified, removed,
-                 never_carried, unclassified))
+                 never_carried, unclassified, tracked_ok, tracked_untracked))
         return 1, len(rows) - 1
-    print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d present=%d removed=%d never_carried=%d unclassified=%d'
+    print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d present=%d removed=%d never_carried=%d unclassified=%d '
+          'tracked_ok=%d tracked_untracked=%d'
           % (scope, packet, len(rows) - 1, len(rows) - 1 - removed - never_carried - unclassified, removed,
-             never_carried, unclassified))
+             never_carried, unclassified, tracked_ok, tracked_untracked))
     return 0, len(rows) - 1
 
 FLAGS = {"--all", "--root"}
@@ -193,6 +197,7 @@ if sweep:
     bad_packets = 0
     rows_tree = 0
     present_tree = removed_tree = missing_tree = never_carried_tree = unclassified_tree = 0
+    tracked_ok_tree = tracked_untracked_tree = 0
     for packet in packets:
         # Only the failures are named here; a sweep that printed 423 pass lines would bury them.
         _buf = io.StringIO()
@@ -210,6 +215,8 @@ if sweep:
                 removed_tree += int(_f.get("removed", 0))
                 never_carried_tree += int(_f.get("never_carried", 0))
                 unclassified_tree += int(_f.get("unclassified", 0))
+                tracked_ok_tree += int(_f.get("tracked_ok", 0))
+                tracked_untracked_tree += int(_f.get("tracked_untracked", 0))
             elif _line.startswith("MISSING ") and "state=present" in _line:
                 missing_tree += 1
         if _rc:
@@ -219,6 +226,8 @@ if sweep:
     print("PACKET_MANIFEST_STATES scope=tree present=%d removed_by_rule=%d never_carried=%d unclassified_kept=%d "
           "missing_unexplained=%d"
           % (present_tree, removed_tree, never_carried_tree, unclassified_tree, missing_tree))
+    # 2026-12-25 (main): a rule that reports nothing when it passes is a rule nobody can tell is running.
+    print("PRESENT_TRACKED scope=tree ok=%d untracked=%d" % (tracked_ok_tree, tracked_untracked_tree))
     if nested:
         print("PACKET_MANIFEST_NOT_A_PACKET %d manifest(s) sit inside a packet rather than at a packet path and are "
               "not counted as packets: %s" % (len(nested), ", ".join(nested)))
