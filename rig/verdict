@@ -1432,39 +1432,53 @@ def compare(a: Path, b: Path):
     return 0
 
 
-def decisions_self_test():
-    """The instrument tests its own decisions before it measures anything.
+SELF_TESTS = (
+    ("decisions", "test_decisions.py", "red_class, delivery_disposition"),
+    ("stub-order", "test_stub_order.py", "apptarget's module order, taken from the imports"),
+)
 
-    red_class and delivery_disposition live in rig/lib/decisions.py and are pinned by rig/tests/test_decisions.py.
-    Until 2026-12-25 nothing invoked those tests, so a broken rule and a passing rule produced the same output:
-    nothing. A push hook covers the pushes that come through this desk; this covers every run, whichever path
-    brought the instrument here. It is cheap - 11 tests, no toolchain - and it names the rule that failed.
+
+def instrument_self_test():
+    """The instrument tests itself before it measures anything.
+
+    Two suites, both pure and both needing no toolchain: the decisions every stage is read through, and the module
+    order the stub set is built in. Until 2026-12-25 neither was invoked by anything, so a broken rule and a passing
+    rule produced the same output: nothing. A push hook covers the pushes that come through this desk; this covers
+    every run, whichever path brought the instrument here - a seat running rig/verdict on its own box runs the tests
+    too, without being asked to.
+
+    A missing suite is refused the same way a failing one is: unpinned is not the same as passing.
     """
-    tests = HERE / "tests" / "test_decisions.py"
-    if not tests.is_file():
-        print("VERDICT_REFUSED decisions-self-test: %s is missing, so the rules this verdict reads through are "
-              "pinned by nothing" % tests)
-        return False
-    try:
-        run = subprocess.run([sys.executable, str(tests)], capture_output=True, text=True, timeout=300)
-    except Exception as e:
-        print("VERDICT_REFUSED decisions-self-test: the suite could not be run (%s), so this verdict would measure "
-              "through rules nobody checked" % e)
-        return False
-    if run.returncode == 0:
-        ran = re.search(r"Ran (\d+) tests?", (run.stdout or "") + "\n" + (run.stderr or ""))
-        print("DECISIONS_SELFTEST_OK rules=2 tests=%s (red_class, delivery_disposition)"
-              % (ran.group(1) if ran else "unknown"))
-        return True
-    print("VERDICT_REFUSED decisions-self-test: a decision rule and its test disagree, so this verdict would measure "
-          "through a rule nobody pinned")
-    named = [l.strip() for l in ((run.stdout or "") + "\n" + (run.stderr or "")).splitlines()
-             if l.startswith(("FAIL", "ERROR", "AssertionError"))]
-    for line in named[:8]:
-        print("  %s" % line[:200])
-    if not named:
-        print("  the suite exited %d and named no failing rule" % run.returncode)
-    return False
+    ran = []
+    for name, filename, covers in SELF_TESTS:
+        path = HERE / "tests" / filename
+        if not path.is_file():
+            print("VERDICT_REFUSED self-test: %s is missing, so %s is pinned by nothing" % (path, covers))
+            return False
+        try:
+            run = subprocess.run([sys.executable, str(path)], capture_output=True, text=True, timeout=300)
+        except Exception as e:
+            print("VERDICT_REFUSED self-test: %s could not be run (%s), so this verdict would measure through %s "
+                  "unchecked" % (name, e, covers))
+            return False
+        out = (run.stdout or "") + "\n" + (run.stderr or "")
+        if run.returncode != 0:
+            print("VERDICT_REFUSED self-test: %s fails, so this verdict would measure through %s that nothing pins"
+                  % (name, covers))
+            named = [l.strip() for l in out.splitlines()
+                     if l.startswith(("FAIL", "ERROR", "AssertionError", "FAILED"))]
+            for line in named[:8]:
+                print("  %s" % line[:200])
+            if not named:
+                print("  the suite exited %d and named no failing case" % run.returncode)
+            return False
+        m = re.search(r"Ran (\d+) tests?", out)
+        ran.append((name, int(m.group(1)) if m else 0, covers))
+    print("VERDICT_SELFTEST_OK suites=%d tests=%d %s"
+          % (len(ran), sum(n for _, n, _ in ran), " ".join("%s=%d" % (name, n) for name, n, _ in ran)))
+    for name, n, covers in ran:
+        print("  %s: %d tests, %s" % (name, n, covers))
+    return True
 
 
 def main():
@@ -1529,7 +1543,7 @@ def main():
             a.tree_sha = a.tree_sha or a.target[1]
     # Before anything is measured: the rules every stage is read through are tested first, and a failure stops the
     # run here rather than producing a verdict built on a rule nobody pinned (main, 2026-12-25).
-    if not decisions_self_test():
+    if not instrument_self_test():
         return 2
     # One toolchain for every stage: the gate chain (rig/gate -> prove-red -> rig/runwitness) resolves
     # swiftc from SWIFT_HOME, not from a flag, so a --swift-home that reached only the stages taking the
