@@ -16,9 +16,10 @@ Rules:
 
 Exit 0 clean, 1 findings, 2 could not read its input.
 """
-import argparse, hashlib, os, pathlib, subprocess, sys
+import argparse, hashlib, os, pathlib, re, subprocess, sys
 
-CLOSED = {'landed', 'not-landed', 'returned', 'blocked', 'parked', 'cleared', 'unrecorded', 'superseded', 'closed'}
+CLOSED = {'landed', 'not-landed', 'returned', 'blocked', 'parked', 'cleared', 'unrecorded', 'superseded',
+          'closed', 'withdrawn', 'not-a-card', 'retired'}
 
 def main():
     ap = argparse.ArgumentParser()
@@ -76,6 +77,11 @@ def main():
             continue
         card, status, landing = cells[0], cells[ci].strip(), cells[li].strip()
         verified = cells[vi].strip() if vi is not None and len(cells) > vi else ''
+        if re.search(r'[0-9a-f]{7,}', status):
+            # a commit id pasted into the prose cell is the same leak as one in landing_commit, and the status
+            # column is where the eight rows kept theirs after the landing column was cleaned
+            findings.append('%s:%d STATUS_HEX %s the status cell carries a hex token %r'
+                            % (a.dispatch, n, card, cells[ci][:50]))
         if landing:
             # the published table never carries a product commit id: a sha in a private repository is no use to
             # a reader without access, so publishing it verifies nothing and leaks something. The sha lives in
