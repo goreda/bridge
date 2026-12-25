@@ -30,6 +30,9 @@ Two modes (block 2536 item 6, main 2026-12-25 01:28):
               only the paths this push changes. It refuses when a changed file is a whole source file, a product diff
               or a long code block; otherwise it passes and prints the full-tree count as one note. A full-tree red the
               owner's decision has not yet cleared must not block an unrelated push, and must never be silent either.
+  the counts  findings= is a fact about the files in this tree; list= is a fact about this gate's own allow list, which
+              no longer matches the tree. Both are printed, apart, on the BRIDGE_NO_SOURCE_CLASSES line, because one
+              number that adds them cannot say which of the two a run refused. Both exit 1; neither hides the other.
 
   incoming    python3 tools/check-bridge-no-source.py --incoming DIR   the files a change would add
 
@@ -540,12 +543,13 @@ def main(argv=None):
     # pre-push run has not read the rows the entry covers.
     full = not a.changed and a.paths is None and not a.incoming
     sha_unused = 0
+    list_findings = 0  # findings about this gate's own allow list, not about the tree
     if full:
         for rel, sha in sorted(sha_allow):
             if (rel, sha) in sha_used:
                 continue
             sha_unused += 1
-            findings += 1
+            list_findings += 1
             print('sha-allow entry unused: %s %s - the row no longer carries it, delete the line' % (rel, sha))
     # The allow-list is a measurement, not a standing exemption: every row names the rule it excuses, and the
     # gate re-measures that basis here. A row whose file is gone, or whose content no longer carries a product
@@ -556,29 +560,31 @@ def main(argv=None):
     allow_rows = allow_r4.items() if full else [(rel, allow_r4[rel]) for rel in targets if rel in allow_r4]
     for rel, row in sorted(allow_rows):
         if not row['rule']:
-            findings += 1
+            list_findings += 1
             print('NO_SOURCE_REFUSED %s: ALLOW_ROW_WITHOUT_RULE: the row does not say which rule it excuses' % rel)
             continue
         if row['rule'] != EXCUSE_RULE + ':' + EXCUSE_BASIS:
-            findings += 1
+            list_findings += 1
             print('NO_SOURCE_REFUSED %s: ALLOW_ROW_RULE_UNKNOWN: %s' % (rel, row['rule']))
             continue
         if not a.incoming and not (base / rel).is_file():
-            findings += 1
+            list_findings += 1
             print('NO_SOURCE_REFUSED %s: ALLOW_ROW_FILE_MISSING: the row excuses a file this tree does not have' % rel)
             continue
         if not a.incoming and not excuse_basis(base, rel):
-            findings += 1
+            list_findings += 1
             print('NO_SOURCE_REFUSED %s: ALLOW_ROW_DEAD: the row records %s and the file no longer carries a product component'
                   % (rel, row['rule']))
     if a.changed:
         # The pre-push mode never goes quiet about the tree: the full count rides along as one note, so a push that
         # passed still says how much product source the public tree carries.
-        print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d full_tree=%d' % (len(targets), findings, full_tree_count(root, allow, allow_r4)))
-        return 1 if findings else 0
-    print('BRIDGE_NO_SOURCE files=%d findings=%d allow=%d sha-allow=%d used=%d unused=%d cells=%d'
-          % (len(targets), findings, len(allow), len(sha_allow), len(sha_used), sha_unused, sha_cells + len(sha_covered)))
-    return 1 if findings else 0
+        print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d list=%d full_tree=%d' % (len(targets), findings, list_findings, full_tree_count(root, allow, allow_r4)))
+        print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list" counts facts about this gate\'s own allow list, which no longer matches the tree. The two are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
+        return 1 if (findings or list_findings) else 0
+    print('BRIDGE_NO_SOURCE files=%d findings=%d list=%d allow=%d sha-allow=%d used=%d unused=%d cells=%d'
+          % (len(targets), findings, list_findings, len(allow), len(sha_allow), len(sha_used), sha_unused, sha_cells + len(sha_covered)))
+    print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list" counts facts about this gate\'s own allow list, which no longer matches the tree. The two are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
+    return 1 if (findings or list_findings) else 0
 
 
 if __name__ == '__main__':
