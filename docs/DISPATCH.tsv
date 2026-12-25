@@ -874,34 +874,34 @@ implement-mail-status-answer	in2	2026-12-21T00:59:00+0300	cd70aa3875c6714f228bb8
 implement-override-policy-sites	1ns	2026-12-21T02:29:00+0300	7599c2edb8e56eeb5776b5e719c3dc47829249b1		returned	peer record 02:33:27		gorav-mimari	gorav				yes				not-asked	-
 implement-custody-unread-report	in2	2026-12-21T02:29:00+0300	7599c2edb8e56eeb5776b5e719c3dc47829249b1		landed	peer record 02:33:34		the middots seat	middots		yes		yes				not-asked	-
 implement-none-publish-is-stored	1ns	2026-12-21T03:16:00+0300	92dd34ceaa8f87937ba58a70024bbfaa93c70c77		returned	record	bytes=present	gorav-mimari	gorav				yes				not-asked	-
-implement-one-client-version-token	in2	2026-12-21T03:18:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement						yes				cleared	-
+implement-one-client-version-token	in2	2026-12-21T03:18:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement		middots				yes				cleared	-
 implement-shader-bake-refusal	1ns	2026-12-21T03:31:00+0300	a5ed5ec9d3b0d1cdcabef5e548da001f72a77918		returned	record	bytes=present	gorav-mimari	gorav				yes				not-asked	-
 implement-bound-the-unsent-store	in2	2026-12-21T03:31:00+0300	a5ed5ec9d3b0d1cdcabef5e548da001f72a77918		withdrawn												not-asked	-
-implement-share-url-memory-read	in2	2026-12-21T03:34:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement						yes				cleared	-
+implement-share-url-memory-read	in2	2026-12-21T03:34:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement		middots				yes				cleared	-
 implement-command-refusal-truth	1ns	2026-12-21T04:02:00+0300	33f3096edc27b4847dc72d0f6d31ce101b4173f6	4dc5a3d0b9cf4e401449574e44d4a45bdda5d4b0	returned	record	bytes=present	gorav-mimari	gorav				yes				not-asked	-
-implement-reload-guard-without-storage	in2	2026-12-21T04:02:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	4dc5a3d0b9cf4e401449574e44d4a45bdda5d4b0	returned	record	implement						yes				cleared	-
+implement-reload-guard-without-storage	in2	2026-12-21T04:02:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	4dc5a3d0b9cf4e401449574e44d4a45bdda5d4b0	returned	record	implement		middots				yes				cleared	-
 implement-emitglsl-typed-refusal	1ns	2026-12-21T04:17:00+0300	3b29866563097efd8e9ad4634972e288bda7e881	70d37ea33f56f088ee25e079a7db4276f98d7f00	returned	record	bytes=present	gorav-mimari	gorav				yes				not-asked	-
-implement-report-unsaved-mailing-layout	in2	2026-12-21T04:17:00+0300	ce643ad75b781a023bdbff99cdedb7e8fdf859e8	70d37ea33f56f088ee25e079a7db4276f98d7f00	returned	record	implement						yes				cleared	-
+implement-report-unsaved-mailing-layout	in2	2026-12-21T04:17:00+0300	ce643ad75b781a023bdbff99cdedb7e8fdf859e8	70d37ea33f56f088ee25e079a7db4276f98d7f00	returned	record	implement		middots				yes				cleared	-
 implement-bake-reports-its-rewrite-count	1ns	2026-12-21T04:45:00+0300	ea67e22c442b78f35b8f48f3ff202bf06a372bcf	319a501e7797c86387a8332dbda952d81e784294	returned	record	bytes=present	gorav-mimari	gorav				yes				not-asked	-
-implement-report-legacy-fold-migration	in2	2026-12-21T04:45:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	319a501e7797c86387a8332dbda952d81e784294	returned	record	implement						yes				cleared	-
-implement-recovery-read-reports-a-corrupt-record	in2	2026-12-21T05:31:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement						yes				cleared	-
+implement-report-legacy-fold-migration	in2	2026-12-21T04:45:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	319a501e7797c86387a8332dbda952d81e784294	returned	record	implement		middots				yes				cleared	-
+implement-recovery-read-reports-a-corrupt-record	in2	2026-12-21T05:31:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement		middots				yes				cleared	-
 implement-multiplier-reports-why-it-is-one	1ns	2026-12-21T05:31:00+0300	86bfe44c491e7c0bae2407e05aaa87f94770722f		returned	record	bytes=present	gorav-mimari	gorav				yes				not-asked	-
-implement-token-read-reports-its-failure	in2	2026-12-21T05:20:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement						yes				cleared	-
+implement-token-read-reports-its-failure	in2	2026-12-21T05:20:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement		middots				yes				cleared	-
 report-delivered-hud-grain-bytes	1ns	2026-12-21T05:39:00+0300	ce643ad75b781a023bdbff99cdedb7e8fdf859e8	275bc837601f7ff1c2a51f9940389c80da74b415	returned	record	report						yes				cleared	-
-implement-stash-backup-reports-its-state	in2	2026-12-21T06:16:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement						yes				cleared	-
+implement-stash-backup-reports-its-state	in2	2026-12-21T06:16:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement		middots				yes				cleared	-
 implement-node-source-refusal-witness	1ns	2026-12-21T06:23:00+0300	3d8ebe58639f1d53477222b0e7e3d6453edcd2e9		withdrawn												not-asked	-
 implement-hls-vod-refusal-witness	in2	2026-12-21T06:23:00+0300	3d8ebe58639f1d53477222b0e7e3d6453edcd2e9		withdrawn												not-asked	-
-report-node-source-refusals	1ns	2026-12-21T06:39:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	report						yes				cleared	-
-report-hls-vod-refusals	in2	2026-12-21T06:39:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	report						yes				cleared	-
-implement-audio-selection-wiring-receipt	1ns	2026-12-21T06:57:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	02d4dae6c0835d6d7080e107cb369ba67668fd51	returned	record	implement						yes				cleared	-
-implement-shelf-load-distinguishes-a-missing-archive	in2	2026-12-21T07:01:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement						yes				cleared	-
+report-node-source-refusals	1ns	2026-12-21T06:39:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	report		gorav				yes				cleared	-
+report-hls-vod-refusals	in2	2026-12-21T06:39:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	report		gorav				yes				cleared	-
+implement-audio-selection-wiring-receipt	1ns	2026-12-21T06:57:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	02d4dae6c0835d6d7080e107cb369ba67668fd51	returned	record	implement		gorav				yes				cleared	-
+implement-shelf-load-distinguishes-a-missing-archive	in2	2026-12-21T07:01:00+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement		middots				yes				cleared	-
 report-dead-tests-in-the-audio-crop-timing-families	1ns	2026-12-21T07:52:00+0300	a3ec788fef2512b781f25d2a1a9c90c5322cd9c5	678f45634cb29d73b3c8af0ff313b2b1957dbe31	superseded	record	bytes=not-applicable						yes				not-asked	-
-implement-editor-draft-read-is-not-an-absence	in2	2026-12-21T08:35:23+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	b07214a885aad12417ceda745a73d6b90118df48	returned	record	implement						yes				cleared	-
-report-middots-test-surfaces-and-what-their-green-means	in2	2026-12-21T08:35:27+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	report						yes				cleared	-
-implement-logo-cache-read-reports-which-state-it-is-in	in2	2026-12-21T10:49:57+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement						yes				cleared	-
-implement-entropy-provenance-names-why-a-source-fell-back	in2	2026-12-21T10:49:57+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	45331817b540aba57f6c4bdb9a16e340ff0eb81a	returned	record	implement						yes				not-asked	-
-implement-share-revocation-time-is-not-silently-null	in2	2026-12-21T11:22:18+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement						yes				cleared	-
-implement-library-load-failure-is-not-readiness	in2	2026-12-21T11:34:25+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	d4233b00bd38a66e5f822bb412f20be4bfb7e6ac	returned	record	implement						yes				cleared	-
+implement-editor-draft-read-is-not-an-absence	in2	2026-12-21T08:35:23+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	b07214a885aad12417ceda745a73d6b90118df48	returned	record	implement		middots				yes				cleared	-
+report-middots-test-surfaces-and-what-their-green-means	in2	2026-12-21T08:35:27+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	report		middots				yes				cleared	-
+implement-logo-cache-read-reports-which-state-it-is-in	in2	2026-12-21T10:49:57+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement		middots				yes				cleared	-
+implement-entropy-provenance-names-why-a-source-fell-back	in2	2026-12-21T10:49:57+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	45331817b540aba57f6c4bdb9a16e340ff0eb81a	returned	record	implement		middots				yes				not-asked	-
+implement-share-revocation-time-is-not-silently-null	in2	2026-12-21T11:22:18+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		returned	record	implement		middots				yes				cleared	-
+implement-library-load-failure-is-not-readiness	in2	2026-12-21T11:34:25+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	d4233b00bd38a66e5f822bb412f20be4bfb7e6ac	returned	record	implement		middots				yes				cleared	-
 implement-scope-hash-failure-is-not-a-null-scope	in2	2026-12-21T13:07:33+0300	315f12fb582e61918ea775814e611d6c1fe8d59e	90e4e242791008348d6f0ce072cac0effbff7041	landed	peer record		the middots seat	middots		yes		yes				not-asked	-
 implement-lease-acquire-refusal-names-its-reason	1ns	2026-12-21T12:03:16+0300	b18a0b939747dd63fb79c9158eacabd068b4e225		superseded	record	implement	gorav seat	gorav				yes				not-asked	-
 implement-late-handoff-is-a-recorded-violation	1ns	2026-12-21T13:07:07+0300	dcb141386624da8269f6d9da7b62af3697bea6db		landed	peer record 13:09:10 (isolated run 13:10:30)		gorav-mimari	gorav		yes		yes				not-asked	-
@@ -917,16 +917,16 @@ implement-interval-walk-starts-at-the-window-edge	1ns	2026-12-21T14:03:09+0300	c
 implement-unreadable-status-is-not-nothing-held	in2	2026-12-21T14:03:09+0300	900fedf7f693364efa9d4bfb5f8f4c9c2d104a1f	c5cdf8ec95f1d68697e6b92d3034826ebda4ce87	superseded	desk run 22:08							yes				not-asked	-
 implement-unreadable-401-reaches-the-handler	in2	2026-12-21T14:03:09+0300	c5cdf8ec95f1d68697e6b92d3034826ebda4ce87		withdrawn												not-asked	-
 implement-read-boundary-reports-its-failure	in2	2026-12-21T14:06:49+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5		parked								yes				cleared	-
-implement-aspect-fit-publishes-one-fit	1ns	2026-12-21T14:10:05+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	ccda634781ff7bc7ef97c5ff0e2570d2e8edea78	returned								yes				cleared	-
+implement-aspect-fit-publishes-one-fit	1ns	2026-12-21T14:10:05+0300	6a371f0a605a802a83cb3a9c4a827cce394b92b5	ccda634781ff7bc7ef97c5ff0e2570d2e8edea78	returned				gorav				yes				cleared	-
 implement-mail-failure-keeps-its-own-answer	in2	2026-12-21T14:13:28+03:00	3777cb67d761f1fc0cbc7c71e7353748145c8c74		blocked	record							yes				not-asked	-
 implement-geometry-refusal-names-its-reason	1ns	2026-12-21T18:13:56+03:00	ccf822075f5063e1941c04a8e30fab6c9ad3dcfd		unrecorded								yes				not-asked	-
 implement-mail-family-guards-the-other-three-reads	in2	2026-12-21T14:48:21+03:00	5953a26af21bd9f8cb32cb0c986788a3a53f1d37	439043a50b2ec158034c753066bd387bf1575be1	superseded	peer record 14:51:10		the middots seat	middots				yes				not-asked	-
 implement-push-refusal-names-why-it-did-not-land	in2	2026-12-21T15:00:24+03:00	3c1e6bda80924b385f87446e01a7e90f8c51e7b9		withdrawn								yes				not-asked	-
-implement-s2-exempts-the-engine-it-declares	1ns	2026-12-21T19:54:47+03:00	a4c184482eccd343d73f90b940a80038204ca1b1	fb8d704ae8df6608d7c9f77e2a0f37b2ef1b296e	returned								no				cleared	-
-implement-expose-observation-presence	1ns	2026-12-21T20:04:11+03:00	302600eacf8798f31e33d43d48378ebc76ba958d		returned								no				cleared	-
+implement-s2-exempts-the-engine-it-declares	1ns	2026-12-21T19:54:47+03:00	a4c184482eccd343d73f90b940a80038204ca1b1	fb8d704ae8df6608d7c9f77e2a0f37b2ef1b296e	returned				gor				no				cleared	-
+implement-expose-observation-presence	1ns	2026-12-21T20:04:11+03:00	302600eacf8798f31e33d43d48378ebc76ba958d		returned				gor				no				cleared	-
 implement-report-shader-rewrite-unavailable	1ns	2026-12-21T20:09:39+03:00	808308ec85c945e1a83c71e8f8bdb63acb42d06b		unrecorded	record	bytes=unknown	gor-lane	gor				no				not-asked	-
-implement-explain-video-source-refusal	1ns	2026-12-21T20:12:23+03:00	302600eacf8798f31e33d43d48378ebc76ba958d		returned								no				cleared	-
-implement-f2-exemption-reads-the-modules-own-spelling	1ns	2026-12-21T20:18:05+03:00	a4c184482eccd343d73f90b940a80038204ca1b1	741ec9965f161adf73cd2704b92ed1b3da13d655	returned								no				cleared	-
+implement-explain-video-source-refusal	1ns	2026-12-21T20:12:23+03:00	302600eacf8798f31e33d43d48378ebc76ba958d		returned				gor				no				cleared	-
+implement-f2-exemption-reads-the-modules-own-spelling	1ns	2026-12-21T20:18:05+03:00	a4c184482eccd343d73f90b940a80038204ca1b1	741ec9965f161adf73cd2704b92ed1b3da13d655	returned				gor				no				cleared	-
 implement-f2-counts-its-own-false-positives	1ns	2026-12-21T20:20:41+03:00	35688a4eb81669900242cd519e7b9315e9fc92d0		unrecorded								no				cleared	-
 implement-counts-mode-names-its-unmapped-families	1ns	2026-12-21T20:32:57+03:00	6f7cc1d58cab9a36a0c327c8160b9d6b5bb8a46c		unrecorded								no				not-asked	-
 implement-media-title-reads-with-its-own-fallback	1ns	2026-12-21T20:35:52+03:00	982564ee9f1e2b5e0162f65d30cb0cfefe5824e9		unrecorded								no				not-asked	-
@@ -1014,7 +1014,7 @@ implement-a-missing-transfer-is-not-an-out-of-route-value	in2				superseded			in
 implement-lease-acquire-refusal-names-its-reason	1ns	2026-12-23T06:42:00+03:00	1eb54d06b48e0c73375f4833a48a52a90e31a281	5668a7e89e5b5b53030d9170d4c09297ab47d1e7	unrecorded	RETURNS-1NS.md:157		gorav-mimari	gorav								not-asked	-
 implement-scale-refusal-names-which-bound	1ns	2026-12-23T06:44:00+03:00	1eb54d06b48e0c73375f4833a48a52a90e31a281	12c41fdbf4a1e9257ec9efb6c076fc2529cb8ad6	unrecorded	RETURNS-1NS.md:158		gorav-mimari	gorav								not-asked	-
 implement-a-leak-is-named-not-counted	1ns	2026-12-23T07:29:00+03:00			retired												not-asked	-
-implement-a-feed-refusal-names-which-refusal	1ns	2026-12-23			returned	RETURNS-1NS.md:159			gorav								not-asked	-
+implement-a-feed-refusal-names-which-refusal	1ns	2026-12-23			returned	RETURNS-1NS.md:159		integrator: the 1ns seat. Target tree: goreda/gorav main. The base is post-0557: this is the module as it stands after	gorav								not-asked	-
 implement-a-tests-job-prints-its-own-totals	1ns	2026-12-23T23:34:33+03:00	f0993fff48f21a3821775244b1b354e78bafbf8c		unrecorded	record		goreda	gorav						intake seat	2026-12-23T23:29:00+03:00	cleared	-
 implement-a-discard-that-cannot-be-accepted-is-counted	1ns	2026-12-23T07:50:00+03:00	b8941f52c84aff99b89671029d3c670a1fd2f58f	5ee17daf721fdaf34e79a85c386e73423acdc222	not-landed				gorav								not-asked	-
 report-returns-rows-read-back-into-their-columns	1ns	2026-12-23T08:04:00+03:00			unrecorded	record											not-asked	-
