@@ -1,0 +1,5 @@
+value	written_when	meaning
+accepted	a written source names the card's acceptance	the card's acceptance is recorded in a file this repository carries; the source of every backfilled row is in ACCEPTANCE-BACKFILL.tsv
+not-accepted	a lab refuses the card, on the day it happens	written at refusal time and never derived retroactively; a refusal that is not written when it happens cannot be recovered afterwards
+disputed	our record and the lab's own word contradict each other	the row stays disputed until a source settles it, and the desk does not count it as accepted while it stands
+unrecorded	no written record names the card's acceptance	the permanent state of a card whose acceptance was never written; it is not a backlog and it does not mean the card was refused

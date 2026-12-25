@@ -150,7 +150,23 @@ design, and a sparse column is a different thing: it means the fact is recorded 
 
 ## Column 21, `acceptance`: a written record, not a directory
 
-One of four values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed`, `unrecorded`.
+<!-- BEGIN GENERATED: acceptance values (docs/bridge/ACCEPTANCE-VALUES.tsv) -->
+
+One of 4 values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed` and `unrecorded`.
+
+| value | written when | what it means |
+| --- | --- | --- |
+| `accepted` | a written source names the card's acceptance | the card's acceptance is recorded in a file this repository carries; the source of every backfilled row is in ACCEPTANCE-BACKFILL.tsv |
+| `not-accepted` | a lab refuses the card, on the day it happens | written at refusal time and never derived retroactively; a refusal that is not written when it happens cannot be recovered afterwards |
+| `disputed` | our record and the lab's own word contradict each other | the row stays disputed until a source settles it, and the desk does not count it as accepted while it stands |
+| `unrecorded` | no written record names the card's acceptance | the permanent state of a card whose acceptance was never written; it is not a backlog and it does not mean the card was refused |
+
+<!-- END GENERATED -->
+
+That block is generated from `docs/bridge/ACCEPTANCE-VALUES.tsv` by `tools/gen-acceptance-doc.py`; edit the list, not
+the block, and `tools/gen-acceptance-doc.py --check` fails when the two disagree. `tools/bridge-prepush.sh` runs that
+check, so a value added to the table without being named in the list does not reach a push, and
+`tools/dispatch-status.py --acceptance` exits non-zero on a value the list does not name.
 
 Decision 12-25 (main, 2026-12-25 11:34): **acceptance is a written record, not a directory.** A `returns/<card>/`
 directory is not a record of acceptance. The privacy purge of 071748820 emptied 250 of them to keep product source

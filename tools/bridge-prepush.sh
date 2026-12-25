@@ -64,6 +64,7 @@ if [ ! -r "$values" ]; then
 fi
 # Block 2536 item 6: the public bridge carries no product source. This gate refuses a whole source file, a
 # product diff and a code block over 20 lines before the push leaves the box.
+python3 tools/gen-acceptance-doc.py --check || { echo "PREPUSH_REFUSED the acceptance vocabulary and the doc disagree; edit docs/bridge/ACCEPTANCE-VALUES.tsv and run tools/gen-acceptance-doc.py"; exit 1; }
 python3 tools/check-bridge-no-source.py --changed || { echo "PREPUSH_REFUSED check-bridge-no-source.py found product source in this push; it does not go on the public bridge"; exit 1; }
 BRIDGE_PRIVACY_VALUES="$values" python3 tools/check-bridge-privacy.py || { echo "PREPUSH_REFUSED check-bridge-privacy.py found a hit; a hit is a stop"; exit 1; }
 # A rule may not illustrate itself with a real coordinate (2026-12-23, three times in one day). The gate runs its own

@@ -161,7 +161,21 @@ def main():
         # a directory is not one, and the privacy purge of 071748820 emptied 250 returns directories, so any count that
         # reads them falls for a reason that has nothing to do with work.
         i = need(header, 'acceptance', a.dispatch)
-        tally = {'accepted': 0, 'not-accepted': 0, 'disputed': 0, 'unrecorded': 0}
+        # The vocabulary is one file, read here and rendered into the doc by tools/gen-acceptance-doc.py, so a value
+        # added to the list is counted without touching this tool and a value written into the table that the list
+        # does not name is an error (main, 2026-12-25 12:37).
+        import csv as _csv
+        vpath = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                             'docs', 'bridge', 'ACCEPTANCE-VALUES.tsv')
+        if not os.path.exists(vpath):
+            print('ACCEPTANCE_VALUES_MISSING no vocabulary at docs/bridge/ACCEPTANCE-VALUES.tsv')
+            return 2
+        words = [r['value'].strip() for r in _csv.DictReader(open(vpath, encoding='utf-8'), delimiter='\t')
+                 if (r.get('value') or '').strip()]
+        if not words:
+            print('ACCEPTANCE_VALUES_EMPTY docs/bridge/ACCEPTANCE-VALUES.tsv names no value')
+            return 2
+        tally = {w: 0 for w in words}
         bad = 0
         for r in rows:
             v = (r[i].strip() if len(r) > i else '')
@@ -169,11 +183,10 @@ def main():
                 tally[v] += 1
             else:
                 bad += 1
-                print('ACCEPTANCE_UNRECOGNISED %s %r (one of accepted / not-accepted / disputed / unrecorded)'
-                      % (r[idx['card']] if len(r) > idx['card'] else '?', v[:40]))
-        print('ACCEPTANCE rows=%d accepted=%d not-accepted=%d disputed=%d unrecorded=%d unrecognised=%d'
-              % (len(rows), tally['accepted'], tally['not-accepted'], tally['disputed'],
-                 tally['unrecorded'], bad))
+                print('ACCEPTANCE_UNRECOGNISED %s %r (one of %s)'
+                      % (r[idx['card']] if len(r) > idx['card'] else '?', v[:40], ' / '.join(words)))
+        print('ACCEPTANCE rows=%d %s unrecognised=%d'
+              % (len(rows), ' '.join('%s=%d' % (w, tally[w]) for w in words), bad))
         return 0 if bad == 0 else 1
     pdirs, rdirs, rnv = packet_dirs(), return_dirs(), rnv_cards()
     detail = {k: [] for k in counts}
