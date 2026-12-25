@@ -68,6 +68,7 @@ ALLOW = pathlib.Path(__file__).with_name('bridge-no-source-allow.tsv')
 # cells already sit in docs/DISPATCH.tsv, so each one is enumerated in the allow file with the reason it stays -
 # a rule that reddened the corpus it was measured on would be turned off in a day.
 ALLOW_SHA = pathlib.Path(__file__).with_name('bridge-no-source-sha-allow.tsv')
+INVENTORY = pathlib.Path(__file__).with_name('bridge-no-source-inventory.tsv')
 SHA_TOKEN = re.compile(r'(?<![0-9a-zA-Z])[0-9a-f]{12,64}(?![0-9a-zA-Z])')
 PIN_WORD = re.compile(r'(?i)\bpin|pinned|pins\.tsv|PIN-UPDATE')
 ROW_PATH = re.compile(r'[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-/]+')
@@ -263,6 +264,74 @@ def bare_shas(rel, text, sha_allow, used=None, covered=None):
     return out
 
 
+def product_inventory(root, allow):
+    """Every tracked file that is product source by its own extension: the files, their bytes, per top directory.
+
+    Rule 1 asks a narrower question - does this source file name a product path - because the bridge carries
+    source-shaped fixtures that are not product source. That narrowness is why a green from this gate read as
+    "there is no product source" when it meant "nothing new was added": measured 2026-12-25, the tree carried
+    2,525 .swift files outside rig/ and every run was green. This is the number the owner's removal is measured
+    against, and it is a baseline that may only go down.
+    """
+    files, total, swift, dirs, unreadable = [], 0, 0, {}, []
+    for rel in tracked(root):
+        low = rel.lower()
+        if not (low.endswith(SOURCE_EXT) or (low.endswith('.py') and PRODUCT_PATH.search(rel))):
+            continue
+        if rel in allow:
+            continue
+        if rel.startswith('rig/'):
+            continue        # the rig is the instrument that measures the product; its own source is not the product
+        try:
+            size = (root / rel).stat().st_size
+        except OSError:
+            # A tracked path whose bytes are not here: a broken symlink, counted apart instead of dropped, so the
+            # inventory reconciles with a plain git ls-files over the same extensions instead of quietly differing.
+            unreadable.append(rel)
+            continue
+        files.append(rel)
+        total += size
+        if low.endswith('.swift'):
+            swift += 1
+        top = rel.split('/', 1)[0]
+        row = dirs.setdefault(top, [0, 0])
+        row[0] += 1
+        row[1] += size
+    return files, total, swift, dirs, unreadable
+
+
+def read_inventory():
+    """(per-directory rows, total row) from the inventory artifact; ({}, None) when it is not there."""
+    if not INVENTORY.is_file():
+        return {}, None
+    dirs, total = {}, None
+    for line in INVENTORY.read_text().splitlines():
+        if not line.strip() or line.startswith('#'):
+            continue
+        f = line.split('\t')
+        if len(f) < 3 or f[0] == 'dir':
+            continue
+        if f[0] == 'total':
+            total = (int(f[1]), int(f[2]))
+            continue
+        dirs[f[0]] = (int(f[1]), int(f[2]))
+    return dirs, total
+
+
+def write_inventory(swift, files, total, dirs):
+    lines = ['# The product-source inventory of this tree: measured, not asserted (2026-12-25).',
+             '# One row per top directory: files and bytes of every tracked product-source file outside the allow list.',
+             '# The total row is what the gate compares against, and this baseline may only go down: growth refuses,',
+             '# and a tree that shrank is recorded by running --write-inventory again. At zero the gate is in its',
+             '# "no product source" state and stays there.',
+             'dir\tfiles\tbytes']
+    for d in sorted(dirs):
+        lines.append('%s\t%d\t%d' % (d, dirs[d][0], dirs[d][1]))
+    lines.append('total\t%d\t%d' % (files, total))
+    INVENTORY.write_text('\n'.join(lines) + '\n')
+    return len(dirs)
+
+
 def full_tree_count(root, allow, allow_r4=None):
     """How many files in the whole tree this gate would refuse. One number, so the pre-push mode can never be quiet."""
     n = 0
@@ -310,6 +379,8 @@ def main(argv=None):
                     help='a directory whose files are judged as if they were about to be added')
     ap.add_argument('--changed', action='store_true',
                     help='pre-push mode: judge only the paths this push changes, and report the full-tree count as a note')
+    ap.add_argument('--write-inventory', action='store_true',
+                    help='rewrite the product-source inventory from this tree (the only writer)')
     ap.add_argument('--paths', nargs='*', default=None,
                     help='judge exactly these repository-relative paths and nothing else - the mode a landing helper '
                          'calls on the paths it is about to commit, so the check does not depend on a git hook')
@@ -318,6 +389,41 @@ def main(argv=None):
     allow = allow_list()
     allow_r4 = allow_r4_list()
     findings = 0
+
+    # The inventory: how much product source this tree still carries, against a baseline that may only go down.
+    inv_files, inv_bytes, inv_swift, inv_dirs, inv_unreadable = product_inventory(root, allow)
+    if a.write_inventory:
+        n = write_inventory(inv_swift, len(inv_files), inv_bytes, inv_dirs)
+        print('BRIDGE_NO_SOURCE_INVENTORY written %s files=%d swift=%d bytes=%d dirs=%d'
+              % (INVENTORY.name, len(inv_files), inv_swift, inv_bytes, n))
+        return 0
+    base_dirs, base_total = read_inventory()
+    if base_total is None:
+        print('BRIDGE_NO_SOURCE_INVENTORY not measured: %s is missing, so this run cannot say whether the tree grew; '
+              'write it once with --write-inventory' % INVENTORY.name)
+        return 2
+    growth = len(inv_files) - base_total[0]
+    grown = ['%s (%d -> %d)' % (d, base_dirs.get(d, (0, 0))[0], inv_dirs[d][0])
+             for d in sorted(inv_dirs) if inv_dirs[d][0] > base_dirs.get(d, (0, 0))[0]]
+    print('BRIDGE_NO_SOURCE_INVENTORY files=%d swift=%d bytes=%d dirs=%d unreadable=%d baseline_files=%d '
+          'baseline_bytes=%d growth=%+d'
+          % (len(inv_files), inv_swift, inv_bytes, len(inv_dirs), len(inv_unreadable),
+             base_total[0], base_total[1], growth))
+    if inv_unreadable:
+        print('  unreadable: %d tracked source path(s) whose bytes are not in this tree (first: %s)'
+              % (len(inv_unreadable), ', '.join(inv_unreadable[:3])))
+    for d in sorted(inv_dirs, key=lambda k: (-inv_dirs[k][0], k)):
+        print('  %-28s files=%-6d bytes=%d' % (d, inv_dirs[d][0], inv_dirs[d][1]))
+    if growth > 0:
+        findings += 1
+        print('NO_SOURCE_REFUSED inventory: PRODUCT_SOURCE_GREW %d file(s) over the baseline%s - this tree carries more '
+              'product source than it did, and the baseline may only go down'
+              % (growth, (': ' + '; '.join(grown[:5])) if grown else ''))
+    elif growth < 0:
+        print('inventory: the tree carries %d file(s) fewer than the baseline; the baseline may only go down, so record '
+              'the removal with --write-inventory' % -growth)
+    if not inv_files:
+        print('inventory: this tree carries no product source, so the gate is in its "no source" state')
     if a.incoming:
         inc = pathlib.Path(a.incoming)
         if not inc.is_dir():
