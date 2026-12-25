@@ -70,8 +70,29 @@ def allow_r4_list():
                 continue
             parts = line.split('\t')
             if len(parts) >= 2:
-                out[parts[0].strip()] = parts[1].strip()
+                out[parts[0].strip()] = {'reason': parts[1].strip(),
+                                         'rule': parts[2].strip() if len(parts) >= 3 else ''}
     return out
+
+
+# Which rule a row excuses, and on what basis. Every row in this list excuses rule 4, and it does so because
+# the file's own content carries the product component: a file inside the snapshots mirror is NOT excused here
+# by its path, because the path rule has its own list. The record exists because a count of rows cannot tell a
+# live exemption from a dead one - after the product-source deletion, a row whose file is gone or whose content
+# no longer carries a component has to fall out as a finding, and this is what lets the gate say which.
+EXCUSE_RULE = 'r4'
+EXCUSE_BASIS = 'content'
+
+
+def excuse_basis(root, rel):
+    """'' when the row excuses nothing now, otherwise the basis its rule-4 exemption rests on."""
+    path = pathlib.Path(root) / rel
+    if not path.is_file() or not is_record(rel):
+        return ''
+    try:
+        return EXCUSE_BASIS if record_paths(path.read_text(errors='replace')) else ''
+    except Exception:
+        return ''
 
 
 def allow_list():
@@ -156,9 +177,10 @@ def record_paths(text):
     return out
 
 
-def full_tree_count(root, allow):
+def full_tree_count(root, allow, allow_r4=None):
     """How many files in the whole tree this gate would refuse. One number, so the pre-push mode can never be quiet."""
     n = 0
+    allow_r4 = allow_r4 if allow_r4 is not None else allow_r4_list()
     for rel in tracked(root):
         low = rel.lower()
         if low.endswith(SOURCE_EXT) or (low.endswith('.py') and PRODUCT_PATH.search(rel)):
@@ -266,10 +288,33 @@ def main(argv=None):
         for tok in record_paths(text):
             findings += 1
             print('NO_SOURCE_REFUSED %s: PRODUCT_PATH_IN_RECORD: %s' % (rel, tok))
+    # The allow-list is a measurement, not a standing exemption: every row names the rule it excuses, and the
+    # gate re-measures that basis here. A row whose file is gone, or whose content no longer carries a product
+    # component, is a finding - that is how the list follows the tree instead of outliving it. In the pre-push
+    # mode only the rows on the paths this push touches are re-measured, so the mode stays cheap without letting
+    # a changed file keep an exemption nobody checked.
+    allow_rows = allow_r4.items() if not a.changed else [(rel, allow_r4[rel]) for rel in targets if rel in allow_r4]
+    for rel, row in sorted(allow_rows):
+        if not row['rule']:
+            findings += 1
+            print('NO_SOURCE_REFUSED %s: ALLOW_ROW_WITHOUT_RULE: the row does not say which rule it excuses' % rel)
+            continue
+        if row['rule'] != EXCUSE_RULE + ':' + EXCUSE_BASIS:
+            findings += 1
+            print('NO_SOURCE_REFUSED %s: ALLOW_ROW_RULE_UNKNOWN: %s' % (rel, row['rule']))
+            continue
+        if not a.incoming and not (base / rel).is_file():
+            findings += 1
+            print('NO_SOURCE_REFUSED %s: ALLOW_ROW_FILE_MISSING: the row excuses a file this tree does not have' % rel)
+            continue
+        if not a.incoming and not excuse_basis(base, rel):
+            findings += 1
+            print('NO_SOURCE_REFUSED %s: ALLOW_ROW_DEAD: the row records %s and the file no longer carries a product component'
+                  % (rel, row['rule']))
     if a.changed:
         # The pre-push mode never goes quiet about the tree: the full count rides along as one note, so a push that
         # passed still says how much product source the public tree carries.
-        print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d full_tree=%d' % (len(targets), findings, full_tree_count(root, allow)))
+        print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d full_tree=%d' % (len(targets), findings, full_tree_count(root, allow, allow_r4)))
         return 1 if findings else 0
     print('BRIDGE_NO_SOURCE files=%d findings=%d allow=%d' % (len(targets), findings, len(allow)))
     return 1 if findings else 0
