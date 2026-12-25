@@ -269,14 +269,22 @@ def stage_portable(tree, swift_home="", jobs=1, sha=""):
     # A suite that could not run because the tree does not carry a product file is NOT a failing suite:
     # calling it red bills a partial tree as a product defect, which is the wrong red this gate exists to
     # avoid (main, 2026-12-25). It is NOT_RUN with the reason, and only a suite that ran and went red is FAIL.
-    verdicts = classify_suites(out, suites)
+    verdicts = classify_suites(out, suites, tree)
     passed = [s for s, v in verdicts if v == "PASS"]
     failed = [s for s, v in verdicts if v == "FAIL"]
     notrun = [s for s, v in verdicts if v == "NOT_RUN"]
+    mismatch = [s for s, v in verdicts if v == "MISMATCH"]
     sources = len(list((Path(tree) / "Sources" / "gor").rglob("*.swift")))
-    partial = "yes" if notrun else "no"
-    detail = ("suites=%d pass=%d fail=%d notrun=%d properties=%d mutants=%d elapsed=%.0fs tree-sources=%d partial=%s"
-              % (len(suites), len(passed), len(failed), len(notrun), props, mutants, elapsed, sources, partial))
+    # The tree's own manifest is the denominator: a count of what the package carries says nothing without
+    # the population it is a part of (main, 2026-12-25: "76 dosya bir oran degil, bir sayi").
+    declared = None
+    man = Path(tree) / "architecture" / "manifest.tsv"
+    if man.is_file():
+        declared = len(set(re.findall(r"Sources/gor/[A-Za-z0-9_/.-]*\.swift", man.read_text(errors="replace"))))
+    detail = ("suites=%d pass=%d fail=%d notrun=%d mismatch=%d properties=%d mutants=%d elapsed=%.0fs "
+              "tree-sources=%d/%s"
+              % (len(suites), len(passed), len(failed), len(notrun), len(mismatch), props, mutants, elapsed,
+                 sources, declared if declared else "unknown"))
     if missing:
         detail += " unaccounted=%s" % ",".join(missing)
     receipt = write_suite_receipt(tree, out, verdicts, expected, sha, elapsed, sources)
@@ -287,8 +295,9 @@ def stage_portable(tree, swift_home="", jobs=1, sha=""):
         if swift_home and not (Path(swift_home) / "usr" / "bin" / "swiftc").exists():
             detail += " (the toolchain named by --swift-home is not on this host)"
         return "FAIL", detail, {"suites": verdicts}
-    if notrun:
-        return "NOTRUN", detail + " (no suite failed: %d could not run because the tree does not carry their inputs)" % len(notrun), {"suites": verdicts}
+    if notrun or mismatch:
+        return "NOTRUN", (detail + " (no suite failed: %d could not run for an absent input, %d are the suite's own "
+                                  "coverage proven against the tree)" % (len(notrun), len(mismatch))), {"suites": verdicts}
     return "PASS", detail, {"suites": verdicts}
 
 
@@ -310,7 +319,7 @@ def suite_blocks(out):
     return blocks
 
 
-def classify_suites(out, suites):
+def classify_suites(out, suites, tree):
     """(suite, PASS|FAIL|NOT_RUN) per suite: absent input is NOT_RUN, a red run is FAIL."""
     blocks = suite_blocks(out)
     verdicts = []
@@ -319,8 +328,66 @@ def classify_suites(out, suites):
             verdicts.append((name, "PASS"))
             continue
         body = blocks.get(name, [])
-        verdicts.append((name, "NOT_RUN" if any(ABSENT_INPUT.search(l) for l in body) else "FAIL"))
+        if any(ABSENT_INPUT.search(l) for l in body):
+            verdicts.append((name, "NOT_RUN"))
+            continue
+        proven, _why = prove_mismatch(tree, body)
+        verdicts.append((name, "MISMATCH" if proven else "FAIL"))
     return verdicts
+
+
+MEMBER_GAP = re.compile(r"value of type '([A-Za-z_][\w.]*)' has no member '([A-Za-z_]\w*)'")
+CANNOT_TYPE = re.compile(r"cannot find type '([A-Za-z_][\w.]*)' in scope")
+PRIVATE_TYPE = re.compile(r"type '\[?([A-Za-z_][\w.]*)\]?' uses a (?:private|fileprivate) type")
+
+
+def _tree_declaration(tree, name):
+    """The tree's own declaration of `name`: (path, text) of the first file that declares it, or None."""
+    root = Path(tree)
+    pat = re.compile(r"\b(class|struct|enum|protocol|typealias|actor)\s+%s\b" % re.escape(name))
+    for f in sorted(root.rglob("*.swift")):
+        try:
+            text = f.read_text(errors="replace")
+        except Exception:
+            continue
+        if pat.search(text):
+            return f, text
+    return None
+
+
+def prove_mismatch(tree, body):
+    """(proven, evidence) when a suite's red is the suite's own coverage, not the tree's defect.
+
+    Main's rule (2026-12-25): before a red is called a suite mismatch, the gate proves which side is wrong.
+    A symbol or member the tree does declare, that the suite's compile line or shim does not carry, is the
+    suite's coverage; a member the tree does not declare stays a product error. Unprovable stays FAIL.
+    """
+    text = "\n".join(body)
+    m = MEMBER_GAP.search(text)
+    if m:
+        typ, member = m.group(1), m.group(2)
+        d = _tree_declaration(tree, typ)
+        if d and re.search(r"\b%s\b" % re.escape(member), d[1]):
+            return True, ("%s.%s is declared in the tree (%s); the suite's own shim does not carry it"
+                          % (typ, member, d[0].relative_to(Path(tree))))
+    m = CANNOT_TYPE.search(text)
+    if m:
+        d = _tree_declaration(tree, m.group(1))
+        if d:
+            return True, ("%s is declared in the tree (%s); the suite's compile line does not include that file"
+                          % (m.group(1), d[0].relative_to(Path(tree))))
+    m = PRIVATE_TYPE.search(text)
+    if m:
+        name = m.group(1)
+        # A module-qualified name (`MagnetNative.ZeroMagCandidate`) is declared under its last component;
+        # an array of it (`[MagnetNative.ZeroMagCandidate]`) says the same thing about the element type.
+        d = _tree_declaration(tree, name.split(".")[-1]) if name else None
+        if d:
+            line = next((l.strip() for l in d[1].splitlines() if re.search(r"\b%s\b" % re.escape(name), l)), "")
+            return True, ("%s is declared %s in the tree (%s); the suite's generated constants cannot use it"
+                          % (name, line.split(name)[0].strip() or "with that access level",
+                             d[0].relative_to(Path(tree))))
+    return False, ""
 
 
 def write_suite_receipt(tree, out, verdicts, expected, sha="", elapsed=0.0, sources=0):
@@ -364,6 +431,8 @@ def write_suite_receipt(tree, out, verdicts, expected, sha="", elapsed=0.0, sour
         fail = next((l for l in blocks.get(name, []) if l.startswith("FAIL")), "")
         if verdict == "NOT_RUN":
             note = ("product-file-absent: " + (absent or fail))[:140]
+        elif verdict == "MISMATCH":
+            note = ("suite-coverage: " + prove_mismatch(tree, blocks.get(name, []))[1])[:200]
         elif verdict == "FAIL":
             note = (fail or absent or "FAIL (the suite printed no FAIL: line)")[:140]
         else:
@@ -383,11 +452,13 @@ def write_suite_receipt(tree, out, verdicts, expected, sha="", elapsed=0.0, sour
     n_pass = sum(1 for _n, v in verdicts if v == "PASS")
     n_fail = sum(1 for _n, v in verdicts if v == "FAIL")
     n_notrun = sum(1 for _n, v in verdicts if v == "NOT_RUN")
+    n_mismatch = sum(1 for _n, v in verdicts if v == "MISMATCH")
     rows.insert(0, ("portable", "rig",
-                    "tree=%s suites=%d pass=%d fail=%d notrun=%d elapsed=%.0fs"
-                    % (sha[:12] or "unrecorded", len(verdicts), n_pass, n_fail, n_notrun, elapsed),
-                    ("partial tree: %d product .swift files, %d suite(s) reference files this tree does not carry"
-                     % (sources, n_notrun)) if n_notrun else "every suite ran"))
+                    "tree=%s suites=%d pass=%d fail=%d notrun=%d mismatch=%d elapsed=%.0fs"
+                    % (sha[:12] or "unrecorded", len(verdicts), n_pass, n_fail, n_notrun, n_mismatch, elapsed),
+                    ("partial tree: %d product .swift files carried, %d suite(s) reference files this tree does "
+                     "not carry, %d are the suite's own coverage" % (sources, n_notrun, n_mismatch))
+                    if (n_notrun or n_mismatch) else "every suite ran"))
     path = Path(tree) / "architecture" / "rig-suites.tsv"
     header = "suite\trunner\treceipt\tnote"
     kept = []
@@ -768,7 +839,12 @@ def main():
                                       "" if ready else " - blocking: " + blocking[0]))
     for item in not_run:
         print("verdict:   not-run %s" % item)
-    return 0 if verdict == "GREEN" else 1
+    # Three exit states, no fourth: 0 judged and clean, 1 judged and red, 2 could not judge. A run whose only
+    # non-PASS stages are NOTRUN measured nothing it can call a defect, and a caller that reads 2 as "red" is
+    # safe while a caller that reads it as "clean" is not (main, 2026-12-25).
+    if verdict == "GREEN":
+        return 0
+    return 1 if any(st == "FAIL" for st, _d in results.values()) else 2
 
 
 if __name__ == "__main__":

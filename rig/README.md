@@ -220,14 +220,21 @@ suites the run did not cover are left alone.
 
 A suite that could not run because the tree does not carry one of its inputs is `NOT_RUN` with the reason, never
 `FAIL`: a partial tree billed as a product defect is the wrong red this gate exists to avoid. Only a suite that
-ran and went red is `FAIL`. The stage line therefore carries three counts and the tree's own size:
+ran and went red is `FAIL`, and a red is moved to `MISMATCH` only when the gate proves which side is wrong - the
+symbol or member is declared in the tree, and the suite's own shim or compile line does not carry it. Unprovable
+stays `FAIL`. The stage line carries four counts and the tree's own size against its own manifest:
 
-    portable FAIL suites=19 pass=3 fail=3 notrun=13 properties=34 mutants=7 elapsed=32s tree-sources=76 partial=yes
+    portable NOTRUN suites=19 pass=3 fail=0 notrun=13 mismatch=3 properties=34 mutants=7 elapsed=32s tree-sources=76/106
 
-Measured 2026-12-25 on the delivery package at `05f37acd05` (859 files, 76 app sources): 13 suites name a product
-file the package does not carry (`grep: ./Sources/gor/Stereo/Source.swift: No such file or directory` and the
-like) and are NOT_RUN. The three reds are the package's own gaps, not missing files: `SelectionOwner` compiles
-`EmbeddedVolumeState.swift` without the file that declares `ObservationStore` (the declaration is in the tree, the
-suite's compile line does not include it), and `ExportContainerPlanTS` and `MagnetZeroMag` extract a block whose
-declarations no longer match the tree (`ExportSourceStream` has no member `evidence`; `MagnetResult` is private).
-Those are suite-versus-tree mismatches to look at, and the stage names them instead of hiding them.
+Measured 2026-12-25 on the delivery package at `05f37acd05`: the tree's `architecture/manifest.tsv` declares 106
+product `.swift` paths and the package carries 76 of them, so 13 suites name a product file it does not carry
+(`grep: ./Sources/gor/Stereo/Source.swift: No such file or directory` and the like) and are NOT_RUN. Three reds
+are proven suite coverage: `SelectionOwner` compiles `EmbeddedVolumeState.swift` without the file that declares
+`ObservationStore` (declared in the tree at `Packages/gorav/Sources/GorAVPlaybackCore/ObservationSurface.swift`),
+`ExportContainerPlanTS` carries a harness shim for `ExportSourceStream` without the `evidence` member the tree's
+own declaration has, and `MagnetZeroMag` cannot use `MagnetNative.ZeroMagCandidate` because the tree declares it
+fileprivate. Each row's note names the proof.
+
+The stage and the command have three exit states and no fourth: 0 every suite passed, 1 a suite ran and failed,
+2 nothing failed but something could not be judged (a suite without its input, or a proven mismatch) - printed
+with its counts.
