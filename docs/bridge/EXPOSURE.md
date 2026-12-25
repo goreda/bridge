@@ -3,6 +3,10 @@
 Measured 2026-12-25 at main `03ce1791`. Every access proof below is anonymous: no token, no credential, plain
 HTTPS to github.com and api.github.com. The commands are written and none was run.
 
+Access details - the branch name, the commit and blob identifiers, and the retained packet copy's own path - are
+held in the private evidence record outside this repository. What stays here is the finding, its numbers and its
+history; what is withheld is the route to it.
+
 ## The line this document exists for
 
 The no-source gate's 21 findings on this tree are every one of them a stale line in its own allow list - a digest
@@ -21,10 +25,10 @@ here rather than in a footnote.
 
 - 34 remote branches. 32 have a tip tree that carries a product directory component (the four the no-source
   rule names, not repeated here because naming them in this record is itself a finding under that rule).
-- Anonymous proof: `origin/lane/gorav/finding-recut-20261222` (`09ae046d`, not an ancestor of main). The commit
-  API answers 200. Its tree lists 47,219 entries, 26,407 of them with a product directory component. One blob was
-  fetched anonymously: HTTP 200, 8,561 bytes. That is a public blob in a public repository - the proof is that a
-  stranger needs no credential, not that private bytes left custody.
+- Anonymous proof: a product-bearing branch that is not an ancestor of main, named with its commit id in the private
+  record. The commit API answers 200. Its tree lists 47,219 entries, 26,407 of them with a product directory
+  component. One blob was fetched anonymously: HTTP 200, 8,561 bytes. That is a public blob in a public repository -
+  the proof is that a stranger needs no credential, not that private bytes left custody.
 - What deleting gains: a branch is a checkout route. Without the branch a reader needs a sha, and the object must
   still be served - which it is, for now: a commit reachable from no ref answered 200 tonight. Deleting closes the
   easy route and leaves the hard one until the objects expire.
@@ -35,11 +39,12 @@ here rather than in a footnote.
 
 ## 2. Public commit history
 
-- A product source file entered at `b0397560` under a packet path and left the tree at `15d1ae99`. The bytes did
-  not leave with it: the same blob (`bfc80e10`, 2,324 bytes) is in the tip tree today under a December-12 packet
-  path, and the anonymous contents API answers 200 with 4,395 bytes.
-- So the removal at `15d1ae99` took out one path, not the file. A second path still serves it, and the first path
-  still serves it by sha.
+- A product source file entered at one commit under a packet path and left the tree at a later one. The bytes did
+  not leave with it: the same blob, 2,324 bytes, sits in the tip tree today under a December-12 packet path - the
+  retained copy the private record names, with its path - and the anonymous contents API answers 200 with 4,395
+  bytes. Both commit ids and the blob id are in the private record.
+- So the later removal took out one path, not the file. A second path still serves it, and the first path still
+  serves it by sha.
 - What deleting gains: a patch can remove the second path. The first is history; nothing in the tree removes it.
 - Command, not run: `git rm` the path, commit, push. 1 file, 1 path.
 
@@ -49,7 +54,8 @@ here rather than in a footnote.
   the files as they sit (a second or third copy of the same bytes counted again), 18,442,418 bytes of distinct
   content. By top directory: `returns` 1,024, `packets` 943 across 343 packet directories, `snapshots` 299,
   `rig` 113, `inputs` 108, `tools` 26, `docs` 20, `199ef` 20, `artifacts` 16, `receipts` 14, `native` 14.
-- The counts moved since the measurement at `06f2d57b`: 2,638 files then, 2,599 now, and the 39 that left were
+- The counts moved since an earlier measurement of the same tree (that commit's id is in the private record):
+  2,638 files then, 2,599 now, and the 39 that left were
   all under the packet directories. The numbers below are measured at this tip, not carried over.
 - Split by what the path says it is, which is a proxy and is labelled as one: product source 2,263 files
   (1,180 distinct blobs, 15,811,259 bytes of distinct content); the bridge's own tooling under `rig/`, `tools/`
@@ -88,7 +94,8 @@ let the next one in.
 ### The one surface that has been closed
 
 The lab named 28 rows of the dispatch record as carrying a private delivery's identity: an archive name, its size
-and its digest. Measured at `1c6ba8f3`, 28 of 28 rows carried all three. Measured at `aad4209c`, after the fix: 0
+and its digest. Measured at one commit before the fix, 28 of 28 rows carried all three. Measured at one after it
+(both commit ids in the private record): 0
 rows carry the archive's digest, 0 carry its name, 0 carry its size - and 28 of 28 still carry the public
 `PACKET_MANIFEST` digest they are supposed to carry. That last number is the one that says the fix did not
 over-delete: a fix measured only by what it removed would have scored deleting the packet's own digest as a
