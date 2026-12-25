@@ -6,7 +6,9 @@
 # Run from inside the repository the patch belongs to. The step that matters is step 3: the
 # numbers in the commit are the diff's own numbers, never the patch header's.
 #
-#   1. git apply --check, then git apply
+#   1. git apply --check, then git apply. A patch that DELETES a file is verified by the file being gone
+#      (added 2026-12-25: a deletion patch was read as an existing file whose post-image was missing, so the
+#      helper refused every deletion - which would have refused 2537 item 3's removal of 15,291 files)
 #   2. git add -A - new files included. This is the step that was missed three times tonight
 #      (rig/verdict, DECLARED-GAPS.txt, provider_required.c): the message described a file that
 #      `git commit -a` could not see, so the commit shipped a claim and not the file.
@@ -32,9 +34,10 @@ git apply "$PATCH" || { echo "land-patch: git apply failed"; exit 2; }
 targets="$(awk '
   /^diff --git / { path = $4; sub(/^b\//, "", path) }
   /^new file mode/ { newfile = 1 }
+  /^deleted file mode/ { deleted = 1 }
   /^index [0-9a-f]+\.\./ {
     split($2, a, "\\.\\."); post = a[2]
-    print path "\t" post "\t" (newfile ? "new" : "existing"); newfile = 0
+    print path "\t" post "\t" (newfile ? "new" : (deleted ? "deleted" : "existing")); newfile = 0; deleted = 0
   }' "$PATCH")"
 if [ -z "$targets" ]; then
   echo "land-patch: the patch carries no index lines, so the post-image cannot be verified. Refusing."
@@ -42,6 +45,14 @@ if [ -z "$targets" ]; then
 fi
 while IFS="$(printf '\t')" read -r path post kind; do
   [ -n "$path" ] || continue
+  if [ "$kind" = "deleted" ]; then
+    if [ -f "$path" ]; then
+      echo "PATCH-NOT-DELETED $path - the patch deletes it and the file is still there"
+      echo "land-patch: refusing. Nothing is committed."
+      exit 3
+    fi
+    continue
+  fi
   if [ "$kind" = "existing" ] && [ ! -f "$path" ]; then
     echo "PATCH-PATH-MISSING $path - the patch names it relative to the directory it is applied from, and it is not there"
     echo "land-patch: refusing rather than applying a patch whose paths do not resolve from here."
