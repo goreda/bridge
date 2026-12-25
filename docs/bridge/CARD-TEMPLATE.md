@@ -100,9 +100,9 @@ new file: <no | yes - and then the neighbour whose naming and internal structure
 A card that names no file is not a card yet. A card that opens a new file without naming its neighbour is returned. A card
 whose change is a patch-shaped Swift file is returned rather than cut.
 
-The lines come from the package's structure rule, `CODE-STRUCTURE.md` at goreda/gorav's root (4,761 B, 93 lines, sha256
-`e9e48d0dadafcf78ad1b725a47b75842e946a88a639f8487356801c9503b78c6`): one station per candidate, and a station is one module
-module directory that the package's source layout names a target. They were written because nothing in the delivered batch carried them: over the 54
+The lines come from the gorav package's own structure document, `CODE-STRUCTURE.md`, which the desk read at the
+package root and measured: one station per candidate, and a station is the module directory that the package's
+source layout names a target. They were written because nothing in the delivered batch carried them: over the 54
 delivered card texts measured at 2026-12-25 21:40 +03, `station` appears 0 times and
 `neighbour`/`komsu` 0 times, and none of the 6 cards open at that moment carried any of the three lines.
 
