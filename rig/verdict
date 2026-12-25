@@ -142,6 +142,48 @@ def make_manifest(tree: Path, sha: str, out: Path):
     return files
 
 
+def measure_ffmpeg(path):
+    """The staged ffmpeg tree the typecheck measured against, from its own MANIFEST: version and tree sha256.
+
+    A C shim is only as good as the headers it compiled against, and a line that says `ffmpeg=yes` says nothing
+    about which ffmpeg. The stager writes version and tree hash into MANIFEST.txt; this reads them, and says
+    `unrecorded` when there is no tree - never a version it did not read (main, 2026-12-25).
+    """
+    if not path:
+        return "ffmpeg=unrecorded (no --ffmpeg: the C shim was measured against no staged tree)"
+    man = Path(path) / "MANIFEST.txt"
+    if not man.is_file():
+        return "ffmpeg=%s (no MANIFEST.txt: the tree does not say which ffmpeg it is)" % path
+    ver = re.search(r"^version:\s*(.+)$", man.read_text(errors="replace"), re.M)
+    sha = re.search(r"^tree sha256[^:]*:\s*([0-9a-f]+)$", man.read_text(errors="replace"), re.M)
+    return "ffmpeg=%s tree-sha256=%s path=%s" % (
+        (ver.group(1).strip() if ver else "unknown-version"), (sha.group(1)[:12] if sha else "unknown"),
+        path)
+
+
+def measure_test_dirs(tree):
+    """One line per test directory: how many files the tree's manifest declares, how many this package carries.
+
+    A gate that says "the product sources are measured" says nothing about the tests. Measured 2026-12-25: the
+    delivery package carried 0 of the 122 files the tree declares under Tests/gorTests, and the verdict could not
+    say so. Not a red - a tree that does not carry a target cannot fail it - but a reader has to see the scope.
+    """
+    man = Path(tree) / "architecture" / "manifest.tsv"
+    declared = {}
+    if man.is_file():
+        for line in man.read_text(errors="replace").splitlines():
+            path = line.split("\t")[0]
+            for d in ("Tests/gorTests/", "Tests/portable/"):
+                if path.startswith(d):
+                    declared[d] = declared.get(d, 0) + 1
+    out = []
+    for d in ("Tests/gorTests/", "Tests/portable/"):
+        carried = sum(1 for f in (Path(tree) / d).rglob("*") if f.is_file()) if (Path(tree) / d).is_dir() else 0
+        out.append("tests %s declared=%d carried=%d%s" % (d.rstrip("/").split("/")[-1], declared.get(d, 0), carried,
+                                                          " (not carried)" if carried == 0 and declared.get(d) else ""))
+    return out
+
+
 def measure_tree_source(paths, tree):
     """Where this tree came from, in one line: package names, their sha256, and what they hold.
 
@@ -1030,6 +1072,7 @@ def main():
         "host %s %s swift=%s" % (socket.gethostname(), platform.machine(), swift_version(a.swift_home)),
         "when %s" % time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "files-manifest %d" % len(files),
+    ] + measure_test_dirs(tree) + [measure_ffmpeg(a.ffmpeg)] + [
     ]
     for s in stages:
         st, det = results.get(s, ("NOTRUN", "stage not run"))

@@ -295,3 +295,28 @@ host cannot materialise is recorded as a claim and says so, rather than implying
 
 Without `--source-root` the line reads `source=unrecorded`, because a measurement that does not say where its input
 came from is not a measurement.
+
+## The ffmpeg headers are a recipe, not a favour
+
+The C shim (`CFFmpeg`) compiles only against an ffmpeg include tree, and a tree someone staged by hand measures
+that tree, not the product's pin. The recipe reads the pin from the tree it is measuring:
+
+    sh rig/swift-check/ffmpeg-include.sh --pin <gor tree> <out-dir>     # download, verify sha256, configure, stage
+    sh rig/swift-check/ffmpeg-include.sh <ffmpeg-source-or-dev-dir> <out-dir>   # stage a tree the caller has
+
+The first form takes the tarball URL and its sha256 from `Packages/gorav-provider/ffmpeg-provider-source-lock*.json`
+and refuses when the download's hash disagrees. It configures with `--disable-x86asm` (nasm is not on a bare host and
+configure refuses without it) and generates `libavutil/avconfig.h`, which configure alone does not write and without
+which the shim cannot compile. Nothing is hardcoded: no URL, no version, no path.
+
+Measured 2026-12-25 on a host with no libavformat headers: the pin named ffmpeg 7.1, the download's sha256 matched
+the lock (`40973d44...`), and staging produced 4612 files. The module pass went from `modules=9/17` to `14/17` with
+`ffmpeg=yes`, and the three that still fail are stub gaps (`CoreAudioOutputWatch`, `MTLPixelFormat.bgra8Unorm_srgb`,
+`NSApplication.TerminateReply`), not ffmpeg.
+
+The verdict carries one line about it, read from the staged tree's own MANIFEST:
+
+    ffmpeg=ffmpeg 7.1 (libavutil major 59, read from libavutil/version.h) tree-sha256=e45678838544 path=/tmp/ffinc2
+
+Without `--ffmpeg` the line says `ffmpeg=unrecorded`, because `ffmpeg=yes` without a version is a claim nobody can
+check.
