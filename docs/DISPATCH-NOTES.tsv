@@ -1,5 +1,5 @@
 # The dispatch status column is a fourteen-word vocabulary; the sentence that used to sit in it lives here.
-# Taken from commit, the last commit before commit replaced those cells with one word each.
+# Taken from a55f80f60, the last commit before 770218e0b replaced those cells with one word each.
 # Join on card. A row here is the reason a status word was chosen, not a second status.
 # card	status_note
 199bx-standing-queues	not-a-card-directory (bundle-dir): not-a-card

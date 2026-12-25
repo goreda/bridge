@@ -130,6 +130,11 @@ def main():
         for ln_no, ln in enumerate(notes.read_text(encoding='utf-8').split('\n'), start=1):
             if not ln.strip() or ln.startswith('#'):
                 continue
+            # The first three lines are the header, and the header is where the notes say which commit they were read
+            # from. That is the one place in this file where a commit id is the point of the line, so the exemption is
+            # narrow and named: three lines, not the file.
+            if ln_no <= 3:
+                continue
             for cell in ln.split('\t'):
                 if re.search(r'(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{8,}(?![0-9a-f])', cell):
                     findings.append('%s:%d CELL_HEX notes cell carries %r' % (notes.name, ln_no, cell[:60]))
