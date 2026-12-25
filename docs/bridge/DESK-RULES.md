@@ -286,6 +286,11 @@ format rather than as a disclosure decision, and on 2026-12-26 a returns row car
 for that reason. It was replaced with a paraphrase the same day. The record keeps the facts, the day and the
 receipt; it does not keep the sentence.
 
+The first version of this rule was too coarse, and 1ns caught it the same night: a paraphrase may carry the
+desk's own dates and the card's facts, and it may not carry when a private exchange happened, who answered whom,
+or that we asked a question privately. Timing is provenance too. A row that needs a date to place it takes the
+desk's own date for the row, never the exchange's.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
