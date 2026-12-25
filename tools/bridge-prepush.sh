@@ -110,6 +110,10 @@ BRIDGE_PRIVACY_VALUES="$values" run_gate python3 tools/check-bridge-privacy.py |
 # proof first, so a gate that stopped being able to go red is caught here rather than trusted.
 run_gate python3 tools/test-check-rule-examples.py >/dev/null || { echo "PREPUSH_REFUSED the rule-example gate's own proof fails"; exit 1; }
 run_gate python3 tools/check-rule-examples.py || { echo "PREPUSH_REFUSED check-rule-examples.py found a rule illustrated with a real coordinate; a hit is a stop"; exit 1; }
+# 2026-12-26 (main): a verdict provenance cell is a citation that resolves or a named measurement, never prose
+# about the disposition. The round-time gate can only resolve a cell that points at something, so a cell
+# rewritten at 00:50 was not read until the next round; this runs on the rows this push changes.
+run_gate python3 tools/check-verdict-source.py --changed || { echo "PREPUSH_REFUSED check-verdict-source.py found a returned row whose provenance is not a citation or a named measurement; a reader cannot resolve prose"; exit 1; }
 # The rig's decision functions (red_class, delivery_disposition) decide every verdict, and their tests run on Linux
 # with no toolchain - but until 2026-12-25 nothing invoked them, so a broken rule and a passing rule had the same
 # output: nothing. A runnable thing nobody runs is indistinguishable from a passing one (main, 2026-12-25). Wired
