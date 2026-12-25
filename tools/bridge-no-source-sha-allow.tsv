@@ -3,24 +3,3 @@
 # docs/DISPATCH.tsv when the rule was written (measured 2026-12-25 05:27): each is a digest the row recorded
 # as its own evidence, before revision 38 said a file digest belongs to the private assignment. The list is
 # exact per cell: a different sha in the same file, or the same sha in another file, is still a finding.
-docs/DISPATCH.tsv	079a6a21a25a66ba497dbf4ae8daeb79892022720aa269c98232a2074fad7f71	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	e3b1c71c30608d48f85f2e088dd835d03e2515e92d7aedfda9c8b080dead0ebb	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	50db3b8371b22d01747842691281597045d32212b66b6fc345d9dddbd47d39d1	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	94286c80c2bb49eb748c9a63c5595d5b008c3bd0c82fd2c2ef41e6c162c0c058	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	a02e7262adb48c93898b20abb0c5066735182059e9bfe963f03e62d09fc9f8fb	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	f6d63b8722dcd9348e2059f284e40ba263279def821b588d28de28392698b424	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	7ebf27c2a5784cdccebc8e1f661b6d4d5cb6fc3ab2cae5c0c164e3852315d657	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	859d4a7970b088a12696b9ab8396fc947200c01526512b288221035ac3ef3e81	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	f90ddacd138fcf03c47076275ce58706529c4a6fb6787bdf00fd4165e8eaa8ec	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	4284c78c4b8d8bd1c6c7a96b0d8357d090386fc4dac0d66716e5c6223d9d569b	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	e308f4bae7151bd7ff1120e83035a215385abdae071e9ef0e22db6ab5926f873	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	45576037e027d8cbd8f066841a4af9d943f210f5c23b126f368e13ae5575a54d	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	edb5472be95c	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	fed3424fb88d1c997818672a61dfab7e0407402d39206ef74429ca365a219e1d	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	f1ae9df84f8ac948ce18ff90a2286cf9d944a94f22f0f226e4e3cbb507dcac37	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	d4c14c768f7607dc6329f3adc53ed5148e0de62084af8f98cbadcebfbbb658e1	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	d662c146a4164158105ea2f741c6628681685770a07384e62dbc891fe441b896	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	05b6dd7bcd07b322740c86c78c6bb4d88c197f3bae4fc9baa24dec773816c0f0	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	4a4299d2f2d173456d6bb60b50871973e6e5d58b2cb65b19d6ad8d917302dfb4	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	bae8549e3ce08eff36feaad65cc32f7ca0b48baffff4869043285c55fcda4262	legacy: a manifest digest the row recorded as its own evidence before revision 38
-docs/DISPATCH.tsv	9584509456b04af16d79251358fb051b1371350e699ea39b6700d7403b10a5f2	legacy: a manifest digest the row recorded as its own evidence before revision 38
