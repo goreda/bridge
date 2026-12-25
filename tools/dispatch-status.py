@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""One predicate for a dispatch row's binding, written once so two seats cannot measure it differently.
+
+Four classes, and every row lands in exactly one of the first four or in `other`:
+
+  bound              a packet path is named, the path resolves at HEAD, and the row's pin resolves that path.
+  unbound-pin        a packet path is named and resolves at HEAD, but the pin does not resolve that path
+                     (an empty pin is unbound-pin too: a row with no pin cannot bind its cut).
+  unbound-path       a packet path is named and does not resolve at HEAD, or no packet path is named at all,
+                     and the row is not in a terminal state.
+  placed-unaccepted  the status cell is empty - rule 23's "placed and not accepted".
+  other              a terminal row (returned / closed / landed / superseded / retired / not-a-card-directory /
+                     withdrawn / invalid-packet / unresolved-historical) or a row this run could not classify.
+
+The definitions are here and in `docs/bridge/DISPATCH-STATUS.md`; the two are the same text on purpose. A count that
+depends on which seat ran it is not a count.
+
+Usage: tools/dispatch-status.py [--dispatch PATH] [--json] [--rows CLASS]
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+
+TERMINAL = ('returned', 'closed', 'landed', 'superseded', 'retired', 'not-a-card-directory', 'withdrawn',
+            'invalid-packet', 'unresolved-historical')
+PACKET = re.compile(r'packets/[A-Za-z0-9._/-]+')
+SHA = re.compile(r'^[0-9a-f]{7,40}$')
+
+
+def cells(line):
+    return line.rstrip('\n').split('\t')
+
+
+def get(r, i):
+    return r[i] if i < len(r) else ''
+
+
+def packet(r):
+    for c in r:
+        m = PACKET.search(c)
+        if m:
+            return m.group(0).rstrip('.,`/')
+    return None
+
+
+def exists(rev, path):
+    return subprocess.run(['git', 'cat-file', '-e', f'{rev}:{path}'],
+                          capture_output=True).returncode == 0
+
+
+def classify(r):
+    status = get(r, 5).strip()
+    if not status:
+        return 'placed-unaccepted'
+    if status.lower().startswith(TERMINAL):
+        return 'other'
+    path = packet(r)
+    pin = get(r, 3).strip()
+    if not path or not exists('HEAD', path):
+        return 'unbound-path'
+    if not SHA.match(pin) or not exists(pin, path):
+        return 'unbound-pin'
+    return 'bound'
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dispatch', default='docs/DISPATCH.tsv')
+    ap.add_argument('--json', action='store_true')
+    ap.add_argument('--rows', default=None, help='print the rows of one class')
+    a = ap.parse_args()
+    if not os.path.exists(a.dispatch):
+        print('DISPATCH_STATUS_NOT_RUN no table at ' + a.dispatch)
+        return 2
+    rows = [cells(l) for l in open(a.dispatch, encoding='utf-8')][1:]
+    counts = {'bound': 0, 'unbound-pin': 0, 'unbound-path': 0, 'placed-unaccepted': 0, 'other': 0}
+    detail = {k: [] for k in counts}
+    for r in rows:
+        c = classify(r)
+        counts[c] += 1
+        detail[c].append((get(r, 0), get(r, 3).strip()[:9], packet(r) or '-', get(r, 5).strip()[:60]))
+    if a.rows:
+        for d in detail.get(a.rows, []):
+            print('\t'.join(d))
+    print('DISPATCH_STATUS rows=%d bound=%d unbound-pin=%d unbound-path=%d placed-unaccepted=%d other=%d'
+          % (len(rows), counts['bound'], counts['unbound-pin'], counts['unbound-path'],
+             counts['placed-unaccepted'], counts['other']))
+    if a.json:
+        print(json.dumps({'rows': len(rows), **counts}))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
