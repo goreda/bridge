@@ -1291,6 +1291,14 @@ def main():
     lines += [
         measure_tree_source(a.source_root, tree),
         "verdict %s" % verdict,
+        # Two words that read like a contradiction until one line says what each measures: a RED that is only
+        # NOTRUN stages means nothing measured a defect, and a READY means no measured stage found one. Printed
+        # together, unqualified, they invite the reader to take whichever one suits them (main, 2026-12-25).
+        "verdict-note %s" % (
+            "RED = at least one stage is not PASS (a NOTRUN stage counts against green, never for it); "
+            "delivery READY = no measured stage found a real product defect. Read them together with the "
+            "not-run lines: a RED whose only non-PASS stages are NOTRUN measured no defect, and a READY on a "
+            "tree with NOTRUN stages is a statement about what was measured, not about the whole tree."),
         "provenance %s" % (provenance or "not measured"),
         "boundary %s" % BOUNDARY,
     ]
