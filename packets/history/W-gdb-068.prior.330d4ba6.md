@@ -223,84 +223,8 @@ public struct FitWindowSpring: Equatable, Sendable {
 
 ```
 
-```swift id=fx_fit_spring_tests
-// Sources/fit-spring-tests/main.swift  (exit 0 = all pass)
-// M2-picture/window lane (arch-196z item 3): P28 spring sizing port harness
-// against GorAVPlaybackCore/FitSpring.swift. Expectations were fixed by an
-// independent Python port of the same integrator before authoring.
-import GorAVPlaybackCore
-#if canImport(Glibc)
-import Glibc
-#else
-import Darwin
-#endif
-
-var failures = 0
-func check(_ n: String, _ ok: Bool) { print(ok ? "PASS \(n)" : "FAIL \(n)"); if !ok { failures += 1 } }
-
-// W1/W2: from rest, the spring converges and never overshoots.
-var s = FitSpring(pos: 0, tgt: 100, omega: 16)
-var overshoot = false
-var steps = 0
-while steps < 600 {
-    s.step(dt: 1.0/60.0); steps += 1
-    if s.pos > 100 + 1e-12 { overshoot = true }
-    if abs(s.distance) < 0.5 && abs(s.vel) < 6 { break }
-}
-check("W1 settles from rest within 600 frames", steps < 600)
-check("W1 settle frame count matches the reference (29)", steps == 29)
-check("W2 never overshoots from rest", !overshoot)
-
-// W3: retarget to a NEARER target keeps position, caps toward-speed.
-var r = FitSpring(pos: 0, tgt: 1000, omega: 16)
-for _ in 0..<10 { r.step(dt: 1.0/60.0) }
-let prePos = r.pos, preVel = r.vel
-r.retarget(to: 100)
-let d3 = r.pos - 100
-check("W3 retarget keeps position and caps toward-speed at omega*distance",
-      r.pos == prePos && r.vel == preVel && abs(r.vel) <= 16 * abs(d3) + 1e-9)
-var crossed = false
-for _ in 0..<600 { r.step(dt: 1.0/60.0); if r.pos < 100 - 1e-9 { crossed = true } }
-check("W3 capped spring never crosses the nearer target", !crossed)
-
-// W4: reversal flows through, never crossing the new target.
-var v = FitSpring(pos: 0, tgt: 1000, omega: 16)
-for _ in 0..<10 { v.step(dt: 1.0/60.0) }
-v.retarget(to: -500)
-var crossedBelow = false
-var vsteps = 0
-while vsteps < 600 {
-    v.step(dt: 1.0/60.0); vsteps += 1
-    if v.pos < -500 - 1e-9 { crossedBelow = true }
-    if abs(v.distance) < 0.5 && abs(v.vel) < 6 { break }
-}
-check("W4 reversal settles without crossing the new target", vsteps < 600 && !crossedBelow)
-
-// W5: dt is clamped to 0.05 s.
-var a5 = FitSpring(pos: 0, tgt: 100, omega: 16)
-var b5 = FitSpring(pos: 0, tgt: 100, omega: 16)
-a5.step(dt: 1.0); b5.step(dt: 0.05)
-check("W5 dt clamp is exact", a5.pos == b5.pos && a5.vel == b5.vel)
-
-// W6: settled window spring displays the exact target; in flight it rounds
-// floor(pos + 0.5) with a minimum of 1 on the size.
-var win = FitWindowSpring(from: (x: 10, y: 20, w: 640, h: 360), to: (x: 100, y: 50, w: 1280, h: 720))
-let first = win.displayed
-check("W6 first display is the start geometry", first.w == 640 && first.h == 360)
-var guard_ = 0
-while !win.settled && guard_ < 600 { win.step(dt: 1.0/60.0); guard_ += 1 }
-let last = win.displayed
-check("W6 settled display is the exact target", win.settled && last.x == 100 && last.y == 50 && last.w == 1280 && last.h == 720)
-
-// W7: window settle rule uses the 0.5 px / 6 px/s thresholds.
-var t7 = FitSpring(pos: 0, tgt: 0.4, omega: 16)
-t7.step(dt: 1.0/60.0)
-check("W7 settle thresholds are componentwise", abs(t7.distance) < 0.5 && abs(t7.vel) < 6)
-
-print(failures == 0 ? "fit-spring-tests: all pass" : "fit-spring-tests: \(failures) FAIL")
-exit(failures == 0 ? 0 : 1)
-
-```
+[product code block removed here - block 2537 item 3, 2026-12-25: this code is product source and travels
+as a SOURCE PACKET <project>@<sha12> over i2i, not on this page (2536 item 4)]
 
 ```swift id=merged_package
 // swift-tools-version: 5.9
