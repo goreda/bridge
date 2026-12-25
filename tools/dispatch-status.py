@@ -12,11 +12,17 @@ Four classes, and every row lands in exactly one of the first four or in `other`
                      the card's row in `QUEUE-1NS.md` (or its own status cell) says `returned-not-verified`: the lab
                      returned a read-only verdict and the executable acceptance was never run. A return that was not
                      verified is not a return, and it is not "never sent" either.
-  cut-unrecorded     the status says `unrecorded` (an empty cell reads the same, for rows that predate the word),
-                     a packet directory exists on disk for this card id, and no returns/<card> directory exists:
-                     the card was cut and nothing records a send or a return.
-  placed-unaccepted  the status says `unrecorded` and no packet directory exists for this card id - rule 23's
-                     "placed and not accepted".
+  cut-unrecorded     the status says `unrecorded` (an empty cell reads the same, for rows that predate the word)
+                     and the row names no cut commit: nothing records where the card was cut.
+  placed-unaccepted  the status says `unrecorded` and the row names a cut commit (packet_commit) that nothing
+                     accepted - rule 23's "placed and not accepted".
+
+                     Both classes used to be decided by the tree: a packet directory exists and a returns/<card>
+                     directory does not. That is not a ledger fact, and on 2026-12-25 it moved a row for a reason
+                     that was not work: commit 071748820 deleted returns directories to keep product source off the
+                     public bridge, 1ns-9 lost its directory, and the row went from placed-unaccepted to
+                     cut-unrecorded with no row changed. The split now reads the row only - status and
+                     packet_commit - so deleting a returns directory cannot move a class.
   returned-verified | returned-unverified | returned-unmeasured
                      status=returned split by the `landing_verified` cell: yes / no / empty. Their sum must equal the
                      number of `returned` rows, and the run prints that check so a leak shows.
@@ -112,10 +118,11 @@ def classify(r, idx, pdirs, rdirs, rnv):
     # and a check that only recognised emptiness went blind: cut-unrecorded 198 -> 0 and placed-unaccepted 410 -> 0
     # while not one row changed (main, 2026-12-25 08:25). An empty cell still reads as unrecorded, for old rows.
     if not status or status.startswith('unrecorded'):
-        card = get(r, idx['card']).strip()
-        if card in pdirs and card not in rdirs:
-            return 'cut-unrecorded'
-        return 'placed-unaccepted'
+        # The row, not the tree (main, 2026-12-25 11:30). See the class notes at the top of this file: a privacy
+        # purge deleted returns directories and moved a workflow class with it.
+        if get(r, idx['packet_commit']).strip():
+            return 'placed-unaccepted'
+        return 'cut-unrecorded'
     if status.lower().startswith(TERMINAL):
         return 'other'
     path = packet(r)

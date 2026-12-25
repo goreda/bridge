@@ -132,3 +132,18 @@ in this file, and the TSV stays header-plus-rows only.
 `tools/bridge-prepush.sh` alike. `tools/install-git-hooks.sh` copies the chained hook into `.git/hooks/pre-push`, but
 with `core.hooksPath` set to `/dev/null` git never runs it. Unsetting it (`git config --unset core.hooksPath`) is a
 per-clone change, and until it is unset no hook on this clone runs at all.
+
+## A column that is empty on purpose says so here
+
+An empty cell has two meanings and the table cannot tell them apart: nobody filled it, or it must not be filled.
+On 2026-12-25 main read `landing_commit` the first way - "the schema promises something, nobody writes it" - and
+the opposite was true. So every column that is deliberately empty is named here, with the reason and with the gate
+that keeps it empty.
+
+| column | filled | why it stays empty | what keeps it empty |
+| --- | --- | --- | --- |
+| `landing_commit` | 0 of 1052 | the published table never carries a product commit id: a sha in a private repository verifies nothing for a reader without access and leaks a coordinate. The sha lives in the unpublished record; the public cell carries only whether an authorized check backed the claim. | `tools/check-dispatch-verdict.py` prints `LANDING_SHA_PUBLISHED` for any value in the cell, and `tools/check-landing-claim.py`, `tools/check-returned-landing.py`, `tools/check-card-routing.py` and `tools/check-receipt-manifests.py` read the cell as evidence rather than as text. No tool in this repository writes it. |
+
+Measured 2026-12-25: `landing_commit` is the only column with zero filled cells. `clearance` is filled on 1051 rows,
+`file_owner` on 1050, `verified_at` on 6, `cleared_by` on 4, `card_file` on 2. Those are sparse, not empty by
+design, and a sparse column is a different thing: it means the fact is recorded where it applies.
