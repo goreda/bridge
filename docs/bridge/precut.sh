@@ -358,6 +358,11 @@ echo "== a packet that carries product source says which basis it travels under 
 # 2026-12-22 decision allows source with a lab card; this gate makes each new packet name that basis.
 # Existing packets are baselined and the list may only shrink.
 python3 tools/check-packet-product-source.py || fail=1
+echo "== a packet is fit to be public, or it says why it is not (2026-12-25)"
+# Clearance's three measures - the pin, the shape, the manifest - measure the packet's integrity, not whether its
+# content may sit on a public bridge. On 2026-12-25 a card cleared green while its packet carried a product source
+# file and its slice; the older no-source gate's language list stopped at .mjs, so a packet carrying .js passed it.
+python3 tools/check-public-surface.py || fail=1
 echo "== recorded / taken (rule 72)"
 # This one is a GATE, not a report: if the counter itself cannot run, the cut does not happen. It used to
 # end in `|| true`, which made the fourth gate a comment - the same mistake rule 75 names, one line down.
