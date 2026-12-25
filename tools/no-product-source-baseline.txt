@@ -2,6 +2,12 @@
 # A shape is an exact path, a directory prefix ending in '/', or a glob. Each row is a class with a written reason,
 # not a file list, and the gate prints how many paths each shape excused so a stale excuse cannot sit here unseen.
 # Product source has no row and never will: it is removed from the tree, not excused (main, 2026-12-25).
+#
+# Two ceilings bound this file, and the PATH ceiling is the real limit: BASELINE_MAX_ROWS counts rows here,
+# BASELINE_MAX_PATHS counts the files they excuse, and the run prints both (`baselined=N rows / M paths`).
+# A change that legitimately needs a broader shape - a prefix or a glob covering more of the tree - has to
+# raise BASELINE_MAX_PATHS as well, and that is a visible diff in tools/check-no-product-source.py. Raising
+# the row ceiling alone buys nothing: one broad row can excuse a thousand files and keep the row count legal.
 packets/*/returns/	packet harness: the deliverable scripts a card's packet carries for the lab to run, written by the desk
 packets/*/fix-starters/	packet harness: starter trees the desk hands the solver, not product source
 packets/*/Tests/	packet harness: the packet's own test files, written for the card
