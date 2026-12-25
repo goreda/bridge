@@ -52,6 +52,141 @@ def spec_lines(path):
         return fh.read().splitlines()
 
 
+# Rule 35 (2026-12-26, owner 2026-12-25 21:32): every card carries file:, station: and new file: above its ask.
+# A card cut on or after this date must carry all three; a card cut before it is grandfathered and COUNTED, never
+# listed, because a list is a place a new card can land. The lines are read against the base snapshot the card
+# names, so a card cannot satisfy the rule by naming a path or a station that the base does not carry.
+THREE_LINES_SINCE = (2026, 12, 26)
+CARD_LINE_KEYS = ("file:", "station:", "new file:")
+grandfathered = 0
+
+
+def cut_date(pdir):
+    """The cut date the packet's own stamp names: packets/dia-YYYYMMDD-HHMM/<card>. None when it names none."""
+    for part in pathlib.Path(pdir).parts:
+        m = re.match(r"^dia-(\d{4})(\d{2})(\d{2})-", part)
+        if m:
+            return tuple(int(x) for x in m.groups())
+    return None
+
+
+def base_repos(product):
+    """Where a base snapshot may be read: CARD_BASE_REPOS, the desk's clone of that tree, then the bridge snapshot."""
+    out = []
+    for piece in os.environ.get("CARD_BASE_REPOS", "").split(":"):
+        if piece.strip():
+            out.append(piece.strip())
+    # Only a tree that can answer for a commit counts here: a clone the desk holds. A plain directory named in
+    # CARD_BASE_REPOS is read as a snapshot for whatever commit the card names, which is why it is never picked up
+    # by default - an operator names it, and knows what it is.
+    # A card may name its base repo-qualified ("goreda/gorav"), so the directory searched is the last segment.
+    name = product.rstrip("/").split("/")[-1]
+    cand = os.path.expanduser(os.path.join("~", "work", name))
+    if os.path.isdir(cand) and cand not in out:
+        out.append(cand)
+    return out
+
+
+def snapshot_paths(product, sha):
+    """(paths, reason, where) for the base a card names. A snapshot that cannot be read is a reason, never a pass."""
+    tried = []
+    for repo in base_repos(product):
+        tried.append(repo)
+        if os.path.isdir(os.path.join(repo, ".git")):
+            have = subprocess.run(["git", "-C", repo, "cat-file", "-e", sha + "^{commit}"], capture_output=True, text=True)
+            if have.returncode != 0:
+                continue
+            listing = subprocess.run(["git", "-C", repo, "ls-tree", "-r", "--name-only", sha], capture_output=True, text=True)
+            if listing.returncode == 0:
+                return set(listing.stdout.split("\n")) - {""}, None, repo + "@" + sha
+            continue
+        # A plain directory is a snapshot only when it says which commit it is: ".base-sha" holding that commit,
+        # or a directory name ending "@<commit>". Without that it would answer for any commit a card named, and a
+        # snapshot that cannot be tied to the base is the same defect as a gate that cannot read its input.
+        declared = ""
+        marker = os.path.join(repo, ".base-sha")
+        if os.path.isfile(marker):
+            declared = open(marker, encoding="utf-8").read().strip()
+        elif "@" in os.path.basename(repo.rstrip("/")):
+            declared = os.path.basename(repo.rstrip("/")).split("@")[-1]
+        if not declared or not (declared.startswith(sha) or sha.startswith(declared)):
+            tried[-1] = repo + " (a plain directory that does not declare this commit)"
+            continue
+        files = set()
+        for root, _dirs, names in os.walk(repo):
+            for n in names:
+                files.add(os.path.relpath(os.path.join(root, n), repo).replace(os.sep, "/"))
+        return files, None, repo + " (a declared snapshot of " + declared[:12] + ")"
+    return None, "no readable tree for %s at %s (looked in %s)" % (product, sha, ", ".join(tried) or "nothing"), ""
+
+
+def check_three_lines(pdir, name, lines, product, sha):
+    """Rule 35's checks for one card, or the grandfather count for a card cut before the rule."""
+    global grandfathered
+    when = cut_date(pdir)
+    present = {k: [ln.strip()[len(k):].strip() for ln in lines if ln.strip().startswith(k)] for k in CARD_LINE_KEYS}
+    carried = [k for k in CARD_LINE_KEYS if present[k] and present[k][0]]
+    if when is None:
+        fail(name, "35 the packet's stamp names no cut date (packets/dia-YYYYMMDD-HHMM/<card>), so the three-line rule cannot be applied to it")
+        return
+    if when < THREE_LINES_SINCE:
+        if len(carried) < len(CARD_LINE_KEYS):
+            grandfathered += 1
+        return
+    missing = [k for k in CARD_LINE_KEYS if k not in carried]
+    if missing:
+        fail(name, "35 card carries no %s line; every card cut from 2026-12-26 carries file:, station: and new file:"
+             % ", ".join(m.rstrip(":") + ":" for m in missing))
+        return
+    f, st, nf = present["file:"][0], present["station:"][0], present["new file:"][0]
+    if not sha:
+        fail(name, "35 the card names no base commit, so file:, station: and new file: cannot be read against a snapshot")
+        return
+    paths, reason, where = snapshot_paths(product, sha)
+    if paths is None:
+        print("CARD_SHAPE_BASE_NOT_MEASURED %s: %s" % (name, reason))
+        fail(name, "35 the base snapshot could not be read, so file:/station:/new file: were not measured (%s)" % reason)
+        return
+    if "/" not in f or f.endswith("/") or " " in f:
+        fail(name, "35 file: names %r, not one file by path" % f)
+    elif f not in paths:
+        fail(name, "35 file: names %s and the base snapshot does not carry it (%s)" % (f, where))
+    else:
+        # The station is the module name the product uses, bare, with no path: main ruled on 2026-12-26 that a lab
+        # cannot be asked to hold a private package document to work out what a module is, and the record refuses a
+        # product path component anyway. The base snapshot is what proves the name: the file's own directory is the
+        # module's directory, so the bare name has to equal that directory's last component.
+        holder = os.path.dirname(f)
+        parts = holder.split("/")
+        module = parts[-1] if len(parts) >= 2 and parts[-2] == "Sources" else ""
+        if "/" in st or st.endswith("/"):
+            fail(name, "35 station: names %r, a path; the card carries the module name the product uses, bare (%s)"
+                 % (st, module or holder))
+        elif not module:
+            fail(name, "35 station: names %r and the base puts %s outside a module directory (%s)" % (st, f, holder))
+        elif st.strip() != module:
+            fail(name, "35 station: names %s and the base snapshot puts %s in the module %s" % (st, f, module))
+    low = nf.lower()
+    if low.startswith("no"):
+        if f in paths:
+            pass
+        elif "/" in f:
+            fail(name, "35 new file: says no and the base snapshot does not carry %s" % f)
+    elif low.startswith("yes"):
+        rest = nf[3:].strip(" -:")
+        neighbours = [n for n in re.findall(r"[\w./-]+\.\w+", rest) if n != f]
+        if not neighbours:
+            fail(name, "35 new file: says yes and names no neighbour for the new file to copy")
+        else:
+            gone = [n for n in neighbours if n not in paths]
+            if gone:
+                fail(name, "35 new file: names neighbour %s and the base snapshot does not carry it (%s)" % (", ".join(gone), where))
+            if f in paths:
+                fail(name, "35 new file: says yes and the base snapshot already carries %s" % f)
+    else:
+        fail(name, "35 new file: says %r; it is no, or yes and the neighbour the new file copies" % nf)
+
+
 def check_packet(pdir):
     global cards
     name = os.path.basename(pdir.rstrip("/"))
@@ -254,6 +389,12 @@ def check_packet(pdir):
                     fail(name, "163 %s sha256 does not match its pins row" % shipped)
 
 
+    # Rule 35: the three lines, read against the base the card names. Product and sha come from the Base line
+    # when it carries one; a card whose base is withheld or unreproducible has no snapshot to read them against,
+    # and says so rather than passing.
+    _prod, _sha = (product, got) if base else ("", "")
+    check_three_lines(pdir, name, lines, _prod, _sha)
+
 WITHHELD = pathlib.Path(ROOT) / "tools" / "withheld-packets.txt"
 
 
@@ -313,7 +454,11 @@ def main():
     if skipped_rules:
         print("CARD_SHAPE_RULES_SKIPPED %s (packet cut before 2026-12-18: the card text is TASK.md)"
               % ",".join(str(r) for r in sorted(skipped_rules)))
-    print("CARD_SHAPE_OK cards=%d fail=0%s" % (cards, " format=task-only" if skipped_rules else ""))
+    if grandfathered:
+        print("CARD_SHAPE_GRANDFATHERED cards=%d (cut before 2026-12-26: the three lines were not required, and this "
+              "count is the debt, not a skip list a new card can join)" % grandfathered)
+    print("CARD_SHAPE_OK cards=%d fail=0%s%s" % (cards, " format=task-only" if skipped_rules else "",
+          (" grandfathered=%d" % grandfathered) if grandfathered else ""))
     return 0
 
 

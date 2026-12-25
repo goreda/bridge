@@ -311,9 +311,25 @@ named the way the product names it; and `no`, or `yes` with the neighbour whose 
 file without a named neighbour is returned, and a card that names no file is not a card yet. It is a shape requirement,
 not a quality one: a card can carry all three lines and still be wrong about the code, and that is a separate review. What this rule cannot check: that a new file copies the neighbour it names, the station's line
 band (which lives in `CODE-STRUCTURE.md`), and what "patch-shaped" means - so a card carrying all three lines is
-shaped, not proven. The
-number is the next in this file's sequence; archived section 35, the branch a Workers Build targets, is a different
+shaped, not proven. From 2026-12-26 the cut gate reads the three lines: `tools/check-card-shape.py` refuses a card cut on
+or after that date that lacks any of them, names the line it lacks with what the card's own base snapshot says about the
+file and the module, counts the cards cut before that date that lack them rather than listing them (the count is printed,
+because a list is a place a new card can land), and is red rather than green when a card's base snapshot cannot be read.
+The number is the next in this file's sequence; archived section 35, the branch a Workers Build targets, is a different
 namespace and stays archive-only.
+
+Archive: none. The reason is the measurement in this rule, not an incident.
+
+## 36. A tool's exit code is not evidence that the tree changed
+
+`git apply` read a six-insertion cut, decided it was already applied, skipped it, said so only in a verbose log and exited
+0, and the tree was unchanged. A green exit that did nothing is the same family as a landing that declares a verdict it
+never measured: the exit code says the tool ran, not that the work happened, and the reader who trusts it records a change
+that is not there. So a patch is applied and the result is then diffed against the cut's own declaration, in the same step:
+the added lines, the removed lines, and the paths the cut names. The same cut applied with `patch -p1` carried the six
+insertions and zero deletions it declared, and that diff is what made the application real. An applied diff that does not
+equal the declaration is refused, and the tool that applied it is named in the refusal, because "it exited 0" is a report
+about the tool.
 
 Archive: none. The reason is the measurement in this rule, not an incident.
 
