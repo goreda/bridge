@@ -23,8 +23,16 @@ ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve
 SEPARATOR = __import__("re").compile(r"^\|[\s\-:|]+\|$")
 
 
+# 2026-12-25 (main): the pipe is the table's delimiter, and Markdown's way to put one inside a cell is `\|`. This
+# counter split on every pipe, escaped or not, so a row whose verdict cell carried a correctly escaped pipe still
+# counted as ten to fifteen cells: the escaping was right and the counter could not see it, which is the same
+# shape of error as a gate that measures its own subset and prints it as the total. Cells are counted on
+# unescaped delimiters now.
+CELL_SPLIT = __import__("re").compile(r"(?<!\\)\|")
+
+
 def cells(line):
-    return len(line.split("|")) - 2
+    return len(CELL_SPLIT.split(line)) - 2
 
 
 def header_cells(path):
