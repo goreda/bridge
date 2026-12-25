@@ -16,7 +16,7 @@ Rules:
 
 Exit 0 clean, 1 findings, 2 could not read its input.
 """
-import argparse, pathlib, sys
+import argparse, hashlib, os, pathlib, subprocess, sys
 
 CLOSED = {'landed', 'not-landed', 'returned', 'blocked', 'parked', 'cleared', 'unrecorded'}
 
@@ -24,6 +24,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dispatch', default='docs/DISPATCH.tsv')
     ap.add_argument('--baseline', default='tools/dispatch-verdict-baseline.txt')
+    ap.add_argument('--tree-path', action='append', default=None,
+                    help='a clone to resolve landing commits against; repeatable. Defaults to this repository '
+                         'and $HOME/work/{middots,gorav,gor}. The object set is printed with the summary, because '
+                         'a resolution is only a measurement when its object set is named.')
     a = ap.parse_args()
     try:
         lines = pathlib.Path(a.dispatch).read_text(encoding='utf-8').splitlines()
@@ -39,8 +43,28 @@ def main():
     except ValueError as e:
         print('DISPATCH_VERDICT_NOTHING the header has no such column (%s): %s' % (e, hdr))
         return 2
+    # The baseline records each grandfathered row WITH the exact status text it carried when the contract was
+    # written (card<TAB>sha256 of that text). A card alone would let any text at all pass, which is how a gate
+    # stays green while the column is red: the positive control (plant a value, watch it go red) is what caught
+    # that here on 2026-12-25, so the digest is part of the record, not an optimisation.
     base_path = pathlib.Path(a.baseline)
-    baseline = set(base_path.read_text(encoding='utf-8').split()) if base_path.exists() else set()
+    baseline = {}
+    if base_path.exists():
+        for ln in base_path.read_text(encoding='utf-8').splitlines():
+            if not ln.strip():
+                continue
+            card, _, digest = ln.partition('\t')
+            baseline.setdefault(card, set()).add(digest.strip())
+    trees = a.tree_path or ['.'] + [os.path.join(os.path.expanduser('~'), 'work', d) for d in ('middots', 'gorav', 'gor')]
+    trees = [d for d in trees if os.path.isdir(os.path.join(d, '.git')) or os.path.isdir(os.path.join(d, 'objects'))]
+    def resolves(sha):
+        if len(sha) != 40 or any(c not in '0123456789abcdef' for c in sha.lower()):
+            return False
+        for d in trees:
+            r = subprocess.run(['git', '-C', d, 'cat-file', '-e', sha + '^{commit}'], capture_output=True, text=True)
+            if r.returncode == 0:
+                return True
+        return False
     findings, need, closed, empty = [], set(), 0, 0
     for n, ln in enumerate(lines[1:], start=2):
         if not ln.strip():
@@ -55,19 +79,27 @@ def main():
             status = 'unrecorded'
         if status not in CLOSED:
             need.add(card)
+            digest = hashlib.sha256(cells[ci].encode()).hexdigest()
             if card not in baseline:
                 findings.append('%s:%d VERDICT_OPEN %s status=%r' % (a.dispatch, n, card, cells[ci][:60]))
+            elif digest not in baseline[card]:
+                findings.append('%s:%d STATUS_CHANGED %s the grandfathered text is not the text it carried (%r)'
+                                % (a.dispatch, n, card, cells[ci][:60]))
             continue
         closed += 1
         if status == 'landed' and not landing:
             findings.append('%s:%d LANDED_WITHOUT_COMMIT %s the verdict says landed and landing_commit is empty'
                             % (a.dispatch, n, card))
-    for card in sorted(baseline - need):
+        elif status == 'landed' and not resolves(landing):
+            findings.append('%s:%d LANDED_UNRESOLVED %s landing_commit %s does not resolve in the object set'
+                            % (a.dispatch, n, card, landing[:12]))
+    for card in sorted(set(baseline) - need):
         findings.append('%s BASELINE_STALE %s the row no longer needs the exception' % (a.baseline, card))
     for f in findings:
         print(f)
-    print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d'
-          % (len([l for l in lines[1:] if l.strip()]), closed, empty, len(need), len(need & baseline), len(baseline), len(findings)))
+    print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d object_set=%s'
+          % (len([l for l in lines[1:] if l.strip()]), closed, empty, len(need), len(need & set(baseline)), len(baseline), len(findings),
+             ','.join(os.path.basename(os.path.abspath(d)) or d for d in trees) or 'NONE'))
     print('DISPATCH_VERDICT_RED' if findings else 'DISPATCH_VERDICT_OK')
     return 1 if findings else 0
 
