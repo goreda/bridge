@@ -1,5 +1,11 @@
-path	bytes	sha256	role
-Package.swift	367	daeb69c77dabb07067cecd0e010f7786225bc72a16d57672c5b44356ca1e8748	build
-Sources/GorAVCore/GorAVLogLines.swift	7684	f60e84792112fe8954771c50886ed164cb817d2491db1840f45cdbbd7660ca81	base
-Sources/GorAVCore/PresentSampler.swift	7882	eb662d0db62d56277981b486d63ba9c4cf9ca9bb5ef33f905680f19c9c6f1a7b	patched
-Sources/run/HEARTBEATSILENCE-tests.swift	6270	52765bc1d51b2f61887960f0f24e1c04f027e50d99079f8a1e27e2778ed05332	test
+path	bytes	sha256	role	state	removed_by
+TASK.md	1875	4e6ed2150af04bb12fe3a590d2cc10a4ae03db5abb8030e0986633e2b2b57c43	card	present	
+run.sh	124	18a982a9efae343dbdb78faf2fe920f6c83aed18501ddb069fc50f843bafc1e9	check	present	
+files/Package.swift	-	-	payload	removed	071748820 privacy
+files/Sources/GorAVCore/GorAVLogLines.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVCore/PresentSampler.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/run/HEARTBEATSILENCE-tests.swift	-	-	payload	removed	5e7f139d5 privacy
+Package.swift	-	-	build	never-carried	-
+Sources/GorAVCore/GorAVLogLines.swift	-	-	base	never-carried	-
+Sources/GorAVCore/PresentSampler.swift	-	-	patched	never-carried	-
+Sources/run/HEARTBEATSILENCE-tests.swift	-	-	test	never-carried	-

@@ -1,4 +1,9 @@
-path	bytes	sha256	role
-Package.swift	385	9692fe4e6a8889573251d05bf067e7e5f82d9d7fd0d71350ae6d1373710ca7f5	build
-Sources/GorAVPlaybackCore/AudioTrackPlan.swift	8964	93d7450cc8dd158f2c66bc158118122f039a1192ef27e1ef3adb630eb7ce0b40	patched
-Sources/run/TRACKINDEXREFUSAL-tests.swift	3904	bc1c1f0b5b8086fe7a5c495f2f47247787c5a75b57ee895bf46bfdb3788f483d	test
+path	bytes	sha256	role	state	removed_by
+TASK.md	1354	d3d969cf918f8d36e6cfdbf5ea4b56e59a2534fb7f824c90e8c633e2ff4784fd	card	present	
+run.sh	124	18a982a9efae343dbdb78faf2fe920f6c83aed18501ddb069fc50f843bafc1e9	check	present	
+files/Package.swift	-	-	payload	removed	071748820 privacy
+files/Sources/GorAVPlaybackCore/AudioTrackPlan.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/run/TRACKINDEXREFUSAL-tests.swift	-	-	payload	removed	5e7f139d5 privacy
+Package.swift	-	-	build	never-carried	-
+Sources/GorAVPlaybackCore/AudioTrackPlan.swift	-	-	patched	never-carried	-
+Sources/run/TRACKINDEXREFUSAL-tests.swift	-	-	test	never-carried	-

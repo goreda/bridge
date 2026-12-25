@@ -1,2 +1,6 @@
-path	bytes	sha256	role
-bow/capture.py	15169	19771b2313e034140e80a405db3f8549c4d256060372685528306b0d97bc76e0	payload
+path	bytes	sha256	role	state	removed_by
+CARD.md	1652	b5714c8e8d832ac2d9cd634ae9a410a74e254a352244a0cc7bff0ffb76a2b4bf	payload	present	
+TASK.md	5919	35150c1fedcd46530bb923cf5d4afa594132f0511b1e2312dab254eeecb1ce7b	card	present	
+files/bow/capture.py	15169	19771b2313e034140e80a405db3f8549c4d256060372685528306b0d97bc76e0	payload	present	
+run.sh	906	59b0a2faa4d88bcca54ba2ba4e8a42f971d5ce79b2d6fe4898e40a53b16e0683	check	present	
+bow/capture.py	-	-	payload	never-carried	-

@@ -1,5 +1,5 @@
-path	bytes	sha256	role
-SPEC.md	2841	4e7d7a8caa74e74cb9926f24ed795d3ce77537a43eaaccf5c9ef328c2dbe6f82	card
-files/check-counts.py	4302	69dc220c937cfb91c018c2c5306e3b608fa39fdb00c7300edc88e2f9e36a603d	payload
-files/gate.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload
-run.sh	2188	15b6f5ec1d4ebe1767a4b2e2da5b196fbf633542c255a0d49f4dda6e2a32bea1	check
+path	bytes	sha256	role	state	removed_by
+SPEC.md	2841	4e7d7a8caa74e74cb9926f24ed795d3ce77537a43eaaccf5c9ef328c2dbe6f82	card	present	
+files/check-counts.py	4302	69dc220c937cfb91c018c2c5306e3b608fa39fdb00c7300edc88e2f9e36a603d	payload	present	
+files/gate.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload	present	
+run.sh	2188	15b6f5ec1d4ebe1767a4b2e2da5b196fbf633542c255a0d49f4dda6e2a32bea1	check	present	

@@ -1,5 +1,5 @@
-path	bytes	sha256	role
-TASK.md	2443	64f9ebd35ccca72492f7aff972fb451d6952bcc5a207f4ae1b07ef970be147f5	card
-files/check.py	1255	2f89e6fa08722fdb20ef81b678a876992eb69b10097b24d0c230c62de9209daa	payload
-files/expected/premise.tsv	88	ae38221bbd67cdfaadc6813d9d63d215c7033714f113bd81ee227cb7a20f0871	payload
-run.sh	1061	127e57049629fbc193488e2e039d1d59abe5eb0f2a8e82bf9ca45b7696aadc5b	check
+path	bytes	sha256	role	state	removed_by
+TASK.md	2443	64f9ebd35ccca72492f7aff972fb451d6952bcc5a207f4ae1b07ef970be147f5	card	present	
+files/check.py	1255	2f89e6fa08722fdb20ef81b678a876992eb69b10097b24d0c230c62de9209daa	payload	present	
+files/expected/premise.tsv	88	ae38221bbd67cdfaadc6813d9d63d215c7033714f113bd81ee227cb7a20f0871	payload	present	
+run.sh	1061	127e57049629fbc193488e2e039d1d59abe5eb0f2a8e82bf9ca45b7696aadc5b	check	present	

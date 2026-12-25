@@ -1,6 +1,6 @@
-path	bytes	sha256	role
-TASK.md	1648	1b5b8728a96af515e763fafaf16aadffe06905402701ae393f7e12eefa12e0c5	card
-files/seam/ADR-0002-player-backend.md	537	50be50ae890881989e7f268c05410fb999ca028e74e686084b9b934f1bab5ae6	payload
-files/seam/model.py	2923	15ccb03eb744cf917753da98005669d348a99cbe1d638eac0c0c1162b9b4e882	payload
-files/seam/run_corpus.py	3645	0570390531649a75ca78111cf5da20f1fdb4357d0980b4ea36bd8ca2aa6a9b9a	payload
-run.sh	172	95df16472dce3f3e2c3c07f044c2e6f71579a08815c60be8d9e4ae4a13d10a15	check
+path	bytes	sha256	role	state	removed_by
+TASK.md	1648	1b5b8728a96af515e763fafaf16aadffe06905402701ae393f7e12eefa12e0c5	card	present	
+files/seam/ADR-0002-player-backend.md	537	50be50ae890881989e7f268c05410fb999ca028e74e686084b9b934f1bab5ae6	payload	present	
+files/seam/model.py	2923	15ccb03eb744cf917753da98005669d348a99cbe1d638eac0c0c1162b9b4e882	payload	present	
+files/seam/run_corpus.py	3645	0570390531649a75ca78111cf5da20f1fdb4357d0980b4ea36bd8ca2aa6a9b9a	payload	present	
+run.sh	172	95df16472dce3f3e2c3c07f044c2e6f71579a08815c60be8d9e4ae4a13d10a15	check	present	

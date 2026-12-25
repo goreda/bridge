@@ -1,7 +1,15 @@
-path	bytes	sha256	role
-harness/README.md	2452	aae8c6f1b8f0711ed855eaba64e45ddd90277266fd49c16a460cdb176ba7af8d	harness
-harness/check.py	9793	c726d070e288cb1a4763196c2bcff5f9ad98ed58acb8d47f817ad39dc098f62a	harness
-harness/manifest.tsv	1737	f6cbfd63db8e3ae207e0749214d19e8d6d3371c566b58018c83808640a334814	harness
-harness/fixtures/mixed.srt	100	03382fdfe64a5a9c5afd4a5bfd1793a46c4c7ca588e49955e1e8dc93b51a7c9e	harness
-harness/fixtures/mixed.vtt	128	90c003de28166159b91f7c5b8f925d2b16cb54c75eb99fa983e5d99fc01d5388	harness
-harness/fixtures/refusals.srt	99	4c6df37cd15bc6eaee3de180b1fd4aee8d717897251072a7b6307a6fa82c2745	harness
+path	bytes	sha256	role	state	removed_by
+TASK.md	2348	e75b1614f55de9da5735bd01d1158f172caf1f07bd67913aa556987bdf34e305	card	present	
+files/harness/README.md	2452	aae8c6f1b8f0711ed855eaba64e45ddd90277266fd49c16a460cdb176ba7af8d	payload	present	
+files/harness/check.py	9793	c726d070e288cb1a4763196c2bcff5f9ad98ed58acb8d47f817ad39dc098f62a	payload	present	
+files/harness/fixtures/mixed.srt	100	03382fdfe64a5a9c5afd4a5bfd1793a46c4c7ca588e49955e1e8dc93b51a7c9e	payload	present	
+files/harness/fixtures/mixed.vtt	128	90c003de28166159b91f7c5b8f925d2b16cb54c75eb99fa983e5d99fc01d5388	payload	present	
+files/harness/fixtures/refusals.srt	99	4c6df37cd15bc6eaee3de180b1fd4aee8d717897251072a7b6307a6fa82c2745	payload	present	
+files/harness/manifest.tsv	1737	f6cbfd63db8e3ae207e0749214d19e8d6d3371c566b58018c83808640a334814	payload	present	
+run.sh	131	f7ee6c8266c26be3ccf79ef827af397710654291182f148fddefa4c0654d466d	check	present	
+harness/README.md	-	-	harness	never-carried	-
+harness/check.py	-	-	harness	never-carried	-
+harness/fixtures/mixed.srt	-	-	harness	never-carried	-
+harness/fixtures/mixed.vtt	-	-	harness	never-carried	-
+harness/fixtures/refusals.srt	-	-	harness	never-carried	-
+harness/manifest.tsv	-	-	harness	never-carried	-

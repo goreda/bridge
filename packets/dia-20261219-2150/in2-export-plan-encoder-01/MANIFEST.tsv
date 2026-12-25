@@ -1,5 +1,11 @@
-path	bytes	sha256	role
-corpus/base.log	774	34fcf621aa7a0488889ca92072908086f1b6f6dc8368e776d1c70ad0dacab0b6	payload
-corpus/mismatch.log	787	80fcafe595c6ed09d81e257a1b990eb4dfe331969c2865c819f1bff4603724f6	payload
-expected/verdicts.tsv	138	551e6378e614f48ce499d50005efc01b63e5a163fa94a644af85f831b7dad2be	payload
-validate.py	2297	0360f69484282045452f9a69f44968fa2f227a3f8ec826f6ba952abef4840512	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	3160	952499b695fb4b45f3820a5ee0bdd09139c4f728b8e81835111ad44f4b729b2c	card	present	
+files/corpus/base.log	774	34fcf621aa7a0488889ca92072908086f1b6f6dc8368e776d1c70ad0dacab0b6	payload	present	
+files/corpus/mismatch.log	787	80fcafe595c6ed09d81e257a1b990eb4dfe331969c2865c819f1bff4603724f6	payload	present	
+files/expected/verdicts.tsv	138	551e6378e614f48ce499d50005efc01b63e5a163fa94a644af85f831b7dad2be	payload	present	
+files/validate.py	2297	0360f69484282045452f9a69f44968fa2f227a3f8ec826f6ba952abef4840512	payload	present	
+run.sh	2571	03435125a5b2c101d07179e35bbaab406e0873731ae3ce6981d1888c5895d9d7	check	present	
+corpus/base.log	-	-	payload	never-carried	-
+corpus/mismatch.log	-	-	payload	never-carried	-
+expected/verdicts.tsv	-	-	payload	never-carried	-
+validate.py	-	-	payload	never-carried	-

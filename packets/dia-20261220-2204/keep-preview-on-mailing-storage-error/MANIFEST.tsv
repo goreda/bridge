@@ -1,6 +1,7 @@
-path	bytes	sha256	role
-SPEC.md	1900	5495e5d821c3942f744025eec2d4b317ed5f70998982f5549fc870d5a4a4b267	card
-files/anchors.tsv	219	dd0cbe30141b5d8083935541f07b1a60c5e9368a24f5fa6e1249df3d8c11f55c	payload
-files/check-baseline.py	811	608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	payload
-files/pins.tsv	242	50ad3399e78c7f264960252462f9f6139b0624e61fa4febbde844c09c975e328	payload
-run.sh	71	590cc0178936c1dc65bea022879d95ecc6c948f6d206880cdaf7d19fd8f12583	launcher
+path	bytes	sha256	role	state	removed_by
+SPEC.md	1900	5495e5d821c3942f744025eec2d4b317ed5f70998982f5549fc870d5a4a4b267	card	present	
+files/anchors.tsv	219	dd0cbe30141b5d8083935541f07b1a60c5e9368a24f5fa6e1249df3d8c11f55c	payload	present	
+files/check-baseline.py	811	608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	payload	present	
+files/pins.tsv	242	50ad3399e78c7f264960252462f9f6139b0624e61fa4febbde844c09c975e328	payload	present	
+run.sh	71	590cc0178936c1dc65bea022879d95ecc6c948f6d206880cdaf7d19fd8f12583	launcher	present	
+files/slices/admin.js	-	-	payload	never-carried	-

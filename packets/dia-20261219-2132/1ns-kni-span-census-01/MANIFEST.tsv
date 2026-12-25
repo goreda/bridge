@@ -1,3 +1,7 @@
-path	bytes	sha256	role
-glyphs.json	21343	4164734b32367f4dd157f32fa1ac8e048d1b18d41e2765d627f51663608809b7	payload
-harness.py	467	fb05b720ec6a63bf0cfd4385709f8e91d5ae5f91ae59f7194d7fbfbed889f82c	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	1612	cbeb61aa04c47eaf56512b2c43be77f99107a6d8f3f49b855fc4a196227fc7df	card	present	
+files/glyphs.json	21343	4164734b32367f4dd157f32fa1ac8e048d1b18d41e2765d627f51663608809b7	payload	present	
+files/harness.py	467	fb05b720ec6a63bf0cfd4385709f8e91d5ae5f91ae59f7194d7fbfbed889f82c	payload	present	
+run.sh	1059	89041124f9487923d05b39004b5606a3369abcc59dd99a88a419571b7fb572aa	check	present	
+glyphs.json	-	-	payload	never-carried	-
+harness.py	-	-	payload	never-carried	-

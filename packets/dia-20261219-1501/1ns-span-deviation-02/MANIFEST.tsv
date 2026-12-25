@@ -1,9 +1,16 @@
-path	bytes	sha256	role
-dev/deviation.py	16412	574f6ab75e90f9f775548251a796c1ada3fe542530881c8e1d0e5681a60033e9	payload
-dev/fixtures/square-contour.tsv	9480	413b72726475cf0b225ca4c034afd97911b166090733fe3f1c0e153767fc3ea7	payload
-dev/fixtures/square-spans.tsv	179	827b8f3c95e6c4f52ab0a2f2006cbcc01f74e534062c3f31ed9767b060722222	payload
-dev/fixtures/circle-contour.tsv	3118	e6983bf4439592733c883efb9580f3947c5f17f32f7737d08641f4bf0c032d93	payload
-dev/record/SOURCE.tsv	535	5189a3d39af33e095c142e6922b4f195394fb204d6da10ab9c35fa96704f1fd0	payload
-dev/record/SOURCE-LICENSE.txt	4725	e0f20018e350e0b1ba1b4d91999a635a5214d329630ef9f9c6af396f6d2788fa	payload
-dev/record/liberation-sans-2.1.5-contours.tsv	65371	d5e86c3e059eabcfac8383c49970ad3bf0da1f85f0027f80334b7356fd89495d	payload
-dev/record/liberation-sans-2.1.5-span-pairs.tsv	2024	fa8d39f9643d11545961a90d39acc58ace794f25bf2055760312b9564cb5102b	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	8003	4eeb01e34f96c89242e044dec0e35c3c87a6ddc81becadc7ed484b7a04b763b2	card	present	
+files/dev/deviation.py	16412	574f6ab75e90f9f775548251a796c1ada3fe542530881c8e1d0e5681a60033e9	payload	present	
+files/dev/fixtures/circle-contour.tsv	3118	e6983bf4439592733c883efb9580f3947c5f17f32f7737d08641f4bf0c032d93	payload	present	
+files/dev/fixtures/square-contour.tsv	9480	413b72726475cf0b225ca4c034afd97911b166090733fe3f1c0e153767fc3ea7	payload	present	
+files/dev/fixtures/square-spans.tsv	179	827b8f3c95e6c4f52ab0a2f2006cbcc01f74e534062c3f31ed9767b060722222	payload	present	
+files/dev/record/SOURCE-LICENSE.txt	4725	e0f20018e350e0b1ba1b4d91999a635a5214d329630ef9f9c6af396f6d2788fa	payload	present	
+files/dev/record/SOURCE.tsv	535	5189a3d39af33e095c142e6922b4f195394fb204d6da10ab9c35fa96704f1fd0	payload	present	
+files/dev/record/liberation-sans-2.1.5-contours.tsv	65371	d5e86c3e059eabcfac8383c49970ad3bf0da1f85f0027f80334b7356fd89495d	payload	present	
+files/dev/record/liberation-sans-2.1.5-span-pairs.tsv	2024	fa8d39f9643d11545961a90d39acc58ace794f25bf2055760312b9564cb5102b	payload	present	
+run.sh	2873	9d24e6027a773ae919c3e2dfa488f5c48793c4a72036f932f173ee08ebf29fc1	check	present	
+dev/deviation.py	-	-	payload	never-carried	-
+dev/record/SOURCE-LICENSE.txt	-	-	payload	never-carried	-
+dev/record/SOURCE.tsv	-	-	payload	never-carried	-
+dev/record/liberation-sans-2.1.5-contours.tsv	-	-	payload	never-carried	-
+dev/record/liberation-sans-2.1.5-span-pairs.tsv	-	-	payload	never-carried	-

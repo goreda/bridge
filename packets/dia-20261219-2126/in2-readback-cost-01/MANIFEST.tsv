@@ -1,4 +1,8 @@
-path	bytes	sha256	role
-check.py	1034	1c3a0de08bdfc0ed01ad9980fb0908526e016c23166df2f4cd069945e8c0aecf	payload
-expected/premise.tsv	37	a097d5e76dd0b43d97d4e857f1a231611e6f69f3c7cdac26c27c2d222f53f876	payload
-render-cost.log	178	584986a4a04ecc78f77f978a46bd422ae2ddae9485b9ef97fd2081f2389f27e6	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	3276	89ce9e6f39acb4c958cced3d3869e636498f330d19106c0577e60e524390e796	card	present	
+files/check.py	1034	1c3a0de08bdfc0ed01ad9980fb0908526e016c23166df2f4cd069945e8c0aecf	payload	present	
+files/expected/premise.tsv	37	a097d5e76dd0b43d97d4e857f1a231611e6f69f3c7cdac26c27c2d222f53f876	payload	present	
+files/render-cost.log	178	584986a4a04ecc78f77f978a46bd422ae2ddae9485b9ef97fd2081f2389f27e6	payload	present	
+run.sh	1369	e9e8f3db0ad0d641bf0f32b752d9ac89488a049e75f8829eb5e7c371038fe4bd	check	present	
+files/fixtures/render-cost.log	-	-	payload	never-carried	-
+render-cost.log	-	-	payload	never-carried	-

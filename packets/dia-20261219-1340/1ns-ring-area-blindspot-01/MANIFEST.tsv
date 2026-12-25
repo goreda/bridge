@@ -1,2 +1,5 @@
-path	bytes	sha256	role
-ring/area.py	7154	574983417e4201732ff30e32fa2696a968cfc0ccd02dcf2f000d2f492c67e5b5	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	5884	a5cf93a1cddb380d3089d3419ba89c8c3ab50521d46394c3184caeec6e6e516f	card	present	
+files/ring/area.py	7154	574983417e4201732ff30e32fa2696a968cfc0ccd02dcf2f000d2f492c67e5b5	payload	present	
+run.sh	524	c517680cc313bdad785a2931d8d68cf9bc6a9d08304a86b0097970a41d959f84	check	present	
+ring/area.py	-	-	payload	never-carried	-

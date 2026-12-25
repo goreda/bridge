@@ -1,7 +1,13 @@
-path	bytes	sha256	role
-facade/Package-declaration.swift	571	7562232a25f8f6f83fc8959729e0d9fabc9daa8de2e0c3841989e1059a32b38e	payload
-facade/PlayerBackend-declaration.swift	484	553696e82a74097389f1a3c0a21c21b1146003bc2ed6ab5c3786a974da857fac	payload
-facade/example-ledger.tsv	1542	a522742d63cef3fd555d5a21402074f76b8656021578231937e3e0285d59eb8b	payload
-facade/inventory.py	5637	aaa8cef53291903dc9aa36e8425bebe13f87b0083c51d8f75633f777b9fd7838	payload
-facade/ledger_check.py	4492	e0243fbc59a49f2b39a9159d12b3c0e35cfdc2bd569f18cded3a7a07e91c10cf	payload
-facade/surface-rows.tsv	964	a5ea00af4c8a6f9b67fb8072734bd50b18717dac4a8dc8325e213b0c6e883f48	payload
+path	bytes	sha256	role	state	removed_by
+LEDGER-NOTE.md	101	1983d7ae8b5c7f63edfd795213f85982777ab362d3c54ae8b9f4256aeee52f05	payload	present	
+TASK.md	2227	92ab1ecf8f478ad68725121a370d77b7bb06e304622b53e2c2a348da747aee35	card	present	
+files/facade/example-ledger.tsv	1542	a522742d63cef3fd555d5a21402074f76b8656021578231937e3e0285d59eb8b	payload	present	
+files/facade/inventory.py	5637	aaa8cef53291903dc9aa36e8425bebe13f87b0083c51d8f75633f777b9fd7838	payload	present	
+files/facade/ledger_check.py	4492	e0243fbc59a49f2b39a9159d12b3c0e35cfdc2bd569f18cded3a7a07e91c10cf	payload	present	
+files/facade/surface-rows.tsv	964	a5ea00af4c8a6f9b67fb8072734bd50b18717dac4a8dc8325e213b0c6e883f48	payload	present	
+run.sh	225	a19b35223fa5536c98657cf170a74056475be344c873dd1024220ad4cf951caa	check	present	
+facade/Package-declaration.swift	-	-	payload	never-carried	-
+facade/PlayerBackend-declaration.swift	-	-	payload	never-carried	-
+facade/example-ledger.tsv	-	-	payload	never-carried	-
+facade/ledger_check.py	-	-	payload	never-carried	-
+facade/surface-rows.tsv	-	-	payload	never-carried	-

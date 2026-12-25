@@ -1,6 +1,6 @@
-path	bytes	sha256	role
-SPEC.md	3329	1df62e5740776284fdd968ca2046660bac094336bb28ef08973f3b19ab207fe2	card
-files/check-pins.py	1207	3246dd92f39516ea9a63e5bcb4d2ba8f827de5a75a29631e25599b3515f4906a	payload
-files/check-wipe-marker-binding.py	2996	3d753f3fe9eb41159158c63a42acf7f41a929001ed8962c024ae8b4c16881fc5	payload
-files/pins.tsv	233	8e76b72ba8fcb98a6a8f0d9b927b4a013e2ea29adb96115f06f4819c73b69d96	payload
-run.sh	1871	7308e56f6fe160fb1ea572e5bf0443f001d95decce40e0962782ec0619fc28a2	check
+path	bytes	sha256	role	state	removed_by
+SPEC.md	3329	1df62e5740776284fdd968ca2046660bac094336bb28ef08973f3b19ab207fe2	card	present	
+files/check-pins.py	1207	3246dd92f39516ea9a63e5bcb4d2ba8f827de5a75a29631e25599b3515f4906a	payload	present	
+files/check-wipe-marker-binding.py	2996	3d753f3fe9eb41159158c63a42acf7f41a929001ed8962c024ae8b4c16881fc5	payload	present	
+files/pins.tsv	233	8e76b72ba8fcb98a6a8f0d9b927b4a013e2ea29adb96115f06f4819c73b69d96	payload	present	
+run.sh	1871	7308e56f6fe160fb1ea572e5bf0443f001d95decce40e0962782ec0619fc28a2	check	present	

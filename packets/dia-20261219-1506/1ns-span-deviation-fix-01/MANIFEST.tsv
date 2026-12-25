@@ -1,10 +1,15 @@
-path	bytes	sha256	role
-dev/deviation.py	19600	8f697137b68e2b2cadeb31e2f25e320416190efaabaad1a83b787e0ed3958777	payload
-dev/fixtures/square-contour.tsv	9480	413b72726475cf0b225ca4c034afd97911b166090733fe3f1c0e153767fc3ea7	payload
-dev/fixtures/square-spans.tsv	179	827b8f3c95e6c4f52ab0a2f2006cbcc01f74e534062c3f31ed9767b060722222	payload
-dev/fixtures/circle-contour.tsv	3118	e6983bf4439592733c883efb9580f3947c5f17f32f7737d08641f4bf0c032d93	payload
-dev/record/SOURCE.tsv	535	5189a3d39af33e095c142e6922b4f195394fb204d6da10ab9c35fa96704f1fd0	payload
-dev/record/SOURCE-LICENSE.txt	4725	e0f20018e350e0b1ba1b4d91999a635a5214d329630ef9f9c6af396f6d2788fa	payload
-dev/record/liberation-sans-2.1.5-contours.tsv	65371	d5e86c3e059eabcfac8383c49970ad3bf0da1f85f0027f80334b7356fd89495d	payload
-dev/record/corrected-span-pairs.tsv	2022	292202bea9b2a806257225076b0f15076797337c552f572f538e98b9384a0184	payload
-dev/record/superseded-span-pairs.tsv	2024	fa8d39f9643d11545961a90d39acc58ace794f25bf2055760312b9564cb5102b	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	10685	d543f37dd510189537ad60311049238acb9a1bb282ca0757fbe27b46f51d86a5	card	present	
+files/dev/deviation.py	19600	8f697137b68e2b2cadeb31e2f25e320416190efaabaad1a83b787e0ed3958777	payload	present	
+files/dev/fixtures/circle-contour.tsv	3118	e6983bf4439592733c883efb9580f3947c5f17f32f7737d08641f4bf0c032d93	payload	present	
+files/dev/fixtures/square-contour.tsv	9480	413b72726475cf0b225ca4c034afd97911b166090733fe3f1c0e153767fc3ea7	payload	present	
+files/dev/fixtures/square-spans.tsv	179	827b8f3c95e6c4f52ab0a2f2006cbcc01f74e534062c3f31ed9767b060722222	payload	present	
+files/dev/record/SOURCE-LICENSE.txt	4725	e0f20018e350e0b1ba1b4d91999a635a5214d329630ef9f9c6af396f6d2788fa	payload	present	
+files/dev/record/SOURCE.tsv	535	5189a3d39af33e095c142e6922b4f195394fb204d6da10ab9c35fa96704f1fd0	payload	present	
+files/dev/record/corrected-span-pairs.tsv	2022	292202bea9b2a806257225076b0f15076797337c552f572f538e98b9384a0184	payload	present	
+files/dev/record/liberation-sans-2.1.5-contours.tsv	65371	d5e86c3e059eabcfac8383c49970ad3bf0da1f85f0027f80334b7356fd89495d	payload	present	
+files/dev/record/superseded-span-pairs.tsv	2024	fa8d39f9643d11545961a90d39acc58ace794f25bf2055760312b9564cb5102b	payload	present	
+run.sh	3242	7c528718beb4af645f2caa024d79f27cbb31e329f97f5570876f7904ea1528f9	check	present	
+dev/record/SOURCE-LICENSE.txt	-	-	payload	never-carried	-
+dev/record/liberation-sans-2.1.5-contours.tsv	-	-	payload	never-carried	-
+dev/record/superseded-span-pairs.tsv	-	-	payload	never-carried	-

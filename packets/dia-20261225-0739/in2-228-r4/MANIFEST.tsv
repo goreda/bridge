@@ -1,2 +1,2 @@
-path	bytes	sha256	role
-TASK.md	2811	36febc2b38ffd1133e92f07045f296a28887094de532e509d695bf62c11c0176	card
+path	bytes	sha256	role	state	removed_by
+TASK.md	2811	36febc2b38ffd1133e92f07045f296a28887094de532e509d695bf62c11c0176	card	present	

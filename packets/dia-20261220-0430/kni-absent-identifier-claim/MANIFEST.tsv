@@ -1,2 +1,3 @@
-path	bytes	sha256
-SPEC.md	1282	1e802eb5aaaf96293133a94c368d0f29875c7f2a4fb34bb7fbaa9c3b21da8f46
+path	bytes	sha256	role	state	removed_by
+SPEC.md	1282	1e802eb5aaaf96293133a94c368d0f29875c7f2a4fb34bb7fbaa9c3b21da8f46	card	present	
+files/check-named-absences.py	-	-	payload	never-carried	-

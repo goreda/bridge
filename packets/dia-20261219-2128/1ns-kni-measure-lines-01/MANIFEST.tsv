@@ -1,5 +1,10 @@
-path	bytes	sha256	role
-capture-arm.json	139	233476553eb5b7656e33d64d1b77162539372b2a3af26836611479ad748e3f26	payload
-capture.json	96	eb58ab55bbad0180898a254a5ce0bd19383ef2febbfc79a8e5f1f04bccbdac3a	payload
-expected/pinned.tsv	44	bcb6cbde128e78e3e6be1619cacb9b5afd2214ace5bef14ad7f470853d8640ab	payload
-harness.py	290	f0832eaf6ffb9122ee53c7d532be0677e61e9fb290cefcdc6155515fd4bd15b3	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	2354	c494d1fd063c71e141e80a9bd8c602d5e10f80c92370882126043a2e58799eb8	card	present	
+WITHDRAWN.md	607	b95a591c5c38da973657ff154583d52a3d4f3b81b05f6c08ac278d6cb4405e3e	payload	present	
+files/capture-arm.json	139	233476553eb5b7656e33d64d1b77162539372b2a3af26836611479ad748e3f26	payload	present	
+files/capture.json	96	eb58ab55bbad0180898a254a5ce0bd19383ef2febbfc79a8e5f1f04bccbdac3a	payload	present	
+files/expected/pinned.tsv	44	bcb6cbde128e78e3e6be1619cacb9b5afd2214ace5bef14ad7f470853d8640ab	payload	present	
+files/harness.py	290	f0832eaf6ffb9122ee53c7d532be0677e61e9fb290cefcdc6155515fd4bd15b3	payload	present	
+run.sh	861	f82d9f727233cd7ac189485c7630e6c4903071aaf028e6106e5983f3cfafd97d	check	present	
+capture.json	-	-	payload	never-carried	-
+harness.py	-	-	payload	never-carried	-

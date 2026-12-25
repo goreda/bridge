@@ -1,4 +1,9 @@
-path	bytes	sha256	role
-Package.swift	361	aca799f6d164b78311a3f17f40240ceed4202f0e85f9a7e9d188e2ea1d5e9d33	build
-Sources/GorAVCore/DecoderInventory.swift	7851	cb984391fd568cac33ac778b70f8c29e2fc1ddf1d3b791dc484476691176c8c4	patched
-Sources/run/MARKOUTCOME-tests.swift	1795	7a0dcffec05ecf3e79a5c0d08f0c5b8876f880cae8087db50b5413549fa41125	test
+path	bytes	sha256	role	state	removed_by
+TASK.md	1311	66894f12c7dfbd0213d87ee3a16042edf90c71a66a450ad194aeb543c8fed308	card	present	
+run.sh	124	18a982a9efae343dbdb78faf2fe920f6c83aed18501ddb069fc50f843bafc1e9	check	present	
+files/Package.swift	-	-	payload	removed	071748820 privacy
+files/Sources/GorAVCore/DecoderInventory.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/run/MARKOUTCOME-tests.swift	-	-	payload	removed	5e7f139d5 privacy
+Package.swift	-	-	build	never-carried	-
+Sources/GorAVCore/DecoderInventory.swift	-	-	patched	never-carried	-
+Sources/run/MARKOUTCOME-tests.swift	-	-	test	never-carried	-

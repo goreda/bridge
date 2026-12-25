@@ -1,5 +1,5 @@
-path	bytes	sha256	role
-SPEC.md	2008	3e73d3d7c5d4091015f4bb88931d33ac6aa52cee799af21dfc22b0a8c9d2cbe7	card
-files/check-paths.py	2740	fb713a75f0cb8cfe1b3d45d02a07d80ec924931fd6049f531e8a32af98836cca	payload
-files/routed-resolved.tsv	22640	1ceebe3016ce27085ae6704a5476097b6f53be77697b78dd79e1011744e53b09	data
-run.sh	464	173e022cf3531df8c6f524e3e9b2decc04d122d491d8339a554483f32101f47d	check
+path	bytes	sha256	role	state	removed_by
+SPEC.md	2008	3e73d3d7c5d4091015f4bb88931d33ac6aa52cee799af21dfc22b0a8c9d2cbe7	card	present	
+files/check-paths.py	2740	fb713a75f0cb8cfe1b3d45d02a07d80ec924931fd6049f531e8a32af98836cca	payload	present	
+files/routed-resolved.tsv	22640	1ceebe3016ce27085ae6704a5476097b6f53be77697b78dd79e1011744e53b09	data	present	
+run.sh	464	173e022cf3531df8c6f524e3e9b2decc04d122d491d8339a554483f32101f47d	check	present	

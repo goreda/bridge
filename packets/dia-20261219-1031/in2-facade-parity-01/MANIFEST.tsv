@@ -1,7 +1,14 @@
-path	bytes	sha256	role
-parity/inventory.py	5637	aaa8cef53291903dc9aa36e8425bebe13f87b0083c51d8f75633f777b9fd7838	payload
-parity/ledger_check.py	4492	e0243fbc59a49f2b39a9159d12b3c0e35cfdc2bd569f18cded3a7a07e91c10cf	payload
-parity/mpv-surface-notes.md	1524	626ea6576c0c9f7053bbf1dc2f4202fd7d166f59e40830c83a626306a712aa4f	payload
-parity/mpv-surface.tsv	99081	3edb1045c7b6205220fa9e63f90fc38c1fe959883b2d4e2972682f32c50487d0	payload
-parity/run.sh	165	14cda6f4fcd80d6b762057e02b8e5d0ef17920387299f48f20779f085aeb1d35	payload
-parity/run_corpus.py	3870	d0da944bd87f0fdfe3888c783eee663060894dfdb0efa4b09ddb58236cd17185	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	1844	3f668d64d6636a91f6ad794105ee6557dd326aa5059b9dbb05149cd5d44e9d58	card	present	
+files/parity/inventory.py	5637	aaa8cef53291903dc9aa36e8425bebe13f87b0083c51d8f75633f777b9fd7838	payload	present	
+files/parity/ledger_check.py	4492	e0243fbc59a49f2b39a9159d12b3c0e35cfdc2bd569f18cded3a7a07e91c10cf	payload	present	
+files/parity/mpv-surface-notes.md	1524	626ea6576c0c9f7053bbf1dc2f4202fd7d166f59e40830c83a626306a712aa4f	payload	present	
+files/parity/mpv-surface.tsv	99081	3edb1045c7b6205220fa9e63f90fc38c1fe959883b2d4e2972682f32c50487d0	payload	present	
+files/parity/run.sh	165	14cda6f4fcd80d6b762057e02b8e5d0ef17920387299f48f20779f085aeb1d35	payload	present	
+files/parity/run_corpus.py	3870	d0da944bd87f0fdfe3888c783eee663060894dfdb0efa4b09ddb58236cd17185	payload	present	
+run.sh	174	9591e903d6aa4514866fc291873a11c93cc45ddb5888a6eca9a52026f28b8ac6	check	present	
+parity/inventory.py	-	-	payload	never-carried	-
+parity/ledger_check.py	-	-	payload	never-carried	-
+parity/mpv-surface-notes.md	-	-	payload	never-carried	-
+parity/mpv-surface.tsv	-	-	payload	never-carried	-
+parity/run.sh	-	-	payload	never-carried	-

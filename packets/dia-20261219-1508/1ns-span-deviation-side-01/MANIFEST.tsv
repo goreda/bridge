@@ -1,10 +1,13 @@
-path	bytes	sha256	role
-dev/deviation.py	21541	28d8b8b17b4abea24941d15714547bd3ba624aef0d6ee50d465f2e5694d0750f	payload
-dev/fixtures/square-contour.tsv	9480	413b72726475cf0b225ca4c034afd97911b166090733fe3f1c0e153767fc3ea7	payload
-dev/fixtures/square-spans.tsv	179	827b8f3c95e6c4f52ab0a2f2006cbcc01f74e534062c3f31ed9767b060722222	payload
-dev/fixtures/circle-contour.tsv	3118	e6983bf4439592733c883efb9580f3947c5f17f32f7737d08641f4bf0c032d93	payload
-dev/record/SOURCE.tsv	535	5189a3d39af33e095c142e6922b4f195394fb204d6da10ab9c35fa96704f1fd0	payload
-dev/record/SOURCE-LICENSE.txt	4725	e0f20018e350e0b1ba1b4d91999a635a5214d329630ef9f9c6af396f6d2788fa	payload
-dev/record/liberation-sans-2.1.5-contours.tsv	65371	d5e86c3e059eabcfac8383c49970ad3bf0da1f85f0027f80334b7356fd89495d	payload
-dev/record/liberation-sans-2.1.5-span-pairs.tsv	3074	26eda5f438b48b4ea5d22a76836893e3fabb250d813d34e50c48669992a17c27	payload
-dev/record/superseded-six-column-pairs.tsv	2096	eba462d710ac544a44a297184a5f3ab46a0c4818a8fbcd0cfa04014babd367fe	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	8593	39bb8a5cb2b2b3026ed7df78d45ad708daaf87b54c103dc27cc176311e2a7541	card	present	
+files/dev/deviation.py	21541	28d8b8b17b4abea24941d15714547bd3ba624aef0d6ee50d465f2e5694d0750f	payload	present	
+files/dev/fixtures/circle-contour.tsv	3118	e6983bf4439592733c883efb9580f3947c5f17f32f7737d08641f4bf0c032d93	payload	present	
+files/dev/fixtures/square-contour.tsv	9480	413b72726475cf0b225ca4c034afd97911b166090733fe3f1c0e153767fc3ea7	payload	present	
+files/dev/fixtures/square-spans.tsv	179	827b8f3c95e6c4f52ab0a2f2006cbcc01f74e534062c3f31ed9767b060722222	payload	present	
+files/dev/record/SOURCE-LICENSE.txt	4725	e0f20018e350e0b1ba1b4d91999a635a5214d329630ef9f9c6af396f6d2788fa	payload	present	
+files/dev/record/SOURCE.tsv	535	5189a3d39af33e095c142e6922b4f195394fb204d6da10ab9c35fa96704f1fd0	payload	present	
+files/dev/record/liberation-sans-2.1.5-contours.tsv	65371	d5e86c3e059eabcfac8383c49970ad3bf0da1f85f0027f80334b7356fd89495d	payload	present	
+files/dev/record/liberation-sans-2.1.5-span-pairs.tsv	3074	26eda5f438b48b4ea5d22a76836893e3fabb250d813d34e50c48669992a17c27	payload	present	
+files/dev/record/superseded-six-column-pairs.tsv	2096	eba462d710ac544a44a297184a5f3ab46a0c4818a8fbcd0cfa04014babd367fe	payload	present	
+run.sh	3355	0a6ce4e2ddc0bfa2b09caa98d08ab4dcc6acd5f92bf985eeec855cfdb956649d	check	present	
+dev/record/SOURCE-LICENSE.txt	-	-	payload	never-carried	-

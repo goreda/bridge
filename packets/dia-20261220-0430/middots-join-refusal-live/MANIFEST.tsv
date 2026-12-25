@@ -1,5 +1,5 @@
-path	bytes	sha256	role
-TASK.md	2886	147080f1a44ab5c9673eb9fe7e5a60bf9532ff3e9c90931f601b6020b1ba7ba3	card
-files/check-middots-join-refusal-live.py	2556	33929a84429dc59eed22a1cdedc390007587995c16dc1879aab620f8f3ab06bc	payload
-files/pins.tsv	293	82ca3b5bbfebc0df141c9a4b8e76e8813f46ab3844eb6180e8c28c2c36009ba8	payload
-run.sh	2663	2f95cf321bb9cbfdf2368e9811494f8a35b7304de95d4ae670c7d523b8960b94	check
+path	bytes	sha256	role	state	removed_by
+TASK.md	2886	147080f1a44ab5c9673eb9fe7e5a60bf9532ff3e9c90931f601b6020b1ba7ba3	card	present	
+files/check-middots-join-refusal-live.py	2556	33929a84429dc59eed22a1cdedc390007587995c16dc1879aab620f8f3ab06bc	payload	present	
+files/pins.tsv	293	82ca3b5bbfebc0df141c9a4b8e76e8813f46ab3844eb6180e8c28c2c36009ba8	payload	present	
+run.sh	2663	2f95cf321bb9cbfdf2368e9811494f8a35b7304de95d4ae670c7d523b8960b94	check	present	

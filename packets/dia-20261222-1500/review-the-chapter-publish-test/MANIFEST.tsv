@@ -1,6 +1,7 @@
-path	bytes	sha256	role
-SPEC.md	1929	c76600e2c4959e6774199382cce114ad4803f513fec78fabcbb109eb9f4f0bbb	payload
-run.sh	1128	d23e9120c7c16c2f6dd4aadad7fda891725aef2ab3b8e631a920849f2100325a	payload
-files/case.py	1916	90d07a6830c70bee82323e35ac43eae5418baef2f39d211c89f364445681d07d	evidence
-files/claim-fields.txt	219	23c54e76a9e2d645500f23e9815894580f2ab1b467010994dbfafc31f9cb7a01	evidence
-files/check.py	2788	17cd03c54cc67db6834847063a786e6b5f3dd9147f466d7f2f79db017d729494	evidence
+path	bytes	sha256	role	state	removed_by
+SPEC.md	1929	c76600e2c4959e6774199382cce114ad4803f513fec78fabcbb109eb9f4f0bbb	payload	present	
+files/case.py	1916	90d07a6830c70bee82323e35ac43eae5418baef2f39d211c89f364445681d07d	evidence	present	
+files/check.py	2788	17cd03c54cc67db6834847063a786e6b5f3dd9147f466d7f2f79db017d729494	evidence	present	
+files/claim-fields.txt	219	23c54e76a9e2d645500f23e9815894580f2ab1b467010994dbfafc31f9cb7a01	evidence	present	
+run.sh	1128	d23e9120c7c16c2f6dd4aadad7fda891725aef2ab3b8e631a920849f2100325a	payload	present	
+files/answers.txt	-	-	payload	never-carried	-

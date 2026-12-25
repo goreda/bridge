@@ -1,10 +1,16 @@
-path	bytes	sha256	role
-audit/audit.py	8684	76eafec83a900db2b80479bcea5d32e5671a8ce0bed15f2e2b97d72ae943409c	payload
-audit/fixture/tree/deliveries/d1/NOTE.md	57	f02d4629b75791aaba04a51946e6102459000208494fe792213cfa2c68cd2da0	payload
-audit/fixture/tree/docs/feed/placed.tsv	395	81cbc568f6ae7a8c252362984d4e1e515e0650056dc94fb9644ff8a71411a822	payload
-audit/fixture/tree/packets/dia-1/pk-a/MANIFEST.tsv	44	010cc29baed173b083bc70f8487a837ea079844816327221f2db95fb597fa31d	payload
-audit/fixture/tree/packets/dia-1/pk-a/TASK.md	2	73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac	payload
-audit/fixture/tree/packets/dia-1/pk-b/MANIFEST.tsv	44	62073131113399b90c83192de892800c0e721f7471911d10f58c6b5d820016c7	payload
-audit/fixture/tree/packets/dia-1/pk-b/TASK.md	2	73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac	payload
-audit/fixture/tree/packets/dia-1/pk-c/TASK.md	2	73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac	payload
-audit/fixture/tree/returns/r1/NOTE.md	55	e93f8463be9dd5156736788ccf48c1bfa8ac66a8537603e9d49182c6f854393a	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	8066	ec85bc80ed3517ca7f0b959439442bad0cd428f01cc52422b4ea035d96354229	card	present	
+files/audit/audit.py	8684	76eafec83a900db2b80479bcea5d32e5671a8ce0bed15f2e2b97d72ae943409c	payload	present	
+files/audit/fixture/tree/deliveries/d1/NOTE.md	57	f02d4629b75791aaba04a51946e6102459000208494fe792213cfa2c68cd2da0	payload	present	
+files/audit/fixture/tree/docs/feed/placed.tsv	395	81cbc568f6ae7a8c252362984d4e1e515e0650056dc94fb9644ff8a71411a822	payload	present	
+files/audit/fixture/tree/packets/dia-1/pk-a/TASK.md	2	73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac	payload	present	
+files/audit/fixture/tree/packets/dia-1/pk-b/TASK.md	2	73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac	payload	present	
+files/audit/fixture/tree/packets/dia-1/pk-c/TASK.md	2	73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac	payload	present	
+files/audit/fixture/tree/returns/r1/NOTE.md	55	e93f8463be9dd5156736788ccf48c1bfa8ac66a8537603e9d49182c6f854393a	payload	present	
+run.sh	255	8b7775ad3480b666501df6a28cf637b2b4ca0fbc8d80d097a779d603ec223f65	check	present	
+audit/audit.py	-	-	payload	never-carried	-
+audit/fixture/tree/deliveries/d1/NOTE.md	-	-	payload	never-carried	-
+audit/fixture/tree/docs/feed/placed.tsv	-	-	payload	never-carried	-
+audit/fixture/tree/packets/dia-1/pk-a/MANIFEST.tsv	-	-	payload	never-carried	-
+audit/fixture/tree/packets/dia-1/pk-b/MANIFEST.tsv	-	-	payload	never-carried	-
+audit/fixture/tree/returns/r1/NOTE.md	-	-	payload	never-carried	-

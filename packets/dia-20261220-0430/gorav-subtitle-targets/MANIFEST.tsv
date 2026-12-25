@@ -1,5 +1,5 @@
-path	bytes	sha256	role
-TASK.md	3423	71658eab24767f638386354b94447732ac0018e4e22fc360241c2776fb5d6ba7	card
-files/check-gorav-subtitle-targets.py	2550	efa5ff52ae02784b4d44d06b922ed5ecfa66b7b1501ace8b1f845f8fc7489ca2	payload
-files/pins.tsv	814	b31216ba16572e736a481bf79f06be93a7c9c65be7322e13e7998d4bbfa2e221	payload
-run.sh	3135	399f7373041768a11d6345287f56e4da37b20d41a53d2782f45290a0d4297233	check
+path	bytes	sha256	role	state	removed_by
+TASK.md	3423	71658eab24767f638386354b94447732ac0018e4e22fc360241c2776fb5d6ba7	card	present	
+files/check-gorav-subtitle-targets.py	2550	efa5ff52ae02784b4d44d06b922ed5ecfa66b7b1501ace8b1f845f8fc7489ca2	payload	present	
+files/pins.tsv	814	b31216ba16572e736a481bf79f06be93a7c9c65be7322e13e7998d4bbfa2e221	payload	present	
+run.sh	3135	399f7373041768a11d6345287f56e4da37b20d41a53d2782f45290a0d4297233	check	present	

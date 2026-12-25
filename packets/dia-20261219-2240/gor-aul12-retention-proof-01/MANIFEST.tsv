@@ -1,3 +1,8 @@
-path	bytes	sha256	role
-check_pins.py	2583	4a0fda0bc1d35d814b95f5990cee7fa616838359bc5d2882ae86b2ae0c072a53	payload
-pins.tsv	442	dd8d3b4294f297ee54e48861858f36f57b540fac6bcf4e61fd221d26c547aa4a	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	3416	0ad2190d349d8ee281194b9757d6013d6795ecba3390fab2be1474b5d26d3628	card	present	
+WITHDRAWN.md	613	56e74e714642109b0d8b62a1d5a076268b994443d27b5c7fb936f12271863d80	payload	present	
+files/check_pins.py	4642	9f89d31ae6c9bab7cd5d09d2deb108136c65301909a9aa0bee8bf56628fc2224	payload	present	
+files/pins.tsv	442	dd8d3b4294f297ee54e48861858f36f57b540fac6bcf4e61fd221d26c547aa4a	payload	present	
+run.sh	2719	6ca66c4f94a396fb8a3691fc2b29039afce3c166e0fec40f7b3ba9d3e961293f	check	present	
+check_pins.py	-	-	payload	never-carried	-
+pins.tsv	-	-	payload	never-carried	-

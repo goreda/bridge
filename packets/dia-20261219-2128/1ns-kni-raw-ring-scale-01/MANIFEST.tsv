@@ -1,5 +1,9 @@
-path	bytes	sha256	role
-expected/pinned.tsv	75	6bf2a714bc337f522e938baec9bcd158c9d96b0a7a6e2b876fe55c6d5bc193a1	payload
-harness.py	563	316ec323e17384ce3daeae002756801393aeaf8b6aab873a60623408dfb1c4e3	payload
-ring-arm.json	51172	de13ee2d684f9d3b74a547ee90c3e4557cefba1e32ea5af28f3a54c131a374e3	payload
-ring.json	27961	6dd74ad098caf6852bc8ab63f3409d2e11fa9b44feeac605a5ab1097563f45b7	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	2486	45bf69f7e7b6d3e9359bce7fec204e89bae61234f969c0fe5613eae0468a1dc6	card	present	
+files/expected/pinned.tsv	75	6bf2a714bc337f522e938baec9bcd158c9d96b0a7a6e2b876fe55c6d5bc193a1	payload	present	
+files/harness.py	563	316ec323e17384ce3daeae002756801393aeaf8b6aab873a60623408dfb1c4e3	payload	present	
+files/ring-arm.json	51172	de13ee2d684f9d3b74a547ee90c3e4557cefba1e32ea5af28f3a54c131a374e3	payload	present	
+files/ring.json	27961	6dd74ad098caf6852bc8ab63f3409d2e11fa9b44feeac605a5ab1097563f45b7	payload	present	
+run.sh	962	20ba2f129a616f944aef46407fec4f16520ed4bdad77f30b8452e0f8a5d246dd	check	present	
+harness.py	-	-	payload	never-carried	-
+ring.json	-	-	payload	never-carried	-

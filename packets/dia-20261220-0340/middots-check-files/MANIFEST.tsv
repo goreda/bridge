@@ -1,5 +1,5 @@
-path	bytes	sha256	role
-files/check-files.mjs	1297	6ea5752f5ab6a7e8510ab794274aca4e1313e90e3415a12f9b93f79c22fb1e5d	payload
-files/pins.tsv	466	aee47cbd590b453c4b44f9e92ca1b9361cb5b190db754c59d55a3733e82438ce	payload
-TASK.md	3398	19efc90d89e22327fe75305e7e514f9d12e5bb5f506fedb8f2b0055e221cf0cf	card
-run.sh	2289	a0b608df5166cd8f4bd49c96fc84ce0d886cc3fa00b84471e0cb3cc755f9439d	check
+path	bytes	sha256	role	state	removed_by
+TASK.md	3398	19efc90d89e22327fe75305e7e514f9d12e5bb5f506fedb8f2b0055e221cf0cf	card	present	
+files/pins.tsv	466	aee47cbd590b453c4b44f9e92ca1b9361cb5b190db754c59d55a3733e82438ce	payload	present	
+run.sh	2289	a0b608df5166cd8f4bd49c96fc84ce0d886cc3fa00b84471e0cb3cc755f9439d	check	present	
+files/check-files.mjs	1297	6ea5752f5ab6a7e8510ab794274aca4e1313e90e3415a12f9b93f79c22fb1e5d	payload	removed	071748820 privacy

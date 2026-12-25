@@ -1,7 +1,14 @@
-path	bytes	sha256	role
-line/line_rule.py	9128	4ab63cb1c237853445b1c0f62e52cd1d73957c589fb0e9e990f07068dde23c61	payload
-line/record/liberation-sans-2.1.5-contours.tsv	67089	154c8dcb840dda4542f7c30aa654fe7096a12e27931325df5afa61eb64902928	payload
-line/record/liberation-sans-2.1.5-span-pairs.tsv	2674	d9647608a3ac4541d868a08b6f8dd11be68866decf94f234f4f05cb65037b9e5	payload
-line/record/cap-64-span-pairs.tsv	2404	473e6d9c954ef833d5e08a77a81f852324b815ff1f4f2859ece51b850c2a1bf3	payload
-line/record/SOURCE.tsv	535	2d60d2d774abd7cb0474ecd1315fd3ac8e8f773da3962f3854b745a3caecc325	payload
-line/record/SOURCE-LICENSE.txt	4725	e0f20018e350e0b1ba1b4d91999a635a5214d329630ef9f9c6af396f6d2788fa	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	6699	f6bb421c984c5b1b4d3d1a4b0ab037acb2a3efc9ef9b25a1315d81766f22d7f9	card	present	
+files/line/line_rule.py	9128	4ab63cb1c237853445b1c0f62e52cd1d73957c589fb0e9e990f07068dde23c61	payload	present	
+files/line/record/SOURCE-LICENSE.txt	4725	e0f20018e350e0b1ba1b4d91999a635a5214d329630ef9f9c6af396f6d2788fa	payload	present	
+files/line/record/SOURCE.tsv	535	2d60d2d774abd7cb0474ecd1315fd3ac8e8f773da3962f3854b745a3caecc325	payload	present	
+files/line/record/cap-64-span-pairs.tsv	2404	473e6d9c954ef833d5e08a77a81f852324b815ff1f4f2859ece51b850c2a1bf3	payload	present	
+files/line/record/liberation-sans-2.1.5-contours.tsv	67089	154c8dcb840dda4542f7c30aa654fe7096a12e27931325df5afa61eb64902928	payload	present	
+files/line/record/liberation-sans-2.1.5-span-pairs.tsv	2674	d9647608a3ac4541d868a08b6f8dd11be68866decf94f234f4f05cb65037b9e5	payload	present	
+run.sh	3360	657cfd541042e142fab2093e540a0d1c748d37c7906b1772284ac5020939f0dc	check	present	
+line/line_rule.py	-	-	payload	never-carried	-
+line/record/SOURCE-LICENSE.txt	-	-	payload	never-carried	-
+line/record/cap-64-span-pairs.tsv	-	-	payload	never-carried	-
+line/record/liberation-sans-2.1.5-contours.tsv	-	-	payload	never-carried	-
+line/record/liberation-sans-2.1.5-span-pairs.tsv	-	-	payload	never-carried	-

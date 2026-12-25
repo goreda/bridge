@@ -1,4 +1,4 @@
-path	bytes	sha256	role
-SPEC.md	1267	8fa4621a9f7206316f63d6e44397422e48356f6bd539a46fbc2807c5649ba321	payload
-files/check-line-counts.py	806	2e4e6f6b740742810bcef0f08c1b3c316f63a04a7c88f364bd603ca792d13c24	payload
-run.sh	1523	b7205e592a53e005a6db00f16a09616d3547ab764ca10b121998f157cb62d067	payload
+path	bytes	sha256	role	state	removed_by
+SPEC.md	1267	8fa4621a9f7206316f63d6e44397422e48356f6bd539a46fbc2807c5649ba321	payload	present	
+files/check-line-counts.py	806	2e4e6f6b740742810bcef0f08c1b3c316f63a04a7c88f364bd603ca792d13c24	payload	present	
+run.sh	1523	b7205e592a53e005a6db00f16a09616d3547ab764ca10b121998f157cb62d067	payload	present	

@@ -1,8 +1,17 @@
-path	bytes	sha256	role
-harness/README.md	2207	bf1a379ce701e2bd9049531f18e0ef8a9bf659e740c5b503de6497d8d1788ed1	harness
-harness/check.py	8743	516e98f973f34b9c81edc66762b22d93c5d61e0a6f1fd2abb7cbab13ef40d285	harness
-harness/manifest.tsv	1450	eefbc9f8018a42f4d5ffb9957387dbce821a734cb392763c4adba91856f380bf	harness
-harness/fixtures/basic.srt	86	d6ff95c2e991bc57ee49403f90e058b75d86cfefa8cb834cf7b4599a404f084b	harness
-harness/fixtures/basic.vtt	84	0b2ad4532fb67cfb587b41a739150f0494b1b1aaba44ae45f0eb5e5cf7c2eb1a	harness
-harness/fixtures/refusals.ass	211	4f92cc0fc5d98e50c48d2e63a5de00245da47b383b631f6409755e42232b8a65	harness
-harness/fixtures/timestamps.ass	384	a8f21e3c3778a496fba80293f39bee8e7f735621ef7973e078ff92dbe068afc4	harness
+path	bytes	sha256	role	state	removed_by
+TASK.md	2390	a61e44158f84409b997e785928f901dddaf7bff1ad97f357a42f9babfe631e54	card	present	
+files/harness/README.md	2207	bf1a379ce701e2bd9049531f18e0ef8a9bf659e740c5b503de6497d8d1788ed1	payload	present	
+files/harness/check.py	8743	516e98f973f34b9c81edc66762b22d93c5d61e0a6f1fd2abb7cbab13ef40d285	payload	present	
+files/harness/fixtures/basic.srt	86	d6ff95c2e991bc57ee49403f90e058b75d86cfefa8cb834cf7b4599a404f084b	payload	present	
+files/harness/fixtures/basic.vtt	84	0b2ad4532fb67cfb587b41a739150f0494b1b1aaba44ae45f0eb5e5cf7c2eb1a	payload	present	
+files/harness/fixtures/refusals.ass	211	4f92cc0fc5d98e50c48d2e63a5de00245da47b383b631f6409755e42232b8a65	payload	present	
+files/harness/fixtures/timestamps.ass	384	a8f21e3c3778a496fba80293f39bee8e7f735621ef7973e078ff92dbe068afc4	payload	present	
+files/harness/manifest.tsv	1450	eefbc9f8018a42f4d5ffb9957387dbce821a734cb392763c4adba91856f380bf	payload	present	
+run.sh	131	f7ee6c8266c26be3ccf79ef827af397710654291182f148fddefa4c0654d466d	check	present	
+harness/README.md	-	-	harness	never-carried	-
+harness/check.py	-	-	harness	never-carried	-
+harness/fixtures/basic.srt	-	-	harness	never-carried	-
+harness/fixtures/basic.vtt	-	-	harness	never-carried	-
+harness/fixtures/refusals.ass	-	-	harness	never-carried	-
+harness/fixtures/timestamps.ass	-	-	harness	never-carried	-
+harness/manifest.tsv	-	-	harness	never-carried	-

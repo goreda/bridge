@@ -1,20 +1,41 @@
-path	bytes	sha256	role
-Package.swift	382	33b141fbbcfcc15287ce41e0789fda39069e2bf3117ccf4177f9fc7bb7b6bb61	build
-Sources/GorAVSubtitles/ASSParser.swift	27529	0a44d54a39a8c46729e7634924dc0a20eceac47aebb5ff6595c7c1cf25b8d140	patched
-Sources/GorAVSubtitles/EmbeddedCuePacket.swift	8806	11a30b20bb43e425689b0182f340f77769679afe99d75bf889d1768c5abb7195	module:GorAVSubtitles
-Sources/GorAVSubtitles/EmbeddedCueSession.swift	6245	6d314aaf3daaef67aced52b4c789f143a6095e8081a60ce45f9bbc38b5b533ae	module:GorAVSubtitles
-Sources/GorAVSubtitles/SRTParser.swift	6562	56613088d5f8eebe1c64e4954c38c2300845627495dd60d16700c9434ea9f179	module:GorAVSubtitles
-Sources/GorAVSubtitles/SubtitleAutoLoad.swift	8639	32d28bd11d7ab38900d6c05d5b1c44a14d6b82d42bd142d5ea6708f67910ceaa	module:GorAVSubtitles
-Sources/GorAVSubtitles/SubtitleController.swift	6905	4b9a7486b8507856b292a50c19ed3f855394df9f1f866c1d71cb8eea6290d7b2	module:GorAVSubtitles
-Sources/GorAVSubtitles/SubtitleCue.swift	1339	e17bdc5004041b291bb4dabe44631524af285c52904e270ccd46b681bd85ec8e	module:GorAVSubtitles
-Sources/GorAVSubtitles/SubtitleCueDelivery.swift	9265	14490ed73f9b4af8a0b0035a74ab490c4046db239b5261477f007c59f783e6e5	module:GorAVSubtitles
-Sources/GorAVSubtitles/SubtitleCueOutput.swift	4722	85240ba85c7cba7c763c0bd7b19fc2446fe4f60661971c041ff748e995133460	module:GorAVSubtitles
-Sources/GorAVSubtitles/SubtitlePacketSequencer.swift	2114	1e5e9ec4f67b5313b38a3465cccf4888050e6da34062bdc895f0032de5288cfb	module:GorAVSubtitles
-Sources/GorAVSubtitles/SubtitlePlan.swift	30519	3842a55857391b1ae9b9604052fc7d317e77e2dc597a81432843e825ed4fa0af	module:GorAVSubtitles
-Sources/GorAVSubtitles/SubtitleSchedule.swift	5786	845bf18470daea7e7c71e5ab9e08cce9f83cff023971c35a4f6343ddfeb08995	module:GorAVSubtitles
-Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	9518	8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846	module:GorAVSubtitles
-Sources/GorAVSubtitles/SubtitleSidecarSession.swift	14986	162e20a3e8f80aff589ba8cdf9f2d75fee6a2964ff43579f48157a6d0a17f2cf	module:GorAVSubtitles
-Sources/GorAVSubtitles/SubtitleTrack.swift	6136	2e2995b444e199910f2fb2a4bb24a33a030cd2caf3b9483dc84599da7d570fec	module:GorAVSubtitles
-Sources/GorAVSubtitles/SubtitleTypography.swift	10736	937c3bcebf997ff3c3300bfcb14fe90b54af3c8f25f8ecaa8e734728f2eb1c2b	module:GorAVSubtitles
-Sources/GorAVSubtitles/VTTParser.swift	20114	39bdbf314336dce84def0c1bf30cf6fe93fbe1a2f38f194ddcd2150bce4d0e1d	module:GorAVSubtitles
-Sources/run/ASSCOLOURREFUSAL-tests.swift	6548	4d41163a601dde9cd0d7f31774c7b70a5b77cdff0a1939485cd1e77b9e011f4a	test
+path	bytes	sha256	role	state	removed_by
+TASK.md	2757	fad8a94ebce44e0a39ba2759cb638d01101c0a6998cdcb711bbd7d26cb2d3089	card	present	
+run.sh	124	18a982a9efae343dbdb78faf2fe920f6c83aed18501ddb069fc50f843bafc1e9	check	present	
+files/Package.swift	-	-	payload	removed	071748820 privacy
+files/Sources/GorAVSubtitles/ASSParser.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/EmbeddedCuePacket.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/EmbeddedCueSession.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SRTParser.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SubtitleAutoLoad.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SubtitleController.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SubtitleCue.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SubtitleCueDelivery.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SubtitleCueOutput.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SubtitlePacketSequencer.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SubtitlePlan.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SubtitleSchedule.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SubtitleSidecarSession.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SubtitleTrack.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/SubtitleTypography.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/GorAVSubtitles/VTTParser.swift	-	-	payload	removed	5e7f139d5 privacy
+files/Sources/run/ASSCOLOURREFUSAL-tests.swift	-	-	payload	removed	5e7f139d5 privacy
+Package.swift	-	-	build	never-carried	-
+Sources/GorAVSubtitles/ASSParser.swift	-	-	patched	never-carried	-
+Sources/GorAVSubtitles/EmbeddedCuePacket.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/EmbeddedCueSession.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SRTParser.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SubtitleAutoLoad.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SubtitleController.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SubtitleCue.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SubtitleCueDelivery.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SubtitleCueOutput.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SubtitlePacketSequencer.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SubtitlePlan.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SubtitleSchedule.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SubtitleSidecarPlan.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SubtitleSidecarSession.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SubtitleTrack.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/SubtitleTypography.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/GorAVSubtitles/VTTParser.swift	-	-	module:GorAVSubtitles	never-carried	-
+Sources/run/ASSCOLOURREFUSAL-tests.swift	-	-	test	never-carried	-

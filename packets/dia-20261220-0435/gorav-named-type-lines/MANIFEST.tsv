@@ -1,4 +1,4 @@
-path	bytes	sha256	role
-SPEC.md	1444	a3edaa2506a0552b14f79361c3fdf6ef50c37631d0b48d97374df60f6073bd94	card
-files/check-named-type-lines.py	1317	5af8967422484b0647192c6201bc5848cbe6e00e932c94b5a71c16a84d296de4	payload
-run.sh	1634	4434151b21f0726d6fe992de5d6d2d49775beb23ff71a936e3c66ad580fecf16	check
+path	bytes	sha256	role	state	removed_by
+SPEC.md	1444	a3edaa2506a0552b14f79361c3fdf6ef50c37631d0b48d97374df60f6073bd94	card	present	
+files/check-named-type-lines.py	1317	5af8967422484b0647192c6201bc5848cbe6e00e932c94b5a71c16a84d296de4	payload	present	
+run.sh	1634	4434151b21f0726d6fe992de5d6d2d49775beb23ff71a936e3c66ad580fecf16	check	present	

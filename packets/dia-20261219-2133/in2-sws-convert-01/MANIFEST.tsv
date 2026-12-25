@@ -1,4 +1,8 @@
-path	bytes	sha256	role
-check.py	534	4875c0559c9237cf355c81bc2c16a6dbcbf7eff479c9a976306a7c107c79ac7b	payload
-sws-arm.log	126	33af301c66de8f95be9f49da6f2abef2c33110f1c2ae35c7143d59552fcffb74	payload
-sws.log	126	86c4b4d0719f0178f26531f7a43d151104c20347119ef9cdeac2283431b228df	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	2391	fc5ed219ff716cdac22304d34ae8f157ef0dc3c7ba808f2f372130b992dfe9da	card	present	
+files/check.py	534	4875c0559c9237cf355c81bc2c16a6dbcbf7eff479c9a976306a7c107c79ac7b	payload	present	
+files/sws-arm.log	126	33af301c66de8f95be9f49da6f2abef2c33110f1c2ae35c7143d59552fcffb74	payload	present	
+files/sws.log	126	86c4b4d0719f0178f26531f7a43d151104c20347119ef9cdeac2283431b228df	payload	present	
+run.sh	1085	3ff146f38959b45f6e9223771984432940dcae8425327ecb0361ed7182340f91	check	present	
+files/fixtures/encoder-cost.log	-	-	payload	never-carried	-
+sws.log	-	-	payload	never-carried	-

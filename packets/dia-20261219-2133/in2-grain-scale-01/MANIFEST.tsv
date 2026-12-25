@@ -1,4 +1,7 @@
-path	bytes	sha256	role
-check.py	721	0acf06fb3c0f70b78a28cc2a1aeef7f293ee58071c0e3cdd228c2c9b628a8352	payload
-plan-arm.json	184	f691e061d9808eed258c39fb7fe4d22d281b0a1a7f7d2b6694c06489658338b6	payload
-plan.json	183	16041bcab56558d1d6a7e38a5f988fbe5c5242ec27ebee32687c51911c248e88	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	2309	574d4e7aa2b2202bfce2715fd81e350934f7a66841ae73122c0da4d9c6cfe267	card	present	
+files/check.py	721	0acf06fb3c0f70b78a28cc2a1aeef7f293ee58071c0e3cdd228c2c9b628a8352	payload	present	
+files/plan-arm.json	184	f691e061d9808eed258c39fb7fe4d22d281b0a1a7f7d2b6694c06489658338b6	payload	present	
+files/plan.json	183	16041bcab56558d1d6a7e38a5f988fbe5c5242ec27ebee32687c51911c248e88	payload	present	
+run.sh	730	f3a72725e10a78cb07498cbf3d09925ce1345402087cb86e1033ff82c3d949f7	check	present	
+plan.json	-	-	payload	never-carried	-

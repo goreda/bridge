@@ -1,6 +1,14 @@
-path	bytes	sha256	role
-ledger/fixture/inventory.tsv	251	19bc29333d04e367dfbefd5de95bef0f93ba8363057e98ff1ddd578ef7b036eb	payload
-ledger/fixture/routed-names.tsv	152	bb8c22a8a73985a42dfc6391d273efdc71326b1dcd09234bbe0e51c0dcc43092	payload
-ledger/fixture/routed-sites.tsv	149	08f54aaabeb12a9e6be1a67ba467e4a35cff8379d2496f3f95daea1a97d09c5b	payload
-ledger/ledger.py	5971	fee4c6f58eae59a6eb78d40e2bb2fd93a9311ea2622f27f291df9a6bf685fc9e	payload
-ledger/ledger.tsv	122882	60ad5aa15d202d8cbf75a6f4e1d55cd0ae6ecf750841e6471c6df4e66baf562e	payload
+path	bytes	sha256	role	state	removed_by
+LEDGER-NOTE.md	100	e86c2b9b84e9e79f5bb6924417aa0bc0b380c66ddfaca984b9e2929bced5fbd8	payload	present	
+TASK.md	3590	c25738ee5a7d210ddea91f14eb97182e4b8f4d95f346215bdb8c51b0d369468f	card	present	
+files/ledger/fixture/inventory.tsv	251	19bc29333d04e367dfbefd5de95bef0f93ba8363057e98ff1ddd578ef7b036eb	payload	present	
+files/ledger/fixture/routed-names.tsv	152	bb8c22a8a73985a42dfc6391d273efdc71326b1dcd09234bbe0e51c0dcc43092	payload	present	
+files/ledger/fixture/routed-sites.tsv	149	08f54aaabeb12a9e6be1a67ba467e4a35cff8379d2496f3f95daea1a97d09c5b	payload	present	
+files/ledger/ledger.py	5971	fee4c6f58eae59a6eb78d40e2bb2fd93a9311ea2622f27f291df9a6bf685fc9e	payload	present	
+files/ledger/ledger.tsv	122882	60ad5aa15d202d8cbf75a6f4e1d55cd0ae6ecf750841e6471c6df4e66baf562e	payload	present	
+run.sh	771	36f31a6e8e5bd587a98241a7a09f2365051522327b0c24f99e902ea560d780c0	check	present	
+files/routed/routed-sites.tsv	-	-	payload	never-carried	-
+ledger/fixture/routed-names.tsv	-	-	payload	never-carried	-
+ledger/fixture/routed-sites.tsv	-	-	payload	never-carried	-
+ledger/ledger.py	-	-	payload	never-carried	-
+ledger/ledger.tsv	-	-	payload	never-carried	-

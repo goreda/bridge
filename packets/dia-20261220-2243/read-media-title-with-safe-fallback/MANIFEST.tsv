@@ -1,6 +1,7 @@
-path	bytes	sha256	role
-SPEC.md	2045	85ab1b7a2d696a8fcb10abb63cf54b023cd7ae5a4ea684919a9e6f6f4ed92674	card
-files/anchors.tsv	424	6b1b57e127d62c8a515e6b483d42101d54c4e5e0f87aa567b08665627c7486b0	payload
-files/check-baseline.py	811	608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	payload
-files/pins.tsv	234	691cc4466f2ea6d1406f2e19127bc79efa778d8059dc8e7f8ba2fc4f5d219f7b	payload
-run.sh	71	590cc0178936c1dc65bea022879d95ecc6c948f6d206880cdaf7d19fd8f12583	launcher
+path	bytes	sha256	role	state	removed_by
+SPEC.md	2045	85ab1b7a2d696a8fcb10abb63cf54b023cd7ae5a4ea684919a9e6f6f4ed92674	card	present	
+files/anchors.tsv	424	6b1b57e127d62c8a515e6b483d42101d54c4e5e0f87aa567b08665627c7486b0	payload	present	
+files/check-baseline.py	811	608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	payload	present	
+files/pins.tsv	234	691cc4466f2ea6d1406f2e19127bc79efa778d8059dc8e7f8ba2fc4f5d219f7b	payload	present	
+run.sh	71	590cc0178936c1dc65bea022879d95ecc6c948f6d206880cdaf7d19fd8f12583	launcher	present	
+files/slices/ObservationSurface.swift	-	-	payload	never-carried	-

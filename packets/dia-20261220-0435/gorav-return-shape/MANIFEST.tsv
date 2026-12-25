@@ -1,4 +1,4 @@
-path	bytes	sha256	role
-SPEC.md	1363	2b405b4eab3683ffbc18ea63bc0051d8ee1618bb37863e9157830f1d41e6e2fa	card
-files/check-return-shape.py	1362	5c9274abf6d85413c9d2f0ca9cc4bad66f3388bfc84c6d5115a103aed1ae83d4	payload
-run.sh	1635	ca619f63a41910ca2ab9241b3c977ba456fe25a11d018d95b94761426ca3c61a	check
+path	bytes	sha256	role	state	removed_by
+SPEC.md	1363	2b405b4eab3683ffbc18ea63bc0051d8ee1618bb37863e9157830f1d41e6e2fa	card	present	
+files/check-return-shape.py	1362	5c9274abf6d85413c9d2f0ca9cc4bad66f3388bfc84c6d5115a103aed1ae83d4	payload	present	
+run.sh	1635	ca619f63a41910ca2ab9241b3c977ba456fe25a11d018d95b94761426ca3c61a	check	present	

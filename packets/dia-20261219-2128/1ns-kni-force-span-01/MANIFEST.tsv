@@ -1,5 +1,10 @@
-path	bytes	sha256	role
-expected/pinned.tsv	78	db2b7a4082765d856e045ee86fa93ce5c1a517736cfc23e1920d12d5cae39f55	payload
-harness.py	803	1a7db0c7ae7da666452ab4f4e74b89b3ddf5ac06346aa71812bbbdde4bc31405	payload
-spans-arm.json	259	1c06201d0d7005c99a8f020f1d7f774ac4320ee89e56e3c6dd95d86199448c51	payload
-spans.json	195	17f8137b10db64f20451335dc74cd3d8c8c0fa44fda7842e81504a6f07733124	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	2459	1021c43e089904ace31715b25b7d0643441be24fcebafca59bbc1eaa8d17d0e2	card	present	
+WITHDRAWN.md	625	a4f6288027f978e93fb789a6990959c02b24ca329bc45e9b9be97ed8539781ab	payload	present	
+files/expected/pinned.tsv	78	db2b7a4082765d856e045ee86fa93ce5c1a517736cfc23e1920d12d5cae39f55	payload	present	
+files/harness.py	803	1a7db0c7ae7da666452ab4f4e74b89b3ddf5ac06346aa71812bbbdde4bc31405	payload	present	
+files/spans-arm.json	259	1c06201d0d7005c99a8f020f1d7f774ac4320ee89e56e3c6dd95d86199448c51	payload	present	
+files/spans.json	195	17f8137b10db64f20451335dc74cd3d8c8c0fa44fda7842e81504a6f07733124	payload	present	
+run.sh	1526	b5092fb51a1a585582b88936b1c6492c174846ddc764b2ff03e244709522d5b7	check	present	
+harness.py	-	-	payload	never-carried	-
+spans.json	-	-	payload	never-carried	-

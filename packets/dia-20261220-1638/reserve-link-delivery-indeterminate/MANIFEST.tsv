@@ -1,11 +1,10 @@
-path	bytes	sha256	role
-SPEC.md	2372	45df970883890e5dcb6fd8575b8abf3d2e9219a4757c26137b516a846e2f0e5f	card
-files/check.py	1977	bbe12ec7a497fd4a0feac51f3f546a0b4681d483584433ffaa86e530b2e2fe0f	payload
-files/fixture/arm1/magic-link-core.mjs	4647	3e2be4be4684ad39e93dca4d4e85b23e7e7c56a22067325b056ffb3cc1257e69	data
-files/fixture/arm1/magic-link-routes.mjs	30280	94f5566c7a63a00921b913c3a1bff8b80838e0569c1ee78081c200e098e77940	data
-files/fixture/arm2/magic-link-core.mjs	4691	a119cfa4cf25937937cb70b43c2ee6597cc95f5ce395714bd89948ee0f7ee5e1	data
-files/fixture/arm2/magic-link-routes.mjs	30144	1c1146c491cd84f0e624ba7bee9a29711e64e39251bf11333f9af0991c8fa9ea	data
-files/pins.tsv	532	296a1ffbd7fc9af0e2261ee2d6f368ef490f4f030c4dacd2f5b80f30f0310c9f	data
-files/slices/magic-link-core.mjs	4691	a119cfa4cf25937937cb70b43c2ee6597cc95f5ce395714bd89948ee0f7ee5e1	data
-files/slices/magic-link-routes.mjs	30280	94f5566c7a63a00921b913c3a1bff8b80838e0569c1ee78081c200e098e77940	data
-run.sh	931	86cbb51b8a0fe3fc48834ad9e80a1b88c98f6fbe252d55b92c9c39988c8111fd	check
+path	bytes	sha256	role	state	removed_by
+SPEC.md	2372	45df970883890e5dcb6fd8575b8abf3d2e9219a4757c26137b516a846e2f0e5f	card	present	
+files/check.py	1977	bbe12ec7a497fd4a0feac51f3f546a0b4681d483584433ffaa86e530b2e2fe0f	payload	present	
+files/pins.tsv	532	296a1ffbd7fc9af0e2261ee2d6f368ef490f4f030c4dacd2f5b80f30f0310c9f	data	present	
+run.sh	931	86cbb51b8a0fe3fc48834ad9e80a1b88c98f6fbe252d55b92c9c39988c8111fd	check	present	
+files/fixture/arm1	-	-	payload	removed	071748820 privacy
+files/fixture/arm1/magic-link-core.mjs	4647	3e2be4be4684ad39e93dca4d4e85b23e7e7c56a22067325b056ffb3cc1257e69	data	removed	071748820 privacy
+files/fixture/arm2	-	-	payload	removed	071748820 privacy
+files/fixture/arm2/magic-link-core.mjs	4691	a119cfa4cf25937937cb70b43c2ee6597cc95f5ce395714bd89948ee0f7ee5e1	data	removed	071748820 privacy
+files/slices/magic-link-core.mjs	4691	a119cfa4cf25937937cb70b43c2ee6597cc95f5ce395714bd89948ee0f7ee5e1	data	removed	071748820 privacy

@@ -1,2 +1,3 @@
-path	bytes	sha256	role
-TASK.md	2642	71d0e5218afa60df019270c07b57cba7608087d94c4f8992ebfae8a240f4fbfb	card
+path	bytes	sha256	role	state	removed_by
+TASK.md	2642	71d0e5218afa60df019270c07b57cba7608087d94c4f8992ebfae8a240f4fbfb	card	present	
+files/LIVECONTROL-ZERO-witness.swift	-	-	payload	removed	15d1ae994 privacy

@@ -1,4 +1,5 @@
-path	bytes	sha256	role
-files/check-module-counts.py	3355	8e5e80f27547277b3c88618ab1b3aa5ee4b95c6b0ecc47840b81e69ff8986737	payload
-TASK.md	4586	5ad50f17e87c04d29b53db949c9dca435182c9f5a27008e54a56895cebb824e0	card
-run.sh	5927	8a3e3fb8b48a100ceca86cfc4ee4c1fab8d565e4c187074624ef3289c70824e3	check
+path	bytes	sha256	role	state	removed_by
+TASK.md	4586	5ad50f17e87c04d29b53db949c9dca435182c9f5a27008e54a56895cebb824e0	card	present	
+files/check-module-counts.py	3355	8e5e80f27547277b3c88618ab1b3aa5ee4b95c6b0ecc47840b81e69ff8986737	payload	present	
+run.sh	5927	8a3e3fb8b48a100ceca86cfc4ee4c1fab8d565e4c187074624ef3289c70824e3	check	present	
+files/pins.tsv	-	-	payload	never-carried	-

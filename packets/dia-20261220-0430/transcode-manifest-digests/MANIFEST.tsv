@@ -1,5 +1,5 @@
-path	bytes	sha256	role
-SPEC.md	2269	a5c1c83048463140c92d66512d6d6a2d19dde3cb5339425e5039e49587ae37de	card
-files/check-two-digests.py	1447	1bd30b1c3353962931ca44284be874d08fad05756add3d3730ca71f9fdd228b1	payload
-files/write-manifest.py	901	644eb0e9abf4a66bf9fdce07f5e62eb8ab785264ec94802041e598f9e0dcd14f	payload
-run.sh	2590	9c4097f468c354fa1148827f97bafa4d0071c6eaee4aac38eb8f880806ef1a25	check
+path	bytes	sha256	role	state	removed_by
+SPEC.md	2269	a5c1c83048463140c92d66512d6d6a2d19dde3cb5339425e5039e49587ae37de	card	present	
+files/check-two-digests.py	1447	1bd30b1c3353962931ca44284be874d08fad05756add3d3730ca71f9fdd228b1	payload	present	
+files/write-manifest.py	901	644eb0e9abf4a66bf9fdce07f5e62eb8ab785264ec94802041e598f9e0dcd14f	payload	present	
+run.sh	2590	9c4097f468c354fa1148827f97bafa4d0071c6eaee4aac38eb8f880806ef1a25	check	present	

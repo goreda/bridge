@@ -1,15 +1,15 @@
-path	bytes	sha256	role
-SPEC.md	3604	e49b25bf68b759c4794b0d6966b59aeb982dce73d46ca48150d27427b159cd5c	card
-files/check-f2-plain.py	4661	c2aabc071ba31fea3b5b6ccc4a00e1dfb08af2d1ed8c7f76ae1403dd97013b51	payload
-files/check-structure-after.sh	28081	21892e6f2c42347d1d92d42025c6e0ebfe6473f8f186241a39ea98bac60c4c55	payload
-files/check-structure-before.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload
-files/fx-hyphen-tests/Sources/gor/media-tests/FooTests.swift	204	ff77dbdc7af7a3d7cea6f5a0f6ecf7ea798ebde21d0e072b56977b9083350646	payload
-files/fx-hyphen-tests/docs/STATIONS.tsv	12	bdd83682e726276f770417cf74bdf645639fa87cb629db57745b53a5e669e5de	payload
-files/fx-hyphen-tests/list.txt	39	98c27785c4721b3d5764defa74d9fefe5748304f5c6d2322148b8c472c6ec22e	data
-files/fx-plain-tests-dir/Sources/gor/tests/FooTests.swift	192	630bd03ad93ff99a75be2d8ca7d424dd87535cb21ba0dda5e2983a0e96f3b299	payload
-files/fx-plain-tests-dir/docs/STATIONS.tsv	6	11d5bbdbcdf1fa5aff71bba2bd6f088fb00d00ff9927db0bb482d0b1e10fc578	payload
-files/fx-plain-tests-dir/list.txt	33	e47d08485688340da516c1c362ae4c01a5460d412b56173ae0a11ac589a2dfc1	data
-files/fx-testing-dir/Sources/gor/testing/FooTests.swift	196	6524c06fd862cadc9b73bfa26307416b297649f2c697992c06caf6f34b89abd6	payload
-files/fx-testing-dir/docs/STATIONS.tsv	8	12a61f4e173fb3a11c05d6471f74728f76231b4a5fcd9667cef3af87a3ae4dc2	payload
-files/fx-testing-dir/list.txt	35	ee700f175f700ffbfeea4c939e2be00be2ec5c4dce488738cd999e4fe99ea6eb	data
-run.sh	450	4efcec6d26640b59d9550a5db8a23a7a0cb4f0e2d6d3b48c075ff0a272779c5c	check
+path	bytes	sha256	role	state	removed_by
+SPEC.md	3604	e49b25bf68b759c4794b0d6966b59aeb982dce73d46ca48150d27427b159cd5c	card	present	
+files/check-f2-plain.py	4661	c2aabc071ba31fea3b5b6ccc4a00e1dfb08af2d1ed8c7f76ae1403dd97013b51	payload	present	
+files/check-structure-after.sh	28081	21892e6f2c42347d1d92d42025c6e0ebfe6473f8f186241a39ea98bac60c4c55	payload	present	
+files/check-structure-before.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload	present	
+files/fx-hyphen-tests/docs/STATIONS.tsv	12	bdd83682e726276f770417cf74bdf645639fa87cb629db57745b53a5e669e5de	payload	present	
+files/fx-hyphen-tests/list.txt	39	98c27785c4721b3d5764defa74d9fefe5748304f5c6d2322148b8c472c6ec22e	data	present	
+files/fx-plain-tests-dir/docs/STATIONS.tsv	6	11d5bbdbcdf1fa5aff71bba2bd6f088fb00d00ff9927db0bb482d0b1e10fc578	payload	present	
+files/fx-plain-tests-dir/list.txt	33	e47d08485688340da516c1c362ae4c01a5460d412b56173ae0a11ac589a2dfc1	data	present	
+files/fx-testing-dir/docs/STATIONS.tsv	8	12a61f4e173fb3a11c05d6471f74728f76231b4a5fcd9667cef3af87a3ae4dc2	payload	present	
+files/fx-testing-dir/list.txt	35	ee700f175f700ffbfeea4c939e2be00be2ec5c4dce488738cd999e4fe99ea6eb	data	present	
+run.sh	450	4efcec6d26640b59d9550a5db8a23a7a0cb4f0e2d6d3b48c075ff0a272779c5c	check	present	
+files/fx-hyphen-tests/Sources/gor/media-tests/FooTests.swift	204	ff77dbdc7af7a3d7cea6f5a0f6ecf7ea798ebde21d0e072b56977b9083350646	payload	removed	5e7f139d5 privacy
+files/fx-plain-tests-dir/Sources/gor/tests/FooTests.swift	192	630bd03ad93ff99a75be2d8ca7d424dd87535cb21ba0dda5e2983a0e96f3b299	payload	removed	5e7f139d5 privacy
+files/fx-testing-dir/Sources/gor/testing/FooTests.swift	196	6524c06fd862cadc9b73bfa26307416b297649f2c697992c06caf6f34b89abd6	payload	removed	5e7f139d5 privacy

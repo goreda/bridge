@@ -1,3 +1,5 @@
-path	bytes	sha256	role
-TASK.md	3299	0d50b7ef45871ab2231994159d22f5c7c03c9d7da9f9e9922b4e057ee20ac231	card
-run.sh	572	c614e1a0caac4dfe44aebdded1c4c4cdf933b59c321a148b7e56c99713146cd3	check
+path	bytes	sha256	role	state	removed_by
+TASK.md	3299	0d50b7ef45871ab2231994159d22f5c7c03c9d7da9f9e9922b4e057ee20ac231	card	present	
+run.sh	572	c614e1a0caac4dfe44aebdded1c4c4cdf933b59c321a148b7e56c99713146cd3	check	present	
+files/Package.swift	-	-	payload	removed	6a371f0a6 desk: 28 cards re-cut to the public-surface rule, and the tw
+files/the	-	-	payload	never-carried	-

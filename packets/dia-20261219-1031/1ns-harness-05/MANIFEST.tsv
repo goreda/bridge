@@ -1,5 +1,5 @@
-path	bytes	sha256	role
-TASK.md	867	a08cbd1adbec8e1a4849192b8a9e394a19179aae486da54073e9b694e1ee859c	card
-files/harness/cases.tsv	1491	c8219c15b0420bcc238b639418e782705a1728f5b68f7b43f6ba400040fa5cbc	payload
-files/harness/run_corpus.py	2050	80befc68de98e9a13b0c686dab6fb40e75b0f09209b18cb2413260fad9a0ec99	payload
-run.sh	179	12ef8c0e6d038d9c978495f2780cf1c21c0218d72e47a274e59ad6d1001e8b16	check
+path	bytes	sha256	role	state	removed_by
+TASK.md	867	a08cbd1adbec8e1a4849192b8a9e394a19179aae486da54073e9b694e1ee859c	card	present	
+files/harness/cases.tsv	1491	c8219c15b0420bcc238b639418e782705a1728f5b68f7b43f6ba400040fa5cbc	payload	present	
+files/harness/run_corpus.py	2050	80befc68de98e9a13b0c686dab6fb40e75b0f09209b18cb2413260fad9a0ec99	payload	present	
+run.sh	179	12ef8c0e6d038d9c978495f2780cf1c21c0218d72e47a274e59ad6d1001e8b16	check	present	

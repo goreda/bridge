@@ -1,8 +1,17 @@
-path	bytes	sha256	role
-regen/decide_regen.py	8585	bb2e21425a0bbedf7dcddf9f3762024ecc9baccb6a8cf47eb3c1eeed4ef11451	payload
-regen/fixture/inventory-shifted.tsv	251	5e2d87086615bcc60a54c53c60a8be95319a3a59707260dde6199a9ad702cf29	payload
-regen/fixture/inventory.tsv	251	19bc29333d04e367dfbefd5de95bef0f93ba8363057e98ff1ddd578ef7b036eb	payload
-regen/fixture/routed-names.tsv	170	6abdfd7ea0ddfd0fdadda4461a4352ff7fce0cfa35354a9c0f2917b7a3e5e4c8	payload
-regen/fixture/routed-sites.tsv	149	08f54aaabeb12a9e6be1a67ba467e4a35cff8379d2496f3f95daea1a97d09c5b	payload
-regen/typed-regen-only.tsv	10042	ecebd07582d8c43214ba525e77e592e9abe65ab1dc42285fdbc61c49af88093a	payload
-regen/typed-shipped-only.tsv	120	8eed666db4f6face86d1746dc41728b3481af6c198f0cddcc0074ab5f302dab5	payload
+path	bytes	sha256	role	state	removed_by
+LEDGER-NOTE.md	99	4288106a092780abdb4bfd2cfe50aa1d191934d10735fe14cfde41713b106b53	payload	present	
+TASK.md	5409	24ca178df4bf42f0a4ab5e859632b5f82ffffbd09d935f52723658d4b2ab7758	card	present	
+files/regen/decide_regen.py	8585	bb2e21425a0bbedf7dcddf9f3762024ecc9baccb6a8cf47eb3c1eeed4ef11451	payload	present	
+files/regen/fixture/inventory-shifted.tsv	251	5e2d87086615bcc60a54c53c60a8be95319a3a59707260dde6199a9ad702cf29	payload	present	
+files/regen/fixture/inventory.tsv	251	19bc29333d04e367dfbefd5de95bef0f93ba8363057e98ff1ddd578ef7b036eb	payload	present	
+files/regen/fixture/routed-names.tsv	170	6abdfd7ea0ddfd0fdadda4461a4352ff7fce0cfa35354a9c0f2917b7a3e5e4c8	payload	present	
+files/regen/fixture/routed-sites.tsv	149	08f54aaabeb12a9e6be1a67ba467e4a35cff8379d2496f3f95daea1a97d09c5b	payload	present	
+files/regen/typed-regen-only.tsv	10042	ecebd07582d8c43214ba525e77e592e9abe65ab1dc42285fdbc61c49af88093a	payload	present	
+files/regen/typed-shipped-only.tsv	120	8eed666db4f6face86d1746dc41728b3481af6c198f0cddcc0074ab5f302dab5	payload	present	
+run.sh	1027	28293d4929e376f6286c25c5435e0f5855b31d77e621855b475590d6b59dd361	check	present	
+files/routed/routed-sites.tsv	-	-	payload	never-carried	-
+regen/decide_regen.py	-	-	payload	never-carried	-
+regen/fixture/routed-names.tsv	-	-	payload	never-carried	-
+regen/fixture/routed-sites.tsv	-	-	payload	never-carried	-
+regen/typed-regen-only.tsv	-	-	payload	never-carried	-
+regen/typed-shipped-only.tsv	-	-	payload	never-carried	-

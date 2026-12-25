@@ -1,7 +1,11 @@
-path	bytes	sha256	role
-check.py	1765	200c4138e3fb92978af1444b5c4c583e570acef3913f4427fae3c247ea019446	payload
-expected/verdicts.tsv	165	7729609beaf1e2ef8b2c072da6434348e731ed23d39184f0d5f8a9bf48077fdb	payload
-fixtures/encoder-cost.log	126	86c4b4d0719f0178f26531f7a43d151104c20347119ef9cdeac2283431b228df	payload
-fixtures/receipt.log	192	1b1d98288be5d3396cc6c5f490bbe4e9debe4fc9bba463b25f36d9e79256ac27	payload
-fixtures/render-cost.log	178	584986a4a04ecc78f77f978a46bd422ae2ddae9485b9ef97fd2081f2389f27e6	payload
-scenarios/export-speed.json	1559	16be4c7ad60cdb226dbe4023336ae6dba25fb6aed8c40a9dafbca9407efa7c66	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	3326	d4dd31d6e614a2849d9aa2999400b965bd2bd0baa1806111da35761c4138e8b2	card	present	
+files/check.py	1765	200c4138e3fb92978af1444b5c4c583e570acef3913f4427fae3c247ea019446	payload	present	
+files/expected/verdicts.tsv	165	7729609beaf1e2ef8b2c072da6434348e731ed23d39184f0d5f8a9bf48077fdb	payload	present	
+files/fixtures/encoder-cost.log	126	86c4b4d0719f0178f26531f7a43d151104c20347119ef9cdeac2283431b228df	payload	present	
+files/fixtures/receipt.log	192	1b1d98288be5d3396cc6c5f490bbe4e9debe4fc9bba463b25f36d9e79256ac27	payload	present	
+files/fixtures/render-cost.log	178	584986a4a04ecc78f77f978a46bd422ae2ddae9485b9ef97fd2081f2389f27e6	payload	present	
+files/scenarios/export-speed.json	1559	16be4c7ad60cdb226dbe4023336ae6dba25fb6aed8c40a9dafbca9407efa7c66	payload	present	
+run.sh	2549	ece7d7eba139f18b243a4740f67a2799ce67e6c0934fa56706d8db624c25de1c	check	present	
+check.py	-	-	payload	never-carried	-
+scenarios/export-speed.json	-	-	payload	never-carried	-

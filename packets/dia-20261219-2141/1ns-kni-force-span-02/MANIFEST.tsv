@@ -1,3 +1,8 @@
-path	bytes	sha256	role
-harness.py	1325	9d1e9fcb276d080a1a0e1531df8651eb0692a3bd5688e97b6199d41edb4eec1d	payload
-spans.json	430	5323f72ce4b2cadef14613857492fd45326bc9ffe37e5398a3a96a9ce6f765b5	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	2035	fc1e4c8baae8563adab70463a8fcbd429744175a4ba3361887df6ca0aff06417	card	present	
+WITHDRAWN.md	619	1aa033b02be3928d40740659beca4830b03d3d0040299fec8b0042ab50be06d9	payload	present	
+files/harness.py	1325	9d1e9fcb276d080a1a0e1531df8651eb0692a3bd5688e97b6199d41edb4eec1d	payload	present	
+files/spans.json	430	5323f72ce4b2cadef14613857492fd45326bc9ffe37e5398a3a96a9ce6f765b5	payload	present	
+run.sh	1836	78809ee38b9def53dbd08a3543e28fd8ecec2134e35bfeae6f2be305ba0be9c1	check	present	
+harness.py	-	-	payload	never-carried	-
+spans.json	-	-	payload	never-carried	-

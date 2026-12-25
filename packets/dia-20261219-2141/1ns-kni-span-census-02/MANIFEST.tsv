@@ -1,5 +1,11 @@
-path	bytes	sha256	role
-glyphs-malformed.json	705	4b10ea3337f60730d4d7e2cd10225a5d138006bbef2ba20170b0269002e7a87a	payload
-glyphs-rewritten.json	703	714fb696981ead6cd112dff5f1b3b206a19af662d1a396c39548b90c6eda87e6	payload
-glyphs.json	712	65af58ec5f452b4f8346f5d5fe9c72aaac908a4f447bbf00301704b495277e11	payload
-harness.py	1176	cb72f279b5c6967409b52a2c8de2d6fedfc05986c60c2f007d2215e9db3b71f2	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	2267	0d68e137481653f62a2d61ce7dc5286284d62ba12722b7a0f0d24fed53f70cbe	card	present	
+files/glyphs-malformed.json	705	4b10ea3337f60730d4d7e2cd10225a5d138006bbef2ba20170b0269002e7a87a	payload	present	
+files/glyphs-rewritten.json	703	714fb696981ead6cd112dff5f1b3b206a19af662d1a396c39548b90c6eda87e6	payload	present	
+files/glyphs.json	712	65af58ec5f452b4f8346f5d5fe9c72aaac908a4f447bbf00301704b495277e11	payload	present	
+files/harness.py	1176	cb72f279b5c6967409b52a2c8de2d6fedfc05986c60c2f007d2215e9db3b71f2	payload	present	
+run.sh	1159	ef99cd5a53aec64365d32a59f4da066efbed1ae5e896757213c38d9dd33c6019	check	present	
+glyphs-malformed.json	-	-	payload	never-carried	-
+glyphs-rewritten.json	-	-	payload	never-carried	-
+glyphs.json	-	-	payload	never-carried	-
+harness.py	-	-	payload	never-carried	-

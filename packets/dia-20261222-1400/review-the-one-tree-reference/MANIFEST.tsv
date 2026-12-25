@@ -1,6 +1,7 @@
-path	bytes	sha256	role
-SPEC.md	2629	393af8fe4a1184fb16325b9436262b30535abfa2dccc6e2641412c9bb889c2fb	payload
-files/check.py	3129	26aa59136b5b98238ea3f1110a24dd9d24f47f149408f958b66a54f1c22a0429	payload
-files/claim-fields.txt	219	684a6888199eab315b22f1a10ed8091c74f3df74c59363173c1de3a80d3a0130	payload
-files/pins.tsv	126	5c5d92fe5b08de4509b4f33fd4f1739b0d2f99d1e0435cc3575b8bfc9ada6d8c	data
-run.sh	1300	388c4b8f2b5fb1ca1540973e6e7a96e701e1be3531eeb35532f6f3e589ae1a08	payload
+path	bytes	sha256	role	state	removed_by
+SPEC.md	2629	393af8fe4a1184fb16325b9436262b30535abfa2dccc6e2641412c9bb889c2fb	payload	present	
+files/check.py	3129	26aa59136b5b98238ea3f1110a24dd9d24f47f149408f958b66a54f1c22a0429	payload	present	
+files/claim-fields.txt	219	684a6888199eab315b22f1a10ed8091c74f3df74c59363173c1de3a80d3a0130	payload	present	
+files/pins.tsv	126	5c5d92fe5b08de4509b4f33fd4f1739b0d2f99d1e0435cc3575b8bfc9ada6d8c	data	present	
+run.sh	1300	388c4b8f2b5fb1ca1540973e6e7a96e701e1be3531eeb35532f6f3e589ae1a08	payload	present	
+files/answers.txt	-	-	payload	never-carried	-

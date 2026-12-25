@@ -1,6 +1,6 @@
-path	bytes	sha256	role
-SPEC.md	2569	7ec9a8a18e8963125b0ac1763b2685e4fa67d0f0f281b7ed599c09729ea5b3ef	card
-files/check-rule-options.py	4255	e084cde91884c4fe22d710eb2e3e6e3e3da459dcb98299939db62d5f22bcc586	payload
-files/s2-files.tsv	1297	65a68699aa6155e691f58c5e8a3124f71bc5debc02833fdff44b5335c3f0f09c	data
-files/s2-violations.txt	2188	eaa22dee240a306ac8687c605b66fbdeeb5023a7ae6dd2b3cae1f414368cd247	data
-run.sh	442	f1d9e9f42ce89365d5210dfea24ad676efc03de800e468d2692f155054594116	check
+path	bytes	sha256	role	state	removed_by
+SPEC.md	2569	7ec9a8a18e8963125b0ac1763b2685e4fa67d0f0f281b7ed599c09729ea5b3ef	card	present	
+files/check-rule-options.py	4255	e084cde91884c4fe22d710eb2e3e6e3e3da459dcb98299939db62d5f22bcc586	payload	present	
+files/s2-files.tsv	1297	65a68699aa6155e691f58c5e8a3124f71bc5debc02833fdff44b5335c3f0f09c	data	present	
+files/s2-violations.txt	2188	eaa22dee240a306ac8687c605b66fbdeeb5023a7ae6dd2b3cae1f414368cd247	data	present	
+run.sh	442	f1d9e9f42ce89365d5210dfea24ad676efc03de800e468d2692f155054594116	check	present	

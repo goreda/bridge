@@ -1,12 +1,15 @@
-path	bytes	sha256	role
-check/layer-check.sh	2354	621df8f4acd57d551920a96dabc3d32bfdbec72bf6ed584f9b072a77dc93a737	payload
-check/layer_check.py	19474	bb88a5c6c47f40940c70b8cc1458c0501a80c50d0a15c74273c39a139e88fcf6	payload
-fixture-clean/LAYER-MAP.md	120	73d68da6a2309fb7386b7e55382ae14ca24d27bd6b4ec650fff92016431cc31e	payload
-fixture-clean/Package.swift	218	f903f35011692bd1fdf4d118537c33fef3f30ae18cfa0ff642e6767ac1578385	payload
-fixture-clean/Sources/LowLayer/Low.swift	13	85dcb5beeb38f7bf375fbdf17486168ede8e11478862c20c3f9ca95dea03ccd4	payload
-fixture-clean/Sources/TopLayer/Top.swift	13	9e818f1c3d486ab8c2b9df7e84fe037815fa383708faf4f4c7b85a0f2e4e25b6	payload
-fixture-upward/LAYER-MAP.md	120	73d68da6a2309fb7386b7e55382ae14ca24d27bd6b4ec650fff92016431cc31e	payload
-fixture-upward/Package.swift	218	007f5091ba9ebd441d9fb9ac8cc48f2d485ef6fc60e59f8a4339eac229db9a6a	payload
-fixture-upward/Sources/LowLayer/Low.swift	13	85dcb5beeb38f7bf375fbdf17486168ede8e11478862c20c3f9ca95dea03ccd4	payload
-fixture-upward/Sources/TopLayer/Top.swift	13	9e818f1c3d486ab8c2b9df7e84fe037815fa383708faf4f4c7b85a0f2e4e25b6	payload
-gorav/LAYER-MAP.md	955	8ff126440598db8d849b2fa1d332f9501c35e9842d438f0d78f3b784b7f1b9ac	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	6087	ea08646f29a014f6c4ed95d58e977a7517000eb6378ec7c28b5f6198a3d4e15d	card	present	
+files/check/layer-check.sh	2354	621df8f4acd57d551920a96dabc3d32bfdbec72bf6ed584f9b072a77dc93a737	payload	present	
+files/check/layer_check.py	19474	bb88a5c6c47f40940c70b8cc1458c0501a80c50d0a15c74273c39a139e88fcf6	payload	present	
+files/fixture-clean/LAYER-MAP.md	120	73d68da6a2309fb7386b7e55382ae14ca24d27bd6b4ec650fff92016431cc31e	payload	present	
+files/fixture-upward/LAYER-MAP.md	120	73d68da6a2309fb7386b7e55382ae14ca24d27bd6b4ec650fff92016431cc31e	payload	present	
+files/gorav/LAYER-MAP.md	955	8ff126440598db8d849b2fa1d332f9501c35e9842d438f0d78f3b784b7f1b9ac	payload	present	
+run.sh	4753	4e2412e6ffad31a3321bf4cfa99bc49347cd01eff3f4d760f43ad21b011bccf2	check	present	
+check/layer-check.sh	-	-	payload	never-carried	-
+check/layer_check.py	-	-	payload	never-carried	-
+fixture-clean/LAYER-MAP.md	-	-	payload	never-carried	-
+fixture-clean/Package.swift	-	-	payload	never-carried	-
+fixture-upward/LAYER-MAP.md	-	-	payload	never-carried	-
+fixture-upward/Package.swift	-	-	payload	never-carried	-
+gorav/LAYER-MAP.md	-	-	payload	never-carried	-

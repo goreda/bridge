@@ -1,6 +1,7 @@
-path	bytes	sha256	role
-README.md	76	fd6e92c71d8a52f968a54d8ab4b2967b20edc33b93a0a68cb6353afc0cfc13f5	payload
-SPEC.md	1827	7404a40f58bd0f673c6e7ae474c06d14f9c028814cd4391cbbd673d6cf48f17d	payload
-TASK.md	2283	485bd4236d5b8415f5f44223c57742d1aefd71d5c37b5afaec9a017a66566741	payload
-files/check-main-sha-blobs.py	2083	318d27761fcb45a93af551ee0ac6d9ec4cae1fa34dcc33a2dcefcc02dc7a16af	payload
-run.sh	2768	51cbc898743608119924d73ee5fc8910c8815d22edabcfc10a091b8b94495781	payload
+path	bytes	sha256	role	state	removed_by
+README.md	76	fd6e92c71d8a52f968a54d8ab4b2967b20edc33b93a0a68cb6353afc0cfc13f5	payload	present	
+SPEC.md	1827	7404a40f58bd0f673c6e7ae474c06d14f9c028814cd4391cbbd673d6cf48f17d	payload	present	
+TASK.md	2283	485bd4236d5b8415f5f44223c57742d1aefd71d5c37b5afaec9a017a66566741	payload	present	
+files/check-main-sha-blobs.py	2083	318d27761fcb45a93af551ee0ac6d9ec4cae1fa34dcc33a2dcefcc02dc7a16af	payload	present	
+run.sh	2768	51cbc898743608119924d73ee5fc8910c8815d22edabcfc10a091b8b94495781	payload	present	
+files/pins.tsv	-	-	payload	never-carried	-

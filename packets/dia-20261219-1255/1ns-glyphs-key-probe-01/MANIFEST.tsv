@@ -1,7 +1,15 @@
-path	bytes	sha256	role
-probe/fixtures/broken-v3.glyphs	613	42cfbffab7e80415d386243ee62374921ea014cdd80336ad85520b4a4df7c757	payload
-probe/fixtures/control-v3-nostems.glyphs	532	5e17219ec26a06245229243846bd4f757456954a9aea789a86f3bdd84fec4579	payload
-probe/fixtures/external-v3.glyphs	614	97f74eac9ae709497e54d771b0081e08e601c574fb5e0cb166d1342663223d03	payload
-probe/fixtures/undocumented-key-v3.glyphs	548	15b22e704ce915fdc428f65845ffa2bbdef5104700b5054ebff9de3093759ab4	payload
-probe/fixtures/unsorted-v3.glyphs	614	4c1816e95e8458694cf566f7bea6b91a35df8f4e536d70ed4ff8c4a4b030a2ff	payload
-probe/glyphs_probe.py	12090	4f50031c6e8f50372cd87b779641ecac345264c0224a235e26db888fc211386b	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	6682	a40812b4f38a67107512b861219219933a8ebb98daaf25c83f69179b825ed3e3	card	present	
+files/probe/fixtures/broken-v3.glyphs	613	42cfbffab7e80415d386243ee62374921ea014cdd80336ad85520b4a4df7c757	payload	present	
+files/probe/fixtures/control-v3-nostems.glyphs	532	5e17219ec26a06245229243846bd4f757456954a9aea789a86f3bdd84fec4579	payload	present	
+files/probe/fixtures/external-v3.glyphs	614	97f74eac9ae709497e54d771b0081e08e601c574fb5e0cb166d1342663223d03	payload	present	
+files/probe/fixtures/undocumented-key-v3.glyphs	548	15b22e704ce915fdc428f65845ffa2bbdef5104700b5054ebff9de3093759ab4	payload	present	
+files/probe/fixtures/unsorted-v3.glyphs	614	4c1816e95e8458694cf566f7bea6b91a35df8f4e536d70ed4ff8c4a4b030a2ff	payload	present	
+files/probe/glyphs_probe.py	12090	4f50031c6e8f50372cd87b779641ecac345264c0224a235e26db888fc211386b	payload	present	
+run.sh	493	163040a423a754c506a1ccef43a438225589d7cff460bbdc17525abfe731fbe3	check	present	
+probe/fixtures/broken-v3.glyphs	-	-	payload	never-carried	-
+probe/fixtures/control-v3-nostems.glyphs	-	-	payload	never-carried	-
+probe/fixtures/external-v3.glyphs	-	-	payload	never-carried	-
+probe/fixtures/undocumented-key-v3.glyphs	-	-	payload	never-carried	-
+probe/fixtures/unsorted-v3.glyphs	-	-	payload	never-carried	-
+probe/glyphs_probe.py	-	-	payload	never-carried	-

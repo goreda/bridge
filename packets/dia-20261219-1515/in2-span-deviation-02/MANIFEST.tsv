@@ -1,10 +1,14 @@
-path	bytes	sha256	role
-dev/deviation.py	24611	2c846169ba8b666e262b460c37e1f2660bd52facfb90349d08df734edd5c92ba	payload
-dev/fixtures/square-contour.tsv	9480	413b72726475cf0b225ca4c034afd97911b166090733fe3f1c0e153767fc3ea7	payload
-dev/fixtures/square-spans.tsv	179	827b8f3c95e6c4f52ab0a2f2006cbcc01f74e534062c3f31ed9767b060722222	payload
-dev/fixtures/circle-contour.tsv	3118	e6983bf4439592733c883efb9580f3947c5f17f32f7737d08641f4bf0c032d93	payload
-dev/record/SOURCE.tsv	537	9abf382cdbae99654745a5e210c7e222a74c62388747d045b462efa2e0683e78	payload
-dev/record/SOURCE-LICENSE.txt	4725	e0f20018e350e0b1ba1b4d91999a635a5214d329630ef9f9c6af396f6d2788fa	payload
-dev/record/liberation-sans-bold-2.1.5-contours.tsv	64225	ef6525e5e071848b382baf89f8ef3bad210e06c6f20d23760346dd39b41e2e2b	payload
-dev/record/liberation-sans-bold-2.1.5-span-pairs.tsv	2686	78e41f65ba890ef0a3dabdc53f202f9260c9c2dd2de1612813affb789efc73d6	payload
-dev/record/superseded-unsampled-contours.tsv	64183	58474aef1672391b838e1bde105674c7dfaffbcba95899df73512466c0d15676	payload
+path	bytes	sha256	role	state	removed_by
+TASK.md	8851	89e0c524103b310d951c845922a02ed8f4ab5860d0282dda64a84d1ec8d26d1b	card	present	
+files/dev/deviation.py	24611	2c846169ba8b666e262b460c37e1f2660bd52facfb90349d08df734edd5c92ba	payload	present	
+files/dev/fixtures/circle-contour.tsv	3118	e6983bf4439592733c883efb9580f3947c5f17f32f7737d08641f4bf0c032d93	payload	present	
+files/dev/fixtures/square-contour.tsv	9480	413b72726475cf0b225ca4c034afd97911b166090733fe3f1c0e153767fc3ea7	payload	present	
+files/dev/fixtures/square-spans.tsv	179	827b8f3c95e6c4f52ab0a2f2006cbcc01f74e534062c3f31ed9767b060722222	payload	present	
+files/dev/record/SOURCE-LICENSE.txt	4725	e0f20018e350e0b1ba1b4d91999a635a5214d329630ef9f9c6af396f6d2788fa	payload	present	
+files/dev/record/SOURCE.tsv	537	9abf382cdbae99654745a5e210c7e222a74c62388747d045b462efa2e0683e78	payload	present	
+files/dev/record/liberation-sans-bold-2.1.5-contours.tsv	64225	ef6525e5e071848b382baf89f8ef3bad210e06c6f20d23760346dd39b41e2e2b	payload	present	
+files/dev/record/liberation-sans-bold-2.1.5-span-pairs.tsv	2686	78e41f65ba890ef0a3dabdc53f202f9260c9c2dd2de1612813affb789efc73d6	payload	present	
+files/dev/record/superseded-unsampled-contours.tsv	64183	58474aef1672391b838e1bde105674c7dfaffbcba95899df73512466c0d15676	payload	present	
+run.sh	3391	0a0eaeb48bfc2e4447d8f82ed27f127b4f58aab6680eddac55b0cf655c4d0d7a	check	present	
+dev/record/SOURCE-LICENSE.txt	-	-	payload	never-carried	-
+dev/record/superseded-unsampled-contours.tsv	-	-	payload	never-carried	-
