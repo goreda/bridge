@@ -20,7 +20,16 @@ import sys
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 
 
-SEPARATOR = __import__("re").compile(r"^\|[\s\-:|]+\|$")
+import re
+
+SEPARATOR = re.compile(r"^\|[\s\-:|]+\|$")
+
+# Rule 122's states, as RETURNS-1NS.md lines 21-26 declare them, and every word the two returns files actually use
+# in that cell, measured 2026-12-25: returned 103, returned-not-verified 38, accepted 9, returned-unlanded 7, closed
+# 4, pulled 2, read-only 3, withdrawn 1, superseded 1, hold 1, landed-verified 1, and `-` once. A state the files add
+# later is added here in the same patch that writes it, so the list cannot drift away from what is written.
+STATE_TOKENS = {"returned", "returned-not-verified", "returned-unlanded", "accepted", "closed", "pulled",
+                "read-only", "withdrawn", "superseded", "hold", "landed-verified", "-"}
 
 
 # 2026-12-25 (main): the pipe is the table's delimiter, and Markdown's way to put one inside a cell is `\|`. This
@@ -32,7 +41,16 @@ CELL_SPLIT = __import__("re").compile(r"(?<!\\)\|")
 
 
 def cells(line):
-    return len(CELL_SPLIT.split(line)) - 2
+    # 2026-12-25 (main): this subtracted two for the leading and the trailing pipe, and a row does not always end
+    # with one - `gorav-two-digests` and `gorav-import-closure` carry a Dispositioned note after the state cell and
+    # no closing pipe, so ten cells counted as nine and stayed green. Each end is subtracted only when it is there.
+    parts = CELL_SPLIT.split(line)
+    n = len(parts)
+    if line.startswith("|"):
+        n -= 1
+    if line.rstrip().endswith("|"):
+        n -= 1
+    return n
 
 
 def header_cells(path):
@@ -95,10 +113,27 @@ def main(argv):
                 # the same NOTHING token as a run that had nothing to look at. Every row examined is counted now,
                 # and the pass line says which mode and how many files it read.
                 checked += 1
-                if cells(line) == head:
+                # 2026-12-25 (main): the count is not the check. This compared `==` and so only ever caught a row
+                # that was too NARROW; two rows carrying ten cells against the nine-column header stayed green for
+                # a day. A row is the header's width or it is a fault, whichever way it leans.
+                if cells(line) != head:
+                    print("ROW_SHAPE_FAIL %s:%d has %d cells, the header has %d" % (f, n, cells(line), head))
+                    bad += 1
                     continue
-                print("ROW_SHAPE_FAIL %s:%d has %d cells, the header has %d" % (f, n, cells(line), head))
-                bad += 1
+                # And a row that is exactly nine cells can still say nothing in the one cell that classifies it.
+                # The state cell is held against the vocabulary the returns files declare (RETURNS-1NS.md lines
+                # 21-26, rule 122), and a value that is not in it is named rather than passed: an empty cell and a
+                # sentence where a state belongs are both unreadable, and both were green until now.
+                state = CELL_SPLIT.split(line)[-2].strip()
+                token = (re.split(r"[\s,;:]+", state)[0].strip("`*").lower() if state else "")
+                if not state:
+                    print("ROW_STATE_EMPTY %s:%d the state cell is empty, so the row cannot be classified"
+                          % (f, n))
+                    bad += 1
+                elif token not in STATE_TOKENS:
+                    print("ROW_STATE_UNRECOGNISED %s:%d the state cell reads %r, which is not one of %s"
+                          % (f, n, state[:70], "/".join(sorted(STATE_TOKENS))))
+                    bad += 1
     else:
         for f, line in changed_rows(files):
             if not f:
