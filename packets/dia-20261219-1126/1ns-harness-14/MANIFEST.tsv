@@ -10,10 +10,10 @@ files/harness/timelines/three.tsv	64	1cbbcbb1a2dfa890d5b0e75625be3757831e46bbab1
 files/harness/timelines/zero.tsv	52	38a971d3abff80eb4dabeab983a6819b408ddda1175d14de9ad2c1a0e8be20dd	payload	present	
 run.sh	175	929f942a21ad098e190faa65d742637180db82ab8931ecea11167d9d028f3dd9	check	present	
 harness/rules.py	-	-	payload	never-carried	-
-harness/cases.tsv	2026	b5f03b8583cc56f0deac5d2a05ba0b432c51a15f3a4d23318129e68eb0c5dcab	payload	unclassified	-
-harness/run_corpus.py	2586	321d646fb384898025232f0ce50d57582369a356241005dac616839b3c18163f	payload	unclassified	-
-harness/timelines/equal.tsv	55	da738fec15e06211849aea0ea16bb35cc162e2ecaf1333e20f430f8b40805ac8	payload	unclassified	-
-harness/timelines/gap.tsv	54	4f36d37df6790d8a05bfe6866ea61b20125171692629a0008324c28b5a68485a	payload	unclassified	-
-harness/timelines/overlap.tsv	52	ef038b5f2bf69232a1ce183d5ff52fdef7288609cd138cf0851ae7b2f212268d	payload	unclassified	-
-harness/timelines/three.tsv	64	1cbbcbb1a2dfa890d5b0e75625be3757831e46bbab1fa554d5668d564128506f	payload	unclassified	-
-harness/timelines/zero.tsv	52	38a971d3abff80eb4dabeab983a6819b408ddda1175d14de9ad2c1a0e8be20dd	payload	unclassified	-
+harness/cases.tsv	2026	b5f03b8583cc56f0deac5d2a05ba0b432c51a15f3a4d23318129e68eb0c5dcab	payload	prefix-duplicate	-
+harness/run_corpus.py	2586	321d646fb384898025232f0ce50d57582369a356241005dac616839b3c18163f	payload	prefix-duplicate	-
+harness/timelines/equal.tsv	55	da738fec15e06211849aea0ea16bb35cc162e2ecaf1333e20f430f8b40805ac8	payload	prefix-duplicate	-
+harness/timelines/gap.tsv	54	4f36d37df6790d8a05bfe6866ea61b20125171692629a0008324c28b5a68485a	payload	prefix-duplicate	-
+harness/timelines/overlap.tsv	52	ef038b5f2bf69232a1ce183d5ff52fdef7288609cd138cf0851ae7b2f212268d	payload	prefix-duplicate	-
+harness/timelines/three.tsv	64	1cbbcbb1a2dfa890d5b0e75625be3757831e46bbab1fa554d5668d564128506f	payload	prefix-duplicate	-
+harness/timelines/zero.tsv	52	38a971d3abff80eb4dabeab983a6819b408ddda1175d14de9ad2c1a0e8be20dd	payload	prefix-duplicate	-

@@ -4,6 +4,6 @@ files/arms.tsv	91	8c2e381defba39d541d4012b8b2f007c56bb3372bf12ce869fa2f18d6046b6
 files/check.py	1272	6ecdacc4dd3e9ecfe26b7d3022051582ebf474f0dfd993fe38f20f9ac79b0b30	payload	present	
 files/pins.tsv	289	ae959558f771c21d744025987c0c6f2bba9989177bfa55ca5532f1e42c5321a5	data	present	
 run.sh	973	02c5d91781c7fa93caf73a60ff312a916fcfb3e03e8ba75d0d029f879ac560b1	check	present	
-files/fixture/arm1/unsent-keep.js	2043	2b006e2448b91844f063f6a24e951aeb6ad3c60b5919c9241524de1b7ef27c26	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/fixture/arm2/unsent-keep.js	2077	5ce2a1f3f83d1c33eeea95ac48fc483885b04ec6d764e89fe433af7b22b79fd0	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/slices/unsent-keep.js	2027	dca1ae1ffa8a66154654be28188111631cbc20022b784967062ca6cb4310f2bf	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/fixture/arm1/unsent-keep.js	2043	2b006e2448b91844f063f6a24e951aeb6ad3c60b5919c9241524de1b7ef27c26	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/fixture/arm2/unsent-keep.js	2077	5ce2a1f3f83d1c33eeea95ac48fc483885b04ec6d764e89fe433af7b22b79fd0	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/slices/unsent-keep.js	2027	dca1ae1ffa8a66154654be28188111631cbc20022b784967062ca6cb4310f2bf	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [

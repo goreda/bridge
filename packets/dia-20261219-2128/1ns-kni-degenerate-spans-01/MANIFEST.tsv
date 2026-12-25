@@ -7,5 +7,5 @@ files/harness.py	1479	dfdd0112c42f8d05904b77e243cbc2e09d3b2957d8517680275d7f8fd4
 run.sh	999	e2ec1d29fb3f850604dd67cadb579c4b083df7a276228addc1f484269b5fd6f7	check	present	
 glyphs.json	-	-	payload	never-carried	-
 harness.py	-	-	payload	never-carried	-
-expected/pinned.tsv	95	5953405575917124959b5af77df3255d501b198209f918c789b3a6d4d1e7df00	payload	unclassified	-
-glyphs-arm.json	21787	d53e02cefa5d99c6ee3091d01191ee359a329dfba9e16ffc135b0b07ba826e6f	payload	unclassified	-
+expected/pinned.tsv	95	5953405575917124959b5af77df3255d501b198209f918c789b3a6d4d1e7df00	payload	prefix-duplicate	-
+glyphs-arm.json	21787	d53e02cefa5d99c6ee3091d01191ee359a329dfba9e16ffc135b0b07ba826e6f	payload	prefix-duplicate	-

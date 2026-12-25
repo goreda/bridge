@@ -4,7 +4,7 @@ files/arms.tsv	176	c464b3ab698c56f3d1223628d2fdbb97a0ea7f44fd837fc583b03ab428ac4
 files/pins.tsv	935	91d12318801eba396c3b38da504069195029b1aa585e5c19d52bf364265ca2e5	data	present	
 run.sh	1691	5dd498ebfb599e64bfd9ac5f28da208963c01ae170a0c9691b2fc7f9a4a66392	check	present	
 files/check.mjs	7495	9a1a24770916602646a05683ec8ba15ad98b8cbde919d8620d8ef5af081ecf14	payload	removed	071748820 privacy
-files/fixture/broken/sync.js	33645	bbafe857bf9dfd0c1e4d0ff908589d05d45548729034d87ee3c2e99d18b9ede1	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/fixture/confirm-recovery-reads-the-failure/sync.js	33678	108547138d52ae3b44735b8f56766c07ac14c94d8ac1fa6167ddddf52afd9956	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/fixture/fixed/sync.js	33598	ee2fa691fc58cd660a50101181545bf241f57c00fa30aa226a8bafb7f98a382a	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/slices/sync.js	33266	2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/fixture/broken/sync.js	33645	bbafe857bf9dfd0c1e4d0ff908589d05d45548729034d87ee3c2e99d18b9ede1	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/fixture/confirm-recovery-reads-the-failure/sync.js	33678	108547138d52ae3b44735b8f56766c07ac14c94d8ac1fa6167ddddf52afd9956	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/fixture/fixed/sync.js	33598	ee2fa691fc58cd660a50101181545bf241f57c00fa30aa226a8bafb7f98a382a	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/slices/sync.js	33266	2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [

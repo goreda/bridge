@@ -5,9 +5,9 @@ files/arms.tsv	876	cbff928e70d52035ae9e0b1fbd3cb47253dff0869e925d5094b6502b81940
 files/claim-fields.txt	36	469aa9ee4f866bf4ad4e2d3c2b2302c26702b407298e04fe8c73f5400231ee8a	evidence	present	
 files/pins.tsv	1819	32c5b2b79ae2f0d20936398d961554a5ee899b2ac59d52235ba2a05f7aebfa24	evidence	present	
 run.sh	1705	7fc91ffa3e852fc28ac86693d50c124ff9564adc81eea21b34f89a62be20687b	evidence	present	
-files/fixture/config-trusts-any-shape/sync.js	34379	dc390f60d956911309ec8054cb6524649fb98c1cefaacec260f5f67c4f17e11c	evidence	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/fixture/consume-parse-is-unguarded/sync.js	34237	e4558ae5667d2476094c5a2f5e00482b1dda995b225d269013beb0087f759da0	evidence	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/fixture/fixed/sync.js	34618	0c92e91b7c919931d5db6ac0a367ed8331ba4001008f7796217fdf128506c3cb	evidence	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/fixture/join-collapses-the-config-refusal/sync.js	34537	e496e6266d532d45c9941c6ec9e20c588836cce87123fb03199d078c864a4436	evidence	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/fixture/join-drops-the-status/sync.js	34526	19be54d740221fa542f65e2b90479de6aef7a554060c7f3e875c6179e26a0e69	evidence	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/slices/sync.js	33266	2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744	evidence	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/fixture/config-trusts-any-shape/sync.js	34379	dc390f60d956911309ec8054cb6524649fb98c1cefaacec260f5f67c4f17e11c	evidence	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/fixture/consume-parse-is-unguarded/sync.js	34237	e4558ae5667d2476094c5a2f5e00482b1dda995b225d269013beb0087f759da0	evidence	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/fixture/fixed/sync.js	34618	0c92e91b7c919931d5db6ac0a367ed8331ba4001008f7796217fdf128506c3cb	evidence	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/fixture/join-collapses-the-config-refusal/sync.js	34537	e496e6266d532d45c9941c6ec9e20c588836cce87123fb03199d078c864a4436	evidence	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/fixture/join-drops-the-status/sync.js	34526	19be54d740221fa542f65e2b90479de6aef7a554060c7f3e875c6179e26a0e69	evidence	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/slices/sync.js	33266	2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744	evidence	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [

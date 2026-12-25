@@ -6,6 +6,6 @@ files/fixture/arm2/app-caller.txt	326	871c14fbf34c283bcbc58a025b04bafc27c3eaebe3
 files/pins.tsv	516	c9cf31f18dab30a6d4851b2193021ec6df285b8850480f3d2f6bec6461b5194b	data	present	
 files/slices/app-caller.txt	326	871c14fbf34c283bcbc58a025b04bafc27c3eaebe3621f969714d7dad31cbbad	data	present	
 run.sh	921	ba7bade373e7eaa841b7eccee4eb7e885a765ac4b299258a5af4ac43cb3eac0d	check	present	
-files/fixture/arm1/admin-probe.js	4353	9083b555112251389ff8db9e145ca7fc216631ee30410064706987a945320071	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/fixture/arm2/admin-probe.js	4373	e22524bb8708b5c52e72f21932df7d50fb82fb557318a065d31ab5c6f97bada3	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/slices/admin-probe.js	4386	8d0c2894bbc0389b50f3a088298168903cb82c9e9e463f42de8513b5a5aa4757	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/fixture/arm1/admin-probe.js	4353	9083b555112251389ff8db9e145ca7fc216631ee30410064706987a945320071	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/fixture/arm2/admin-probe.js	4373	e22524bb8708b5c52e72f21932df7d50fb82fb557318a065d31ab5c6f97bada3	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/slices/admin-probe.js	4386	8d0c2894bbc0389b50f3a088298168903cb82c9e9e463f42de8513b5a5aa4757	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [

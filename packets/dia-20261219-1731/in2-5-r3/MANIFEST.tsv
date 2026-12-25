@@ -13,7 +13,7 @@ fixture-clean/Package.swift	-	-	payload	never-carried	-
 fixture-upward/LAYER-MAP.md	-	-	payload	never-carried	-
 fixture-upward/Package.swift	-	-	payload	never-carried	-
 gorav/LAYER-MAP.md	-	-	payload	never-carried	-
-fixture-clean/Sources/LowLayer/Low.swift	13	85dcb5beeb38f7bf375fbdf17486168ede8e11478862c20c3f9ca95dea03ccd4	payload	unclassified	-
-fixture-clean/Sources/TopLayer/Top.swift	13	9e818f1c3d486ab8c2b9df7e84fe037815fa383708faf4f4c7b85a0f2e4e25b6	payload	unclassified	-
-fixture-upward/Sources/LowLayer/Low.swift	13	85dcb5beeb38f7bf375fbdf17486168ede8e11478862c20c3f9ca95dea03ccd4	payload	unclassified	-
-fixture-upward/Sources/TopLayer/Top.swift	13	9e818f1c3d486ab8c2b9df7e84fe037815fa383708faf4f4c7b85a0f2e4e25b6	payload	unclassified	-
+fixture-clean/Sources/LowLayer/Low.swift	13	85dcb5beeb38f7bf375fbdf17486168ede8e11478862c20c3f9ca95dea03ccd4	payload	bytes-elsewhere	-
+fixture-clean/Sources/TopLayer/Top.swift	13	9e818f1c3d486ab8c2b9df7e84fe037815fa383708faf4f4c7b85a0f2e4e25b6	payload	bytes-elsewhere	-
+fixture-upward/Sources/LowLayer/Low.swift	13	85dcb5beeb38f7bf375fbdf17486168ede8e11478862c20c3f9ca95dea03ccd4	payload	bytes-elsewhere	-
+fixture-upward/Sources/TopLayer/Top.swift	13	9e818f1c3d486ab8c2b9df7e84fe037815fa383708faf4f4c7b85a0f2e4e25b6	payload	bytes-elsewhere	-

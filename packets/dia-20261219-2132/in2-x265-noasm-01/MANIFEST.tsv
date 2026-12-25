@@ -6,5 +6,5 @@ files/receipt.log	192	1b1d98288be5d3396cc6c5f490bbe4e9debe4fc9bba463b25f36d9e792
 run.sh	1086	54bbfe6ad2b2dc668b619c29040bfd65807b92a0da46ca699d2edfdc42746389	check	present	
 files/fixtures/receipt.log	-	-	payload	never-carried	-
 receipt.log	-	-	payload	never-carried	-
-check.py	542	57ab5668bee6a03f653a2f6be8ca254e1ce6589c342f0072674de7da14016294	payload	unclassified	-
-receipt-arm.log	184	7b2e9d5f8202473e544bf2cdac1d7ea29b422c43abaec2802390bdb6076f598f	payload	unclassified	-
+check.py	542	57ab5668bee6a03f653a2f6be8ca254e1ce6589c342f0072674de7da14016294	payload	prefix-duplicate	-
+receipt-arm.log	184	7b2e9d5f8202473e544bf2cdac1d7ea29b422c43abaec2802390bdb6076f598f	payload	prefix-duplicate	-

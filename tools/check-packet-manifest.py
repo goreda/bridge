@@ -119,6 +119,7 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
     recorded_uncommitted = 0
     prefix_duplicate = 0
     bytes_elsewhere = 0
+    derived_state_rows = 0
     unclassified = 0
     readback_compared = 0
     readback_mismatch = 0
@@ -209,7 +210,13 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
                       'what the row keeps)' % (scope, packet, rel, size, digest))
                 bad += 1
             else:
-                unclassified += 1
+                # The branch counts rows whose state the tree derives. The name says that now, and the number of rows
+                # actually WRITTEN `unclassified` is kept beside it - on 2026-12-25 the line said
+                # unclassified_kept=192 while the tree held not one unclassified row, and a reader took it for 192
+                # broken rows (main). A counter whose name and whose count have parted is worse than no counter.
+                derived_state_rows += 1
+                if state == 'unclassified':
+                    unclassified += 1
             continue
         if state not in ('present',):
             print('BAD_STATE scope=%s dir=%s %s state=%r' % (scope, packet, rel, state)); bad += 1; continue
@@ -264,17 +271,17 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
             print('UNLISTED scope=%s dir=%s %s' % (scope, packet, rel)); bad += 1
     if bad:
         print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad=%d rows=%d present=%d removed=%d never_carried=%d '
-              'unclassified=%d tracked_ok=%d tracked_untracked=%d tracked_not_checked=%d recorded_uncommitted=%d '
+              'derived_state_rows=%d unclassified=%d tracked_ok=%d tracked_untracked=%d tracked_not_checked=%d recorded_uncommitted=%d '
               'prefix_duplicate=%d bytes_elsewhere=%d readback_compared=%d readback_mismatch=%d'
-              % (scope, packet, bad, len(rows) - 1, len(rows) - 1 - removed - never_carried - unclassified, removed,
-                 never_carried, unclassified, tracked_ok, tracked_untracked, tracked_not_checked, recorded_uncommitted,
+              % (scope, packet, bad, len(rows) - 1, len(rows) - 1 - removed - never_carried - derived_state_rows, removed,
+                 never_carried, derived_state_rows, unclassified, tracked_ok, tracked_untracked, tracked_not_checked, recorded_uncommitted,
                  prefix_duplicate, bytes_elsewhere, readback_compared, readback_mismatch))
         return 1, len(rows) - 1
-    print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d present=%d removed=%d never_carried=%d unclassified=%d '
+    print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d present=%d removed=%d never_carried=%d derived_state_rows=%d unclassified=%d '
           'tracked_ok=%d tracked_untracked=%d tracked_not_checked=%d recorded_uncommitted=%d prefix_duplicate=%d '
           'bytes_elsewhere=%d readback_compared=%d readback_mismatch=%d'
-          % (scope, packet, len(rows) - 1, len(rows) - 1 - removed - never_carried - unclassified, removed,
-             never_carried, unclassified, tracked_ok, tracked_untracked, tracked_not_checked, recorded_uncommitted,
+          % (scope, packet, len(rows) - 1, len(rows) - 1 - removed - never_carried - derived_state_rows, removed,
+             never_carried, derived_state_rows, unclassified, tracked_ok, tracked_untracked, tracked_not_checked, recorded_uncommitted,
              prefix_duplicate, bytes_elsewhere, readback_compared, readback_mismatch))
     return 0, len(rows) - 1
 
@@ -314,7 +321,7 @@ if sweep:
                     if m.parent not in packets)
     bad_packets = 0
     rows_tree = 0
-    present_tree = removed_tree = missing_tree = never_carried_tree = unclassified_tree = 0
+    present_tree = removed_tree = missing_tree = never_carried_tree = derived_state_tree = unclassified_tree = 0
     tracked_ok_tree = tracked_untracked_tree = 0
     tracked_not_checked_tree = 0
     recorded_uncommitted_tree = 0
@@ -348,6 +355,7 @@ if sweep:
                 present_tree += int(_f.get("present", 0))
                 removed_tree += int(_f.get("removed", 0))
                 never_carried_tree += int(_f.get("never_carried", 0))
+                derived_state_tree += int(_f.get("derived_state_rows", 0))
                 unclassified_tree += int(_f.get("unclassified", 0))
                 tracked_ok_tree += int(_f.get("tracked_ok", 0))
                 tracked_untracked_tree += int(_f.get("tracked_untracked", 0))
@@ -363,9 +371,11 @@ if sweep:
             bad_packets += 1
             rc |= _rc
             sys.stdout.write(_buf.getvalue())
-    print("PACKET_MANIFEST_STATES scope=tree present=%d removed_by_rule=%d never_carried=%d unclassified_kept=%d "
+    print("PACKET_MANIFEST_STATES scope=tree present=%d removed_by_rule=%d never_carried=%d derived_state_rows=%d "
+          "unclassified=%d "
           "missing_unexplained=%d recorded_uncommitted=%d prefix_duplicate=%d bytes_elsewhere=%d"
-          % (present_tree, removed_tree, never_carried_tree, unclassified_tree, missing_tree, recorded_uncommitted_tree,
+          % (present_tree, removed_tree, never_carried_tree, derived_state_tree, unclassified_tree, missing_tree,
+             recorded_uncommitted_tree,
              prefix_duplicate_tree, bytes_elsewhere_tree))
     # READBACK, at the tree. A zero here means the manifest column and this tree agree row for row, and it says how
     # many rows it compared so a reader can tell a clean readback from a readback that examined nothing.

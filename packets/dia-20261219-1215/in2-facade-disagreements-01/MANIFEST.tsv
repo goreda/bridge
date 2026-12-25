@@ -13,5 +13,5 @@ dis/fixture/regen.tsv	-	-	payload	never-carried	-
 dis/fixture/sites.tsv	-	-	payload	never-carried	-
 dis/operation-mismatches.tsv	-	-	payload	never-carried	-
 files/routed/routed-sites.tsv	-	-	payload	never-carried	-
-dis/disagreements.py	6423	07673e30dd664da19607c54c28c74ae39f1d42b5b5aafc2283ce702351e550da	payload	unclassified	-
-dis/fixture/shipped.tsv	194	2a5bc48ed52ed437aee6cb4106354d9d360d184a6159b9af29729fbf7700b23c	payload	unclassified	-
+dis/disagreements.py	6423	07673e30dd664da19607c54c28c74ae39f1d42b5b5aafc2283ce702351e550da	payload	prefix-duplicate	-
+dis/fixture/shipped.tsv	194	2a5bc48ed52ed437aee6cb4106354d9d360d184a6159b9af29729fbf7700b23c	payload	prefix-duplicate	-

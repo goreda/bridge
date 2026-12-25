@@ -6,6 +6,6 @@ files/dev/fixtures/square-spans.tsv	179	827b8f3c95e6c4f52ab0a2f2006cbcc01f74e534
 files/dev/record/lab-span-pairs.tsv	12001	c8b6327852a8d8db5697d43b8b5b161a4afea7839a0ff5584f9aa18fe15cc5fd	payload	present	
 run.sh	1100	cd7c1d23d045eae6fc77f76ccfe3ffd22b5aaf60ff04738514a3407f2cc2a978	check	present	
 dev/record/lab-span-pairs.tsv	-	-	payload	never-carried	-
-dev/deviation.py	8636	6037edbf4573bbc24457086cdbbe8aba2828046833378c00ecdc94cfe8386b57	payload	unclassified	-
-dev/fixtures/square-contour.tsv	9480	413b72726475cf0b225ca4c034afd97911b166090733fe3f1c0e153767fc3ea7	payload	unclassified	-
-dev/fixtures/square-spans.tsv	179	827b8f3c95e6c4f52ab0a2f2006cbcc01f74e534062c3f31ed9767b060722222	payload	unclassified	-
+dev/deviation.py	8636	6037edbf4573bbc24457086cdbbe8aba2828046833378c00ecdc94cfe8386b57	payload	prefix-duplicate	-
+dev/fixtures/square-contour.tsv	9480	413b72726475cf0b225ca4c034afd97911b166090733fe3f1c0e153767fc3ea7	payload	prefix-duplicate	-
+dev/fixtures/square-spans.tsv	179	827b8f3c95e6c4f52ab0a2f2006cbcc01f74e534062c3f31ed9767b060722222	payload	prefix-duplicate	-

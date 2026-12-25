@@ -6,6 +6,6 @@ files/fixture/arm1/check.py	1171	e4b422a85ced072adb477ccb17afe92015222d8324c4a52
 files/fixture/arm2/check.py	1171	e4b422a85ced072adb477ccb17afe92015222d8324c4a52ebba6d8678f8d5f90	payload	present	
 files/pins.tsv	232	3ef168c60d3e142ad92abfe049ab0254c811e2aeb63679142f6a98896627059d	data	present	
 run.sh	979	166fc8ec6cdbd1038864f1b619f45cfee2a2ea061709d7cad870064699a1441c	check	present	
-files/fixture/arm1/state-merge.js	13112	a597c4de53629dda5a48ea3824ae99acbbdcc49a65b8195e336b4f577af36f24	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/fixture/arm2/state-merge.js	13126	d225f590b3bc63559a208f611d051496c66db0f8338a4158d807896e27573334	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/slices/state-merge.js	13125	27b7fd4c6e25e73c84f40707c6d70406be56c74749f009818b5685e881ef7fe4	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/fixture/arm1/state-merge.js	13112	a597c4de53629dda5a48ea3824ae99acbbdcc49a65b8195e336b4f577af36f24	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/fixture/arm2/state-merge.js	13126	d225f590b3bc63559a208f611d051496c66db0f8338a4158d807896e27573334	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/slices/state-merge.js	13125	27b7fd4c6e25e73c84f40707c6d70406be56c74749f009818b5685e881ef7fe4	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [

@@ -5,7 +5,7 @@ files/arms.tsv	187	6b667181f47fcc4942d0d5b105b12cdacf7f3a5250eea786d29e1095791a3
 files/claim-fields.txt	16	3d9f76f3edf644f325e5264a719714f28194904d2ef3a97bd47e8a97233b8bde	payload	present	
 files/pins.tsv	1304	b2f17a2edf6342eee5ad44f4501cca1d9c38d2746edd51232e4eb77a75ad55c7	payload	present	
 run.sh	1809	8664a7f69ffc444308d3463d1bacfb3cc015cf5e919584efbb9e35ccbe83aaf5	check	present	
-files/fixture/array-is-a-success/sync.js	33997	9116a6c0ba8d0b4e6067bc04193482d92bc79f958eaf5d29e2473b557363251d	payload	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/fixture/fixed/sync.js	34020	51cd01d443a3603fe309ee14d82279a2597225cb0e8fd744f2d080edd6af01de	payload	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/fixture/null-body-is-a-success/sync.js	34011	52f9ace7a2f8a52400e505aba814fb39dc923d125a07110df8297e268874257f	payload	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/slices/sync.js	33266	2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744	payload	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/fixture/array-is-a-success/sync.js	33997	9116a6c0ba8d0b4e6067bc04193482d92bc79f958eaf5d29e2473b557363251d	payload	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/fixture/fixed/sync.js	34020	51cd01d443a3603fe309ee14d82279a2597225cb0e8fd744f2d080edd6af01de	payload	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/fixture/null-body-is-a-success/sync.js	34011	52f9ace7a2f8a52400e505aba814fb39dc923d125a07110df8297e268874257f	payload	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/slices/sync.js	33266	2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744	payload	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [

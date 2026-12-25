@@ -5,5 +5,5 @@ files/plan-arm.json	515	905f3afda59caa8eea17031963173ee7cf6d1ecbb723cf6cf0306a53
 files/plan.json	513	46df3f45dc50edf748390550448af7b3914bef87774ef227bdc535d0978c987f	payload	present	
 run.sh	920	0f4ea7c1ec958a01af8b233d4648881a9a8a6b695690ae39dc848d08c4c532d4	check	present	
 plan.json	-	-	payload	never-carried	-
-check.py	826	97765eef2c75f97d2e53139bb359452657fedd40416f4dbd301b3089e2cb8d98	payload	unclassified	-
-plan-arm.json	515	905f3afda59caa8eea17031963173ee7cf6d1ecbb723cf6cf0306a530731daa0	payload	unclassified	-
+check.py	826	97765eef2c75f97d2e53139bb359452657fedd40416f4dbd301b3089e2cb8d98	payload	prefix-duplicate	-
+plan-arm.json	515	905f3afda59caa8eea17031963173ee7cf6d1ecbb723cf6cf0306a530731daa0	payload	prefix-duplicate	-

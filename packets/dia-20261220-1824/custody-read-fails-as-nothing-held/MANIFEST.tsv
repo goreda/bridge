@@ -10,6 +10,6 @@ files/pins.tsv	500	c6d37799d98eb9951633afc91740566f882e788e26511fdd71960783a62a5
 files/slices/first_line.txt	4	ae52ed8efc8f80657f8cc7af72c6d75336bdf7654a65585d4569739e1d2caec3	data	present	
 files/slices/scan.tsv	99	599090cf5b864ee8c4ec2602abde0a6d6cc6f75df9da0b855da645a97998c037	data	present	
 run.sh	988	4dbdf02b144ab2dd6d84a9c50ee6dd691cfec69a2122409422aad2a283097dee	check	present	
-files/fixture/arm1/app.js	2321	7273d142e3cf90869f50e387974b02e3a562bae0a82b09b54df6c0b5fb76df98	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/fixture/arm2/app.js	2319	30822fd8b63813a0c6e5ca11d5e33d89225de86548c1115a222cb4331c10e242	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
-files/slices/app.js	2308	d094a864828e284bf7b0998e75935aa9b2b798fd87ace4c2b6b5d74edb356168	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/fixture/arm1/app.js	2321	7273d142e3cf90869f50e387974b02e3a562bae0a82b09b54df6c0b5fb76df98	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/fixture/arm2/app.js	2319	30822fd8b63813a0c6e5ca11d5e33d89225de86548c1115a222cb4331c10e242	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [
+files/slices/app.js	2308	d094a864828e284bf7b0998e75935aa9b2b798fd87ace4c2b6b5d74edb356168	data	removed	c9a01ce20 bridge: the 142 product-source files leave the public tree [

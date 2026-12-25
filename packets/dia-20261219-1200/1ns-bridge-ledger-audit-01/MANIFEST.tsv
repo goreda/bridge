@@ -16,6 +16,6 @@ audit/fixture/tree/docs/feed/placed.tsv	-	-	payload	never-carried	-
 audit/fixture/tree/packets/dia-1/pk-a/MANIFEST.tsv	-	-	payload	never-carried	-
 audit/fixture/tree/packets/dia-1/pk-b/MANIFEST.tsv	-	-	payload	never-carried	-
 audit/fixture/tree/returns/r1/NOTE.md	-	-	payload	never-carried	-
-audit/fixture/tree/packets/dia-1/pk-a/TASK.md	2	73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac	payload	unclassified	-
-audit/fixture/tree/packets/dia-1/pk-b/TASK.md	2	73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac	payload	unclassified	-
-audit/fixture/tree/packets/dia-1/pk-c/TASK.md	2	73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac	payload	unclassified	-
+audit/fixture/tree/packets/dia-1/pk-a/TASK.md	2	73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac	payload	prefix-duplicate	-
+audit/fixture/tree/packets/dia-1/pk-b/TASK.md	2	73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac	payload	prefix-duplicate	-
+audit/fixture/tree/packets/dia-1/pk-c/TASK.md	2	73cb3858a687a8494ca3323053016282f3dad39d42cf62ca4e79dda2aac7d9ac	payload	prefix-duplicate	-

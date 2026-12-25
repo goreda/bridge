@@ -6,4 +6,4 @@ files/audit/DemuxerPolicy.swift	-	-	payload	removed	071748820 privacy
 audit/DemuxerPolicy.swift	-	-	payload	never-carried	-
 audit/mutations/drop-field-name.swift	-	-	payload	never-carried	-
 audit/mutations/swap-queue-guards.swift	-	-	payload	never-carried	-
-audit/demux_policy_audit.py	8642	be936a2a0252e44590da96e09652b9955d690b35e94083d2a39d3c9ac2ab09c7	payload	unclassified	-
+audit/demux_policy_audit.py	8642	be936a2a0252e44590da96e09652b9955d690b35e94083d2a39d3c9ac2ab09c7	payload	prefix-duplicate	-

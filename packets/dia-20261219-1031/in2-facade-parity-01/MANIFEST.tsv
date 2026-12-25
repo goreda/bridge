@@ -12,4 +12,4 @@ parity/ledger_check.py	-	-	payload	never-carried	-
 parity/mpv-surface-notes.md	-	-	payload	never-carried	-
 parity/mpv-surface.tsv	-	-	payload	never-carried	-
 parity/run.sh	-	-	payload	never-carried	-
-parity/run_corpus.py	3870	d0da944bd87f0fdfe3888c783eee663060894dfdb0efa4b09ddb58236cd17185	payload	unclassified	-
+parity/run_corpus.py	3870	d0da944bd87f0fdfe3888c783eee663060894dfdb0efa4b09ddb58236cd17185	payload	prefix-duplicate	-

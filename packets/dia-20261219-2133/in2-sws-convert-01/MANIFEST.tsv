@@ -6,5 +6,5 @@ files/sws.log	126	86c4b4d0719f0178f26531f7a43d151104c20347119ef9cdeac2283431b228
 run.sh	1085	3ff146f38959b45f6e9223771984432940dcae8425327ecb0361ed7182340f91	check	present	
 files/fixtures/encoder-cost.log	-	-	payload	never-carried	-
 sws.log	-	-	payload	never-carried	-
-check.py	534	4875c0559c9237cf355c81bc2c16a6dbcbf7eff479c9a976306a7c107c79ac7b	payload	unclassified	-
-sws-arm.log	126	33af301c66de8f95be9f49da6f2abef2c33110f1c2ae35c7143d59552fcffb74	payload	unclassified	-
+check.py	534	4875c0559c9237cf355c81bc2c16a6dbcbf7eff479c9a976306a7c107c79ac7b	payload	prefix-duplicate	-
+sws-arm.log	126	33af301c66de8f95be9f49da6f2abef2c33110f1c2ae35c7143d59552fcffb74	payload	prefix-duplicate	-

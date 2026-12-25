@@ -4,4 +4,4 @@ files/check_pins.py	4642	9f89d31ae6c9bab7cd5d09d2deb108136c65301909a9aa0bee8bf56
 files/pins.tsv	538	3d00aaf93fa94a2f46d941ff0f11c69c8ca75f275aae865ed0681df963f34a80	payload	present	
 run.sh	1764	da71af80dc156f139a4956e5c582bc3f91f229b3701369cb26a7d45b64606799	check	present	
 pins.tsv	-	-	payload	never-carried	-
-check_pins.py	2219	bfdb8a8eb1d6fb2e25da92a4fd9cc14757a0b3483baeb52b4bc0176bf0628fa9	payload	unclassified	-
+check_pins.py	2219	bfdb8a8eb1d6fb2e25da92a4fd9cc14757a0b3483baeb52b4bc0176bf0628fa9	payload	bytes-elsewhere	-
