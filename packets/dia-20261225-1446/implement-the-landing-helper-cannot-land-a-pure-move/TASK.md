@@ -5,8 +5,8 @@ and it has no lab queue because it has no lab.
 
 ## The observable defect
 
-`packets/dia-20261225-0801/implement-the-landing-helper-can-land-a-move` landed at `afe6de602` with the claim that
-the helper can land a move. Its own `run.sh` exits 1 in its own fixture, on the tip:
+`packets/dia-20261225-0801/implement-the-landing-helper-can-land-a-move` landed (its pin is in its own dispatch
+row) with the claim that the helper can land a move. Its own `run.sh` exits 1 in its own fixture, on the tip:
 
 ```
 CHECK an-addition-lands PASS rc=0  1 file changed, 1 insertion(+)
