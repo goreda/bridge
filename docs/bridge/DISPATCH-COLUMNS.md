@@ -34,6 +34,19 @@ own a file does not land a patch that writes it. The reason this column exists: 
 file within twenty minutes and its count was whatever landed last - 1,619, then 1,647, then 1,649 - because the queue
 said who held a card and never who owned the file.
 
+## Column 5, and a card whose rows pin one commit
+
+`superseded_packet_commit` names the pin that a row's cut replaced. A card whose rows all pin the same commit has no earlier
+pin to name, so an empty column 5 there is the right answer and not a missing value. The defect a gate should look for is an
+empty column 5 on a row whose card has an earlier cut at a *different* pin. Measured on 2026-12-25 on five cards - 1ns-320,
+1ns-401-r2, 1ns-403-r2, in2-7, implement-a-failed-load-can-be-retried - where two rows carry one pin; a gate that flags those
+five stays red forever, and a red that cannot go green stops being read.
+
+One of those five carries a separate fact that is a record and not a defect to repair: 1ns-401-r2's earlier send pins
+`212bd601`, while the card's 0544 cut is carried by `586ff331`, so the earlier send's own pin is not in the ledger. The send
+happened; the ledger simply never held its pin. It is written down here rather than corrected, because a pin invented to fill
+the gap would be a false record of a real dispatch.
+
 ## Why the rule is here and not in the TSV
 
 A `#` comment line inside `docs/DISPATCH.tsv` breaks the desk card-pointer gate: its resolver reads line 0 as the header
