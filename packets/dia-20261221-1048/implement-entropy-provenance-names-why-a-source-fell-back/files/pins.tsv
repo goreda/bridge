@@ -1,5 +1,5 @@
 source	shipped_file	lines	bytes	sha256	what
 goreda/middots@92beefc85b random.js (read 10:48 +0300)	files/slices/random.js	1-183	9422	e244bbab829d2942da9916076de41afe0b5c8d7e0dfcdc20d0687340b0d7efdc	the file the card reads, byte-identical to the repo blob
-desk fixture, not a repo file	files/fixture/fixed/random.js	-	9516	7dfe6a4e0865b8faa3dd251d7e20ec949e6fc46e28cb437c9c08d01518894ff2	the green arm
-desk fixture, not a repo file	files/fixture/broken/random.js	-	9469	8eb2346d898d6a810dd8ead6f05a2e6d00043ca8397cbe5b3cc12a614fe43375	the red arm
-scan of the shipped range	files/arms.tsv	-	69	44f5558a061edee94b82aad71ba13e70c4fc828619223e1da0a5297c81bc665b	the arms
+desk fixture, not a repo file	files/fixture/fixed/random.js	-	10210	e7aae41fb64b048c4e52e7b68995b2c4fe76fd7c816ee30ac3359515b7fbfbac	the green arm
+desk fixture, not a repo file	files/fixture/broken/random.js	-	9490	84c9521356a1742d1c5cd90b010e9eb444d8e1a312c8c285fde04bbf5b1eb9bc	the red arm
+scan of the shipped range	files/arms.tsv	-	64	0dea8df06d98694a3e1699f66244aa98982067b70dc95502e5f9c5bc570f2955	the arms
