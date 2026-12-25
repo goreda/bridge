@@ -64,8 +64,55 @@ def old_rows(manifest):
     return out
 
 
+def rows_at(rev, relpath):
+    """The rows this packet's manifest carried at <rev>, read from git.
+
+    A dropped row is no longer in the manifest, so a regeneration cannot know it was ever there unless it is told
+    which revision to read. --restore-from names one and its rows are unioned into the set this run derives states for
+    (2026-12-25, main).
+    """
+    out = subprocess.run(["git", "show", "%s:%s" % (rev, relpath)], capture_output=True, text=True, cwd=str(ROOT))
+    rows = {}
+    if out.returncode != 0:
+        return rows
+    for line in out.stdout.splitlines():
+        if not line.strip() or line.startswith("path\t"):
+            continue
+        parts = line.split("\t")
+        if len(parts) >= 4:
+            rows[parts[0].strip()] = (parts[1].strip(), parts[2].strip(), parts[3].strip())
+    return rows
+
+
 def referenced(text):
     return sorted({m.group(1) for m in REF.finditer(text)})
+
+
+_DELETIONS = {}
+
+
+def deletion_index(root):
+    """repo-rooted path -> (abbreviated commit, subject) for the newest commit that deleted it.
+
+    One index for the whole history instead of a `git log` per row: a tree-wide run of 4,588 rows took longer than the
+    run that has to report it (2026-12-25). --abbrev=9 keeps the cell the same in every clone, because %h alone is as
+    long as the clone's object count says it must be.
+    """
+    key = str(root)
+    if key in _DELETIONS:
+        return _DELETIONS[key]
+    out = subprocess.run(["git", "log", "--abbrev=9", "--diff-filter=D", "--name-only", "--format=%h\t%s"],
+                         capture_output=True, text=True, cwd=str(root)).stdout.splitlines()
+    index, cur = {}, None
+    for line in out:
+        if not line.strip():
+            continue
+        if "\t" in line:
+            cur = line.split("\t", 1)
+        elif cur:
+            index.setdefault(line.strip(), (cur[0], cur[1]))
+    _DELETIONS[key] = index
+    return index
 
 
 def removal_of(root, rel):
@@ -80,11 +127,10 @@ def removal_of(root, rel):
     # --abbrev=9: `%h` alone is as long as the clone's object count says it must be, so the same commit came out as
     # 07174882 in one clone and 071748820 in another and a regeneration rewrote 582 removed rows for a spelling. A
     # fixed length makes the cell the same everywhere and still resolves (checked with git cat-file -t on the tip).
-    out = subprocess.run(["git", "log", "--abbrev=9", "--diff-filter=D", "--format=%h\t%s", "--", str(rel)],
-                         capture_output=True, text=True, cwd=str(root)).stdout.strip().splitlines()
-    if not out:
+    hit = deletion_index(root).get(str(rel))
+    if not hit:
         return None, None
-    commit, _, subject = out[0].partition("\t")
+    commit, subject = hit
     rule = "privacy" if ("privacy" in subject.lower() or "product source" in subject.lower()) else subject[:60]
     return commit, rule
 
@@ -116,8 +162,16 @@ def files_of(packet):
 
 def main(argv):
     write = "--write" in argv
-    args = [a for a in argv if not a.startswith("--")]
-    unknown = [a for a in argv if a.startswith("--") and a != "--write"]
+    restore_from = None
+    if "--restore-from" in argv:
+        i = argv.index("--restore-from")
+        if i + 1 >= len(argv):
+            print("BAD_ARG --restore-from needs a revision, so this run did not happen")
+            return 2
+        restore_from = argv[i + 1]
+    skip = {restore_from} if restore_from else set()
+    args = [a for a in argv if not a.startswith("--") and a not in skip]
+    unknown = [a for a in argv if a.startswith("--") and a not in ("--write", "--restore-from")]
     if unknown:
         print("BAD_ARG %s: this tool does not understand %s, so it did not run" % (pathlib.Path(__file__).name, ", ".join(unknown)))
         return 2
@@ -142,22 +196,35 @@ def main(argv):
             if f.is_file():
                 text += f.read_text(encoding="utf-8", errors="replace")
         known = old_rows(manifest)
+        if restore_from:
+            for rel, row in rows_at(restore_from, str(manifest.relative_to(ROOT))).items():
+                known.setdefault(rel, row)
         # Two ways a packet can promise a payload it does not hold: the card text writes the path under files/, or
         # the old manifest lists the path and the card text names its file. Neither is dropped - dropping the row
         # would turn a missing payload into a manifest that passes - and neither is a refusal any more: a path the
         # packet does not hold is `removed` when history shows the commit that deleted it, and `never-carried` when
         # history shows no deletion at all (2026-12-25, main).
-        removed_rows, never_carried = [], []
+        removed_rows, never_carried, unclassified = [], [], []
         for rel in sorted(known):
             if (packet / rel).exists():
                 continue
-            if rel.rsplit("/", 1)[-1] not in text:
-                continue
             commit, rule = removal_of(ROOT, (packet / rel).relative_to(ROOT))
-            if not commit:
-                never_carried.append(rel)
-            else:
+            if commit:
                 removed_rows.append((rel, (known[rel][0], known[rel][1]), commit, rule))
+                continue
+            if rel.rsplit("/", 1)[-1] in text:
+                never_carried.append(rel)
+                continue
+            # 2026-12-25 (main): this row used to be dropped because the card does not mention it, and the write run
+            # of the four-state schema dropped 813 rows across 59 packets that way. A row the tool cannot check is
+            # kept and its state is derived, not chosen: no deletion in history and no file in the tree, so neither
+            # the tree nor the record can say it was carried or removed. If the old manifest recorded bytes and a
+            # digest the packet held something at that path, and that gets its own state, `unclassified`, counted and
+            # named - never a tidy label.
+            if known[rel][0].isdigit() and len(known[rel][1]) == 64:
+                unclassified.append(rel)
+            else:
+                never_carried.append(rel)
         for rel in referenced(text):
             if (packet / rel).exists():
                 continue
@@ -187,6 +254,17 @@ def main(argv):
         for rel in sorted(never_carried):
             rows.append("%s\t-\t-\t%s\tnever-carried\t-"
                         % (rel, role_for(rel, known)))
+        for rel in sorted(unclassified):
+            rows.append("%s\t%s\t%s\t%s\tunclassified\t-"
+                        % (rel, known[rel][0], known[rel][1], role_for(rel, known)))
+        kept_unmentioned = [rel for rel in never_carried if rel.rsplit("/", 1)[-1] not in text]
+        removed_unmentioned = [r[0] for r in removed_rows if r[0].rsplit("/", 1)[-1] not in text]
+        if kept_unmentioned or unclassified or removed_unmentioned:
+            print("REGEN_UNMENTIONED %s %d row(s) the card does not mention, kept: removed=%d never_carried=%d "
+                  "unclassified=%d: %s"
+                  % (packet, len(kept_unmentioned) + len(unclassified) + len(removed_unmentioned),
+                     len(removed_unmentioned), len(kept_unmentioned), len(unclassified),
+                     ", ".join((removed_unmentioned + kept_unmentioned + unclassified)[:4])))
         new = "\n".join(rows) + "\n"
         before = len(known)
         after = len(rows) - 1
