@@ -77,6 +77,15 @@ def main():
             continue
         card, status, landing = cells[0], cells[ci].strip(), cells[li].strip()
         verified = cells[vi].strip() if vi is not None and len(cells) > vi else ''
+        # every published cell except the Bridge pin columns is scanned for a hex fragment: twice tonight a
+        # column was closed while another still carried one, and a check that watches one field watches nothing.
+        pin_cols = {hdr.index(c) for c in ('card', 'packet_commit', 'superseded_packet_commit') if c in hdr}
+        for j, cell in enumerate(cells):
+            if j in pin_cols:
+                continue
+            if re.search(r'(?<![0-9a-f])[0-9a-f]{8,}(?![0-9a-f])', cell):
+                findings.append('%s:%d CELL_HEX %s %s carries %r' % (a.dispatch, n, card, hdr[j], cell[:50]))
+                break
         if re.search(r'[0-9a-f]{7,}', status):
             # a commit id pasted into the prose cell is the same leak as one in landing_commit, and the status
             # column is where the eight rows kept theirs after the landing column was cleaned

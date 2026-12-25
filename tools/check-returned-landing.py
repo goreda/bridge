@@ -21,6 +21,9 @@ STATUS, CARD = "status", "card"
 # the sha is the desk-side check's question, because a public check that asks it is an absence claim with the wrong scope.
 POINTER = re.compile(r"desk:card/([A-Za-z0-9._-]+)")
 THREE = ("landing_commit", "integrator", "target_tree")
+# 2026-12-25: the published table no longer carries a product commit id (docs/DISPATCH-COLUMNS.md). The question
+# this gate asks changed with the contract: `landed` needs landing_verified=yes, `returned` needs landing_verified=no.
+# Filling landing_commit to satisfy the old question would reopen the exposure the column was emptied to close.
 # Rule 186 as amended 2026-12-23 03:13: a row that did not land says why in one of four words.
 # "no-landing-record" is a measurement gap, not a reason, and the gate refuses it.
 # awaiting-owner was the only word for "someone still owes something", which forced every returned card to look like the
@@ -63,9 +66,12 @@ def check(path, baseline):
             # longer asks where the reason is written - it asks whether the verdict and the landing fields agree.
             # `landed` needs all three fields; `returned` needs none of them, because a row that both came back and
             # landed says two things at once. The reason lives in the return record, which is not published.
-            if first == "landed" and len(filled) != 3:
-                bad.append(f"{card}: landed but {', '.join(f for f in THREE if f not in filled)} empty - a landed "
-                           f"row names the commit, the tree and the verification")
+            ver = row[idx["landing_verified"]].strip() if "landing_verified" in idx else ""
+            if first == "landed" and ver != "yes":
+                bad.append(f"{card}: landed but landing_verified={ver!r} - a landed row is backed by an "
+                           f"authorized check (landing_verified=yes)")
+            elif first == "returned" and ver not in ("no", "not-asked", ""):
+                bad.append(f"{card}: returned but landing_verified={ver!r} - a returned row has not landed")
             elif first == "returned" and row[idx["landing_commit"]].strip():
                 # integrator and target_tree describe where the work would land, not that it did; only
                 # landing_commit (and the verification that goes with it) says a landing happened.
