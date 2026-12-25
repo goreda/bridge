@@ -28,6 +28,10 @@ was wanted.
 Project: <middots | gorav | gor | instinct>. Kind: <change | review | report>.
 Base: `<gorav|middots|gor|instinct> <that tree's commit at the cut>`
 
+file: <the one file this card changes, by path>
+station: <the module that owns that file, named the way the product names it>
+new file: <no | yes - and then the neighbour whose naming and internal structure it copies>
+
 The ask, from the <return or card> that named it (<time>): <one paragraph, the seam in the lab's own terms>.
 
 | what | value |
@@ -79,6 +83,37 @@ another place.
    green after it.
 5. The queue row carries the handover (rule 159): `lands at main`, `croupier places`, and "am-clean on `<base>`" rather
    than a quoted sha.
+
+## 5. Every card carries its file, its station and its new-file answer
+
+In force from 2026-12-26 01:03, from the owner's 2026-12-25 21:32 question about where code structure sits in the gorav
+plan. Rule 35 in `DESK-RULES.md` carries the reason; this section is where a card writer meets it.
+
+Three lines, above the ask, in the SPEC's own block:
+
+```
+file: <the one file this card changes, by path>
+station: <the module that owns that file, named the way the product names it>
+new file: <no | yes - and then the neighbour whose naming and internal structure it copies>
+```
+
+A card that names no file is not a card yet. A card that opens a new file without naming its neighbour is returned. A card
+whose change is a patch-shaped Swift file is returned rather than cut.
+
+The lines come from the package's structure rule, `CODE-STRUCTURE.md` at goreda/gorav's root (4,761 B, 93 lines, sha256
+`e9e48d0dadafcf78ad1b725a47b75842e946a88a639f8487356801c9503b78c6`): one station per candidate, and a station is one module
+module directory that the package's source layout names a target. They were written because nothing in the delivered batch carried them: over the 54
+delivered card texts measured at 2026-12-25 21:40 +03, `station` appears 0 times and
+`neighbour`/`komsu` 0 times, and none of the 6 cards open at that moment carried any of the three lines.
+
+Three cards were re-cut under this rule on 2026-12-26: "the surface has no product reader" (one card that merges four),
+`prop-override-policy-no-caller`, and `gorav-import-order`.
+
+What a card can check, and what it cannot: the cut names its base snapshot, so `file:` is checkable as one path that exists
+in that snapshot, `station:` as the directory holding it, and `new file:` for the `no` case and for a neighbour that exists
+there. Three parts stay outside any check a card carries - that a new file actually copies the neighbour it names, the
+station's 150-4,000 line band (which lives in `CODE-STRUCTURE.md`, not in these three lines), and what "patch-shaped"
+means. Until `tools/check-card-shape.py` reads the three lines, this rule is carried by the template and not by the gate.
 
 ## A return arrives as bytes (owner, 2026-12-22 18:15)
 

@@ -300,6 +300,23 @@ same test applies to prose above a table: when the prose described eight columns
 column reference read from the prose was one cell out. A column's meaning lives in its header and nowhere else
 (2026-12-26, main).
 
+## 35. Every card carries its file, its station and its new-file answer
+
+A card that names no file cannot answer its own landing question, and the batch that produced this rule shows it: over the
+54 delivered card texts measured at 2026-12-25 21:40 +03, `station` appears 0 times and
+`neighbour`/`komsu` 0 times, and none of the 6 cards open at that moment carried any of the three lines. So every card
+carries `file:`, `station:` and `new file:` above its ask: the one file it changes, by path; the module that owns that file,
+named the way the product names it; and `no`, or `yes` with the neighbour whose naming, header comment, imports block and
+`// MARK:` order the new file copies. A card whose change is a patch-shaped Swift file is returned rather than cut, a new
+file without a named neighbour is returned, and a card that names no file is not a card yet. It is a shape requirement,
+not a quality one: a card can carry all three lines and still be wrong about the code, and that is a separate review. What this rule cannot check: that a new file copies the neighbour it names, the station's line
+band (which lives in `CODE-STRUCTURE.md`), and what "patch-shaped" means - so a card carrying all three lines is
+shaped, not proven. The
+number is the next in this file's sequence; archived section 35, the branch a Workers Build targets, is a different
+namespace and stays archive-only.
+
+Archive: none. The reason is the measurement in this rule, not an incident.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
