@@ -333,6 +333,25 @@ about the tool.
 
 Archive: none. The reason is the measurement in this rule, not an incident.
 
+## 37. Ask which mode the routine path calls before trusting what it reports
+
+Two invocations of one gate disagreed about that gate's own allow list, and neither was lying. `tools/check-bridge-no-source.py`
+re-measured every allow-list row in full-tree mode and only the rows on the pushed paths in `--changed` mode; the push path
+calls `--changed`, so 61 rows excusing files this tree does not have were invisible to every routine run and visible only to
+the mode nobody ran. The cheap mode was cheap by construction and blind by construction, and the blind one was in the push
+path - so the expensive truth never ran where it mattered.
+
+So a count is reported with three things in the same breath: the mode, the invocation and the count. `list=0` from
+`--changed` and `list=61` from the full mode are both true on the same tree, and the pair is the finding. A number without
+its box is a report about the box.
+
+The general form: before trusting what the routine path reports, ask which mode the routine path calls - and if the answer is
+"the cheap one", the routine is measuring the cheap thing. Both modes now measure the whole list, and its findings ride as a
+debt that may only shrink, so the expensive truth appears on the push line instead of waiting for someone to run the gate by
+hand (2026-12-26).
+
+Archive: none. The reason is the measurement in this rule, not an incident.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
