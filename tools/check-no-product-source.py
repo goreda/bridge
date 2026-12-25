@@ -9,9 +9,32 @@ Refused: anything under a packet's files/Sources/ tree, and any file with a prod
 (.mjs .js .ts .lua .c .h .rs) anywhere under packets/. A .swift or .py file is refused unless its name is one the
 desk writes for itself (check.py, mutate.py, arm-gate.py, check_*.py, witness-*.swift).
 
+THE EXEMPTION IS CONTENT-ADDRESSED (2026-12-25, main). Until today the exemption was a shape - a directory prefix
+or a glob - so `packets/*/fixture*/` and `packets/*/slices/` excused anything dropped under them, at any depth,
+whatever the bytes were. That is how 84 middots product files came to sit on a public repository behind a
+directory called fixture: the path was blessed and the content was not. A shape cannot be content-addressed, so
+there are no shapes any more. Each row is one file:
+
+    <sha256>\t<path>\t<reason>
+
+and the row excuses that path only while the bytes are the bytes the row names. Three outcomes, all counted on
+every run including the green one:
+
+    excused   the path is in the table and its digest is the row's digest
+    changed   the path is in the table and its digest is not the row's - RED, named, and the fix is to justify the
+              new content with a new row, because a blessed path may not carry new content
+    unseen    the table names a path this run did not find - RED, because a row that excuses nothing is a stale
+              excuse, and a table nobody re-reads is how an excuse outlives its reason
+
+A product-source path is not in the table at all: blessing it is the failure this replaces, not a special case of
+it. Those paths stay red until the owner decides, so the red line says `owner_pending=1` rather than presenting
+them as an unexplained failure.
+
 Usage: check-no-product-source.py [packet dir ...]   (default: all of packets/)
+       check-no-product-source.py --self-test        (the four controls, in both directions)
 """
 import fnmatch
+import hashlib
 import os
 import pathlib
 import re
@@ -21,113 +44,444 @@ ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve
 SOURCE_EXT = {".mjs", ".js", ".ts", ".tsx", ".lua", ".c", ".h", ".rs"}
 GUARDED = {".swift", ".py"}
 HARNESS = re.compile(r"^(check\.py|mutate\.py|arm-gate\.py|check_[a-z0-9_]+\.py|mutate_[a-z0-9_]+\.py|witness-[a-z0-9_-]+\.swift)$")
-BASELINE = ROOT / "tools/no-product-source-baseline.txt"
-# A baseline may only fall (main, 2026-12-25). The list was a per-path allow-list with no ceiling, so a known
-# violation and a newly excused one looked identical from outside. The ceiling is pinned here the way the record
-# pins its row count: raising it is a visible act in a diff, and a run over the pin goes red instead of quietly
-# excusing more of the tree.
-BASELINE_MAX_ROWS = 145
-# Rows are the cheap thing and paths are the harm (main, 2026-12-25): one broad glob row passes a row ceiling while
-# excusing a thousand files. Both are bounded, and the run prints both.
-BASELINE_MAX_PATHS = 578
+BASELINE = "tools/no-product-source-baseline.txt"
+SHA = re.compile(r"^[0-9a-f]{64}$")
+# 126 of the 436 rows do not rest on a path name at all: their reason is that the blob appears in none of the five
+# product histories (delivery, gor, gorav, kni, middots). That is the strongest class in the table and the one worth
+# re-verifying, because it is a claim about bytes and it can be re-run: the blob either is an object in a product
+# repository or it is not (2026-12-25, main). A row that wants this reason has to carry the test, not the word.
+PROVENANCE_REASON = "not found in the delivery, gor, gorav, kni or middots history"
 
 
-def baseline():
-    """Excused shapes, with their reason.
-
-    A baseline row is a shape and a reason, not only an exact path (main, 2026-12-25): 614 individual exceptions is
-    not a record anyone maintains, and the three classes this gate has - packet harness, synthetic fixture, and a
-    test fixture that happens to live in lib/ - are each one row with a written reason. A shape is matched exactly,
-    as a directory prefix when it ends in '/', or as a glob (fnmatch).
-    """
-    if not BASELINE.exists():
-        return []
-    rows = []
-    for line in BASELINE.read_text(encoding="utf-8").split("\n"):
-        if not line.strip() or line.lstrip().startswith('#'):
+def load_table(root):
+    """(path -> (sha256, reason), errors). A malformed row is an error, never a row that quietly does nothing."""
+    p = pathlib.Path(root) / BASELINE
+    if not p.exists():
+        return {}, ["EXEMPTION_NO_TABLE %s: no exemption table, so nothing is excused and this run measured no "
+                    "exemption at all" % BASELINE]
+    rows, errors = {}, []
+    for n, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
             continue
-        shape, _, reason = line.partition("\t")
-        if shape.strip():
-            rows.append((shape.strip(), reason.strip()))
-    return rows
+        f = line.split("\t")
+        if len(f) < 3:
+            errors.append("EXEMPTION_BAD_ROW %s:%d %r: a row is sha256, path, reason - three fields, and this has "
+                          "%d" % (BASELINE, n, line[:80], len(f)))
+            continue
+        sha, path, reason = f[0].strip(), f[1].strip(), f[2].strip()
+        if not SHA.match(sha):
+            errors.append("EXEMPTION_BAD_SHA %s:%d %s: the digest is not 64 lowercase hex characters, so the row "
+                          "cannot be checked against any content" % (BASELINE, n, path or line[:60]))
+            continue
+        if not path or not reason:
+            errors.append("EXEMPTION_BAD_ROW %s:%d %s: a row needs a path and a reason on the same line"
+                          % (BASELINE, n, path or line[:60]))
+            continue
+        if path in rows:
+            errors.append("EXEMPTION_DUPLICATE %s:%d %s: a second row for a path that already has one, so which "
+                          "digest is the blessed one would depend on read order" % (BASELINE, n, path))
+            continue
+        rows[path] = (sha, reason)
+    return rows, errors
 
 
-def excused_by(path, rows):
-    """The baseline shape that excuses this path, or None."""
-    for shape, _reason in rows:
-        if shape == path or (shape.endswith("/") and path.startswith(shape)):
-            return shape
-        # A directory shape is a prefix, and fnmatch's '*' does not cross '/', so `packets/*/returns/` has to be
-        # tried as a prefix glob as well - measured 2026-12-25: without this the row excused nothing and the gate
-        # stayed red on the class it was written for.
-        if fnmatch.fnmatch(path, shape) or (shape.endswith("/") and fnmatch.fnmatch(path, shape + "*")):
-            return shape
+def provenance(rows, histories, sizes):
+    """Re-run the provenance claim for every row that makes it. (checked, failed, lines, not_checked).
+
+    The claim is about BYTES: these are not in any of the five product histories. So the test is sha256 of the file
+    against sha256 of every blob each history holds - not `git cat-file -e`, which asks a question in git's own
+    object-id space and would answer "no" for every row, forever, and look like a clean run (caught by the control
+    below, 2026-12-25). The histories are named by the run, not by this repository: a gate whose green depends on a
+    tree outside the repository is a property of the box, so when they are not named the class is NOT_CHECKED and
+    says so rather than passing quietly.
+    """
+    claim = [(p, sha) for p, (sha, reason) in rows.items() if PROVENANCE_REASON in reason]
+    if not histories:
+        return 0, 0, [], len(claim)
+    missing = [h for h in histories if not pathlib.Path(h).is_dir()]
+    if missing:
+        return 0, 0, ["EXEMPTION_PROVENANCE_NOT_RUN %s: not a directory, so the provenance class was not checked"
+                      % ", ".join(missing)], len(claim)
+    import subprocess
+    # Every blob of every history is hashed once and the sha256 set is kept: the claim is about bytes, and bytes have
+    # no size hint to prune with when the row's digest describes content the tree no longer holds. `git cat-file -e`
+    # would answer in git's object-id space and say "no" for every row forever - a check that cannot fail is not a
+    # check, which is why the control plants an object and expects it to be found (2026-12-25).
+    known = set()
+    for h in histories:
+        oids = subprocess.run(["git", "-C", h, "cat-file", "--batch-all-objects",
+                               "--batch-check=%(objectname) %(objecttype)"],
+                              capture_output=True, text=True).stdout.splitlines()
+        blobs = [l.split()[0] for l in oids if len(l.split()) == 2 and l.split()[1] == "blob"]
+        if not blobs:
+            continue
+        batch = subprocess.run(["git", "-C", h, "cat-file", "--batch"], input="\n".join(blobs).encode(),
+                               capture_output=True).stdout
+        pos = 0
+        for _ in blobs:
+            nl = batch.find(b"\n", pos)
+            if nl < 0:
+                break
+            head = batch[pos:nl].split()
+            if len(head) < 3:
+                pos = nl + 1
+                continue
+            size = int(head[2])
+            body = batch[nl + 1:nl + 1 + size]
+            known.add(hashlib.sha256(body).hexdigest())
+            pos = nl + 1 + size + 1
+    checked = failed = 0
+    lines = []
+    for path, sha in claim:
+        checked += 1
+        if sha in known:
+            failed += 1
+            lines.append("EXEMPTION_PROVENANCE_FAILED %s: the row says these bytes are in no product history, and a "
+                         "blob with exactly these bytes is in one of %s" % (path, ", ".join(histories)))
+    return checked, failed, lines, 0
+
+
+ALLOW = "tools/no-product-source-allowlist.tsv"
+# The product's own identifiers. A file that carries these is product source whatever it is called and whatever
+# extension it has - the 84 middots files were invisible because the rule read the path, and a path is not content
+# (2026-12-25, main). The list is short on purpose: these are names that exist in the product and nowhere else.
+PRODUCT_MARKERS = ("middots-sync-token", "middots-sync-rev", "middots-sync-base", "middots-sync-notes")
+DIFF_HDR = re.compile(r"^(?:diff --git a/(\S+) b/(\S+)|\+\+\+ b/(\S+))")
+FENCE = re.compile(r"^\s*(```|~~~)")
+CODEY = re.compile(r"^\s*(import\s|from\s+\S+\s+import\s|export\s|func\s|def\s|class\s|const\s|let\s|var\s|"
+                   r"#include|public\s|private\s|struct\s|enum\s|@objc|module\.exports)")
+TEXTY = {".md", ".txt", ".tsv", ".rst", ".patch", ".diff"}
+
+
+def load_allow(root):
+    """The bridge's own machinery, by prefix, each with a reason on the line.
+
+    This is a path rule, and it is the one place a path rule is allowed: the bridge's own tools, gates and the docs
+    that describe them are not product source and they change on every push, so content-addressing them would mean a
+    new row per edit and a table nobody reads. It is bounded by being small, by printing on every run, and by being
+    a diff a reviewer sees (2026-12-25, main: an allow-list for the bridge's own tools and gates, each entry with a
+    reason).
+    """
+    p = pathlib.Path(root) / ALLOW
+    rows, errors = [], []
+    if not p.exists():
+        return rows, ["EXEMPTION_NO_ALLOWLIST %s: no allow-list, so the bridge's own tools are not excused and this "
+                      "run measured no allow-list at all" % ALLOW]
+    for n, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        f = line.split("\t")
+        if len(f) < 2 or not f[0].strip() or not f[1].strip():
+            errors.append("EXEMPTION_BAD_ALLOW_ROW %s:%d %r: a row is prefix, reason" % (ALLOW, n, line[:70]))
+            continue
+        rows.append((f[0].strip(), f[1].strip()))
+    return rows, errors
+
+
+def allowed(rel, rows):
+    for prefix, _reason in rows:
+        if rel == prefix or rel.startswith(prefix):
+            return prefix
     return None
 
 
-def main(argv):
-    # An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09):
-    # this gate has no flags, so a -- argument is a caller's mistake and reading it as a path either fails with
-    # a confusing message or, worse, scans a directory that does not exist and reports clean.
-    _bad = [a for a in argv if a.startswith("--")]
-    if _bad:
-        print("BAD_ARG %s: this gate takes no flags and does not understand %s, so it did not run"
-              % (__file__.rsplit("/", 1)[-1], ", ".join(_bad)))
-        sys.exit(2)
-    dirs = [pathlib.Path(a) for a in argv] or [pathlib.Path("packets")]
-    # A directory that is not there is not an empty one: the flag half of this defect was refused above, and this
-    # is the other half. Scanning a path that does not exist read zero files and printed a clean line, which is
-    # green about nothing whether the path was a typo or a misconfiguration (main, 2026-12-23 13:11).
-    missing = [str(d) for d in dirs if not (ROOT / d).is_dir()]
-    if missing:
-        print("NO_PRODUCT_SOURCE_NO_DIR %s: not a directory, so this gate read nothing"
-              % ", ".join(missing))
-        return 1
-    frozen = baseline()
-    used = {}
-    bad = checked = 0
+def is_product_path(rel):
+    """A product path, wherever it sits: a Sources tree, or a product extension outside the bridge's own machinery."""
+    if "/Sources/" in rel or rel.startswith("Sources/"):
+        return True
+    ext = pathlib.Path(rel).suffix.lower()
+    if ext in SOURCE_EXT:
+        return True
+    return ext in GUARDED
+
+
+def diff_of_product(text):
+    """The first hunk header naming a product path, or None: a patch that carries product source is source."""
+    for line in text.split("\n"):
+        m = DIFF_HDR.match(line)
+        if not m:
+            continue
+        for path in (m.group(1), m.group(2), m.group(3)):
+            if path and is_product_path(path):
+                return path
+    return None
+
+
+def code_block_of_product(text):
+    """(lines, marker) for a fenced block longer than 20 lines that holds product-looking code, or None.
+
+    The rule is not "a code block is source": a 21-line block of the desk's own shell is not product source. The
+    block has to be long AND hold code, and both numbers are printed with the finding so a reader can disagree with
+    the judgement rather than with a mystery (2026-12-25, main: a fenced block of more than 20 lines of product code).
+    """
+    in_fence = False
+    lines = 0
+    codey = None
+    for line in text.split("\n"):
+        if FENCE.match(line):
+            if in_fence and lines > 20 and codey:
+                return lines, codey
+            in_fence, lines, codey = (not in_fence), 0, None
+            continue
+        if in_fence:
+            lines += 1
+            if codey is None and CODEY.match(line):
+                codey = line.strip()[:40]
+    if in_fence and lines > 20 and codey:
+        return lines, codey
+    return None
+
+
+def is_product_source(rel, name):
+    parts = rel.split("/")
+    if "files" in parts and "Sources" in parts:
+        return True
+    ext = pathlib.Path(name).suffix.lower()
+    if ext in SOURCE_EXT:
+        return True
+    return ext in GUARDED and not HARNESS.match(name)
+
+
+def scan(dirs, root):
+    """(counts, lines, rc). Every number is returned, not printed, so the self-test can assert on it."""
+    root = pathlib.Path(root)
+    table, errors = load_table(root)
+    allow, allow_errors = load_allow(root)
+    errors = errors + allow_errors
+    lines, bad = list(errors), len(errors)
+    checked = excused = changed = violations = allowlisted = 0
+    diff_findings = block_findings = 0
+    seen = set()
+    sizes = {}
     for d in dirs:
-        for f in sorted((ROOT / d).rglob("*")):
+        for f in sorted((root / d).rglob("*")):
             if not f.is_file():
                 continue
-            rel = str(f.relative_to(ROOT))
+            rel = str(f.relative_to(root))
             checked += 1
-            parts = rel.split("/")
-            in_sources = "files" in parts and "Sources" in parts
-            ext = f.suffix.lower()
-            if in_sources or ext in SOURCE_EXT or (ext in GUARDED and not HARNESS.match(f.name)):
-                shape = excused_by(rel, frozen)
-                if shape:
-                    used[shape] = used.get(shape, 0) + 1
-                    continue
-                print(f"PRODUCT_SOURCE {rel}")
-                bad += 1
+            sizes[rel] = f.stat().st_size
+            if allowed(rel, allow):
+                allowlisted += 1
+                continue
+            # A patch that carries a product path is product source, and so is a long fenced block of product code:
+            # the file is not a source file, its contents are (2026-12-25, main: whole source files, source diffs and
+            # code blocks over 20 lines).
+            if pathlib.Path(rel).suffix.lower() in TEXTY:
+                try:
+                    text = f.read_text(encoding="utf-8", errors="replace")
+                except OSError:
+                    text = ""
+                hit = diff_of_product(text)
+                if hit:
+                    diff_findings += 1
+                    bad += 1
+                    lines.append("DIFF_OF_PRODUCT_SOURCE %s names %s in a hunk header (a patch of a product path is "
+                                 "source, whatever the file is called)" % (rel, hit))
+                block = code_block_of_product(text)
+                if block:
+                    n_lines, marker = block
+                    block_findings += 1
+                    bad += 1
+                    lines.append("CODE_BLOCK_OF_PRODUCT %s holds a fenced block of %d lines of code (%r): more than "
+                                 "20 lines of product code may not be public" % (rel, n_lines, marker))
+            if not is_product_source(rel, f.name):
+                # Content, not path: a fixture-shaped name over product bytes is the exact shape this gate exists
+                # for, so the markers are read out of any file small enough to be text.
+                if f.stat().st_size <= 2_000_000:
+                    try:
+                        body = f.read_text(encoding="utf-8", errors="replace")
+                    except OSError:
+                        body = ""
+                    marker = next((m for m in PRODUCT_MARKERS if m in body), None)
+                    if marker:
+                        violations += 1
+                        lines.append("PRODUCT_SOURCE %s carries %r (product source by content, whatever the path is "
+                                     "called)" % (rel, marker))
+                        continue
+                continue
+            if rel in table:
+                seen.add(rel)
+                actual = hashlib.sha256(f.read_bytes()).hexdigest()
+                if actual == table[rel][0]:
+                    excused += 1
+                else:
+                    changed += 1
+                    bad += 1
+                    lines.append("EXEMPTION_CHANGED %s row=%s actual=%s (this path is blessed for other content; a "
+                                 "blessed path may not carry new content - justify this content with its own row, "
+                                 "or remove it)" % (rel, table[rel][0][:12], actual[:12]))
+                continue
+            violations += 1
+            lines.append("PRODUCT_SOURCE %s" % rel)
+    bad += violations
+    histories = [h for h in (os.environ.get("PRODUCT_HISTORIES") or "").split(":") if h]
+    prov_checked, prov_failed, prov_lines, prov_not_checked = provenance(table, histories, sizes)
+    lines.extend(prov_lines)
+    bad += prov_failed
+    unseen = [p for p in table if p not in seen]
+    for p in unseen:
+        lines.append("EXEMPTION_UNSEEN %s (the table excuses this path and this run did not find it: a row that "
+                     "excuses nothing is a stale excuse)" % p)
+    bad += len(unseen)
+    counts = {"files": checked, "violations": violations, "excused": excused, "changed": changed,
+              "allowlisted": allowlisted, "diff_findings": diff_findings, "block_findings": block_findings,
+              "unseen": len(unseen), "table_rows": len(table), "bad": bad,
+              "provenance_checked": prov_checked, "provenance_failed": prov_failed,
+              "provenance_not_checked": prov_not_checked}
+    return counts, lines, (1 if bad else 0)
+
+
+def self_test():
+    """The four controls, each in both directions, on a tree built here and thrown away."""
+    import tempfile
+    ok = True
+
+    def build(tmp, files, rows):
+        root = pathlib.Path(tmp)
+        (root / "packets/d").mkdir(parents=True, exist_ok=True)
+        for rel, body in files.items():
+            p = root / "packets/d" / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(body, encoding="utf-8")
+        (root / BASELINE).parent.mkdir(parents=True, exist_ok=True)
+        (root / BASELINE).write_text("".join(rows), encoding="utf-8")
+        (root / ALLOW).write_text("# no bridge machinery in this test tree\n", encoding="utf-8")
+
+    def row(path, body, reason="fixture built for this packet"):
+        return "%s\t%s\t%s\n" % (hashlib.sha256(body.encode()).hexdigest(), path, reason)
+
+    with tempfile.TemporaryDirectory() as tmp:
+        # 1. unchanged blessed file: excused=1, changed=0, unseen=0, green
+        body = "console.log('fixture')\n"
+        build(tmp, {"files/fixture/arm1/sync.js": body}, [row("packets/d/files/fixture/arm1/sync.js", body)])
+        c, _l, rc = scan(["packets"], tmp)
+        good = (c["excused"], c["changed"], c["unseen"], rc) == (1, 0, 0, 0)
+        print("SELFTEST unchanged_blessed %s excused=%d changed=%d unseen=%d rc=%d"
+              % ("OK" if good else "FAIL", c["excused"], c["changed"], c["unseen"], rc))
+        ok = ok and good
+    with tempfile.TemporaryDirectory() as tmp:
+        # 2. blessed path, new content: changed=1, red, named
+        old, new = "console.log('fixture')\n", "const TOKEN_KEY='middots-sync-token';\n"
+        build(tmp, {"files/fixture/arm1/sync.js": new}, [row("packets/d/files/fixture/arm1/sync.js", old)])
+        c, l, rc = scan(["packets"], tmp)
+        good = (c["excused"], c["changed"], c["unseen"], rc) == (0, 1, 0, 1) and any(x.startswith("EXEMPTION_CHANGED") for x in l)
+        print("SELFTEST changed_content %s excused=%d changed=%d unseen=%d rc=%d named=%s"
+              % ("OK" if good else "FAIL", c["excused"], c["changed"], c["unseen"], rc,
+                 any(x.startswith("EXEMPTION_CHANGED") for x in l)))
+        ok = ok and good
+    with tempfile.TemporaryDirectory() as tmp:
+        # 3. blessed path gone: unseen=1, red
+        body = "console.log('fixture')\n"
+        build(tmp, {"files/fixture/arm1/keep.js": body},
+              [row("packets/d/files/fixture/arm1/sync.js", body), row("packets/d/files/fixture/arm1/keep.js", body)])
+        c, l, rc = scan(["packets"], tmp)
+        good = (c["excused"], c["changed"], c["unseen"], rc) == (1, 0, 1, 1) and any(x.startswith("EXEMPTION_UNSEEN") for x in l)
+        print("SELFTEST unseen_row %s excused=%d changed=%d unseen=%d rc=%d"
+              % ("OK" if good else "FAIL", c["excused"], c["changed"], c["unseen"], rc))
+        ok = ok and good
+    with tempfile.TemporaryDirectory() as tmp:
+        # 4. a NEW file under a directory that used to be blessed by a shape: a plain violation, not excused
+        body = "console.log('fixture')\n"
+        build(tmp, {"files/fixture/arm1/old.js": body, "files/fixture/arm2/new.js": body},
+              [row("packets/d/files/fixture/arm1/old.js", body)])
+        c, l, rc = scan(["packets"], tmp)
+        named = any(x == "PRODUCT_SOURCE packets/d/files/fixture/arm2/new.js" for x in l)
+        good = (c["excused"], c["violations"], c["changed"], c["unseen"], rc) == (1, 1, 0, 0, 1) and named
+        print("SELFTEST new_file_under_blessed_dir %s excused=%d violations=%d rc=%d named=%s"
+              % ("OK" if good else "FAIL", c["excused"], c["violations"], rc, named))
+        ok = ok and good
+    # 5. the provenance class, in both directions: a blob that IS an object in a named history fails the row that
+    # says it is in none, and the same row against a history that does not hold it passes. A reason that can be
+    # re-verified is only worth something if the verification can fail (2026-12-25).
+    with tempfile.TemporaryDirectory() as tmp:
+        import subprocess
+        repo = pathlib.Path(tmp) / "hist"
+        repo.mkdir()
+        subprocess.run(["git", "-C", str(repo), "init", "-q"], check=True)
+        (repo / "a.js").write_text("const TOKEN_KEY='middots-sync-token';\n", encoding="utf-8")
+        subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", "add", "a.js"], check=True)
+        subprocess.run(["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"], check=True)
+        body = "console.log('fixture')\n"
+        rowp = "packets/d/files/fixture/arm1/sync.js"
+        prov_row = "%s\t%s\t%s\n" % (hashlib.sha256(body.encode()).hexdigest(), rowp, PROVENANCE_REASON)
+        with tempfile.TemporaryDirectory() as tree:
+            build(tree, {"files/fixture/arm1/sync.js": body}, [prov_row])
+            os.environ["PRODUCT_HISTORIES"] = str(repo)
+            c, _l, rc = scan(["packets"], tree)
+            # the row's digest is of the fixture body, not of the product blob, so it must NOT fail yet
+            before = (c["provenance_checked"], c["provenance_failed"], rc)
+            # now the row names the product blob itself: same path, digest of the object that IS in the history
+            prod_sha = hashlib.sha256(b"const TOKEN_KEY='middots-sync-token';\n").hexdigest()
+            (pathlib.Path(tree) / BASELINE).write_text("%s\t%s\t%s\n" % (prod_sha, rowp, PROVENANCE_REASON), encoding="utf-8")
+            c2, l2, rc2 = scan(["packets"], tree)
+            del os.environ["PRODUCT_HISTORIES"]
+            good = before[0] == 1 and before[1] == 0 and c2["provenance_failed"] == 1 and rc2 == 1 and any(x.startswith("EXEMPTION_PROVENANCE_FAILED") for x in l2)
+            print("SELFTEST provenance %s clean_run=(checked=%d failed=%d) planted_run=(failed=%d) rc=%d"
+                  % ("OK" if good else "FAIL", before[0], before[1], c2["provenance_failed"], rc2))
+            ok = ok and good
+    # 6. the shape that made this invisible for weeks: a path that looks like a fixture, content that is product
+    # source, and no row in the table. A gate that only refused `Sources/foo.swift` would have passed all 84 middots
+    # files, so this control is the one that says the gate reads content (2026-12-25, main).
+    with tempfile.TemporaryDirectory() as tmp:
+        body = "const TOKEN_KEY='middots-sync-token';\nimport { x } from './pieces.js';\n"
+        build(tmp, {"files/fixture/arm1/harmless.txt": body}, [])
+        c, l, rc = scan(["packets"], tmp)
+        named = any(x.startswith("PRODUCT_SOURCE packets/d/files/fixture/arm1/harmless.txt") for x in l)
+        good = rc == 1 and c["violations"] == 1 and named
+        print("SELFTEST fixture_path_product_content %s violations=%d rc=%d named=%s"
+              % ("OK" if good else "FAIL", c["violations"], rc, named))
+        ok = ok and good
+    print("NO_PRODUCT_SOURCE_SELFTEST_%s" % ("OK" if ok else "FAIL"))
+    return 0 if ok else 1
+
+
+def main(argv):
+    # The one flag this gate takes, and it takes it before the refusal below: the controls have to be runnable.
+    if argv == ["--self-test"]:
+        return self_test()
+    # An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09):
+    # a -- argument is a caller's mistake and reading it as a path either fails with a confusing message or, worse,
+    # scans a directory that does not exist and reports clean.
+    _bad = [a for a in argv if a.startswith("--")]
+    if _bad:
+        print("BAD_ARG %s: this gate understands --self-test and no other flag, so it did not run"
+              % __file__.rsplit("/", 1)[-1])
+        sys.exit(2)
+    # The whole tree by default: a source file outside packets/ is the same violation as one inside it, and the
+    # allow-list is what names the bridge's own machinery rather than a scan root that quietly excluded it.
+    dirs = [pathlib.Path(a) for a in argv] or [pathlib.Path(".")]
+    # A directory that is not there is not an empty one: scanning a path that does not exist read zero files and
+    # printed a clean line, which is green about nothing whether the path was a typo or a misconfiguration.
+    missing = [str(d) for d in dirs if not (ROOT / d).is_dir()]
+    if missing:
+        print("NO_PRODUCT_SOURCE_NO_DIR %s: not a directory, so this gate read nothing" % ", ".join(missing))
+        return 1
+    counts, lines, rc = scan(dirs, ROOT)
+    for line in lines:
+        print(line)
     # A scan that read nothing has not passed. The same rule the Lua step holds (a skip is not a pass) and the
     # same shape as every acceptance line on this bridge: a check that did not look at anything has not passed.
-    if checked == 0:
+    if counts["files"] == 0:
         print("NO_PRODUCT_SOURCE_EMPTY %s: 0 files under the paths it was given, so it looked at nothing and has "
               "not passed" % ", ".join(str(d) for d in dirs))
         return 1
-    excused_paths = sum(used.values())
-    print(f"no_product_source files={checked} violations={bad} baselined={len(frozen)} rows / {excused_paths} paths")
-    if len(frozen) > BASELINE_MAX_ROWS:
-        print("BASELINE_CEILING_EXCEEDED %d row(s) against a pinned ceiling of %d: a baseline may only fall"
-              % (len(frozen), BASELINE_MAX_ROWS))
-        bad += 1
-    if excused_paths > BASELINE_MAX_PATHS:
-        print("BASELINE_CEILING_EXCEEDED %d path(s) excused against a pinned ceiling of %d: a baseline may only "
-              "fall, and a row is not the unit the harm is measured in" % (excused_paths, BASELINE_MAX_PATHS))
-        bad += 1
-    # A shape that excused nothing is a stale claim, and a baseline nobody re-reads is how an excuse outlives its
-    # reason. Printed with its count; the count is the proof the row is doing work.
-    for shape, _reason in frozen:
-        print("BASELINE_SHAPE %s excused=%d" % (shape, used.get(shape, 0)))
-    unused = [sh for sh, _ in frozen if sh not in used]
-    if unused:
-        print("BASELINE_SHAPE_UNUSED %s (a shape that excuses nothing; the reason it names may no longer hold)"
-              % " ".join(unused))
-    print("NO_PRODUCT_SOURCE_RED" if bad else "NO_PRODUCT_SOURCE_OK")
-    return 1 if bad else 0
+    print("no_product_source files=%d violations=%d excused=%d changed=%d unseen=%d table_rows=%d "
+          "allowlisted=%d diffs=%d blocks=%d "
+          "provenance_checked=%d provenance_failed=%d provenance_not_checked=%d"
+          % (counts["files"], counts["violations"], counts["excused"], counts["changed"], counts["unseen"],
+             counts["table_rows"], counts["allowlisted"], counts["diff_findings"], counts["block_findings"],
+             counts["provenance_checked"], counts["provenance_failed"],
+             counts["provenance_not_checked"]))
+    if rc:
+        # The product-source paths are not a mystery to be solved by the next reader: they are the owner's
+        # decision, and the line says so (main, 2026-12-25).
+        print("NO_PRODUCT_SOURCE_RED violations=%d changed=%d unseen=%d owner_pending=1 (product-source paths are "
+              "not blessed; the owner decides purge or individual justification, and a row saying 'product source, "
+              "but excused' is the thing this gate exists to prevent)"
+              % (counts["violations"], counts["changed"], counts["unseen"]))
+    else:
+        print("NO_PRODUCT_SOURCE_OK")
+    return 1 if rc else 0
 
 
 if __name__ == "__main__":

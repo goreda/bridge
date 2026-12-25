@@ -1,0 +1,6 @@
+# The bridge's own machinery, by prefix, each with a reason. This is the one path rule in this gate and it is
+# bounded by being small, printed on every run, and visible in a diff.
+tools/	the bridge's own tools and gates: machinery, reviewed on every push, not product
+docs/	the bridge's own documents and ledgers: paths, states and routing, which 2536 permits
+rig/	the rig's own harness
+.github/	the workflows that run the gates
