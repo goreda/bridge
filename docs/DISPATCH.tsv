@@ -1054,3 +1054,4 @@ implement-the-landing-helper-can-land-a-move	desk	2026-12-25T08:01:00+03:00	afe6
 implement-the-landing-helper-cannot-land-a-pure-move	desk	2026-12-25T14:46:00+03:00			unrecorded	the desk		desk	bridge											unrecorded
 implement-a-gate-must-not-report-against-a-ref-it-cannot-resolve	desk	2026-12-25T14:37:00+03:00			unrecorded	the desk		desk	bridge											unrecorded
 implement-a-bare-component-word-is-not-a-product-path	desk	2026-12-25T15:00:00+03:00			unrecorded	the desk		desk	bridge											unrecorded
+implement-the-manifest-test-can-reach-its-own-case	desk	2026-12-25T16:15:00+03:00			unrecorded			desk					no				not-asked	desk		unrecorded

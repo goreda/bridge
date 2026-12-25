@@ -1,0 +1,9 @@
+# QUEUE — desk
+
+Cards whose defect and whose fix are both in `goreda/bridge`. A lab owns product; these are the bridge's own tools, so
+the desk is the claiming seat and the desk is the integrator. The row is written when the card is cut, not when it is
+noticed, and it leaves this file only when its landing is recorded in `docs/DISPATCH.tsv`.
+
+| card | claiming seat | cut | packet | landing assertion | state |
+| --- | --- | --- | --- | --- | --- |
+| implement-the-manifest-test-can-reach-its-own-case | desk | 2026-12-25 16:15 +03 | packets/dia-20261225-1615/implement-the-manifest-test-can-reach-its-own-case | `assert test python3 tools/test-check-packet-manifest.py` | cut, not landed |
