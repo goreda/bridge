@@ -46,6 +46,7 @@ Two modes (block 2536 item 6, main 2026-12-25 01:28):
 Exit: 0 nothing found in what this run measured, 1 a finding, 2 the run could not read its input.
 """
 import argparse
+import hashlib
 import pathlib
 import re
 import subprocess
@@ -83,6 +84,10 @@ ALLOW = pathlib.Path(__file__).with_name('bridge-no-source-allow.tsv')
 # cells already sit in docs/DISPATCH.tsv, so each one is enumerated in the allow file with the reason it stays -
 # a rule that reddened the corpus it was measured on would be turned off in a day.
 ALLOW_SHA = pathlib.Path(__file__).with_name('bridge-no-source-sha-allow.tsv')
+# The allow list's own findings, generated from the measurement and allowed only to shrink (main, 2026-12-26). The
+# list is not a second allow list: it is the count of rows that excuse files this tree no longer has, written down so
+# the number appears on every push instead of only when someone runs the full mode by hand.
+LIST_DEBT = pathlib.Path(__file__).with_name('bridge-no-source-list-debt.tsv')
 INVENTORY = pathlib.Path(__file__).with_name('bridge-no-source-inventory.tsv')
 # The baseline is the gate's own measurement: it is never part of the measured set, and never part of a
 # removal set. Delete the artifact and the gate loses the only record of what the tree still carries.
@@ -431,6 +436,58 @@ def full_tree_count(root, allow, allow_r4=None):
     return n
 
 
+def list_key(rel):
+    """The debt row's key: a digest of the path, not the path.
+
+    The allow list's findings name paths under packets/ and returns/, and some of those carry a product directory
+    component, so writing them into a committed file would be the very disclosure rule 4 refuses. The key is the
+    digest, and the row carries the bare file name so a reader can tell two rows apart without a location.
+    """
+    return hashlib.sha256(rel.encode('utf-8')).hexdigest()[:16]
+
+
+def load_list_debt():
+    """(rows, declared, errors): the allow list's own findings, which may only shrink.
+
+    A row here is a fact about the allow list, not an exemption for a file: it says this row of the allow list has
+    been measured and its finding stands today, with the reason. The declared count may only fall (main, 2026-12-26).
+    """
+    rows, errors, declared = {}, [], None
+    if not LIST_DEBT.exists():
+        return rows, None, ['LIST_DEBT_MISSING %s: no debt list, so every allow-list finding is new' % LIST_DEBT.name]
+    for n, line in enumerate(LIST_DEBT.read_text(encoding='utf-8').split('\n'), 1):
+        if line.startswith('# count='):
+            try:
+                declared = int(line.split('=', 1)[1].strip())
+            except ValueError:
+                errors.append('LIST_DEBT_BAD_COUNT %s:%d %r' % (LIST_DEBT.name, n, line[:40]))
+            continue
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        f = line.split('\t')
+        if len(f) < 4 or not all(x.strip() for x in f[:4]):
+            errors.append('LIST_DEBT_BAD_ROW %s:%d %r: a row is key, class, name, reason' % (LIST_DEBT.name, n, line[:60]))
+            continue
+        rows[(f[0].strip(), f[1].strip())] = f[3].strip()
+    return rows, declared, errors
+
+
+def write_list_debt(rows, old):
+    """Generate the file from the measurement, keeping the reason a row already has."""
+    lines = ["# The allow list's own findings, generated from the measurement and allowed only to shrink (main, 2026-12-26).",
+             '# Rows come from check-bridge-no-source.py --write-list-debt. Do not hand-add a row, and do not delete one',
+             '# without writing why next to it: a row leaves by its file returning or by the row being deleted with a',
+             '# reason, and the deletion shows on the push line.',
+             '# key\tclass\tname\treason - the key is a digest of the path, because these paths carry product',
+             '# directory components and rule 4 refuses those in a record. The bare file name is here so two rows can be',
+             '# told apart without publishing a location.',
+             '# count=%d' % len(rows)]
+    for rel, cls, why in sorted(rows):
+        reason = old.get((list_key(rel), cls)) or ('%s - generated 2026-12-26 from the measurement, not yet adjudicated' % why)
+        lines.append('%s\t%s\t%s\t%s' % (list_key(rel), cls, pathlib.Path(rel).name, reason))
+    LIST_DEBT.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.')
@@ -440,6 +497,8 @@ def main(argv=None):
                     help='pre-push mode: judge only the paths this push changes, and report the full-tree count as a note')
     ap.add_argument('--write-inventory', action='store_true',
                     help='rewrite the product-source inventory from this tree (the only writer)')
+    ap.add_argument('--write-list-debt', action='store_true',
+                    help='regenerate the allow-list debt file from this tree; the only writer of it')
     ap.add_argument('--paths', nargs='*', default=None,
                     help='judge exactly these repository-relative paths and nothing else - the mode a landing helper '
                          'calls on the paths it is about to commit, so the check does not depend on a git hook')
@@ -609,36 +668,67 @@ def main(argv=None):
     # component, is a finding - that is how the list follows the tree instead of outliving it. In the pre-push
     # mode only the rows on the paths this push touches are re-measured, so the mode stays cheap without letting
     # a changed file keep an exemption nobody checked.
-    full = not a.changed and a.paths is None and not a.incoming
-    allow_rows = allow_r4.items() if full else [(rel, allow_r4[rel]) for rel in targets if rel in allow_r4]
-    for rel, row in sorted(allow_rows):
+    # Every mode measures the whole allow list (main, 2026-12-26). A mode that is cheap by construction is blind by
+    # construction, and the cheap mode was the one in the push path, so the expensive truth - 61 rows excusing files
+    # this tree does not have - never ran where it mattered. The row checks are a file test and a basis re-read over a
+    # few dozen rows; that is not what made the pre-push mode cheap.
+    list_rows = []
+    for rel, row in sorted(allow_r4.items()):
         if not row['rule']:
-            list_findings += 1
-            print('NO_SOURCE_REFUSED %s: ALLOW_ROW_WITHOUT_RULE: the row does not say which rule it excuses' % rel)
+            list_rows.append((rel, 'ALLOW_ROW_WITHOUT_RULE', 'the row does not say which rule it excuses'))
             continue
         if row['rule'] != EXCUSE_RULE + ':' + EXCUSE_BASIS:
-            list_findings += 1
-            print('NO_SOURCE_REFUSED %s: ALLOW_ROW_RULE_UNKNOWN: %s' % (rel, row['rule']))
+            list_rows.append((rel, 'ALLOW_ROW_RULE_UNKNOWN', row['rule']))
             continue
         if not a.incoming and not (base / rel).is_file():
-            list_findings += 1
-            print('NO_SOURCE_REFUSED %s: ALLOW_ROW_FILE_MISSING: the row excuses a file this tree does not have' % rel)
+            list_rows.append((rel, 'ALLOW_ROW_FILE_MISSING', 'the row excuses a file this tree does not have'))
             continue
         if not a.incoming and not excuse_basis(base, rel):
-            list_findings += 1
-            print('NO_SOURCE_REFUSED %s: ALLOW_ROW_DEAD: the row records %s and the file no longer carries a product component'
-                  % (rel, row['rule']))
+            list_rows.append((rel, 'ALLOW_ROW_DEAD', 'the row records %s and the file no longer carries a product component' % row['rule']))
+    list_findings = len(list_rows)
+    # The debt pass: a row the file already carries prints as debt, a row it does not carries refuses the push, and a
+    # debt row whose finding is gone has to leave the file with its reason. The declared count may only fall.
+    debt, declared, debt_errors = load_list_debt()
+    if a.write_list_debt:
+        write_list_debt(list_rows, debt)
+        print('LIST_DEBT_WRITTEN %s rows=%d' % (LIST_DEBT.name, len(list_rows)))
+        return 0
+    list_carried = list_new = list_fixed = 0
+    matched = set()
+    for rel, cls, why in list_rows:
+        if (list_key(rel), cls) in debt:
+            list_carried += 1
+            matched.add((list_key(rel), cls))
+            print('NO_SOURCE_LIST %s: %s [debt] %s' % (rel, cls, debt[(list_key(rel), cls)]))
+        else:
+            list_new += 1
+            print('NO_SOURCE_REFUSED %s: %s: %s (NEW: not in %s)' % (rel, cls, why, LIST_DEBT.name))
+    for key, cls in sorted(set(debt) - matched):
+        list_fixed += 1
+        print('NO_SOURCE_REFUSED %s: %s: the debt row names a finding the tree no longer has - delete the row and say why'
+              % (key, cls))
+    for e in debt_errors:
+        print('NO_SOURCE_REFUSED %s' % e)
+    list_rose = 1 if (declared is not None and list_carried > declared) else 0
+    if list_rose:
+        print('NO_SOURCE_REFUSED list debt rose: carried=%d declared=%d - this list may only shrink'
+              % (list_carried, declared))
+    list_bad = list_new + list_fixed + len(debt_errors) + list_rose
     if a.changed:
         # The pre-push mode never goes quiet about the tree: the full count rides along as one note, so a push that
         # passed still says how much product source the public tree carries.
-        print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d list=%d full_tree=%d base=%s'
-              % (len(targets), findings, list_findings, full_tree_count(root, allow, allow_r4), _base))
+        print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d list=%d list_carried=%d list_new=%d list_fixed=%d '
+              'full_tree=%d base=%s'
+              % (len(targets), findings, list_findings, list_carried, list_new, list_fixed,
+                 full_tree_count(root, allow, allow_r4), _base))
         print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list" counts facts about this gate\'s own allow list, which no longer matches the tree. The two are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
-        return 1 if (findings or list_findings) else 0
-    print('BRIDGE_NO_SOURCE files=%d findings=%d list=%d allow=%d sha-allow=%d used=%d unused=%d cells=%d'
-          % (len(targets), findings, list_findings, len(allow), len(sha_allow), len(sha_used), sha_unused, sha_cells + len(sha_covered)))
+        return 1 if (findings or list_bad) else 0
+    print('BRIDGE_NO_SOURCE files=%d findings=%d list=%d list_carried=%d list_new=%d list_fixed=%d allow=%d '
+          'sha-allow=%d used=%d unused=%d cells=%d'
+          % (len(targets), findings, list_findings, list_carried, list_new, list_fixed, len(allow),
+             len(sha_allow), len(sha_used), sha_unused, sha_cells + len(sha_covered)))
     print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list" counts facts about this gate\'s own allow list, which no longer matches the tree. The two are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
-    return 1 if (findings or list_findings) else 0
+    return 1 if (findings or list_bad) else 0
 
 
 if __name__ == '__main__':

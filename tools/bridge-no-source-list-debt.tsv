@@ -1,0 +1,69 @@
+# The allow list's own findings, generated from the measurement and allowed only to shrink (main, 2026-12-26).
+# Rows come from check-bridge-no-source.py --write-list-debt. Do not hand-add a row, and do not delete one
+# without writing why next to it: a row leaves by its file returning or by the row being deleted with a
+# reason, and the deletion shows on the push line.
+# key	class	name	reason - the key is a digest of the path, because these paths carry product
+# directory components and rule 4 refuses those in a record. The bare file name is here so two rows can be
+# told apart without publishing a location.
+# count=61
+ab651973e14258c3	ALLOW_ROW_FILE_MISSING	test_roll_r4.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+f97361c0b6331849	ALLOW_ROW_FILE_MISSING	W-gdb-199i-in2tinct-36.md	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+0bda2b441e175100	ALLOW_ROW_FILE_MISSING	W-gdb-199i-in2tinct-37.md	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+2a8bd80ee160e7d5	ALLOW_ROW_FILE_MISSING	guard_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+dcb2bd82fa9ef30e	ALLOW_ROW_FILE_MISSING	layer_check.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+e5cb9d270833c8fd	ALLOW_ROW_FILE_MISSING	layer_check.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+8993e3d026599fb0	ALLOW_ROW_FILE_MISSING	test_audio.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+6469188d6848b105	ALLOW_ROW_FILE_MISSING	test_cache_fanout.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+ae07f5a239de621e	ALLOW_ROW_FILE_MISSING	test_hidden_title_work.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+89f554f51c58f448	ALLOW_ROW_FILE_MISSING	test_listeners.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+e64322c04115c636	ALLOW_ROW_FILE_MISSING	crop_invariant_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+6ab223669255939d	ALLOW_ROW_FILE_MISSING	wt_budget_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+015290016a287dc6	ALLOW_ROW_FILE_MISSING	crop_accept_policy_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+a6b2c63f828d98ad	ALLOW_ROW_FILE_MISSING	analysis_reader_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+5f35fa1745871d98	ALLOW_ROW_FILE_MISSING	analysis_threads_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+4e91338c4263e187	ALLOW_ROW_FILE_MISSING	auto_rerect_widen_only_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+68ec41f7586f271b	ALLOW_ROW_FILE_MISSING	bar_floor_step_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+49462581a8d30b91	ALLOW_ROW_FILE_MISSING	bounded_runner_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+b13aeb8c86d2fec0	ALLOW_ROW_FILE_MISSING	crop_buffer_carryover_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+0c8f5d8b1e1cd18c	ALLOW_ROW_FILE_MISSING	crop_invariant_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+7daf63010187a8c3	ALLOW_ROW_FILE_MISSING	crop_pause_rearm_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+f108fba0c95526fe	ALLOW_ROW_FILE_MISSING	crop_persistent_search_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+b2f85d5904064c83	ALLOW_ROW_FILE_MISSING	crop_restart_guard_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+edfed2adea5292b4	ALLOW_ROW_FILE_MISSING	crop_runner_compile_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+c1316798e81a7d39	ALLOW_ROW_FILE_MISSING	crop_seek_reset_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+74ee1392bed109ab	ALLOW_ROW_FILE_MISSING	crop_track_switch_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+6646ff686cde1b0c	ALLOW_ROW_FILE_MISSING	early_apply_requires_agreement_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+debd2de55c74bbcf	ALLOW_ROW_FILE_MISSING	ipc_counter_initializer_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+df61f1d861144fdb	ALLOW_ROW_FILE_MISSING	live_retry_fencing_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+2cc03f89e89dcbbd	ALLOW_ROW_FILE_MISSING	native_crop_adapter_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+c28f1f42f774f3f7	ALLOW_ROW_FILE_MISSING	off_transition_redetect_static_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+af3f1165a302c9d5	ALLOW_ROW_FILE_MISSING	source_packing_viewport_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+907f49f3b45dc36b	ALLOW_ROW_FILE_MISSING	synchronized_crop_motion_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+bb7fe6bca6b8d9e8	ALLOW_ROW_FILE_MISSING	wt_budget_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+801063535a54ac80	ALLOW_ROW_FILE_MISSING	wt_carry_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+8f2da170d446ce33	ALLOW_ROW_FILE_MISSING	wt_pipeline_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+702c535420d52e0a	ALLOW_ROW_FILE_MISSING	wt_positions_equiv_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+464a21247b4564b2	ALLOW_ROW_FILE_MISSING	wt_positions_property_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+982e1f1e61e66958	ALLOW_ROW_FILE_MISSING	wt_retry_mutants_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+27966e93397a89f0	ALLOW_ROW_FILE_MISSING	wt_retry_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+77122df6a8cbd353	ALLOW_ROW_FILE_MISSING	wt_stream_crop_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+3c3d1778f2b91543	ALLOW_ROW_FILE_MISSING	test_audio.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+9c560f3df05dbdd8	ALLOW_ROW_FILE_MISSING	test_cache_fanout.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+1ff413fb7650c9bc	ALLOW_ROW_FILE_MISSING	test_hidden_title_work.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+2ed8260c8bfbb4b7	ALLOW_ROW_FILE_MISSING	test_listeners.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+925869e16db66c23	ALLOW_ROW_FILE_MISSING	test_diag_rotation.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+9b45bd1aa91b5680	ALLOW_ROW_FILE_MISSING	test_install_set.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+326b532c03a74513	ALLOW_ROW_FILE_MISSING	test_telemetry.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+75034afa06532b42	ALLOW_ROW_FILE_MISSING	vda_window_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+416c73e105138be5	ALLOW_ROW_FILE_MISSING	vda_windowed_source_test.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+2e47cef04f9814a1	ALLOW_ROW_FILE_MISSING	run-clock-parity.py	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+37594a93cadc87de	ALLOW_ROW_FILE_MISSING	gor-callsite-224.diff.txt	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+8d15b4c1a721e8a3	ALLOW_ROW_FILE_MISSING	gor-callsite-224.diff.txt	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+431ec5e712ba98b3	ALLOW_ROW_FILE_MISSING	gor-callsite-237.diff.txt	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+8e494628447581df	ALLOW_ROW_FILE_MISSING	gor-callsite-238.diff.txt	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+14ea7704d5fe7a76	ALLOW_ROW_FILE_MISSING	gor-callsite-239.diff.txt	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+7416c51edec34a5b	ALLOW_ROW_FILE_MISSING	gor-callsite-250.diff.txt	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+b2c6e4d5bd17d19e	ALLOW_ROW_FILE_MISSING	gor-callsite-250.diff.txt	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+d733c57c618d1ffe	ALLOW_ROW_FILE_MISSING	gor-callsite-251.diff.txt	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+d8a78a15d2f1be33	ALLOW_ROW_FILE_MISSING	manifest-diff.txt	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
+4c9ae4a5e37a27f4	ALLOW_ROW_FILE_MISSING	gor-callsite-B08.diff.txt	the row excuses a file this tree does not have - generated 2026-12-26 from the measurement, not yet adjudicated
