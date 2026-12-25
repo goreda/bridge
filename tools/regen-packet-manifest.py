@@ -84,6 +84,31 @@ def rows_at(rev, relpath):
     return rows
 
 
+def corrections():
+    """(packet, claim) -> id from packets/CORRECTIONS.tsv, the table of claims we have corrected.
+
+    2026-12-25 (main): a corrected claim stops driving row decisions. The card is the record of the question and we do
+    not rewrite it; the table says the claim is wrong, and the tooling reads it so a claim that names a sibling
+    packet's fixture, a lab's output or a product-source slice is neither a payload promise nor a reason to drop a row.
+    """
+    p = ROOT / "packets" / "CORRECTIONS.tsv"
+    out = {}
+    if not p.is_file():
+        return out
+    lines = p.read_text(encoding="utf-8").splitlines()
+    if not lines:
+        return out
+    head = lines[0].split("\t")
+    if "packet" not in head or "claim" not in head or "id" not in head:
+        return out
+    pi, ci, ii = head.index("packet"), head.index("claim"), head.index("id")
+    for line in lines[1:]:
+        f = line.split("\t")
+        if len(f) > max(pi, ci, ii):
+            out[(f[pi].strip(), f[ci].strip())] = f[ii].strip()
+    return out
+
+
 def referenced(text):
     return sorted({m.group(1) for m in REF.finditer(text)})
 
@@ -269,8 +294,14 @@ def main(argv):
                 recorded_not_committed.append(rel)
             else:
                 never_carried.append(rel)
+        fixed = corrections()
         for rel in referenced(text):
             if (packet / rel).exists():
+                continue
+            if (str(packet.relative_to(ROOT)), rel) in fixed:
+                # A claim we have corrected is not a payload promise: the table says where the thing actually lives.
+                print("REGEN_CORRECTED %s %s (packets/CORRECTIONS.tsv %s)"
+                      % (packet, rel, fixed[(str(packet.relative_to(ROOT)), rel)]))
                 continue
             commit, rule = removal_of(ROOT, (packet / rel).relative_to(ROOT))
             if not commit:
