@@ -1,0 +1,5 @@
+# Redactions: one row per commit that removed product code from bridge content (BLOCK 2536(a)), with the counts a
+# reader can check. The gate that lets a redaction through is tools/check-cut-is-queued.py; it requires the commit to
+# record REDACTION blocks=<n> lines=<m>, and it refuses when the markers a diff adds differ from the markers in the tree.
+# commit	blocks	lines	note
+64a97f1f4	900	308651	this commit records blocks=906; the true count is 900 - the 906 counted blocks replaced, not marker lines written; see fffde3b83

@@ -1,6 +1,8 @@
 # Product-source debt: findings that exist on the tree today and must only shrink (main, 2026-12-25).
 # A row leaves this file by the finding being fixed or by an allow-list row with a reason - never by pruning.
 # The gate refuses any finding that is not here; the count below may only fall.
+# The block rows this list used to carry were redacted from the cards: see docs/bridge/REDACTIONS.tsv,
+# where 64a97f1f4 records blocks=906 and the true count is 900 (see fffde3b83).
 # count=137
 artifacts/HDR-P-GOR-114-115-source-review/verify.py	b497102828f78ddd8bdeb2a61c976a7f66ac6acc7d54ae036d8d161cc252a70d	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 deliveries/gor-inventory-provenance-20261219-r2/histogram.py	78622eb152749f271ca92754671b712f57c60a42706b170045c206f6e74dff49	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
