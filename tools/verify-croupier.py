@@ -213,7 +213,12 @@ def find_clone(name, explicit, env_name):
     return None
 
 
-PEER_SOURCE = re.compile(r'^(peer record|desk run) \d{2}:\d{2}(:\d{2})?\b')
+# A peer reference now carries the date and the ordinal of the message in that minute: `peer record 2026-12-20T03:47 #1`
+# (ops's patch 0032, 2026-12-25). The old shape - minute only - is still accepted, because the rows that carried it were
+# not wrong when they were written. Without this the patch turned nine correct cells into VERDICT_SOURCE_SHAPE findings:
+# measured 2026-12-25, bad=9 and DISPATCH-STALE verdict provenance 9 bad, on cells whose reference had just become
+# stronger.
+PEER_SOURCE = re.compile(r'^(peer record|desk run) (\d{4}-\d{2}-\d{2}T)?\d{2}:\d{2}(:\d{2})?( #\d+)?$')
 # Rule 184 (main, 2026-12-22 21:45): a row whose evidence lives in the private ledger says so in verdict_source and
 # carries the same reference in its status. The reference is allowed because the evidence was deliberately moved out of
 # the public tree, not because the row could not be resolved - so the two cells must agree on the id and the line.
