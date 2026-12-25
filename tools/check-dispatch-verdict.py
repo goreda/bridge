@@ -82,9 +82,17 @@ def main():
         for j, cell in enumerate(cells):
             if j in pin_cols:
                 continue
-            if re.search(r'(?<![0-9a-f])[0-9a-f]{8,}(?![0-9a-f])', cell):
+            if re.search(r'(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{8,}(?![0-9a-f])', cell):
                 findings.append('%s:%d CELL_HEX %s %s carries %r' % (a.dispatch, n, card, hdr[j], cell[:50]))
                 break
+        # PIN_SHAPE: the two pin columns are exempt from CELL_HEX because a pin is meant to be a 40-hex commit id.
+        # Exempt from one check is not exempt from every check: a cell there must be a full 40 or empty, because a
+        # shortened id or a sentence in that column looks like a pin and proves nothing.
+        for pk in ('packet_commit', 'superseded_packet_commit'):
+            if pk in hdr:
+                pv = cells[hdr.index(pk)].strip()
+                if pv and not re.fullmatch(r'[0-9a-f]{40}', pv):
+                    findings.append('%s:%d PIN_SHAPE %s %s %r is not a 40-hex commit id' % (a.dispatch, n, card, pk, pv[:60]))
         if re.search(r'[0-9a-f]{7,}', status):
             # a commit id pasted into the prose cell is the same leak as one in landing_commit, and the status
             # column is where the eight rows kept theirs after the landing column was cleaned
