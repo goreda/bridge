@@ -173,7 +173,7 @@ def full_tree_count(root, allow):
             if PRODUCT_PATH.search(head):
                 n += 1
             continue
-        if is_record(rel) and rel not in allow_r4:
+        if is_record(rel) and rel not in allow_r4 and rel not in ('tools/bridge-no-source-allow-r4.tsv', 'tools/bridge-no-source-allow.tsv'):
             try:
                 with open(root / rel, 'r', errors='replace') as fh:
                     n += len(record_paths(fh.read(1024 * 1024)))
@@ -253,8 +253,11 @@ def main(argv=None):
         if got:
             findings += 1
             print('NO_SOURCE_REFUSED %s: %s: %s' % (rel, got[0], got[1]))
+    # The allow-list is the one file that cannot be exempted per entry: it names the paths it allows, by
+    # construction, and a gate that fails on its own list would be failing on itself.
+    own_lists = {str(ALLOW_R4.relative_to(ALLOW_R4.parents[1])), str(ALLOW.relative_to(ALLOW.parents[1]))}
     for rel in targets:
-        if not is_record(rel) or rel in allow_r4:
+        if not is_record(rel) or rel in allow_r4 or rel in own_lists:
             continue
         try:
             text = (base / rel).read_text(errors='replace')
