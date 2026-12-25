@@ -961,6 +961,7 @@ def swift_version(swift_home):
 
 
 TREE_WRITES = {}   # path -> the bytes it held before this run, or None when the run created it
+TREE_DIRS = []     # directories this run brought into being, in the order it created them
 TREE_KEEP = False  # True only once the run has finished and come out GREEN
 
 
@@ -968,18 +969,20 @@ def _restore_on_signal(signo, _frame):
     """A killed run restores the tree on the way out. SIGKILL cannot be caught, which is why --out is never
     written into the tree until the run is GREEN: the defence that survives SIGKILL is not having written."""
     if not TREE_KEEP:
-        removed, restored = restore_tree()
-        print("verdict: killed by signal %d; tree restored to its pre-run bytes: %d created removed, %d restored"
-              % (signo, removed, restored), file=sys.stderr)
+        removed, restored, removed_dirs = restore_tree()
+        print("verdict: killed by signal %d; tree restored to its pre-run bytes: %d created removed, "
+              "%d restored, %d created directories removed" % (signo, removed, restored, removed_dirs),
+              file=sys.stderr)
     raise SystemExit(128 + signo)
 
 
 def _restore_at_exit():
     if not TREE_KEEP:
-        removed, restored = restore_tree()
-        if removed or restored:
+        removed, restored, removed_dirs = restore_tree()
+        if removed or restored or removed_dirs:
             print("verdict: run ended without a verdict; tree restored to its pre-run bytes: "
-                  "%d created removed, %d restored" % (removed, restored), file=sys.stderr)
+                  "%d created removed, %d restored, %d created directories removed"
+                  % (removed, restored, removed_dirs), file=sys.stderr)
 
 
 _HANDLERS_SET = False
@@ -1009,6 +1012,12 @@ def tree_write(root, path, text):
     more than it should have (main, 2026-12-25).
     """
     p = Path(path)
+    if not p.is_absolute():
+        # A relative path is resolved against the process's working directory, which is not the tree: writing
+        # it would escape the accounting silently and a restore would not know it existed. Stop instead of
+        # guessing which directory was meant (main, 2026-12-25).
+        raise ValueError("tree_write needs an absolute path; %r is relative and would be written outside the "
+                         "tree's accounting" % str(path))
     if str(p) not in TREE_WRITES:
         try:
             inside = p.resolve().is_relative_to(Path(root).resolve())
@@ -1019,6 +1028,16 @@ def tree_write(root, path, text):
             p.write_text(text)
             return p
         TREE_WRITES[str(p)] = p.read_bytes() if p.is_file() else None
+        # The directories this write brings into being are part of what a restore has to undo: removing the
+        # file and leaving an empty directory behind leaves the tree different from how the run found it, and
+        # "restored to its pre-run bytes" would then be true of the files and false of the tree.
+        missing, d = [], p.parent
+        while not d.exists():
+            missing.append(d)
+            d = d.parent
+        for d in reversed(missing):
+            if str(d) not in TREE_DIRS:
+                TREE_DIRS.append(str(d))
         _install_restore_handlers()
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text)
@@ -1031,7 +1050,7 @@ def restore_tree():
     The evidence of a red run is its verdict text and its work directory, not a file in the tree it just
     refused to approve.
     """
-    removed = restored = 0
+    removed = restored = removed_dirs = 0
     for name, before in TREE_WRITES.items():
         p = Path(name)
         if before is None:
@@ -1041,7 +1060,15 @@ def restore_tree():
         elif not p.is_file() or p.read_bytes() != before:
             p.write_bytes(before)
             restored += 1
-    return removed, restored
+    for name in reversed(TREE_DIRS):
+        d = Path(name)
+        try:
+            if d.is_dir() and not any(d.iterdir()):
+                d.rmdir()
+                removed_dirs += 1
+        except OSError:
+            pass
+    return removed, restored, removed_dirs
 
 
 def write_verdict(path, lines):
@@ -1251,8 +1278,9 @@ def main():
             tree_out.write_bytes(Path(out_path).read_bytes())
             out_path = tree_out
     else:
-        removed, restored = restore_tree()
-        print("verdict: tree restored to its pre-run bytes: %d created removed, %d restored" % (removed, restored))
+        removed, restored, removed_dirs = restore_tree()
+        print("verdict: tree restored to its pre-run bytes: %d created removed, %d restored, "
+              "%d created directories removed" % (removed, restored, removed_dirs))
 
     print("verdict: %s tree=%s stages=%s -> %s" % (verdict, sha, ",".join(stages), out_path))
     for s in stages:
