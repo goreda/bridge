@@ -34,6 +34,7 @@ which no ordinary sentence carries; and a backticked bare identifier (`make`, `L
 (`run.sh`, `files/check.py`) are exempt, since a card naming its own packet is not a coordinate of the private tree. A
 card may call itself clean only when this section reports zero for it (main, 2026-12-24).
 """
+import argparse
 import re
 import subprocess
 import sys
@@ -60,6 +61,23 @@ FILES = [
     'INBOX-1NS.md',
     'INBOX-IN2TINCT.md',
 ]
+
+# The surface for the docs surface is a DEFINITION, not a list (main, 2026-12-25 09:02): every tracked file under
+# docs/bridge/, read from git, so a document that lands tomorrow is measured without anyone remembering this file.
+# The list below is the root desk records; docs/bridge/ is the directory, and the difference is the point.
+DOCS_SURFACE = 'docs/bridge'
+DEFAULT_REF = 'main'
+# A git ref name is a route: `origin/<name>` is a fetch a reader can run. The default branch is not a route to
+# anything the tree does not already serve, so it is exempt; every other name is the class that landed in
+# docs/bridge/EXPOSURE.md on 2026-12-25 and was published with its branch and commit id.
+REF_NAME = re.compile(r'\b(?:origin|refs/heads|refs/tags|refs/remotes)/[\w][\w./-]*')
+# An object id with the word that says what it is: `commit <hex>`, `blob <hex>`, `tree <hex>`, `sha <hex>`. This is
+# the shape a reader follows into the private tree, and the shape EXPOSURE.md published four times.
+OBJECT_ID = re.compile(r'\b(?:commit|blob|tree|sha)\b[`\s:]*`?([0-9a-f]{8,40})`?', re.I)
+OBJECT_BASELINE = Path('docs/bridge/OBJECT-ID-BASELINE.tsv')
+# Root desk records are discovered by name, not enumerated: the desk's own ledgers at the root, whatever their
+# date or suffix. A record added tomorrow is in the surface without an edit to this file.
+ROOT_RECORD = re.compile(r'^(?:QUEUE|RETURNS|INBOX|LAB-BOARD)[^/]*\.(?:md|tsv)$')
 
 # 2026-12-24: the lookarounds were hex-only, so `embeddedfonts` matched as the hex token `beddedf` and every dated packet
 # name matched as `20261210`. A hex token is now bounded by non-alphanumerics, and a bare date is not a revision: the
@@ -171,10 +189,122 @@ def packets():
     return 0
 
 
+def docs_files():
+    """Every tracked file under docs/bridge/, by definition. A file added tomorrow is in this list without an edit."""
+    p = subprocess.run(['git', 'ls-files'], cwd=str(ROOT), capture_output=True, text=True)
+    if p.returncode != 0:
+        print('PUBLIC_COORDINATES_NOT_RUN git could not list the tracked files, so nothing was read')
+        raise SystemExit(2)
+    files = []
+    for f in p.stdout.split('\n'):
+        if not f.strip():
+            continue
+        if f.startswith(DOCS_SURFACE + '/'):
+            files.append(f)
+        elif '/' not in f and ROOT_RECORD.match(f):
+            files.append(f)
+        elif f == 'docs/DISPATCH.tsv':
+            files.append(f)
+    return files
+
+
+def route_hits(files):
+    """A ref name other than the default branch: a fetchable route, and the class this surface is red for."""
+    out = []
+    for name in files:
+        try:
+            lines = (ROOT / name).read_text(encoding='utf-8', errors='replace').split('\n')
+        except OSError:
+            continue
+        for n, line in enumerate(lines, 1):
+            for m in REF_NAME.finditer(line):
+                ref = m.group(0).rstrip('.,`)')
+                branch = ref.split('/')[-1]
+                if branch.split('...')[0] == DEFAULT_REF or '...' in ref and ref.split('...')[0].endswith(DEFAULT_REF):
+                    continue
+                out.append((name, n, ref))
+    return out
+
+
+def object_ids(files):
+    """Object ids framed as an object. Split by whether this repository can show the object."""
+    here, gone = [], []
+    for name in files:
+        try:
+            lines = (ROOT / name).read_text(encoding='utf-8', errors='replace').split('\n')
+        except OSError:
+            continue
+        for n, line in enumerate(lines, 1):
+            for m in OBJECT_ID.finditer(line):
+                tok = m.group(1)
+                (here if is_bridge_object(tok) else gone).append((name, n, tok))
+    return here, gone
+
+
+def read_object_baseline():
+    path = ROOT / OBJECT_BASELINE
+    if not path.is_file():
+        return None
+    ids = []
+    for line in path.read_text(encoding='utf-8').split('\n'):
+        line = line.strip()
+        if not line or line.startswith('#'):
+            continue
+        ids.append(line.split('\t')[0])
+    return ids
+
+
+def write_object_baseline(ids):
+    path = ROOT / OBJECT_BASELINE
+    body = ['# Object ids the docs surface names and this repository cannot show (measured, not assumed).',
+            '# One id per line. This baseline may only go DOWN: a new id is refused, and a cleanup lowers it.',
+            '# Regenerate with: python3 tools/check-public-coordinates.py --write-baseline']
+    body += sorted(set(ids))
+    path.write_text('\n'.join(body) + '\n')
+    return len(set(ids))
+
+
+def docs_surface_classes(write_baseline=False):
+    files = docs_files()
+    routes = route_hits(files)
+    here, gone = object_ids(files)
+    gone_ids = sorted({t for _, _, t in gone})
+    baseline = read_object_baseline()
+    if write_baseline:
+        n = write_object_baseline(gone_ids)
+        print('PUBLIC_COORDINATES_OBJECT_BASELINE written=%d path=%s' % (n, OBJECT_BASELINE))
+        baseline = gone_ids
+    if baseline is None:
+        print('PUBLIC_COORDINATES_OBJECT_BASELINE missing=%s - every id below is new by construction' % OBJECT_BASELINE)
+        baseline = []
+    new_ids = [t for t in gone_ids if t not in baseline]
+    stale = [t for t in baseline if t not in set(gone_ids)]
+    for name, n, ref in routes:
+        print('PUBLIC_COORDINATES_ROUTE %s:%d %s - a ref name that is not the default branch is a fetch a reader can run'
+              % (name, n, ref))
+    for name, n, tok in gone:
+        if tok in new_ids:
+            print('PUBLIC_COORDINATES_OBJECT_NEW %s:%d %s - an object id this repository cannot show' % (name, n, tok))
+    for tok in stale:
+        print('PUBLIC_COORDINATES_OBJECT_BASELINE_STALE %s - no longer named in %s; lower the baseline'
+              % (tok, DOCS_SURFACE))
+    print('PUBLIC_COORDINATES_SURFACE files=%d (every tracked file under %s plus the root desk records, both by '
+          'definition) route=%d object_here=%d object_gone=%d object_new=%d baseline=%d baseline_stale=%d'
+          % (len(files), DOCS_SURFACE, len(routes), len(here), len(gone_ids), len(new_ids), len(baseline), len(stale)))
+    # Both directions are red. A padded baseline and a paid-off one look identical from inside the gate - the file
+    # is the only record of which ids were grandfathered - so a stale entry cannot be told apart from a widened
+    # list, and a green there would let a new id in behind a hand-edited line.
+    return 1 if (routes or new_ids or stale) else 0
+
+
 def main():
     _refused = git_depth.refuse_if_shallow("check-public-coordinates")
     if _refused:
         return _refused
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--write-baseline', action='store_true',
+                    help='rewrite docs/bridge/OBJECT-ID-BASELINE.tsv from this run, after a cleanup')
+    args = ap.parse_args()
     totals = {'product_sha': 0, 'product_file': 0, 'file_line': 0, 'symbol_line': 0, 'sources_path': 0,
               'code_case': 0}
     red_lines = 0
@@ -194,7 +324,11 @@ def main():
     print('PUBLIC_COORDINATES_TOTALS lines=%d product_sha=%d product_file=%d file_line=%d symbol_line=%d sources_path=%d files=%d code_case=%d'
           % (red_lines, totals['product_sha'], totals['product_file'], totals['file_line'],
              totals['symbol_line'], totals['sources_path'], len(FILES), totals['code_case']))
-    return packets()
+    surface_rc = docs_surface_classes(args.write_baseline)
+    packets_rc = packets()
+    # The counting classes above stay green on purpose: they measure a legacy surface whose size is the point. The
+    # two classes below are the ones that may not be present at all, and they are the only reason this exits 1.
+    return 1 if (surface_rc or packets_rc) else 0
 
 
 

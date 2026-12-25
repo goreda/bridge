@@ -1,0 +1,34 @@
+# Object ids the docs surface names and this repository cannot show (measured, not assumed).
+# One id per line. This baseline may only go DOWN: a new id is refused, and a cleanup lowers it.
+# Regenerate with: python3 tools/check-public-coordinates.py --write-baseline
+0902f3b0
+09f05a47
+0c01c0c7
+1a75b4eb
+1c0ccc55b4400516d019bf33ba6905a9e342753b
+24a4930d
+2ddfc14e
+2e3a9a98
+3471d006
+50548ec8
+55175f4f
+55297dec
+5d90e4a7fd7ecb1304e9a01eb54fb87866b693fe
+71f73a6451cdc2f96c056841b1899468d49bd142
+778901834
+8cd72d5a
+9426a81c
+9c3226e1
+9d7a04d7
+a056bae2
+a90add0ddd
+abdc3c430cc6
+b3d8ac8d97077fd11751039cc5a1aa06cadadded
+ba8fc2bb
+d14c1d47
+d99339ca
+e0f4a32e
+ecd8f389
+f47df88a
+f7849694
+f87a33f5
