@@ -211,6 +211,19 @@ Numbers are never reused and never renumbered, because citations resolve by numb
 Archive: the file's own preamble and revision log.
 
 This section carries what was rule 26: A record corrected because something leaked says plainly what the earlier revision carried and what became of it: what was public, when it was removed, and that the history was not rewritten. Silence about a past revision is not a fix, and "never public" is a claim about history that no gate can check, so a row may only deny a disclosure when a check that could have found one was run and came back empty, and the row names that check. Incident: 2026-12-23, the wireframe card's withdrawal row said its coordinates "were never public" when the card's first revision, its first rows and its first packet had carried the source path, the digests and both values, and the lab had read them at 15:02 and reported it. A row that denies a disclosure we made is worse than the disclosure, because the next reader uses it to decide whether to trust the rest of the ledger, and the lab that caught it correctly is told it misread something it did not misread.
+## 26. A cut directory is named for the minute it was cut, and the commit proves it
+
+`packets/dia-<date>-<HHMM>/` names the cut, so the four digits are read as the time the desk cut the card: croupier's "cut in
+the last two hours" measure subtracts them from the clock, and a name that is wrong turns that measure into a negative age
+that nothing flags. The name is therefore derived from the commit that adds the directory, not chosen in advance: a cut is
+written, committed, and the directory's minute is the commit's minute, within the couple of minutes it takes the commit to
+land. `dia-20261225-0355` was added at 03:57:21 and `dia-20261225-0722` at 07:23:02, which is the shape the convention has
+always had; `dia-20261225-1130` was added at 07:39:51, 3 h 51 min behind its own name, and read as a cut that had not happened
+yet. A directory that is already cited by a row is renamed rather than left misleading, and the row that cites it says the
+name changed, why, and that nothing was sent from the old path; a directory that cannot be renamed carries a `cut_at` line
+naming its real minute and the fact that its name does not. Incident: 2026-12-25, the 1130 directory held one card
+(`in2-228-r4`) that had not been sent, and the only thing its name had measured was a time the desk had not yet reached.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
