@@ -142,6 +142,7 @@ def provenance(rows, histories, sizes):
 
 
 ALLOW = "tools/no-product-source-allowlist.tsv"
+DEBT = "tools/no-product-source-debt.tsv"
 # The product's own identifiers. A file that carries these is product source whatever it is called and whatever
 # extension it has - the 84 middots files were invisible because the rule read the path, and a path is not content
 # (2026-12-25, main). The list is short on purpose: these are names that exist in the product and nowhere else.
@@ -176,6 +177,34 @@ def load_allow(root):
             continue
         rows.append((f[0].strip(), f[1].strip()))
     return rows, errors
+
+
+def load_debt(root):
+    """The findings that exist today and must only shrink: (path, class) -> sha256, declared count, errors.
+
+    A debt row is content-addressed like the exemption table, so a file that is edited is a new finding and not a
+    covered one; the count in the header may only fall; and a row whose finding no longer exists is reported so the
+    file has to shrink rather than quietly carrying a stale line (2026-12-25, main: a baseline that must only shrink
+    is a debt list, not an exemption).
+    """
+    p = pathlib.Path(root) / DEBT
+    rows, errors, declared = {}, [], None
+    if not p.exists():
+        return rows, None, ["EXEMPTION_NO_DEBT %s: no debt list, so every finding is new" % DEBT]
+    for n, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+        if not line.strip():
+            continue
+        if line.lstrip().startswith("#"):
+            m = re.search(r"count=(\d+)", line)
+            if m:
+                declared = int(m.group(1))
+            continue
+        f = line.split("\t")
+        if len(f) < 3:
+            errors.append("EXEMPTION_BAD_DEBT_ROW %s:%d %r" % (DEBT, n, line[:70]))
+            continue
+        rows[(f[0].strip(), f[2].strip())] = f[1].strip()
+    return rows, declared, errors
 
 
 def allowed(rel, rows):
@@ -251,6 +280,7 @@ def scan(dirs, root):
     lines, bad = list(errors), len(errors)
     checked = excused = changed = violations = allowlisted = 0
     diff_findings = block_findings = 0
+    findings = []
     seen = set()
     sizes = {}
     for d in dirs:
@@ -258,6 +288,11 @@ def scan(dirs, root):
             if not f.is_file():
                 continue
             rel = str(f.relative_to(root))
+            if rel.startswith(".git/") or "/.git/" in rel:
+                # The repository's own metadata is not part of the tree a reader sees, and a commit message that
+                # quotes a marker is not a source file. Measured 2026-12-25: .git/COMMIT_EDITMSG carried the marker
+                # from a commit message and read as a product-source file.
+                continue
             checked += 1
             sizes[rel] = f.stat().st_size
             if allowed(rel, allow):
@@ -274,16 +309,16 @@ def scan(dirs, root):
                 hit = diff_of_product(text)
                 if hit:
                     diff_findings += 1
-                    bad += 1
-                    lines.append("DIFF_OF_PRODUCT_SOURCE %s names %s in a hunk header (a patch of a product path is "
-                                 "source, whatever the file is called)" % (rel, hit))
+                    findings.append(("DIFF_OF_PRODUCT_SOURCE", rel,
+                                     "names %s in a hunk header (a patch of a product path is source, whatever the "
+                                     "file is called)" % hit))
                 block = code_block_of_product(text)
                 if block:
                     n_lines, marker = block
                     block_findings += 1
-                    bad += 1
-                    lines.append("CODE_BLOCK_OF_PRODUCT %s holds a fenced block of %d lines of code (%r): more than "
-                                 "20 lines of product code may not be public" % (rel, n_lines, marker))
+                    findings.append(("CODE_BLOCK_OF_PRODUCT", rel,
+                                     "holds a fenced block of %d lines of code (%r): more than 20 lines of product "
+                                     "code may not be public" % (n_lines, marker)))
             if not is_product_source(rel, f.name):
                 # Content, not path: a fixture-shaped name over product bytes is the exact shape this gate exists
                 # for, so the markers are read out of any file small enough to be text.
@@ -295,8 +330,9 @@ def scan(dirs, root):
                     marker = next((m for m in PRODUCT_MARKERS if m in body), None)
                     if marker:
                         violations += 1
-                        lines.append("PRODUCT_SOURCE %s carries %r (product source by content, whatever the path is "
-                                     "called)" % (rel, marker))
+                        findings.append(("PRODUCT_SOURCE", rel,
+                                         "carries %r (product source by content, whatever the path is called)"
+                                         % marker))
                         continue
                 continue
             if rel in table:
@@ -312,8 +348,38 @@ def scan(dirs, root):
                                  "or remove it)" % (rel, table[rel][0][:12], actual[:12]))
                 continue
             violations += 1
-            lines.append("PRODUCT_SOURCE %s" % rel)
-    bad += violations
+            findings.append(("PRODUCT_SOURCE", rel, ""))
+    # The debt pass judges every finding, so `violations` is not added to `bad` here: a finding that is carried is a
+    # finding counted, not a finding refused.
+    # The debt pass: a finding already carried is printed and counted, a finding that is not is refused, and a row
+    # whose finding is gone has to leave the file.
+    debt, declared, debt_errors = load_debt(root)
+    errors = list(debt_errors)
+    if errors:
+        bad += len(errors)
+        lines.extend(errors)
+    carried = 0
+    matched = set()
+    for cls, rel, extra in findings:
+        key = (rel, cls)
+        sha = hashlib.sha256((root / rel).read_bytes()).hexdigest() if (root / rel).is_file() else "-"
+        if key in debt and debt[key] == sha:
+            carried += 1
+            matched.add(key)
+            lines.append("%s %s%s [debt]" % (cls, rel, (" " + extra) if extra else ""))
+            continue
+        bad += 1
+        lines.append("%s %s%s%s" % (cls, rel, (" " + extra) if extra else "",
+                                    " (NEW: not in %s)" % DEBT if key not in debt else " (edited: the debt row names "
+                                    "other bytes)"))
+    fixed = [k for k in debt if k not in matched]
+    for rel, cls in fixed:
+        bad += 1
+        lines.append("DEBT_FIXED %s %s (this finding is gone: remove its row from %s, the list may only shrink)"
+                     % (cls, rel, DEBT))
+    if declared is not None and len(debt) > declared:
+        bad += 1
+        lines.append("DEBT_GREW %d row(s) against a declared count of %d: the list may only shrink" % (len(debt), declared))
     histories = [h for h in (os.environ.get("PRODUCT_HISTORIES") or "").split(":") if h]
     prov_checked, prov_failed, prov_lines, prov_not_checked = provenance(table, histories, sizes)
     lines.extend(prov_lines)
@@ -324,6 +390,7 @@ def scan(dirs, root):
                      "excuses nothing is a stale excuse)" % p)
     bad += len(unseen)
     counts = {"files": checked, "violations": violations, "excused": excused, "changed": changed,
+              "debt_carried": carried, "debt_fixed": len(fixed), "debt_rows": len(debt),
               "allowlisted": allowlisted, "diff_findings": diff_findings, "block_findings": block_findings,
               "unseen": len(unseen), "table_rows": len(table), "bad": bad,
               "provenance_checked": prov_checked, "provenance_failed": prov_failed,
@@ -346,10 +413,23 @@ def self_test():
         (root / BASELINE).parent.mkdir(parents=True, exist_ok=True)
         (root / BASELINE).write_text("".join(rows), encoding="utf-8")
         (root / ALLOW).write_text("# no bridge machinery in this test tree\n", encoding="utf-8")
+        (root / DEBT).write_text("# count=0\n", encoding="utf-8")
 
     def row(path, body, reason="fixture built for this packet"):
         return "%s\t%s\t%s\n" % (hashlib.sha256(body.encode()).hexdigest(), path, reason)
 
+    # 6. the shape that made this invisible for weeks: a path that looks like a fixture, content that is product
+    # source, and no row in the table. A gate that only refused `Sources/foo.swift` would have passed all 84 middots
+    # files, so this control is the one that says the gate reads content (2026-12-25, main).
+    with tempfile.TemporaryDirectory() as tmp:
+        body = "const TOKEN_KEY='middots-sync-token';\nimport { x } from './pieces.js';\n"
+        build(tmp, {"files/fixture/arm1/harmless.txt": body}, [])
+        c, l, rc = scan(["packets"], tmp)
+        named = any(x.startswith("PRODUCT_SOURCE packets/d/files/fixture/arm1/harmless.txt") for x in l)
+        good = rc == 1 and c["violations"] == 1 and named
+        print("SELFTEST fixture_path_product_content %s violations=%d rc=%d named=%s"
+              % ("OK" if good else "FAIL", c["violations"], rc, named))
+        ok = ok and good
     with tempfile.TemporaryDirectory() as tmp:
         # 1. unchanged blessed file: excused=1, changed=0, unseen=0, green
         body = "console.log('fixture')\n"
@@ -385,7 +465,7 @@ def self_test():
         build(tmp, {"files/fixture/arm1/old.js": body, "files/fixture/arm2/new.js": body},
               [row("packets/d/files/fixture/arm1/old.js", body)])
         c, l, rc = scan(["packets"], tmp)
-        named = any(x == "PRODUCT_SOURCE packets/d/files/fixture/arm2/new.js" for x in l)
+        named = any(x.startswith("PRODUCT_SOURCE packets/d/files/fixture/arm2/new.js") for x in l)
         good = (c["excused"], c["violations"], c["changed"], c["unseen"], rc) == (1, 1, 0, 0, 1) and named
         print("SELFTEST new_file_under_blessed_dir %s excused=%d violations=%d rc=%d named=%s"
               % ("OK" if good else "FAIL", c["excused"], c["violations"], rc, named))
@@ -419,18 +499,6 @@ def self_test():
             print("SELFTEST provenance %s clean_run=(checked=%d failed=%d) planted_run=(failed=%d) rc=%d"
                   % ("OK" if good else "FAIL", before[0], before[1], c2["provenance_failed"], rc2))
             ok = ok and good
-    # 6. the shape that made this invisible for weeks: a path that looks like a fixture, content that is product
-    # source, and no row in the table. A gate that only refused `Sources/foo.swift` would have passed all 84 middots
-    # files, so this control is the one that says the gate reads content (2026-12-25, main).
-    with tempfile.TemporaryDirectory() as tmp:
-        body = "const TOKEN_KEY='middots-sync-token';\nimport { x } from './pieces.js';\n"
-        build(tmp, {"files/fixture/arm1/harmless.txt": body}, [])
-        c, l, rc = scan(["packets"], tmp)
-        named = any(x.startswith("PRODUCT_SOURCE packets/d/files/fixture/arm1/harmless.txt") for x in l)
-        good = rc == 1 and c["violations"] == 1 and named
-        print("SELFTEST fixture_path_product_content %s violations=%d rc=%d named=%s"
-              % ("OK" if good else "FAIL", c["violations"], rc, named))
-        ok = ok and good
     print("NO_PRODUCT_SOURCE_SELFTEST_%s" % ("OK" if ok else "FAIL"))
     return 0 if ok else 1
 
@@ -466,10 +534,11 @@ def main(argv):
               "not passed" % ", ".join(str(d) for d in dirs))
         return 1
     print("no_product_source files=%d violations=%d excused=%d changed=%d unseen=%d table_rows=%d "
-          "allowlisted=%d diffs=%d blocks=%d "
+          "allowlisted=%d diffs=%d blocks=%d debt_carried=%d debt_fixed=%d debt_rows=%d "
           "provenance_checked=%d provenance_failed=%d provenance_not_checked=%d"
           % (counts["files"], counts["violations"], counts["excused"], counts["changed"], counts["unseen"],
              counts["table_rows"], counts["allowlisted"], counts["diff_findings"], counts["block_findings"],
+             counts["debt_carried"], counts["debt_fixed"], counts["debt_rows"],
              counts["provenance_checked"], counts["provenance_failed"],
              counts["provenance_not_checked"]))
     if rc:
@@ -480,7 +549,8 @@ def main(argv):
               "but excused' is the thing this gate exists to prevent)"
               % (counts["violations"], counts["changed"], counts["unseen"]))
     else:
-        print("NO_PRODUCT_SOURCE_OK")
+        print("NO_PRODUCT_SOURCE_OK debt_carried=%d debt_rows=%d (a debt that may only shrink, printed on every run)"
+              % (counts["debt_carried"], counts["debt_rows"]))
     return 1 if rc else 0
 
 

@@ -120,5 +120,10 @@ run_gate python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED c
 # packet with no assertion and no reasoned `none`, and counts the packets that predate the rule by name in
 # tools/landing-baseline.txt - a debt that may only fall, never a file that may be pruned for tidiness. It reads no ref,
 # so it neither resolves a base nor needs one.
+# Product source (rule 190, main 2026-12-25): a whole source file under a product path, a unified diff of a product
+# path, or a fenced block over 20 lines of product code may not arrive on any ref. The exemption is content-addressed
+# and the findings that exist today are carried in tools/no-product-source-debt.tsv, a list that may only shrink - so
+# this refuses anything new from the first push and still lets the desk work.
+run_gate python3 tools/check-no-product-source.py || { echo "PREPUSH_REFUSED check-no-product-source.py found product source that is not in the debt list"; exit 1; }
 run_gate python3 tools/check-packet-landing.py || { echo "PREPUSH_REFUSED check-packet-landing.py found a packet with no landing assertion and no reasoned none; a packet whose landing nobody can check is a packet nobody can close"; exit 1; }
 echo "PREPUSH_OK gates=$gates nothing=$nothing"
