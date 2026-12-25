@@ -1,8 +1,8 @@
 # Exposure: product source was reachable from the public bridge, and where it still is
 
-Measured twice on 2026-12-25: at main `03ce1791`, when the tree still carried the source, and at `b9b6d535`,
-after the deletion landed. Every access proof below is anonymous: no token, no credential, plain HTTPS to
-github.com and api.github.com.
+Measured three times on 2026-12-25: at main `03ce1791`, when the tree still carried the source; at `b9b6d535`, after
+the first deletion; and at `bfbcb085`, the commit this file is cut against. Every access proof below is anonymous:
+no token, no credential, plain HTTPS to github.com and api.github.com.
 
 Access details - the branch name, the commit and blob identifiers, and the retained packet copy's own path - are
 held in the private evidence record outside this repository. What stays here is the finding, its numbers and its
@@ -13,11 +13,12 @@ history; what is withheld is the route to it.
 The measurement at `03ce1791` is the state at that commit and it is kept below, because the record of a defect is
 not improved by deleting it. Two commits later the product source left the tree: `07174882`, "the last product
 source leaves the public bridge", 2,571 files and 771,968 deletions in one commit, 2,444 of them `.swift` files.
+One commit before this one, `bfbcb085` took the last 16: gorav's C sources, the last product files the tree held.
 
-Measured at `b9b6d535`, the tree carries 155 `.swift` files: 113 under `rig/`, 26 under `tools/`, and 16 small
-stubs under the snapshot mirror, none of them carrying a Swift declaration. The packet directories carry none, and
-no packet directory carries one any more. So the two delete commands below were run - by the seat, in that one
-commit - and the tree surface is closed as far as these files go.
+Measured at `b9b6d535`, the tree carried 155 `.swift` files; measured at `bfbcb085`, it carries 139. All 139 are the
+desk's own tooling - 113 under `rig/`, 26 under `tools/` - and none carries a Swift declaration that belongs to the
+product. The packet directories carry none, and no packet directory carries one any more. So the two delete
+commands below were run - by the seat, in those commits - and the tree surface is closed as far as these files go.
 
 What that did not change: the public history still holds 12,267 distinct `.swift` paths, and the 32 branches below
 still carry a full product tree. A tree patch removes files from the tip. It does not remove them from a clone that
@@ -82,8 +83,11 @@ stated here rather than in a footnote.
   `artifacts` 16, `native` 14, `receipts` 14, `evidence` 1, `src` 1. The larger part of the pile was not in the
   packets: the lab return directories carried more product source than the packets did.
 - At `b9b6d535`: 155 `.swift` files across 91 distinct blobs, 790,713 bytes over the files and 548,005 distinct -
-  `rig` 113, `tools` 26, `snapshots` 16, packet directories 0. The product set is 16 stub files, 8 blobs, 529
+  `rig` 113, `tools` 26, `snapshots` 16, packet directories 0. The product set was 16 stub files, 8 blobs, 529
   bytes, none with a declaration; tooling 139 files, 83 blobs.
+- At `bfbcb085`: 139 `.swift` files across 83 distinct blobs, 789,655 bytes over the files and 547,476 distinct -
+  `rig` 113 and `tools` 26, and nothing else. Product 0, fixtures 0, packet directories 0. This is the tree this
+  file is cut against.
 
 ### The gate could not see these
 
@@ -98,8 +102,8 @@ see it.
   not touch what had already been cloned or fetched, and it did not touch history.
 - The desk's lab ledger is counted at 22 cards and 72 rows by main and at 62 rows by the desk. Not reconciled
   here. It counts rows, not files, and it is not the number of files above.
-- Command (a), RUN at `07174882`: the product paths under `packets/`. Command (b), RUN at `07174882`: the product
-  paths outside `packets/`. Together, 2,571 files and 771,968 deletions in one commit.
+- Command (a), RUN at `07174882`: the product paths under `packets/`. Command (b), RUN at `07174882` and finished
+  at `bfbcb085`: the product paths outside `packets/`. Together, 2,587 files and 771,968 deletions in two commits.
 - Neither command touched the desk's own tooling: `rig/` and `tools/` are still there, 139 `.swift` files.
 
 ## If nothing more is done
