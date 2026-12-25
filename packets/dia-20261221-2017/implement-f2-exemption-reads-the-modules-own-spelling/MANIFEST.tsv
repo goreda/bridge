@@ -1,9 +1,6 @@
 path	bytes	sha256	role
 README.md	907	d95c7507764a17acd9bdfcc1776a6e8d5edcd950a21d858a13e3c48c19445552	data
 SPEC.md	4312	0557283ce0719bda0de1269b307c0f13f8cd337b4045258ac615960cea9fb56f	card
-files/check-structure-after.sh	28081	21892e6f2c42347d1d92d42025c6e0ebfe6473f8f186241a39ea98bac60c4c55	check
-files/check-structure-before.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	check
-files/check-structure-f2-both.diff	1977	9adec3128f0512e1a039f16831fd07114958b80b39430d3018d4e402d1cbeddc	check
 files/check.py	4268	b2bb80f64e507080288404b94ad68a3a2cb2e21386c19d3ade08de7659f242a1	check
 files/claim-fields.txt	22	6c32e0406c41dca51b1f1065bd59911628d47d7fcbe26bf8bc68523d76dc7999	data
 files/f2-after.txt	1010	8604f0fa41924d16c99bfb9c250a3acc2adc7a8f6a61d618272ad248f52ee145	data
@@ -13,5 +10,5 @@ files/fx-module-capital-Tests/docs/STATIONS.tsv	6	5c17754674b09233565c65903b8d35
 files/fx-module-lower-tests/docs/STATIONS.tsv	12	bdd83682e726276f770417cf74bdf645639fa87cb629db57745b53a5e669e5de	data
 files/l-capital.txt	33	b72765a0e74602b9ee282cbe2016111b9ee4a4d381e2bc83a8acff088b4a077b	data
 files/l-lower.txt	39	98c27785c4721b3d5764defa74d9fefe5748304f5c6d2322148b8c472c6ec22e	data
-files/pins.tsv	267	6a7cef2e8cc3908f320057058eb5487ca08163901736f797a07fc5d706905399	data
+files/pins.tsv	170	65fe02e532eb414d7f345af8c57c9d2cba3549be756fbe12560051265a400435	data
 run.sh	911	14e9fca17cfd710d7dd26188fd8ae8bb9f1ca7b7c1e09fb7f64ca00fb59ffac5	check
