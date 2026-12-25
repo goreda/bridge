@@ -89,6 +89,39 @@ def referenced(text):
 
 
 _DELETIONS = {}
+_LISTING = {}
+_BLOBS = {}
+
+
+def blob_exists(root, size, digest):
+    """Whether these bytes are an object in the repository - the check that tells a duplicate row from a phantom.
+
+    2026-12-25: a row whose bytes are not an object cannot have come from a commit. The oids go to `git cat-file
+    --batch` on stdin as bytes; passing them as arguments returns nothing on this git, and an empty answer read as a
+    finding is how a whole class was misdiagnosed this evening.
+    """
+    key = (str(root), size)
+    if key not in _BLOBS:
+        if str(root) not in _LISTING:
+            _LISTING[str(root)] = subprocess.run(
+                ["git", "cat-file", "--batch-all-objects", "--batch-check=%(objectname) %(objecttype) %(objectsize)"],
+                capture_output=True, text=True, cwd=str(root)).stdout.splitlines()
+        oids = [l.split()[0] for l in _LISTING[str(root)]
+                if len(l.split()) == 3 and l.split()[1] == "blob" and int(l.split()[2]) == size]
+        found = set()
+        if oids:
+            data = subprocess.run(["git", "cat-file", "--batch"], input=("\n".join(oids) + "\n").encode(),
+                                  capture_output=True, cwd=str(root)).stdout
+            i = 0
+            while i < len(data):
+                nl = data.index(b"\n", i)
+                _, _, osize = data[i:nl].decode().split()
+                start = nl + 1
+                end = start + int(osize)
+                found.add((int(osize), hashlib.sha256(data[start:end]).hexdigest()))
+                i = end + 1
+        _BLOBS[key] = found
+    return (size, digest) in _BLOBS[key]
 
 
 def deletion_index(root):
@@ -204,7 +237,8 @@ def main(argv):
         # would turn a missing payload into a manifest that passes - and neither is a refusal any more: a path the
         # packet does not hold is `removed` when history shows the commit that deleted it, and `never-carried` when
         # history shows no deletion at all (2026-12-25, main).
-        removed_rows, never_carried, unclassified = [], [], []
+        removed_rows, never_carried, recorded_not_committed = [], [], []
+        state_for_row = {}
         for rel in sorted(known):
             if (packet / rel).exists():
                 continue
@@ -219,10 +253,20 @@ def main(argv):
             # of the four-state schema dropped 813 rows across 59 packets that way. A row the tool cannot check is
             # kept and its state is derived, not chosen: no deletion in history and no file in the tree, so neither
             # the tree nor the record can say it was carried or removed. If the old manifest recorded bytes and a
-            # digest the packet held something at that path, and that gets its own state, `unclassified`, counted and
+            # digest the packet held something at that path, and that gets its own state, `recorded-not-committed`, counted and
             # named - never a tidy label.
             if known[rel][0].isdigit() and len(known[rel][1]) == 64:
-                unclassified.append(rel)
+                # The state is computed, not chosen: a duplicate of the row the packet already carries under files/,
+                # a row whose bytes are in the repository at another path, or bytes nobody committed.
+                size, digest = int(known[rel][0]), known[rel][1]
+                twin = packet / ("files/" + rel)
+                if twin.is_file() and twin.stat().st_size == size and hashlib.sha256(twin.read_bytes()).hexdigest() == digest:
+                    state_for_row[rel] = "prefix-duplicate"
+                elif blob_exists(ROOT, size, digest):
+                    state_for_row[rel] = "bytes-elsewhere"
+                else:
+                    state_for_row[rel] = "recorded-not-committed"
+                recorded_not_committed.append(rel)
             else:
                 never_carried.append(rel)
         for rel in referenced(text):
@@ -254,17 +298,18 @@ def main(argv):
         for rel in sorted(never_carried):
             rows.append("%s\t-\t-\t%s\tnever-carried\t-"
                         % (rel, role_for(rel, known)))
-        for rel in sorted(unclassified):
-            rows.append("%s\t%s\t%s\t%s\tunclassified\t-"
-                        % (rel, known[rel][0], known[rel][1], role_for(rel, known)))
+        for rel in sorted(recorded_not_committed):
+            rows.append("%s\t%s\t%s\t%s\t%s\t-"
+                        % (rel, known[rel][0], known[rel][1], role_for(rel, known),
+                           state_for_row.get(rel, "recorded-not-committed")))
         kept_unmentioned = [rel for rel in never_carried if rel.rsplit("/", 1)[-1] not in text]
         removed_unmentioned = [r[0] for r in removed_rows if r[0].rsplit("/", 1)[-1] not in text]
-        if kept_unmentioned or unclassified or removed_unmentioned:
+        if kept_unmentioned or recorded_not_committed or removed_unmentioned:
             print("REGEN_UNMENTIONED %s %d row(s) the card does not mention, kept: removed=%d never_carried=%d "
-                  "unclassified=%d: %s"
-                  % (packet, len(kept_unmentioned) + len(unclassified) + len(removed_unmentioned),
-                     len(removed_unmentioned), len(kept_unmentioned), len(unclassified),
-                     ", ".join((removed_unmentioned + kept_unmentioned + unclassified)[:4])))
+                  "recorded_not_committed=%d: %s"
+                  % (packet, len(kept_unmentioned) + len(recorded_not_committed) + len(removed_unmentioned),
+                     len(removed_unmentioned), len(kept_unmentioned), len(recorded_not_committed),
+                     ", ".join((removed_unmentioned + kept_unmentioned + recorded_not_committed)[:4])))
         new = "\n".join(rows) + "\n"
         before = len(known)
         after = len(rows) - 1

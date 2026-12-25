@@ -27,6 +27,54 @@ import subprocess
 import sys
 
 _TRACKED = {}
+_BLOBS = {}
+_LISTING = {}
+
+
+def blobs_by_size(root, sizes):
+    """(size, sha256) for every blob in the object database whose size is in <sizes>.
+
+    2026-12-25 (main): a row's digest must exist as a blob in the repository. Not "the file is at that path" - that is
+    the check we already have. This one answers "did these bytes ever enter this repo": a row whose digest is not an
+    object in the database cannot have come from a commit, so it was written from a working tree, and the manifest
+    itself proves the cut-time defect. Narrowing by the sizes the manifests claim and hashing only those blobs is what
+    makes it cheap - 293 candidates instead of every object in the database.
+
+    The oids go in on stdin and the stream comes back as bytes: `git cat-file --batch` with the oids as arguments
+    returned nothing at all, and with text=True it died on the first blob that is not UTF-8 (2026-12-25).
+    """
+    key = (str(root), tuple(sorted(sizes)))
+    if key in _BLOBS:
+        return _BLOBS[key]
+    # The listing is per repository, not per packet: reading 59,000 object headers once per packet made a tree sweep
+    # take longer than the run that has to report it (2026-12-25).
+    if str(root) not in _LISTING:
+        _LISTING[str(root)] = subprocess.run(["git", "cat-file", "--batch-all-objects",
+                                              "--batch-check=%(objectname) %(objecttype) %(objectsize)"],
+                                             capture_output=True, text=True, cwd=str(root)).stdout.splitlines()
+    listing = _LISTING[str(root)]
+    cand = {}
+    for line in listing:
+        parts = line.split()
+        if len(parts) == 3 and parts[1] == "blob" and parts[2].isdigit() and int(parts[2]) in sizes:
+            cand.setdefault(int(parts[2]), []).append(parts[0])
+    found = set()
+    oids = [o for v in cand.values() for o in v]
+    if not oids:
+        _BLOBS[key] = found
+        return found
+    data = subprocess.run(["git", "cat-file", "--batch"], input=("\n".join(oids) + "\n").encode(),
+                          capture_output=True, cwd=str(root)).stdout
+    i = 0
+    while i < len(data):
+        nl = data.index(b"\n", i)
+        _, _, osize = data[i:nl].decode().split()
+        start = nl + 1
+        end = start + int(osize)
+        found.add((int(osize), hashlib.sha256(data[start:end]).hexdigest()))
+        i = end + 1
+    _BLOBS[key] = found
+    return found
 
 
 def repo_root_of(path):
@@ -67,6 +115,9 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
     never_carried = 0
     tracked_ok = tracked_untracked = 0
     tracked_not_checked = 0
+    recorded_uncommitted = 0
+    prefix_duplicate = 0
+    bytes_elsewhere = 0
     unclassified = 0
     for row in rows[1:]:
         if len(row) < 4:
@@ -105,7 +156,29 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
             else:
                 never_carried += 1
             continue
-        if state == 'unclassified':
+        if state in ('unclassified', 'recorded-not-committed', 'prefix-duplicate', 'bytes-elsewhere'):
+            # 2026-12-25 (main): `unclassified` was a shrug. The state is computed now, not chosen: if the same bytes
+            # are at `files/<path>` in this packet, the row is a duplicate written without the prefix; if they are not,
+            # `recorded-not-committed` is the remaining case. Both tokens are read through the transition and the line
+            # says which one this run computed.
+            twin = packet / ('files/' + rel)
+            if twin.is_file() and str(twin.stat().st_size) == size and hashlib.sha256(twin.read_bytes()).hexdigest() == digest:
+                prefix_duplicate += 1
+                print('PREFIX_DUPLICATE scope=%s dir=%s %s the same bytes are at files/%s; this row is the unprefixed '
+                      'copy' % (scope, packet, rel, rel))
+            else:
+                # Not a duplicate of a row in this packet. The bytes may still be in the repository at another path -
+                # a row copied from a sibling packet's payload, which is a different fact from bytes nobody committed.
+                repo = repo_root_of(packet)
+                known = blobs_by_size(repo, {int(size)}) if repo else set()
+                if (int(size), digest) in known:
+                    bytes_elsewhere += 1
+                    print('BYTES_ELSEWHERE scope=%s dir=%s %s these bytes are in the repository, but not at files/%s '
+                          'in this packet' % (scope, packet, rel, rel))
+                else:
+                    recorded_uncommitted += 1
+                    print('RECORDED_NOT_COMMITTED scope=%s dir=%s %s these bytes are not an object in the repository'
+                          % (scope, packet, rel))
             # 2026-12-25 (main): a row the tree and the record cannot classify - no file, no deletion in history, and
             # the old manifest recorded bytes for it. Counted in its own bucket, named per packet by the tool that
             # wrote it, never failed here: a total that grows by something nobody can classify is the honest total.
@@ -146,20 +219,45 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
         if str(len(b)) != size or got != digest:
             print('MISMATCH scope=%s dir=%s %s live=%d/%s manifest=%s/%s' % (scope, packet, rel, len(b), got[:12], size, digest[:12]))
             bad += 1
+    # The digest rule, on every row that carries a numeric size and a digest: the bytes a row records must exist as a
+    # blob in the object database. A row already in the diagnosis state has declared that they do not, so it is counted
+    # there rather than failed twice for the same fact; any other state claiming bytes nobody committed fails.
+    numeric = [(r[0], int(r[1]), r[2].strip(), (r[4].strip() if len(r) > 4 else 'present'))
+               for r in rows[1:] if len(r) > 3 and r[1].isdigit() and len(r[2].strip()) == 64]
+    if numeric:
+        repo = repo_root_of(packet)
+        if repo is None:
+            print('PACKET_MANIFEST_BLOBS_NOT_RUN scope=%s dir=%s (no git checkout holds this packet, so whether the '
+                  'recorded bytes ever entered the repository was not checked)' % (scope, packet))
+        else:
+            known = blobs_by_size(repo, {n[1] for n in numeric})
+            for rel, size, digest, state in numeric:
+                if (size, digest) in known:
+                    continue
+                if state in ('recorded-not-committed', 'unclassified'):
+                    recorded_uncommitted += 1
+                    continue
+                print('DIGEST_NOT_A_BLOB scope=%s dir=%s %s %d/%s the row records bytes that are not an object in the '
+                      'repository' % (scope, packet, rel, size, digest[:12]))
+                bad += 1
     for f in sorted(p for p in packet.rglob('*') if p.is_file()):
         rel = str(f.relative_to(packet))
         if rel != 'MANIFEST.tsv' and rel not in listed:
             print('UNLISTED scope=%s dir=%s %s' % (scope, packet, rel)); bad += 1
     if bad:
         print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad=%d rows=%d present=%d removed=%d never_carried=%d '
-              'unclassified=%d tracked_ok=%d tracked_untracked=%d tracked_not_checked=%d'
+              'unclassified=%d tracked_ok=%d tracked_untracked=%d tracked_not_checked=%d recorded_uncommitted=%d '
+              'prefix_duplicate=%d bytes_elsewhere=%d'
               % (scope, packet, bad, len(rows) - 1, len(rows) - 1 - removed - never_carried - unclassified, removed,
-                 never_carried, unclassified, tracked_ok, tracked_untracked, tracked_not_checked))
+                 never_carried, unclassified, tracked_ok, tracked_untracked, tracked_not_checked, recorded_uncommitted,
+                 prefix_duplicate, bytes_elsewhere))
         return 1, len(rows) - 1
     print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d present=%d removed=%d never_carried=%d unclassified=%d '
-          'tracked_ok=%d tracked_untracked=%d tracked_not_checked=%d'
+          'tracked_ok=%d tracked_untracked=%d tracked_not_checked=%d recorded_uncommitted=%d prefix_duplicate=%d '
+          'bytes_elsewhere=%d'
           % (scope, packet, len(rows) - 1, len(rows) - 1 - removed - never_carried - unclassified, removed,
-             never_carried, unclassified, tracked_ok, tracked_untracked, tracked_not_checked))
+             never_carried, unclassified, tracked_ok, tracked_untracked, tracked_not_checked, recorded_uncommitted,
+             prefix_duplicate, bytes_elsewhere))
     return 0, len(rows) - 1
 
 FLAGS = {"--all", "--root"}
@@ -201,6 +299,9 @@ if sweep:
     present_tree = removed_tree = missing_tree = never_carried_tree = unclassified_tree = 0
     tracked_ok_tree = tracked_untracked_tree = 0
     tracked_not_checked_tree = 0
+    recorded_uncommitted_tree = 0
+    prefix_duplicate_tree = 0
+    bytes_elsewhere_tree = 0
     for packet in packets:
         # Only the failures are named here; a sweep that printed 423 pass lines would bury them.
         _buf = io.StringIO()
@@ -221,6 +322,9 @@ if sweep:
                 tracked_ok_tree += int(_f.get("tracked_ok", 0))
                 tracked_untracked_tree += int(_f.get("tracked_untracked", 0))
                 tracked_not_checked_tree += int(_f.get("tracked_not_checked", 0))
+                recorded_uncommitted_tree += int(_f.get("recorded_uncommitted", 0))
+                prefix_duplicate_tree += int(_f.get("prefix_duplicate", 0))
+                bytes_elsewhere_tree += int(_f.get("bytes_elsewhere", 0))
             elif _line.startswith("MISSING ") and "state=present" in _line:
                 missing_tree += 1
         if _rc:
@@ -228,8 +332,9 @@ if sweep:
             rc |= _rc
             sys.stdout.write(_buf.getvalue())
     print("PACKET_MANIFEST_STATES scope=tree present=%d removed_by_rule=%d never_carried=%d unclassified_kept=%d "
-          "missing_unexplained=%d"
-          % (present_tree, removed_tree, never_carried_tree, unclassified_tree, missing_tree))
+          "missing_unexplained=%d recorded_uncommitted=%d prefix_duplicate=%d bytes_elsewhere=%d"
+          % (present_tree, removed_tree, never_carried_tree, unclassified_tree, missing_tree, recorded_uncommitted_tree,
+             prefix_duplicate_tree, bytes_elsewhere_tree))
     # 2026-12-25 (main): a rule that reports nothing when it passes is a rule nobody can tell is running.
     print("PRESENT_TRACKED scope=tree ok=%d untracked=%d" % (tracked_ok_tree, tracked_untracked_tree))
     if nested:
