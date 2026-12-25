@@ -340,6 +340,13 @@ def main(argv):
         for rel in referenced(text, packet, known):
             if (packet / rel).exists():
                 continue
+            if any(k.startswith(rel + "/") for k in known):
+                # A path the packet carries files under - even rows that are now `removed` - is a reference to a tree,
+                # not a payload the packet failed to carry. Git does not track directories, so after a privacy removal
+                # the directory has no files left on disk and no deletion commit of its own: without this, every
+                # directory reference a card makes turns into a phantom never-carried row the moment its files leave
+                # (2026-12-25, measured on files/fixture/arm1 after the 142 product-source files left the tree).
+                continue
             if (str(packet.relative_to(ROOT)), rel) in fixed:
                 # A claim we have corrected is not a payload promise: the table says where the thing actually lives.
                 print("REGEN_CORRECTED %s %s (packets/CORRECTIONS.tsv %s)"

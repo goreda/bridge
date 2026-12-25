@@ -3,10 +3,10 @@ SPEC.md	2078	8a29df2472d8f263710cca86c24263295a8b3a573bda9f75664cc75272ca35d7	ca
 files/arms.tsv	62	a1818807cf83d11208550f33db271a4fa5d68801114cb9694d42afbc7ad63dbf	data	present	
 files/check.py	1164	26edbfb7a98eed965c8b3a7b7fe09bd51608d428508753bf4d9b04789610268e	payload	present	
 files/fixture/arm1/scan.tsv	93	bc3bffcfd6673f8566e1ffd12d6901dafd00c4c998978fce929efa1022554dd5	data	present	
-files/fixture/arm1/unsent-keep.js	2057	ab2e2b9e4aa5fb4ce8daf103efdf737798a8d6d7fc2e366a8796b848b2cf7d26	data	present	
 files/fixture/arm2/scan.tsv	93	bc3bffcfd6673f8566e1ffd12d6901dafd00c4c998978fce929efa1022554dd5	data	present	
-files/fixture/arm2/unsent-keep.js	2116	7ce3620b5aab0c43fd37fa15a3e2a7cee24acabb1a423521044bbdf3f08d2c98	data	present	
 files/pins.tsv	521	731aada8eb9b228da01bc6ef880fe56e3a3d6f6c8ef3444374c4e05d4db1bb4a	data	present	
 files/slices/scan.tsv	93	bc3bffcfd6673f8566e1ffd12d6901dafd00c4c998978fce929efa1022554dd5	data	present	
-files/slices/unsent-keep.js	2027	dca1ae1ffa8a66154654be28188111631cbc20022b784967062ca6cb4310f2bf	data	present	
 run.sh	949	0c29650d706c0326a99f24354562b449f7fb4cc52d00622ad718635f7f87276d	check	present	
+files/fixture/arm1/unsent-keep.js	2057	ab2e2b9e4aa5fb4ce8daf103efdf737798a8d6d7fc2e366a8796b848b2cf7d26	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/fixture/arm2/unsent-keep.js	2116	7ce3620b5aab0c43fd37fa15a3e2a7cee24acabb1a423521044bbdf3f08d2c98	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/slices/unsent-keep.js	2027	dca1ae1ffa8a66154654be28188111631cbc20022b784967062ca6cb4310f2bf	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [

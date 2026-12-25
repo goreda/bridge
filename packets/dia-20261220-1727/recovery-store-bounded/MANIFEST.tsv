@@ -2,8 +2,8 @@ path	bytes	sha256	role	state	removed_by
 SPEC.md	1481	0182d0cac88c38784757b20009ee71e41cf81e1b845314b0db748201628949ec	card	present	
 files/arms.tsv	80	1bf29ac1c1da2d013806224d2661cd6b7d9ef5fe7638e91c8c3d3189d3134aa8	data	present	
 files/check.py	1034	3053ffdbe6066c75a5446c183b03ae84cce75f01a135ada21c7210d821923884	payload	present	
-files/fixture/arm1/sync-recovery.js	9109	0ee629163904c159504301bbd3b374ca946f91d579f7fa3bc10d19368be8b4cb	data	present	
-files/fixture/arm2/sync-recovery.js	9125	0817ce2ec31601e0caad312002685939d686c3e29befb2257179a97f20a4ccd5	data	present	
 files/pins.tsv	285	6856456df98d73aacc12cd6c875f716ee9e5ed7a906a2a786e9a0b7cf3ac1ce1	data	present	
-files/slices/sync-recovery.js	9124	4e986ff16f4e61b5858c715259522f13773e04634aebf131f0a7538089aacada	data	present	
 run.sh	960	fffd3e2e9f7b4e7ac4590121cfe0e4abd38d3c9e415ed9bba0f52c1aaf700411	check	present	
+files/fixture/arm1/sync-recovery.js	9109	0ee629163904c159504301bbd3b374ca946f91d579f7fa3bc10d19368be8b4cb	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/fixture/arm2/sync-recovery.js	9125	0817ce2ec31601e0caad312002685939d686c3e29befb2257179a97f20a4ccd5	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/slices/sync-recovery.js	9124	4e986ff16f4e61b5858c715259522f13773e04634aebf131f0a7538089aacada	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [

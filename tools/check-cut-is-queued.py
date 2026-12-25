@@ -161,12 +161,26 @@ def ref_dirs():
     base = gatebase.resolve()
     # cwd=ROOT: the git read used to run wherever the caller stood, so with CUT_ROOT pointing at another tree this
     # selection read the caller's repository instead of the tree the rest of the run reads.
-    r = subprocess.run(["git", "diff", "--name-only", gatebase.range_args(base), "--", "packets/"],
+    # --name-status, not --name-only: a DELETION is not a cut. On 2026-12-25 a push that removed 142 product-source
+    # files under 22 packets read as 22 cut directories and was refused with 11 CUT_QUEUED_UNLABELLED lines for cards
+    # cut months earlier - the purge could not land because the gate counted the files leaving as a card arriving.
+    # Cutting a card means files arriving: added (A) or modified (M). A deletion, a rename or a copy is a change to
+    # what a packet holds, not a new card, and the queue rule is about cards nobody queued.
+    r = subprocess.run(["git", "diff", "--name-status", gatebase.range_args(base), "--", "packets/"],
                        capture_output=True, text=True, cwd=str(ROOT))
     if r.returncode != 0:
         raise gatebase.BaseUnresolved("git diff %s failed in %s: %s"
                                       % (gatebase.range_args(base), ROOT, (r.stderr or "").strip()[:200]))
-    return [pathlib.Path(d) for d in cut_dirs_from_paths([l for l in r.stdout.split("\n") if l.strip()])]
+    kept = []
+    for line in r.stdout.split("\n"):
+        if not line.strip():
+            continue
+        f = line.split("\t")
+        status, path = f[0], f[-1]
+        if status.startswith("D"):
+            continue
+        kept.append(path)
+    return [pathlib.Path(d) for d in cut_dirs_from_paths(kept)]
 
 
 def window_dirs(hours):

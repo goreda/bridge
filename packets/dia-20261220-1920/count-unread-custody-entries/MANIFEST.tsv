@@ -2,14 +2,14 @@ path	bytes	sha256	role	state	removed_by
 SPEC.md	2138	ac5369bcd84485eb930b09958e459e022463e53d7c6a310a0c151ccc99d7c825	card	present	
 files/arms.tsv	80	cbc3f67d7b92ccabb4f6b0e3b098337df92cd736a2eeac198e0e0ec50e2df2b3	data	present	
 files/check.py	1228	6ab0ce16a5f3ff785dbe4134e3ae0cfc4709ffb2253c0d545250920ef697f89f	payload	present	
-files/fixture/arm1/app.js	2340	3edb521c9e3e4312499d7b8ffbd6dfea1ac02839189c642a1624e969bc7bcdb2	data	present	
 files/fixture/arm1/first_line.txt	4	ae52ed8efc8f80657f8cc7af72c6d75336bdf7654a65585d4569739e1d2caec3	data	present	
 files/fixture/arm1/scan.tsv	85	5191e8ae1966610e9075a56b9bb8b62c87b98076e084ac7e9e7f01e5e6801767	data	present	
-files/fixture/arm2/app.js	2321	7273d142e3cf90869f50e387974b02e3a562bae0a82b09b54df6c0b5fb76df98	data	present	
 files/fixture/arm2/first_line.txt	4	ae52ed8efc8f80657f8cc7af72c6d75336bdf7654a65585d4569739e1d2caec3	data	present	
 files/fixture/arm2/scan.tsv	85	5191e8ae1966610e9075a56b9bb8b62c87b98076e084ac7e9e7f01e5e6801767	data	present	
 files/pins.tsv	500	85c36155cbc0a57d3439324ab2561c11712851f1103fcedc68b464f533628e21	data	present	
-files/slices/app.js	2308	d094a864828e284bf7b0998e75935aa9b2b798fd87ace4c2b6b5d74edb356168	data	present	
 files/slices/first_line.txt	4	ae52ed8efc8f80657f8cc7af72c6d75336bdf7654a65585d4569739e1d2caec3	data	present	
 files/slices/scan.tsv	85	5191e8ae1966610e9075a56b9bb8b62c87b98076e084ac7e9e7f01e5e6801767	data	present	
 run.sh	981	a7c0130bc7da6d7f691b34e1eab7724e3eaffc54cbd1c344aa2953ab96f46292	check	present	
+files/fixture/arm1/app.js	2340	3edb521c9e3e4312499d7b8ffbd6dfea1ac02839189c642a1624e969bc7bcdb2	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/fixture/arm2/app.js	2321	7273d142e3cf90869f50e387974b02e3a562bae0a82b09b54df6c0b5fb76df98	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
+files/slices/app.js	2308	d094a864828e284bf7b0998e75935aa9b2b798fd87ace4c2b6b5d74edb356168	data	removed	cd89aa932 bridge: the 142 product-source files leave the public tree [
