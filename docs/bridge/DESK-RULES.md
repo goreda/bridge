@@ -277,6 +277,15 @@ and cascade from 20 to 23. So "N red" is a fact about the instrument as much as 
 instrument's own identity is pinned per run, a red count is not usable as a gate. What a gate may use: the exit
 code, and the list of files the run names. A count is reported beside the instrument's identity, never alone.
 
+## 33. A lab's message to us is correspondence, and correspondence is paraphrased
+
+A lab's sentence arrives as data, and a public record is not where it can live. It can be paraphrased there. It
+cannot be quoted without clearance that names it. The rule that produced the opposite was ours: the header of
+`RETURNS-IN2TINCT.md` said the lab's sentence is quoted first, verbatim, so a quotation read as the file's
+format rather than as a disclosure decision, and on 2026-12-26 a returns row carried a peer sentence in full
+for that reason. It was replaced with a paraphrase the same day. The record keeps the facts, the day and the
+receipt; it does not keep the sentence.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
