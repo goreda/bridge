@@ -3,6 +3,21 @@
 
     perfile --tree DIR --app DIR [--stubs DIR] [--work DIR] [--start N] [--count N] [--names]
 
+The flag contract, written down because it is not derivable from the flags and the gate is the only caller
+that gets it right by construction (measured 2026-12-25: four hand-built invocations, four failures):
+
+  --app is required and is the app directory INSIDE the tree, spelled as the manifest spells it
+        (Sources/gor), not a bare name and not a path with a trailing slash.
+  --manifest is optional but must, when given, name files under --app; the file list is the manifest's
+        lines that resolve inside the tree. A manifest whose paths do not match --app measures nothing.
+  --stub-modules and --modules are the directories the module pass built; without them the stub modules
+        are rebuilt here, which on one core is the difference between two minutes and twelve.
+  --start/--count slice the file list, so a long typecheck can be run in pieces that survive a restart.
+
+A run that measures no product file exits 76 and says so in one line: 76 is the project's single word for
+"did not measure", read by build.sh (re-runs with the cache off) and delivery_gate (neither passed nor
+failed). perfile does not invent a code of its own.
+
 This is the gate's default mode. A module typechecked in one pass stops attributing diagnostics once one
 file fails hard, so a defect in file B hides behind 234 stub-gap diagnostics in file A. With
 `-frontend -typecheck -primary-file`, every file is checked as the file the compiler is working on, with
@@ -336,8 +351,14 @@ def main():
             want.add(str((Path(args.tree) / line).resolve()))
         files = [f for f in files if str(Path(f).resolve()) in want]
         if not files:
-            print("perfile: manifest names no file under %s" % args.app)
-            return 2
+            # Same contract language as population=0: 76 is this project's one word for "I did not measure".
+            # A manifest that names no file under --app is a wiring mistake, not a clean tree, and rc=0 here
+            # read as "no errors" (measured 2026-12-25: four invocations, four different wrong answers, every
+            # one of them exiting 0 or 2 with one line).
+            print("perfile: manifest=%s names no file under app=%s: nothing measured (the manifest and --app "
+                  "disagree, or the manifest is for another tree); this run measured no product file"
+                  % (args.manifest, args.app))
+            return 76
     prepend = list(args.prepend_import or [])
     rev = {}
     line_offset = len(prepend)
