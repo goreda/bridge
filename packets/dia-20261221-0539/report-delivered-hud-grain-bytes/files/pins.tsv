@@ -1,4 +1,4 @@
 source	shipped_file	lines	bytes	sha256	what
 goreda/gor@a90add0ddd delivery tree, archive/gor/Resources/vendor/mpv/scripts/photon-hud.lua (delivery read, 05:39 +0300)	-	1-905	-	-	the delivered file the owner runs
-goreda/gor@a90add0ddd delivery tree, archive/gor/Tests/Photon/measure_write_step.py (delivery read, 05:39 +0300)	files/slices/measure_write_step.py	1-247	11234	2d5f2758dd98f77f7fb45a70bf8a0b6f9828b6299b4cc8b4ced8db7e76d673b6	the criterion script
+goreda/gor@a90add0ddd delivery tree, archive/gor/Tests/Photon/measure_write_step.py (delivery read, 05:39 +0300)	-	1-247	-	-	the criterion script
 scan of the shipped range	files/slices/scan.tsv	1-6	196	701e8e2ac7881c5f136834c05763f92caba97f783abad1b7b5b8794761e2e67f	member references per row
