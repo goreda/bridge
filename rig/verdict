@@ -396,9 +396,13 @@ def _stage_portable(tree, runner, d, swift_home, sha):
     # calling it red bills a partial tree as a product defect, which is the wrong red this gate exists to
     # avoid (main, 2026-12-25). It is NOT_RUN with the reason, and only a suite that ran and went red is FAIL.
     verdicts = classify_suites(out, suites, tree)
+    # A contradiction is COUNTED as well as printed: a printed line that no counter carries can be scrolled past,
+    # and this gate's whole job is to not let a suite's own NOT_RUN read as green (main, 2026-12-25).
+    contradictions = []
     for name, verdict in suites:
         own = suite_own_verdict(suite_blocks(out).get(name, []))
         if own == "NOT_RUN" and verdict == "PASS":
+            contradictions.append(name)
             print("perfile: SUITE_VERDICT_MISMATCH name=%s rc=0 verdict=NOT_RUN - the suite says it did not run and "
                   "its exit code says it passed; counted as NOT_RUN, not as PASS" % name)
     passed = [s for s, v in verdicts if v == "PASS"]
@@ -416,10 +420,10 @@ def _stage_portable(tree, runner, d, swift_home, sha):
         # 76 into 106 and made a self-consistent tree read as 30 files short.
         declared = len({l.split("\t")[0] for l in man.read_text(errors="replace").splitlines()
                         if l.startswith("Sources/gor/") and l.split("\t")[0].endswith(".swift")})
-    detail = ("suites=%d pass=%d fail=%d notrun=%d mismatch=%d properties=%d mutants=%d elapsed=%.0fs "
-              "tree-sources=%d/%s"
-              % (len(suites), len(passed), len(failed), len(notrun), len(mismatch), props, mutants, elapsed,
-                 sources, declared if declared else "unknown"))
+    detail = ("suites=%d pass=%d fail=%d notrun=%d mismatch=%d contradictions=%d properties=%d mutants=%d "
+              "elapsed=%.0fs tree-sources=%d/%s"
+              % (len(suites), len(passed), len(failed), len(notrun), len(mismatch), len(contradictions), props,
+                 mutants, elapsed, sources, declared if declared else "unknown"))
     if missing:
         detail += " unaccounted=%s" % ",".join(missing)
     unmeasured = write_unmeasured_sources(tree, sha)
