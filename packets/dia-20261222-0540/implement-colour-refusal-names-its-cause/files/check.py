@@ -4,7 +4,17 @@ import pathlib
 import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
-src = (root / 'files' / 'candidate' / 'ASSParserColour.swift').read_text(encoding='utf-8')
+src_path = root / 'files' / 'candidate' / 'ASSParserColour.swift'
+if not src_path.is_file():
+    # 2026-12-25: this read used to raise, and run.sh counted the traceback as zero failed checks, so a packet whose
+    # acceptance test could not execute looked almost clean. The product source was removed by the privacy purge, and
+    # the public bridge does not carry product source; the refusal says so before anything runs.
+    print('REFUSED CANDIDATE_SOURCE_ABSENT %s' % src_path.relative_to(root))
+    print('  the source this packet tests was deleted by 07174882 (bridge privacy: the last product source leaves the '
+          'public bridge, 2,570 files in one commit)')
+    print('  this packet cannot run here; run it against the delivery tree, where the product source lives')
+    sys.exit(2)
+src = src_path.read_text(encoding='utf-8')
 fails = 0
 
 

@@ -2,6 +2,15 @@
 # implement-colour-refusal-names-its-cause: a colour refusal names its cause; the shipped read is unchanged
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
+if [ ! -f files/candidate/ASSParserColour.swift ]; then
+  # 2026-12-25: without this the run printed a receipt and exited on a witness check, while the acceptance test could
+  # not execute at all - the "runnable thing nobody runs" shape, with the run itself missing.
+  echo "REFUSED implement-colour-refusal-names-its-cause CANDIDATE_SOURCE_ABSENT files/candidate/ASSParserColour.swift"
+  echo "  2026-12-25: the source this packet tests was deleted by 07174882 (bridge privacy: the last product source"
+  echo "  leaves the public bridge, 2,570 files in one commit). The public bridge does not carry product source;"
+  echo "  run this packet against the delivery tree, where that source lives. Nothing here was checked."
+  exit 2
+fi
 rc=0
 fails=0
 chk() { if [ "$2" -eq 0 ]; then echo "PASS $1 $3"; else echo "FAIL $1 $3"; fails=$((fails+1)); fi; }
