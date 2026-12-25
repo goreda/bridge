@@ -254,6 +254,15 @@ def read_object_baseline():
     return ids
 
 
+def baseline_at(rev):
+    """The baseline as a revision of this repository carries it, or None when that revision has no such file."""
+    p = subprocess.run(['git', 'show', '%s:%s' % (rev, OBJECT_BASELINE)], cwd=str(ROOT),
+                       capture_output=True, text=True)
+    if p.returncode != 0:
+        return None
+    return [l.strip().split('\t')[0] for l in p.stdout.split('\n') if l.strip() and not l.startswith('#')]
+
+
 def write_object_baseline(ids):
     path = ROOT / OBJECT_BASELINE
     body = ['# Object ids the docs surface names and this repository cannot show (measured, not assumed).',
@@ -278,23 +287,41 @@ def docs_surface_classes(write_baseline=False):
         print('PUBLIC_COORDINATES_OBJECT_BASELINE missing=%s - every id below is new by construction' % OBJECT_BASELINE)
         baseline = []
     new_ids = [t for t in gone_ids if t not in baseline]
+    # A baseline line whose id has left the surface is a paid debt, not a finding: the surface got better. It is
+    # reported so the line comes out in the same commit, and it does not stop the run.
     stale = [t for t in baseline if t not in set(gone_ids)]
+    # The hole this closes: writing a new id into the baseline in the same commit that publishes it. The baseline may
+    # only shrink, so it is compared with ITS OWN HISTORY - the version at HEAD (a change being prepared) and the
+    # version HEAD inherited (a change already landed). A line that appears in either comparison is named.
+    head_ids = baseline_at('HEAD')
+    prev_ids = baseline_at('HEAD~1')
+    added = []
+    if head_ids is not None:
+        added += [(t, 'this change') for t in baseline if t not in set(head_ids)]
+    if head_ids is not None and prev_ids is not None:
+        added += [(t, 'HEAD') for t in head_ids if t not in set(prev_ids)]
+    if head_ids is None:
+        print('PUBLIC_COORDINATES_OBJECT_BASELINE no history: %s is not in HEAD, so no line can be a growth' % OBJECT_BASELINE)
     for name, n, ref in routes:
         print('PUBLIC_COORDINATES_ROUTE %s:%d %s - a ref name that is not the default branch is a fetch a reader can run'
               % (name, n, ref))
     for name, n, tok in gone:
         if tok in new_ids:
             print('PUBLIC_COORDINATES_OBJECT_NEW %s:%d %s - an object id this repository cannot show' % (name, n, tok))
+    for tok, where in added:
+        print('PUBLIC_COORDINATES_OBJECT_BASELINE_GREW %s (%s) - the baseline may only shrink; a new id is a finding, '
+              'not an exemption' % (tok, where))
     for tok in stale:
-        print('PUBLIC_COORDINATES_OBJECT_BASELINE_STALE %s - no longer named in %s; lower the baseline'
+        print('PUBLIC_COORDINATES_OBJECT_BASELINE_PAID %s - no longer named in %s; delete the line in this commit'
               % (tok, DOCS_SURFACE))
     print('PUBLIC_COORDINATES_SURFACE files=%d (every tracked file under %s plus the root desk records, both by '
-          'definition) route=%d object_here=%d object_gone=%d object_new=%d baseline=%d baseline_stale=%d'
-          % (len(files), DOCS_SURFACE, len(routes), len(here), len(gone_ids), len(new_ids), len(baseline), len(stale)))
-    # Both directions are red. A padded baseline and a paid-off one look identical from inside the gate - the file
-    # is the only record of which ids were grandfathered - so a stale entry cannot be told apart from a widened
-    # list, and a green there would let a new id in behind a hand-edited line.
-    return 1 if (routes or new_ids or stale) else 0
+          'definition) route=%d object_here=%d object_gone=%d object_new=%d baseline=%d baseline_grew=%d baseline_paid=%d'
+          % (len(files), DOCS_SURFACE, len(routes), len(here), len(gone_ids), len(new_ids), len(baseline),
+             len(added), len(stale)))
+    # Three rules, and the third is what tells a paid debt from a widened list: a new id is red; a baseline line whose
+    # id has left the surface is green and must be deleted in the same commit; and a line added to the baseline is red
+    # by name, compared with the baseline's own history rather than with the surface it is meant to bound.
+    return 1 if (routes or new_ids or added) else 0
 
 
 def main():

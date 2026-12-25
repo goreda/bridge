@@ -24,15 +24,25 @@ object. The ones it can are this repo's own bookkeeping and are counted. The one
 line, in `docs/bridge/OBJECT-ID-BASELINE.tsv`: that list may only go down, and it is a list of ids rather than a
 count because a count-based exemption stays green when one id leaves and another arrives.
 
-Both directions of that list are red. A padded line and a paid-off line look identical from inside the gate, and the
-file is the only record of which ids were grandfathered, so a stale entry cannot be told apart from a widened list.
+The list may only shrink, and the gate holds that against the list's own history rather than against the surface it
+bounds. Three rules, and the third is the one that closes the hole:
+
+- an id in the surface and not in the list is refused, by file and line;
+- an id in the list that has left the surface is a paid debt: green, and the line must come out in the same commit;
+- a line added to the list is refused by name. The list at HEAD and the list HEAD inherited are compared with each
+  other, so writing a new id into the list in the same commit that publishes it is exactly what fails.
+
+Without the third rule a new id would be admissible by adding a line, which is how an exemption list stops being a
+record of what was grandfathered and becomes a way to grandfather anything.
 
 ## The two directions, measured
 
 Each line is one run, its exit code read without a pipe.
 
-- clean surface: `rc=0` route=0 object_gone=31 object_new=0 baseline_stale=0
+- clean surface: `rc=0` route=0 object_gone=31 object_new=0 baseline_grew=0 baseline_paid=0
 - a non-default ref name planted in a document: `rc=1` route=1, refused with its file and line
 - an object id planted that this repository cannot show: `rc=1` object_new=1
-- a baseline line padded with an id the surface never carried: `rc=1` baseline_stale=1
+- a line added to the list: `rc=1`, refused by name as a growth
+- a line deleted from the list while its id is still in the surface: `rc=1`, refused as a new id
+- that id removed from the surface and its line deleted with it: `rc=0`, object_gone=30
 - after each revert: `rc=0`, the numbers back where they started
