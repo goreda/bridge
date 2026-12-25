@@ -109,11 +109,24 @@ def sha1_files(paths):
 
 
 def stub_set_identity(stubset: Path):
-    """(name, file count, sha1) for a stub set directory, the same shape perfile prints."""
+    """(name, file count, sha1) for a stub set directory, the same shape perfile prints.
+
+    The recipe is perfile's, byte for byte: relative path, content, a NUL between entries, and DECLARED-GAPS.txt
+    included. It has to be, because perfile's number is printed in the same verdict file as provenance: on
+    2026-12-25 a verdict carried two different sha1s for one stub set (header 6072ed1c5c6a, provenance
+    a8db640c1b1e) because this function hashed the base name and skipped the declaration file while perfile
+    hashed the relative path and kept it. Two recipes, one label, and neither number could be checked against
+    the other (main, 2026-12-25).
+    """
     if not stubset or not stubset.is_dir():
         return None, 0, "unrecorded"
-    files = sorted([p for p in stubset.rglob("*") if p.is_file() and p.name != "DECLARED-GAPS.txt"])
-    return stubset.name, len(files), sha1_files(files)
+    files = sorted([p for p in stubset.rglob("*") if p.is_file()])
+    h = hashlib.sha1()
+    for p in files:
+        h.update(("%s\x00" % p.relative_to(stubset)).encode())
+        h.update(p.read_bytes())
+        h.update(b"\x00")
+    return stubset.name, len(files), h.hexdigest()[:12]
 
 
 def declared_gap_symbols(stubset: Path):
