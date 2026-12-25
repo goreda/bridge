@@ -24,19 +24,36 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
         print('PACKET_MANIFEST_FAIL scope=%s dir=%s no MANIFEST.tsv' % (scope, packet))
         return 1, 0
     rows = [l.rstrip('\n').split('\t') for l in man.read_text(encoding='utf-8').splitlines() if l.strip()]
-    if not rows or rows[0] != ['path', 'bytes', 'sha256', 'role']:
+    if not rows or rows[0] not in (['path', 'bytes', 'sha256', 'role'],
+                                   ['path', 'bytes', 'sha256', 'role', 'state'],
+                                   ['path', 'bytes', 'sha256', 'role', 'state', 'removed_by']):
         print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad header %r' % (scope, packet, rows[0] if rows else None))
         return 1, 0
     bad = 0
     listed = set()
+    removed = 0
     for row in rows[1:]:
         if len(row) < 4:
             print('BAD_ROW scope=%s dir=%s %r' % (scope, packet, row)); bad += 1; continue
         rel, size, digest = row[0], row[1], row[2]
+        state = row[4].strip() if len(row) > 4 else 'present'
         listed.add(rel)
         f = packet / rel
+        if state == 'removed':
+            # 2026-12-25 (main): a payload the privacy removals took off this tree is not a missing file. The row
+            # says so, names the commit and the rule, and is counted apart; only a row that still claims `present`
+            # for a file the packet does not hold is the genuine fault.
+            if f.exists():
+                print('REMOVED_BUT_PRESENT scope=%s dir=%s %s the row says removed and the packet holds it'
+                      % (scope, packet, rel))
+                bad += 1
+            else:
+                removed += 1
+            continue
+        if state not in ('present', 'absent'):
+            print('BAD_STATE scope=%s dir=%s %s state=%r' % (scope, packet, rel, state)); bad += 1; continue
         if not f.is_file():
-            print('MISSING scope=%s dir=%s %s' % (scope, packet, rel)); bad += 1; continue
+            print('MISSING scope=%s dir=%s %s state=%s' % (scope, packet, rel, state)); bad += 1; continue
         b = f.read_bytes()
         got = hashlib.sha256(b).hexdigest()
         if str(len(b)) != size or got != digest:
@@ -47,9 +64,11 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
         if rel != 'MANIFEST.tsv' and rel not in listed:
             print('UNLISTED scope=%s dir=%s %s' % (scope, packet, rel)); bad += 1
     if bad:
-        print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad=%d rows=%d' % (scope, packet, bad, len(rows) - 1))
+        print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad=%d rows=%d present=%d removed=%d'
+              % (scope, packet, bad, len(rows) - 1, len(rows) - 1 - removed, removed))
         return 1, len(rows) - 1
-    print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d' % (scope, packet, len(rows) - 1))
+    print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d present=%d removed=%d'
+          % (scope, packet, len(rows) - 1, len(rows) - 1 - removed, removed))
     return 0, len(rows) - 1
 
 FLAGS = {"--all", "--root"}
@@ -79,6 +98,7 @@ if sweep:
     packets = sorted({p.parent for p in (root / 'packets').rglob('MANIFEST.tsv')})
     bad_packets = 0
     rows_tree = 0
+    present_tree = removed_tree = missing_tree = 0
     for packet in packets:
         # Only the failures are named here; a sweep that printed 423 pass lines would bury them.
         _buf = io.StringIO()
@@ -89,10 +109,19 @@ if sweep:
         finally:
             sys.stdout = _out
         rows_tree += _rows
+        for _line in _buf.getvalue().splitlines():
+            if _line.startswith(("PACKET_MANIFEST_OK", "PACKET_MANIFEST_FAIL")) and " present=" in _line:
+                _f = dict(f.split("=", 1) for f in _line.split() if "=" in f)
+                present_tree += int(_f.get("present", 0))
+                removed_tree += int(_f.get("removed", 0))
+            elif _line.startswith("MISSING ") and "state=present" in _line:
+                missing_tree += 1
         if _rc:
             bad_packets += 1
             rc |= _rc
             sys.stdout.write(_buf.getvalue())
+    print("PACKET_MANIFEST_STATES scope=tree present=%d removed_by_rule=%d missing_unexplained=%d"
+          % (present_tree, removed_tree, missing_tree))
     if bad_packets:
         print("PACKET_MANIFEST_FAIL scope=tree packets=%d rows=%d bad_packets=%d root=%s"
               % (len(packets), rows_tree, bad_packets, root))

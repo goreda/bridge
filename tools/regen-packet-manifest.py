@@ -24,6 +24,7 @@ Exit 0 when nothing needs writing (or everything written), 1 when a packet was r
 import hashlib
 import pathlib
 import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -43,7 +44,9 @@ def old_rows(manifest):
             continue
         parts = line.split("\t")
         if len(parts) >= 4:
-            out[parts[0].strip()] = parts[3].strip()
+            # the whole row, not just the role: a `removed` row keeps the last known bytes and hash, and the old
+            # manifest is the only place they can come from
+            out[parts[0].strip()] = (parts[1].strip(), parts[2].strip(), parts[3].strip())
     return out
 
 
@@ -51,9 +54,27 @@ def referenced(text):
     return sorted({m.group(1) for m in REF.finditer(text)})
 
 
+def removal_of(root, rel):
+    """(commit, rule) for the commit that deleted this path, or (None, None) when history shows no deletion.
+
+    The path must be the one from the repository root - asking git about a packet-relative path finds no deletion
+    even when there was one (measured 2026-12-25 on the first version of this function). A row whose file is gone and
+    whose path history carries no deletion names a file the packet never carried: that is `absent`, and it is the
+    one state the regenerator refuses, because a manifest may say a file was removed by a rule and may not say it was
+    there when it never was.
+    """
+    out = subprocess.run(["git", "log", "--diff-filter=D", "--format=%h\t%s", "--", str(rel)],
+                         capture_output=True, text=True, cwd=str(root)).stdout.strip().splitlines()
+    if not out:
+        return None, None
+    commit, _, subject = out[0].partition("\t")
+    rule = "privacy" if ("privacy" in subject.lower() or "product source" in subject.lower()) else subject[:60]
+    return commit, rule
+
+
 def role_for(rel, known):
     if rel in known:
-        return known[rel]
+        return known[rel][2]
     if rel in ("TASK.md", "SPEC.md", "README.md"):
         return "card"
     if rel == "run.sh":
@@ -81,6 +102,8 @@ def main(argv):
         p for p in (ROOT / "packets").glob("dia-*/*") if p.is_dir())
     changed = unchanged = refused = no_manifest = 0
     for packet in packets:
+        if not packet.is_absolute():
+            packet = (ROOT / packet)
         manifest = packet / "MANIFEST.tsv"
         if not manifest.is_file():
             # 2026-12-25 (main): this counted as a refusal, so the summary said 813 refused when 600 of them were
@@ -100,22 +123,44 @@ def main(argv):
         # the old manifest lists the path and the card text names its file. Both are refusals - dropping the row
         # would turn a missing payload into a manifest that passes. A missing row the card text never mentions is
         # not a promise, and that row is dropped rather than kept as a claim about a file nobody named.
-        missing = [r for r in referenced(text) if not (packet / r).exists()]
+        # 2026-12-25 (main): three states per row. A path the packet does not hold is `removed` when history shows
+        # the commit that deleted it - the row keeps the last known bytes and names the commit and the rule - and
+        # `absent` when history shows no deletion at all. Only `absent` is refused, and the refusal says which of the
+        # two it decided, so a reader never has to guess whether a name was a removal or a name that never existed.
+        removed_rows, absent = [], []
         for rel in sorted(known):
             if (packet / rel).exists():
                 continue
-            base = rel.rsplit("/", 1)[-1]
-            if base in text and rel not in missing:
-                missing.append(rel)
-        if missing:
-            print("REGEN_REFUSED %s the card text names %d file(s) the packet does not hold: %s"
-                  % (packet, len(missing), ", ".join(missing[:4]) + (" ..." if len(missing) > 4 else "")))
+            if rel.rsplit("/", 1)[-1] not in text:
+                continue
+            commit, rule = removal_of(ROOT, (packet / rel).relative_to(ROOT))
+            if not commit:
+                absent.append(rel)
+            else:
+                removed_rows.append((rel, (known[rel][0], known[rel][1]), commit, rule))
+        for rel in referenced(text):
+            if (packet / rel).exists():
+                continue
+            commit, rule = removal_of(ROOT, (packet / rel).relative_to(ROOT))
+            if not commit:
+                if rel not in absent:
+                    absent.append(rel)
+            elif rel not in [r[0] for r in removed_rows]:
+                removed_rows.append((rel, ("", ""), commit, rule))
+        if absent:
+            print("REGEN_ABSENT %s the card text names %d file(s) the packet never carried, and history shows no "
+                  "deletion: %s" % (packet, len(absent), ", ".join(sorted(absent)[:4])
+                                    + (" ..." if len(absent) > 4 else "")))
             refused += 1
             continue
-        rows = ["path\tbytes\tsha256\trole"]
+        rows = ["path\tbytes\tsha256\trole\tstate\tremoved_by"]
         for rel in files_of(packet):
             b = (packet / rel).read_bytes()
-            rows.append("%s\t%d\t%s\t%s" % (rel, len(b), hashlib.sha256(b).hexdigest(), role_for(rel, known)))
+            rows.append("%s\t%d\t%s\t%s\tpresent\t"
+                        % (rel, len(b), hashlib.sha256(b).hexdigest(), role_for(rel, known)))
+        for rel, last, commit, rule in sorted(removed_rows):
+            rows.append("%s\t%s\t%s\t%s\tremoved\t%s %s"
+                        % (rel, last[0], last[1], role_for(rel, known), commit, rule))
         new = "\n".join(rows) + "\n"
         before = len(known)
         after = len(rows) - 1
