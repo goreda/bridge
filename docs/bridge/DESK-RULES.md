@@ -262,6 +262,21 @@ call. A patch cut against that sentence would have produced a gate that fails on
 gate shaped until it passes and therefore guards nothing. The rule is not "measure twice": it is that an assertion
 without a source is a hypothesis, and a hypothesis belongs in the question, not in the gate.
 
+## 31. The verdict rule is a debt, not an achievement
+
+Measured 2026-12-25, coverage since the record baseline: landings 101, verdict files 4, tied by file 0, untied by
+file 101, tied by declaration 1. The rule "every landing carries its own verdict" is right and it is applied in
+two of a hundred and one landings. It is recorded here as a debt with its number, because a rule declared and not
+counted reads as done, and this one is not done: the next person to write "we require a verdict per landing"
+should read the count first.
+
+## 32. A red count is the instrument's number until the instrument is pinned
+
+Same tree, same error count, same exit status, and two versions of the measuring instrument moved red from 3 to 2
+and cascade from 20 to 23. So "N red" is a fact about the instrument as much as about the tree, and until the
+instrument's own identity is pinned per run, a red count is not usable as a gate. What a gate may use: the exit
+code, and the list of files the run names. A count is reported beside the instrument's identity, never alone.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
