@@ -29,7 +29,7 @@ SEPARATOR = re.compile(r"^\|[\s\-:|]+\|$")
 # 4, pulled 2, read-only 3, withdrawn 1, superseded 1, hold 1, landed-verified 1, and `-` once. A state the files add
 # later is added here in the same patch that writes it, so the list cannot drift away from what is written.
 STATE_TOKENS = {"returned", "returned-not-verified", "returned-unlanded", "accepted", "closed", "pulled",
-                "read-only", "withdrawn", "superseded", "hold", "landed-verified", "-"}
+                "read-only", "withdrawn", "superseded", "hold", "landed-verified"}
 
 
 # 2026-12-25 (main): the pipe is the table's delimiter, and Markdown's way to put one inside a cell is `\|`. This
@@ -126,9 +126,13 @@ def main(argv):
                 # sentence where a state belongs are both unreadable, and both were green until now.
                 state = CELL_SPLIT.split(line)[-2].strip()
                 token = (re.split(r"[\s,;:]+", state)[0].strip("`*").lower() if state else "")
-                if not state:
-                    print("ROW_STATE_EMPTY %s:%d the state cell is empty, so the row cannot be classified"
-                          % (f, n))
+                # 2026-12-25 (main): `-` was in the vocabulary, so a row whose state cell carried this file's
+                # marker for "nothing here" passed as classified. A dash is not a state, and neither is an empty
+                # cell: the gate judges emptiness rather than leaving it implicit, and it names which of the two it
+                # saw. RETURNS-IN2TINCT.md line 75 was green under a bare `-` until this line existed.
+                if not state or set(state) <= {"-", " "}:
+                    print("ROW_STATE_EMPTY %s:%d the state cell carries no state (%s), so the row cannot be "
+                          "classified" % (f, n, "empty" if not state else "a bare dash"))
                     bad += 1
                 elif token not in STATE_TOKENS:
                     print("ROW_STATE_UNRECOGNISED %s:%d the state cell reads %r, which is not one of %s"
