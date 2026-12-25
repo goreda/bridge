@@ -334,6 +334,12 @@ def stage_testtarget(tree, stubset, work):
     skip = len(re.findall(r"^testtarget: SKIP ", out, re.M))
     load = len(re.findall(r"^testtarget: LOADFAIL ", out, re.M))
     detail = "targets clean=%d red=%d skip=%d loadfail=%d" % (clean, red, skip, load)
+    if clean == 0 and red == 0 and skip == 0 and load == 0:
+        # "0 targets clean" and "0 targets exist" are the same four numbers and opposite sentences: the packet
+        # carries no test target at all (measured 2026-12-25: Tests/gorTests declared=122 carried=0), so the PASS
+        # says what it did not measure instead of reading as a green.
+        detail += " (no test target carried in this packet: %s)" % "; ".join(
+            l.replace("tests ", "") for l in measure_test_dirs(tree))
     reds = [l for l in out.splitlines() if l.startswith("testtarget: RED")]
     if rc == 0 and red == 0 and load == 0:
         return "PASS", detail, reds
