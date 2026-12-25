@@ -1,0 +1,38 @@
+# Set e against the set this tree ships by default - the delta, file by file
+
+The counts are declaration lines (func/var/let/class/struct/enum/init/subscript/typealias/protocol/extension) in the
+default set and in set e. Files whose only difference is a comment are marked (comments only).
+
+Read this table before merging or replacing either set: a smaller number in set e is a declaration the default set has
+and set e does not, which weakens the instrument for any file that needs it.
+
+`os` (added 2026-12-24) is in both sets with identical bytes - 55 declaration lines each - so it is not a
+delta and does not appear in the table below. It was added to both at once: a module present in one set and
+not the other would make the two lanes disagree about the same tree.
+
+| file | default set | set e |
+|---|---|---|
+| AVFoundation/AVFoundation.swift | 188 | 205 |
+| Accelerate/Accelerate.swift | 0 | 9 |
+| AppKit/AppKit.swift | 659 | 686 |
+| AudioUnit/AudioUnit.swift | 77 | 77 (comments only) |
+| CommonCrypto/CommonCrypto.swift | 3 | 3 (comments only) |
+| CoreAudio/CoreAudio.swift | 31 | 50 |
+| CoreGraphics/CoreGraphics.swift | 106 | 101 |
+| CoreImage/CoreImage.swift | 37 | 36 |
+| CoreML/CoreML.swift | 62 | 64 |
+| CoreMedia/CoreMedia.swift | 59 | 63 |
+| CoreVideo/CoreVideo.swift | 51 | 54 |
+| CryptoKit/CryptoKit.swift | 17 | 15 |
+| Darwin/Darwin.swift | 5 | 29 |
+| Metal/Metal.swift | 159 | 167 |
+| PDFKit/PDFKit.swift | 7 | 7 (comments only) |
+| QuartzCore/QuartzCore.swift | 130 | 142 |
+| ScreenCaptureKit/ScreenCaptureKit.swift | 42 | 58 |
+| Vision/Vision.swift | 76 | 57 |
+
+The three net losses, by name: Vision (76 -> 57), ScreenCaptureKit (42 -> 58, an addition that also drops 29 of the
+default set's declaration lines), CoreGraphics (106 -> 101, 14 lines absent). AVFoundation, Accelerate, CoreAudio,
+CoreML, CoreMedia, CoreVideo, Darwin and Metal gain declarations; AppKit and QuartzCore differ mostly by reformatted
+declarations plus additions. A merge to one set has to prove nothing lost per module, not just that the measured file
+still comes back clean.
