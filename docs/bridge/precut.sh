@@ -344,6 +344,9 @@ python3 tools/check-packet-public-language.py || fail=1
 # Block 2536 item 6: no product source on the public bridge - a whole source file, a product diff, or a code
 # block over 20 lines. It runs here, on our side, never on a self-hosted macOS runner.
 python3 tools/check-bridge-no-source.py --changed || fail=1
+# Rule 5 has two cases and they are cheap: a bare sha in a public row is refused, the same sha named as a pin is
+# not (main, 2026-12-25 05:25). A pattern nobody tests is the blind spot it was written to close.
+python3 tools/test-check-bridge-no-source-sha.py >/dev/null || fail=1
 echo "== a packet that carries product source says which basis it travels under (2026-12-24)"
 # The bridge is public and the product tree is not, so carrying source is publishing it. The owner's
 # 2026-12-22 decision allows source with a lab card; this gate makes each new packet name that basis.

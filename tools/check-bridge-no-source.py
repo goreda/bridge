@@ -61,6 +61,22 @@ TOKEN = re.compile(r'[A-Za-z0-9_.\-/]+')
 SNAPSHOT_PREFIX = 'snapshots/'
 ALLOW = pathlib.Path(__file__).with_name('bridge-no-source-allow.tsv')
 
+# Rule 5: a sha on a public row is either a pin or it is evidence of a private byte. A pin names the revision the
+# row's subject is pinned to; a base sha or a file digest names bytes the assignment holds privately (revision 38,
+# main 2026-12-25 05:25). The shape this closes: a bare 12-hex or 40-hex prefix dropped into a row, naming no path
+# and carrying no pin word, passed every rule above. Measured 2026-12-25 05:26 before the rule was written: 64 such
+# cells already sit in docs/DISPATCH.tsv, so each one is enumerated in the allow file with the reason it stays -
+# a rule that reddened the corpus it was measured on would be turned off in a day.
+ALLOW_SHA = pathlib.Path(__file__).with_name('bridge-no-source-sha-allow.tsv')
+SHA_TOKEN = re.compile(r'(?<![0-9a-zA-Z])[0-9a-f]{12,64}(?![0-9a-zA-Z])')
+PIN_WORD = re.compile(r'(?i)\bpin|pinned|pins\.tsv|PIN-UPDATE')
+ROW_PATH = re.compile(r'[A-Za-z0-9_.\-]+/[A-Za-z0-9_.\-/]+')
+# A row that names any path is not the shape this rule is about: a manifest row names the file its digest is of,
+# and a dispatch row names the packet. The shape is a sha standing in a row with no path at all.
+# The columns that ARE a pin by construction: a packet commit is what the card is pinned to, and refusing it would
+# refuse every real dispatch row.
+COMMIT_COLUMNS = {'packet_commit', 'superseded_packet_commit', 'landing_commit'}
+
 
 def allow_r4_list():
     out = {}
@@ -177,6 +193,76 @@ def record_paths(text):
     return out
 
 
+def allow_sha_list():
+    """(file, sha) rows the sha rule may pass, each with the reason it is there."""
+    out = {}
+    if ALLOW_SHA.is_file():
+        for line in ALLOW_SHA.read_text(errors='replace').splitlines():
+            if not line.strip() or line.startswith('#'):
+                continue
+            parts = line.split('\t')
+            if len(parts) >= 3:
+                out[(parts[0].strip(), parts[1].strip())] = parts[2].strip()
+    return out
+
+
+def record_rows(rel, text):
+    """The rows of a record: a tsv line without its commit columns, or a markdown table row."""
+    if rel.lower().endswith('.tsv'):
+        cols = None
+        for line in text.splitlines():
+            cells = line.split('\t')
+            if cols is None and 'packet_commit' in cells:
+                cols = cells
+                continue
+            if cols is None:
+                yield cells
+                continue
+            yield [c for i, c in enumerate(cells) if i >= len(cols) or cols[i] not in COMMIT_COLUMNS]
+        return
+    for line in text.splitlines():
+        if line.lstrip().startswith('|'):
+            yield [line]
+
+
+# Rule 5's population is the desk's own public rows, the same population rule 4 names: the dispatch ledger and the
+# bridge's own documents. A packet's MANIFEST.tsv and INDEX.tsv are lists of digests by construction - a receipt
+# whose job is to name the bytes it measured - and a rule that refused them would refuse the receipt itself.
+SHA_RULE_PATHS = ('docs/DISPATCH.tsv',)
+SHA_RULE_PREFIX = 'docs/bridge/'
+
+
+def in_sha_rule(rel):
+    return rel == SHA_RULE_PATHS[0] or (rel.startswith(SHA_RULE_PREFIX) and rel.endswith('.md'))
+
+
+def bare_shas(rel, text, sha_allow, used=None, covered=None):
+    """Rule 5: a sha in a row that names no path and carries no pin word, unless the allow file names it.
+
+    `used` collects the (file, sha) entries this text actually relied on, so an entry that no longer covers a cell is
+    reported instead of sitting in the file forever.
+    """
+    out = []
+    if not in_sha_rule(rel):
+        return out
+    for cells in record_rows(rel, text):
+        row = ' '.join(cells)
+        if ROW_PATH.search(row):
+            continue
+        for cell in cells:
+            for m in SHA_TOKEN.finditer(cell):
+                if PIN_WORD.search(cell[max(0, m.start() - 60):m.start()]):
+                    continue
+                if (rel, m.group(0)) in sha_allow:
+                    if used is not None:
+                        used.add((rel, m.group(0)))
+                    if covered is not None:
+                        covered.append(1)
+                    continue
+                out.append(m.group(0))
+    return out
+
+
 def full_tree_count(root, allow, allow_r4=None):
     """How many files in the whole tree this gate would refuse. One number, so the pre-push mode can never be quiet."""
     n = 0
@@ -198,7 +284,9 @@ def full_tree_count(root, allow, allow_r4=None):
         if is_record(rel) and rel not in allow_r4 and rel not in ('tools/bridge-no-source-allow-r4.tsv', 'tools/bridge-no-source-allow.tsv'):
             try:
                 with open(root / rel, 'r', errors='replace') as fh:
-                    n += len(record_paths(fh.read(1024 * 1024)))
+                    text = fh.read(1024 * 1024)
+                n += len(record_paths(text))
+                n += len(bare_shas(rel, text, allow_sha_list()))
             except Exception:
                 pass
             continue
@@ -298,6 +386,35 @@ def main(argv=None):
         for tok in record_paths(text):
             findings += 1
             print('NO_SOURCE_REFUSED %s: PRODUCT_PATH_IN_RECORD: %s' % (rel, tok))
+    # Rule 5: a sha that names no path and carries no pin word. The allow file names the cells that were already
+    # there when the rule was written, so the rule measures what is added, not what it inherited.
+    sha_allow = allow_sha_list()
+    sha_used = set()
+    sha_cells = 0
+    sha_covered = []
+    for rel in targets:
+        if not is_record(rel) or rel in allow_r4 or rel in own_lists:
+            continue
+        try:
+            text = (base / rel).read_text(errors='replace')
+        except Exception:
+            continue
+        for tok in bare_shas(rel, text, sha_allow, sha_used, sha_covered):
+            sha_cells += 1
+            findings += 1
+            print('NO_SOURCE_REFUSED %s: BARE_SHA_IN_RECORD: %s' % (rel, tok))
+    # An exemption that no longer covers a cell is a finding, the way a dead rule-4 row is: otherwise the list only
+    # grows and a green line that says allow=N stops saying what N is doing. Only the full-tree run can say this - a
+    # pre-push run has not read the rows the entry covers.
+    full = not a.changed and a.paths is None and not a.incoming
+    sha_unused = 0
+    if full:
+        for rel, sha in sorted(sha_allow):
+            if (rel, sha) in sha_used:
+                continue
+            sha_unused += 1
+            findings += 1
+            print('sha-allow entry unused: %s %s - the row no longer carries it, delete the line' % (rel, sha))
     # The allow-list is a measurement, not a standing exemption: every row names the rule it excuses, and the
     # gate re-measures that basis here. A row whose file is gone, or whose content no longer carries a product
     # component, is a finding - that is how the list follows the tree instead of outliving it. In the pre-push
@@ -327,7 +444,8 @@ def main(argv=None):
         # passed still says how much product source the public tree carries.
         print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d full_tree=%d' % (len(targets), findings, full_tree_count(root, allow, allow_r4)))
         return 1 if findings else 0
-    print('BRIDGE_NO_SOURCE files=%d findings=%d allow=%d' % (len(targets), findings, len(allow)))
+    print('BRIDGE_NO_SOURCE files=%d findings=%d allow=%d sha-allow=%d used=%d unused=%d cells=%d'
+          % (len(targets), findings, len(allow), len(sha_allow), len(sha_used), sha_unused, sha_cells + len(sha_covered)))
     return 1 if findings else 0
 
 
