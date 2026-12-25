@@ -1,4 +1,5 @@
 path	bytes	sha256	role	state	removed_by
+RESTORED.md	829	b42b83ce169650948f3440cf6a699d59dfd731d25238c7c23b61dbe0095273f9	payload	present	
 SPEC.md	2288	bb19b761b3e6c63ca21bd2a5a453397809e459b2f6e802313de33560ffdb288c	card	present	
 files/check-gate-modes.py	4225	0216951236a2231ded5234682a8b1dd760a2e206f85b1f2b062873ee8984854a	payload	present	
 files/check-structure-v5.sh	14543	d0b2d98422bd264b1177ce03769f595484059dec92e047e3e39c20cf2098f582	payload	present	
@@ -7,5 +8,7 @@ files/fixture-broken/docs/STATIONS.tsv	6	6b6269d5404d77b9f11b4dd98327eba507e77ae
 files/fixture-clean/docs/STATIONS.tsv	6	6b6269d5404d77b9f11b4dd98327eba507e77ae402ba1a575d237b9bee7df27d	payload	present	
 files/gates.tsv	413	ce0577a7ed5c7165541d61f4b814994940af3ff73195a569fa2a74dc910e057a	data	present	
 run.sh	942	42b000a9b6437ecde94c997f4a3576d9aba4d7eb3c285202a2faa56943c74577	check	present	
-files/fixture-broken/Sources/gor/Media/ProbeUser.swift	120	f174e123512190aaee11d2b34886f6c90661cf0c80de79a916d20cbf149b2110	payload	removed	5e7f139d privacy
-files/fixture-clean/Sources/gor/Media/ProbeUser.swift	145	66559078b2c3e2e6098d00c71848222372dcfcbea808c4fa5e8e8c17dd03108a	payload	removed	5e7f139d privacy
+files/fixture-broken/Sources/gor/Media/Probe.swift	160	c5f653142e0fae3268ba60c1d4acdf7ad3594fc393198ee7e07c11f74cc2750a	payload	removed	5e7f139d5 privacy
+files/fixture-broken/Sources/gor/Media/ProbeUser.swift	120	f174e123512190aaee11d2b34886f6c90661cf0c80de79a916d20cbf149b2110	payload	removed	5e7f139d5 privacy
+files/fixture-clean/Sources/gor/Media/Probe.swift	160	c5f653142e0fae3268ba60c1d4acdf7ad3594fc393198ee7e07c11f74cc2750a	payload	removed	5e7f139d5 privacy
+files/fixture-clean/Sources/gor/Media/ProbeUser.swift	145	66559078b2c3e2e6098d00c71848222372dcfcbea808c4fa5e8e8c17dd03108a	payload	removed	5e7f139d5 privacy

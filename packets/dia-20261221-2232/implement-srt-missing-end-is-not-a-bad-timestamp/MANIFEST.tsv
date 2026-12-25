@@ -7,12 +7,12 @@ files/claim-fields.txt	339	a890cd07d111339124bfd0a530cce63fb3c50f80649a8dfc65998
 files/pins.tsv	1070	21dfc4028d7c0e85a1e3c6c9149ceab75029b2165d29a30daaa28ed288b92948	evidence	present	
 run.sh	2545	4dd118dd91142f279e487980a379af5eeafa69a04984ec77eb0299c8210ccf80	payload	present	
 files/candidate/SRTParser.swift	6630	21e8bd9536697b5e1a03f4d41cd2920a5d1669476e844a7327dd53003dfa74df	evidence	removed	071748820 privacy
-files/fixture/arm1	-	-	payload	removed	071748820 privacy
 files/fixture/arm1/SRTParser.swift	6629	12fae3728af8a9e44f73abd446a08aab3b0c2f35715c9e6ea3590600c1279267	evidence	removed	071748820 privacy
-files/fixture/arm2	-	-	payload	removed	071748820 privacy
 files/fixture/arm2/SRTParser.swift	6656	acb2aa8db8c5a9c14010ba0de8aa8ac53fdb19fb333ba6f7dda654f68bad4dcc	evidence	removed	071748820 privacy
-files/fixture/arm3	-	-	payload	removed	071748820 privacy
 files/fixture/arm3/SRTParser.swift	6747	e3ec25f7f7d0604e1cddee238f1b83935b45f9bd4e7fc8174ce59e106b9ebfbc	evidence	removed	071748820 privacy
 files/slices/SRTParser.swift	6562	56613088d5f8eebe1c64e4954c38c2300845627495dd60d16700c9434ea9f179	evidence	removed	071748820 privacy
 files/witness/SubtitleCue.swift	374	cecd97318c4801f1844dfd61a6c0cf96ec0875f890814775d98e8d7243b2f494	evidence	removed	071748820 privacy
 files/witness/main.swift	1215	f106c595ecfb840576e545740b8177f3d0a9a286e646e979aecbd6fa77d91f04	evidence	removed	071748820 privacy
+files/fixture/arm1	-	-	payload	never-carried	-
+files/fixture/arm2	-	-	payload	never-carried	-
+files/fixture/arm3	-	-	payload	never-carried	-

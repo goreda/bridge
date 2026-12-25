@@ -8,3 +8,5 @@ files/harness.py	290	f0832eaf6ffb9122ee53c7d532be0677e61e9fb290cefcdc6155515fd4b
 run.sh	861	f82d9f727233cd7ac189485c7630e6c4903071aaf028e6106e5983f3cfafd97d	check	present	
 capture.json	-	-	payload	never-carried	-
 harness.py	-	-	payload	never-carried	-
+capture-arm.json	139	233476553eb5b7656e33d64d1b77162539372b2a3af26836611479ad748e3f26	payload	unclassified	-
+expected/pinned.tsv	44	bcb6cbde128e78e3e6be1619cacb9b5afd2214ace5bef14ad7f470853d8640ab	payload	unclassified	-

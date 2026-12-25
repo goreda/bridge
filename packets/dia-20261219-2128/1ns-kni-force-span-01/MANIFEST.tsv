@@ -8,3 +8,5 @@ files/spans.json	195	17f8137b10db64f20451335dc74cd3d8c8c0fa44fda7842e81504a6f077
 run.sh	1526	b5092fb51a1a585582b88936b1c6492c174846ddc764b2ff03e244709522d5b7	check	present	
 harness.py	-	-	payload	never-carried	-
 spans.json	-	-	payload	never-carried	-
+expected/pinned.tsv	78	db2b7a4082765d856e045ee86fa93ce5c1a517736cfc23e1920d12d5cae39f55	payload	unclassified	-
+spans-arm.json	259	1c06201d0d7005c99a8f020f1d7f774ac4320ee89e56e3c6dd95d86199448c51	payload	unclassified	-

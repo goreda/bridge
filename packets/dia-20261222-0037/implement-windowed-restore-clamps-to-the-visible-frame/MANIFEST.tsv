@@ -7,7 +7,6 @@ files/claim-fields.txt	307	887dbe8f992f63530bbc0f4d154f376ab4216e6c06cfb3b702ad9
 files/pins.tsv	1162	716daf20b27de82cfad079c8fbd699b1836264251ca502365d3f9a6193629339	evidence	present	
 run.sh	2703	efc082e45da81ab24b5ea9af2720758740fbc272c539e81eaa88bfcac8916408	payload	present	
 files/candidate/WindowModeController.swift	8660	e2b75e51724f55997d7ed3528b45ec6d7ee468e8d58b3d456c97c7eafdd9d195	evidence	removed	071748820 privacy
-files/fixture/arm1	-	-	payload	removed	071748820 privacy
 files/fixture/arm1/WindowModeController.swift	8379	c59a3fab762c28d94541f8a332a985ccd003dc02f6124c06b54986bec5828678	evidence	removed	071748820 privacy
 files/fixture/arm2/WindowModeController.swift	8679	b8ed5e138f244db7e70a0cbb6b2469a3a196826b710a83001fc7d331beaba398	evidence	removed	071748820 privacy
 files/fixture/arm3/WindowModeController.swift	8664	97d65bbb0b56968fa44c5096f0f2a1d48297864239ae9ef1baa9605d5dcc18b5	evidence	removed	071748820 privacy
@@ -15,3 +14,4 @@ files/slices/WindowModeController.swift	7565	798fac429fd70224e1e844fcd10485c4bcb
 files/witness/WindowFrame.swift	346	8275200f9f86548dcb6a4fe0dca7389356c27fe843a808260556cfa6fdaa975e	evidence	removed	071748820 privacy
 files/witness/base/main.swift	440	864265ade0758ae7c8b18a35e77c97cf4545bf35b670a243fc32a4927c57d441	evidence	removed	071748820 privacy
 files/witness/main.swift	1643	fb831542820a401dad5c47b289356d7c2a190649a0b275378138451f07d44cf9	evidence	removed	071748820 privacy
+files/fixture/arm1	-	-	payload	never-carried	-

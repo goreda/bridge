@@ -9,3 +9,9 @@ files/harness/timelines/gap.tsv	54	4f36d37df6790d8a05bfe6866ea61b20125171692629a
 files/harness/timelines/latezero.tsv	50	bec1a634b9e8f5a48846f762db224509202d8f1aaea32b941afec4d9b092613b	payload	present	
 run.sh	175	929f942a21ad098e190faa65d742637180db82ab8931ecea11167d9d028f3dd9	check	present	
 harness/rules.py	-	-	payload	never-carried	-
+harness/cases.tsv	1891	fe19f8baf5ddfa886884a216e915eed5fc2861d6ad02e9682e76772a70313ec2	payload	unclassified	-
+harness/run_corpus.py	2854	5446c26ead21b6197dec91c2cb4f4501c58a4766408344f83d889c8640cc3686	payload	unclassified	-
+harness/timelines/distractor.tsv	50	27974815dfddf1b36bbcf7019115c5231caef2d6d3297bbbff07acf11e17f06b	payload	unclassified	-
+harness/timelines/equal.tsv	55	da738fec15e06211849aea0ea16bb35cc162e2ecaf1333e20f430f8b40805ac8	payload	unclassified	-
+harness/timelines/gap.tsv	54	4f36d37df6790d8a05bfe6866ea61b20125171692629a0008324c28b5a68485a	payload	unclassified	-
+harness/timelines/latezero.tsv	50	bec1a634b9e8f5a48846f762db224509202d8f1aaea32b941afec4d9b092613b	payload	unclassified	-

@@ -5,7 +5,7 @@ files/anchors.tsv	1296	883a0bd7566d2a01efc59f6baf01474946a42a9176862478a9eb7d310
 files/check-baseline.py	2260	29214db8f7e212c5f93eaef4f24f8bd3fa216e04f621c292ffff7d4c68b08431	payload	present	
 files/pins.tsv	535	292d7638af48a434054d52e59b8f54f144cd6e52ceca40177bf1f29d8f97410d	payload	present	
 run.sh	71	590cc0178936c1dc65bea022879d95ecc6c948f6d206880cdaf7d19fd8f12583	launcher	present	
-files/src/	-	-	payload	removed	071748820 privacy
 files/src/HLSVODSource.swift	9802	f67ee45ee86448c0e896d865dabbccebcec333145ce3ee30596f20ee192ca1a1	payload	removed	071748820 privacy
 files/src/NodeSourcePreparation.swift	10349	d8292cd6fa0a43e0aeef228e8dd384653cc22046d3788db26e78e6d399e9251c	payload	removed	071748820 privacy
 files/tests/CleanupLeftoversTests.swift	2062	c82515ab8264c44ea394cc7cfe35fea882f5ac1c9dc4073bc20133ad8d7e5fa6	payload	removed	071748820 privacy
+files/src/	-	-	payload	never-carried	-

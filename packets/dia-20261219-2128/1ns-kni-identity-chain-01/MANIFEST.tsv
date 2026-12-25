@@ -10,3 +10,5 @@ run.sh	1326	8a5b0413713b981df3104f325370e27aa4fb34538233487d65abf60946cec927	che
 glyphs.json	-	-	payload	never-carried	-
 harness.py	-	-	payload	never-carried	-
 pair.json	-	-	payload	never-carried	-
+expected/pinned.tsv	89	e878f51baee573edacc621172db9844d0f8ad270cfd9836a4c653833f4c06dec	payload	unclassified	-
+pair-arm.json	74	f9902792f5ed3676e2ca7ba75dbad8afe02ad055e9fad1cbfb78ce8c22f97928	payload	unclassified	-

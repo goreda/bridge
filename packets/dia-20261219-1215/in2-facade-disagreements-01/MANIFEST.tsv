@@ -1,4 +1,5 @@
 path	bytes	sha256	role	state	removed_by
+RESTORED.md	772	eab05bc155012caa6fccb63b1b754dae720861aea85f2d8a8e8cb3a6ebda4af7	payload	present	
 TASK.md	4100	48f130d3ed3360272b4653530a2122685e9de2df2c27f2aa9cc0dd6d845bede4	card	present	
 files/dis/anchor-moved.tsv	54091	3752ced67c0c528e2e0f11150a090b015c5f56bada91592cd35baf09bead90dd	payload	present	
 files/dis/disagreements.py	6423	07673e30dd664da19607c54c28c74ae39f1d42b5b5aafc2283ce702351e550da	payload	present	
@@ -12,3 +13,5 @@ dis/fixture/regen.tsv	-	-	payload	never-carried	-
 dis/fixture/sites.tsv	-	-	payload	never-carried	-
 dis/operation-mismatches.tsv	-	-	payload	never-carried	-
 files/routed/routed-sites.tsv	-	-	payload	never-carried	-
+dis/disagreements.py	6423	07673e30dd664da19607c54c28c74ae39f1d42b5b5aafc2283ce702351e550da	payload	unclassified	-
+dis/fixture/shipped.tsv	194	2a5bc48ed52ed437aee6cb4106354d9d360d184a6159b9af29729fbf7700b23c	payload	unclassified	-

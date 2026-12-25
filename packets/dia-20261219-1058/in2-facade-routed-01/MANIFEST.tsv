@@ -20,3 +20,10 @@ routed/ledger_from_table.py	-	-	payload	never-carried	-
 routed/routed-names.tsv	-	-	payload	never-carried	-
 routed/routed-sites.tsv	-	-	payload	never-carried	-
 routed/routed_names.py	-	-	payload	never-carried	-
+routed/.ledger.tsv	132120	7f3d12e53301e655588c2fbd485260a3c670419dde55599bcc50b017fd4bed19	payload	unclassified	-
+routed/.regen-names.tsv	4756	d53bb42593c2011f2faf720970ba900be6c582b08d1f2d545d67da6a0f8cca86	payload	unclassified	-
+routed/.regen-sites.tsv	12560	00d497d334d714a59dd9ee373459c0bce33a5e8daf50cbf130a40932a9c9f548	payload	unclassified	-
+routed/.regen.tsv	4756	d53bb42593c2011f2faf720970ba900be6c582b08d1f2d545d67da6a0f8cca86	payload	unclassified	-
+routed/inventory.py	5637	aaa8cef53291903dc9aa36e8425bebe13f87b0083c51d8f75633f777b9fd7838	payload	unclassified	-
+routed/ledger_check.py	4492	e0243fbc59a49f2b39a9159d12b3c0e35cfdc2bd569f18cded3a7a07e91c10cf	payload	unclassified	-
+routed/sites_check.py	1146	33803e9aab74245f2f5cee995d481c364462c76878f1b11f3abc3308ce1db871	payload	unclassified	-

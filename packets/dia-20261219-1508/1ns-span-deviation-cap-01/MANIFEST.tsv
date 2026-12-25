@@ -12,3 +12,12 @@ files/dev/record/cap-64-span-pairs.tsv	2755	9939108c2e05dbfb8a03eca593bf9eacb4a7
 files/dev/record/liberation-sans-2.1.5-contours.tsv	65371	d5e86c3e059eabcfac8383c49970ad3bf0da1f85f0027f80334b7356fd89495d	payload	present	
 run.sh	2589	6298234a1853b3bf83118df13bbf570d18a6b64d98009de1faa8c8a8ee3b6306	check	present	
 dev/record/SOURCE-LICENSE.txt	-	-	payload	never-carried	-
+dev/deviation.py	21541	28d8b8b17b4abea24941d15714547bd3ba624aef0d6ee50d465f2e5694d0750f	payload	unclassified	-
+dev/fixtures/circle-contour.tsv	3118	e6983bf4439592733c883efb9580f3947c5f17f32f7737d08641f4bf0c032d93	payload	unclassified	-
+dev/fixtures/square-contour.tsv	9480	413b72726475cf0b225ca4c034afd97911b166090733fe3f1c0e153767fc3ea7	payload	unclassified	-
+dev/fixtures/square-spans.tsv	179	827b8f3c95e6c4f52ab0a2f2006cbcc01f74e534062c3f31ed9767b060722222	payload	unclassified	-
+dev/record/SOURCE.tsv	535	5189a3d39af33e095c142e6922b4f195394fb204d6da10ab9c35fa96704f1fd0	payload	unclassified	-
+dev/record/cap-16-span-pairs.tsv	5186	f2b055399a5f9c1455d1c1709abe492559bec45adec255d138a6b8087f98d412	payload	unclassified	-
+dev/record/cap-32-span-pairs.tsv	3074	26eda5f438b48b4ea5d22a76836893e3fabb250d813d34e50c48669992a17c27	payload	unclassified	-
+dev/record/cap-64-span-pairs.tsv	2755	9939108c2e05dbfb8a03eca593bf9eacb4a7fea322d8fcb7c69b3a4ac48e32fb	payload	unclassified	-
+dev/record/liberation-sans-2.1.5-contours.tsv	65371	d5e86c3e059eabcfac8383c49970ad3bf0da1f85f0027f80334b7356fd89495d	payload	unclassified	-

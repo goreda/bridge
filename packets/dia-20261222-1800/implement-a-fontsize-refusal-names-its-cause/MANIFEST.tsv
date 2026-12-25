@@ -11,6 +11,6 @@ files/mutate.py	1639	5dc8dc6699fb9fc34476a50c8cd8b2a749e1e445034bc2d753d98b0d97e
 files/pins.tsv	877	f12530237946234667194a90ffa214e0eaef84076617fb854d53ef8ea82129b4	evidence	present	
 files/receipt.txt	920	df9ed231723b837382c33c9587cc63fa384aa5e20a4b94118b624c5b7d62caa9	evidence	present	
 run.sh	2978	0817d0b85eea0321ef866f7dd8599a03805cafc1fc070063c13a39047de62282	payload	present	
-files/Sources/	-	-	payload	removed	5e7f139d5 privacy
 files/Sources/GorAVSubtitles/ASSParser.swift	25745	233a1606a8fde70530452b905a22c45c856ff4a0f9c470220035f1133ccf9d50	payload	removed	5e7f139d5 privacy
 files/witness-main.swift	2963	f72c3c25e61f7c529270ce44b81611c91755412c2acc77c833f8420b4d09c7eb	payload	removed	071748820 privacy
+files/Sources/	-	-	payload	never-carried	-

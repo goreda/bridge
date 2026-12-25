@@ -7,5 +7,7 @@ files/fx-plain-name/docs/STATIONS.tsv	9	f26a0a9bbe7b18acb2fd04854f2fe5ab0bfdb661
 files/l-hyphen.txt	74	8f313a8c0fcf56c40092a56e9ffc72b75b1069db04f2b8d894101ad5cb55e1b2	data	present	
 files/l-plain.txt	73	ad89664b57f07f0adfc2c484c3bbe098845b7161713a5bfb0fa6b5a82ed9d124	data	present	
 run.sh	447	c55313499d3126b96018c3a035cb5a9c2044867fd73bdef1fa52cc4fb566bacd	check	present	
+files/fx-hyphen-name/Sources/gor/Playback/Consumer.swift	190	5544c694073b54f6e34933fd653c890069c5d07705517fdb5911f853088c7c37	payload	removed	5e7f139d5 privacy
 files/fx-hyphen-name/Sources/gor/Playback/Probe-Unit.swift	235	bbf523c0eb835b6eb97b480b05041eea1a9d3f02cdc741df759b33bf1a934327	payload	removed	5e7f139d5 privacy
+files/fx-plain-name/Sources/gor/Playback/Consumer.swift	190	5544c694073b54f6e34933fd653c890069c5d07705517fdb5911f853088c7c37	payload	removed	5e7f139d5 privacy
 files/fx-plain-name/Sources/gor/Playback/ProbeUnit.swift	219	cc9c99b1117ed7f6ae6b65c65d91fe00abb6d0e6edc0a4cddcfcde25ac5584bf	payload	removed	5e7f139d5 privacy

@@ -14,3 +14,6 @@ ring/record/cap-16-span-pairs.tsv	-	-	payload	never-carried	-
 ring/record/cap-32-span-pairs.tsv	-	-	payload	never-carried	-
 ring/record/cap-64-span-pairs.tsv	-	-	payload	never-carried	-
 ring/record/liberation-sans-2.1.5-contours.tsv	-	-	payload	never-carried	-
+ring/record/SOURCE.tsv	535	2d60d2d774abd7cb0474ecd1315fd3ac8e8f773da3962f3854b745a3caecc325	payload	unclassified	-
+ring/ring_iou.py	8713	c67256623cad4e4dd6935cd55a51fe556ff4c3a54d2c68d322b2804b94daba8a	payload	unclassified	-
+ring/ring_stats.py	5640	644d237ae993525643c096b0c4e9df81ae0f0c29efd11bbbc5e441f68a6d9364	payload	unclassified	-

@@ -3,8 +3,8 @@ SPEC.md	2339	46859e2bdc625682622b0fc181346d88babdfb17bae036654fa538da1419c587	ca
 files/check.py	1784	d6a5fb06d91745b33803ec660ba905a6a3bd8e2ba3407ec32180137a9f939c71	payload	present	
 files/pins.tsv	319	8c9a72076d71ac868a1bc80d00e9541a3fe1667012ab1cb091cd8d2f6c47c25f	data	present	
 run.sh	905	cd74d331516faaebe246a28135d57c1586a193c8f58558412613d776defb0aaf	check	present	
-files/fixture/arm1	-	-	payload	removed	071748820 privacy
 files/fixture/arm1/magic-link-routes.mjs	27677	eb67e512238491ee55549ebfcb0301da159db844bac9134de042f9bfcb3ec007	data	removed	071748820 privacy
-files/fixture/arm2	-	-	payload	removed	071748820 privacy
 files/fixture/arm2/magic-link-routes.mjs	27581	9924bbf3fdfec49d59b65276817472a41befd8aa88d62e6554893955a49520a9	data	removed	071748820 privacy
 files/slices/magic-link-routes.mjs	27607	0960c1889eaa854a3d4c9b70252dccbcf6964858cccb016e2ccbc7addf8acf1f	data	removed	071748820 privacy
+files/fixture/arm1	-	-	payload	never-carried	-
+files/fixture/arm2	-	-	payload	never-carried	-

@@ -11,3 +11,4 @@ facade/PlayerBackend-declaration.swift	-	-	payload	never-carried	-
 facade/example-ledger.tsv	-	-	payload	never-carried	-
 facade/ledger_check.py	-	-	payload	never-carried	-
 facade/surface-rows.tsv	-	-	payload	never-carried	-
+facade/inventory.py	5637	aaa8cef53291903dc9aa36e8425bebe13f87b0083c51d8f75633f777b9fd7838	payload	unclassified	-

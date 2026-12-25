@@ -1333,6 +1333,7 @@ packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/archive__gor__
 packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/held/archive__gor__Tests__portable__SubtitleMenuCommands__main.swift.exit-sites.txt	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261219-1604/in2-exit-code-table-01/files/audit/table_audit.py	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261219-1604/in2-exit-code-table-01/run.sh	class 3: this record's subject is the product tree	r4:content
+packets/dia-20261219-1731/in2-5-r3/MANIFEST.tsv	class 3: this record's subject is the product tree; removed 2026-12-25 when the four-state write run dropped the rows it exempted, restored the same day when the restore brought those rows back	r4:content
 packets/dia-20261219-1731/in2-5-r3/files/check/layer_check.py	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261219-1731/in2-5-r3/run.sh	class 3: this record's subject is the product tree	r4:content
 packets/dia-20261219-1758/in2-5-r4/MANIFEST.tsv	class 3: this record's subject is the product tree	r4:content
