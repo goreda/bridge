@@ -177,6 +177,33 @@ def measure_ffmpeg(path):
         path)
 
 
+def measure_structure_gate(tree):
+    """One line for the structure gate: it is not a stage of this command, and leaving it silent would hide a
+    gate that is dead on the tip.
+
+    On 2026-12-25 the gate stopped on `installed checker differs from reviewed immutable identity` and counted
+    no finding at all - a gate that answers nothing while looking like a gate. A named NOT_RUN line is the
+    honest form of that state; silence is not (main, 2026-12-25).
+    """
+    g = Path(tree) / "tools" / "structure_growth_guard.py"
+    if not g.is_file():
+        return "structure-gate NOT_RUN the tree carries no tools/structure_growth_guard.py"
+    rc, out = run([sys.executable, str(g), "--repo", str(tree), "--base", "HEAD", "--head", "HEAD"], timeout=600)
+    if "installed checker differs from reviewed immutable identity" in out:
+        chk = Path(tree) / "tools" / "check-structure.sh"
+        inst = hashlib.sha256(chk.read_bytes()).hexdigest()[:12] if chk.is_file() else "absent"
+        m = re.search(r"expected_checker_sha256\s*=\s*'([0-9a-f]{64})'", g.read_text(errors="replace"))
+        return ("structure-gate NOT_RUN identity-mismatch installed=%s expected=%s: the gate stops before it "
+                "counts any finding, so this tree has no structure measurement"
+                % (inst, (m.group(1)[:12] if m else "unrecorded")))
+    if "not a git repository" in out or rc == 128:
+        return "structure-gate NOT_RUN the tree is not a git checkout, so base/head cannot be resolved"
+    tail = [l for l in out.strip().splitlines() if l.strip()]
+    if rc == 0:
+        return "structure-gate PASS " + (tail[-1][:180] if tail else "")
+    return "structure-gate FAIL rc=%d %s" % (rc, (tail[-1][:180] if tail else "no output"))
+
+
 def measure_test_dirs(tree):
     """One line per test directory: how many files the tree's manifest declares, how many this package carries.
 
@@ -1355,7 +1382,7 @@ def main():
         "host %s %s swift=%s" % (socket.gethostname(), platform.machine(), swift_version(a.swift_home)),
         "when %s" % time.strftime("%Y-%m-%dT%H:%M:%S%z"),
         "files-manifest %d" % len(files),
-    ] + measure_test_dirs(tree) + [measure_ffmpeg(a.ffmpeg)] + [
+    ] + measure_test_dirs(tree) + [measure_ffmpeg(a.ffmpeg), measure_structure_gate(tree)] + [
     ]
     for s in stages:
         st, det = results.get(s, ("NOTRUN", "stage not run"))
