@@ -458,6 +458,53 @@ def main():
                     break
         _decl[name] = ok
         return ok
+
+    _sup = {}
+
+    def superclass_of(type_name):
+        """The superclass the tree's own declaration names for this type, or None.
+
+        Read from the declaration, never guessed: `class X: Y`, `final class X: Y, P`. A type the tree
+        declares with no superclass inherits nothing, so a member missing on it is the tree's own.
+        """
+        if type_name in _sup:
+            return _sup[type_name]
+        found = None
+        for root in roots:
+            if not root.is_dir():
+                continue
+            hit = subprocess.run(["grep", "-rhE",
+                                  r"^[^/]*\b(class|actor) %s\s*:\s*[A-Za-z_]" % re.escape(type_name),
+                                  str(root)], capture_output=True, text=True)
+            if hit.returncode == 0 and hit.stdout.strip():
+                m = re.search(r"\b(class|actor) %s\s*:\s*([A-Za-z_][A-Za-z0-9_.]*)" % re.escape(type_name),
+                              hit.stdout)
+                if m:
+                    found = m.group(2)
+                    break
+        _sup[type_name] = found
+        return found
+
+    def absent_superclass(type_name, depth=0):
+        """The first superclass in the tree's own chain that the stub set does not declare, or None.
+
+        Evidence, not a default. A receiver the tree declares can inherit a member from a class this stub
+        set never declares; then the member lookup fails for the instrument's reason, not the tree's. The
+        chain stops at a type the set DOES declare (the existing MEMBER_GAP rule owns that case) and at a
+        tree declaration with no superclass (nothing is inherited, so the missing member is the tree's).
+        Measured 2026-12-25: GorAVPlayerHost (Sources/gor/Playback/Gorav.swift:20) is a tree subclass of
+        NSWindowController, which this set never declares, and `host.window` read as a product error until
+        this rule existed - the same run reports `'super' members cannot be referenced in a root class`
+        at Gorav.swift:243, which is the compiler saying it treats the class as a root class.
+        """
+        if depth > 8:
+            return None
+        sup = superclass_of(type_name)
+        if not sup or sup in stub_types:
+            return None
+        if name_declared_in_tree(sup):
+            return absent_superclass(sup, depth + 1)
+        return sup
     printed = 0
     omitted = 0
     platform_files = 0
@@ -532,23 +579,32 @@ def main():
                 text = e.split(": error: ", 1)[-1]
                 g = MEMBER_GAP.match(text) or MEMBER_GAP.search(text)
                 if g and (g.group(1) in stub_types or APPLE_TYPE.match(g.group(1))):
-                    gaps.append((e, g.group(1), g.group(2)))
+                    gaps.append((e, g.group(1), g.group(2), ""))
                     stub_names.add(g.group(1) + "." + g.group(2))
                     continue
+                if g:
+                    # The receiver is the tree's own type. It still says nothing about the member when the
+                    # class it inherits from is one this set never declares: the run cannot see inherited
+                    # members it was never told about. Named, so the gap is readable and not a silent pass.
+                    absent = absent_superclass(g.group(1))
+                    if absent:
+                        gaps.append((e, g.group(1), g.group(2), "absent-superclass(%s)" % absent))
+                        stub_names.add(g.group(1) + "." + g.group(2))
+                        continue
                 # A stub that declares a property get-only makes an assignment to it a stub gap: the
                 # tree assigns it on a Mac, and the stub is what refuses here (alphaValue, ignoresMouseEvents).
                 go = GET_ONLY.match(text)
                 if go and (go.group(1) in stub_types or APPLE_TYPE.match(go.group(1))):
-                    gaps.append((e, go.group(1), go.group(2)))
+                    gaps.append((e, go.group(1), go.group(2), ""))
                     stub_names.add(go.group(1) + "." + go.group(2))
                     continue
                 keep0.append(e)
             if gaps:
-                for e, typ, member in gaps:
+                for e, typ, member, why in gaps:
                     d = DIAG.match(e)
                     print("perfile: stub-gap %s:%s:%s symbol=%s.%s stub=%s" % (
                         f, d.group(2) if d else "", d.group(3) if d else "", typ, member,
-                        stub_member_index_file.get((typ, member), "stubs")))
+                        why or stub_member_index_file.get((typ, member), "stubs")))
                 real = keep0
                 stubgap += len(gaps)
         if real:

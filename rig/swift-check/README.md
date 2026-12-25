@@ -155,3 +155,11 @@ a class bill that does not add up, a missing toolchain or stub set, a witness th
 five-file delivery manifest at `05f37acd05`: `clean=1 red=2 diagnostics-not-real=2`, Torrent.swift's 85
 diagnostics and Files.swift's 24 both inside the third bucket, real=0 in each. `--progress` prints the same three
 words per file, so a run cut short cannot report a not-real file as clean.
+
+A member gap is a stub gap only when the run has evidence that the member is out of its sight. A receiver that
+is the tree's own type still says nothing about the member when the class it inherits from is one this set never
+declares, so the stub-gap line names that case instead of the diagnostic falling to `product`:
+`stub-gap ... symbol=GorAVPlayerHost.window stub=absent-superclass(NSWindowController)`. A tree class with no
+superclass inherits nothing, so the same diagnostic there stays a product error. Both cases are fixtures in
+`rig/probes/20261225-member-gap-superclass/`, and the rule's chain stops at any superclass the set does declare,
+because MEMBER_GAP's existing evidence owns that case.
