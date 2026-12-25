@@ -654,9 +654,25 @@ def main():
     d_sup = dhead.index("superseded_packet_commit") if "superseded_packet_commit" in dhead else len(dhead)
     ACCEPT = re.compile(r'(?i)\baccept|criteria|criterion|assert|measure')
     POINTER = re.compile(r'(?i)held privately|private assignment|read the spec')
+    d_cardfile = dhead.index("card_file") if "card_file" in dhead else len(dhead)
+    card_file_unrecorded = []
     for r in disp:
         card, pc = r[d_card], r[d_pc]
         cand = [p for p in head if p.split("/")[-1] in ("TASK.md", "SPEC.md") and p.split("/")[-2] == card]
+        # A card file named by the row itself settles the question the two-file rule cannot: on 2026-12-25 two cards
+        # carried SPEC.md and TASK.md in one directory, and the row had no way to say which text the lab was given.
+        # The cell holds either the path or the reason it is not recorded (main, 2026-12-25 09:58).
+        named = (r[d_cardfile].strip() if len(r) > d_cardfile else "")
+        if named and named not in head:
+            # The cell holds the reason the text is not recorded, not a path. That row is one skip, counted here and
+            # not again below as a missing card: on 2026-12-25 the same row was counted twice, so checked 1000 plus
+            # skipped 53 came to 1053 out of 1052 rows and the box did not close.
+            card_file_unrecorded.append((card, named))
+            if pc:
+                dskipped.append((card, pc))
+            continue
+        if named:
+            cand = [named]
         dirs = sorted({p.rsplit("/", 1)[0] for p in cand})
         # A re-cut leaves the card's files in more than one packet directory. That is not an ambiguity: the newest
         # cut is the card, and the row must name the packet it replaced (docs/bridge/DISPATCH-COLUMNS.md column 5,
@@ -721,7 +737,9 @@ def main():
                 dskip_names.append("%s(%s)" % (card, "duplicate" if cand else "missing"))
             continue
         dspecs.append((card, cand[0], pc))
-    dskip = dskip_missing + len(pointer_card) + len(ambiguous)
+    for card, why in card_file_unrecorded:
+        print("DISPATCH_CARD_FILE_UNRECORDED %s %s" % (card, why[:160]))
+    dskip = dskip_missing + len(pointer_card) + len(ambiguous) + len(card_file_unrecorded)
     dspec_ambiguous.extend(('spec ambiguous', c, '', 'two card files in one directory') for c in sorted(ambiguous))
     dspec_ambiguous.extend(('superseded missing', c, '', 'superseded_packet_commit is empty') for c in sorted(superseded_missing))
     dspec_ambiguous.extend(('stale cut', c, '', 'packet_commit does not carry the newest cut') for c in sorted(stale_cut))
@@ -974,7 +992,9 @@ def main():
           % (vresolved, vunresolved, vbad, vecho, qresult))
     if vbad:
         dwrong.append(('verdict provenance', '', '', '%d bad' % vbad))
-    for d in dwrong[:20]:
+    # Every item, not the first twenty: on 2026-12-25 this printed 20 of 32 and said nothing about the other 12, so a
+    # 32-item list read exactly like a 20-item one and the verdict class never appeared (main, 2026-12-25 09:56).
+    for d in dwrong:
         print("DISPATCH-STALE", *d)
 
     # `unreachable_hot` is printed and is not the gate any more: the named commit is a record of what was
