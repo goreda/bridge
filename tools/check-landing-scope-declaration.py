@@ -30,6 +30,10 @@ import argparse
 import csv
 import hashlib
 import subprocess
+import sys as _sys
+
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import gatebase  # noqa: E402
 import sys
 
 DECL = "tools/landing-scope-declarations.tsv"
@@ -40,6 +44,11 @@ def main():
     ap.add_argument("--base", "--ref", dest="base", default="origin/main",
                     help="the ref the push being gated is based on (push base, not the format commit)")
     args = ap.parse_args()
+
+    try:
+        base = gatebase.resolve(args.base)
+    except gatebase.BaseUnresolved as exc:
+        return gatebase.refuse("check-landing-scope-declaration.py", exc)
 
     with open(DECL, encoding="utf-8") as fh:
         rows = [r for r in csv.DictReader((l for l in fh if not l.startswith("#")), delimiter="\t")]
@@ -90,12 +99,12 @@ def main():
             elif not l.startswith("-") and not l.startswith("\\") and new_line is not None and l.startswith(" "):
                 new_line += 1
 
-    print("SCOPE_DECLARATION rows=%d declared=%d bad=%d base=%s" % (len(rows), len(declared), bad, args.base))
+    print("SCOPE_DECLARATION rows=%d declared=%d bad=%d base=%s" % (len(rows), len(declared), bad, base))
     if bad:
         print("SCOPE_DECLARATION_RED")
         return 1
     # 2026-12-25 (main): bare pass token; rows, declared lines and the base go on the verdict line.
-    print("SCOPE_DECLARATION_OK rows=%d declared=%d bad=0 base=%s" % (len(rows), len(declared), args.base))
+    print("SCOPE_DECLARATION_OK rows=%d declared=%d bad=0 base=%s" % (len(rows), len(declared), base))
     return 0
 
 

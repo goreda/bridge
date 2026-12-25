@@ -29,6 +29,10 @@ import os
 import pathlib
 import re
 import subprocess
+import sys as _sys
+
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import gatebase  # noqa: E402
 import sys
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
@@ -143,12 +147,22 @@ def cut_dirs_from_paths(paths):
 
 
 def ref_dirs():
-    base = os.environ.get("CUT_REF_RANGE", "origin/main...HEAD")
+    """The cut directories the diff in front of this tree adds or changes.
+
+    2026-12-25 (main): the range was read from CUT_REF_RANGE with a name default and the git call's return code was
+    never checked, so a clone whose origin/main was missing read an empty diff, printed CUT_QUEUED_NO_CUT and exited
+    0 - and a clone whose origin/main was stale read 43 commits of other people's work as this push and printed five
+    violations for cards the push never touched. The base is resolved once, as a sha, and a failed read is red.
+    """
+    base = gatebase.resolve()
     # cwd=ROOT: the git read used to run wherever the caller stood, so with CUT_ROOT pointing at another tree this
     # selection read the caller's repository instead of the tree the rest of the run reads.
-    out = subprocess.run(["git", "diff", "--name-only", base, "--", "packets/"], capture_output=True, text=True,
-                         cwd=str(ROOT)).stdout
-    return [pathlib.Path(d) for d in cut_dirs_from_paths([l for l in out.split("\n") if l.strip()])]
+    r = subprocess.run(["git", "diff", "--name-only", gatebase.range_args(base), "--", "packets/"],
+                       capture_output=True, text=True, cwd=str(ROOT))
+    if r.returncode != 0:
+        raise gatebase.BaseUnresolved("git diff %s failed in %s: %s"
+                                      % (gatebase.range_args(base), ROOT, (r.stderr or "").strip()[:200]))
+    return [pathlib.Path(d) for d in cut_dirs_from_paths([l for l in r.stdout.split("\n") if l.strip()])]
 
 
 def window_dirs(hours):
@@ -255,7 +269,8 @@ def main(argv):
         if held:
             unseen = "; the tree holds %d cut director%s this run did not read (newest %s)" % (
                 len(held), "y" if len(held) == 1 else "ies", held[-1])
-        print("CUT_QUEUED_NO_CUT no cut in this run's diff and none stamped inside the window" + unseen)
+        print("CUT_QUEUED_NO_CUT no cut in this run's diff and none stamped inside the window" + unseen
+              + ("" if not use_ref else " base=%s" % gatebase.resolve()))
         # A renewal that changed no card is still a fact this run saw, and it belongs on the line that would
         # otherwise read as though nothing under packets/ had moved at all.
         note_manifest_only()
@@ -307,5 +322,11 @@ def main(argv):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:]))
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except gatebase.BaseUnresolved as _exc:
+        # 2026-12-25 (main): a base that does not resolve is BASE_UNRESOLVED, not a traceback and not a count. The
+        # gate used to reach `git diff origin/main...HEAD`, take the empty output as "no cut", and print
+        # CUT_QUEUED_NO_CUT with exit 0 over a push it had not looked at.
+        sys.exit(gatebase.refuse("check-cut-is-queued.py", _exc))
 

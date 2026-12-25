@@ -29,6 +29,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import gatebase  # noqa: E402
+
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 SHA = re.compile(r"\b([0-9a-f]{64})\b")
 HARNESS = re.compile(r"^(check\.py|check\.mjs|mutate\.py|arm-gate\.py|check_[a-z0-9_]+\.py|weak\.py|probe_fail\.py|witness-[a-z0-9_-]+\.swift|run\.sh|README\.md|SPEC\.md|SECRET-SCAN\.txt|dependencies\.txt|receipt\.txt|claim-fields\.txt|arms\.tsv|pins\.tsv|MANIFEST\.tsv)$")
@@ -67,16 +70,21 @@ def shipped(packet):
         yield f
 
 
-def cut_dirs_this_tree():
-    """The cut directories this tree adds or changes: committed against origin/main, plus the working tree."""
+def cut_dirs_this_tree(base):
+    """The cut directories this tree adds or changes: committed against the base sha, plus the working tree.
+
+    2026-12-25 (main): this used to `continue` past a failed git read under a note calling the tolerance deliberate,
+    and that one line turned PACKET_BASE_RED files=11 violations=11 into PACKET_BASE_OK files=0 violations=0 the
+    moment the base did not resolve. A gate that passes because it could not look is not a gate, so a failed read
+    now raises with the command and its stderr, and the packet set it was reading is named in the run.
+    """
     names = set()
     for args in CUT_GIT_DIFFS:
+        args = tuple(gatebase.range_args(base) if a == "origin/main...HEAD" else a for a in args)
         r = subprocess.run(["git", *args], capture_output=True, text=True, cwd=str(ROOT))
         if r.returncode != 0:
-            # Deliberate tolerance (main, 2026-12-24): a tree with no origin/main cannot answer the first query,
-            # and forcing that red would break the fixture path. The cost is that a broken git reads as "no cut";
-            # it is named here so the next reader sees a choice, not an oversight.
-            continue
+            raise gatebase.BaseUnresolved("git %s failed in %s: %s"
+                                          % (" ".join(args), ROOT, (r.stderr or "").strip()[:200]))
         for line in r.stdout.split("\n"):
             parts = line.strip().split("/")
             if len(parts) >= 2 and parts[0] == "packets":
@@ -165,7 +173,17 @@ def main(argv):
               else ("PACKET_BASE_OK files=%d violations=0 (all cuts)" % checked))
         return 1 if bad else 0
 
-    dirs = [pathlib.Path(d) for d in a.dirs] if a.dirs else cut_dirs_this_tree()
+    if a.dirs:
+        dirs = [pathlib.Path(d) for d in a.dirs]
+    else:
+        try:
+            base = gatebase.resolve()
+        except gatebase.BaseUnresolved as exc:
+            return gatebase.refuse("check-packet-carries-base.py", exc)
+        try:
+            dirs = cut_dirs_this_tree(base)
+        except gatebase.BaseUnresolved as exc:
+            return gatebase.refuse("check-packet-carries-base.py", exc)
     if not dirs:
         # 2026-12-25 (main): this printed NO_CUT and then a bare OK, which is the green-about-nothing shape the
         # gate exists to refuse. The pass line now says the scope was empty and why.

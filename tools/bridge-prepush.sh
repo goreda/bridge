@@ -20,11 +20,22 @@ cd "$root" || exit 2
 # Exact paths, one per line, each with its reason. No prefixes: a prefix would hide every new file under it.
 EXEMPT_PATHS=""
 
-git rev-parse --verify origin/main >/dev/null 2>&1 || {
-    echo "PREPUSH_REFUSED origin/main does not resolve, so this push cannot say what it carries"
+# 2026-12-25 (main): the base is resolved ONCE, to a sha, and handed to every gate below as GATE_BASE_SHA and
+# CUT_REF_RANGE=<sha>...HEAD. A ref name is not passed down, because a name can be stale: the croupier's clone had an
+# origin/main 43 commits behind and check-cut-is-queued read 43 commits of other people's work as "this push" and
+# printed five violations for cards that push never touched. And if the base does not resolve, no gate runs at all:
+# one line, no count, exit 1. A gate that cannot resolve its base is red and prints no number - "could not resolve
+# its base" is a distinct outcome from pass and from fail.
+base_ref="${CUT_BASE_REF:-origin/main}"
+if ! base_sha=$(git rev-parse --verify --quiet "${base_ref}^{commit}"); then
+    echo "PREPUSH_REFUSED base unresolved: $base_ref"
+    echo "  no gate ran and no count is printed: a gate that cannot resolve its base has measured nothing."
     exit 1
-}
-touched=$( { git diff --name-only origin/main...HEAD; git diff --name-only; git ls-files --others --exclude-standard; } | sort -u )
+fi
+export GATE_BASE_SHA="$base_sha"
+export CUT_REF_RANGE="$base_sha...HEAD"
+echo "PREPUSH base $base_ref = $base_sha"
+touched=$( { git diff --name-only "$CUT_REF_RANGE"; git diff --name-only; git ls-files --others --exclude-standard; } | sort -u )
 if [ -z "$touched" ]; then
     echo "PREPUSH_REFUSED no changed path: a push that measured nothing has not passed"
     exit 1

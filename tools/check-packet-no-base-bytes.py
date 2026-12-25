@@ -16,6 +16,10 @@ names no base blob sha256. Neither alone says what the card must look like - nam
 import os
 import pathlib
 import subprocess
+import sys as _sys
+
+_sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import gatebase  # noqa: E402
 import re
 import sys
 
@@ -45,9 +49,18 @@ def _names_current(packet):
     return False
 
 
-def changed_dirs():
-    """Only the cut directories this tree adds or changes: the historical corpus does not block a new cut."""
-    out = subprocess.run(["git", "diff", "--name-only", "origin/main...HEAD", "--", "packets/"], capture_output=True, text=True).stdout
+def changed_dirs(base):
+    """Only the cut directories this tree adds or changes: the historical corpus does not block a new cut.
+
+    2026-12-25 (main): the base read had no return code check at all, so an unresolvable base produced an empty
+    string, files=0, and `PACKET_NO_BASE_BYTES_NOTHING ... did not run` with exit 0 - a gate that did not run being
+    a pass on the push path. The base is resolved once and a failed read raises.
+    """
+    r = subprocess.run(["git", "diff", "--name-only", gatebase.range_args(base), "--", "packets/"],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        raise gatebase.BaseUnresolved("git diff %s failed: %s" % (gatebase.range_args(base), (r.stderr or "").strip()[:200]))
+    out = r.stdout
     dirty = subprocess.run(["git", "status", "--porcelain", "packets"], capture_output=True, text=True).stdout
     paths = [l for l in out.split("\n") if l.strip()]
     paths += [l.split()[-1] for l in dirty.split("\n") if l.strip()]
@@ -87,7 +100,17 @@ def main(argv):
               % (__file__.rsplit("/", 1)[-1], ", ".join(_unknown)))
         sys.exit(2)
     argv = [a for a in argv if not a.startswith("--")]
-    dirs = [pathlib.Path(a) for a in argv] or ([pathlib.Path("packets")] if all_mode else changed_dirs())
+    base = None
+    if argv:
+        dirs = [pathlib.Path(a) for a in argv]
+    elif all_mode:
+        dirs = [pathlib.Path("packets")]
+    else:
+        try:
+            base = gatebase.resolve()
+            dirs = changed_dirs(base)
+        except gatebase.BaseUnresolved as exc:
+            return gatebase.refuse("check-packet-no-base-bytes.py", exc)
     bad = checked = 0
     for d in dirs:
         for f in sorted((ROOT / d).rglob("*")):
@@ -98,7 +121,8 @@ def main(argv):
             if f.suffix.lower() in SOURCE_EXT and not HARNESS.match(f.name):
                 print(f"PACKET_BASE_BYTES {rel}")
                 bad += 1
-    print(f"packet_no_base_bytes files={checked} violations={bad}")
+    print("packet_no_base_bytes files=%d violations=%d base=%s"
+          % (checked, bad, base if base else "none (whole corpus)"))
     # A cut in hand with no packet file in it has not been checked, and saying OK about it is the same green about
     # nothing as a scan of a directory that is not there (main, 2026-12-23 13:11). It is named as a nothing, the
     # way CARD_PRIVACY_NO_CUT_PENDING and PACKET_BASE_NO_CUT already are, so a skip never reads like a pass.

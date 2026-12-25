@@ -49,6 +49,10 @@ import argparse
 import pathlib
 import re
 import subprocess
+import sys as _sys
+
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import gatebase  # noqa: E402
 import sys
 
 SOURCE_EXT = ('.swift', '.c', '.h', '.m', '.mm', '.mjs', '.lua')
@@ -184,14 +188,21 @@ def judge(path, text):
     return None
 
 
-def changed_paths(root):
-    """The paths this push changes: since origin/main, staged, unstaged and untracked."""
+def changed_paths(root, base):
+    """The paths this push changes: since the base sha, staged, unstaged and untracked.
+
+    2026-12-25 (main): the base read skipped a non-zero return code, so an unresolvable base read as "nothing changed
+    since the base" and the prepush line printed changed=0 findings=0 over a push it had not looked at. The base read
+    raises now; the working-tree reads are separate questions and keep their own tolerance.
+    """
     out = []
-    for args in (['diff', '--name-only', 'origin/main...HEAD'], ['diff', '--name-only', 'HEAD'],
+    for args in (['diff', '--name-only', gatebase.range_args(base)], ['diff', '--name-only', 'HEAD'],
                  ['ls-files', '--others', '--exclude-standard']):
         p = subprocess.run(['git', '-C', root] + args, capture_output=True, text=True)
-        if p.returncode == 0:
-            out.extend(x for x in p.stdout.splitlines() if x.strip())
+        if p.returncode != 0:
+            raise gatebase.BaseUnresolved("git %s failed in %s: %s"
+                                          % (" ".join(args), root, (p.stderr or "").strip()[:200]))
+        out.extend(x for x in p.stdout.splitlines() if x.strip())
     seen, keep = set(), []
     for path in out:
         if path in seen:
@@ -494,7 +505,12 @@ def main(argv=None):
         targets = [str(p.relative_to(inc)) for p in sorted(inc.rglob('*')) if p.is_file()]
         base = inc
     elif a.changed:
-        targets = [p for p in changed_paths(root) if (root / p).is_file()]
+        try:
+            _base = gatebase.resolve()
+            _changed = changed_paths(root, _base)
+        except gatebase.BaseUnresolved as exc:
+            return gatebase.refuse("check-bridge-no-source.py", exc)
+        targets = [p for p in _changed if (root / p).is_file()]
         base = root
     elif a.paths is not None:
         targets = [p for p in a.paths if (root / p).is_file()]
@@ -615,7 +631,8 @@ def main(argv=None):
     if a.changed:
         # The pre-push mode never goes quiet about the tree: the full count rides along as one note, so a push that
         # passed still says how much product source the public tree carries.
-        print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d list=%d full_tree=%d' % (len(targets), findings, list_findings, full_tree_count(root, allow, allow_r4)))
+        print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d list=%d full_tree=%d base=%s'
+              % (len(targets), findings, list_findings, full_tree_count(root, allow, allow_r4), _base))
         print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list" counts facts about this gate\'s own allow list, which no longer matches the tree. The two are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
         return 1 if (findings or list_findings) else 0
     print('BRIDGE_NO_SOURCE files=%d findings=%d list=%d allow=%d sha-allow=%d used=%d unused=%d cells=%d'

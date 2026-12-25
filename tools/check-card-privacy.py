@@ -4,6 +4,10 @@ import argparse
 import os
 import re
 import subprocess
+import sys as _sys
+
+_sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
+import gatebase  # noqa: E402
 import sys
 
 # A packet's card text: cards cut from 2026-12-20 carry SPEC.md, the older ones TASK.md. A packet that carries
@@ -28,7 +32,7 @@ def is_cut_path(path):
     return path.startswith(CUT_PATH_PREFIXES)
 
 
-def pending_changes():
+def pending_changes(base=None):
     """Every path this working tree adds or changes: against HEAD, against origin/main, and untracked.
 
     A cut is a change that is waiting to land, so this is the set the cut gate starts from, before is_cut_path()
@@ -37,12 +41,16 @@ def pending_changes():
     """
     paths = set()
     for args in (['git', 'diff', 'HEAD', '--name-only', '--diff-filter=ACMR'],
-                 ['git', 'diff', 'origin/main...HEAD', '--name-only', '--diff-filter=ACMR'],
+                 ['git', 'diff', gatebase.range_args(base) if base else 'origin/main...HEAD',
+                  '--name-only', '--diff-filter=ACMR'],
                  ['git', 'ls-files', '--others', '--exclude-standard']):
         p = subprocess.run(args, capture_output=True, text=True)
         if p.returncode != 0:
-            if 'origin/main...HEAD' in args:
-                continue  # no remote to compare with is not a broken measurement; the other two still ran
+            # 2026-12-25 (main): the base read used to `continue` here, so a clone that could not resolve the base
+            # reported CARD_PRIVACY_NO_CUT_PENDING 0 and exited 0 over a cut it never looked at. The base read now
+            # raises; the two working-tree reads keep their own handling because they do not need a base.
+            if '--diff-filter=ACMR' in args and 'HEAD' not in args:
+                raise gatebase.BaseUnresolved("git %s failed: %s" % (" ".join(args), (p.stderr or "").strip()[:200]))
             return None
         paths.update(x for x in p.stdout.splitlines() if x)
     return sorted(paths)
@@ -95,7 +103,10 @@ def main():
         #                                                ignore red; a tools/ or docs/ change cuts nothing
         #   a cut path pending, no card text          -> a cut that forgot its card: the state rule 129 is about
         #   a cut path pending, with card text        -> the normal scan below
-        pending = pending_changes()
+        try:
+            pending = pending_changes(gatebase.resolve())
+        except gatebase.BaseUnresolved as exc:
+            return gatebase.refuse("check-card-privacy.py", exc)
         if pending is None:
             print('CARD_PRIVACY_NO_INPUT git could not list the working tree')
             return 1

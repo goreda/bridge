@@ -50,6 +50,10 @@ Exit 0 only when every row that is not withdrawn has its packet.
 import argparse
 import os
 import subprocess
+import sys as _sys
+
+_sys.path.insert(0, str(__import__('os').path.dirname(__import__('os').path.abspath(__file__))))
+import gatebase  # noqa: E402
 import sys
 
 try:
@@ -201,7 +205,7 @@ def main(argv):
     if _refused:
         return _refused
     ap = argparse.ArgumentParser(description="every placed row names a packet that exists")
-    ap.add_argument("--ref", default="origin/main")
+    ap.add_argument("--ref", default="origin/main", help="the base ref; resolved to a sha before anything is read")
     ap.add_argument("--prune", action="store_true",
                     help="remove rows whose packet is absent, then check again")
     a = ap.parse_args(argv)
@@ -212,6 +216,13 @@ def main(argv):
         print(f"PLACED_FAIL no ledger at {PLACED} - run tools/check-placed.py from the "
               f"repository it belongs to")
         return 2
+    # 2026-12-25 (main): this gate printed `(ref origin/main)` and, in a clone where that ref did not resolve, read
+    # an empty tree, called 310 rows "without a packet" and exited 1 - a red about a base it never resolved. The ref
+    # is resolved to a sha first and an unresolvable one is BASE_UNRESOLVED, not a count.
+    try:
+        base = gatebase.resolve(a.ref)
+    except gatebase.BaseUnresolved as exc:
+        return gatebase.refuse("check-placed.py", exc)
     rows = read_tsv(PLACED, COLS)
     if not rows:
         print(f"PLACED_FAIL {PLACED} holds no rows - an empty ledger is not a clean one")
@@ -227,13 +238,13 @@ def main(argv):
         if gone_home:
             kept = [r for r in kept if r["card"] not in back]
             print(f"PLACED_RETURNED {len(gone_home)} row(s) skipped, returned and pulled")
-    names = {id(r): packet_name(a.ref, r["packet"]) for r in kept}
+    names = {id(r): packet_name(base, r["packet"]) for r in kept}
     bad = [r for r in kept if names[id(r)] is None]
     for r in bad:
         print(f"PLACED_NO_PACKET {r['card']} {r['packet'] or '(no path)'} "
-              f"(no SPEC.md or TASK.md at {a.ref})")
+              f"(no SPEC.md or TASK.md at {base})")
     if a.prune and bad:
-        keep = [r for r in kept if has_packet(a.ref, r["packet"])]
+        keep = [r for r in kept if has_packet(base, r["packet"])]
         write_tsv(PLACED, COLS, keep)
         print(f"PLACED_PRUNED {len(rows) - len(keep)} row(s); {len(keep)} kept")
         rows, kept, bad = keep, keep, []
@@ -243,8 +254,12 @@ def main(argv):
         print(f"PLACED_HISTORICAL {len(hist)} row(s), {len(cards)} card(s): {', '.join(cards)}")
     spec = sum(1 for r in kept if names[id(r)] == "SPEC.md")
     task = sum(1 for r in kept if names[id(r)] == "TASK.md")
-    print(f"PLACED_NAMES spec={spec} task={task} (ref {a.ref})")
-    print(f"PLACED_OK {len(kept)} open + {len(hist)} historical, {len(bad)} without a packet (ref {a.ref})")
+    print(f"PLACED_NAMES spec={spec} task={task} (base {base})")
+    # 2026-12-25 (main): this printed PLACED_OK on a run that then returned 1, so the verdict line and the exit code
+    # disagreed. The line follows the exit now: a row without a packet is PLACED_RED.
+    print((f"PLACED_RED {len(kept)} open + {len(hist)} historical, {len(bad)} without a packet (base {base})")
+          if bad else
+          (f"PLACED_OK {len(kept)} open + {len(hist)} historical, 0 without a packet (base {base})"))
     return 1 if bad else 0
 
 
