@@ -107,5 +107,60 @@ class DeliveryDisposition(unittest.TestCase):
         self.assertTrue(any(b.startswith("TYPECHECK_NO_OWNERS") for b in blocking), blocking)
 
 
+
+class TestTesttargetModuleGap(unittest.TestCase):
+    """A red test target is NOT_RUN only when the module it names was never built.
+
+    Both cases are here because the function that answered them used to call Path(...).exists() without
+    importing Path: every verdict that reached it died with NameError and wrote no verdict, and the module's
+    own docstring says it takes no filesystem (2026-12-25). A test that only ever ran the "not built" branch
+    would have missed it.
+    """
+
+    # A synthetic diagnostic with the shape a real one has: target, counts, and a first line that carries the
+    # "no such module 'X'" the disposition parses. The target name and the file path are deliberately not the
+    # product's - the branch under test is decided by the module name in the quotes, not by either of them, and a
+    # record that carries a real product path does not belong on a public bridge.
+    RED = ["testtarget: RED target=FixtureTarget files=4 errors=1 "
+           "first=Fixture/Fixture.swift:14:18: no such module 'gor'"]
+
+    def disposition(self, built, scan=True):
+        ctx = {"testtarget_reds": self.RED, "appmod_modules": built}
+        if scan:
+            ctx["appmod_scan"] = True
+        return delivery_disposition(["testtarget"], {"testtarget": ("FAIL", "targets clean=0 red=1")}, ctx)
+
+    def test_scan_that_never_ran_is_loud_and_distinct(self):
+        # No appmod_scan key at all: nobody looked. This must not read as "the module was not built" - a broken
+        # collector would then turn every real test defect into a rig gap, silently.
+        ready, blocking, not_run = self.disposition([], scan=False)
+        self.assertFalse(ready)
+        self.assertTrue(any(b.startswith("unmeasured: testtarget") and "scan did not run" in b
+                            for b in blocking), blocking)
+
+    def test_scan_that_ran_and_found_nothing_is_also_loud(self):
+        ready, blocking, not_run = self.disposition([], scan=True)
+        self.assertFalse(ready)
+        self.assertTrue(any(b.startswith("unmeasured: testtarget") and "found no compiled module" in b
+                            for b in blocking), blocking)
+
+    def test_module_absent_from_a_real_scan_is_a_rig_gap(self):
+        # The scan ran and produced a list; this module is simply not on it, so the rig could not build it and
+        # nobody has looked at this target. That is a rig gap, not a test defect - and it is the branch that
+        # decides between the two, so it needs its own case: a non-empty list that does not contain 'gor'.
+        ready, blocking, not_run = self.disposition(["otherModule"])
+        self.assertFalse(ready)
+        self.assertTrue(any(n.startswith("testtarget:") and "could not build" in n and "gor" in n
+                            for n in not_run), not_run)
+        self.assertFalse(any(b.startswith("testtarget: testtarget: RED") for b in blocking), blocking)
+
+    def test_module_built_makes_it_a_test_defect(self):
+        ready, blocking, not_run = self.disposition(["gor"])
+        self.assertFalse(ready)
+        # A built module makes the same line a test defect: the red target is reported as itself, not as
+        # something the rig could not measure.
+        self.assertTrue(any(b.startswith("testtarget: testtarget: RED") for b in blocking), blocking)
+        self.assertFalse(any(b.startswith("unmeasured: testtarget") for b in blocking), blocking)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

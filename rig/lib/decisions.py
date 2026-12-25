@@ -96,17 +96,33 @@ def delivery_disposition(stages, results, context):
             # module wall takes here: the module was never built, the module map names a dependency that is not
             # there, or clang refused to build a C module (the provider wall).
             reds = context.get("testtarget_reds") or []
-            gaps, other = [], []
+            # THREE STATES, NOT TWO. "the module was not built" and "the scan that would have told us never ran"
+            # read the same if the scan's result is only a list: an absent collector or an empty one makes every
+            # red look unmeasured, and a broken collector then converts every real test defect into a rig gap -
+            # the empty-scope-is-not-a-pass failure, one layer below this function (main, 2026-12-25). So the
+            # scan reports whether it ran, separately from what it found.
+            scan_ran = context.get("appmod_scan")
+            built = context.get("appmod_modules") or ()
+            gaps, other, unmeasured_by_scan = [], [], []
             for line in reds:
                 m = re.search(r"(no such module|missing required module|could not build C module) '([^']+)'", line)
                 if not m:
                     other.append(line)
-                elif m.group(1) == "no such module" and \
-                        (Path(context.get("appmod", "")) / (m.group(2) + ".swiftmodule")).exists():
+                elif m.group(1) == "no such module" and not scan_ran:
+                    unmeasured_by_scan.append(line)
+                elif m.group(1) == "no such module" and not built:
+                    unmeasured_by_scan.append(line)
+                elif m.group(1) == "no such module" and m.group(2) in built:
                     other.append(line)
                 else:
                     gaps.append((m.group(1), m.group(2)))
-            if other:
+            if unmeasured_by_scan:
+                # Loud and distinct: this is the instrument failing to measure, not the tree failing a test.
+                why = ("the module scan did not run" if not scan_ran
+                       else "the module scan ran and found no compiled module")
+                blocking.append("unmeasured: testtarget: %s, so a red target cannot be classified as a rig gap "
+                                "or a test defect: %s" % (why, unmeasured_by_scan[0][:200]))
+            elif other:
                 blocking.append("testtarget: %s" % other[0][:200])
             elif gaps:
                 mods = sorted({"%s (%s)" % (name, why) for why, name in gaps})

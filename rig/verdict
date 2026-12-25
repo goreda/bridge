@@ -1671,6 +1671,16 @@ def main():
     update_status, update_detail = update_path_state(tree)
     ready, blocking, not_run = delivery_disposition(
         stages, results, {"appmod": work / "appmod", "testtarget_reds": testtarget_reds,
+                          # The modules that were actually built, so the decision reads a fact the run measured
+                          # instead of asking the filesystem itself. On 2026-12-25 this function called
+                          # Path(...).exists() without importing Path: every verdict that reached it died with
+                          # NameError and wrote no verdict at all, and the module's own docstring says it takes
+                          # no filesystem. The fact belongs in the context, not in a call from a pure function.
+                          "appmod_modules": sorted(p.stem for p in (work / "appmod").glob("*.swiftmodule"))
+                          if (work / "appmod").is_dir() else [],
+                          # Whether the scan ran at all, separate from what it found: an empty list must not be
+                          # able to mean "nothing was compiled" and "nobody looked".
+                          "appmod_scan": (work / "appmod").is_dir(),
                           "update_path": (update_status, update_detail)})
     lines.append("update-path %s %s" % (update_status, update_detail))
     lines.append("delivery %s" % ("READY" if ready else "NOT_READY"))
