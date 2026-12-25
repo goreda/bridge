@@ -567,13 +567,6 @@ def main():
                     kept.append(e)
             real = kept
         all_errors.extend(real)
-        # Every diagnostic in the real class is printed with its file:line:col and its text. Measured
-        # 2026-12-25 on tree 9041055123: MPV.swift was red with errors=6 and the run printed
-        # `printed-diagnostics=0 omitted=0` - the six carried a count and no name, so a reader could not
-        # tell a product defect from a stub the gate had not modelled. A class is a claim about a line;
-        # the line has to be readable for the claim to be checkable.
-        for e in real:
-            print("perfile: REAL %s" % e.strip())
         if objc:
             objc_files += 1
             src = Path(f_orig).read_text(errors="replace").splitlines()
