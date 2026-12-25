@@ -114,6 +114,17 @@ def ancestor_of(repo, sha, ref):
 
 
 
+def pin_ref_present(repo, sha):
+    """True/False, or None when this clone carries no refs/pins at all."""
+    cp = subprocess.run(["git", "-C", repo, "for-each-ref", "--count=1", "refs/pins"],
+                        capture_output=True, text=True)
+    if cp.returncode != 0 or not cp.stdout.strip():
+        return None
+    cp = subprocess.run(["git", "-C", repo, "rev-parse", "--verify", "--quiet", "refs/pins/" + sha],
+                        capture_output=True, text=True)
+    return cp.returncode == 0
+
+
 def find_root(explicit):
     if explicit:
         return os.path.abspath(explicit)
@@ -597,6 +608,13 @@ def main():
                     stale_cut.add(card)
                     print("DISPATCH_STALE_CUT %s pc=%s does not carry the newest cut %s" % (card, pc[:9], newest))
             newest_files = [p for p in cand if p.startswith(newest + "/")]
+            if len(newest_files) > 1:
+                # A re-cut card carries TASK.md and SPEC.md in its newest directory. The criteria live in SPEC.md,
+                # and the pin still has to carry that file: choosing one here is what puts a superseded row into the
+                # measurement instead of leaving its pin unread (measured 2026-12-25: 4 of them, 1ns-200/203/206/207).
+                newest_files = ([p for p in newest_files if p.endswith("/SPEC.md")]
+                                or [p for p in newest_files if p.endswith("/TASK.md")]
+                                or newest_files[:1])
             if len(newest_files) == 1:
                 dspecs.append((card, newest_files[0], pc))
             continue
@@ -672,10 +690,32 @@ def main():
     dancestry = []
     dpathless = []
     ancestry = origin_main_ref(BR)
+    anc_cache = {}
+
+    def on_origin_line(sha):
+        """True/False, or None when this clone cannot ask (no origin/main)."""
+        if sha not in anc_cache:
+            try:
+                anc_cache[sha] = ancestor_of(BR, sha, ancestry) if ancestry else None
+            except RuntimeError:
+                anc_cache[sha] = None
+        return anc_cache[sha]
+
+    dpre = []
     for card, p, pc in dspecs:
         oid = dout.get(f"{pc}:{p}")
         if oid is None and shallow:
             dunverified += 1
+            continue
+        pre = on_origin_line(pc)
+        if pre is False:
+            # The pin is not an ancestor of origin/main: the bridge's main was rewritten and this row names a
+            # pre-rewrite commit. That is a category, not a defect, and comparing its bytes to HEAD asks a question
+            # the pin was never meant to answer (main, 2026-12-25 07:07). What would be a defect is losing it, so
+            # permanence is measured below instead.
+            dpre.append((card, p, pc))
+            if oid is None:
+                dpathless.append((card, p, pc))
             continue
         if oid is None:
             # Three facts, three sentences (main, 2026-12-25 07:06). The single old line said "commit not on origin"
@@ -687,39 +727,47 @@ def main():
             elif ancestry is None:
                 dancestry.append((card, p, pc))
                 dunverified += 1
-            elif not ancestor_of(BR, pc, ancestry):
-                dnotancestor.append((card, p, pc))
-                dunverified += 1
             else:
-                # The commit is here, it is an ancestor of origin/main, and it does not carry the card's path:
-                # nothing went unread, the pin is stale. A re-cut card is already counted in stale_cut, so this
-                # bucket is a finding only for a card that is not.
                 dpathless.append((card, p, pc))
             continue
         if oid != head[p]:
             dwrong.append((card, p, pc, "packet_commit is stale"))
     for card, p, pc in dnotclone[:20]:
         print(f"UNVERIFIED {card} {pc} commit-not-in-this-clone")
-    for card, p, pc in dnotancestor[:20]:
-        print(f"UNVERIFIED {card} {pc} commit-not-an-ancestor-of-origin-main")
+    dpinunpinned = []
+    dpinunmeasured = []
+    for card, p, pc in dpre:
+        held = pin_ref_present(BR, pc)
+        if held is None:
+            dpinunmeasured.append((card, p, pc))
+        elif not held:
+            dpinunpinned.append((card, p, pc))
+    for card, p, pc in dpinunmeasured[:20]:
+        print(f"PRE_REWRITE_PIN_UNMEASURED {card} {pc} pin permanence not readable here: no refs/pins in this clone")
+    for card, p, pc in dpinunpinned[:20]:
+        print(f"PRE_REWRITE_PIN_UNPINNED {card} {pc} not an ancestor of origin/main and carried by no ref")
     for card, p, pc in dancestry[:20]:
         print(f"UNVERIFIED {card} {pc} commit-ancestry-unmeasured no origin/main in this clone")
     for card, p, pc in dpathless[:20]:
         print(f"DISPATCH_NO_PATH {card} {pc} commit-carries-no-path {p}")
-    dabsent = dnotclone + dnotancestor + dancestry
-    dpathnew = [x for x in dpathless if x[0] not in stale_cut]
+    dabsent = dnotclone + dancestry
+    dpathnew = [x for x in dpathless if x[0] not in stale_cut and x[0] not in {c for c, _, _ in dpre}]
     print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} "
           f"(missing={dskip_missing} pointer+card={len(pointer_card)} ambiguous={len(ambiguous)} "
           f"recut={len(recut)} superseded_missing={len(superseded_missing)} stale_cut={len(stale_cut)} "
           f"cut_unreadable={len(cut_unreadable)} "
           f"first: {', '.join(dskip_names) or '-'}) wrong {len(dwrong)}"
+          + (f" pre_rewrite_pin {len(dpre)}" if dpre else "")
           + (f" no_path {len(dpathless)}" if dpathless else "")
           + (f" unverified {dunverified}" if dunverified else "")
           + (f" (fetched {dfetched} commits this clone did not carry)" if dfetched else ""))
     if dabsent:
         print(f"commits unread: not-in-this-clone {len(dnotclone)} "
-              f"not-an-ancestor-of-origin-main {len(dnotancestor)} "
               f"ancestry-unmeasured {len(dancestry)}")
+    if dpre:
+        print(f"pre-rewrite pins: {len(dpre)} rows name a commit that is not an ancestor of origin/main; "
+              f"carried by a ref {len(dpre) - len(dpinunpinned) - len(dpinunmeasured)}, "
+              f"unpinned {len(dpinunpinned)}, permanence unmeasured {len(dpinunmeasured)}")
 
     # A verdict is a claim about what a return said, so it carries where it was read. The status column holds both
     # dispatch states and verdicts; a verdict is the one that starts with `returned`, and it must name a returns file
