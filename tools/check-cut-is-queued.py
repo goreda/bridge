@@ -8,6 +8,10 @@ QUEUE-IN2TINCT.md (lab in2).
 
 Usage: check-cut-is-queued.py [--ref] [--window HOURS] [cut dir ...]
 
+A cut directory is one whose diff touches a file other than MANIFEST.tsv: a push that only renews manifests is a
+record renewal, not a cut (2026-12-25, main). TASK.md, SPEC.md and payload files count added or modified, which is
+the case --diff-filter=A would have opened.
+
 --ref reads the cut directories origin/main...HEAD adds or changes, so the gate still sees a cut after it is
 committed. Without it the gate reads only the uncommitted tree, which is how a cut reached main with no queue
 row on 2026-12-23 03:39. Rule 191 rides here too: a cut directory named for a time later than now is red.
@@ -106,11 +110,40 @@ def stamp_ok(d):
     return True, ""
 
 
+MANIFEST_ONLY = set()
+
+
+def cut_dirs_from_paths(paths):
+    """A cut directory is one whose diff touches something other than MANIFEST.tsv.
+
+    2026-12-25 (main): the selection was every path under packets/, so a push that renews 92 manifests and creates
+    nothing read as cut directories with no queue row - 0054 was refused with 29 CUT_QUEUED_MISSING lines for cards
+    cut on 2026-12-19 whose packets that push only renewed. `--diff-filter=A` would fix that case and open the one
+    this gate exists for: a re-cut of an existing packet's TASK.md or payload is a modification, not an addition.
+    The line is drawn on the file instead of the status: a manifest is a record of a payload, and renewing a record
+    is not cutting a card. TASK.md, SPEC.md and every payload file still count, added or modified.
+    """
+    cuts, manifest_only = set(), set()
+    for path in paths:
+        parts = path.split("/")
+        if len(parts) < 3 or parts[0] != "packets":
+            continue
+        d = "/".join(parts[:2])
+        if pathlib.PurePosixPath(path).name == "MANIFEST.tsv":
+            manifest_only.add(d)
+        else:
+            cuts.add(d)
+    MANIFEST_ONLY.update(manifest_only - cuts)
+    return sorted(cuts)
+
+
 def ref_dirs():
     base = os.environ.get("CUT_REF_RANGE", "origin/main...HEAD")
-    out = subprocess.run(["git", "diff", "--name-only", base, "--", "packets/"], capture_output=True, text=True).stdout
-    dirs = {"/".join(l.split("/")[:2]) for l in out.split("\n") if l.strip()}
-    return [pathlib.Path(d) for d in sorted(dirs)]
+    # cwd=ROOT: the git read used to run wherever the caller stood, so with CUT_ROOT pointing at another tree this
+    # selection read the caller's repository instead of the tree the rest of the run reads.
+    out = subprocess.run(["git", "diff", "--name-only", base, "--", "packets/"], capture_output=True, text=True,
+                         cwd=str(ROOT)).stdout
+    return [pathlib.Path(d) for d in cut_dirs_from_paths([l for l in out.split("\n") if l.strip()])]
 
 
 def window_dirs(hours):
@@ -138,8 +171,16 @@ def worktree_dirs():
     """Cut directories this tree is holding, oldest first: the working tree's own changes under packets/."""
     out = subprocess.run(["git", "status", "--porcelain", "packets"], capture_output=True, text=True,
                          cwd=str(ROOT)).stdout
-    dirs = {"/".join(l.split()[-1].split("/")[:2]) for l in out.split("\n") if l.strip()}
-    return [pathlib.Path(d) for d in sorted(d for d in dirs if d.startswith("packets/"))]
+    paths = []
+    for l in out.split("\n"):
+        if not l.strip():
+            continue
+        path = l[3:] if len(l) > 3 else ""
+        if " -> " in path:
+            path = path.split(" -> ", 1)[1]
+        paths.append(path.strip().strip('"'))
+    # The working tree is a diff too, so a manifest renewal held uncommitted is not a cut here either.
+    return [pathlib.Path(d) for d in cut_dirs_from_paths(paths)]
 
 
 def cut_dirs(argv, use_ref=False, window=0):
@@ -171,6 +212,15 @@ def cut_dirs(argv, use_ref=False, window=0):
     return worktree_dirs()[-1:]
 
 
+def note_manifest_only():
+    """Named, counted, and on every pass line: a directory this run did not read is not a directory it cleared."""
+    if MANIFEST_ONLY:
+        print("CUT_QUEUED_MANIFEST_ONLY %d director%s changed only MANIFEST.tsv and %s not read as a cut: renewing "
+              "a record is not cutting a card (newest %s)"
+              % (len(MANIFEST_ONLY), "y" if len(MANIFEST_ONLY) == 1 else "ies",
+                 "was" if len(MANIFEST_ONLY) == 1 else "were", sorted(MANIFEST_ONLY)[-1]))
+
+
 def main(argv):
     lab = labs()
     use_ref = "--ref" in argv
@@ -200,6 +250,9 @@ def main(argv):
             unseen = "; the tree holds %d cut director%s this run did not read (newest %s)" % (
                 len(held), "y" if len(held) == 1 else "ies", held[-1])
         print("CUT_QUEUED_NO_CUT no cut in this run's diff and none stamped inside the window" + unseen)
+        # A renewal that changed no card is still a fact this run saw, and it belongs on the line that would
+        # otherwise read as though nothing under packets/ had moved at all.
+        note_manifest_only()
         return 0
     cards = bad = internal = 0
     for d in dirs:
@@ -234,11 +287,14 @@ def main(argv):
             elif not queued(card, want) and not closed_now(card):
                 print(f"CUT_QUEUED_MISSING {card}: no row in {want} (cut in {d})")
                 bad += 1
-    print(f"cut_queued cards={cards} violations={bad} no_lab_queue={internal}")
+    note_manifest_only()
+    print(f"cut_queued cards={cards} violations={bad} no_lab_queue={internal} manifest_only={len(MANIFEST_ONLY)}")
     # 2026-12-25 (main): the token line was bare and the numbers sat on the line above it, so a green read as a
     # green about nothing in particular. Count and scope go on the pass line, the way PLACED_OK carries its own.
-    print(("CUT_QUEUED_RED cards=%d violations=%d no_lab_queue=%d" % (cards, bad, internal)) if bad
-          else ("CUT_QUEUED_OK cards=%d violations=0 no_lab_queue=%d" % (cards, internal)))
+    print(("CUT_QUEUED_RED cards=%d violations=%d no_lab_queue=%d manifest_only=%d"
+           % (cards, bad, internal, len(MANIFEST_ONLY))) if bad
+          else ("CUT_QUEUED_OK cards=%d violations=0 no_lab_queue=%d manifest_only=%d"
+                % (cards, internal, len(MANIFEST_ONLY))))
     return 1 if bad else 0
 
 
