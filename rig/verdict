@@ -396,6 +396,11 @@ def _stage_portable(tree, runner, d, swift_home, sha):
     # calling it red bills a partial tree as a product defect, which is the wrong red this gate exists to
     # avoid (main, 2026-12-25). It is NOT_RUN with the reason, and only a suite that ran and went red is FAIL.
     verdicts = classify_suites(out, suites, tree)
+    for name, verdict in suites:
+        own = suite_own_verdict(suite_blocks(out).get(name, []))
+        if own == "NOT_RUN" and verdict == "PASS":
+            print("perfile: SUITE_VERDICT_MISMATCH name=%s rc=0 verdict=NOT_RUN - the suite says it did not run and "
+                  "its exit code says it passed; counted as NOT_RUN, not as PASS" % name)
     passed = [s for s, v in verdicts if v == "PASS"]
     failed = [s for s, v in verdicts if v == "FAIL"]
     notrun = [s for s, v in verdicts if v == "NOT_RUN"]
@@ -432,8 +437,9 @@ def _stage_portable(tree, runner, d, swift_home, sha):
             detail += " (the toolchain named by --swift-home is not on this host)"
         return "FAIL", detail, {"suites": verdicts}
     if notrun or mismatch:
-        return "NOTRUN", (detail + " (no suite failed: %d could not run for an absent input, %d are the suite's own "
-                                  "coverage proven against the tree)" % (len(notrun), len(mismatch))), {"suites": verdicts}
+        return "NOTRUN", (detail + " (no suite failed: %d did not run - an absent input, or the suite's own "
+                                  "NOT_RUN word - and %d are the suite's own coverage proven against the tree)"
+                          % (len(notrun), len(mismatch))), {"suites": verdicts}
     return "PASS", detail, {"suites": verdicts}
 
 
@@ -455,11 +461,33 @@ def suite_blocks(out):
     return blocks
 
 
+OWN_VERDICT = re.compile(r"\b(NOT_RUN|PASS|FAIL)\b")
+
+
+def suite_own_verdict(body):
+    """The verdict word the suite itself printed, or "" when it printed none.
+
+    A suite that says `NOT_RUN: device latency after a seek` and exits 0 has told the truth and the exit code has
+    not: counting it as PASS is a green over nothing, the same class as a PASS with no target carried (main,
+    2026-12-25, SeekCropRearm). The word is read from the suite's own block; the runner's line is read apart.
+    """
+    for line in body:
+        m = OWN_VERDICT.search(line)
+        if m:
+            return m.group(1)
+    return ""
+
+
 def classify_suites(out, suites, tree):
-    """(suite, PASS|FAIL|NOT_RUN) per suite: absent input is NOT_RUN, a red run is FAIL."""
+    """(suite, PASS|FAIL|NOT_RUN) per suite: absent input is NOT_RUN, a red run is FAIL, and a suite's own
+    verdict word outranks its exit code when the two disagree."""
     blocks = suite_blocks(out)
     verdicts = []
     for name, verdict in suites:
+        own = suite_own_verdict(blocks.get(name, []))
+        if verdict == "PASS" and own == "NOT_RUN":
+            verdicts.append((name, "NOT_RUN"))
+            continue
         if verdict == "PASS":
             verdicts.append((name, "PASS"))
             continue
