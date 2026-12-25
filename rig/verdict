@@ -1432,6 +1432,41 @@ def compare(a: Path, b: Path):
     return 0
 
 
+def decisions_self_test():
+    """The instrument tests its own decisions before it measures anything.
+
+    red_class and delivery_disposition live in rig/lib/decisions.py and are pinned by rig/tests/test_decisions.py.
+    Until 2026-12-25 nothing invoked those tests, so a broken rule and a passing rule produced the same output:
+    nothing. A push hook covers the pushes that come through this desk; this covers every run, whichever path
+    brought the instrument here. It is cheap - 11 tests, no toolchain - and it names the rule that failed.
+    """
+    tests = HERE / "tests" / "test_decisions.py"
+    if not tests.is_file():
+        print("VERDICT_REFUSED decisions-self-test: %s is missing, so the rules this verdict reads through are "
+              "pinned by nothing" % tests)
+        return False
+    try:
+        run = subprocess.run([sys.executable, str(tests)], capture_output=True, text=True, timeout=300)
+    except Exception as e:
+        print("VERDICT_REFUSED decisions-self-test: the suite could not be run (%s), so this verdict would measure "
+              "through rules nobody checked" % e)
+        return False
+    if run.returncode == 0:
+        ran = re.search(r"Ran (\d+) tests?", (run.stdout or "") + "\n" + (run.stderr or ""))
+        print("DECISIONS_SELFTEST_OK rules=2 tests=%s (red_class, delivery_disposition)"
+              % (ran.group(1) if ran else "unknown"))
+        return True
+    print("VERDICT_REFUSED decisions-self-test: a decision rule and its test disagree, so this verdict would measure "
+          "through a rule nobody pinned")
+    named = [l.strip() for l in ((run.stdout or "") + "\n" + (run.stderr or "")).splitlines()
+             if l.startswith(("FAIL", "ERROR", "AssertionError"))]
+    for line in named[:8]:
+        print("  %s" % line[:200])
+    if not named:
+        print("  the suite exited %d and named no failing rule" % run.returncode)
+    return False
+
+
 def main():
     # Installed before the first tree write, not on it: a run killed before any stage wrote anything still has
     # to say so and still has to leave the tree alone (main, 2026-12-25).
@@ -1469,6 +1504,10 @@ def main():
         "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
     ap.add_argument("--compare", nargs=2, metavar=("A", "B"), default=None)
     a = ap.parse_args()
+    # Before anything is measured: the rules every stage is read through are tested first, and a failure stops the
+    # run here rather than producing a verdict built on a rule nobody pinned (main, 2026-12-25).
+    if not decisions_self_test():
+        return 2
     # One toolchain for every stage: the gate chain (rig/gate -> prove-red -> rig/runwitness) resolves
     # swiftc from SWIFT_HOME, not from a flag, so a --swift-home that reached only the stages taking the
     # flag left the witness with no compiler, which read as prove-red 0/8 witness=unknown - a rig gap
