@@ -220,6 +220,58 @@ def excluded_count(tree, override=""):
     return "unrecorded"
 
 
+def persist_perfile_evidence(work, log_path):
+    """One file per source file, each with its sha256, plus a manifest: the per-file diagnostics, kept.
+
+    On 2026-12-25 a verdict reported owners[real=324] and could not answer "which 20 of them are real?"
+    the next morning: the pass that produced them was captured into a variable and dropped. Evidence a
+    verdict cites is written where it can be read again, under its own name and with its own hash.
+    """
+    log_path = Path(log_path)
+    if not log_path.is_file():
+        return None, 0
+    buckets, cur = {}, None
+    for l in log_path.read_text(errors="replace").splitlines():
+        m = re.match(r"perfile: (?:RED|NOT-REAL|file) (\S+)", l)
+        if m:
+            cur = m.group(1)
+            buckets.setdefault(cur, []).append(l)
+        elif cur is not None and (l.startswith("perfile:   ") or l.startswith("perfile: objc-site")):
+            buckets[cur].append(l)
+    d = Path(work) / "perfile"
+    d.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for name, ls in sorted(buckets.items()):
+        body = "\n".join(ls) + "\n"
+        f = d / (name.replace("/", "__") + ".txt")
+        f.write_text(body)
+        rows.append("%s\t%s\t%d" % (f.name, hashlib.sha1(body.encode()).hexdigest()[:12], len(body)))
+    man = Path(work) / "evidence-manifest.tsv"
+    man.write_text("file\tsha256_12\tbytes\n" + "\n".join(rows) + "\n")
+    return man, len(rows)
+
+
+def red_class(stage, status, detail, excluded):
+    """One word for a red stage: packet, unmeasured, or product.
+
+    "RED" alone says nothing: on 2026-12-25 six stages were red and three were the packet's shape, two were
+    modules the rig never built, and one was the product (main, 2026-12-25). A reader who cannot tell them
+    apart reads all six as defects.
+    """
+    if status == "NOTRUN":
+        return "unmeasured"
+    for path in excluded:
+        if path and path in detail:
+            return "packet"
+    for mark in ("no such module", "no coverage", "could not build", "never built"):
+        if mark in detail:
+            return "unmeasured"
+    m = re.search(r"modules=(\d+)/(\d+)", detail)
+    if stage == "typecheck" and m and m.group(1) != m.group(2):
+        return "unmeasured"
+    return "product"
+
+
 def make_manifest(tree: Path, sha: str, out: Path):
     """The population is read from the tree at run time, never stored in this repository.
 
@@ -454,8 +506,14 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
     # perfile_cmd is a command string, not a list: it is handed to rig/gate as one line.
     if ffmpeg:
         perfile_cmd += " --xcc-flag=-I%s --xcc-flag=-I%s" % (ffmpeg, Path(ffmpeg) / "libavformat")
+    # The pass output and apptarget's own summary are kept under their own names: a count that cannot be
+    # re-read is a number nobody can check tomorrow.
+    apptarget_log = work / "apptarget-summary.txt"
+    apptarget_log.write_text(out)
+    perfile_log = work / "perfile.log"
     rc, out = run([sys.executable, HERE / "gate", "--tree", tree, "--perfile", perfile_cmd,
-                   "--manifest", manifest, "--stub-set", stub_set_name], timeout=7200)
+                   "--manifest", manifest, "--stub-set", stub_set_name,
+                   "--out", str(perfile_log)], timeout=7200)
     gline = first(out, "rig gate: ")
     detail = (gline or "no gate line").replace("rig gate: ", "")
     prov = first(out, "rig gate: provenance ") or ""
@@ -477,6 +535,11 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
     stamp_run(stubmod_used, "ok" if diag else "unreported", stubset, module_line, diag or "unrecorded")
     instr = instrument_line(diag, set_sha1, set_files, mods.group(1) if mods else "", stubmod_used, built_at,
                             stub_build)
+    man, per_file_count = persist_perfile_evidence(work, perfile_log)
+    if man:
+        instr += "; evidence %s per-file=%d" % (man, per_file_count)
+    instr += "; apptarget-summary %s sha256=%s" % (
+        apptarget_log, hashlib.sha1(apptarget_log.read_bytes()).hexdigest()[:12])
     return status, module_line + "; " + detail + "; " + instr, {"stub-modules": stubbed_names,
                                                                 "counts": counts, "provenance": prov.strip(),
                                                                 "stubmod": stubmod_used}
@@ -1533,6 +1596,16 @@ def main():
         lines.append("delivery-blocking %s" % item)
     for item in not_run:
         lines.append("not-run %s" % item)
+    # One word per red stage, so "RED" is not read as six defects when three are the packet's shape.
+    excl_rows = []
+    excl_file = Path(a.excluded_tsv) if a.excluded_tsv else (Path(tree).parent / "EXCLUDED-SOURCE.tsv")
+    if excl_file.is_file():
+        excl_rows = [l.split("\t")[0] for l in excl_file.read_text(errors="replace").splitlines()[1:]
+                     if l.strip()]
+    for s in stages:
+        st, det = results.get(s, ("NOTRUN", "stage not run"))
+        if st != "PASS":
+            lines.append("red-class %s %s" % (s, red_class(s, st, det, excl_rows)))
     lines += [
         measure_tree_source(a.source_root, tree),
         "verdict %s" % verdict,

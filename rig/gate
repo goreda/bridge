@@ -26,6 +26,7 @@ Boundary: a typecheck against stubbed platform surfaces; it cannot see what the 
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 
@@ -43,6 +44,9 @@ def main():
     ap.add_argument("--perfile", required=True)
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--baseline", default="")
+    ap.add_argument("--out", default="",
+                    help="write the full per-file output here, so the next reader can ask which "
+                         "diagnostic came from which file without re-running the pass")
     ap.add_argument("--stub-set", default=None,
                     help="name of the stub set being measured (gor-stubs-20261222d); printed in the "
                          "provenance line and compared with the declared holes so two sets are never "
@@ -59,6 +63,14 @@ def main():
     if a.baseline:
         pf += ["--baseline", a.baseline]
     rc, out = run(pf)
+    if a.out:
+        # The pass is expensive and its output is the evidence for every count printed below: kept in a
+        # file it can be read tomorrow; captured and dropped it can only be remembered (main, 2026-12-25).
+        d = os.path.dirname(a.out)
+        if d:
+            os.makedirs(d, exist_ok=True)
+        with open(a.out, "w") as fh:
+            fh.write(out)
     if "INVALID RUN" in out:
         print("rig gate: RED - INVALID RUN (the witness fixture compiled clean); nothing measured")
         return 2
