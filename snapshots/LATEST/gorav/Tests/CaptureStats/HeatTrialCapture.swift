@@ -1,1 +1,0 @@
-../../Sources/GorAVPlaybackCore/CaptureStats/HeatTrialCapture.swift
