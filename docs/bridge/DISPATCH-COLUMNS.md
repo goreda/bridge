@@ -147,3 +147,25 @@ that keeps it empty.
 Measured 2026-12-25: `landing_commit` is the only column with zero filled cells. `clearance` is filled on 1051 rows,
 `file_owner` on 1050, `verified_at` on 6, `cleared_by` on 4, `card_file` on 2. Those are sparse, not empty by
 design, and a sparse column is a different thing: it means the fact is recorded where it applies.
+
+## Column 21, `acceptance`: a written record, not a directory
+
+One of three values, on every row, and no empty cell: `accepted`, `not-accepted`, `unrecorded`.
+
+Decision 12-25 (main, 2026-12-25 11:34): **acceptance is a written record, not a directory.** A `returns/<card>/`
+directory is not a record of acceptance. The privacy purge of 071748820 emptied 250 of them to keep product source
+off the public bridge, so a count that reads directories falls for a reason that has nothing to do with work, and the
+weekly "returns received equals returns held" arithmetic was resting on that. It reads this column now:
+`python3 tools/dispatch-status.py --acceptance` prints `ACCEPTANCE rows=1052 accepted=267 not-accepted=0
+unrecorded=785 unrecognised=0` and refuses a value it does not know.
+
+Backfill, measured 2026-12-25: 267 rows are `accepted`, each because a written source names the card - `RETURNS-1NS.md`
+or `RETURNS-IN2TINCT.md` row, `docs/bridge/CLEARANCE.tsv`, `docs/review/CARD-LANDINGS.tsv`, `docs/bridge/CLAIMS.tsv`.
+The source of every one of them is in `docs/bridge/ACCEPTANCE-BACKFILL.tsv`, one row per card with its file and line.
+The other 785 rows are `unrecorded`, which says "no written record names this card's acceptance" and does not say
+"it was refused".
+
+`not-accepted` has no rows today, and that is a finding rather than an omission: the only way to derive it from the
+current record is to read prose for words like "refused", and 11 of the backfilled cards carry such a word in a line
+that is about a refusal the card implemented, not about a return the desk refused. A field is not decided by a
+sentence, so the value exists and waits for a record that states it in a field.

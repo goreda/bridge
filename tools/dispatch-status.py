@@ -139,6 +139,8 @@ def main():
     ap.add_argument('--dispatch', default='docs/DISPATCH.tsv')
     ap.add_argument('--json', action='store_true')
     ap.add_argument('--rows', default=None, help='print the rows of one class')
+    ap.add_argument('--acceptance', action='store_true',
+                    help='count acceptance from the acceptance column only; the directory is not a record')
     a = ap.parse_args()
     if not os.path.exists(a.dispatch):
         print('DISPATCH_STATUS_NOT_RUN no table at ' + a.dispatch)
@@ -154,6 +156,24 @@ def main():
     counts = {'bound': 0, 'unbound-pin': 0, 'unbound-path': 0, 'returned-not-verified': 0,
               'returned-verified': 0, 'returned-unverified': 0, 'returned-unmeasured': 0,
               'cut-unrecorded': 0, 'placed-unaccepted': 0, 'other': 0}
+    if a.acceptance:
+        # The weekly count reads one column and nothing else (main, 2026-12-25 11:34). Acceptance is a written record;
+        # a directory is not one, and the privacy purge of 071748820 emptied 250 returns directories, so any count that
+        # reads them falls for a reason that has nothing to do with work.
+        i = need(header, 'acceptance', a.dispatch)
+        tally = {'accepted': 0, 'not-accepted': 0, 'unrecorded': 0}
+        bad = 0
+        for r in rows:
+            v = (r[i].strip() if len(r) > i else '')
+            if v in tally:
+                tally[v] += 1
+            else:
+                bad += 1
+                print('ACCEPTANCE_UNRECOGNISED %s %r (one of accepted / not-accepted / unrecorded)'
+                      % (r[idx['card']] if len(r) > idx['card'] else '?', v[:40]))
+        print('ACCEPTANCE rows=%d accepted=%d not-accepted=%d unrecorded=%d unrecognised=%d'
+              % (len(rows), tally['accepted'], tally['not-accepted'], tally['unrecorded'], bad))
+        return 0 if bad == 0 else 1
     pdirs, rdirs, rnv = packet_dirs(), return_dirs(), rnv_cards()
     detail = {k: [] for k in counts}
     for r in rows:
