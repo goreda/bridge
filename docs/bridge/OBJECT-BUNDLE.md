@@ -41,6 +41,15 @@ silently left that commit out. A clone from the `--all` bundle could not resolve
 the row shas listed resolves all 1,017. That is the difference between a record and the thing the record names, which
 is the shape this desk keeps finding.
 
+## The pre-rewrite pins are reachable only through the bundle
+
+Measured 2026-12-25 at 6b47d51b: 557 cards name a `packet_commit` that exists in the desk clone and is **not** an
+ancestor of main, because main was rebuilt after those rows were written. Of the 557, 57 carry a closed status
+(dropped, withdrawn, closed, retired, superseded, not-a-card), 498 carry no status at all, and 2 are marked
+unresolved-historical. Their objects survive today only because the clone still holds them unreferenced: a `git gc`
+in a clone that has refs and nothing else would drop them, and those pins would become unreadable for good. The
+bundle above is what keeps them, which is why it is built from the row shas and not from refs alone.
+
 ## Measured size and contents
 
 - 291 MB, one file, complete history, 67 refs (`git bundle list-heads`).
