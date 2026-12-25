@@ -17,6 +17,9 @@ Four classes, and every row lands in exactly one of the first four or in `other`
                      the card was cut and nothing records a send or a return.
   placed-unaccepted  the status says `unrecorded` and no packet directory exists for this card id - rule 23's
                      "placed and not accepted".
+  returned-verified | returned-unverified | returned-unmeasured
+                     status=returned split by the `landing_verified` cell: yes / no / empty. Their sum must equal the
+                     number of `returned` rows, and the run prints that check so a leak shows.
   other              a terminal row (returned / closed / landed / superseded / retired / not-a-card-directory /
                      withdrawn / invalid-packet / unresolved-historical) or a row this run could not classify.
 
@@ -41,6 +44,15 @@ SHA = re.compile(r'^[0-9a-f]{7,40}$')
 def cells(line):
     return line.rstrip('\n').split('\t')
 
+
+
+def need(header, name, ledger):
+    """The column's index, by name. A missing header stops the run instead of falling back to a position."""
+    if name in header:
+        return header.index(name)
+    print('DISPATCH_STATUS_NOT_RUN %s has no %r column; the run reads columns by name and will not guess a '
+          'position' % (ledger, name))
+    raise SystemExit(2)
 
 def get(r, i):
     return r[i] if i < len(r) else ''
@@ -85,22 +97,29 @@ def rnv_cards():
     return out
 
 
-def classify(r, pdirs, rdirs, rnv):
-    status = get(r, 5).strip()
-    if status.startswith('returned-not-verified') or (not status and get(r, 0).strip() in rnv):
+def classify(r, idx, pdirs, rdirs, rnv):
+    status = get(r, idx['status']).strip()
+    if status.startswith('returned-not-verified') or (not status and get(r, idx['card']).strip() in rnv):
         return 'returned-not-verified'
+    if status.split()[:1] == ['returned']:
+        lv = (get(r, idx['landing_verified']).strip().lower() if 'landing_verified' in idx else '')
+        if lv == 'yes':
+            return 'returned-verified'
+        if lv == 'no':
+            return 'returned-unverified'
+        return 'returned-unmeasured'
     # The bucket looks at the WORD, not at an empty cell. On 2026-12-25 the 608 blank cells became `unrecorded`,
     # and a check that only recognised emptiness went blind: cut-unrecorded 198 -> 0 and placed-unaccepted 410 -> 0
     # while not one row changed (main, 2026-12-25 08:25). An empty cell still reads as unrecorded, for old rows.
     if not status or status.startswith('unrecorded'):
-        card = get(r, 0).strip()
+        card = get(r, idx['card']).strip()
         if card in pdirs and card not in rdirs:
             return 'cut-unrecorded'
         return 'placed-unaccepted'
     if status.lower().startswith(TERMINAL):
         return 'other'
     path = packet(r)
-    pin = get(r, 3).strip()
+    pin = get(r, idx['packet_commit']).strip()
     if not path or not exists('HEAD', path):
         return 'unbound-path'
     if not SHA.match(pin) or not exists(pin, path):
@@ -117,23 +136,40 @@ def main():
     if not os.path.exists(a.dispatch):
         print('DISPATCH_STATUS_NOT_RUN no table at ' + a.dispatch)
         return 2
-    rows = [cells(l) for l in open(a.dispatch, encoding='utf-8')][1:]
+    lines = [cells(l) for l in open(a.dispatch, encoding='utf-8')]
+    header = lines[0] if lines else []
+    rows = lines[1:]
+    idx = {'card': need(header, 'card', a.dispatch),
+           'status': need(header, 'status', a.dispatch),
+           'packet_commit': need(header, 'packet_commit', a.dispatch)}
+    if 'landing_verified' in header:
+        idx['landing_verified'] = header.index('landing_verified')
     counts = {'bound': 0, 'unbound-pin': 0, 'unbound-path': 0, 'returned-not-verified': 0,
+              'returned-verified': 0, 'returned-unverified': 0, 'returned-unmeasured': 0,
               'cut-unrecorded': 0, 'placed-unaccepted': 0, 'other': 0}
     pdirs, rdirs, rnv = packet_dirs(), return_dirs(), rnv_cards()
     detail = {k: [] for k in counts}
     for r in rows:
-        c = classify(r, pdirs, rdirs, rnv)
+        c = classify(r, idx, pdirs, rdirs, rnv)
         counts[c] += 1
-        detail[c].append((get(r, 0), get(r, 3).strip()[:9], packet(r) or '-', get(r, 5).strip()[:60]))
+        detail[c].append((get(r, idx['card']), get(r, idx['packet_commit']).strip()[:9], packet(r) or '-',
+                          get(r, idx['status']).strip()[:60]))
     if a.rows:
         for d in detail.get(a.rows, []):
             print('\t'.join(d))
     print('DISPATCH_STATUS rows=%d bound=%d unbound-pin=%d unbound-path=%d returned-not-verified=%d '
+          'returned-verified=%d returned-unverified=%d returned-unmeasured=%d '
           'cut-unrecorded=%d placed-unaccepted=%d other=%d'
           % (len(rows), counts['bound'], counts['unbound-pin'], counts['unbound-path'],
-             counts['returned-not-verified'], counts['cut-unrecorded'], counts['placed-unaccepted'],
+             counts['returned-not-verified'], counts['returned-verified'], counts['returned-unverified'],
+             counts['returned-unmeasured'], counts['cut-unrecorded'], counts['placed-unaccepted'],
              counts['other']))
+    returned_rows = sum(1 for r in rows if get(r, idx['status']).strip().split()[:1] == ['returned'])
+    split = counts['returned-verified'] + counts['returned-unverified'] + counts['returned-unmeasured']
+    print('DISPATCH_RETURNED_SPLIT returned_rows=%d verified=%d unverified=%d unmeasured=%d %s'
+          % (returned_rows, counts['returned-verified'], counts['returned-unverified'],
+             counts['returned-unmeasured'],
+             'OK' if split == returned_rows else 'LEAK %+d' % (returned_rows - split)))
     if a.json:
         print(json.dumps({'rows': len(rows), **counts}))
     return 0
