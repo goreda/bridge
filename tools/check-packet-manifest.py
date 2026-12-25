@@ -21,6 +21,7 @@ A row carries its own state, and only one of the three states can be a fault:
 missing_unexplained on the tree line is a `present` row whose file is not there: the only shape that is a defect.
 """
 import hashlib
+import re
 import io
 import pathlib
 import subprocess
@@ -119,6 +120,8 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
     prefix_duplicate = 0
     bytes_elsewhere = 0
     unclassified = 0
+    readback_compared = 0
+    readback_mismatch = 0
     for row in rows[1:]:
         if len(row) < 4:
             print('BAD_ROW scope=%s dir=%s %r' % (scope, packet, row)); bad += 1; continue
@@ -163,6 +166,7 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
             # says which one this run computed.
             twin = packet / ('files/' + rel)
             if twin.is_file() and str(twin.stat().st_size) == size and hashlib.sha256(twin.read_bytes()).hexdigest() == digest:
+                derived = 'prefix-duplicate'
                 prefix_duplicate += 1
                 print('PREFIX_DUPLICATE scope=%s dir=%s %s the same bytes are at files/%s; this row is the unprefixed '
                       'copy' % (scope, packet, rel, rel))
@@ -172,13 +176,27 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
                 repo = repo_root_of(packet)
                 known = blobs_by_size(repo, {int(size)}) if repo else set()
                 if (int(size), digest) in known:
+                    derived = 'bytes-elsewhere'
                     bytes_elsewhere += 1
                     print('BYTES_ELSEWHERE scope=%s dir=%s %s these bytes are in the repository, but not at files/%s '
                           'in this packet' % (scope, packet, rel, rel))
                 else:
+                    derived = 'recorded-not-committed'
                     recorded_uncommitted += 1
                     print('RECORDED_NOT_COMMITTED scope=%s dir=%s %s these bytes are not an object in the repository'
                           % (scope, packet, rel))
+            # READBACK. The writer writes a state into the manifest column and this gate derives the same state from
+            # the tree. Until 2026-12-25 the two were never compared: the derived value was printed beside the row and
+            # the row was then counted under the label it already carried, so 192 rows could sit stale in the column
+            # with every check green, and `changed=0` after a write proved only that the tree had not moved. A row
+            # whose written state is not the state this run derives is now a mismatch, named and failed, because the
+            # column is the record and a record that disagrees with the tree is the defect, whichever is right.
+            readback_compared += 1
+            if state != derived:
+                print('READBACK_MISMATCH scope=%s dir=%s %s written=%s derived=%s (the manifest column says one state '
+                      'and this tree says another)' % (scope, packet, rel, state, derived))
+                readback_mismatch += 1
+                bad += 1
             # 2026-12-25 (main): a row the tree and the record cannot classify - no file, no deletion in history, and
             # the old manifest recorded bytes for it. Counted in its own bucket, named per packet by the tool that
             # wrote it, never failed here: a total that grows by something nobody can classify is the honest total.
@@ -247,17 +265,17 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
     if bad:
         print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad=%d rows=%d present=%d removed=%d never_carried=%d '
               'unclassified=%d tracked_ok=%d tracked_untracked=%d tracked_not_checked=%d recorded_uncommitted=%d '
-              'prefix_duplicate=%d bytes_elsewhere=%d'
+              'prefix_duplicate=%d bytes_elsewhere=%d readback_compared=%d readback_mismatch=%d'
               % (scope, packet, bad, len(rows) - 1, len(rows) - 1 - removed - never_carried - unclassified, removed,
                  never_carried, unclassified, tracked_ok, tracked_untracked, tracked_not_checked, recorded_uncommitted,
-                 prefix_duplicate, bytes_elsewhere))
+                 prefix_duplicate, bytes_elsewhere, readback_compared, readback_mismatch))
         return 1, len(rows) - 1
     print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d present=%d removed=%d never_carried=%d unclassified=%d '
           'tracked_ok=%d tracked_untracked=%d tracked_not_checked=%d recorded_uncommitted=%d prefix_duplicate=%d '
-          'bytes_elsewhere=%d'
+          'bytes_elsewhere=%d readback_compared=%d readback_mismatch=%d'
           % (scope, packet, len(rows) - 1, len(rows) - 1 - removed - never_carried - unclassified, removed,
              never_carried, unclassified, tracked_ok, tracked_untracked, tracked_not_checked, recorded_uncommitted,
-             prefix_duplicate, bytes_elsewhere))
+             prefix_duplicate, bytes_elsewhere, readback_compared, readback_mismatch))
     return 0, len(rows) - 1
 
 FLAGS = {"--all", "--root"}
@@ -302,6 +320,9 @@ if sweep:
     recorded_uncommitted_tree = 0
     prefix_duplicate_tree = 0
     bytes_elsewhere_tree = 0
+    readback_compared_tree = 0
+    readback_mismatch_tree = 0
+    raw_bytes_elsewhere = 0
     for packet in packets:
         # Only the failures are named here; a sweep that printed 423 pass lines would bury them.
         _buf = io.StringIO()
@@ -312,7 +333,16 @@ if sweep:
         finally:
             sys.stdout = _out
         rows_tree += _rows
-        for _line in _buf.getvalue().splitlines():
+        _text = _buf.getvalue()
+        # Cross-check, because a total a reader quotes must be the sum of the lines it printed. On 2026-12-25 the
+        # tree line read bytes_elsewhere=1 while the same run's per-packet lines summed to 11, and the number sat in
+        # a report as "treat 11 as the real one" - a claim with a reader and no date (main). So the aggregate is
+        # recomputed from the raw text with a regex, independently of the dict parse, and a disagreement is red and
+        # names the packet: a total that silently disagrees with its own lines is worse than no total, because it is
+        # the one a reader quotes.
+        for _m in re.finditer(r"\bbytes_elsewhere=(\d+)", _text):
+            raw_bytes_elsewhere += int(_m.group(1))
+        for _line in _text.splitlines():
             if _line.startswith(("PACKET_MANIFEST_OK", "PACKET_MANIFEST_FAIL")) and " present=" in _line:
                 _f = dict(f.split("=", 1) for f in _line.split() if "=" in f)
                 present_tree += int(_f.get("present", 0))
@@ -325,6 +355,8 @@ if sweep:
                 recorded_uncommitted_tree += int(_f.get("recorded_uncommitted", 0))
                 prefix_duplicate_tree += int(_f.get("prefix_duplicate", 0))
                 bytes_elsewhere_tree += int(_f.get("bytes_elsewhere", 0))
+                readback_compared_tree += int(_f.get("readback_compared", 0))
+                readback_mismatch_tree += int(_f.get("readback_mismatch", 0))
             elif _line.startswith("MISSING ") and "state=present" in _line:
                 missing_tree += 1
         if _rc:
@@ -335,6 +367,15 @@ if sweep:
           "missing_unexplained=%d recorded_uncommitted=%d prefix_duplicate=%d bytes_elsewhere=%d"
           % (present_tree, removed_tree, never_carried_tree, unclassified_tree, missing_tree, recorded_uncommitted_tree,
              prefix_duplicate_tree, bytes_elsewhere_tree))
+    # READBACK, at the tree. A zero here means the manifest column and this tree agree row for row, and it says how
+    # many rows it compared so a reader can tell a clean readback from a readback that examined nothing.
+    if raw_bytes_elsewhere != bytes_elsewhere_tree:
+        rc |= 1
+        print("MANIFEST_AGGREGATE_MISMATCH bytes_elsewhere: the packet lines say %d and this line aggregated %d - a "
+              "total that disagrees with the lines it printed is not a total" % (raw_bytes_elsewhere, bytes_elsewhere_tree))
+    print("PACKET_MANIFEST_READBACK scope=tree compared=%d mismatches=%d" % (readback_compared_tree, readback_mismatch_tree))
+    if readback_mismatch_tree:
+        rc |= 1
     # 2026-12-25 (main): a rule that reports nothing when it passes is a rule nobody can tell is running.
     print("PRESENT_TRACKED scope=tree ok=%d untracked=%d" % (tracked_ok_tree, tracked_untracked_tree))
     if nested:
