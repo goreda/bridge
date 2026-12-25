@@ -1,0 +1,14 @@
+source	shipped_file	lines	bytes	sha256	what
+goreda/bridge@1c6ba8f3de9953f9c34f00f95b74763d590505b8 the desk tree whose ledger the gate reads	-	-	-	-	the base: a public repository and a public commit, and the ledger the gate resolves pins in
+desk, the card in one screen	README.md	7	515	2041564a3cdda150eec559a337224487d16cd58a077919ed5e112d5fb0f9775b	-
+desk, the card	SPEC.md	85	5589	6d635b1ab3bcd8e72b861058044714df0a54fd281e944648e13a7435ef5d20d5	-
+desk, the secret scan over every file this packet carries	files/SECRET-SCAN.txt	3	313	bcfc27218d5c8c8bbaa241e70f60e46b97629876d6c43ebd173669a8efa416ba	-
+desk, the arm map: which check each arm is meant to break	files/arms.tsv	4	146	c57d88139131088a00244f349dbfeb33ec26ea7b6b2425365252649306bd8e6a	-
+desk, the witness: the resolution rule, the live scan and the gate measurement	files/check.py	124	5746	8626e2e71e43192ec278be9cc2b99becc40daf64473144e85e48cc4f11228a74	-
+desk fixture, a clearance ref that resolves	files/fixtures/blobpin/clearance.tsv	2	191	94c854b0a0d1ee045e7ca73392b54db4d6d8e4dd6e53d5c48496bf9ad65afc95	-
+desk fixture, a pin that resolves to a blob rather than a commit	files/fixtures/blobpin/dispatch.tsv	2	173	27ddbd96cd7be4cba214380c5f07a98acde3aea014e6411f1073fa8b21cde2a1	-
+desk fixture, a ledger whose pins all resolve	files/fixtures/clean/clearance.tsv	2	191	6ed07379fede096876f7a8cfd542d27c65b43e6923ccde731a91282eb73f4b1a	-
+desk fixture, a ledger whose pins all resolve	files/fixtures/clean/dispatch.tsv	2	173	3b122c50b9fec7cbe03ab6e5244f2b709d4d52bdd8e08944c697617c5c40886f	-
+desk fixture, a clearance ref that resolves	files/fixtures/dangling/clearance.tsv	2	190	6c3f110d385ed0a5d7ece5d1888f956e8b2535b37e716d41885c2742ea8d1dd9	-
+desk fixture, the live defect of 2026-12-25: one pin the repository does not have	files/fixtures/dangling/dispatch.tsv	3	297	35d3e5244d73d8d6ecf8a736367060d2cab0305d900d3de3057ddd1f1fb2108f	-
+desk, the runner	run.sh	6	291	ab9ca0bc6dddfdba431e72a3fcce00e45d9117f63dba449c87f4608da69df55c	-
