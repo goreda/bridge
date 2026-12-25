@@ -12,7 +12,7 @@ check.
 
 Public, because it is machinery and names nothing private: `run.sh`, `files/check.py`, `files/mutate.py`, the fixtures,
 `files/arms.tsv`, `files/claim-fields.txt`, `files/dependencies.txt`, `files/receipt.txt`, `files/SECRET-SCAN.txt`,
-`MANIFEST.tsv`. The card name comes from the packet directory, so `run.sh` names its own card without a description file.
+`LANDING.txt`, `MANIFEST.tsv`. The card name comes from the packet directory, so `run.sh` names its own card without a description file.
 
 Private, because it describes a private repository: the SPEC, the README, the pins, the base fingerprint, and the capture's
 site field. Those travel through the private channel with the card.
@@ -50,3 +50,27 @@ gate's status sees one word for one state. A gate that invents a fifth code has 
 on, and the reader will read the new code as the nearest old one. A card whose source travels privately returns 3 with
 `PRIVATE_PAYLOAD_REQUIRED` and the file it needs, because the payload is a required input that is absent from the public
 bridge: the card could not judge, and it says which input it is missing rather than passing on files it cannot read.
+
+## The landing assertion (2026-12-25)
+
+**A return carries what the lab measured, not an assertion the landing step can be held to.** That is why the census of
+"cards in the product but not recorded as landed" could not be answered: for 50 of 115 rows the packet never says what
+would count as landed, and 23 name no machine-readable target at all. The harness built to read them got a quarter of
+the known rows wrong for that reason alone. None of that is the labs' fault - nothing we sent them asked the question.
+
+So the packet answers it when it is cut, in `LANDING.txt`, one line:
+
+    assert symbol <name>     a product symbol the landing must make exist in the tree
+    assert test <command>    a test the landing must make pass
+    assert file <path>       a file the landing must create or change
+    none - <reason>          the card genuinely cannot name one; the reason is required
+
+`none` with no reason is refused, because an absence has to be a decision and not an omission. `tools/check-packet-landing.py`
+refuses a packet cut from this date without one, and counts the packets that predate the rule by name in
+`tools/landing-baseline.txt` rather than passing over them in silence. With the field present, the landing cell is a
+join and the census stops being a measurement.
+
+**The baseline is a debt, not an amnesty.** A baselined packet is a packet whose landing nobody can check yet. It leaves
+the file by gaining an assertion or a reasoned `none` - not by the file being pruned for tidiness, and not by a new
+packet being added to it. The file carries its own count and the gate fails when the list grows past it, because a
+baseline that can grow is a gate that has taken the defect inside itself: the number `baselined=` may only fall.

@@ -47,6 +47,24 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 # paths are read as references. The first version read every name and refused 694 of 1014 packets, which is a
 # refusal rule that accuses the tree rather than the packet.
 REF = re.compile(r"(files/[A-Za-z0-9_./-]+)")
+# A reference is a path, and prose is not a path (2026-12-25). `files/the` came from a sentence and
+# `files/fixture/arm1..arm3` from range notation; both were read as payload the packet never carried. A match is kept
+# only when it looks like a path: no range notation, no bare English word as the last segment, and a filename with an
+# extension or a directory below files/.
+STOPWORD = {"the", "a", "an", "its", "this", "that", "and", "or", "is", "are", "was", "were", "not", "to", "of", "in",
+            "on", "for", "with", "by", "as", "at", "it", "they", "we", "you", "he", "she", "his", "her", "their"}
+
+
+def looks_like_a_path(rel):
+    if ".." in rel:
+        return False
+    parts = rel.split("/")
+    last = parts[-1]
+    if last.lower() in STOPWORD:
+        return False
+    if len(parts) < 3 and "." not in last:
+        return False
+    return True
 
 
 def old_rows(manifest):
@@ -109,8 +127,30 @@ def corrections():
     return out
 
 
-def referenced(text):
-    return sorted({m.group(1) for m in REF.finditer(text)})
+def referenced(text, packet=None, known=None):
+    """The `files/` paths a card names, with prose and range notation kept out.
+
+    A match survives if it looks like a path, or if the packet holds it, or if history shows it was deleted: a genuine
+    reference that happens to look like prose (a directory named `files/harness`, a fixture called `files/in-a`) is not
+    dropped for its shape (2026-12-25).
+    """
+    out = set()
+    for m in REF.finditer(text):
+        rel = m.group(1)
+        if looks_like_a_path(rel):
+            out.add(rel)
+            continue
+        if packet is not None and (packet / rel).exists():
+            out.add(rel)
+            continue
+        if packet is not None and removal_of(ROOT, (packet / rel).relative_to(ROOT))[0]:
+            out.add(rel)
+            continue
+        # A directory the packet once carried: git logs the files it held, not the directory, so the row set is the
+        # evidence that this was a real path (a product tree in in2-5-r4, removed by the privacy purge).
+        if known and any(r.startswith(rel + "/") or r == rel for r in known):
+            out.add(rel)
+    return sorted(out)
 
 
 _DELETIONS = {}
@@ -295,7 +335,7 @@ def main(argv):
             else:
                 never_carried.append(rel)
         fixed = corrections()
-        for rel in referenced(text):
+        for rel in referenced(text, packet, known):
             if (packet / rel).exists():
                 continue
             if (str(packet.relative_to(ROOT)), rel) in fixed:
