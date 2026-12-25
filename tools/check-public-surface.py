@@ -43,7 +43,11 @@ DESK_TOOLS = {'run.sh', 'check.sh', 'check.py', 'check.mjs', 'mutate.py', 'verif
 PRIVATE_DECL = ('private payload', 'private assignment', 'private send', 'held privately',
                 'coordinates travel', 'private unreproducible', 'travel in the private')
 ROW_PRIVATE = ('private send carried', 'private send pending')
-TERMINAL = ('returned', 'closed', 'landed', 'superseded', 'retired', 'not-a-card-directory', 'withdrawn')
+TERMINAL = ('returned', 'closed', 'landed', 'superseded', 'retired', 'not-a-card-directory', 'withdrawn',
+            # `not-a-card` is the vocabulary's word for a directory that is not a card packet; the legacy
+            # `not-a-card-directory` was the only spelling this list knew, so a row that had declared itself a
+            # non-card was still measured as one. Measured fix, not a relaxation: the row already said it.
+            'not-a-card')
 
 
 def cells(line):
