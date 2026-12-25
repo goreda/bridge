@@ -184,9 +184,20 @@ jobs:
           set -uo pipefail
           flags=()
           [ "${{ inputs.per_file }}" = "true" ] && flags+=(--per-file)
+          rc=0
           bash rig/swift-check/run.sh --root "${{ steps.fetch.outputs.tree }}/archive/gor" \
-            --manifest "$RUNNER_TEMP/manifest.txt" --mode typecheck --gaps --jobs 4 "${flags[@]}"
-          echo "TYPECHECK_RC=$?"
+            --manifest "$RUNNER_TEMP/manifest.txt" --mode typecheck --gaps --jobs 4 "${flags[@]}" || rc=$?
+          echo "TYPECHECK_RC=$rc"
+          # The rc is reported as its own sentence, never swallowed and never the job's exit: a Linux
+          # approximation of a Mac typecheck must not stop a build on a platform the owner does not ship.
+          # Measured before this change: the step printed TYPECHECK_RC and then exited 0 by falling off the
+          # end, so a reader could not tell "typecheck passed" from "typecheck was never looked at".
+          if [ "$rc" -ne 0 ]; then
+            echo "RIG_TYPECHECK rc=$rc reported, not blocking: the typecheck is a Linux approximation, the Mac build is the gate"
+          else
+            echo "RIG_TYPECHECK rc=0 typecheck reported"
+          fi
+          exit 0
 
       - name: Assembly evidence (on request; the weekly schedule is retired)
         if: steps.fetch.outputs.fetched == 'true' && (github.event_name == 'schedule' || inputs.asm == true || inputs.asm == 'true')
