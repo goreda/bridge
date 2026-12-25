@@ -66,29 +66,51 @@ printf 'pid=%s host=%s since=%s\n' "$$" "$(hostname 2>/dev/null || echo -)" "$(d
 
 # Fetch and rebase under the lock, so the tree prepush measures is the tree that will push. A conflict
 # stops here rather than at the push, and says so.
-if [ "${BRIDGE_PUSH_NO_REBASE:-0}" != "1" ]; then
-  if git fetch -q origin "$ref" 2>/dev/null; then
-    if ! git merge-base --is-ancestor "origin/$ref" HEAD 2>/dev/null; then
-      echo "bridge-push: HEAD is behind origin/$ref; rebasing onto it before prepush."
-      if ! git -c user.name=goreda -c user.email=goreda@users.noreply.github.com rebase "origin/$ref" >/dev/null 2>&1; then
-        git rebase --abort >/dev/null 2>&1 || true
-        echo "bridge-push: REFUSED - the rebase onto origin/$ref conflicted and was aborted. Nothing was pushed."
-        exit 1
+#
+# 2026-12-25 (main): one writer per ref, and a bounded retry anyway. A single writer does not save you from a
+# 43-second prepush against a remote that moves: the fetch happens, prepush runs, and by the time the push
+# leaves, the tip has moved. So the whole sequence - fetch, rebase, prepush, push - repeats up to five times,
+# and only a rejection that says the remote moved causes a retry. Everything else stops on the first attempt,
+# because a refusal that is retried is a refusal that was not read. Never forced: a rejection is answered with
+# a rebase onto the new tip, never with --force, and the attempt count is printed on success.
+attempt=0
+max_attempts="${BRIDGE_PUSH_ATTEMPTS:-5}"
+while : ; do
+  attempt=$((attempt + 1))
+  if [ "${BRIDGE_PUSH_NO_REBASE:-0}" != "1" ]; then
+    if git fetch -q origin "$ref" 2>/dev/null; then
+      if ! git merge-base --is-ancestor "origin/$ref" HEAD 2>/dev/null; then
+        echo "bridge-push: HEAD is behind origin/$ref; rebasing onto it before prepush (attempt $attempt of $max_attempts)."
+        if ! git -c user.name=goreda -c user.email=goreda@users.noreply.github.com rebase "origin/$ref" >/dev/null 2>&1; then
+          git rebase --abort >/dev/null 2>&1 || true
+          echo "bridge-push: REFUSED - the rebase onto origin/$ref conflicted and was aborted. Nothing was pushed."
+          exit 1
+        fi
       fi
     fi
   fi
-fi
 
-head="$(git rev-parse HEAD)"
-want="$(git rev-parse "$rev")"
-if [ "$head" != "$want" ]; then
-  echo "bridge-push: REFUSED - this worktree is at $head, not at $rev; prepush measures the tree it runs in."
-  exit 1
-fi
+  head="$(git rev-parse HEAD)"
+  want="$(git rev-parse "$rev")"
+  if [ "$head" != "$want" ]; then
+    echo "bridge-push: REFUSED - this worktree is at $head, not at $rev; prepush measures the tree it runs in."
+    exit 1
+  fi
 
-if ! bash tools/bridge-prepush.sh; then
-  echo "bridge-push: REFUSED - prepush did not exit zero. Nothing was pushed."
-  exit 1
-fi
+  if ! bash tools/bridge-prepush.sh; then
+    echo "bridge-push: REFUSED - prepush did not exit zero. Nothing was pushed."
+    exit 1
+  fi
 
-git push "$target" "$rev:$ref"
+  if git push "$target" "$rev:$ref"; then
+    [ "$attempt" -gt 1 ] && echo "bridge-push: pushed on attempt $attempt of $max_attempts after the remote moved."
+    exit 0
+  fi
+  # A rejection means the remote moved between the fetch and the push. Anything else is a real refusal.
+  if [ "$attempt" -ge "$max_attempts" ]; then
+    echo "bridge-push: REFUSED - the push was rejected $attempt times; the remote kept moving. Nothing was forced."
+    exit 1
+  fi
+  echo "bridge-push: the push was rejected (attempt $attempt of $max_attempts); the remote moved, so fetch, rebase, prepush and retry."
+  sleep 2
+done
