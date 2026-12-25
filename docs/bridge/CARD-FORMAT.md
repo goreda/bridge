@@ -33,3 +33,20 @@ exists in the desk's private directory and names the same card; a bundle that de
 `Landing target: private assignment <file>`. The check resolves it by existence and identity - the file is in the desk's
 private directory and it names the same card - so the row passes because the target is real, not because the check was told
 to look away.
+
+## Exit codes a gate may return
+
+A gate's status is a word, and the word is fixed (main, 2026-12-25 10:20):
+
+| code | meaning |
+| --- | --- |
+| 0 | judged clean |
+| 1 | judged red |
+| 2 | could not judge - the run could not read its input |
+| 3 | NOT_RUN - a required input is absent, and the run names it |
+
+3 is not "unknown" and it is not a quiet pass. It is the same `NOT_RUN` the rig's own mark carries, so a reader of a
+gate's status sees one word for one state. A gate that invents a fifth code has changed the vocabulary the reader relies
+on, and the reader will read the new code as the nearest old one. A card whose source travels privately returns 3 with
+`PRIVATE_PAYLOAD_REQUIRED` and the file it needs, because the payload is a required input that is absent from the public
+bridge: the card could not judge, and it says which input it is missing rather than passing on files it cannot read.
