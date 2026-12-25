@@ -36,6 +36,7 @@ card may call itself clean only when this section reports zero for it (main, 202
 """
 import argparse
 import hashlib
+import os
 import re
 import subprocess
 import sys
@@ -81,6 +82,12 @@ OBJECT_BASELINE = Path('docs/bridge/OBJECT-ID-BASELINE.tsv')
 # product path written into this file would be refused by check-bridge-no-source as a product path in a record, and
 # adding an allow line to make that gate pass is the one thing this desk does not do.
 COORD_BASELINE = Path('docs/bridge/COORDINATE-BASELINE.tsv')
+# A baseline that prints its own values is a publication (main, 2026-12-25 09:12). The values live in the private
+# repository and this tree keeps the count and the sentence pointing there. Without the input the gate reports
+# NOT_RUN with the reason: a run that could not read its input does not pass.
+GATE_INPUT_ENV = 'BRIDGE_GATE_INPUT'
+OBJECT_IDS_FILE = 'object-ids.tsv'
+COORD_DIGESTS_FILE = 'coordinate-digests.tsv'
 COUNTING = ('product_sha', 'code_case', 'file_line', 'product_file', 'sources_path', 'symbol_line')
 # Root desk records are discovered by name, not enumerated: the desk's own ledgers at the root, whatever their
 # date or suffix. A record added tomorrow is in the surface without an edit to this file.
@@ -248,9 +255,44 @@ def object_ids(files):
     return here, gone
 
 
-def read_object_baseline():
-    path = ROOT / OBJECT_BASELINE
+def gate_input(name):
+    d = os.environ.get(GATE_INPUT_ENV)
+    if not d:
+        return None, 'NOT_RUN: %s is not set, so the private gate input was not read' % GATE_INPUT_ENV
+    path = Path(d) / name
     if not path.is_file():
+        return None, 'NOT_RUN: %s is not a file, so the private gate input was not read' % path
+    return path, ''
+
+
+def repo_relative(path):
+    """The file's path from its repository root, because `git show REV:path` reads from the root, not the directory."""
+    p = subprocess.run(['git', '-C', str(Path(path).parent), 'rev-parse', '--show-toplevel'],
+                       capture_output=True, text=True)
+    if p.returncode != 0:
+        return None
+    root = Path(p.stdout.strip())
+    try:
+        return str(Path(path).resolve().relative_to(root))
+    except ValueError:
+        return None
+
+
+def gate_input_history(path, rev='HEAD'):
+    """The same file at a revision of the private repository, or None when that history cannot be read."""
+    rel = repo_relative(path)
+    if rel is None:
+        return None
+    p = subprocess.run(['git', '-C', str(Path(path).parent), 'show', '%s:%s' % (rev, rel)],
+                       capture_output=True, text=True)
+    if p.returncode != 0:
+        return None
+    return [l.strip() for l in p.stdout.split('\n') if l.strip() and not l.startswith('#')]
+
+
+def read_object_baseline():
+    path, why = gate_input(OBJECT_IDS_FILE)
+    if path is None:
         return None
     ids = []
     for line in path.read_text(encoding='utf-8').split('\n'):
@@ -372,13 +414,15 @@ def baseline_at(rev):
 
 
 def write_object_baseline(ids):
+    """Write the count here and the ids to the private input. A baseline is not a place to publish what it withholds."""
     path = ROOT / OBJECT_BASELINE
-    body = ['# Object ids the docs surface names and this repository cannot show (measured, not assumed).',
-            '# One id per line. This baseline may only go DOWN: a new id is refused, and a cleanup lowers it.',
-            '# The gor tree the desk measures is fetched from the instinct remote: gor and instinct are one',
-            '# remote here, so an id found in either is one resolution, not two.',
+    body = ['# %d object ids the repository cannot show are held in the private gate input; the gate reads them from'
+            % len(set(ids)),
+            '# there (%s). No id, no prefix and no partial value is written here.' % GATE_INPUT_ENV,
+            '# This baseline is a measured backlog to migrate, not an allowance to keep, and it may only go down.',
+            '# The gor tree the desk measures is fetched from the instinct remote: gor and instinct are one remote',
+            '# here, so an id found in either is one resolution, not two.',
             '# Regenerate with: python3 tools/check-public-coordinates.py --write-baseline']
-    body += sorted(set(ids))
     path.write_text('\n'.join(body) + '\n')
     return len(set(ids))
 
@@ -389,6 +433,10 @@ def docs_surface_classes(write_baseline=False):
     here, gone = object_ids(files)
     gone_ids = sorted({t for _, _, t in gone})
     baseline = read_object_baseline()
+    if baseline is None and not write_baseline:
+        path, why = gate_input(OBJECT_IDS_FILE)
+        print('PUBLIC_COORDINATES_%s' % why)
+        return 2
     if write_baseline:
         n = write_object_baseline(gone_ids)
         print('PUBLIC_COORDINATES_OBJECT_BASELINE written=%d path=%s' % (n, OBJECT_BASELINE))
@@ -403,8 +451,13 @@ def docs_surface_classes(write_baseline=False):
     # The hole this closes: writing a new id into the baseline in the same commit that publishes it. The baseline may
     # only shrink, so it is compared with ITS OWN HISTORY - the version at HEAD (a change being prepared) and the
     # version HEAD inherited (a change already landed). A line that appears in either comparison is named.
-    head_ids = baseline_at('HEAD')
-    prev_ids = baseline_at('HEAD~1')
+    path, _why = gate_input(OBJECT_IDS_FILE)
+    head_ids = gate_input_history(path, 'HEAD') if path else None
+    prev_ids = gate_input_history(path, 'HEAD~1') if path else None
+    if head_ids is None:
+        print('PUBLIC_COORDINATES_NOT_RUN the private gate input has no readable history at %s, so a line added to it '
+              'could not be told from a line already there' % path)
+        return 2
     added = []
     if head_ids is not None:
         added += [(t, 'this change') for t in baseline if t not in set(head_ids)]
@@ -469,6 +522,9 @@ def main():
     packets_rc = packets()
     # The counting classes above stay green on purpose: they measure a legacy surface whose size is the point. The
     # two classes below are the ones that may not be present at all, and they are the only reason this exits 1.
+    # 2 is "could not read its input" and it outranks a finding: a run that did not measure must not read as a pass.
+    if 2 in (surface_rc, coord_rc, packets_rc):
+        return 2
     return 1 if (surface_rc or packets_rc or coord_rc) else 0
 
 
