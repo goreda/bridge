@@ -50,7 +50,18 @@ Each line is one run, its exit code read without a pipe.
 ## The gate needs its private input, and that is the design
 
 `check-public-coordinates.py` reads its two baselines - the object ids and the coordinate digests - from the private
-gate input through `BRIDGE_GATE_INPUT`. A host without it cannot push: the gate reports NOT_RUN and exits 2, which
-outranks a finding so it can never read as a green. That is the design and not a break - a baseline that publishes
-the values it withholds is a publication, and a gate that passes without reading its input is a gate that measured
-nothing. Set both `BRIDGE_PRIVACY_VALUES` and `BRIDGE_GATE_INPUT` before a pre-push run.
+gate input through `BRIDGE_GATE_INPUT`. Without it the gate reports NOT_RUN and exits 2, which outranks a finding so
+it can never read as a green. That is the design and not a break - a baseline that publishes the values it withholds
+is a publication, and a gate that passes without reading its input is a gate that measured nothing.
+
+**Where it runs, corrected 2026-12-25 (main).** This section used to say that a host without the gate input cannot
+push, and told the reader to set `BRIDGE_GATE_INPUT` before a pre-push run. That was wrong about the path: the only
+caller is `docs/bridge/precut.sh` line 340, on the cut path. `tools/bridge-prepush.sh` does not call it - grep count
+zero - so `BRIDGE_GATE_INPUT` is not needed for a push and a push is never measured for product coordinates.
+
+The hole, by name: **the push path is not measured for product coordinates.** A change that carries a product sha,
+a product file, a `file:line` or a `Symbol :NN` can reach `main` through a push that the cut-time gate never saw.
+This document says so rather than describing a guard that is not in the path it names, because a document that
+says a gate guards a path it never sees is how a red gets missed later. Closing it means putting the gate input in
+the push box first and then wiring the gate into `tools/bridge-prepush.sh`; doing both at once would add a gate that
+turns every push red.

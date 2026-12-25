@@ -375,8 +375,18 @@ def mode_dup(root, verbose=True):
     if pkg is None:
         # without dump-package, fall back to Sources/<dir> layout (one line said)
         print('dump-package unavailable (%s); falling back to Sources/ layout' % (err or '?'))
+        sources = os.path.join(root, 'Sources')
+        if not os.path.isdir(sources):
+            # 2026-12-25 (main): `--all` on a tree that is not a product tree died here with
+            # FileNotFoundError: '/path/Sources'. A traceback is not a verdict, and its exit code is an accident
+            # of Python rather than a decision. The gate says which input is missing, in the shape the rest of
+            # the tree uses, and exits non-zero.
+            print('DECLS_NOT_RUN root %s has no Sources/ and dump-package is unavailable (%s), so there is no '
+                  'declaration surface to read; run it with --root at a product tree'
+                  % (root, err or '?'))
+            raise SystemExit(2)
         tmap = {d: {'path': os.path.join('Sources', d), 'deps': []}
-                for d in sorted(os.listdir(os.path.join(root, 'Sources')))}
+                for d in sorted(os.listdir(sources))}
     else:
         tmap = target_map(pkg)
     all_decls = {}  # name -> list of (target, kind, sig, file, line, guardref)

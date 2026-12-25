@@ -102,6 +102,13 @@ def main(argv):
     args = [a for a in argv[1:] if not a.startswith('--')]
     verbose = '--verbose' in argv
     if len(args) < 2:
+        # 2026-12-25 (main): this printed the docstring and nothing else, so a run that could not start looked
+        # like a page of prose rather than a refusal. The verdict comes first, in the shape
+        # PUBLIC_COORDINATES_NOT_RUN and VERDICT_TARGETS_NO_INPUT already use: it names what is missing, and the
+        # exit code is non-zero.
+        missing = ' and '.join(m for m, have in (('<source files>', len(args) >= 1), ('<test file>', len(args) >= 2))
+                               if not have)
+        print('RECIPE_CONFORMANCE_NOT_RUN missing %s, so this gate did not run' % missing)
         print(__doc__)
         return 2
     src_paths, test_path = expand(args[0]), args[1]

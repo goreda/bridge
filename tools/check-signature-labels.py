@@ -149,6 +149,12 @@ def main():
               % (__file__.rsplit("/", 1)[-1], ", ".join(_bad)))
         sys.exit(2)
     if len(sys.argv) < 4:
+        # 2026-12-25 (main): the docstring printed and no verdict token did, so a run that could not start read as
+        # documentation. The token names the missing input and the exit code is non-zero.
+        missing = ' and '.join(m for m, have in (('<implementation files>', len(sys.argv) >= 2),
+                                                ('<test file>', len(sys.argv) >= 3),
+                                                ('<symbol>', len(sys.argv) >= 4)) if not have)
+        print('SIGNATURE_LABELS_NOT_RUN missing %s, so this gate did not run' % missing)
         print(__doc__)
         return 2
     impl_paths = []

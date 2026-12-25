@@ -21,6 +21,12 @@ import pathlib
 import sys
 
 
+def unmeasured_no_base(patches):
+    print('PATCH_OVERLAP_UNMEASURED %s no --base file named, so the overlap ratio cannot be measured'
+          % (' '.join(patches) if patches else 'nothing measured'))
+    return 2
+
+
 def read_patch(path):
     plus = minus = ctx = 0
     added, deleted = [], []
@@ -40,10 +46,16 @@ def read_patch(path):
 
 def main(argv):
     ap = argparse.ArgumentParser()
-    ap.add_argument('--base', required=True, help='the base file the patch is against')
+    # 2026-12-25 (main): `required=True` meant a run without --base never reached the UNMEASURED verdict this
+    # tool documents - argparse printed usage and exited first, so the promise in the docstring was false. The
+    # argument is optional to the parser and required by the measurement: without a base file the ratio cannot be
+    # measured, and the tool says so with PATCH_OVERLAP_UNMEASURED and exit 2.
+    ap.add_argument('--base', default=None, help='the base file the patch is against (required: without it nothing is measured)')
     ap.add_argument('--threshold', type=float, default=30.0)
     ap.add_argument('patches', nargs='+')
     a = ap.parse_args(argv)
+    if a.base is None:
+        return unmeasured_no_base(a.patches)
     base = pathlib.Path(a.base)
     if not base.is_file():
         # The base lives in a private tree and PATCH_BASE_DIR is a path to it: name the file, never the path.
