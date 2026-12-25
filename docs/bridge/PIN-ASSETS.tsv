@@ -2,10 +2,11 @@
 # The bundle asset is the only place these 6 commits are reachable: GitHub refuses them from a token
 # without `workflow` scope, so they cannot be pushed into refs/pins. A row here is what tells the gate
 # that a pin outside refs/pins is still permanent (main, 2026-12-25 07:08).
-# sha	asset	asset_url	manifest_index	cards
-0712b4c85039abb35905d6bb7eace1092e8edff9	pins-6-offworkflow.bundle	https://github.com/goreda/bridge-pins/releases/download/pins-bundle-v1/pins-6-offworkflow.bundle	1	report-the-malformed-guard-test-borrowed-verdict
-0bcc2fac72df9f1f93eac6cd0bf91d211faf1768	pins-6-offworkflow.bundle	https://github.com/goreda/bridge-pins/releases/download/pins-bundle-v1/pins-6-offworkflow.bundle	2	implement-overlay-trace-real-rows-from-the-owner-diag
-31621ca0f55b8e72ba7253b3dafd4687ef30d892	pins-6-offworkflow.bundle	https://github.com/goreda/bridge-pins/releases/download/pins-bundle-v1/pins-6-offworkflow.bundle	3	report-the-chapter-publish-test-blind-to-publish
-42bba844070918f90b50fbef0823ad35c24a7d06	pins-6-offworkflow.bundle	https://github.com/goreda/bridge-pins/releases/download/pins-bundle-v1/pins-6-offworkflow.bundle	4	report-the-witness-scope-test-blind-to-scope
-623fc1ad540c861721013e4f14f39297bac1ea06	pins-6-offworkflow.bundle	https://github.com/goreda/bridge-pins/releases/download/pins-bundle-v1/pins-6-offworkflow.bundle	5	report-the-one-tree-test-subset-only
-9fd6f92855a04d73fc55b8cfa1339df29bceb2a2	pins-6-offworkflow.bundle	https://github.com/goreda/bridge-pins/releases/download/pins-bundle-v1/pins-6-offworkflow.bundle	6	report-the-publish-site-test-counts-one
+# where_it_is_held: private-bridge-pins-release = the pins bundle release in the private bridge-pins repository.
+# sha	asset	where_it_is_held	manifest_index	cards
+0712b4c85039abb35905d6bb7eace1092e8edff9	pins-6-offworkflow.bundle	private-bridge-pins-release	1	report-the-malformed-guard-test-borrowed-verdict
+0bcc2fac72df9f1f93eac6cd0bf91d211faf1768	pins-6-offworkflow.bundle	private-bridge-pins-release	2	implement-overlay-trace-real-rows-from-the-owner-diag
+31621ca0f55b8e72ba7253b3dafd4687ef30d892	pins-6-offworkflow.bundle	private-bridge-pins-release	3	report-the-chapter-publish-test-blind-to-publish
+42bba844070918f90b50fbef0823ad35c24a7d06	pins-6-offworkflow.bundle	private-bridge-pins-release	4	report-the-witness-scope-test-blind-to-scope
+623fc1ad540c861721013e4f14f39297bac1ea06	pins-6-offworkflow.bundle	private-bridge-pins-release	5	report-the-one-tree-test-subset-only
+9fd6f92855a04d73fc55b8cfa1339df29bceb2a2	pins-6-offworkflow.bundle	private-bridge-pins-release	6	report-the-publish-site-test-counts-one
