@@ -3,3 +3,16 @@
 # source and cannot be rewritten to avoid the shape - a fixture, or the gate's own source.
 tools/check-bridge-no-source.py	fixture: this gate's own source, which names the extensions and patterns it refuses
 tools/test-check-bridge-no-source.py	fixture: the test that proves this gate refuses a whole source file, a product diff and a long code block
+rig/swift-check/stubs/AudioUnit/AudioUnit.swift	fixture: a hand-written stub module the rig typechecks against, not product source (2537 item 1 bucket b)
+rig/swift-check/stubs/CoreAudio/CoreAudio.swift	fixture: a hand-written stub module the rig typechecks against, not product source (2537 item 1 bucket b)
+rig/swift-check/stubs/CoreVideo/CoreVideo.swift	fixture: a hand-written stub module the rig typechecks against, not product source (2537 item 1 bucket b)
+tools/tests/decls/clean/Sources/FixA/a.swift	fixture: the decl checker's own test input, a synthetic module written to fail a rule, not product source
+tools/tests/decls/dup-dependency/Sources/FixA/a.swift	fixture: the decl checker's own test input, a synthetic module written to fail a rule, not product source
+tools/tests/decls/dup-dependency/Sources/FixB/b.swift	fixture: the decl checker's own test input, a synthetic module written to fail a rule, not product source
+tools/tests/decls/dup-func/Sources/FixA/a.swift	fixture: the decl checker's own test input, a synthetic module written to fail a rule, not product source
+tools/tests/decls/dup-func/Sources/FixA/b.swift	fixture: the decl checker's own test input, a synthetic module written to fail a rule, not product source
+tools/tests/decls/dup-struct/Sources/FixA/a.swift	fixture: the decl checker's own test input, a synthetic module written to fail a rule, not product source
+tools/tests/decls/dup-struct/Sources/FixA/b.swift	fixture: the decl checker's own test input, a synthetic module written to fail a rule, not product source
+tools/tests/decls/dup-target/Sources/FixA/a.swift	fixture: the decl checker's own test input, a synthetic module written to fail a rule, not product source
+tools/tests/decls/guarded/Sources/FixA/a.swift	fixture: the decl checker's own test input, a synthetic module written to fail a rule, not product source
+tools/tests/decls/mac-missing/Sources/GorAVMetalPresenter/m.swift	fixture: the decl checker's own test input, a synthetic module written to fail a rule, not product source
