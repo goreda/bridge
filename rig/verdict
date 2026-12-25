@@ -354,8 +354,8 @@ def stage_portable(tree, swift_home="", jobs=1, sha=""):
         detail += " unaccounted=%s" % ",".join(missing)
     unmeasured = write_unmeasured_sources(tree, sha)
     if unmeasured[1]:
-        detail += " unmeasured-sources=%d (dir-absent=%d dir-partial=%d) %s" % (
-            unmeasured[1], unmeasured[2], unmeasured[3], unmeasured[0])
+        detail += " unmeasured-sources=%d (resolved-by-path=%d resolved-by-mark=%d no-counterpart=%d) %s" % (
+            unmeasured[1], unmeasured[2], unmeasured[3], unmeasured[4], unmeasured[0])
     receipt = write_suite_receipt(tree, out, verdicts, expected, sha, elapsed, sources)
     detail += " receipt=%s rows=%d" % (receipt[0], receipt[1])
     if failed or missing:
@@ -473,26 +473,64 @@ def write_unmeasured_sources(tree, sha=""):
     for f in sorted((root / "Tests" / "portable").glob("*/run.sh")):
         for m in re.finditer(r"(?:\./)?(Sources/gor/[A-Za-z0-9_/]+\.swift)", f.read_text(errors="replace")):
             wanted.setdefault(m.group(1), set()).add(f.parent.name)
-    rows, dir_absent, dir_partial = [], 0, 0
+    # A rename is product knowledge, so it lives in the tree, not in this rig: architecture/rig-suite-paths.tsv
+    # (suite-path <TAB> real-path, or `-` for a name this tree has no counterpart for) is read when present.
+    mapping = {}
+    mapfile = root / "architecture" / "rig-suite-paths.tsv"
+    if mapfile.is_file():
+        for line in mapfile.read_text(errors="replace").splitlines():
+            parts = [x.strip() for x in line.split("\t")]
+            if len(parts) >= 2 and not line.startswith("path"):
+                mapping[parts[0]] = (parts[1], parts[2] if len(parts) >= 3 else "")
+    rows, n_path, n_mark, n_none = [], 0, 0, 0
     for path, suites in sorted(wanted.items()):
         if (root / path).is_file():
             continue
-        d = (root / path).parent
-        sibs = sorted(d.glob("*.swift")) if d.is_dir() else []
-        if not sibs:
-            cls, evidence = "dir-absent", "the tree carries no .swift file in %s" % d.relative_to(root)
-            dir_absent += 1
+        # A path the tree does not carry is not a file the tree lacks. The layout moves (a flat suite list
+        # against a tree that groups by directory), so the same file usually exists under another path:
+        # measured 2026-12-25, `Input.swift` is `Controller/Input.swift` and `MenuActions.swift` is
+        # `App/MenuActions.swift`. Only a name that is nowhere in the tree is a real absence.
+        base = Path(path).name
+        mapped, mark = mapping.get(path, ("", ""))
+        if mapped and mapped != "-" and (root / mapped).is_file():
+            # The tree keeps a logical name as a MARK section inside a bigger file, so the name resolves to
+            # (file, MARK line). A declared MARK that is not in the file is an error with its own name, never a
+            # silent empty read: the rig does not extract, it only checks the section is there.
+            want = mark or base[:-len(".swift")]
+            hit = None
+            for i, line in enumerate((root / mapped).read_text(errors="replace").splitlines(), 1):
+                if line.lstrip("/ ").startswith("MARK") and want in line:
+                    hit = i
+                    break
+            if hit:
+                cls = "resolved-by-mark"
+                evidence = "MARK %s at %s:%d" % (want, mapped, hit)
+                n_mark += 1
+            else:
+                cls = "no-counterpart"
+                evidence = "no such MARK: %s does not appear as a MARK in %s" % (want, mapped)
+                n_none += 1
+        elif mapped == "-":
+            cls = "no-counterpart"
+            evidence = "no counterpart in this tree (declared by the tree's own mapping)"
+            n_none += 1
         else:
-            cls, evidence = "dir-partial", ("the tree carries %d .swift file(s) in %s and not this one"
-                                            % (len(sibs), d.relative_to(root)))
-            dir_partial += 1
+            near = sorted(str(f.relative_to(root)) for f in (root / "Sources" / "gor").rglob(base))
+            if near:
+                cls = "resolved-by-path"
+                evidence = "nearest real path: %s" % ", ".join(near[:2])
+                n_path += 1
+            else:
+                cls = "no-counterpart"
+                evidence = "no counterpart in this tree"
+                n_none += 1
         rows.append((path, ",".join(sorted(suites)), cls, evidence))
     out = root / "architecture" / "rig-unmeasured-sources.tsv"
     header = "path\twanted-by\tclassification\tevidence"
     if rows or out.is_file():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text("\n".join([header] + ["\t".join(r) for r in rows]) + "\n")
-    return (str(out), len(rows), dir_absent, dir_partial)
+    return (str(out), len(rows), n_path, n_mark, n_none)
 
 
 def write_suite_receipt(tree, out, verdicts, expected, sha="", elapsed=0.0, sources=0):

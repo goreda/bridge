@@ -232,11 +232,34 @@ population the tree never had (measured 2026-12-25: 76 became 106 and a self-con
 short). On the delivery package at `05f37acd05` the two agree at 76/76.
 
 What the tree does not carry is written out instead, one row per product file its own suites require, in
-`architecture/rig-unmeasured-sources.tsv` (path, wanted-by, classification, evidence). 15 rows: 13 name a file
-whose whole directory the tree lacks (`dir-absent`), 2 name a file in a directory it carries in part
-(`dir-partial`). The classification is the measured part only; a file that needs its own source to be called
-Mac-only or portable is written `unclassified-needs-source` rather than guessed, because that guess would become
-the reason a green is believed.
+`architecture/rig-unmeasured-sources.tsv` (path, wanted-by, classification, evidence). A path the tree does not
+carry is not a file the tree lacks: the layout moves, and the same file usually exists under another path. So the
+classification is `path-not-in-tree` with the measured half in the evidence - `layout moved, nearest real path: X`
+or `no counterpart in this tree`. Measured 2026-12-25 on the delivery package: 15 rows, 5 moved (`Player/Input.swift`
+is `Controller/Input.swift`, `UI/MenuActions.swift` is `App/MenuActions.swift`, and three more) and 10 with no
+counterpart.
+
+A rename is product knowledge, so the mapping lives in the tree, not in this rig:
+`architecture/rig-suite-paths.tsv`, three columns - `suite-path`, `real-path`, `mark`. An empty or `-` mark means
+the whole file; a filled one means the MARK section of that name inside it, and the row carries the MARK's NAME,
+never a line number, because a line moves and a name does not. A declared MARK that is not in the file is
+`no-counterpart` with `no such MARK: <name> does not appear as a MARK in <file>` - an error with its own name, not
+a silent empty read. Without a mapping the rig falls back to matching by file name.
+
+Every row is one of three classes, and the stage line counts them apart:
+
+    unmeasured-sources=15 (resolved-by-path=5 resolved-by-mark=8 no-counterpart=2)
+
+`resolved-by-path` is the same file under another directory, `resolved-by-mark` is a logical name the tree keeps
+as a MARK section, and `no-counterpart` is a name this tree does not hold at all. Measured 2026-12-25 on the
+delivery package: 8 names are MARK sections (`MPVCommand` and `PhotonLoadGeneration` in `Playback/MPV.swift`,
+`PhotonLookEnvelope`/`Capture`/`Snapshot` in `Export/Colour.swift`, `StereoDetection` and `StereoGeometry` in
+`ThreeD/Source.swift`, `VR180Controller` in `ThreeD/VR.swift`), 5 are files under another directory, and 2 have
+no counterpart.
+
+The rig does not extract a section itself. The extraction idiom belongs to the tree's own portable suites (the
+same four lines `PhotonWire/run.sh` already uses), and when that idiom becomes one shared script the rig calls it:
+two instruments measuring one idiom two ways is two numbers tomorrow.
 
 Measured 2026-12-25: 13 suites name a product file the package does not carry (`grep: ./Sources/gor/Stereo/Source.swift: No such file or directory` and the like) and are NOT_RUN. Three reds
 are proven suite coverage: `SelectionOwner` compiles `EmbeddedVolumeState.swift` without the file that declares
