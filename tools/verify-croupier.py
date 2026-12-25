@@ -280,7 +280,14 @@ def main():
             covered_files.update(p for p in under if p in head)
         else:
             mismatched.append((d, declared, len(under)))
-    placed = sorted({p for p in head_packets if prod_re.search(p)} - rowed - covered_files)
+    # A file under a package whose revision this clone could not read is not "unrowed": nobody has shown that it has
+    # no row, only that the check could not look (main, 2026-12-25 06:46). The two are counted apart, because a wrong
+    # name is as bad as a wrong number.
+    unreadable_dirs = [d for d, _sha in unreadable]
+    unreadable_files = sorted(p for p in head_packets
+                              if prod_re.search(p) and any(p.startswith(d + "/") for d in unreadable_dirs))
+    placed = sorted({p for p in head_packets if prod_re.search(p)} - rowed - covered_files
+                    - set(unreadable_files))
     # A package this clone could not read is neither agreed nor mismatched: counting it as agreed was a green that
     # had not looked, which is the defect this whole night has been about.
     grouped_ok = len(grouped) - len(mismatched) - len(unreadable)
@@ -448,11 +455,14 @@ def main():
             wrong[short] += 1
             detail.append((path, src, "blob differs from bridge HEAD"))
 
-    print(f"commit {_commit()} | rows {len(rows)} | packets {len(head_packets)} unrowed {len(placed)} | "
+    print(f"commit {_commit()} | rows {len(rows)} | packets {len(head_packets)} unrowed {len(placed)} "
+          f"unreadable {len(unreadable)} | "
           f"deliveries {len(head_deliveries)} unrowed {len(placed_deliveries)} | "
           f"returns {len(ret_dirs)} unmarked {len(pulled)}")
-    print("GROUPED_COVERAGE groups=%d counts_agree=%d mismatch=%d files_covered=%d files_under_mismatch=%d dup_rows=%d"
-          % (len(grouped), grouped_ok, len(mismatched), len(covered_files), files_under_mismatch, len(dup_rows)))
+    print("GROUPED_COVERAGE groups=%d counts_agree=%d mismatch=%d files_covered=%d files_under_mismatch=%d "
+          "files_under_unreadable=%d dup_rows=%d"
+          % (len(grouped), grouped_ok, len(mismatched), len(covered_files), files_under_mismatch,
+             len(unreadable_files), len(dup_rows)))
     # Informational, never a mismatch: product files in HEAD that the row's own revision did not carry. After the
     # 2026-12-25 deletion this is what is left of a package in the public tree, not a count the row got wrong.
     print("HEAD_REMAINDER files=%d (product files in HEAD outside the revision their package row names)" % head_remainder)
@@ -518,14 +528,80 @@ def main():
     d_status = need(dhead, "status", "docs/DISPATCH.tsv")
     d_src = dhead.index("verdict_source") if "verdict_source" in dhead else len(dhead)
     dspecs = []
-    dskip = 0
+    dspec_ambiguous = []
+    dskip_missing = 0
+    dskip_names = []
+    pointer_card = set()
+    ambiguous = set()
+    recut = set()
+    superseded_missing = set()
+    stale_cut = set()
+    cut_unreadable = set()
+    d_sup = dhead.index("superseded_packet_commit") if "superseded_packet_commit" in dhead else len(dhead)
+    ACCEPT = re.compile(r'(?i)\baccept|criteria|criterion|assert|measure')
+    POINTER = re.compile(r'(?i)held privately|private assignment|read the spec')
     for r in disp:
         card, pc = r[d_card], r[d_pc]
         cand = [p for p in head if p.split("/")[-1] in ("TASK.md", "SPEC.md") and p.split("/")[-2] == card]
+        dirs = sorted({p.rsplit("/", 1)[0] for p in cand})
+        # A re-cut leaves the card's files in more than one packet directory. That is not an ambiguity: the newest
+        # cut is the card, and the row must name the packet it replaced (docs/bridge/DISPATCH-COLUMNS.md column 5,
+        # DESK-RULES.md:75). Two files in ONE directory is the ambiguity, and there the row cannot say which text
+        # the lab was given (main, 2026-12-25 06:52).
+        if len(dirs) > 1:
+            recut.add(card)
+            if not (r[d_sup] if len(r) > d_sup else "").strip():
+                superseded_missing.add(card)
+                print("DISPATCH_SUPERSEDED_MISSING %s %d cuts, superseded_packet_commit is empty" % (card, len(dirs)))
+            newest = dirs[-1]
+            if pc:
+                try:
+                    tree = git(BR, "ls-tree", "-r", "--name-only", pc)
+                except RuntimeError:
+                    cut_unreadable.add(card)
+                    print("DISPATCH_CUT_UNREADABLE %s pc=%s is not in this clone" % (card, pc[:9]))
+                    continue
+                if newest + "/" not in tree:
+                    stale_cut.add(card)
+                    print("DISPATCH_STALE_CUT %s pc=%s does not carry the newest cut %s" % (card, pc[:9], newest))
+            newest_files = [p for p in cand if p.startswith(newest + "/")]
+            if len(newest_files) == 1:
+                dspecs.append((card, newest_files[0], pc))
+            continue
         if len(cand) != 1:
-            dskip += 1
+            if cand:
+                # A pointer TASK.md next to the SPEC.md that carries the criteria is the 2026-12-20 format change, not
+                # a conflict: counted apart and not a finding (main, 2026-12-25 06:52). Anything else is a card whose
+                # text nobody can name, and that stays a finding.
+                task = [p for p in cand if p.endswith("/TASK.md")]
+                spec = [p for p in cand if p.endswith("/SPEC.md")]
+                pointer = False
+                if len(task) == 1 and len(spec) == 1:
+                    try:
+                        ttext = git(BR, "show", "HEAD:" + task[0])
+                        stext = git(BR, "show", "HEAD:" + spec[0])
+                    except RuntimeError:
+                        ttext = stext = ""
+                    pointer = (len(ttext) <= 1200 and bool(POINTER.search(ttext))
+                               and bool(ACCEPT.search(stext)))
+                if pointer:
+                    pointer_card.add(card)
+                    print("DISPATCH_SPEC_POINTER_CARD %s %s points at %s (legitimate, not a finding)"
+                          % (card, task[0], spec[0]))
+                else:
+                    ambiguous.add(card)
+                    print("DISPATCH_SPEC_AMBIGUOUS %s %d card files in one directory: %s"
+                          % (card, len(cand), ", ".join(cand)))
+            else:
+                dskip_missing += 1
+            if len(dskip_names) < 3:
+                dskip_names.append("%s(%s)" % (card, "duplicate" if cand else "missing"))
             continue
         dspecs.append((card, cand[0], pc))
+    dskip = dskip_missing + len(pointer_card) + len(ambiguous)
+    dspec_ambiguous.extend(('spec ambiguous', c, '', 'two card files in one directory') for c in sorted(ambiguous))
+    dspec_ambiguous.extend(('superseded missing', c, '', 'superseded_packet_commit is empty') for c in sorted(superseded_missing))
+    dspec_ambiguous.extend(('stale cut', c, '', 'packet_commit does not carry the newest cut') for c in sorted(stale_cut))
     dout = batch_check(BR, [f"{pc}:{p}" for _, p, pc in dspecs])
     # A spec that resolves to nothing is the CLONE's blindness until proven otherwise, not the row's error. On
     # 2026-12-23 this counted 544 rows as "commit does not carry the path" and four of five sampled were green once
@@ -549,6 +625,7 @@ def main():
                 dout[spec] = refetched[spec]
                 dfetched += 1
     dwrong = []
+    dwrong.extend(dspec_ambiguous)
     dunverified = 0
     dabsent = []
     for card, p, pc in dspecs:
@@ -565,7 +642,11 @@ def main():
             dwrong.append((card, p, pc, "packet_commit is stale"))
     for card, p, pc in dabsent[:20]:
         print(f"UNVERIFIED {card} {pc} commit not on origin")
-    print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} wrong {len(dwrong)}"
+    print(f"dispatch rows {len(disp)} checked {len(dspecs)} skipped {dskip} "
+          f"(missing={dskip_missing} pointer+card={len(pointer_card)} ambiguous={len(ambiguous)} "
+          f"recut={len(recut)} superseded_missing={len(superseded_missing)} stale_cut={len(stale_cut)} "
+          f"cut_unreadable={len(cut_unreadable)} "
+          f"first: {', '.join(dskip_names) or '-'}) wrong {len(dwrong)}"
           + (f" unverified {dunverified}" if dunverified else "")
           + (f" (fetched {dfetched} commits this clone did not carry)" if dfetched else ""))
     if dabsent:
@@ -574,7 +655,7 @@ def main():
     # A verdict is a claim about what a return said, so it carries where it was read. The status column holds both
     # dispatch states and verdicts; a verdict is the one that starts with `returned`, and it must name a returns file
     # and line whose own row names the same card. A filled verdict with no provenance is a rumour (main, 2026-12-21).
-    vbad = vchecked = vecho = qresult = 0
+    vbad = vresolved = vunresolved = vecho = qresult = 0
     cache = {}
     for r in disp:
         card = r[d_card]
@@ -592,7 +673,9 @@ def main():
         # card's own run.sh and recorded what it measured (main, 2026-12-21 22:08, the in2 cards the lab answered
         # read-only). Either is a source, not an empty one - `-` is what an empty one looks like.
         if PEER_SOURCE.match(src.strip()):
-            vchecked += 1
+            # Accepted by classification, not resolved to a line: it is counted as unresolved, because "checked"
+            # has to mean the row was verified and not that it was waved through (main, 2026-12-25 06:46).
+            vunresolved += 1
             continue
         pprob = private_source_problem(status, src)
         if pprob:
@@ -600,14 +683,14 @@ def main():
             vbad += 1
             continue
         if PRIVATE_SRC.match(src.strip()):
-            vchecked += 1
+            vunresolved += 1
             continue
         # A verdict's provenance is either a citation that resolves in the public tree or a named measurement
         # with no path. It is never a private file name in a public cell: a path:line a reader cannot resolve
         # tells a stranger the shape of our tooling and nothing about the row (main, 2026-12-24). A named
         # measurement says what was measured - `measured 2026-12-23 08:54`, `desk run 22:08` - and names nothing.
         if NAMED_MEASUREMENT.match(src.strip()):
-            vchecked += 1
+            vunresolved += 1
             continue
         if ':' not in src or not src.rpartition(':')[2].isdigit():
             print('VERDICT_SOURCE_SHAPE', card, src, '(expected <file>:<line> or a named measurement)')
@@ -643,9 +726,9 @@ def main():
                 vbad += 1
                 vecho += 1
                 break
-        vchecked += 1
-    print('dispatch verdicts checked=%d bad=%d echoes=%d quotes-read-as-result=%d'
-          % (vchecked, vbad, vecho, qresult))
+        vresolved += 1
+    print('dispatch verdicts checked=%d unresolved=%d bad=%d echoes=%d quotes-read-as-result=%d'
+          % (vresolved, vunresolved, vbad, vecho, qresult))
     if vbad:
         dwrong.append(('verdict provenance', '', '', '%d bad' % vbad))
     for d in dwrong[:20]:

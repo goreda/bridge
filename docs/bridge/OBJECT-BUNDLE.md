@@ -36,7 +36,7 @@ The run in the bundle clone must print `GROUPED_COVERAGE groups=181 counts_agree
 ## Why `--all` alone is not enough
 
 Measured on 2026-12-25 at base 41e0ccc9. The desk clone holds 1,017 distinct bridge revisions that rows name, and one
-of them is not reachable from any ref: the commit whose sha begins a0876b83. `git bundle create --all` takes refs, so it
+of them is not reachable from any ref; its identity is not published. `git bundle create --all` takes refs, so it
 silently left that commit out. A clone from the `--all` bundle could not resolve it; a clone from the bundle built with
 the row shas listed resolves all 1,017. That is the difference between a record and the thing the record names, which
 is the shape this desk keeps finding.
