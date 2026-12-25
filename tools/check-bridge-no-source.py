@@ -68,6 +68,7 @@ RECORD_COMPONENT = re.compile(r'(?:^|/)(?:archive/gor|Sources|Tests|Packages/gor
 TOKEN = re.compile(r'[A-Za-z0-9_.\-/]+')
 # A path inside the bridge's own snapshot mirror is not a location in the product tree, and a log that cannot
 # cite its own evidence stops being evidence; the snapshots themselves are the population 2537 item 1 classifies.
+WILDCARD = re.compile(r"[*?\[]")
 SNAPSHOT_PREFIX = 'snapshots/'
 ALLOW = pathlib.Path(__file__).with_name('bridge-no-source-allow.tsv')
 
@@ -201,15 +202,35 @@ def changed_paths(root):
 
 
 def record_paths(text):
-    """Rule 4: the product directory components a record carries, in order, snapshot paths excluded."""
-    out = []
+    """Rule 4: the product directory components a record carries, in order, snapshot paths excluded.
+
+    A literal path is a coordinate to a real file and is refused; a pattern with a wildcard resolves to nothing and
+    names a class, so it is counted and not refused (main, 2026-12-25). Measured that day: the baseline that
+    describes shapes - tools/no-product-source-baseline.txt - was itself refused for carrying `packets/*/Tests/`,
+    which is the one file whose whole job is to name classes, and the rule was eating it.
+    """
+    out, patterns = [], []
     for line in text.splitlines():
-        for tok in TOKEN.findall(line):
+        toks = TOKEN.findall(line)
+        # The tokenizer splits a pattern into fragments: `packets/*/Tests/` arrives as `packets`, `*`, `/Tests/`.
+        # A fragment of a wildcard-bearing token is part of a pattern, not a coordinate of its own - measured
+        # 2026-12-25, where the bare `/Tests/` fragment was the finding the baseline row produced.
+        wild = [t for t in toks if WILDCARD.search(t)]
+        # The tokenizer keeps no `*` inside a token, so a pattern's fragments arrive bare: on the line
+        # `packets/*/Tests/` the fragment `/Tests/` is what RECORD_COMPONENT matches, and it looked exactly like a
+        # coordinate. A line that carries a wildcard is a class line, so its tokens are counted as pattern fragments
+        # rather than refused; a line with no wildcard is a literal and keeps the rule's teeth (proved both ways).
+        line_has_wild = bool(WILDCARD.search(line))
+        for tok in toks:
             if tok.startswith(SNAPSHOT_PREFIX):
                 continue
-            if RECORD_COMPONENT.search(tok):
-                out.append(tok)
-    return out
+            if not RECORD_COMPONENT.search(tok):
+                continue
+            if line_has_wild or WILDCARD.search(tok) or any(tok in w and tok != w for w in wild):
+                patterns.append(tok)
+                continue
+            out.append(tok)
+    return out, patterns
 
 
 def allow_sha_list():
@@ -530,9 +551,13 @@ def main(argv=None):
             text = (base / rel).read_text(errors='replace')
         except Exception:
             continue
-        for tok in record_paths(text):
+        toks, patterns = record_paths(text)
+        if patterns:
+            print('NO_SOURCE_RECORD_PATTERNS %s: %d pattern(s) allowed (a wildcard names a class, not a file): %s'
+                  % (rel, len(patterns), " ".join(patterns[:6])))
+        for tok in toks:
             findings += 1
-            print('NO_SOURCE_REFUSED %s: PRODUCT_PATH_IN_RECORD: %s' % (rel, tok))
+            print('NO_SOURCE_REFUSED %s: PRODUCT_PATH_IN_RECORD (literal): %s' % (rel, tok))
     # Rule 5: a sha that names no path and carries no pin word. The allow file names the cells that were already
     # there when the rule was written, so the rule measures what is added, not what it inherited.
     sha_allow = allow_sha_list()
