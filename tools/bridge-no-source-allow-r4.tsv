@@ -2661,3 +2661,4 @@ tools/test-check-return-route.py	class 3: this record's subject is the product t
 tools/test-check-rule-examples.py	class 1: the path is the subject - the checker test names the example paths it checks	r4:content
 tools/test-check_pins.py	class 3: this record's subject is the product tree	r4:content
 tools/verify-croupier.py	class 3: this record's subject is the product tree	r4:content
+tools/tests/test-check-card-shape-three-lines.py	class 1: the fixture exists to prove tools/check-card-shape.py refuses a wrong file, station and neighbour, so its subject is those path shapes	r4:content
