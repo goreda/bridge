@@ -122,6 +122,18 @@ def main():
         # resolution is not asked of the published cell any more: the sha is not published, so this gate cannot
         # resolve it. It asks landing_verified, which the seat fills from its own resolution in the product
         # repository, and it refuses a published sha outright (LANDING_SHA_PUBLISHED above).
+    # The notes file is published next to the table and carries the reasons the vocabulary removed. It is the same
+    # surface as the table, so the same CELL_HEX question is asked of it: a file that is published but not scanned is
+    # the blind spot that blinded check-public-surface earlier tonight.
+    notes = pathlib.Path(a.dispatch).parent / 'DISPATCH-NOTES.tsv'
+    if notes.exists():
+        for ln_no, ln in enumerate(notes.read_text(encoding='utf-8').split('\n'), start=1):
+            if not ln.strip() or ln.startswith('#'):
+                continue
+            for cell in ln.split('\t'):
+                if re.search(r'(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{8,}(?![0-9a-f])', cell):
+                    findings.append('%s:%d CELL_HEX notes cell carries %r' % (notes.name, ln_no, cell[:60]))
+                    break
     for card in sorted(set(baseline) - need):
         findings.append('%s BASELINE_STALE %s the row no longer needs the exception' % (a.baseline, card))
     for f in findings:
