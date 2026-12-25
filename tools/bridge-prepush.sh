@@ -115,4 +115,10 @@ fi
 # read the cut directories THIS push adds (bridge-push.sh has already fetched and rebased onto origin/main,
 # so origin/main...HEAD is exactly this push), and a push that carries a cut carries its queue row or stops.
 run_gate python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED check-cut-is-queued.py --ref found a cut in this push whose card has no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
+# The landing assertion (main, 2026-12-25): a packet cut from that date names the assertion its landing must make true,
+# because a return carries what the lab measured and not a claim the landing step can be held to. The gate refuses a
+# packet with no assertion and no reasoned `none`, and counts the packets that predate the rule by name in
+# tools/landing-baseline.txt - a debt that may only fall, never a file that may be pruned for tidiness. It reads no ref,
+# so it neither resolves a base nor needs one.
+run_gate python3 tools/check-packet-landing.py || { echo "PREPUSH_REFUSED check-packet-landing.py found a packet with no landing assertion and no reasoned none; a packet whose landing nobody can check is a packet nobody can close"; exit 1; }
 echo "PREPUSH_OK gates=$gates nothing=$nothing"
