@@ -66,6 +66,7 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
     removed = 0
     never_carried = 0
     tracked_ok = tracked_untracked = 0
+    tracked_not_checked = 0
     unclassified = 0
     for row in rows[1:]:
         if len(row) < 4:
@@ -130,6 +131,7 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
                 # Rule 7: a check that did not run is never green. It is named once per packet, not counted as a pass.
                 print('PACKET_MANIFEST_TRACKED_NOT_RUN scope=%s dir=%s (no git checkout holds this packet, so whether '
                       'a present row names a tracked file was not checked)' % (scope, packet))
+                tracked_not_checked += 1
             else:
                 rel_repo = str(f.resolve().relative_to(repo.resolve()))
                 if rel_repo not in tracked:
@@ -150,14 +152,14 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
             print('UNLISTED scope=%s dir=%s %s' % (scope, packet, rel)); bad += 1
     if bad:
         print('PACKET_MANIFEST_FAIL scope=%s dir=%s bad=%d rows=%d present=%d removed=%d never_carried=%d '
-              'unclassified=%d tracked_ok=%d tracked_untracked=%d'
+              'unclassified=%d tracked_ok=%d tracked_untracked=%d tracked_not_checked=%d'
               % (scope, packet, bad, len(rows) - 1, len(rows) - 1 - removed - never_carried - unclassified, removed,
-                 never_carried, unclassified, tracked_ok, tracked_untracked))
+                 never_carried, unclassified, tracked_ok, tracked_untracked, tracked_not_checked))
         return 1, len(rows) - 1
     print('PACKET_MANIFEST_OK scope=%s dir=%s rows=%d present=%d removed=%d never_carried=%d unclassified=%d '
-          'tracked_ok=%d tracked_untracked=%d'
+          'tracked_ok=%d tracked_untracked=%d tracked_not_checked=%d'
           % (scope, packet, len(rows) - 1, len(rows) - 1 - removed - never_carried - unclassified, removed,
-             never_carried, unclassified, tracked_ok, tracked_untracked))
+             never_carried, unclassified, tracked_ok, tracked_untracked, tracked_not_checked))
     return 0, len(rows) - 1
 
 FLAGS = {"--all", "--root"}
@@ -198,6 +200,7 @@ if sweep:
     rows_tree = 0
     present_tree = removed_tree = missing_tree = never_carried_tree = unclassified_tree = 0
     tracked_ok_tree = tracked_untracked_tree = 0
+    tracked_not_checked_tree = 0
     for packet in packets:
         # Only the failures are named here; a sweep that printed 423 pass lines would bury them.
         _buf = io.StringIO()
@@ -217,6 +220,7 @@ if sweep:
                 unclassified_tree += int(_f.get("unclassified", 0))
                 tracked_ok_tree += int(_f.get("tracked_ok", 0))
                 tracked_untracked_tree += int(_f.get("tracked_untracked", 0))
+                tracked_not_checked_tree += int(_f.get("tracked_not_checked", 0))
             elif _line.startswith("MISSING ") and "state=present" in _line:
                 missing_tree += 1
         if _rc:
@@ -247,11 +251,24 @@ if sweep:
                       "them, so these totals describe a working tree and not a revision" % n)
     else:
         stamp = " rev=none"
+    # A packet outside any git checkout is a normal state on a lab box, so it must not fail the run - and it must
+    # not pass silently either (main, 2026-12-25). It is counted on the verdict line, the same line a reader takes the
+    # OK from, with the reason. And the exemption is scoped: in a tree that has a checkout, a packet that comes back
+    # not-checked is not a normal state - it is a packet the gate could not place in a tree it could see, a finding.
+    have_checkout = rev.returncode == 0 and bool(rev.stdout.strip())
+    gap = " checked=%d not_checked=%d" % (len(packets) - tracked_not_checked_tree, tracked_not_checked_tree)
+    if tracked_not_checked_tree:
+        gap += " reason=no-git-checkout"
+    if tracked_not_checked_tree and have_checkout:
+        print("PACKET_MANIFEST_NOT_PLACED %d packet(s) came back not-checked in a tree that has a checkout (%s), so "
+              "the gate could not place them in a tree it could see" % (tracked_not_checked_tree, rev.stdout.strip()))
+        bad_packets += tracked_not_checked_tree
     if bad_packets:
-        print("PACKET_MANIFEST_FAIL scope=tree packets=%d rows=%d bad_packets=%d root=%s%s"
-              % (len(packets), rows_tree, bad_packets, root, stamp))
+        print("PACKET_MANIFEST_FAIL scope=tree packets=%d rows=%d bad_packets=%d%s root=%s%s"
+              % (len(packets), rows_tree, bad_packets, gap, root, stamp))
     else:
-        print("PACKET_MANIFEST_OK scope=tree packets=%d rows=%d root=%s%s" % (len(packets), rows_tree, root, stamp))
+        print("PACKET_MANIFEST_OK scope=tree packets=%d rows=%d%s root=%s%s"
+              % (len(packets), rows_tree, gap, root, stamp))
 if not dirs and not sweep:
     # 2026-12-25 (main): with no argument this gate printed nothing and exited 0, so "no packet in scope" and
     # "every packet clean" were the same output. The empty scope is named with its count and its own token, the way

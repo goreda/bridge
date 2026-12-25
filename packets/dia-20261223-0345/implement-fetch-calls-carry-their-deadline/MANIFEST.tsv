@@ -2,7 +2,6 @@ path	bytes	sha256	role	state	removed_by
 README.md	687	20897b93e4cba0bdb4ceacb555b351b6d3d123c22356bc1ef09e6f69594cdcaf	payload	present	
 SPEC.md	4838	1f45882550980cb51283cbab6a719eccd0a9040fc53bcbdefc7897687f9ab5d0	payload	present	
 files/SECRET-SCAN.txt	235	32a1dbf47cd5472a7bd6aa88295af58811cb4d7e02d2b8e5c08011219316283e	evidence	present	
-files/app.js	202552	288fbaa11cf3c0ec48daf7f10e39a8b16d04b7befb0b3cb4920afff430c99473	payload	present	
 files/arms.tsv	175	85412de1ba024d8b5f7c2f42a38458ed2eab9d9684a73efbbb39cc9ac343754a	evidence	present	
 files/check.py	1731	f02dc645c8556bbb8f3e5a58e1fd6838224fac259c78a3c366af9a5f8896dff4	evidence	present	
 files/claim-fields.txt	220	951683fc8a862fc6dd63f998cf6bc2dad5308802e024c3fb44e3c04007612d90	evidence	present	
@@ -12,4 +11,5 @@ files/mutate.py	928	d37ce999dc390efa81dbfc54351104ac71ba12838286afeb7e3e62c71a76
 files/pins.tsv	276	638b93ad75a58422d05f30da66651c7c9455ca97873e803d3f85b9b0c5b6beb0	evidence	present	
 files/receipt.txt	186	022ca66cd3b44a3b0198fbff0e4537409376669ad47d8872241bd144335d5863	evidence	present	
 run.sh	2978	0817d0b85eea0321ef866f7dd8599a03805cafc1fc070063c13a39047de62282	evidence	present	
+files/app.js	202552	288fbaa11cf3c0ec48daf7f10e39a8b16d04b7befb0b3cb4920afff430c99473	payload	removed	e81f5b034 privacy
 files/witness-main.swift	1184	e53613ca28352e0758d0a7b755d130ac33e6c7588a84b774f6f002686fc20709	evidence	removed	071748820 privacy

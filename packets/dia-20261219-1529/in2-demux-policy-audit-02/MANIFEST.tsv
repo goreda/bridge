@@ -1,8 +1,8 @@
 path	bytes	sha256	role	state	removed_by
 TASK.md	15235	b1181515596e5ee677f807939c5bed7bcf501c3af43da21180e7013fc5af436f	card	present	
-files/audit/demux_policy_audit.py	12482	39ac51ac4bdb8eef61ac1276b1e2a0df58f5f995513196c7c8d972c72154af30	payload	present	
 run.sh	4124	10f74aaf4ced716205efb757a56e66befa933657149ccdd8d1dc6a2bd00c5bab	check	present	
 files/audit/DemuxerPolicy.swift	-	-	payload	removed	071748820 privacy
+files/audit/demux_policy_audit.py	12482	39ac51ac4bdb8eef61ac1276b1e2a0df58f5f995513196c7c8d972c72154af30	payload	removed	2cba17f7e privacy
 audit/DemuxerPolicy.swift	-	-	payload	never-carried	-
 audit/mutations/drop-both.swift	-	-	payload	never-carried	-
 audit/mutations/drop-interpolation.swift	-	-	payload	never-carried	-

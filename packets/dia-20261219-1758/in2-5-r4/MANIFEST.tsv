@@ -1,16 +1,16 @@
 path	bytes	sha256	role	state	removed_by
 TASK.md	7154	012100b10555744e1d86bbad7322a497e6cb14239976b4b55bda1f722286160d	card	present	
 files/check/layer-check.sh	2354	621df8f4acd57d551920a96dabc3d32bfdbec72bf6ed584f9b072a77dc93a737	payload	present	
-files/check/layer_check.py	19474	bb88a5c6c47f40940c70b8cc1458c0501a80c50d0a15c74273c39a139e88fcf6	payload	present	
 files/fixture-clean/LAYER-MAP.md	120	73d68da6a2309fb7386b7e55382ae14ca24d27bd6b4ec650fff92016431cc31e	payload	present	
 files/fixture-upward/LAYER-MAP.md	120	73d68da6a2309fb7386b7e55382ae14ca24d27bd6b4ec650fff92016431cc31e	payload	present	
 run.sh	8154	dc10773fbafd1db32dc80ffaa4bb9f6cefd3c8e79f017ff91504b1369999e3c0	check	present	
-files/gorav-tree	-	-	payload	removed	28fb8e7e1 privacy
-files/gorav-tree/	-	-	payload	removed	28fb8e7e1 privacy
+files/check/layer_check.py	19474	bb88a5c6c47f40940c70b8cc1458c0501a80c50d0a15c74273c39a139e88fcf6	payload	removed	e25684282 privacy
 files/gorav-tree/LAYER-MAP.md	-	-	payload	removed	28fb8e7e1 privacy
 files/gorav-tree/Package.swift	-	-	payload	removed	5e7f139d5 privacy
 check/layer-check.sh	-	-	payload	never-carried	-
 check/layer_check.py	-	-	payload	never-carried	-
+files/gorav-tree	-	-	payload	never-carried	-
+files/gorav-tree/	-	-	payload	never-carried	-
 fixture-clean/LAYER-MAP.md	-	-	payload	never-carried	-
 fixture-clean/Package.swift	-	-	payload	never-carried	-
 fixture-upward/LAYER-MAP.md	-	-	payload	never-carried	-
