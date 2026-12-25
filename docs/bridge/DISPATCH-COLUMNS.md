@@ -94,6 +94,21 @@ Measured on 2026-12-25 over the whole ledger: 680 live rows are missing one of t
 rows are missing both. Of those 8, one card's own SPEC names its tree (kni) and the seat can be derived; seven name no tree
 anywhere, and those are recorded as `no integrator was ever recorded` rather than filled with a guess.
 
+## The two cells are written from a vocabulary, and `kni` joined it on 2026-12-25
+
+`integrator` and `target_tree` are not free text. `target_tree` reads `gorav`, `middots`, `gor`, `bridge` or `instinct`, and
+`integrator` names the seat that lands in that tree (`gorav-mimari`, `the middots seat`, `gor-lane`, `desk`). `kni` joins both
+lists on 2026-12-25: `goreda/kni` is a project of its own and the card `kni-joiner-page-counters` says "Accountable: the kni
+lane lead" in its own TASK.md, so its row now reads `kni` / `kni-lane` and its grandfather entry is gone. Before this the value
+existed only in the paragraph above, which named the tree in prose and left the row unfilled.
+
+Adding a value to a vocabulary re-reads every row that uses the column, because a value that was unrecognised becomes a
+recognised one. Measured after the edit: this row is the only one in the ledger that carries `kni`, and
+`tools/check-return-route.py` moves from `missing=1 grandfathered=1` to `missing=0 grandfathered=0` while
+`tools/check-landing-target.py` returns exactly what it returned before the edit (`landing_target_not_applicable=1 kind=report`,
+`landing_target_desk_card_records=NOT_VISIBLE`, `LANDING_TARGET_OK`). No other row's reading changed. No gate was red because
+of `kni` before this edit - what was red was the ledger, with a row sitting on an empty cell.
+
 ## A card names where it applies, or says its coordinates are private
 
 `tools/check-card-product-path.py` runs in `docs/bridge/precut.sh`: a new packet's card text names at least one product
