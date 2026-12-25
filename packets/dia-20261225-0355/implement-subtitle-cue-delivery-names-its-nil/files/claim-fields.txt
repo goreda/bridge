@@ -1,0 +1,16 @@
+# Rule 177: the fields this card's claim names, and the literal strings files/check.py reads for each.
+EVIDENCE
+n
+CLAIM
+answer
+named
+site
+cue-delivery
+kept
+sample-batch,advance-reset,close-terminal
+public-surface
+unchanged
+CHECK
+name
+result
+PASS

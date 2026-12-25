@@ -1,0 +1,1 @@
+RECEIPT implement-subtitle-cue-delivery-names-its-nil wrapper_checks=6 capture_expected=5 fail=0 mode=synthetic
