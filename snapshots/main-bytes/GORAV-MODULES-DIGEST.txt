@@ -1,0 +1,14 @@
+gorav product main modules: digest record only, no bytes in this repository
+
+tree_commit 659045517631f5f0878514a366e6ef00e8e1bef0
+modules 21 (AudioMasterScheduler BridgeDemux BridgeVTDecode CFFmpeg GorAVAudioClock GorAVAudioClockSwift GorAVCAtomics GorAVCore GorAVDVRPU GorAVDolbyVision GorAVE1CopyAudit GorAVEmbeddedShell GorAVFFmpegAdapter GorAVMacShell GorAVMetalHarness GorAVMetalPresenter GorAVNativeProbeKit GorAVPlaybackCore GorAVSeekComposition GorAVSubtitles StereoLookNativeContract)
+files 250
+bytes 3094171
+tree_digest sha256=4a92270c16e2c8837050b2885705c364f8657a7ec5dc5b9547f78e434a7f6353
+digest_recipe sha256 over the sorted "sha256<space><path>" lines of every file under the capture root, MANIFEST.txt excluded
+captured_at 2026-12-25T09:42Z
+capture_held_at ~/captures/gorav-6590455176-modules (ops seat, private side; NOT in this repository)
+
+why this file and not the bytes: the owner's rule of 2026-12-25 01:23 is that the public bridge carries no product source, and the gate that enforces it refused a capture of 251 files. A digest answers the question the desk actually asks - did this return reach product main - by comparison: equal digests mean equal content, different digests mean a difference exists but not where. For gor, middots and kni no capture exists at all, so for those trees the desk still cannot answer the question.
+
+reproduce: git archive --format=tar 659045517631f5f0878514a366e6ef00e8e1bef0 <the 21 module paths> | tar -x -C <dir>, then the digest recipe above.
