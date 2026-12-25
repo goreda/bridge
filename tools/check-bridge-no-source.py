@@ -46,13 +46,32 @@ PRODUCT_PATH = re.compile(r'(?:^|/)(?:archive/gor|Sources/|gorav-tree/|Packages/
 FENCE = re.compile(r'^\s*```')
 DIFF_START = re.compile(r'^(diff --git |@@ -\d)')
 CODE = re.compile(r'^\s*(import\s+[A-Z]\w*|(public |private |internal |fileprivate |@\w+\s+)*(func|struct|class|enum|protocol|extension|actor)\s+\w|let\s+\w+\s*[:=]|var\s+\w+\s*[:=]|guard\s+let|if\s+let|#include\s|@interface\s|@implementation\s|function\s+\w+\()')
-RECORD_FILE = re.compile(r'^(?:docs/DISPATCH\.tsv|docs/bridge/[^/]+\.md)$')
+# Rule 4 covers every tracked text file that carries prose, a table or code - not two paths: the exposure
+# flag of 2026-12-25 was found in docs/feed/ after the first scope had called the tree clean.
+RECORD_EXT = ('.md', '.tsv', '.txt', '.py', '.sh', '.yml', '.yaml', '.json', '.csv')
+def is_record(rel):
+    return rel.lower().endswith(RECORD_EXT)
+# A rule-4 allow-list entry is per FILE and enumerated: a file that is not on it is a finding. An exemption
+# a new file inherits by living in the right directory is the same failure as a default that accuses the tree.
+ALLOW_R4 = pathlib.Path(__file__).with_name('bridge-no-source-allow-r4.tsv')
 RECORD_COMPONENT = re.compile(r'(?:^|/)(?:archive/gor|Sources|Tests|Packages/gorav|gorav-tree)(?:/|$)')
 TOKEN = re.compile(r'[A-Za-z0-9_.\-/]+')
 # A path inside the bridge's own snapshot mirror is not a location in the product tree, and a log that cannot
 # cite its own evidence stops being evidence; the snapshots themselves are the population 2537 item 1 classifies.
 SNAPSHOT_PREFIX = 'snapshots/'
 ALLOW = pathlib.Path(__file__).with_name('bridge-no-source-allow.tsv')
+
+
+def allow_r4_list():
+    out = {}
+    if ALLOW_R4.is_file():
+        for line in ALLOW_R4.read_text(errors='replace').splitlines():
+            if not line.strip() or line.startswith('#'):
+                continue
+            parts = line.split('\t')
+            if len(parts) >= 2:
+                out[parts[0].strip()] = parts[1].strip()
+    return out
 
 
 def allow_list():
@@ -154,7 +173,7 @@ def full_tree_count(root, allow):
             if PRODUCT_PATH.search(head):
                 n += 1
             continue
-        if RECORD_FILE.match(rel):
+        if is_record(rel) and rel not in allow_r4:
             try:
                 with open(root / rel, 'r', errors='replace') as fh:
                     n += len(record_paths(fh.read(1024 * 1024)))
@@ -184,6 +203,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     root = pathlib.Path(a.root)
     allow = allow_list()
+    allow_r4 = allow_r4_list()
     findings = 0
     if a.incoming:
         inc = pathlib.Path(a.incoming)
@@ -234,7 +254,7 @@ def main(argv=None):
             findings += 1
             print('NO_SOURCE_REFUSED %s: %s: %s' % (rel, got[0], got[1]))
     for rel in targets:
-        if not RECORD_FILE.match(rel):
+        if not is_record(rel) or rel in allow_r4:
             continue
         try:
             text = (base / rel).read_text(errors='replace')
