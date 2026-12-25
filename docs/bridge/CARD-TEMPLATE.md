@@ -110,10 +110,12 @@ Three cards were re-cut under this rule on 2026-12-26: "the surface has no produ
 `prop-override-policy-no-caller`, and `gorav-import-order`.
 
 What a card can check, and what it cannot: the cut names its base snapshot, so `file:` is checkable as one path that exists
-in that snapshot, `station:` as the directory holding it, and `new file:` for the `no` case and for a neighbour that exists
+in that snapshot, `station:` as the module the base puts that file in, and `new file:` for the `no` case and for a neighbour that exists
 there. Three parts stay outside any check a card carries - that a new file actually copies the neighbour it names, the
 station's 150-4,000 line band (which lives in `CODE-STRUCTURE.md`, not in these three lines), and what "patch-shaped"
-means. Until `tools/check-card-shape.py` reads the three lines, this rule is carried by the template and not by the gate.
+means. From 2026-12-26 the cut gate reads the three lines: `tools/check-card-shape.py` refuses a card cut on or after that
+date that lacks any of them and names the missing line with what the base snapshot says, counts the cards cut before it
+that lack them instead of listing them, and is red rather than green when a card's base snapshot cannot be read.
 
 ## A return arrives as bytes (owner, 2026-12-22 18:15)
 
