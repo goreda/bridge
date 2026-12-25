@@ -869,14 +869,22 @@ def main():
         return name
 
     def _stub_id():
+        """The set's identity: every file's path AND its bytes.
+
+        Path and size are not an identity. Two sets whose files differ in content but not in length hash
+        the same, and a provenance line that says both hosts measured one set is then an assertion nobody
+        can check (2026-12-25: a correction to VERSION.md changed the set while the size-only digest moved
+        for the wrong reason - the same hole would have hidden a same-length edit entirely).
+        """
         import hashlib as _h
         h = _h.sha1()
         base = Path(args.stubs)
         if base.is_dir():
             for f in sorted(base.rglob("*")):
                 if f.is_file():
-                    st = f.stat()
-                    h.update(("%s\x00%d\x00" % (f.relative_to(base), st.st_size)).encode())
+                    h.update(("%s\x00" % f.relative_to(base)).encode())
+                    h.update(f.read_bytes())
+                    h.update(b"\x00")
         return "%d files, sha1 %s" % (len(list(base.rglob("*/*.swift"))) if base.is_dir() else 0, h.hexdigest()[:12])
 
     _tool = "?"
