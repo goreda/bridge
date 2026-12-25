@@ -32,8 +32,10 @@ Roles are kept from the existing manifest where the path is already there, so a 
 payload as a card. A path the old manifest did not have gets a role by where it lives: TASK.md and SPEC.md are
 `card`, run.sh is `check`, anything under files/ is `payload`, and any other .tsv/.json/.csv is `data`.
 
-Exit 0 when nothing needs writing (or everything written), 1 when a packet was refused, 2 on a usage error. Nothing
-refuses on a missing payload any more: that is a row state, not a packet this tool cannot read.
+Exit 0 when nothing needs writing (or everything written), 2 on a usage error. Nothing refuses on a missing payload
+any more: that is a row state, not a packet this tool cannot read. There is no exit 1: nothing in this tool refuses a
+packet, and the counter that used to print a refusal was initialised and never incremented (removed 2026-12-25, main:
+an instrument that publishes a number it never measured is worse than no instrument).
 """
 import hashlib
 import pathlib
@@ -275,7 +277,7 @@ def main(argv):
         return 2
     packets = [pathlib.Path(a) for a in args] if args else sorted(
         p for p in (ROOT / "packets").glob("dia-*/*") if p.is_dir())
-    changed = unchanged = refused = no_manifest = never_carried_rows = 0
+    changed = unchanged = no_manifest = never_carried_rows = 0
     for packet in packets:
         if not packet.is_absolute():
             packet = (ROOT / packet)
@@ -391,14 +393,18 @@ def main(argv):
         print("REGEN_CHANGE %s rows %d -> %d%s" % (packet, before, after, "" if write else " (dry run)"))
         if write:
             manifest.write_text(new, encoding="utf-8")
-    # Four buckets by name, because the number a reader acts on is the one that says what it counts: changed,
-    # unchanged, no_manifest and refused add up to the packets examined, and only `refused` is a packet whose card
-    # promises a payload the packet does not hold.
-    print("regen packets=%d changed=%d unchanged=%d no_manifest=%d refused=%d never_carried_rows=%d%s"
-          % (len(packets), changed, unchanged, no_manifest, refused, never_carried_rows,
+    # Three buckets by name, and they partition the packets examined: changed + unchanged + no_manifest == packets.
+    # There is no fourth. A `refused` bucket sat here and nothing ever incremented it, so `refused=0` was a number the
+    # tool never measured (removed 2026-12-25, main). If a refusal becomes a real event, the counter comes back with
+    # something that increments it and a test that proves the increment.
+    print("regen packets=%d changed=%d unchanged=%d no_manifest=%d never_carried_rows=%d%s"
+          % (len(packets), changed, unchanged, no_manifest, never_carried_rows,
              "" if write else " dry_run=1"))
-    print("REGEN_REFUSED_TOTAL %d" % refused)
-    return 1 if refused else 0
+    if changed + unchanged + no_manifest != len(packets):
+        print("REGEN_PARTITION_BROKEN changed=%d unchanged=%d no_manifest=%d packets=%d: this run did not account for "
+              "every packet it examined" % (changed, unchanged, no_manifest, len(packets)))
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
