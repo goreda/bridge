@@ -124,7 +124,12 @@ MACOS_ONLY = {
 # Rule (b) of main's classification (2026-12-25): the diagnostic names a MEMBER, not the type, so a
 # framework-prefix test on the member's own name misses every one of them (NSFont.menuFont, CGEvent.tapEnable,
 # ProcessInfo.endActivity, DistributedNotificationCenter). The test belongs on the base type.
-APPLE_TYPE = re.compile(r"^(NS|CG|CA|CT|CV|CM|CI|MTK|MTL|AV|VT|AX|CF|UI|SC|VN|IO|OS|Sec|QL)[A-Z]")
+APPLE_TYPE = re.compile(r"^(NS|CG|CA|CT|CV|CM|CI|MTK|MTL|AV|VT|AX|CF|UI|SC|VN|IO|OS|Sec|QL|WK|CV|"
+                         r"Audio|vDSP|vImage|kCV|kAudio|kSec|kCF|proc_|thread_|pthread_)[A-Za-z0-9_]")
+# A bare module name is a stub surface too: "cannot find 'Darwin' in scope" is the rig's stub set, not the tree.
+APPLE_MODULE = re.compile(r"^(Darwin|Foundation|FoundationNetworking|AppKit|UIKit|Metal|MetalKit|QuartzCore|"
+                          r"CoreGraphics|CoreVideo|CoreMedia|CoreAudio|AudioToolbox|AVFoundation|WebKit|"
+                          r"Accelerate|Vision|ScreenCaptureKit|CoreML|CryptoKit|PDFKit|IOKit|OpenGL)$")
 GET_ONLY = re.compile(r"cannot assign to property: '([A-Za-z_][A-Za-z0-9_]*)' is a get-only property|"
                       r"cannot assign to property: '([A-Za-z_][A-Za-z0-9_]*)' is a let constant")
 
@@ -212,6 +217,20 @@ def main():
     except OSError:
         pass
     stubout = work / "stubout"
+    # The modules the module pass had to stub. A name declared nowhere is only a product error when this
+    # list is empty; otherwise the run cannot tell "the tree lacks it" from "the run could not see it".
+    stubbed_modules = sorted(p.stem for p in stubout.glob("*.swiftmodule")) if stubout.is_dir() else []
+    # A stubbed module's own source files: the positive evidence a name belongs to a module this run could
+    # not build. A per-run condition ("some module is stubbed") is true in every run we do, so it would move
+    # a genuinely missing product type out of the product count whenever any stub exists (main, 2026-12-25).
+    # Only the product's package modules. The app target's own module is stubbed in every run (its main.swift
+    # has top-level code), so taking its sources as evidence would make every app file "evidence" for every
+    # name in it - the per-run condition wearing a per-symbol coat.
+    stubbed_sources = []
+    for _m in stubbed_modules:
+        for _d in list(Path(args.tree).glob("Packages/*/Sources/" + _m)):
+            if _d.is_dir():
+                stubbed_sources.append((_m, _d))
     submods = [d for d in sorted(modout.glob("*")) if d.is_dir()
                and list(d.glob("*.swiftmodule"))] if modout.is_dir() else []
     for d in (stubmod, modout, cache, *submods):
@@ -358,9 +377,28 @@ def main():
     platform = 0
     stubgap = 0
     context = 0
+    unresolved = 0
+    unresolved_names = set()
     product_names, context_names, stub_names = set(), set(), set()
+    from collections import Counter
+    product_counts = Counter()
     _decl = {}
     roots = [Path(r) for r in (args.search or [args.tree])]
+
+    _in_stub = {}
+
+    def name_in_stubbed_module(name):
+        """The stubbed module whose source mentions this name, or None. Evidence, not a default."""
+        if name in _in_stub:
+            return _in_stub[name]
+        found = None
+        for mod, d in stubbed_sources:
+            hit = subprocess.run(["grep", "-rlw", name, str(d)], capture_output=True, text=True)
+            if hit.returncode == 0 and hit.stdout.strip():
+                found = mod
+                break
+        _in_stub[name] = found
+        return found
 
     def name_declared_in_tree(name):
         """A name the tree declares but this run cannot see: one file at a time is the gate's shape, not the
@@ -540,16 +578,29 @@ def main():
             # declares but this run cannot see (the gate typechecks one file at a time) is CONTEXT, and a
             # name declared nowhere is PRODUCT. --classify prints this breakdown; it never judges again
             # (main, 2026-12-25: two classifiers gave product=36 and real=0 on the same three files).
-            prod, ctx = [], []
+            prod, ctx, unres = [], [], []
             for e in real:
                 m = CANNOT.search(e)
-                if m and name_declared_in_tree(m.group(1)):
+                name = m.group(1) if m else ""
+                if m and (APPLE_TYPE.match(name) or APPLE_MODULE.match(name)):
+                    # An Apple symbol in a form the stub set does not carry: a stub gap, never a product
+                    # defect (WKWebView, CACurrentMediaTime, kCVPixelFormatType_*, Darwin).
+                    unres.append(e)
+                    stub_names.add(name)
+                elif m and name_declared_in_tree(name):
                     ctx.append(e)
-                    context_names.add(m.group(1))
+                    context_names.add(name)
+                elif m and name_in_stubbed_module(name):
+                    # Positive evidence: the name is in the source of a module this run stubbed, so the run
+                    # could not see its declaration. The module is named with the symbol.
+                    unres.append(e)
+                    unresolved_names.add("%s (%s)" % (name, name_in_stubbed_module(name)))
                 else:
                     prod.append(e)
                     if m:
                         product_names.add(m.group(1))
+                        product_counts[m.group(1)] += 1
+            unresolved += len(unres)
             context += len(ctx)
             real = prod
         if real:
@@ -583,16 +634,18 @@ def main():
         # A breakdown of the owners block, not a second judgement: every number below was decided in the
         # loop above, by the same rule the block uses, and the check underneath refuses to print two
         # numbers that disagree.
-        print("perfile: classify product=%d stub=%d context=%d symbols (a breakdown of owners[...], same rule, "
+        print("perfile: classify product=%d stub=%d context=%d unresolved=%d symbols (a breakdown of owners[...], same rule, "
               "same run; these are SYMBOLS, the diagnostic counts are the block above)"
-              % (len(product_names), len(stub_names), len(context_names)))
+              % (len(product_names), len(stub_names), len(context_names), len(unresolved_names)))
+        for sym, n in product_counts.most_common(25):
+            print("perfile: product-symbol %s count=%d" % (sym, n))
         for kind, names in (("product", product_names), ("stub", stub_names), ("context", context_names)):
             if names:
                 print("perfile:   %s: %s" % (kind, ", ".join(sorted(names))))
-        if platform + cascade + stubgap + context + len(objc_sites) > total:
+        if platform + cascade + stubgap + context + unresolved + len(objc_sites) > total:
             print("perfile: CLASSIFY-MISMATCH the classes bill more diagnostics than the run saw "
                   "(classes=%d billed=%d); the block and the breakdown have drifted apart and no number "
-                  "here is safe" % (platform + cascade + stubgap + context + len(objc_sites), total))
+                  "here is safe" % (platform + cascade + stubgap + context + unresolved + len(objc_sites), total))
             return 3
     # The billed set is every diagnostic this run saw, not the ones left after the carve-outs: the block
     # below subtracts each class from it, and subtracting a class from a total that already excluded it is
@@ -609,11 +662,11 @@ def main():
     print("perfile: printed-diagnostics=%d omitted=%d (the printed set is the first 40 of each red file; the "
           "count this gate stands behind is errors=%d, and the classes below; objc-sites are diagnostics of "
           "their own class and are already inside errors, so do not add them again)" % (printed, omitted, total))
-    print("perfile: files=%d population=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d platform=%d platform-files=%d errors=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] stub-gaps=%d context=%d first=%s" % (
+    print("perfile: files=%d population=%d clean=%d red=%d objc-files=%d objc-sites=%d cascade=%d platform=%d platform-files=%d errors=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] stub-gaps=%d context=%d unresolved=%d first=%s" % (
         len(files), len(every), clean, red, objc_files, len(objc_sites), cascade, platform, platform_files,
-        total, accepted_total, max(0, total - platform - cascade - stubgap - context - len(objc_sites)), platform,
+        total, accepted_total, max(0, total - platform - cascade - stubgap - context - unresolved - len(objc_sites)), platform,
         len(objc_sites), cascade, stubgap,
-        context, first or "-"))
+        context, unresolved, first or "-"))
     # Provenance, on every run: a count without the tree and the stub set it was measured against
     # reads as a contradiction the moment someone else measures a different tree (2026-12-22).
     def _tree_id():
