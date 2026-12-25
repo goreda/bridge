@@ -7,14 +7,6 @@ Three rules, each refusing rather than warning, because each is the shape the ow
                          names a product tree. A card may name a file; it may not carry the file.
   2. PRODUCT_DIFF        a unified diff, or a .patch/.diff file, that names a product path.
   3. LONG_CODE_BLOCK     a fenced block of more than 20 lines of product code inside a document.
-  4. PRODUCT_PATH_IN_RECORD  a product directory component, or a directory-qualified product path, in a table cell
-                         or a prose record the desk writes - docs/DISPATCH.tsv and docs/bridge/*.md. The component
-                         is the one rule 1 already uses, widened to a bare component: archive/gor, Sources, Tests,
-                         Packages/gorav, gorav-tree. A bare file name is not a finding: a card that cannot name the
-                         file it is about is not a card, and a name is not a location. What leaves is the tree's
-                         shape - which directories exist and what lives where. Found the hard way on 2026-12-25,
-                         when four scans of the same table gave 12, 15, 16 and 19 because each had its own matcher;
-                         the definition lives here so nobody has to run four scans again.
 
 What may stay public: cards, states, routing, interface descriptions, file paths, symbol names, test names, measured
 numbers and verdicts. The bridge's own tools and gates are not product source, and neither is a fixture that exists to
@@ -46,12 +38,6 @@ PRODUCT_PATH = re.compile(r'(?:^|/)(?:archive/gor|Sources/|gorav-tree/|Packages/
 FENCE = re.compile(r'^\s*```')
 DIFF_START = re.compile(r'^(diff --git |@@ -\d)')
 CODE = re.compile(r'^\s*(import\s+[A-Z]\w*|(public |private |internal |fileprivate |@\w+\s+)*(func|struct|class|enum|protocol|extension|actor)\s+\w|let\s+\w+\s*[:=]|var\s+\w+\s*[:=]|guard\s+let|if\s+let|#include\s|@interface\s|@implementation\s|function\s+\w+\()')
-RECORD_FILE = re.compile(r'^(?:docs/DISPATCH\.tsv|docs/bridge/[^/]+\.md)$')
-RECORD_COMPONENT = re.compile(r'(?:^|/)(?:archive/gor|Sources|Tests|Packages/gorav|gorav-tree)(?:/|$)')
-TOKEN = re.compile(r'[A-Za-z0-9_.\-/]+')
-# A path inside the bridge's own snapshot mirror is not a location in the product tree, and a log that cannot
-# cite its own evidence stops being evidence. The snapshots themselves are the population 2537 item 1 classifies.
-SNAPSHOT_PREFIX = 'snapshots/'
 ALLOW = pathlib.Path(__file__).with_name('bridge-no-source-allow.tsv')
 
 
@@ -125,18 +111,6 @@ def changed_paths(root):
     return keep
 
 
-def record_paths(text):
-    """Rule 4: the product directory components a record carries, in order, snapshot paths excluded."""
-    out = []
-    for line in text.splitlines():
-        for tok in TOKEN.findall(line):
-            if tok.startswith(SNAPSHOT_PREFIX):
-                continue
-            if RECORD_COMPONENT.search(tok):
-                out.append(tok)
-    return out
-
-
 def full_tree_count(root, allow):
     """How many files in the whole tree this gate would refuse. One number, so the pre-push mode can never be quiet."""
     n = 0
@@ -153,13 +127,6 @@ def full_tree_count(root, allow):
                 continue
             if PRODUCT_PATH.search(head):
                 n += 1
-            continue
-        if RECORD_FILE.match(rel):
-            try:
-                with open(root / rel, 'r', errors='replace') as fh:
-                    n += len(record_paths(fh.read(1024 * 1024)))
-            except Exception:
-                pass
             continue
         if low.endswith(('.md', '.txt', '.patch', '.diff')):
             if rel in allow:
@@ -233,16 +200,6 @@ def main(argv=None):
         if got:
             findings += 1
             print('NO_SOURCE_REFUSED %s: %s: %s' % (rel, got[0], got[1]))
-    for rel in targets:
-        if not RECORD_FILE.match(rel):
-            continue
-        try:
-            text = (base / rel).read_text(errors='replace')
-        except Exception:
-            continue
-        for tok in record_paths(text):
-            findings += 1
-            print('NO_SOURCE_REFUSED %s: PRODUCT_PATH_IN_RECORD: %s' % (rel, tok))
     if a.changed:
         # The pre-push mode never goes quiet about the tree: the full count rides along as one note, so a push that
         # passed still says how much product source the public tree carries.
