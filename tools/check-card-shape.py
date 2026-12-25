@@ -55,7 +55,14 @@ def spec_lines(path):
 def check_packet(pdir):
     global cards
     name = os.path.basename(pdir.rstrip("/"))
+    # A packet cut before 2026-12-18 carries its card in TASK.md: that is a format difference, not a defect, and a
+    # reader that only knows SPEC.md reports it as unmeasurable. The card text is read from whichever file the packet
+    # carries; the rules that only the later format can satisfy are named as skipped rather than reported as failures.
     spec_path = os.path.join(pdir, "SPEC.md")
+    task_only = not os.path.isfile(spec_path) and os.path.isfile(os.path.join(pdir, "TASK.md"))
+    if task_only:
+        spec_path = os.path.join(pdir, "TASK.md")
+        skipped_rules.update((160, 161, 162, 163, 164))
     if not os.path.isfile(spec_path):
         fail(name, "no SPEC.md")
         return
@@ -65,11 +72,11 @@ def check_packet(pdir):
     demand = body[-1].strip() if body else ""
     prefix = name.split("-")[0]
 
-    if prefix not in PREFIXES:
+    if not task_only and prefix not in PREFIXES:
         fail(name, "name prefix %r is not one of %s" % (prefix, ", ".join(p + "-" for p in PREFIXES)))
     low = demand.lower()
 
-    if prefix == "implement":
+    if not task_only and prefix == "implement":
         for marker in READONLY_MARKERS:
             if marker in low:
                 fail(name, "164/160 implement- card asks for %r in its last line: %s" % (marker, demand))
@@ -78,17 +85,17 @@ def check_packet(pdir):
             fail(name, "160 implement- card does not name the patch it wants delivered")
         if "ledger" not in "\n".join(lines).lower():
             fail(name, "160 implement- card names no LEDGER row")
-    elif prefix in ("review", "report"):
+    elif not task_only and prefix in ("review", "report"):
         if not any(m in low for m in ("review", "report", "read-only")):
             fail(name, "161 %s- card never says review, report or read-only" % prefix)
         if "patch applicable" in low:
             fail(name, "161 %s- card demands a patch; that is an implement- card" % prefix)
 
-    if not demand.startswith("Executable acceptance:"):
+    if not task_only and not demand.startswith("Executable acceptance:"):
         fail(name, "162 last non-empty line is not the acceptance sentence: %s" % demand)
-    if "`bash run.sh`" not in demand:
+    if not task_only and "`bash run.sh`" not in demand:
         fail(name, "162 acceptance sentence names no command in backticks: %s" % demand)
-    if "Executable acceptance:" in "\n".join(lines[:-1]) and demand.startswith("Executable acceptance:"):
+    if not task_only and "Executable acceptance:" in "\n".join(lines[:-1]) and demand.startswith("Executable acceptance:"):
         others = [ln for ln in lines[:-1] if ln.strip().startswith("Executable acceptance:")]
         if others:
             fail(name, "162 SPEC carries %d acceptance sentences; the dispatch carries one" % (len(others) + 1))
@@ -147,7 +154,7 @@ def check_packet(pdir):
                         digests += 1
         if not digests:
             fail(name, "163 Base says %s unreproducible, and no pins row carries a slice digest to stand on" % product)
-    elif not base:
+    elif not task_only and not base:
         fail(name, "163 no `Base: <product> <sha>` line naming the tree this card was cut from, and no `Base: <product> unreproducible (<reason>)` line either")
 
     # A card that declares its coordinates private must not publish them. On 2026-12-23 a card said in its SPEC
@@ -201,8 +208,6 @@ def check_packet(pdir):
         if found:
             fail(name, "a card whose coordinates are private carries %s in its public files" % ", ".join(sorted(set(found))))
     elif base:
-        # A card whose base is unreproducible reaches this point with no base sha line, and the block below reads
-        # one: on 2026-12-25 that shape raised IndexError instead of a verdict, and a crash is not a check.
         product, got = re.split(r"\s+", base[0].split(":", 1)[1].strip())
         got = got.strip("`")
         seen = []
@@ -273,6 +278,9 @@ def discover():
     return kept
 
 
+skipped_rules = set()
+
+
 def main():
     # An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09):
     # this gate has no flags, so a -- argument is a caller's mistake and reading it as a path either fails with
@@ -300,7 +308,12 @@ def main():
     if fails:
         print("CARD_SHAPE_RED cards=%d fail=%d" % (cards, len(fails)))
         return 1
-    print("CARD_SHAPE_OK cards=%d fail=0" % cards)
+    # A packet cut before 2026-12-18 carries TASK.md and predates rules 160-164: those are named as skipped rather
+    # than counted as passes, because a rule that was never applied is not a check that passed.
+    if skipped_rules:
+        print("CARD_SHAPE_RULES_SKIPPED %s (packet cut before 2026-12-18: the card text is TASK.md)"
+              % ",".join(str(r) for r in sorted(skipped_rules)))
+    print("CARD_SHAPE_OK cards=%d fail=0%s" % (cards, " format=task-only" if skipped_rules else ""))
     return 0
 
 

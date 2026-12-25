@@ -47,6 +47,53 @@ One of those five carries a separate fact that is a record and not a defect to r
 happened; the ledger simply never held its pin. It is written down here rather than corrected, because a pin invented to fill
 the gap would be a false record of a real dispatch.
 
+## A row that points at another row names the packet path, not the pin
+
+When one row's cell says another row superseded it, the sentence names the packet: `superseded by the row dispatched
+2026-12-23T17:19:38 at packet packets/dia-20261223-1644/...`. A 40-character pin in a status cell is a product revision
+written on a public surface, and the pre-push gate refuses it as `BARE_SHA_IN_RECORD`: on 2026-12-25 fourteen cells carried
+one and the landing was stopped, correctly. The packet path says which card is meant, it is already public, and it resolves
+for a reader who has the tree.
+
+## A row pins the card's newest cut, and a retired row pins the cut it dispatched
+
+The current row for a card carries the pin of that card's **newest** cut: a row that pins an older cut while a newer one
+exists records the card's state as of an older moment. A retired row is the exception and keeps its own pin, because it
+records the cut it actually dispatched; that is history, not staleness.
+
+How to tell them apart, mechanically: list the card's directories under `packets/`, take the newest, and ask whether the
+row's pin carries that directory (`git cat-file -e <pin>:<packet>/SPEC.md`, or `TASK.md` for a packet cut before
+2026-12-18). Measured on 2026-12-25 over 1,050 rows: 980 pins carry the card's newest cut, 22 do not, and 48 have no pin
+or no directory. Of the 22, every current row was already correct once the supersession rows were retired - the stale pins
+sat on the retired rows, where they belong - and 11 pointed at a directory that carries no card file at all, which is the
+next rule rather than a pin question.
+
+## A row may only point at a directory that carries a card
+
+`packets/<stamp>/<card>/` is a card directory only when it carries `SPEC.md` or `TASK.md`. A row that points anywhere else
+- a payload directory holding only `files/`, a bundle directory holding other directories, a stamp directory holding another
+card, a directory of test files, or a directory holding a document that is not a card - is misclassified, and its state
+describes something that was never a card.
+
+Measured on 2026-12-25: eleven rows pointed at directories with no card file. They are marked `not-a-card-directory
+(<reason>)` in the status cell and leave the dispatch queue; the rows are not deleted, because a row that was wrong once is
+still the record of what was believed. The reasons are a closed set: `payload-only`, `bundle-dir`, `stamp-dir`,
+`test-files`, `document-not-a-card`. A document under another name (`PROBLEM.md`, `README.md`, an assertion note) is not a
+card, and treating one as a card invents a card that was never cut.
+
+## A card cannot be cut without an integrator and a target tree
+
+`integrator` and `target_tree` are not optional cells. A return whose integrator was never recorded is a return nobody
+lands, and the place to refuse it is the cut, where the name can still be found - not the return, weeks later, when the lab
+has done the work and the card sits in a queue with no owner.
+
+`tools/check-cut-integrator.py` runs inside `docs/bridge/precut.sh`, so a cut whose card names neither cell does not leave
+the desk. A blank means empty or `-`: a dash is not an answer.
+
+Measured on 2026-12-25 over the whole ledger: 680 live rows are missing one of the two cells, and 8 `returned-unlanded`
+rows are missing both. Of those 8, one card's own SPEC names its tree (kni) and the seat can be derived; seven name no tree
+anywhere, and those are recorded as `no integrator was ever recorded` rather than filled with a guess.
+
 ## Why the rule is here and not in the TSV
 
 A `#` comment line inside `docs/DISPATCH.tsv` breaks the desk card-pointer gate: its resolver reads line 0 as the header
