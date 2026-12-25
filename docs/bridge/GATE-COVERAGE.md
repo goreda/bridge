@@ -9,6 +9,22 @@ this page. A row that still names files is marked as a list, with the reason it 
 | --- | --- | --- |
 | `tools/check-bridge-no-source.py` | a whole source file, a product diff, a long code block, a product path in a record cell, a sha that names no path | every tracked file at HEAD (`git ls-tree -r`), by DEFINITION: nothing is enumerated, so a file added tomorrow is measured. It refuses only on the paths a push changes; the full-tree count rides along as one number. |
 | `tools/check-public-coordinates.py` | product coordinates in the desk's records (product sha, product file, `file:line`, `Symbol :NN`, a product directory path, a camelCase case name), and, since 2026-12-25, two classes that may not be present at all: a ref name that is not the default branch, and an object id this repository cannot show | every tracked file under `docs/bridge/`, discovered with `git ls-files`, plus the root desk records discovered by name (`QUEUE*`, `RETURNS*`, `INBOX*`, `LAB-BOARD*`) and `docs/DISPATCH.tsv`. By DEFINITION: a new document is in the surface with no edit to the gate. |
+### A hot file gets one writer, or one patch
+
+Written 2026-12-25 (main), after one file was cut against three times in an evening. `tools/check-packet-manifest.py`
+had three writers with no order between them: each landed a change, and each landing invalidated a patch that had
+already been cut, verified and reported. Three verification cycles, and one evening of a seat asking which cut was the
+real one.
+
+The rule: **a patch that modifies a hot file - one that other patches in the queue also modify - either lands first or
+is not cut separately.** A cut is a claim that what it applies onto exists on the origin branch; a second writer to the
+same function makes that claim false without anybody being wrong. The cost of waiting is minutes; the cost of two cuts
+in flight over one file is every number in both reports becoming provisional.
+
+How to apply it without a meeting: before cutting, name the files the patch touches and check whether anything else in
+the queue touches them. If something does, either take the file for this round (the other patch waits) or fold the
+change into the patch that is already cut. Both are cheap. Cutting anyway is the expensive third option.
+
 ### An empty scope is not a pass and not a failure
 
 Written 2026-12-25 (main), after a day of greens that were about nothing. A gate has three outcomes, not two:

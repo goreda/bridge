@@ -87,6 +87,25 @@ def plain_row_case():
                               capture_output=True, text=True, env=env, cwd=str(root))
 
 
+def desk_case(with_row):
+    """A desk card is queued like any other: a row in QUEUE-DESK.md, or it is red.
+
+    2026-12-25 (main): `desk` was a lab with no queue file, so the gate printed CUT_QUEUED_NO_LAB_QUEUE and counted
+    the card as bridge-internal. That was true while the desk had no queue; QUEUE-DESK.md exists now, so the same card
+    is red without its row and green with it - the exception was a fact about the tree, not a permanent shape.
+    """
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        (root / "docs").mkdir()
+        (root / "docs" / "DISPATCH.tsv").write_text(HEAD + "a-card\tdesk\t2026-12-25\tx\t\tunrecorded\t\t\t\t\t\t\t\n", encoding="utf-8")
+        (root / "packets" / "dia-20261225-0320" / "a-card").mkdir(parents=True)
+        (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n", encoding="utf-8")
+        (root / "QUEUE-DESK.md").write_text("# QUEUE — desk\n\n" + ("| `a-card` | `desk` | cut | `packets/dia-20261225-0320/a-card` | `assert test x` | cut, not landed |\n" if with_row else ""), encoding="utf-8")
+        env = dict(os.environ, CUT_ROOT=str(root))
+        return subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "check-cut-is-queued.py"), "packets/dia-20261225-0320"],
+                              capture_output=True, text=True, env=env, cwd=str(root))
+
+
 def no_lab_queue_case(lab):
     """A lab with no queue file is bridge-internal, not unlabelled; a card with no row at all stays red.
 
@@ -127,16 +146,23 @@ def main():
     plain = plain_row_case()
     plain_ok = plain.returncode == 0 and "CUT_QUEUED_OK" in plain.stdout
     print(("PASS" if plain_ok else "FAIL") + f" plain-row-shape={plain.returncode} ({plain.stdout.strip().splitlines()[0] if plain.stdout.strip() else ''})")
-    desk = no_lab_queue_case("desk")
-    desk_ok = desk.returncode == 0 and "CUT_QUEUED_NO_LAB_QUEUE" in desk.stdout
-    print(("PASS" if desk_ok else "FAIL") + f" desk-lab-no-queue={desk.returncode} ({desk.stdout.strip().splitlines()[0] if desk.stdout.strip() else ''})")
+    # 2026-12-25 (main): the desk's exception ended when QUEUE-DESK.md was created. A desk card without its row is red
+    # now, and the no-queue branch is proven with a lab that genuinely has no queue file.
+    desk_red = desk_case(False)
+    desk_green = desk_case(True)
+    desk_ok = (desk_red.returncode == 1 and "CUT_QUEUED_MISSING" in desk_red.stdout
+               and desk_green.returncode == 0 and "CUT_QUEUED_OK" in desk_green.stdout)
+    print(("PASS" if desk_ok else "FAIL") + f" desk-card-without-row={desk_red.returncode} with-row={desk_green.returncode}")
+    noq = no_lab_queue_case("gor")
+    noq_ok = noq.returncode == 0 and "CUT_QUEUED_NO_LAB_QUEUE" in noq.stdout
+    print(("PASS" if noq_ok else "FAIL") + f" lab-with-no-queue-file={noq.returncode} ({noq.stdout.strip().splitlines()[0] if noq.stdout.strip() else ''})")
     none = no_lab_queue_case("")
     none_ok = none.returncode == 1 and "CUT_QUEUED_UNLABELLED" in none.stdout
     print(("PASS" if none_ok else "FAIL") + f" no-dispatch-row={none.returncode} ({none.stdout.strip().splitlines()[0] if none.stdout.strip() else ''})")
     b = bad_dir_case()
     b_ok = b.returncode != 0 and "CUT_QUEUED_BAD_DIR" in (b.stdout + b.stderr)
     print(("PASS" if b_ok else "FAIL") + f" positional-not-a-dir={b.returncode}")
-    ok = red.returncode == 1 and "CUT_QUEUED_MISSING" in red.stdout and green.returncode == 0 and "CUT_QUEUED_OK" in green.stdout and c_ok and w_ok and b_ok and desk_ok and none_ok and plain_ok
+    ok = red.returncode == 1 and "CUT_QUEUED_MISSING" in red.stdout and green.returncode == 0 and "CUT_QUEUED_OK" in green.stdout and c_ok and w_ok and b_ok and desk_ok and noq_ok and none_ok and plain_ok
     print(("PASS" if ok else "FAIL") + f" empty-queue={red.returncode} ({red.stdout.strip().splitlines()[0] if red.stdout.strip() else ''}) with-row={green.returncode}")
     print("TEST_CUT_QUEUED_" + ("OK" if ok else "FAILED"))
     return 0 if ok else 1

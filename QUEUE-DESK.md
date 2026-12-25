@@ -7,3 +7,6 @@ noticed, and it leaves this file only when its landing is recorded in `docs/DISP
 | card | claiming seat | cut | packet | landing assertion | state |
 | --- | --- | --- | --- | --- | --- |
 | implement-the-manifest-test-can-reach-its-own-case | desk | 2026-12-25 16:15 +03 | packets/dia-20261225-1615/implement-the-manifest-test-can-reach-its-own-case | `assert test python3 tools/test-check-packet-manifest.py` | cut, not landed |
+| implement-a-gate-must-not-report-against-a-ref-it-cannot-resolve | desk | 2026-12-25 14:37 +03 | packets/dia-20261225-1437/implement-a-gate-must-not-report-against-a-ref-it-cannot-resolve | none yet - cut before the landing rule, the packet carries no LANDING.txt | cut, not landed |
+| implement-the-landing-helper-cannot-land-a-pure-move | desk | 2026-12-25 14:46 +03 | packets/dia-20261225-1446/implement-the-landing-helper-cannot-land-a-pure-move | none yet - cut before the landing rule, the packet carries no LANDING.txt | cut, not landed |
+| implement-a-bare-component-word-is-not-a-product-path | desk | 2026-12-25 15:00 +03 | packets/dia-20261225-1500/implement-a-bare-component-word-is-not-a-product-path | none yet - cut before the landing rule, the packet carries no LANDING.txt | cut, not landed |

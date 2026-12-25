@@ -36,7 +36,11 @@ import gatebase  # noqa: E402
 import sys
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
-QUEUES = {"1ns": "QUEUE-1NS.md", "in2": "QUEUE-IN2TINCT.md"}
+# 2026-12-25 (main): `desk` is a lab with a queue now. A card whose defect and fix are both in bridge tooling has no
+# product lab to own it, and until today the gate could only say "a bridge-internal card, not unqueued work" - true,
+# but it meant the desk's own cards were the one class nobody checked a row for. QUEUE-DESK.md is that queue, and the
+# desk is named in the DISPATCH row as the claiming seat.
+QUEUES = {"1ns": "QUEUE-1NS.md", "in2": "QUEUE-IN2TINCT.md", "desk": "QUEUE-DESK.md"}
 # 2026-12-25: this pattern required a backtick right after the pipe, and neither queue file writes one - the rows
 # read `| in2-222 | `recorded` | ...` and `| 1ns-278 | `open` | ...`, with the backticks on the STATE cell. So
 # every current row in QUEUE-IN2TINCT.md and QUEUE-1NS.md was invisible to this gate, and the two cards queued at
