@@ -99,7 +99,11 @@ done
 for f in "$INC"/libav*.h; do [ -f "$f" ] && cp "$f" "$OUT"/ 2>/dev/null; done
 
 if [ -n "${EXTRA_CONFIG:-}" ] && [ -f "$EXTRA_CONFIG" ]; then cp "$EXTRA_CONFIG" "$OUT/config.h"; fi
-TREE_SHA=$(cd "$OUT" && find . -type f -print0 | sort -z | xargs -0 sha256sum 2>/dev/null | sha256sum | cut -d' ' -f1)
+# MANIFEST.txt is excluded from the hash it records: it carries "staged at" and the previous tree sha, so
+# hashing it made this value change on every staging of the same pinned tarball (measured 2026-12-25:
+# e45678838544 then 397c6ab2deed, 4612 files both times). A provenance value that changes per run cannot be
+# a key, and this one is quoted in every verdict's ffmpeg= line.
+TREE_SHA=$(cd "$OUT" && find . -type f ! -name MANIFEST.txt -print0 | sort -z | xargs -0 sha256sum 2>/dev/null | sha256sum | cut -d' ' -f1)
 {
   echo "# ffmpeg include tree, staged by rig/swift-check/ffmpeg-include.sh"
   echo
