@@ -1351,6 +1351,21 @@ def main():
         print("verdict: tree restored to its pre-run bytes: %d created removed, %d restored, "
               "%d created directories removed" % (removed, restored, removed_dirs))
 
+    # The record file is the run's own artefact and is meant to be committed with the landing, so it is written
+    # into the measured tree on purpose, after the restore above - it is not debris and it is not part of the
+    # pre-run tree. Its name carries the TREE sha, not a commit sha, so it can be produced before the commit
+    # exists: the delivery tree has been a tree with no verdict of its own since 02:35Z on 2026-12-25, which is
+    # how "which gate ran on this sha" became unanswerable (main, 2026-12-25).
+    record = Path(tree) / "architecture" / ("gor-perfile-verdict-%s-%s.txt"
+                                            % (sha[:10] or "unrecorded", socket.gethostname()))
+    try:
+        record.parent.mkdir(parents=True, exist_ok=True)
+        record.write_text("\n".join(lines) + "\n")
+        print("verdict: record %s (deliberate: commit this file with the landing; it is not part of the "
+              "pre-run tree)" % record)
+    except OSError as e:
+        print("verdict: record NOT written: %s" % e)
+
     print("verdict: %s tree=%s stages=%s -> %s" % (verdict, sha, ",".join(stages), out_path))
     for s in stages:
         st, det = results.get(s, ("NOTRUN", "stage not run"))
