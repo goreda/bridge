@@ -5,3 +5,6 @@
 # Why the rule exists: the clearance rule was added as 29 on 2026-12-23 (DESK-RULES-REVISIONS.md revision 16). By
 # 2026-12-26 rule 29 was a rule about patches and the clearance rule had no number at all; the clearance rule is now
 # 45. A tool docstring citing 29 pointed at a different rule for three days, and nobody could see it from the text.
+10	retired 2026-12-26: the rule was dropped from DESK-RULES.md in commit e73878f91 ("the floor comes out, the
+	# dispatched-field line goes in") and no record of the retirement was kept. Its text is recoverable at that
+	# commit's parent, and it read: "A green is a line the check printed, for the target the run executed". A number that disappears without a record takes its rule with it.
