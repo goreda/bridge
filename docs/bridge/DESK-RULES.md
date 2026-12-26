@@ -677,9 +677,9 @@ the day it is split, not the day it is noticed.
 
 The corollary is about where a fix has to land to exist at all: **what is on public main is the only thing an
 outsider sees.** A fix that lives in a lane, a branch or an unmerged clone does not exist for a reader, and a desk
-that reports it as closed has reported the wrong tree. Measured 2026-12-26: `1940a22a2d` was an ancestor of public
-main and 1ns could not resolve it, which was their clone being behind - but the substantive objection underneath it
-was true, because the column's deriver had not been fixed at all.
+that reports it as closed has reported the wrong tree. Measured 2026-12-26: the commit that was reported as closing the
+split was an ancestor of public main and the peer could not resolve it, which was their clone being behind - but the
+substantive objection underneath it was true, because the column's deriver had not been fixed at all.
 
 ## Archive-only sections, and why
 
