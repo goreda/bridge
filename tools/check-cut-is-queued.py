@@ -424,6 +424,18 @@ def worktree_dirs():
     return [pathlib.Path(d) for d in cut_dirs_from_paths(paths)]
 
 
+# A card is a directory that carries its own marker file; a subdirectory is not a card because it is a
+# subdirectory. Measured 2026-12-26: packets/w-0218-photon-source-noise holds evidence/, media/, results/ and
+# product-root-* as its BODY, and the gate counted each as a card and printed eight CUT_QUEUED_UNLABELLED lines
+# for one packet that has a DISPATCH row. Writing DISPATCH rows for those directories would have made the ledger
+# call a card something that is not one, which is worse than the gate being wrong.
+CARD_MARKERS = ("SPEC.md", "MANIFEST.tsv", "run.sh", "LANDING.txt")
+
+
+def carries_marker(d):
+    return any((d / m).is_file() for m in CARD_MARKERS)
+
+
 def cut_dirs(argv, use_ref=False, window=0):
     if argv:
         bad = [a for a in argv if not (ROOT / a).is_dir()]
@@ -500,6 +512,7 @@ def main(argv):
         note_manifest_only()
         return 0
     cards = bad = internal = 0
+    markerless = []
     for d in dirs:
         ok, why = stamp_ok(d)
         if not ok and str(d) in ahead_frozen():
@@ -509,6 +522,11 @@ def main(argv):
             print(f"CUT_DIR_AHEAD {d}: {why}")
             bad += 1
         for sub in sorted(p for p in (ROOT / d).glob("*") if p.is_dir()):
+            if not carries_marker(sub):
+                # Not a card, and not silently either: the count is printed with the pass line so a directory
+                # nobody counted cannot be mistaken for a directory nobody had to count.
+                markerless.append("%s/%s" % (d, sub.name))
+                continue
             cards += 1
             card = sub.name
             lab_name = lab.get(card, "")
@@ -533,15 +551,23 @@ def main(argv):
                 print(f"CUT_QUEUED_MISSING {card}: no row in {want} (cut in {d})")
                 bad += 1
     note_manifest_only()
-    print(f"cut_queued cards={cards} violations={bad} no_lab_queue={internal} "
+    if markerless:
+        # Named, counted, on every pass line: a directory this run did not count as a card is not a directory it
+        # checked, and a count that hides its own exclusions is how "cards=9" read as nine cards when it was one
+        # packet's body. The list is capped so one large packet cannot flood the log.
+        print("CUT_QUEUED_NO_MARKER %d director%s under packets/ carry no card marker (%s) and are not counted as "
+              "cards: %s%s"
+              % (len(markerless), "y" if len(markerless) == 1 else "ies", ", ".join(CARD_MARKERS),
+                 ", ".join(markerless[:8]), "" if len(markerless) <= 8 else " (+%d more)" % (len(markerless) - 8)))
+    print(f"cut_queued cards={cards} violations={bad} no_lab_queue={internal} no_marker={len(markerless)} "
           f"manifest_only={len(MANIFEST_ONLY)} date-directories ({sum(len(v) for v in MANIFEST_ONLY.values())} packets)")
     # 2026-12-25 (main): the token line was bare and the numbers sat on the line above it, so a green read as a
     # green about nothing in particular. Count and scope go on the pass line, the way PLACED_OK carries its own.
     _mo = "%d date-directories (%d packets)" % (len(MANIFEST_ONLY), sum(len(v) for v in MANIFEST_ONLY.values()))
-    print(("CUT_QUEUED_RED cards=%d violations=%d no_lab_queue=%d manifest_only=%s"
-           % (cards, bad, internal, _mo)) if bad
-          else ("CUT_QUEUED_OK cards=%d violations=0 no_lab_queue=%d manifest_only=%s"
-                % (cards, internal, _mo)))
+    print(("CUT_QUEUED_RED cards=%d violations=%d no_lab_queue=%d no_marker=%d manifest_only=%s"
+           % (cards, bad, internal, len(markerless), _mo)) if bad
+          else ("CUT_QUEUED_OK cards=%d violations=0 no_lab_queue=%d no_marker=%d manifest_only=%s"
+                % (cards, internal, len(markerless), _mo)))
     return 1 if bad else 0
 
 
