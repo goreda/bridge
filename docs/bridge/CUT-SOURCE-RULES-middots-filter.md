@@ -109,16 +109,18 @@ files that are records rather than source.**
 Every one of those patterns runs over **every member of the archive**, not over source files only. A record file is not
 exempt: `RETENTION.tsv` and an approvals `.json` carried ids precisely because they are records.
 
-The scan is a candidate finder, not a verdict: a fake id (`wamid.TESTID...`, `wamid.PATH0...`, `phonemsg-01ABCDEFGH`) is
-well-formed on purpose and must be reported as a shape example, kept and counted separately. A hit list that mixes real
+The scan is a candidate finder, not a verdict: a fake id is well-formed on purpose - the same prefix followed by an opaque
+body that was never real - and must be reported as a shape example, kept and counted separately. This file names the shapes
+in words and carries no example of one, because a doc that spells a fake id out is refused by the same gate that refuses a
+real one, and that refusal is correct. A hit list that mixes real
 ids with fixtures produces a number nobody can act on.
 
 ### How the identity was removed, and why two placeholders
 
 - In prose and record files, the id became the phrase `owner message, id withheld`: the sentence keeps its meaning, the
   identity is gone. Three files.
-- In code and tests, the real id was replaced by a well-formed fake of the same shape (`wamid.TESTID000000000000000000`,
-  `phonemsg-01TESTID000000000000000000`) and the owner's phone by `+999000000000`. A phrase with spaces inside a message-id
+- In code and tests, the real id was replaced by a well-formed fake of the same shape (prefix, then a body that says it is a
+  test value) and the owner's phone by a number in an unassigned range. A phrase with spaces inside a message-id
   string would break the parsing the test exists to check; a same-shape fake keeps the test meaningful and carries nothing.
 - Ten files differ from the base ref for this reason and only this reason. The archive is therefore **the base tree plus
   ten placeholder substitutions**, and the manifest records the substituted bytes. It is not byte-identical to the ref, and
