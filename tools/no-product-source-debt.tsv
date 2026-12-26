@@ -3,7 +3,7 @@
 # The gate refuses any finding that is not here; the count below may only fall.
 # The block rows this list used to carry were redacted from the cards: see docs/bridge/REDACTIONS.tsv,
 # where 64a97f1f4 records blocks=906 and the true count is 900 (see fffde3b83).
-# count=113
+# count=97
 artifacts/HDR-P-GOR-114-115-source-review/verify.py	b497102828f78ddd8bdeb2a61c976a7f66ac6acc7d54ae036d8d161cc252a70d	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 deliveries/gor-inventory-provenance-20261219-r2/histogram.py	78622eb152749f271ca92754671b712f57c60a42706b170045c206f6e74dff49	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 deliveries/gor-inventory-provenance-20261219/check-delta-disjoint.py	1c4a2c0a27e52850b59111c5d4f8433d79805dbed8649bee37744ea41f0edc10	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
@@ -76,31 +76,15 @@ returns/1ns-95/measure_1ns95.py	b3b7b69c39b5d411f3e7a38a90ad2e4d5b76362d8e7dbe22
 returns/RET-W0284-avformat-einval/server.py	e366be89bc4564a2463d227bf2fce9485e4f862a8f813d54e3b980dd16d70d9c	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-108/out/scripts/rm1.py	6a3027853f9204f3c7e65c262a01ead31b46d39da24ea7a61fa0c88f5b9d247f	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-108/out/scripts/scan.py	fca68ac37c82ead0395d69385f6236cd7a65bc58f8207f781a87696368d90745	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-14/layer_check.py	aa33f32e03c6f57e631ed731361b4e13bde39de857e4c8c7990a27bf053c6ad5	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-14/run_fixtures.py	31f4da0c9d5c2c17d1805f1839ddea1e18b172f05dce2cf936a978f1578312ce	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-166/check-decls.py	864dc90e5e777048250c50fc9ef9f964d6f81b43e5d2b59d4c4539b6edcec71c	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-182/scripts/check-decls.py	492c7292757ae0a29284f5e9360bc2fd643c27411c191f7c5eb1c2bda9b2cbb7	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-182/scripts/tests/test_check_decls.py	bad549e12c71d725400297a1f085696dedf95ba52f04b0830a725110630de6b4	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-2-v1/gen_swift.py	595b327ab1b2016097abab62b22f6fa4af1c6e86791cf40cc6502f5021d05ca3	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-2-v2/gen_swift.py	595b327ab1b2016097abab62b22f6fa4af1c6e86791cf40cc6502f5021d05ca3	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-2/gen_swift.py	595b327ab1b2016097abab62b22f6fa4af1c6e86791cf40cc6502f5021d05ca3	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-20/ci/layer_check.py	aa33f32e03c6f57e631ed731361b4e13bde39de857e4c8c7990a27bf053c6ad5	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-20/layer_check.py	aa33f32e03c6f57e631ed731361b4e13bde39de857e4c8c7990a27bf053c6ad5	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-20/run_ci_tests.py	d3af20cc809069f83be21396146ff7cb49dae573c4071c65aa70d5a9c75f70fc	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-20/run_fixtures.py	31f4da0c9d5c2c17d1805f1839ddea1e18b172f05dce2cf936a978f1578312ce	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-29-r2/build.py	a55c6bcc0d819a794c0ffd406de0b1f58402083e0b568ad782cdf5a8c2ab6ae7	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-29/build.py	a55c6bcc0d819a794c0ffd406de0b1f58402083e0b568ad782cdf5a8c2ab6ae7	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-3/refgen.py	9090ac448e296c8eef7340dd614fcf0e529fa5fdb04e0f675add5224818006f6	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-36/ci/layer_check.py	df2b346dba67d8a97f1283c55a63bfbbdadebaf50a03f4af69e453a50d8b2705	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-36/layer_check.py	df2b346dba67d8a97f1283c55a63bfbbdadebaf50a03f4af69e453a50d8b2705	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-36/run_ci_tests.py	3195f86c70058da43676447742f1ba3e9cd5cee4a1f5ca341413f8c3335f89b9	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-36/run_fixtures.py	5570fe95181c65246dea1cf27270ec2162bbc26269b6e745b7638b764c9907d3	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-44/ci/layer_check.py	bb88a5c6c47f40940c70b8cc1458c0501a80c50d0a15c74273c39a139e88fcf6	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-44/layer_check.py	bb88a5c6c47f40940c70b8cc1458c0501a80c50d0a15c74273c39a139e88fcf6	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-44/run_ci_tests.py	3195f86c70058da43676447742f1ba3e9cd5cee4a1f5ca341413f8c3335f89b9	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-44/run_fixtures.py	a8c235b95eb143bd45828270aba0e276cbfd2e19a766751cddcd599ebe924f79	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-5-v2/layer_check.py	569e9e9fbe891d97655e663b2f217752b44b20a78460a7be4a1b0e84afd58d6d	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
-returns/in2-5/layer_check.py	debc5af458a57d5b3dbf6d08f51657c49b28e49bf9796645e111fdadc6c8139c	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-71/measure_seek0.py	196549f994d66c680b6078a37f55d3036ffe1413c77d8a11f874aee03dbb71c5	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-73/landing.py	f45d895736c5575089d9ab512e4561586767ea5fae976d90e62d11bafbd4d7da	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
 returns/in2-73/make_tables.py	77b6778bdac988ceaf3105f7c92ab0ddfc6b6f5fbb84267b84550233efe62b59	PRODUCT_SOURCE	carried from the measurement at 69a5b50e6
