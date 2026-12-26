@@ -80,6 +80,8 @@ Archive: 82, 97, 116, 117, 120, 124, 125, 144, 189, 192, 201, 202.
 
 A populated `dispatched` field is not evidence that a card is running. Running means dispatched, with no return and no close recorded against it: on 2026-12-24 nine cards were counted as running or queued at two labs and all nine had either returned or never been sent - 0512, 0607, 1020, 0547, 1412, 0853, 1109, 0113 and 0759 - because the rows that said dispatched were never moved when the returns arrived. A count that can be produced without reading the returns will lie, and it will lie in the direction that looks like coverage. The count reads the returns. No gate may decide anything from free prose in a row: if a fact matters to a gate it gets a field, and the field is read from its own record. Four of today's defects were the same shape - a populated dispatched field taken as running, a clearance sentence that could not tell not-asked from refused, a row whose authority was 'carried forward by an order', and a basis that a gate recognised by the words 2026-12-22 appearing in a row. Each one went green because a sentence was there and red when the sentence changed, and the sentence was never the fact. The ledger's states are closed for the same reason: a card that has returned and not landed is `returned-unlanded <reason>`, and a card waiting on something outside the desk's hands is `blocked <reason> <date>`, with reasons from a fixed set. A blocked row is printed by name on every run so it is never invisible, and a block older than seven days turns red, because a block that lasts a week has stopped being a block and become an omission.   The clearance cell is read from CLEARANCE.tsv by tools/sync-clearance-column.py and is never typed: `cleared`, `refused`, `not-asked`, taken from the note's own first word. A note that only carries a previous order forward is not a verdict and reads not-asked, because an authority borrowed from a sentence is not a signature. Incident: a card sat an hour and forty-seven minutes looking like it was waiting for a clearance that had already been refused, because every row wrote the same sentence whatever the table said.A return is copied to custody, digested and recorded on receipt, and only then acknowledged: an acknowledgement that comes before the copy is a promise the record cannot keep. On 2026-12-24 a return was acknowledged at 07:59 and could not be produced at 13:29; it was found in a downloads directory by size and digest, and no name search could have found it because the files arrived as batch members with numeric prefixes. The same day made the same point twice: a name is transport metadata and a digest is identity.A red for a condition outside our control does not belong in the ledger at all: it blocks every other push and hides the difference between our defect and the owner's decision.
 
+A card's text is not a packet without its payload. How a card's source reaches a lab at all is rule 38.
+
 ## 11. A check that does not stand in front of the thing it guards is not a check
 
 `queue-shape-check.py` was written at 13:19 and the 13:25 cut wrote the row with four cells instead of five and trailing whitespace on it: the check was right and simply not in the routine, so the first reader to see the red was somebody else. A gate is a gate, not a rule to keep in mind: nine re-cut rounds were spent on cards whose checks were advisory. A finding is cleared by changing the thing it found, never by narrowing the instrument that found it. A file name a card introduces is checked before the cut, four flights that came back without a verdict were a form the desk could have printed, and the `waiting on:` line is written from the last relay read rather than from memory.
@@ -359,6 +361,48 @@ The general form: before trusting what the routine path reports, ask which mode 
 "the cheap one", the routine is measuring the cheap thing. Both modes now measure the whole list, and its findings ride as a
 debt that may only shrink, so the expensive truth appears on the push line instead of waiting for someone to run the gate by
 hand (2026-12-26).
+
+Archive: none. The reason is the measurement in this rule, not an incident.
+
+## 38. A card's source reaches a lab as a per-card private packet, cut once and pinned
+
+Block 2536 took product source off the public bridge, and with it the carriage every earlier card relied on: a card cut
+before it can be written perfectly and still be unsendable, because nothing in it carries the bytes a lab needs to resolve
+its own paths. The shape that works is a packet assembled per card and sent privately: a filtered subtree archive pinned to
+a commit, a manifest of that archive, the card text, the witness, and a private assignment. A whole-repo archive was refused
+and a single file was refused, which is what makes this a rule rather than one option among several. The lab needs enough
+tree for the card's paths to resolve, and no more tree than the card's boundary.
+
+The five attachments, and what each one is for:
+
+1. The subtree archive: the project tree filtered to the card's root, at a commit, with repo-relative paths kept, so the
+   card's paths resolve inside the packet exactly as they resolve in the product. It carries the file the card patches,
+   not the neighbouring module that happens to be open: a packet holding a plausible file the card does not name is the
+   most expensive kind, because it unpacks, compiles and returns a result about the wrong component.
+2. The manifest: one row per archived file with path, bytes, sha256 and the git blob it came from. It is how a lab shows the
+   packet it unpacked is the packet that was cut, without a second channel to ask.
+3. The card text: the delta, the acceptance condition, and the base the card was measured against.
+4. The witness: the runner or check the lab will use to show the condition went green, when the card names one.
+5. The private assignment: what to apply, on what base, and what not to touch. It is the only attachment that carries
+   instructions, and it carries them because the public card cannot name a private pin. It also carries the coordinates,
+   and where the same line sits at one number in the packet's tree and another in the product's own main, it names both
+   and says which tree each belongs to. A packet without that sentence gets the coordinate wrong in the direction that
+   looks right: the lab edits a line that reads identically and is not the line the card measured.
+
+Three roles, and none of them does another's. Ops cuts the archive from the private tree, pins it to a commit and reports the
+counts. The desk writes the card and the private assignment, and checks the packet against the paths the card names. The i2i
+seat sends, inside five attachments and twenty megabytes. The desk does not cut the archive, and the seat does not assemble
+the packet.
+
+Exclusions are named as classes rather than as a list of files, and each class carries its one-line reason in the manifest
+header: other products' trees, generated and vendored material, build output and binaries, secrets and personal data, and
+anything outside the card's root. A manifest that only lists what was left out leaves the lab unable to tell a boundary
+from an omission.
+
+Two properties are cheap at the cut and expensive afterwards. The archive is pinned to a commit and never regenerated: a
+re-cut is a new archive with a new sha, never the old archive rebuilt against a new base, because the manifest's identity is
+the sha of the bytes that were actually sent. And the counts are reported before packaging, because a packet whose size
+nobody predicted fails at the attachment limit after the cut, the pin and the manifest are already done.
 
 Archive: none. The reason is the measurement in this rule, not an incident.
 
