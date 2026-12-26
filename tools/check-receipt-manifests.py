@@ -200,7 +200,7 @@ PRIVATE_REF = re.compile(r'return-evidence=ledger-([a-z0-9-]+)#(\d+)')
 # rather than a missing one. It is not a silent pass: the caller prints a WITHHELD line and counts it, and a row
 # that carries neither a digest nor this marker stays red.
 WITHHELD = re.compile(r'digest withheld \(private packet\)')
-PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
+from verdict_source import PRIVATE_SRC  # noqa: E402  (one shape for one field, shared with the round gate)
 
 
 def private_evidence(line):

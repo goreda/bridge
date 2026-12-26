@@ -1,0 +1,10 @@
+file	why it reads the field without resolving it
+check-landed-claims.py	it reads the cell only for a named blocker phrase in prose, and judges no citation
+check-public-coordinates.py	it lists the field as a prose column that may carry text, and resolves no citation
+check-receipt-manifests.py	unclassified: resolve it or say why
+test-check-cut-is-queued.py	a test: it plants cells in the field to see a gate refuse them, and resolves nothing
+test-check-placed.py	a test: it plants cells in the field to see a gate refuse them, and resolves nothing
+test-check-receipt-manifests-rule188.py	a test: it plants cells in the field to see a gate refuse them, and resolves nothing
+test-check-return-route.py	a test: it plants cells in the field to see a gate refuse them, and resolves nothing
+test-check-returned-landing.py	a test: it plants cells in the field to see a gate refuse them, and resolves nothing
+test-check-verdict-source.py	a test: it plants cells in the field to see a gate refuse them, and resolves nothing

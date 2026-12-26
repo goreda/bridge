@@ -31,9 +31,11 @@ Exit 0 only when every count is zero and nothing is unverified.
 import argparse
 import collections
 import os
+import pathlib
 import re
 import subprocess
 import sys
+import verdict_source as vresolve  # noqa: E402  (tools/ is the script directory)
 
 try:
     import git_depth
@@ -213,18 +215,9 @@ def find_clone(name, explicit, env_name):
     return None
 
 
-# A peer reference now carries the date and the ordinal of the message in that minute: `peer record 2026-12-20T03:47 #1`
-# (ops's patch 0032, 2026-12-25). The old shape - minute only - is still accepted, because the rows that carried it were
-# not wrong when they were written. Without this the patch turned nine correct cells into VERDICT_SOURCE_SHAPE findings:
-# measured 2026-12-25, bad=9 and DISPATCH-STALE verdict provenance 9 bad, on cells whose reference had just become
-# stronger.
-PEER_SOURCE = re.compile(r'^(peer record|desk run) (\d{4}-\d{2}-\d{2}T)?\d{2}:\d{2}(:\d{2})?( #\d+)?$')
-# Rule 184 (main, 2026-12-22 21:45): a row whose evidence lives in the private ledger says so in verdict_source and
-# carries the same reference in its status. The reference is allowed because the evidence was deliberately moved out of
-# the public tree, not because the row could not be resolved - so the two cells must agree on the id and the line.
-PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
-# A named measurement: what was measured and when, and no path anywhere in the cell.
-NAMED_MEASUREMENT = re.compile(r'^(measured|desk run|peer record)\b[^/:]*$')
+# The named-source patterns and the cell resolver live in tools/verdict_source.py, because two tools read this
+# field and a second copy of the rule is how the same cell came to be red in one gate and green in the other.
+from verdict_source import PEER_SOURCE, NAMED_MEASUREMENT, PRIVATE_SRC  # noqa: E402
 PRIVATE_STATUS = re.compile(r'return-evidence=ledger-([a-z0-9-]+)#(\d+)')
 
 
@@ -969,11 +962,18 @@ def main():
         if NAMED_MEASUREMENT.match(src.strip()):
             vunresolved += 1
             continue
-        if ':' not in src or not src.rpartition(':')[2].isdigit():
-            print('VERDICT_SOURCE_SHAPE', card, src, '(expected <file>:<line> or a named measurement)')
+        # One resolver, shared with the prepush gate (tools/verdict_source.py): a cell is cited by row, not by line,
+        # because a line number is a coordinate of a file's layout and 90 of 144 had already drifted by 2026-12-26.
+        ok, why, lineno = vresolve.resolve(src, card, pathlib.Path(BR),
+                                           [PEER_SOURCE, NAMED_MEASUREMENT, PRIVATE_SRC])
+        if not ok:
+            print('VERDICT_SOURCE_SHAPE', card, src, '(%s)' % why)
             vbad += 1
             continue
-        name, _, num = src.rpartition(':')
+        if lineno is None:
+            vunresolved += 1
+            continue
+        name = src.split(':')[0] if ':' in src and not vresolve.NAMED_ROW.match(src) else src.split(',')[0].strip()
         if name not in cache:
             path = os.path.join(BR, name)
             cache[name] = open(path, encoding='utf-8').read().splitlines() if os.path.isfile(path) else None
@@ -982,11 +982,7 @@ def main():
             print('VERDICT_SOURCE_MISSING', card, src, '(no such returns file)')
             vbad += 1
             continue
-        idx = int(num) - 1
-        if idx < 0 or idx >= len(lines_) or ('`%s`' % card) not in lines_[idx]:
-            print('VERDICT_SOURCE_FOREIGN', card, src, '(that line does not name this card)')
-            vbad += 1
-            continue
+        idx = lineno - 1
         # A verdict says what the lab answered, not what was sent to it. A returns row quotes the inbound dispatch
         # before its result, so a cell lifted from the head of that quote is routing text wearing a verdict's shape.
         # The quote is treated as dispatch only when it reads like routing; a quote that is itself the result is

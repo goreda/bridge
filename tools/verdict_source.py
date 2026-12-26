@@ -1,0 +1,89 @@
+"""One resolver for a verdict_source cell.
+
+Main, 2026-12-26 22:07: two tools that read the same field must read it with the same resolver, and the field is
+cited by row, not by line - 90 of 144 line citations had already drifted, because a line number is a coordinate of
+a file's layout and the layout moves when the file above it is edited.
+
+The cell is one of:
+  a named source            `peer record <stamp>`, `desk run <time>`, `private ledger <id>#<n>`, `measured <date> <time>`
+  a row citation            `FILE, card <card>[, <cell> cell]` - resolves by finding the card's row
+  a line citation           `FILE:<line>` where that line names the card (kept for the cells already written)
+
+`resolve` answers (ok, why, lineno). lineno is the 1-based line of the card's row for a row citation, so a caller
+that reads the cited text (the round gate's echo test) reads the same line the citation names.
+"""
+import pathlib
+import re
+
+# A peer reference carries the date and the ordinal of the message in that minute: `peer record 2026-12-20T03:47 #1`
+# (ops's patch 0032, 2026-12-25). The old shape - minute only - is still accepted, because the rows that carried it
+# were not wrong when they were written.
+PEER_SOURCE = re.compile(r'^(peer record|desk run) (\d{4}-\d{2}-\d{2}T)?\d{2}:\d{2}(:\d{2})?( #\d+)?$')
+# Rule 184 (main, 2026-12-22 21:45): a row whose evidence lives in the private ledger says so in verdict_source and
+# carries the same reference in its status.
+PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
+# A named measurement says what was measured and when, and no path anywhere in the cell.
+NAMED_MEASUREMENT = re.compile(r'^(measured|desk run|peer record)\b[^/:]*$')
+
+NAMED_ROW = re.compile(r'^(\S+\.(?:md|tsv)),\s*card\s+(\S+)(?:,\s*([A-Za-z][A-Za-z -]*?)\s+cell)?$')
+
+
+def named_row(src, card, root):
+    """(ok, why, lineno) for a row citation, or None when the cell is not one."""
+    m = NAMED_ROW.match(src)
+    if not m:
+        return None
+    name, row_card, cell = m.group(1), m.group(2), (m.group(3) or '').strip()
+    path = root / name
+    if not path.is_file():
+        return False, 'the file %s does not exist in this tree' % name, None
+    lines = path.read_text(encoding='utf-8').split('\n')
+    if name.endswith('.tsv'):
+        # a tsv row is `card<TAB>...`: the card is the first field, with or without backticks
+        for i, l in enumerate(lines, 1):
+            if l.split('\t')[0].strip().strip('`') == row_card:
+                if row_card != card:
+                    return False, 'the citation names card %s, not this row\'s card %s' % (row_card, card), None
+                return True, 'a named row', i
+        return False, '%s carries no row for %s' % (name, row_card), None
+    head = None
+    for l in lines:
+        if l.startswith('|') and 'card' in l:
+            head = [c.strip().strip('`') for c in l.strip().strip('|').split('|')]
+            break
+    if head is None:
+        return False, '%s carries no table with a card column' % name, None
+    if row_card != card:
+        return False, 'the citation names card %s, not this row\'s card %s' % (row_card, card), None
+    if cell and cell not in head:
+        return False, '%s has no cell named %r (its cells: %s)' % (name, cell, ', '.join(head)), None
+    row_re = re.compile(r'^\|\s*`?%s`?\s*\|' % re.escape(row_card))
+    for i, l in enumerate(lines, 1):
+        if row_re.match(l):
+            return True, 'a named row', i
+    return False, '%s carries no row for %s' % (name, row_card), None
+
+
+def resolve(src, card, root, named_patterns=()):
+    """(ok, why, lineno). named_patterns are the caller's compiled named-source regexes."""
+    src = (src or '').strip()
+    for p in named_patterns:
+        if p.match(src):
+            return True, 'a named source', None
+    nr = named_row(src, card, root)
+    if nr is not None:
+        return nr
+    if ':' not in src or not src.rpartition(':')[2].isdigit():
+        return False, ('it is not a citation: expected <file>:<line> that resolves, a row citation '
+                       '(<file>, card <card>), or a named measurement'), None
+    name, _, num = src.rpartition(':')
+    path = pathlib.Path(root) / name
+    if not path.is_file():
+        return False, 'the file %s does not exist in this tree' % name, None
+    lines = path.read_text(encoding='utf-8').splitlines()
+    idx = int(num) - 1
+    if idx < 0 or idx >= len(lines):
+        return False, '%s has %d lines, so line %s is not there' % (name, len(lines), num), None
+    if card not in lines[idx]:
+        return False, '%s:%s does not name this card' % (name, num), None
+    return True, 'a citation that resolves', idx + 1
