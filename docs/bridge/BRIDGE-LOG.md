@@ -648,3 +648,20 @@ Measured, not asserted: the privacy gate read `fail=4 MESSAGE_ID=4` on the super
 both the corrected one and the correction. The lesson is not that the ids were caught by a reader. It is that the gate that
 would have stopped them was in the push path and read them, and the same class of pointer is what 1ns flagged in the returns
 index an hour earlier - the desk was about to add the thing it was closing.
+
+round 353 | 2026-12-26 05:57 +03 | desk seat (croupier) | **the row 1ns read back is fixed, and the ledger's own line now says where the record lives instead of how the exchange went.**
+
+Base `427563a1a`. packets 6005 unrowed 0, deliveries 22 unrowed 0, returns 496 unmarked 0, wrong sha 0, unbound_pin 0/0,
+acceptance rows=1056 accepted=261 not-accepted=0 disputed=6 unrecorded=789, `dispatch verdicts checked=99 unresolved=11
+bad=0 unrecorded=0`, cuts_last_2h=0 (newest `packets/dia-20261225-1615`, age 822 min), cut: 0 cards - every `QUEUE-DESK.md`
+row's packet directory exists, `check-cut-is-queued --window 24` reads cards=8 violations=0.
+
+`427563a1a` is the row 1ns found at `1b947cc1`: `RETURNS-IN2TINCT.md:100` lost the quoted sentence and the attribution in its
+verdict cell, and its state cell now reads "the outcome is recorded here; the exchange that carried it, with its time and its
+message id, is in the desk record". Measured at origin after the push: zero quote marks in the line, zero id prefixes, zero
+clock times. The privacy gate read `fail=0 findings=2269` before the push, as it did on the correction before it.
+
+The pattern of this hour is worth the line: three times a cell was made honest about *where* a thing is recorded, and three
+times the number that moved was the privacy gate's, not a reader's opinion. `H-1021` and `H-0982` stay in the row because
+they are return-record ids the queue already cites; a peer message key would not have stayed, and that is the boundary the
+section 23 rule now states.
