@@ -533,6 +533,17 @@ while its landing commit is empty, and names any row that carries a commit while
 An empty column is not a defect and not a lie - it is an unowned column, and the difference matters: a defect is
 something someone should have done, an unowned column is something nobody was asked to do.
 
+## 42. A column is born with an owner or it does not enter the table
+
+Measured on 2026-12-26: `docs/DISPATCH.tsv` carries 22 columns and one of them, `landing_commit`, is empty on every
+one of its 1,059 rows; a further twelve are filled on fewer than a quarter of the rows, and the cards this desk
+handed to triage that night had no `target_tree` at all. The table was being read as a record while half of it was a
+template. The rule is one line: **a column either has an owner the day it is added - the seat that writes it - or it
+does not go into the table.**
+
+An unowned column is not a defect and not a lie; it is an unowned column, and it is worse than a missing one,
+because a missing column cannot be mistaken for a record. Every count this desk got wrong today started with a
+column nobody was writing.
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.

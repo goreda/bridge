@@ -1,0 +1,49 @@
+# Cards accepted, unlanded for more than ten days, with no target tree on the row.
+# They are not in the landing decision until the tree is known: "which tree does this belong to" is a question
+# about the record, not about the product, and a triage that skips it decides on paper. Written 2026-12-26.
+card	days_accepted	target_tree	state
+1ns-164	16		awaiting tree identification, not in the landing decision
+1ns-165	16		awaiting tree identification, not in the landing decision
+1ns-166	16		awaiting tree identification, not in the landing decision
+1ns-167	16		awaiting tree identification, not in the landing decision
+1ns-168	16		awaiting tree identification, not in the landing decision
+1ns-169	16		awaiting tree identification, not in the landing decision
+1ns-170	16		awaiting tree identification, not in the landing decision
+1ns-171	16		awaiting tree identification, not in the landing decision
+1ns-200	16		awaiting tree identification, not in the landing decision
+1ns-224	15		awaiting tree identification, not in the landing decision
+1ns-225	15		awaiting tree identification, not in the landing decision
+1ns-228	15		awaiting tree identification, not in the landing decision
+1ns-229	15		awaiting tree identification, not in the landing decision
+1ns-256	15		awaiting tree identification, not in the landing decision
+1ns-283	14		awaiting tree identification, not in the landing decision
+1ns-284	14		awaiting tree identification, not in the landing decision
+1ns-74	18		awaiting tree identification, not in the landing decision
+in2-108	17		awaiting tree identification, not in the landing decision
+in2-114	17		awaiting tree identification, not in the landing decision
+in2-117	17		awaiting tree identification, not in the landing decision
+in2-140	16		awaiting tree identification, not in the landing decision
+in2-150	16		awaiting tree identification, not in the landing decision
+in2-151	16		awaiting tree identification, not in the landing decision
+in2-166	16		awaiting tree identification, not in the landing decision
+in2-17	19		awaiting tree identification, not in the landing decision
+in2-170	16		awaiting tree identification, not in the landing decision
+in2-174	16		awaiting tree identification, not in the landing decision
+in2-192	15		awaiting tree identification, not in the landing decision
+in2-193	15		awaiting tree identification, not in the landing decision
+in2-220	14		awaiting tree identification, not in the landing decision
+in2-221	14		awaiting tree identification, not in the landing decision
+in2-41	19		awaiting tree identification, not in the landing decision
+in2-45	19		awaiting tree identification, not in the landing decision
+in2-50	19		awaiting tree identification, not in the landing decision
+in2-67	18		awaiting tree identification, not in the landing decision
+in2-68	18		awaiting tree identification, not in the landing decision
+in2-69	17		awaiting tree identification, not in the landing decision
+in2-70	17		awaiting tree identification, not in the landing decision
+in2-72	17		awaiting tree identification, not in the landing decision
+in2-74	17		awaiting tree identification, not in the landing decision
+in2-80	17		awaiting tree identification, not in the landing decision
+in2-82	17		awaiting tree identification, not in the landing decision
+in2-89	17		awaiting tree identification, not in the landing decision
+1ns-321	12		awaiting tree identification, not in the landing decision
+1ns-322	11		awaiting tree identification, not in the landing decision
