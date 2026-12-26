@@ -1,4 +1,4 @@
 assert test bash packets/dia-20261225-0755/implement-a-ledger-pin-that-does-not-resolve-is-red/run.sh | grep -q 'fail=0'
 tree_state tools/check-dispatch-pins.py exists and refuses the shipped dangling fixture with PIN_UNRESOLVED naming the row, while a fixture whose pins all resolve is green
-check the packet's witness prints RECEIPT ... fail=0 over its six checks; the packet's own run.sh exits 0 while red, so the receipt is the assertion, not the exit code
+check the packet's witness prints RECEIPT ... fail=0 over its six checks; this assertion reads the receipt line's content, not the exit code - an exit code can be swallowed by a pipe, a wrapper or a `|| true`, the line cannot
 runner the receiver, on the landed tree, after the change is in place - the packet does not verify itself

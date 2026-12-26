@@ -1,5 +1,5 @@
 path	bytes	sha256	role	state	removed_by
-LANDING.txt	527	9cb9ad0ee4f4dee21c3499feee0c09967ccc301e46d3e0b447b4317299a57a72	card	present	
+LANDING.txt	585	3b76d8b22b3bee3a2ce901d73ceb1eb506c77de51ae6a775cef70935b13b1c26	card	present	
 README.md	519	2e2654728e8555aa50bc74acde1952ce1f57318ef9dce68e898ce77606945c3b	payload	present	
 SPEC.md	3928	41dde0fb38121d9df518a84dd48bb50df58b7eebf4304ea2d81d02b8944651ce	card	present	
 run.sh	290	f4e85936c8b85c9af25edc4ee7c5ff917613f0493b7ac658b878f925878dd4bb	check	present	
