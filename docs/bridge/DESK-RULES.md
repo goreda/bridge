@@ -197,9 +197,10 @@ The same rule binds the clearance note, which is public too. A public row - `DIS
 The same rule binds a peer message id. A peer id is the join key to a private exchange: it resolves in the peer record,
 not on the bridge, and a public row that carries one says "a private message exists under this id" - which is the class of
 reference this rule already keeps out of a public row. The id belongs where the private record lives, which is the desk
-record and the delivery message; the public row carries the outcome and the time it was answered ("the peer record of
-2026-12-19T18:13:02+03:00"), so a reader can see that an answer exists and that it was answered, without being handed a
-key to it. Incident: 2026-12-26 04:42, the desk filed two returns with the ids in the rows while the same night's
+record and the delivery message. The public row carries the state change and, in words, that the item was answered; when a
+private exchange happened is provenance, and provenance is not public - no minute, no date, no id. A newer rule does not
+create clearance: a rule that licenses by implication what an older boundary forbade is worse than no rule, because the
+next filing cites it. Incident: 2026-12-26 04:42, the desk filed two returns with the ids in the rows while the same night's
 i2i exchange was closing a public row that pointed at private correspondence; the ids came out before the patch was
 handed over, and no public row in the tree has carried one since the count was first taken at zero.
 
