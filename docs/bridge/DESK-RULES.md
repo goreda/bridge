@@ -22,6 +22,8 @@ The `Archive:` line under each rule cites numbers in an archive held privately, 
 
 A round runs every 15 minutes, day and night, whether or not anything arrived, and its line carries the host clock at commit time rather than an assumed one. Rounds do not wait for returns; a round that finds nothing still writes one line. Forty-five minutes without a round line is a fault, because goreda reads the log and silence reads as a stopped desk. A round names the commit it read, after the fetch, and states the audited file's sha256, the base and the deletion count in its first lines. rounds 183 to 188 were stamped ahead of real time, which is why the stamp is the host clock and not a guess. Each lab files a daily line with its open cards, returns and lines that reached the product, and the desk never says a run passed: the count comes from the log or from a desk re-run.
 
+The log records what happened and to which card, never where the product is. A disposition names the card and the outcome; a product pin, a product blob identity or a product path in a line is substituted like any other locator - [product pin], [product blob], [product path] - and the unedited value is kept in the private record. This clause exists because the log is the one public file the desk writes every hour: on 2026-12-26 round 356 reported a pin as unrecoverable and printed a nine-character prefix of it in the same line, and twenty-three product commit ids across the log were older than the round that noticed.
+
 Archive: 1, 6, 7, 8, 11, 14, 20, 45, 119, 148.
 
 ## 2. The desk produces patches; it does not land, and it does not say a run passed
