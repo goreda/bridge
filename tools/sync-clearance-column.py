@@ -8,6 +8,21 @@ that only carries a previous order forward is not a verdict - it reads `not-aske
 a sentence is not a signature.
 
 Run it with --check to compare without writing; it exits 1 when a cell disagrees with the table.
+
+--ancestor answers a different question and reports two classes, never one number (2026-12-26). The first is a row whose
+`clearance` says `cleared` and whose card has no clearance row at a ref that is an ancestor of the row's `packet_commit`:
+that is a cell claiming a clearance this packet never got, and it is the shape that produced one row on 2026-12-23, where a
+clearance given at one packet was carried into a row re-cut to another three minutes later. The second is a row whose
+clearance sits at an ancestor ref and not at the row's own pin, with the card's own packet and return files byte-identical
+between the two refs: the substance is covered and the key is stricter than it. Only the first class is a failure; the
+second is a decision about the key, and reporting it as a failure would print the same rows every night until the output was
+ignored. Loosening the key is that decision and not a patch, because a key that accepts an ancestor accepts a wrong one the day the
+comparison is wrong. The obvious loosening - an ancestor ref whose card files did not change - is the wrong test, and the row
+this mode was written for proves it: that clearance rested on a run wrapper, a receipt and a mutation script, none of which is a
+card file, and the re-cut to the row's pin dropped all three, so a card-file comparison would have called the row covered. If the
+key ever loosens, the test is whole-packet byte identity between the cleared ref and the pin, and even that stays a decision,
+because a clearance's evidence can name a file that is not in the packet at all. On the night this was written, three cells were
+unsupported claims: one was a real defect and is fixed, and two are rows the key is stricter than.
 """
 import argparse
 import csv
@@ -70,13 +85,68 @@ def state_for(state, card, pin):
     return "not-asked"
 
 
+def git(*args):
+    import subprocess
+    return subprocess.run(["git"] + list(args), cwd=str(ROOT), capture_output=True, text=True)
+
+
+def ancestor_report(state, rows, head):
+    """Two classes, never one number: a row to fix, and a row the key is stricter than."""
+    if "clearance" not in head or "packet_commit" not in head:
+        print("CLEARANCE_ANCESTOR_UNKNOWN the table has no clearance or packet_commit column")
+        return 1
+    col, card_i, pin_i = head.index("clearance"), head.index("card"), head.index("packet_commit")
+    refs = {}
+    for (card, ref), _st in state.items():
+        if ref:
+            refs.setdefault(card, []).append(ref)
+    fix, key, unknown, cleared = [], [], [], 0
+    for r in rows[1:]:
+        if len(r) <= max(col, card_i, pin_i):
+            continue
+        if (r[col] or "").strip() != "cleared":
+            continue
+        cleared += 1
+        card, pin = r[card_i].strip(), r[pin_i].strip().lower()
+        cand = [x for x in refs.get(card, []) if pin and (x.startswith(pin) or pin.startswith(x))]
+        if cand:
+            continue
+        anc = []
+        for ref in refs.get(card, []):
+            got = git("merge-base", "--is-ancestor", ref, pin)
+            if got.returncode == 0:
+                anc.append(ref)
+            elif got.returncode not in (0, 1):
+                unknown.append((card, pin, ref, (got.stderr or "git could not answer").strip().splitlines()[:1]))
+        if not anc:
+            fix.append((card, pin))
+            continue
+        ref = anc[0]
+        same = git("diff", "--name-only", ref, pin, "--", "packets/*/" + card, "returns/" + card)
+        if same.returncode != 0:
+            unknown.append((card, pin, ref, (same.stderr or "git could not diff").strip().splitlines()[:1]))
+            continue
+        key.append((card, pin, ref, "yes" if not same.stdout.strip() else "no"))
+    for card, pin in fix:
+        print("CLEARANCE_ANCESTOR_FIX %s pin=%s no cleared_ref is an ancestor of the pin - the cell claims a clearance this packet never got" % (card, pin[:9]))
+    for card, pin, ref, same in key:
+        print("CLEARANCE_ANCESTOR_KEY %s pin=%s cleared_ref=%s card_files_identical=%s - the card's own files are unchanged between the refs, which is not proof the clearance's evidence survived; the row is a decision about the key and not a defect" % (card, pin[:9], ref[:9], same))
+    for card, pin, ref, why in unknown:
+        print("CLEARANCE_ANCESTOR_UNKNOWN %s pin=%s ref=%s %s" % (card, pin[:9], ref[:9], why))
+    print("CLEARANCE_ANCESTOR rows_cleared=%d fix=%d key=%d unknown=%d - fix rows are to be fixed; key rows are a decision about the key, not a defect" % (cleared, len(fix), len(key), len(unknown)))
+    return 1 if (fix or unknown) else 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--ancestor", action="store_true", help="report cleared rows whose clearance is not at their pin, in two classes")
     a = ap.parse_args()
     state = table()
     rows = list(csv.reader(open(DISPATCH, encoding="utf-8", newline=""), delimiter="\t"))
     head = rows[0]
+    if a.ancestor:
+        return ancestor_report(state, rows, head)
     if "clearance" not in head:
         head.append("clearance")
         for r in rows[1:]:

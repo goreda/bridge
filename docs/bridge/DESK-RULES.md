@@ -168,6 +168,11 @@ product file names with abbreviated blob sha1s inside a quotation of a public sp
 substitution has to cover identities and not only paths, and why closing such a row by deleting the identifiers is cosmetic
 while the spec that carries them is the decision that matters.
 
+A commit id of this repository is not one of these locators. It is public by construction, it resolves on this tree, and it
+addresses nothing in the private tree, which is why a log line naming the commits a round landed is a record rather than a
+finding. The class covers addresses into the private tree; substituting this tree's own ids would make the record unable to
+name what it recorded.
+
 Archive: 27, 56, 101, 105, 115, 128, 134, 209.
 
 ## 16. No identifier enters the bridge, and a residue is decided rather than discovered
