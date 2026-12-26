@@ -574,6 +574,19 @@ Why the rule exists: a derived label is a guess, and a guess standing where an a
 list of which at least nine were provably not work that ever landed. The evidence rows that name which commit each
 derivation rests on travel on the private channel, because they name product revisions.
 
+## 45. A clearance is a ledger record, not an authority, and it does not travel with a ref change
+
+A clearance says one thing: the card's public half was checked at one exact ref. It is not permission to run a packet
+and not permission to share one, and a change of ref ends it - only a human row that says the clearance was granted
+again at the re-cut carries it forward, and that row is a record, not a rule.
+
+The control is in the same place as the rule, because a rule with no control is a statement of intent: a row whose
+cell says cleared while no clearance exists at its pin and no human row granted one is named `CLEARANCE_STALE_REF`
+and the gate is red. Measured on 2026-12-26: the cell was the only place a stale label could live, and the tool that
+derives the column had been reading the label as if it still meant something at a ref it was never given for.
+
+Until this rule, the sentence lived only in a tool docstring that cited "rule 29", and rule 29 is a rule about
+patches - a citation that pointed at the wrong rule. A rule whose number is wrong is a rule nobody can rely on.
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.

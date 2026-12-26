@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Rule 29: a card is dispatched only after the intake seat has cleared its public half at an exact ref.
+"""Rule 45: a clearance is a ledger record, not an authority, and it does not travel with a ref change.
+
+(Until 2026-12-26 this line cited "Rule 29", and DESK-RULES 29 is a rule about patches - a citation that pointed at
+the wrong rule, which is why nobody could rely on it. The rule it describes is now rule 45, in one place.)
 
 The contract, as the intake seat wrote it:
   - a clearance names the card, the recipient and the exact public ref it covers, and a result is CLEAR or HOLD with the
@@ -22,6 +25,7 @@ This gate reads:
 Empty is not a pass.
 """
 import csv
+import re
 import glob
 import hashlib
 import os
@@ -41,6 +45,42 @@ CLEARANCE = "docs/bridge/CLEARANCE.tsv"
 
 # The rule takes effect when it is written, 2026-12-23 15:57 +03.
 RULE_FROM = "2026-12-23T15:57:00+03:00"
+
+
+STALE = []
+
+
+def stale_ref_rows():
+    """Rows that say cleared while no clearance exists at their pin and no human row granted one at the re-cut.
+
+    This is the control behind rule 45: the label may not outlive the ref it was given for. A row that carries it
+    anyway is named, and the run is red - a rule with no control is a statement of intent.
+    """
+    import csv as _csv
+    rows = list(_csv.DictReader(open(CLEARANCE, encoding="utf-8"), delimiter="\t"))
+    at_pin, regrant = set(), set()
+    for r in rows:
+        card = (r.get("card") or "").strip()
+        ref = (r.get("cleared_ref") or "").strip().lower()
+        note = (r.get("note") or "").lower()
+        if not card:
+            continue
+        if re.fullmatch(r"[0-9a-f]{7,40}", ref):
+            at_pin.add((card, ref))
+        if "re-cut" in note and ("by hand" in note or "regrant" in note or "granted again" in note):
+            regrant.add(card)
+    out = []
+    for n, r in enumerate(_csv.DictReader(open(DISPATCH, encoding="utf-8"), delimiter="\t"), 2):
+        if (r.get("clearance") or "").strip() != "cleared":
+            continue
+        card = (r.get("card") or "").strip()
+        pin = (r.get("packet_commit") or "").strip().lower()
+        if card in regrant:
+            continue
+        if any(c == card and (ref.startswith(pin) or pin.startswith(ref)) for c, ref in at_pin if pin):
+            continue
+        out.append((n, card, pin))
+    return out
 
 
 def main():
@@ -101,8 +141,14 @@ def main():
                       % (card, name, pin[:9]))
                 bad += 1
 
-    print("DISPATCH_CLEARANCE rows=%d dispatched=%d pre_rule=%d cleared=%d bad=%d"
-          % (len(rows), len(dispatched), pre, len(clear), bad))
+    # Rule 45's control: a label may not outlive the ref it was given for.
+    stale = stale_ref_rows()
+    for n, card, pin in stale:
+        print("CLEARANCE_STALE_REF %s line=%d: the cell says cleared, no clearance exists at its pin %s, and no "
+              "human row granted one at the re-cut" % (card, n, (pin or '-')[:9]))
+    bad += len(stale)
+    print("DISPATCH_CLEARANCE rows=%d dispatched=%d pre_rule=%d cleared=%d stale_ref=%d bad=%d"
+          % (len(rows), len(dispatched), pre, len(clear), len(stale), bad))
     if bad:
         print("DISPATCH_CLEARANCE_RED")
         return 1
