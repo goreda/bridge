@@ -7,15 +7,10 @@
 # The gate refuses any finding that is not here; the count below may only fall.
 # The block rows this list used to carry were redacted from the cards: see docs/bridge/REDACTIONS.tsv,
 # where 64a97f1f4 records blocks=906 and the true count is 900 (see fffde3b83).
-# count=96
-artifacts/HDR-P-GOR-114-115-source-review/verify.py	b497102828f78ddd8bdeb2a61c976a7f66ac6acc7d54ae036d8d161cc252a70d	PRODUCT_SOURCE
-deliveries/gor-inventory-provenance-20261219-r2/histogram.py	78622eb152749f271ca92754671b712f57c60a42706b170045c206f6e74dff49	PRODUCT_SOURCE
-deliveries/gor-inventory-provenance-20261219/check-delta-disjoint.py	1c4a2c0a27e52850b59111c5d4f8433d79805dbed8649bee37744ea41f0edc10	PRODUCT_SOURCE
-deliveries/gor-inventory-provenance-20261219/inventory.py	57bd26ae747db99b027c820079d4b4bc086b65202f9cda6d77f911d19d8da65e	PRODUCT_SOURCE
+# count=91
 deliveries/gor-routed-kind-fill-20261220/check-kind-cell.py	d95ae2f912e9272af7bea2f4da6b5337803d940bedfe2a003399638376f31911	PRODUCT_SOURCE
 deliveries/gor-routed-kind-fill-20261220/fill.py	355e50b77e285addd5000d2ead8bc9ac127d40109c239849853b06a4ff117ac0	PRODUCT_SOURCE
 deliveries/gor-subtitle-selection-20261219/selection_rule_test.py	4887d151d001b36e1637e6a7eee9d60b97b82b9019b13395e3f9a7f3808a6fae	PRODUCT_SOURCE
-fixtures/A/site/app.js	c4656889ddd115bd32e2af82c9569ccaaaf65217ba29a486293596f525eccd79	PRODUCT_SOURCE
 fixtures/R6/w0081/w0081_gen_trajectory.py	c80c9324d2e8dd01eb355d3a942c86180a60fc1cb3824b341f00e24610080dab	PRODUCT_SOURCE
 fixtures/R6/w0082/w0082_toy_solver.py	77472c9a53ee0b81ac06c02d260613f02a1194c90630dbb413901ac300b5473b	PRODUCT_SOURCE
 fixtures/R6/w0083/w0083_gen_scenes.py	f21e18d38e9c16d1f71a593c9fdcb424905c436fa81776085a57accb7abfea3f	PRODUCT_SOURCE
@@ -36,7 +31,6 @@ inputs/199h/d5-10/production-integrity-gate.py	cba3f632818e0809fbf252f13b6bf2dbe
 inputs/exit-codes-table-audit-4c05aab75953/resolve_sites.py	d02bf458c104aafe80a04bce9f80ce51fe7c5c1472aeadad0d24e9d6a72184cd	PRODUCT_SOURCE
 kits/b7-transport-flake/gen_mutants.py	a72cdaa2877b824ede72299fdc53aad823d8868c54b83bd15365b62ce56b1940	PRODUCT_SOURCE
 kits/b7-transport-flake/tests/synth_server.py	b174dff104e976b39a9f22d9e124dedb44395c07d002f7cc24af8537bd72c37c	PRODUCT_SOURCE
-packets/dia-20261221-0520/implement-token-read-reports-its-failure/files/check.py	154536ed15b85717da31359169808a22b94cee1d002b05e5628f61e801f4fa24	PRODUCT_SOURCE
 receipts/197f/tls-completed-replays/patch-tls-close-order.py	b89e3b1654c42a11b6c3963f53ffce4a119e8ce4c76905e132ffe49606dfded0	PRODUCT_SOURCE
 receipts/197f/tls-completed-replays/patch-tls-verified.py	b731baa95ced9df4c7c28e6327145cc8a6c22dbc6955d5a78c526abeec19b709	PRODUCT_SOURCE
 receipts/197g/candidates/coordinator/pcm/patch-embedded-source-preparation.py	4416afb0e39314112df037cec3a6e3058fd5c88f06cc3ac982a82faeebc19530	PRODUCT_SOURCE
@@ -104,3 +98,4 @@ returns/in2-78/mkv_cues.py	d4aa6651b8095d7b735a687fc360cb9df3a3e934f50937b5067ca
 returns/in2-92/gen92.py	a5773f61de300c2debd5d918c87091365e37b97337d894da3f7c655e6886c355	PRODUCT_SOURCE
 returns/in2-P2/refgen.py	63c10c67eda78f931ce15185d61baa7338585e88fa3a498526617664ccbdaa2f	PRODUCT_SOURCE
 scripts/test-check-packet.py	caf0583e87ca341529e7851952c8cdee0e2f1bc1cb3e1bf08616a5c8adfdaf6c	PRODUCT_SOURCE
+packets/dia-20261221-0520/implement-token-read-reports-its-failure/files/check.py	154536ed15b85717da31359169808a22b94cee1d002b05e5628f61e801f4fa24	PRODUCT_SOURCE
