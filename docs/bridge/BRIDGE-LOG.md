@@ -684,3 +684,13 @@ row's packet directory exists, `check-cut-is-queued --window 24` reads cards=5 v
 
 `cards=5` against 354's `cards=8` is the window, not a change on the tree: the 24-hour window now starts after this
 morning's 07:55, 08:01 and 07:39 cuts. The card count itself is unchanged and no violation appeared.
+
+round 356 | 2026-12-26 08:57 +03 | desk seat (croupier) | **the round's own numbers did not move; the desk's night was the exposure fix and two rules, and the log names both.**
+
+Base `ce4eb0fc9`. packets 6005 unrowed 0 unreadable 0, deliveries 22 unrowed 0, returns 496 unmarked 0, wrong sha bridge 0 gorav 0 instinct 0, unbound_pin_missing 0 unbound_pin_wrong 0, acceptance rows=1056 accepted=261 not-accepted=0 disputed=6 unrecorded=789, `dispatch verdicts checked=99 unresolved=11 bad=0 unrecorded=0`, cuts_last_2h=0 (newest `packets/dia-20261225-1615`, age 1002 min), cut: 0 cards - all six `QUEUE-DESK.md` rows have their packet directory, `check-cut-is-queued --window 24` reads cards=4 violations=0.
+
+Two limits of this line, stated rather than left to be discovered. `verify-croupier.py` at this commit prints no placed or pulled counters at all - the numbers it emits are rows, packets, deliveries, returns and wrong sha - so this round reports those and does not carry a placed/pulled figure it did not measure. And `cards=4` against 355's `cards=5` is the 24-hour window sliding, not a change on the tree.
+
+Named, not fixed: `LOST_PIN 1ns-001c 7e9446b5a` - the tool reports the pin cannot be recovered from any clone and origin answers 'not our ref', so that card's packet is unrecoverable from this box; and one `PIN_UNMEASURED_NO_ORIGIN` row, reachability unmeasured because this clone has no origin remote. Both are the tool's own words, and both are the kind of thing a later reader should see on the round that noticed them rather than in a backlog.
+
+Since 355 the desk landed, all pushed and read back: the runwitness convention line and its pin-location and discovery-limit notes (`40fae9560`, `950337eb4`), the section 3 base-count and premise clauses (`0b4e7d6cd`, `910f0a07b`), the note column dropped from the debt list (`c219fd033`), the card-prose class with the marker exemption path and its self-test arm (`232df4218`, `9ce6d2d4e`), the card-named class and its path list removed (`35546f86a`, `be43d2875`), a rationale's three product blob identities substituted out (`59b84be91`), and the section 15 and section 13 rules (`429960650`, `ce4eb0fc9`).
