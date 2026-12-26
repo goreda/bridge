@@ -1014,7 +1014,7 @@ implement-a-missing-transfer-is-not-an-out-of-route-value	in2		bc87eb88ba60329d2
 implement-lease-acquire-refusal-names-its-reason	1ns	2026-12-23T06:42:00+03:00	9701319586ae70a774f5ce5621d5f330eefc5461	5668a7e89e5b5b53030d9170d4c09297ab47d1e7	parked	RETURNS-1NS.md:157		gorav-mimari	gorav								not-asked	-		disputed
 implement-scale-refusal-names-which-bound	1ns	2026-12-23T06:44:00+03:00	1eb54d06b48e0c73375f4833a48a52a90e31a281	12c41fdbf4a1e9257ec9efb6c076fc2529cb8ad6	parked	RETURNS-1NS.md:158		gorav-mimari	gorav								not-asked	-		disputed
 implement-a-leak-is-named-not-counted	1ns	2026-12-23T07:29:00+03:00			retired												not-asked	-		unrecorded
-implement-a-feed-refusal-names-which-refusal	1ns	2026-12-23			returned	RETURNS-1NS.md:159		the 1ns seat	gorav		unmeasured						not-asked	-		accepted
+implement-a-feed-refusal-names-which-refusal	1ns	2026-12-23			returned	RETURNS-1NS.md, card implement-a-feed-refusal-names-which-refusal, receipt cell		the 1ns seat	gorav		unmeasured						not-asked	-		accepted
 implement-a-tests-job-prints-its-own-totals	1ns	2026-12-23T23:34:33+03:00	f0993fff48f21a3821775244b1b354e78bafbf8c		unrecorded	record		goreda	gorav						intake seat	2026-12-23T23:29:00+03:00	cleared	-		accepted
 implement-a-discard-that-cannot-be-accepted-is-counted	1ns	2026-12-23T07:50:00+03:00	b8941f52c84aff99b89671029d3c670a1fd2f58f	5ee17daf721fdaf34e79a85c386e73423acdc222	not-landed				gorav								not-asked	-		unrecorded
 report-returns-rows-read-back-into-their-columns	1ns	2026-12-23T08:04:00+03:00			unrecorded	record											not-asked	-		unrecorded
