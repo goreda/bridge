@@ -739,7 +739,7 @@ def main():
             total += len(hard)
             if not first:
                 first = hard[0].split(": error: ", 1)[-1][:140]
-            print("perfile: RED %s MODULE-LOAD errors=%d first=%s" % (
+            print("perfile: RED %s MODULE-LOAD diagnostics=%d first=%s" % (
                 f_orig, len(hard), hard[0].split(": error: ", 1)[-1][:120]))
             continue
         if real and platform > platform_at_file_start:
@@ -814,8 +814,11 @@ def main():
             # number nobody can use, and the class is already computed right here (unres). Printed even when it
             # is 0, so a reader can tell "this file has no unresolved names" from "this build did not say"
             # (main, 2026-12-25).
-            print("perfile: RED %s errors=%d unresolved=%d first=%s" % (
-                f_orig, len(real), len(unres), real[0].split(": error: ", 1)[-1][:120]))
+            # real= is this file's product remainder after the carve-outs; diagnostics= is every error
+            # this run attributed to the file. Two names, because the summary's count is a total: one word
+            # for both is how a reader quotes 3 as 1432 (main, 2026-12-27).
+            print("perfile: RED %s real=%d diagnostics=%d unresolved=%d first=%s" % (
+                f_orig, len(real), own_count, len(unres), real[0].split(": error: ", 1)[-1][:120]))
             if args.names:
                 # Printed from the CLASSIFIED list, with its class on the line, and every one of them: a
                 # printer that dumps the pre-classification list printed 105 REAL lines under owners[real=6]
@@ -895,8 +898,8 @@ def main():
     # the second reports nearly three times what this gate attributes (measured 2026-12-25: 875 printed
     # lines against 331 billed). So the line says which is which, and how many lines were left out.
     print("perfile: printed-diagnostics=%d omitted=%d (the printed set is the first 40 of each red file; the "
-          "count this gate stands behind is errors=%d, and the classes below; objc-sites are diagnostics of "
-          "their own class and are already inside errors, so do not add them again)" % (printed, omitted, total))
+          "count this gate stands behind is diagnostics=%d, and the classes below; objc-sites are diagnostics of "
+          "their own class and are already inside diagnostics, so do not add them again)" % (printed, omitted, total))
     # clean + red + diagnostics-not-real must be the file count. A bucket that loses a file makes the
     # summary read as a complete sentence about fewer files than were measured, which is the one thing a
     # reader cannot see for themselves.
@@ -905,14 +908,14 @@ def main():
               "fell out of every bucket, so no count in this summary is complete" % (
                   clean, red, notreal, len(files)))
         return 2
-    print("perfile: files=%d population=%d clean=%d red=%d diagnostics-not-real=%d objc-files=%d objc-sites=%d cascade=%d (of them ambiguity-after-platform=%d) platform=%d platform-files=%d errors=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] stub-gaps=%d context=%d unresolved=%d first=%s" % (
+    print("perfile: files=%d population=%d clean=%d red=%d diagnostics-not-real=%d objc-files=%d objc-sites=%d cascade=%d (of them ambiguity-after-platform=%d) platform=%d platform-files=%d diagnostics=%d real=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] stub-gaps=%d context=%d unresolved=%d first=%s" % (
         len(files), len(every), clean, red, notreal, objc_files, len(objc_sites), cascade, cascade_after_platform,
         platform, platform_files,
-        total, accepted_total, max(0, total - platform - cascade - stubgap - context - unresolved - len(objc_sites)), platform,
+        total, real_billed, accepted_total, max(0, total - platform - cascade - stubgap - context - unresolved - len(objc_sites)), platform,
         len(objc_sites), cascade, stubgap,
         context, unresolved, first or "-"))
     print("perfile: classify-sum real=%d + platform=%d + objc=%d + cascade=%d + stub-gaps=%d + context=%d "
-          "+ unresolved=%d = %d = errors=%d" % (
+          "+ unresolved=%d = %d = diagnostics=%d" % (
               real_billed, platform, len(objc_sites), cascade, stubgap, context, unresolved,
               real_billed + carve, total))
     # The check the printer owes the number: a class whose count is printed must have that many lines with

@@ -546,10 +546,10 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
     if "INVALID RUN" in out:
         status = "NOTRUN"
         detail = "the run-validity witness compiled clean; nothing was measured"
-    # The count and the instrument that produced it, on one line: the gate's own summary carries errors=, and
+    # The count and the instrument that produced it, on one line: the gate's own summary carries diagnostics=, and
     # the stub module directory carries its build stamp. Neither is read from an exit code.
     diag = ""
-    m2 = re.search(r"\berrors=(\d+)", gline or "")
+    m2 = re.search(r"\bdiagnostics=(\d+)", gline or "")
     if m2:
         diag = m2.group(1)
     stub_build = read_stub_build(stubmod_used)

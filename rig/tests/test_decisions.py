@@ -32,11 +32,11 @@ class RedClass(unittest.TestCase):
     def test_unbuilt_modules_are_unmeasured(self):
         # run 2: modules=14/17, so every typecheck number was measured on a tree the rig could not build.
         self.assertEqual(
-            red_class("typecheck", "FAIL", "modules=14/17 stubbed=none; RED errors=1433", []), "unmeasured")
+            red_class("typecheck", "FAIL", "modules=14/17 stubbed=none; RED diagnostics=1433", []), "unmeasured")
 
     def test_no_module_is_not_a_module_count(self):
         # a detail without modules=n/m does not establish that everything was built, so it is not product.
-        self.assertEqual(red_class("typecheck", "FAIL", "RED errors=12", []), "product")
+        self.assertEqual(red_class("typecheck", "FAIL", "RED diagnostics=12", []), "product")
 
     def test_missing_module_in_a_test_target_is_unmeasured(self):
         self.assertEqual(

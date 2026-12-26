@@ -77,17 +77,17 @@ def delivery_disposition(stages, results, context):
             continue
         if s == "typecheck":
             real = re.search(r"owners\[real=(\d+)", detail)
-            errors = re.search(r"errors=(\d+)", detail)
+            diagnostics = re.search(r"diagnostics=(\d+)", detail)
             modules = re.search(r"modules=\S+", detail)
             if not real:
                 blocking.append("typecheck %s and its line carries no real-error count, so zero real product "
                                 "errors is not established: %s" % (status, detail[:160]))
             elif int(real.group(1)) > 0:
-                blocking.append("typecheck: real product errors=%s of %s: %s"
-                                % (real.group(1), errors.group(1) if errors else "?", detail[:160]))
+                blocking.append("typecheck: real product errors=%s of %s diagnostics: %s"
+                                % (real.group(1), diagnostics.group(1) if diagnostics else "?", detail[:160]))
             else:
-                not_run.append("typecheck: real=0; its %s errors are stub, platform, objc or cascade (%s)"
-                               % (errors.group(1) if errors else "?", modules.group(0) if modules else "modules=?"))
+                not_run.append("typecheck: real=0; its %s diagnostics are stub, platform, objc or cascade (%s)"
+                               % (diagnostics.group(1) if diagnostics else "?", modules.group(0) if modules else "modules=?"))
             continue
         if s == "testtarget":
             # A test target that cannot be built because the rig could not construct a module it imports has not
