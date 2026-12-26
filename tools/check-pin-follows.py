@@ -320,7 +320,10 @@ def main(argv=None):
         claims = bool((r.get("cleared_by") or "").strip() or (r.get("cleared_at") or "").strip())
         if c is not None and claims:
             cref = (c.get("cleared_ref") or "").strip()
-            if pin and cref and not (cref.startswith(pin) or pin.startswith(cref)):
+            # Exact equality, as the dispatch gate and the derivation both use (rule 45). This third reader matched by
+            # prefix, so it accepted a clearance given for another ref - the same row read three ways, which is how
+            # 1ns found a path the desk had not counted.
+            if pin and cref and cref != pin:
                 print("CLEARANCE_PIN_DISAGREES %s: DISPATCH pins %s, CLEARANCE names %s"
                       % (r["card"], pin[:9], cref[:9]))
                 bad += 1
