@@ -37,19 +37,14 @@ def main(argv):
     superseded = {}
     dispatch = ROOT / 'docs/DISPATCH.tsv'
     drows = list(csv.DictReader(open(dispatch, encoding='utf-8'), delimiter='\t'))
+    # Which pins count is one rule, in clearance_state.split_pins - the same reduction the column deriver takes.
+    _live, superseded = cs.split_pins(drows)
     for r in drows:
         card = (r.get('card') or '').strip()
         pin = (r.get('packet_commit') or '').strip().lower()
         if not card or not pin:
             continue
         pins.setdefault(card, set()).add(pin)
-        # A pin another row supersedes is a ref that is no longer the row's: naming it says which cut the card had,
-        # not which cut this row sent.
-        if (r.get('status') or '').strip() in ('superseded', 'void', 'withdrawn'):
-            superseded.setdefault(card, set()).add(pin)
-        sup = (r.get('superseded_packet_commit') or '').strip().lower()
-        if sup:
-            superseded.setdefault(card, set()).add(sup)
     grants = no_ref = not_pin = sup_ref = ambiguous = 0
     for n, r in enumerate(rows, 2):
         note = r.get('note') or ''

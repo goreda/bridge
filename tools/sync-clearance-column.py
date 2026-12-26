@@ -80,15 +80,14 @@ def table():
 # "awaits" is a different verb from "waits". The first version of this pattern missed both, and the sentence it missed
 # was the one in the tree (2026-12-24). The five sentences it is tested against are in the tool's own test.
 def pins_by_card():
-    """Each card's packet pins from the dispatch table: what a re-grant has to match."""
-    out = {}
+    """Each card's LIVE packet pins from the dispatch table: what a re-grant has to match.
+
+    The reduction is clearance_state.split_pins, so this deriver and the re-grant check cannot disagree about which
+    pins count - the split that 1ns found on 2026-12-26 was exactly this set being wider than the row.
+    """
     d = ROOT / "docs" / "DISPATCH.tsv"
-    for r in csv.DictReader(open(d, encoding="utf-8"), delimiter="\t"):
-        card = (r.get("card") or "").strip()
-        pin = (r.get("packet_commit") or "").strip().lower()
-        if card and pin:
-            out.setdefault(card, set()).add(pin)
-    return out
+    live, _dead = cs.split_pins(csv.DictReader(open(d, encoding="utf-8"), delimiter="\t"))
+    return live
 
 
 PINS = pins_by_card()
@@ -257,6 +256,10 @@ def main():
         return 1
     for r in rows[1:]:
         card = r[card_i].strip()
+        # A row whose status says it no longer sends its cut is history: a clearance at its pin is a fact about a
+        # cut nobody sends, and crediting it here made a superseded row read `cleared` (measured 2026-12-26).
+        if status_i >= 0 and r[status_i].strip() in cs.DEAD_STATUS:
+            continue
         pin = r[pin_i].strip() if pin_i >= 0 else ""
         want = state_for(state, card, pin)
         if a.check:
