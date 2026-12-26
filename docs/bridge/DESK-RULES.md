@@ -404,6 +404,13 @@ re-cut is a new archive with a new sha, never the old archive rebuilt against a 
 the sha of the bytes that were actually sent. And the counts are reported before packaging, because a packet whose size
 nobody predicted fails at the attachment limit after the cut, the pin and the manifest are already done.
 
+The ask that comes before the packet is held to the same standard, because the ask is the packet's contents a few minutes
+early. A path the desk names to the assembler is checked against the pin before it is named: one ask carried two runner paths
+that do not exist at that pin, read off a different tree, and the assembler spent a cut discovering it. A wrong path in an ask
+is a wrong packet, and it is the same defect as a stale line number, one layer out. So the file a payload line names is checked
+against the card's own gap line and against the pin, and a list that names a plausible file in the right area is worse than a
+list that names nothing, because nothing gets asked about it.
+
 Archive: none. The reason is the measurement in this rule, not an incident.
 
 ## Archive-only sections, and why
