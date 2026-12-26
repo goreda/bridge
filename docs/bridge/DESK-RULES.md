@@ -46,14 +46,17 @@ and no longer excuses itself from any of them: the base run on unpatched bytes w
 both exit codes, and the first build error when it does not build. A card that still says no measured base count travels with it
 is asking a laboratory for less than the laboratory can give.
 
-A card also asserts things about the pin, and every assertion carries the check that established it: the path, the commit and
-the line the desk read. On 2026-12-26 a card asked for a refusal type that the pin already declared, with the lock-guarded record
-and the per-call attempt already in the same file, and the harness compiled unpatched and passed twelve checks; the card was void
-before a laboratory saw it. Its premise had been inherited from a cut three weeks earlier and re-cut with new coordinates for a
-new pin without being re-read, so the coordinates were current and the claim about what the pin contained was not. A premise that
-comes from an earlier cut is therefore re-read at the pin rather than carried forward, a card that says an artifact is missing, a
-runner exists or a file sits at a line names the read that showed it, and a card whose premise is false at the pin is withdrawn
-rather than sent.
+A card also asserts things about the pin, and every assertion carries the check that established it: the path, the
+commit and the line the desk read. On 2026-12-26 a card asked for a refusal type that the pin already declared, with the
+lock-guarded record and the per-call attempt already in the same file. in2 received the card, ran the unchanged base
+first and returned n=12, and only then closed it as already present - the type is declared with seven cases. So the
+premise was established by the laboratory's own base run and not by an intake read before dispatch, which is the
+stronger order and the behaviour this rule now asks for: the count came from the lab running the unchanged base before
+it touched anything. Its premise had been inherited from a cut three weeks earlier and re-cut with new coordinates for a
+new pin without being re-read, so the coordinates were current and the claim about what the pin contained was not. A
+premise that comes from an earlier cut is therefore re-read at the pin rather than carried forward, a card that says an
+artifact is missing, a runner exists or a file sits at a line names the read that showed it, and a card whose premise is
+false at the pin is withdrawn rather than sent.
 
 Archive: 2, 15, 16, 33, 38, 61, 62, 63, 65, 68, 163.
 
