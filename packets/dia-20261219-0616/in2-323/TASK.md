@@ -1,9 +1,9 @@
 # in2-323 - an audio track record that cannot be built names why, instead of answering nil for a negative container stream index
 
-Cut by docs/feed/feed.py at 2026-12-19T06:16:33+0300. Lab in2. Base vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd.
+Cut by docs/feed/feed.py at 2026-12-19T06:16:33+0300. Lab in2. Base vendored:gor@[product pin].
 Gap: Sources/GorAVPlaybackCore/AudioTrackPlan.swift:18 - absence is indistinguishable from failure: guard index >= 0 else { return nil } [in isDefault]
 Platform: none beyond Foundation
-Consumer: 6 call site(s) of the symbol in the product tree this round read (vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd)
+Consumer: 6 call site(s) of the symbol in the product tree this round read (vendored:gor@[product pin])
 
 ## Acceptance
 

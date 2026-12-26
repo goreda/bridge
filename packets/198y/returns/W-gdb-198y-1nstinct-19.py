@@ -10,7 +10,7 @@ import re
 import tempfile
 import sys
 PACKET = 'W-gdb-198y-1nstinct-19'
-PIN = 'bb3e0ea0b839d1b90179b0c95c93257ca3685fb8'
+PIN = '[product pin]'
 FILENAME = 'PanelFocusTraversal.swift'
 STATION = 'GorPlatformMac'
 EXPECTED_SHA256 = '3e1a34f112600388f6317285289c98669320dd8b5c3c85e14a7ce114693fd78f'

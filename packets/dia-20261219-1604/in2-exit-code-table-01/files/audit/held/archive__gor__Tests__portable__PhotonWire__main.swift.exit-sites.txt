@@ -1,4 +1,4 @@
-# archive/gor/Tests/portable/PhotonWire/main.swift at delivery-a3@4c05aab759531ff825caf91b29f4d972d02ae040
+# archive/gor/Tests/portable/PhotonWire/main.swift at delivery-a3@[product pin]
 # whole file sha256=e73562adb8528c8336dc87971296ba89a3083c2a8c033245edace9bebff024be bytes=32753 lines=400
 # whole file NOT disclosed: 1 line(s) carry a private runtime id (392)
 # verbatim text of lines 375-400 minus the held lines, each replaced by a marker

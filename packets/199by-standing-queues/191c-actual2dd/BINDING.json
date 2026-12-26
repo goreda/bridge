@@ -1,5 +1,5 @@
 {
-  "base": "2ddfc14e381ea308d68b38e8a81b583dd1ffc3e8",
+  "base": "[product pin]",
   "files": [
     {
       "path": "Resources/vendor/mpv/scripts/vr180-look.lua",

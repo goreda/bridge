@@ -2,7 +2,7 @@
 
 Recipient: in2tinct, leg A's lab. Status: RESEARCH ASSIGNMENT, NOT RUNNABLE STOCK, NOT CLAIMED.
 
-Base: goreda/instinct exact delivered bc71c85ec020f228756e6526868115f21c8342cb.
+Base: goreda/instinct exact delivered [product pin].
 Proposed work branch: ops/cache21a-source-bound-tests. No production merge.
 Priority: next source-bound CACHE21A product-test preparation. Consumer: leg A integration.
 

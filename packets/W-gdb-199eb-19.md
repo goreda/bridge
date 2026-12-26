@@ -1,8 +1,8 @@
 # W-gdb-199eb-19: encode-menu-location
 Revision:199ef. Prior199eb excerpt and199ee patch-only forms RETIRED. Same ID, team 1nstinct, lane lane/1nstinct/encode-menu-location, and earliest symbol claim preserved.
 State: REISSUED_FULL_TARGET_CUSTODY_RECONCILE. This record does not invent a new unclaimed assignment or undo an earlier application.
-Target: goreda/instinct archive/gor/Sources/gor/UI/ExportMenu.swift@83ad4e39f8df442fd10e638a5a3c3f67ea848692
-Blob: aa8d862130658e06ba849230cf09e3b7935092fd
+Target: goreda/instinct archive/gor/Sources/gor/UI/ExportMenu.swift@[product pin]
+Blob: [product blob]
 Complete target attached: [ExportMenu.swift](199ef/W-gdb-199eb-19/ExportMenu.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/UI/ExportMenu.swift)
 Attachment SHA256: aaf7812720308133e384e2598e900eecc4831a0ea7016a9f20b69c3c980439b0

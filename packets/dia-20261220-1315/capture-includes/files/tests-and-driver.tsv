@@ -1,8 +1,8 @@
 capture	tests_subdirs	has_gorTests	has_Structure	driver_present	driver_mode
 2ddfc14e	197	yes	yes	no	-
-4f8ae6aa9cb42ca4e3f549d4190f890daa96954f	198	yes	yes	no	-
+[product pin]	198	yes	yes	no	-
 LATEST	197	yes	yes	no	-
-a8153e1a6654b3c6143a6669b77055cef88b3b69	206	yes	yes	no	-
-c050ad2ebdc18b756faf8b3e221c22a2b43a19ac	206	yes	yes	no	-
-e789bae7be80d9510d8445b948d80d36aa661735	202	yes	yes	no	-
-bea7bd8d2404af0636dc4176d12bb923017fd6b5	1	no	yes	yes	100644
+[product pin]	206	yes	yes	no	-
+[product pin]	206	yes	yes	no	-
+[product pin]	202	yes	yes	no	-
+[product pin]	1	no	yes	yes	100644

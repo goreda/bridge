@@ -39,9 +39,9 @@ Both rows were measured by the desk at 2026-12-19 17:33 (+03) on the exact bytes
 are the current `ci/` pair from `goreda/instinct` at `85ef59f0b`:
 
 - `check/layer_check.py`, 19,474 B, sha256 `bb88a5c6c47f40940c70b8cc1458c0501a80c50d0a15c74273c39a139e88fcf6`,
-  git blob `06645d3fa4aad6653e8e3064cd4ffcbf102c784f`.
+  git blob `[product blob]`.
 - `check/layer-check.sh`, 2,354 B, sha256 `621df8f4acd57d551920a96dabc3d32bfdbec72bf6ed584f9b072a77dc93a737`,
-  git blob `5936c794370e61f41d1ec9e8ec5af122900cc6f8`.
+  git blob `[product blob]`.
 
 **Those two sha256 values govern.** They are the bytes our own gates run, so a result from any other build is not
 a result about this check as we run it. The copy you returned at `returns/in2-36/ci/` (18,655 B, sha256

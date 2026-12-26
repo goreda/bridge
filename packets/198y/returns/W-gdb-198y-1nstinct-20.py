@@ -10,7 +10,7 @@ import re
 import tempfile
 import sys
 PACKET = 'W-gdb-198y-1nstinct-20'
-PIN = 'bb3e0ea0b839d1b90179b0c95c93257ca3685fb8'
+PIN = '[product pin]'
 FILENAME = 'PhotonFont.swift'
 STATION = 'GorUI'
 EXPECTED_SHA256 = 'bfacd0486b28217d6399a507c4d8f0273e1b70c1e0e13392801f532d3d77aeb7'

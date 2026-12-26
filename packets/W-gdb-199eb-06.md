@@ -1,8 +1,8 @@
 # W-gdb-199eb-06: tiling-self-membership
 Revision:199ef. Prior199eb excerpt and199ee patch-only forms RETIRED. Same ID, team 1nstinct, lane lane/1nstinct/tiling-self-membership, and earliest symbol claim preserved.
 State: REISSUED_FULL_TARGET_CUSTODY_RECONCILE. This record does not invent a new unclaimed assignment or undo an earlier application.
-Target: goreda/instinct archive/gor/Sources/gor/App/AppDelegate.swift@83ad4e39f8df442fd10e638a5a3c3f67ea848692
-Blob: 915513030b43854c1202ed0d73e89e33ae80357b
+Target: goreda/instinct archive/gor/Sources/gor/App/AppDelegate.swift@[product pin]
+Blob: [product blob]
 Complete target attached: [AppDelegate.swift](199ef/W-gdb-199eb-06/AppDelegate.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/App/AppDelegate.swift)
 Attachment SHA256: 933cca2e1d409da9a00290ed1be265f4dfeb83f9fcf607db446e0014b7f61435

@@ -6,7 +6,7 @@ Project: gor. Kind: change. Independent reviewer: 1ns. Product implementation be
 
 Add an opt-in diagnostic for a refused video source replacement while retaining the existing Bool API and playback behavior.
 
-The baseline is the previously reviewed bridge packet `video-source-refusal-reasons` at `c4afa28232ab6e7b9f779a6b50b4cd6a8d5db37e`. Its source slice is `packets/dia-20261220-1720/video-source-refusal-reasons/files/slices/PlaybackCore.swift`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
+The baseline is the previously reviewed bridge packet `video-source-refusal-reasons` at `[product pin]`. Its source slice is `packets/dia-20261220-1720/video-source-refusal-reasons/files/slices/PlaybackCore.swift`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
 
 ## Requested change
 

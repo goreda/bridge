@@ -34,6 +34,6 @@ This card measures that the second read path is absent; it does not ask for it t
 
 ## Pin candidate
 
-- `snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleCueOutput.swift:94` anchor `public func subStart(` - the read path whose sibling is missing; the file is 99 lines, 4,722 bytes, sha256 `85240ba85c7cba7c763c0bd7b19fc2446fe4f60661971c041ff748e995133460`
+- `snapshots/[product pin]/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleCueOutput.swift:94` anchor `public func subStart(` - the read path whose sibling is missing; the file is 99 lines, 4,722 bytes, sha256 `85240ba85c7cba7c763c0bd7b19fc2446fe4f60661971c041ff748e995133460`
 
 Pin generation stays with ops; this is the candidate, read off the tree named above.

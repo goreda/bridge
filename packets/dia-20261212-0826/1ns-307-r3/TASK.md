@@ -2,7 +2,7 @@ card=3  base=d1fb6851  lines=1828  sites=2  tree=41d94775  revision=r3  status=r
 
 # Card 3 r3 (remainder): `ticketDead`, and two `retryable` values that contradict the table
 
-Delta against the lane file as landed (`41d94775`): 1,828 lines, blob `d1fb6851941969cf088b99bd9c09eb3e710229ad`,
+Delta against the lane file as landed (`41d94775`): 1,828 lines, blob `[product blob]`,
 content sha256 `7c6eba529b65659896c036d5d22b585d9aa77bec06744b9d1c09c21b55f6cafe`. The base copy beside the patch is the
 exact byte record the delta was cut against, not something to install.
 

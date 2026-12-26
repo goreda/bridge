@@ -1,6 +1,6 @@
 card 1b r3, base 88d18760 / 1ec32b58 / 126 lines, 2026-12-12T09:00:52+03:00
 
-delta: 1 file, 2 hunks, +10/-3 -> 133 lines, content_sha256 b940734c9373aa803280bca835eed9ede052b50e7412f820b776afff0ef43df5, git_blob afc8ccad4983c7da1cbe1b1d6007ee9cb96ffa4b
+delta: 1 file, 2 hunks, +10/-3 -> 133 lines, content_sha256 b940734c9373aa803280bca835eed9ede052b50e7412f820b776afff0ef43df5, git_blob [product blob]
 git apply --check: OK on a clean tree holding the declared base at Sources/real-seek-tests/RealSeekTests.swift
 
 BEFORE (same binary chain, unpatched test):

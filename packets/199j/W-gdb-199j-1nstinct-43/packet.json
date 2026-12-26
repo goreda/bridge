@@ -2,7 +2,7 @@
   "packet_id": "W-gdb-199j-1nstinct-43",
   "lab": "1nstinct",
   "product_repo": "goreda/instinct",
-  "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+  "product_sha": "[product pin]",
   "scope": "archive/gor/Sources/gor/AppDelegate.swift",
   "touched_files": [
     "archive/gor/Sources/gor/AppDelegate.swift"
@@ -68,6 +68,6 @@
     "diff_sha256": "d5e812f148a21f5ccefddd2f03b3878be47031c2cc96ff33e564edfef3e4b3e8",
     "fixed_sha256": "0979fdae8f3fa84b352b9553547721112baa078a42107678509dc40b98c7024d",
     "pinned_sha256": "ffefaec29da33df8828623f51e4c42412ce9a94021f724d5a177deef250f6491",
-    "pinned_extraction": "goreda/instinct @ b60352dabc87fe8519832999b4af639f37d786f8; 68 attribution/provenance comment line(s) elided before hashing (run-aware strip: trigger plus continuation lines)"
+    "pinned_extraction": "goreda/instinct @ [product pin]; 68 attribution/provenance comment line(s) elided before hashing (run-aware strip: trigger plus continuation lines)"
   }
 }

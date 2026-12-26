@@ -12,7 +12,7 @@ The gate exists because a duplicate `import Foundation` sat in a module file whi
 
 ## What is on the bridge today
 
-The checker and land-check are at `snapshots/d13661aba-imports`; the Sources tree it judges is `snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5` with the three files at `snapshots/d13661aba-imports-sources` laid over it, which is the tree at `d13661aba`. Staged that way and run: `IMPORTS_ORDER_OK 388/388 Sources` and `IMPORT_ORDER PASS findings=0 roots=1`, exit 0. `land-check.sh` carries seven `run` lines, `import_order` is the second, and it passes no argument of its own.
+The checker and land-check are at `snapshots/d13661aba-imports`; the Sources tree it judges is `snapshots/[product pin]` with the three files at `snapshots/d13661aba-imports-sources` laid over it, which is the tree at `d13661aba`. Staged that way and run: `IMPORTS_ORDER_OK 388/388 Sources` and `IMPORT_ORDER PASS findings=0 roots=1`, exit 0. `land-check.sh` carries seven `run` lines, `import_order` is the second, and it passes no argument of its own.
 
 ## What the checker counts
 

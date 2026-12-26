@@ -19,7 +19,7 @@ that difference is the intended one. The gate at `p4` is the place a difference 
 returns without writing when the write's peak cost over the frame dt is above 50, so a ramp can go a frame with no
 write while the timer path would have written.
 
-Pins, read off the delivered tree `09f05a47c00d5d22d73aa25c9a204fa3f79a9e42`
+Pins, read off the delivered tree `[product pin]`
 (`archive/gor/Resources/vendor/mpv/scripts/photon.lua`, 8348 lines, blob `[product blob]`):
 
 | pin | file:line | the line's own text | role |

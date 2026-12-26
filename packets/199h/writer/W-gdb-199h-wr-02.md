@@ -15,7 +15,7 @@ This is PRODUCT work: at least one listed production file must change with a mea
   "writer": "1nstinct or in2tinct (earliest claim wins)",
   "code_owner": "Claiming lab owns only the listed production files for this packet; integrator owns host wiring",
   "product_repo": "goreda/instinct",
-  "product_sha": "bb3e0ea0b839d1b90179b0c95c93257ca3685fb8",
+  "product_sha": "[product pin]",
   "touched_files": [
     {
       "path": "archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua",
@@ -46,7 +46,7 @@ This is PRODUCT work: at least one listed production file must change with a mea
   "run_proof": {
     "version": 1,
     "product_repo": "goreda/instinct",
-    "product_sha": "bb3e0ea0b839d1b90179b0c95c93257ca3685fb8",
+    "product_sha": "[product pin]",
     "reference_repo": "goreda/bridge",
     "reference_sha": "fbb0932e82fbd1aa22d5792f7cad77f4d45b27ef",
     "command": "python3 archive/gor/Tests/Architecture/199h-wr/W-gdb-199h-wr-02.py",

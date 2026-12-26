@@ -16,7 +16,7 @@ variables moved. This packet holds the input still - one directory, two files, o
 
 - `files/gate-a.sh` is the tree's gate byte for byte: sha256
   `08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9`, the same file as
-  `snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/tools/check-structure.sh`.
+  `snapshots/[product pin]/archive/gor/tools/check-structure.sh`.
 - `files/gate-b.sh` differs from it on exactly one line, and on that line by one character class: the stem group becomes
   `([A-Za-z0-9_.+-]+)`.
 - `files/run-a.txt` and `files/run-b.txt` are the two exit transcripts, command line included, path-normalised so they

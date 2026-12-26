@@ -1,8 +1,8 @@
 # W-gdb-199eb-02: crop-live-playhead
 Revision:199ef. Prior199eb excerpt and199ee patch-only forms RETIRED. Same ID, team 1nstinct, lane lane/1nstinct/crop-live-playhead, and earliest symbol claim preserved.
 State: REISSUED_FULL_TARGET_CUSTODY_RECONCILE. This record does not invent a new unclaimed assignment or undo an earlier application.
-Target: goreda/instinct archive/gor/Sources/gor/Stereo/Source.swift@83ad4e39f8df442fd10e638a5a3c3f67ea848692
-Blob: 34d9dc1d00550fc471fbf843d1a734824aa290aa
+Target: goreda/instinct archive/gor/Sources/gor/Stereo/Source.swift@[product pin]
+Blob: [product blob]
 Complete target attached: [Source.swift](199ef/W-gdb-199eb-02/Source.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/Stereo/Source.swift)
 Attachment SHA256: abc003235e65e737aedf621dada02637ad95a13c1609fa59efa23aab77368559

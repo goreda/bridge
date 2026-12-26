@@ -1,7 +1,7 @@
 # implement-geometry-refusal-names-its-reason
 
 Project: gorav. Kind: change.
-Base: gorav 052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd
+Base: gorav [product pin]
 
 The file this card changes is `GorAVMetalPresenter/core/MetalRenderer.swift`, sha256 `b5b2d2d8155af0351ef8ec58edabefc376e405c4d2f72f0736b5dba07fde8aed`, 2806 lines; the patch must apply to exactly those bytes. It also reads `GorAVMetalPresenter/core/StagePass.swift`, sha256 `9d3a46b3644a4bf435a1cb2ea0a8a486e8e1a1272213df837979f9a84fcb3303`, 143 lines, which is not changed.
 

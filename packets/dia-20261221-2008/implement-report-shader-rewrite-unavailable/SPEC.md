@@ -7,7 +7,7 @@ Base: gor 18e767792
 
 Expose rewrite preparation failure separately from valid unchanged shader output, preserving existing route output.
 
-The baseline is the previously reviewed bridge packet `shader-bake-returns-its-input` at `d0092b10d4f8058ea0c2ace84b5dd9c4733d874a`. Its source slice is carried in this packet at `files/slices/PhotonSharpShaderGenerator.swift`: 28624 bytes, sha256 `1a596d389891e825941971244b29ddeff6e43e2c773294bd3c7fc6ebed5c3d59`, 738 lines, with six named line anchors in `files/anchors.tsv` and one pins row in `files/pins.tsv`. This card asks for a product change; no implementation is supplied here.
+The baseline is the previously reviewed bridge packet `shader-bake-returns-its-input` at `[product pin]`. Its source slice is carried in this packet at `files/slices/PhotonSharpShaderGenerator.swift`: 28624 bytes, sha256 `1a596d389891e825941971244b29ddeff6e43e2c773294bd3c7fc6ebed5c3d59`, 738 lines, with six named line anchors in `files/anchors.tsv` and one pins row in `files/pins.tsv`. This card asks for a product change; no implementation is supplied here.
 
 ## Requested change
 

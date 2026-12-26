@@ -10,7 +10,7 @@ import re
 import tempfile
 import sys
 PACKET = 'W-gdb-198y-1nstinct-16'
-PIN = 'bb3e0ea0b839d1b90179b0c95c93257ca3685fb8'
+PIN = '[product pin]'
 FILENAME = 'OverlaySpaceGate.swift'
 STATION = 'GorUI'
 EXPECTED_SHA256 = 'b78a82df465755b61f695a10f6121f13a081ba40ff9cf76da7c075e06125fff9'

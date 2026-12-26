@@ -6,7 +6,7 @@ Project: middots. Kind: change. Independent reviewer: in2. Product implementatio
 
 Make rejected font drops visible while retaining partial success and the existing accepted-font selection behavior.
 
-The baseline is the previously reviewed bridge packet `drop-discards-a-rejected-font` at `3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a`. Its source slice is `packets/dia-20261220-1814/drop-discards-a-rejected-font/files/slices/app.js`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
+The baseline is the previously reviewed bridge packet `drop-discards-a-rejected-font` at `[product pin]`. Its source slice is `packets/dia-20261220-1814/drop-discards-a-rejected-font/files/slices/app.js`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
 
 ## Requested change
 

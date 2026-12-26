@@ -1,12 +1,12 @@
 [
   {
-    "pin": "4d8ba0c63a1d3d3a7f3e3b90832e088bc479a0a2",
+    "pin": "[product pin]",
     "path": "archive/gor/Resources/vendor/webtorrent-cli/node_modules/webtorrent/lib/torrent.js",
     "sha256": "6045d5bebe067132dc5f7e481e79e08e023c20b378eb58fd9831711068a34989",
     "mode": "100644"
   },
   {
-    "pin": "4d8ba0c63a1d3d3a7f3e3b90832e088bc479a0a2",
+    "pin": "[product pin]",
     "path": "archive/gor/Resources/vendor/wt_server/wt_server.mjs",
     "sha256": "b6b918d0d67bb447a1cecd4b2160858cbffc76c871c8e5f1b5f3b956a3fea4c9",
     "mode": "100644"

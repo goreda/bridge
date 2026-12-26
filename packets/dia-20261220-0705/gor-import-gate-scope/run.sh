@@ -14,7 +14,7 @@ printf '%s\n' "$out"
 
 checks=$((checks+1)); echo "case 2: the claim on the tree as it stands"
 M=$(mktemp -d); mkdir -p "$M/snapshots"
-cp -r "$ROOT/snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5" "$ROOT/snapshots/d13661aba-imports" "$ROOT/snapshots/d13661aba-imports-sources" "$M/snapshots/"
+cp -r "$ROOT/snapshots/[product pin]" "$ROOT/snapshots/d13661aba-imports" "$ROOT/snapshots/d13661aba-imports-sources" "$M/snapshots/"
 out=$($CK "$M" 2>&1); rc=$?
 printf '%s\n' "$out" | tail -4
 [ "$rc" -eq 0 ] || { echo "CLAIM_ARM_EXIT_$rc"; fails=$((fails+1)); }
@@ -28,7 +28,7 @@ printf '%s\n' "$out" | tail -2
 printf '%s\n' "$out" | grep -qxF "GATE_OK files=388 findings=0 roots=1 step=2/7 overlay=3 flat=3 branch=0" && echo "OK green base line" || { echo "GREEN_BASE_LINE_MISSING"; fails=$((fails+1)); }
 
 checks=$((checks+1)); echo "case 4: red arm, one thing moved in that green copy"
-sed -i '1p' "$M/snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/GorAVCore/Boundary.swift"
+sed -i '1p' "$M/snapshots/[product pin]/archive/gor/Packages/gorav/Sources/GorAVCore/Boundary.swift"
 out=$($CK "$M" 2>&1); rc=$?
 printf '%s\n' "$out" | tail -4
 [ "$rc" -eq 1 ] || { echo "RED_ARM_EXIT_$rc"; fails=$((fails+1)); }

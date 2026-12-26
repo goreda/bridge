@@ -28,6 +28,6 @@ The scope is the script's own text - the pin values, the sha check and its order
 
 ## Pin candidate
 
-- `snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/build.sh:4794` anchor `whisper_pin_sha256="7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445"` - the assignment the red arm moves
+- `snapshots/[product pin]/archive/gor/build.sh:4794` anchor `whisper_pin_sha256="7ab15dc88022d2425ad94dcffd8abbf1b6d7018089b4e48d6b40780738e0b445"` - the assignment the red arm moves
 
 Pin generation stays with ops; this is the candidate, read off the tree named above.

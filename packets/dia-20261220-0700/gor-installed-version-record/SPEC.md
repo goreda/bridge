@@ -24,6 +24,6 @@ Measured against fixtures: a good receipt exits 0 and writes seven columns; a re
 
 ## Pin candidate
 
-- `snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/INSTALLED-VERSION.tsv:2` anchor `2026-12-16T01:07:47Z` - the one row the header and receipt arms read
+- `snapshots/[product pin]/archive/gor/INSTALLED-VERSION.tsv:2` anchor `2026-12-16T01:07:47Z` - the one row the header and receipt arms read
 
 Pin generation stays with ops; this is the candidate, read off the tree named above.

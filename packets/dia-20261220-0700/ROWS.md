@@ -1,7 +1,7 @@
 # Four claims from the delivery capture, 2026-12-20 07:00 +03
 
-Source: `snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5` on the bridge at `5df9cf6c0`
-(`goreda/instinct`, branch `mac-source-sync-20261103`, commit `bea7bd8d2404af0636dc4176d12bb923017fd6b5`,
+Source: `snapshots/[product pin]` on the bridge at `5df9cf6c0`
+(`goreda/instinct`, branch `mac-source-sync-20261103`, commit `[product pin]`,
 product source only, 815 files). Every path a row names is inside that capture, at the path the repository
 uses.
 
@@ -10,7 +10,7 @@ Every acceptance below runs on `python3` and POSIX only. Two of the four measure
 so in its own measure column, so the card cannot be read as having built anything.
 
 Each SPEC.md cut from these rows must carry the line
-`Executable acceptance is run by: <lab>, on snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5, with python3; the desk does not run it`.
+`Executable acceptance is run by: <lab>, on snapshots/[product pin], with python3; the desk does not run it`.
 
 | id | claim | files | how it is measured |
 |---|---|---|---|

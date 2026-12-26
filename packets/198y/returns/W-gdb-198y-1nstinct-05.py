@@ -12,7 +12,7 @@ import re
 import sys
 import tempfile
 
-CONFIG = {'id': 'W-gdb-198y-1nstinct-05', 'filename': 'BuildID.swift', 'station': 'gor', 'sha256': '4cf3984e2674800af070c8d55f9728f770dc23d7e7417ffa3b728c119e704c62', 'nominal_types': ['BuildID'], 'source_product_pin_sender_reported': 'bb3e0ea0b839d1b90179b0c95c93257ca3685fb8'}
+CONFIG = {'id': 'W-gdb-198y-1nstinct-05', 'filename': 'BuildID.swift', 'station': 'gor', 'sha256': '4cf3984e2674800af070c8d55f9728f770dc23d7e7417ffa3b728c119e704c62', 'nominal_types': ['BuildID'], 'source_product_pin_sender_reported': '[product pin]'}
 
 class Rejected(Exception):
     pass

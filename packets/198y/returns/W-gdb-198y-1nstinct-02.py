@@ -12,7 +12,7 @@ import re
 import sys
 import tempfile
 
-CONFIG = {'id': 'W-gdb-198y-1nstinct-02', 'filename': 'ArchiveBrowser.swift', 'station': 'GorUI', 'sha256': '25472e0eb5da384cda6b5823dc851c8471e002c9223e1949937055b9e98608bb', 'nominal_types': ['ArchiveConfig', 'ArchiveTitle', 'ArchiveOrgItem', 'ArchiveFile', 'ArchiveTarget', 'ArchiveFavorite', 'ArchiveDeletedEntry', 'ArchiveUserLists', 'ArchiveRowMeta', 'ArchiveError', 'ArchiveBrowserPanel', 'ArchiveTopBar'], 'source_product_pin_sender_reported': 'bb3e0ea0b839d1b90179b0c95c93257ca3685fb8'}
+CONFIG = {'id': 'W-gdb-198y-1nstinct-02', 'filename': 'ArchiveBrowser.swift', 'station': 'GorUI', 'sha256': '25472e0eb5da384cda6b5823dc851c8471e002c9223e1949937055b9e98608bb', 'nominal_types': ['ArchiveConfig', 'ArchiveTitle', 'ArchiveOrgItem', 'ArchiveFile', 'ArchiveTarget', 'ArchiveFavorite', 'ArchiveDeletedEntry', 'ArchiveUserLists', 'ArchiveRowMeta', 'ArchiveError', 'ArchiveBrowserPanel', 'ArchiveTopBar'], 'source_product_pin_sender_reported': '[product pin]'}
 
 class Rejected(Exception):
     pass

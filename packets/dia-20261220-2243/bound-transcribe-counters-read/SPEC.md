@@ -6,7 +6,7 @@ Project: middots. Kind: change. Independent reviewer: in2. Product implementatio
 
 Make the one optional transcription counters read time-bounded without changing its existing success or fallback behavior.
 
-The baseline is the previously reviewed bridge packet `fetch-without-deadline` at `d4fe9d3ed641b2824aea347b6d0fa4e11554ea63`. Its source slice is `packets/dia-20261220-1633/fetch-without-deadline/files/slices/app.js`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
+The baseline is the previously reviewed bridge packet `fetch-without-deadline` at `[product pin]`. Its source slice is `packets/dia-20261220-1633/fetch-without-deadline/files/slices/app.js`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
 
 ## Requested change
 

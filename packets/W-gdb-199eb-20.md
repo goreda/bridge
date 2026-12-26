@@ -1,8 +1,8 @@
 # W-gdb-199eb-20: encode-output-start
 Revision:199ef. Prior199eb excerpt and199ee patch-only forms RETIRED. Same ID, team 1nstinct, lane lane/1nstinct/encode-output-start, and earliest symbol claim preserved.
 State: REISSUED_FULL_TARGET_CUSTODY_RECONCILE. This record does not invent a new unclaimed assignment or undo an earlier application.
-Target: goreda/instinct archive/gor/Sources/gor/App/ExportAsSeenAction.swift@83ad4e39f8df442fd10e638a5a3c3f67ea848692
-Blob: ca745e2c4e5c68168971db7191425a4378ff8052
+Target: goreda/instinct archive/gor/Sources/gor/App/ExportAsSeenAction.swift@[product pin]
+Blob: [product blob]
 Complete target attached: [ExportAsSeenAction.swift](199ef/W-gdb-199eb-20/ExportAsSeenAction.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/App/ExportAsSeenAction.swift)
 Attachment SHA256: 0b6c532c8b2d81edb49e5650351065eca2e73d4f5627f65f156202acc4a32c8a

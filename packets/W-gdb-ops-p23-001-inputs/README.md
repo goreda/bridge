@@ -1,6 +1,6 @@
 # P23 runnable packet materials (lane a, 2026-11-16 ~22:52 +03)
 
-Pin: goreda/instinct @ 56181f7699d792a3a3e095caf2e807a551be46f9
+Pin: goreda/instinct @ [product pin]
 (archive/gor/Resources/vendor/mpv/scripts/). Target rev: gorav main
 31ffba3ae35a13d316b92a16ee78ce17b57d8741. Public/license-free sources only
 (own vendored mpv scripts); no credentials, user data or licensed assets.

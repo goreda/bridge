@@ -1,8 +1,8 @@
 # W-gdb-199eb-03: crop-cancellation
 Revision:199ef. Prior199eb excerpt and199ee patch-only forms RETIRED. Same ID, team 1nstinct, lane lane/1nstinct/crop-cancellation, and earliest symbol claim preserved.
 State: REISSUED_FULL_TARGET_CUSTODY_RECONCILE. This record does not invent a new unclaimed assignment or undo an earlier application.
-Target: goreda/instinct archive/gor/Sources/gor/Engine/CropProbeTransport.swift@83ad4e39f8df442fd10e638a5a3c3f67ea848692
-Blob: 910471b301b2542ed3f9704a5d748f4a9d3bdfd9
+Target: goreda/instinct archive/gor/Sources/gor/Engine/CropProbeTransport.swift@[product pin]
+Blob: [product blob]
 Complete target attached: [CropProbeTransport.swift](199ef/W-gdb-199eb-03/CropProbeTransport.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/Engine/CropProbeTransport.swift)
 Attachment SHA256: 9dcda68fed2da24c4665470467805dadc3e00a46de6dee9c0c77172e9d33a574

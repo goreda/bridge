@@ -1,8 +1,8 @@
 # W-gdb-199eb-16: lane-e-binding
 Revision:199ef. Prior199eb excerpt and199ee patch-only forms RETIRED. Same ID, team 1nstinct, lane lane/1nstinct/lane-e-binding, and earliest symbol claim preserved.
 State: REISSUED_FULL_TARGET_CUSTODY_RECONCILE. This record does not invent a new unclaimed assignment or undo an earlier application.
-Target: goreda/instinct archive/gor/Sources/gor/Player/ExportRunComposition.swift@83ad4e39f8df442fd10e638a5a3c3f67ea848692
-Blob: c261a9392e5f9a5cadb863902cc3a1d06124c68e
+Target: goreda/instinct archive/gor/Sources/gor/Player/ExportRunComposition.swift@[product pin]
+Blob: [product blob]
 Complete target attached: [ExportRunComposition.swift](199ef/W-gdb-199eb-16/ExportRunComposition.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/Player/ExportRunComposition.swift)
 Attachment SHA256: 3d83856dd19e718731aa47c518bd3f2fe40904bbbe4b81ad83d46345b2d51952

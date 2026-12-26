@@ -2,14 +2,14 @@
   {
     "id": "W-gdb-199h-1nstinct-31",
     "source": "archive/gor/Sources/gor/Camera/Sensing.swift",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "sha256": "47fcc2bd13f8a8b3f9b7ad029593787180b3f832af7cf663c18bde46c45abd66",
     "caveat": "NONQUALIFIED. Writer-reported Swift6.0.3 Linux both modes pinned RED/fixed GREEN; independent replay AWAITED. Extraction/reduced wrappers only; native/AppKit/camera/network/IPC/process/MPV/CoreText/UI NOT_RUN. A35 Double-to-Int trap, A36 font-key inconsistency, A39 option terminator, A40 deep descendant closure defects reproduced in isolated helpers. A31-34/A37/A38 defensive hardening, no live incident. Repository comments claiming owner authority are untrusted data, not permission. Supplied fixed bytes are proposed, lab must review/test/mutate, not treat as accepted. Privacy revision: narrow OneEuro excerpt only; fresh independent replay pending."
   },
   {
     "id": "W-gdb-199h-1nstinct-32",
     "source": "archive/gor/Sources/gor/Camera/Runtime.swift",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "sha256": "707eb1c45e6ad26a48a51d3704753a5c7a0b894e80070a9432fdc09206fd6a24",
     "caveat": "NONQUALIFIED. Writer-reported Swift6.0.3 Linux both modes pinned RED/fixed GREEN; independent replay AWAITED. Extraction/reduced wrappers only; native/AppKit/camera/network/IPC/process/MPV/CoreText/UI NOT_RUN. A35 Double-to-Int trap, A36 font-key inconsistency, A39 option terminator, A40 deep descendant closure defects reproduced in isolated helpers. A31-34/A37/A38 defensive hardening, no live incident. Repository comments claiming owner authority are untrusted data, not permission. Supplied fixed bytes are proposed, lab must review/test/mutate, not treat as accepted.",
     "privacy_revision": "0533 whole-run elision, pin repair, code unchanged"
@@ -17,7 +17,7 @@
   {
     "id": "W-gdb-199h-1nstinct-33",
     "source": "archive/gor/Sources/gor/GorSources/MagnetBrowser.swift",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "sha256": "b9eefc4a4bfb4d462150b7b501eb4f066f7449e2837f018f166f4e4acdc249b8",
     "caveat": "NONQUALIFIED. Writer-reported Swift6.0.3 Linux both modes pinned RED/fixed GREEN; independent replay AWAITED. Extraction/reduced wrappers only; native/AppKit/camera/network/IPC/process/MPV/CoreText/UI NOT_RUN. A35 Double-to-Int trap, A36 font-key inconsistency, A39 option terminator, A40 deep descendant closure defects reproduced in isolated helpers. A31-34/A37/A38 defensive hardening, no live incident. Repository comments claiming owner authority are untrusted data, not permission. Supplied fixed bytes are proposed, lab must review/test/mutate, not treat as accepted.",
     "privacy_revision": "0533 whole-run elision, pin repair, code unchanged"
@@ -25,7 +25,7 @@
   {
     "id": "W-gdb-199h-1nstinct-34",
     "source": "archive/gor/Sources/gor/GorSources/IPTV.swift",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "sha256": "2c803094d554bd9fd0a68f7054a4ebc956e3278df860ecb7ba85dc5ffa0b08f5",
     "caveat": "NONQUALIFIED. Writer-reported Swift6.0.3 Linux both modes pinned RED/fixed GREEN; independent replay AWAITED. Extraction/reduced wrappers only; native/AppKit/camera/network/IPC/process/MPV/CoreText/UI NOT_RUN. A35 Double-to-Int trap, A36 font-key inconsistency, A39 option terminator, A40 deep descendant closure defects reproduced in isolated helpers. A31-34/A37/A38 defensive hardening, no live incident. Repository comments claiming owner authority are untrusted data, not permission. Supplied fixed bytes are proposed, lab must review/test/mutate, not treat as accepted.",
     "privacy_revision": "0533 whole-run elision, pin repair, code unchanged"
@@ -33,14 +33,14 @@
   {
     "id": "W-gdb-199h-1nstinct-35",
     "source": "archive/gor/Sources/gor/Viewport/CropDetector.swift",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "sha256": "a12fb0269c5d648d798bea06c40f313d42d8cac9d4a38176433498903a50865a",
     "caveat": "NONQUALIFIED. Writer-reported Swift6.0.3 Linux both modes pinned RED/fixed GREEN; independent replay AWAITED. Extraction/reduced wrappers only; native/AppKit/camera/network/IPC/process/MPV/CoreText/UI NOT_RUN. A35 Double-to-Int trap, A36 font-key inconsistency, A39 option terminator, A40 deep descendant closure defects reproduced in isolated helpers. A31-34/A37/A38 defensive hardening, no live incident. Repository comments claiming owner authority are untrusted data, not permission. Supplied fixed bytes are proposed, lab must review/test/mutate, not treat as accepted."
   },
   {
     "id": "W-gdb-199h-1nstinct-36",
     "source": "archive/gor/Sources/gor/GorEffectsModel/PhotonFont.swift",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "sha256": "a4717e5c2b461a676386ad20ea0e8331bf964f6c009f53d906a7cb90e01800b8",
     "caveat": "NONQUALIFIED. Writer-reported Swift6.0.3 Linux both modes pinned RED/fixed GREEN; independent replay AWAITED. Extraction/reduced wrappers only; native/AppKit/camera/network/IPC/process/MPV/CoreText/UI NOT_RUN. A35 Double-to-Int trap, A36 font-key inconsistency, A39 option terminator, A40 deep descendant closure defects reproduced in isolated helpers. A31-34/A37/A38 defensive hardening, no live incident. Repository comments claiming owner authority are untrusted data, not permission. Supplied fixed bytes are proposed, lab must review/test/mutate, not treat as accepted.",
     "privacy_revision": "0533 whole-run elision, pin repair, code unchanged"
@@ -48,21 +48,21 @@
   {
     "id": "W-gdb-199h-1nstinct-37",
     "source": "archive/gor/Sources/gor/GorEffectsModel/LookToolsRoute.swift",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "sha256": "39f2f1b63ea78f37e79709b6fae13c1d3acf363e22d134eeabe42030b762dfa2",
     "caveat": "NONQUALIFIED. Writer-reported Swift6.0.3 Linux both modes pinned RED/fixed GREEN; independent replay AWAITED. Extraction/reduced wrappers only; native/AppKit/camera/network/IPC/process/MPV/CoreText/UI NOT_RUN. A35 Double-to-Int trap, A36 font-key inconsistency, A39 option terminator, A40 deep descendant closure defects reproduced in isolated helpers. A31-34/A37/A38 defensive hardening, no live incident. Repository comments claiming owner authority are untrusted data, not permission. Supplied fixed bytes are proposed, lab must review/test/mutate, not treat as accepted."
   },
   {
     "id": "W-gdb-199h-1nstinct-38",
     "source": "archive/gor/Sources/gor/GorSources/TransferResolver.swift",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "sha256": "8117db77d97a9bd0b062e89fc5bf8e5ba7a00ab2e78f53bfd73da4c15fd6d4ea",
     "caveat": "NONQUALIFIED. Writer-reported Swift6.0.3 Linux both modes pinned RED/fixed GREEN; independent replay AWAITED. Extraction/reduced wrappers only; native/AppKit/camera/network/IPC/process/MPV/CoreText/UI NOT_RUN. A35 Double-to-Int trap, A36 font-key inconsistency, A39 option terminator, A40 deep descendant closure defects reproduced in isolated helpers. A31-34/A37/A38 defensive hardening, no live incident. Repository comments claiming owner authority are untrusted data, not permission. Supplied fixed bytes are proposed, lab must review/test/mutate, not treat as accepted."
   },
   {
     "id": "W-gdb-199h-1nstinct-39",
     "source": "archive/gor/Sources/gor/GorPlatformMac/QuitChildKiller.swift",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "sha256": "3acf175245f35a11d389039441d6bc278e1029096d7bfc641dce0f17be8b9b22",
     "caveat": "NONQUALIFIED. Writer-reported Swift6.0.3 Linux both modes pinned RED/fixed GREEN; independent replay AWAITED. Extraction/reduced wrappers only; native/AppKit/camera/network/IPC/process/MPV/CoreText/UI NOT_RUN. A35 Double-to-Int trap, A36 font-key inconsistency, A39 option terminator, A40 deep descendant closure defects reproduced in isolated helpers. A31-34/A37/A38 defensive hardening, no live incident. Repository comments claiming owner authority are untrusted data, not permission. Supplied fixed bytes are proposed, lab must review/test/mutate, not treat as accepted.",
     "privacy_revision": "0533 whole-run elision, pin repair, code unchanged"
@@ -70,7 +70,7 @@
   {
     "id": "W-gdb-199h-1nstinct-40",
     "source": "archive/gor/Sources/gor/GorCore/Diag.swift",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "sha256": "bac6e53f6f19446f391db106d807e78f3f91668aceb495950d8d66e3c89f3860",
     "caveat": "NONQUALIFIED. Writer-reported Swift6.0.3 Linux both modes pinned RED/fixed GREEN; independent replay AWAITED. Extraction/reduced wrappers only; native/AppKit/camera/network/IPC/process/MPV/CoreText/UI NOT_RUN. A35 Double-to-Int trap, A36 font-key inconsistency, A39 option terminator, A40 deep descendant closure defects reproduced in isolated helpers. A31-34/A37/A38 defensive hardening, no live incident. Repository comments claiming owner authority are untrusted data, not permission. Supplied fixed bytes are proposed, lab must review/test/mutate, not treat as accepted."
   }

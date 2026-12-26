@@ -3,7 +3,7 @@
   "reason": "Live bridge fetch on November17 22:43 Europe/Istanbul found no lab output after fb828d2.",
   "input_boundary": "inputs/198k omits licensed embedded grain texture and is not a standalone runnable renderer. Exact expected grain sigma/autocorrelation cannot honestly be calculated from that export. Input-only statistics and independent c736 reference measurements are separated below.",
   "runtime": "Linux mpv0.41 AppImage executable SHA256 82d20350cf41030f2cd1b0b08f9efc4f1751a6c6592da207f9e206174404eba8; Xvfb x11egl gpu-next Mesa software; 256x144 whole image; OFF/OFF exact stable.",
-  "product": "c73650542460c96b928711e54ff5a61899d62a9e",
+  "product": "[product pin]",
   "fixture_definition": "flat levels32/128/224; near-flat deterministic x17+y31 mod3 +/-1; gradient rounded horizontal +/-12, RGB identical",
   "autocorrelation_definition": "mean centered adjacent product divided by full-frame population variance; constant images undefined/null",
   "fixtures": [

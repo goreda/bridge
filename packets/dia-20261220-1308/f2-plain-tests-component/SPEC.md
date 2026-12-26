@@ -24,7 +24,7 @@ shipped one, and the mutation is shown to narrow the width without breaking the 
 
 ## The count, read from the tree
 
-The gate runs on `snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor`. In that tree:
+The gate runs on `snapshots/[product pin]/archive/gor`. In that tree:
 
 - 118 directory names end in `tests` or `test`, the number `f2-discriminators` measured.
 - 2 directory components are non-hyphenated, and both are named `tests`:

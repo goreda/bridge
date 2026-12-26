@@ -12,7 +12,7 @@ import re
 import sys
 import tempfile
 
-CONFIG = {'id': 'W-gdb-198y-1nstinct-01', 'filename': 'AdaptiveColor.swift', 'station': 'GorEffectsModel', 'sha256': '2fd63b55e52d7e97a5b21a21856583137373c4fa8bfa52f167133d08bb5be1d6', 'nominal_types': [], 'source_product_pin_sender_reported': 'bb3e0ea0b839d1b90179b0c95c93257ca3685fb8'}
+CONFIG = {'id': 'W-gdb-198y-1nstinct-01', 'filename': 'AdaptiveColor.swift', 'station': 'GorEffectsModel', 'sha256': '2fd63b55e52d7e97a5b21a21856583137373c4fa8bfa52f167133d08bb5be1d6', 'nominal_types': [], 'source_product_pin_sender_reported': '[product pin]'}
 
 class Rejected(Exception):
     pass

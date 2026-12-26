@@ -4,7 +4,7 @@ Project: gorav. Kind: change.
 Base: gorav 052d96f6f
 
 The bytes this card names are the vendored `Packages/gorav` tree on the bridge at
-`snapshots/052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd`; the file the card reads is
+`snapshots/[product pin]`; the file the card reads is
 `Sources/GorAVMetalPresenter/core/HDRSurfaceState.swift`, sha256 `252cc8a437f3aaa8681c842b8df5b47dd34a18d4f4b9ac9ea889ff2f989af6c3`, and the patch must apply to exactly those bytes.
 
 **Which landed card this completes.** None. The hand-off card (`implement-late-handoff-is-a-recorded-violation`) changed

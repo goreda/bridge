@@ -1,8 +1,8 @@
 # W-gdb-199eb-08: crop-fit-source-first
 Revision:199ef. Prior199eb excerpt and199ee patch-only forms RETIRED. Same ID, team 1nstinct, lane lane/1nstinct/crop-fit-source-first, and earliest symbol claim preserved.
 State: REISSUED_FULL_TARGET_CUSTODY_RECONCILE. This record does not invent a new unclaimed assignment or undo an earlier application.
-Target: goreda/instinct archive/gor/Sources/gor/Player/PPController.swift@83ad4e39f8df442fd10e638a5a3c3f67ea848692
-Blob: f060b9205a034ed43cc0cd632a16c57761358473
+Target: goreda/instinct archive/gor/Sources/gor/Player/PPController.swift@[product pin]
+Blob: [product blob]
 Complete target attached: [PPController.swift](199ef/W-gdb-199eb-08/PPController.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/Player/PPController.swift)
 Attachment SHA256: fd94bd76970583ab769cba15fb51a0d98538a9744a2e7ad9ff34029878dd6dd1

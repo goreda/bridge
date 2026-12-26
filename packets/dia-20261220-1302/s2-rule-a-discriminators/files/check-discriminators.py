@@ -14,7 +14,7 @@ import sys
 HERE = pathlib.Path(__file__).resolve().parent.parent
 F = HERE / 'files'
 ROOT = HERE.parents[2]
-GOR = ROOT / 'snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor'
+GOR = ROOT / 'snapshots/[product pin]/archive/gor'
 
 checks = []
 

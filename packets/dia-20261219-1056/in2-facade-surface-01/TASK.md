@@ -8,7 +8,7 @@ packet carries the surface itself:
 
 - **`PlayerBackend-declaration.swift`** - the `PlayerBackendAdmission` enum and the `PlayerBackend`
   protocol, declarations only, from `Sources/gor/Engine/MPVCommand.swift` at gor revision
-  `a8153e1a6654b3c6143a6669b77055cef88b3b69`, with the exact line range in the file header. The
+  `[product pin]`, with the exact line range in the file header. The
   conforming structs' bodies are not carried.
 - **`Package-declaration.swift`** - the package manifest that declares the targets, unchanged.
 - **`surface-rows.tsv`** - the inventory rows whose call sites sit in that engine file: ten rows, the

@@ -2,7 +2,7 @@
 # The widened import gate, measured on the tree it names: bea7bd8d's Sources with the d13661aba overlay and the d13661aba tools.
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile
 root = sys.argv[1]
-T1 = os.path.join(root, "snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5")
+T1 = os.path.join(root, "snapshots/[product pin]")
 T2 = os.path.join(root, "snapshots/d13661aba-imports")
 T3 = os.path.join(root, "snapshots/d13661aba-imports-sources")
 for d in (T1, T2, T3):

@@ -1,9 +1,9 @@
 # 1ns-414-r2 - an ASS colour field that cannot be decoded names why, instead of answering nil for an absent field and for a malformed one alike
 
-Cut by docs/feed/feed.py at 2026-12-19T06:15:07+0300. Lab 1ns. Base vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd.
+Cut by docs/feed/feed.py at 2026-12-19T06:15:07+0300. Lab 1ns. Base vendored:gor@[product pin].
 Gap: Sources/GorAVSubtitles/ASSParser.swift:359 - absence is indistinguishable from failure: guard t.lowercased().hasPrefix("&h") else { return nil } [in t]
 Platform: none beyond Foundation
-Consumer: 137 call site(s) of the symbol in the product tree this round read (vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd)
+Consumer: 137 call site(s) of the symbol in the product tree this round read (vendored:gor@[product pin])
 
 ## Acceptance
 

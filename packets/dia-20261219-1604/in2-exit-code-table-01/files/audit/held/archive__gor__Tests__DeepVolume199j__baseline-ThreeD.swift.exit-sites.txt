@@ -1,4 +1,4 @@
-# archive/gor/Tests/DeepVolume199j/baseline-ThreeD.swift at delivery-a3@4c05aab759531ff825caf91b29f4d972d02ae040
+# archive/gor/Tests/DeepVolume199j/baseline-ThreeD.swift at delivery-a3@[product pin]
 # whole file sha256=ea8e5e796dfefe2a3f0b55b8012fe64a7fa39b04c5a8e4510076503366adc638 bytes=856631 lines=12438
 # whole file NOT disclosed: 22 line(s) carry a private runtime id (11398,11399,11402,11403,11406,11407,11428,11468,11582,11733,11735,11736,11737,11740,11742,11743,11786,11796,11802,11822,11833,11840)
 # verbatim text of lines 5527-5580 minus the held lines, each replaced by a marker

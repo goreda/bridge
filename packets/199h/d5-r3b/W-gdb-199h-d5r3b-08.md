@@ -17,7 +17,7 @@ Outcomes: a production change with executed semantic tests, or 'verified-not-nee
  "writer": "1nstinct or in2tinct (earliest claim wins)",
  "code_owner": "Claiming lab owns only the listed production files for this packet; integrator owns host wiring and move composition",
  "product_repo": "goreda/instinct",
- "product_sha": "872dcc32d2394bdfa887f16d760399d0b39b4001",
+ "product_sha": "[product pin]",
  "touched_files": [
   {
    "path": "archive/gor/Packages/gorav/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift",
@@ -48,7 +48,7 @@ Outcomes: a production change with executed semantic tests, or 'verified-not-nee
  "run_proof": {
   "version": 1,
   "product_repo": "goreda/instinct",
-  "product_sha": "872dcc32d2394bdfa887f16d760399d0b39b4001",
+  "product_sha": "[product pin]",
   "command": "python3 archive/gor/Tests/Architecture/199h-d5r3b/W-gdb-199h-d5r3b-08.py",
   "system": "Linux",
   "clean_checkout": true,

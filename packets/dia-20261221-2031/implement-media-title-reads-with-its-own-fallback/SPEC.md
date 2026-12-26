@@ -7,7 +7,7 @@ Base: gor 938f29ea0
 
 Give one existing display consumer an opt-in read of mediaTitle with its current title as the fallback.
 
-The baseline is the previously reviewed bridge packet `prop-metadata-unread` at `eddf68c869232051318fd0ee1be60dfe3c7fa00b`. Its source slice is `packets/dia-20261220-1727/prop-metadata-unread/files/slices/ObservationSurface.swift`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
+The baseline is the previously reviewed bridge packet `prop-metadata-unread` at `[product pin]`. Its source slice is `packets/dia-20261220-1727/prop-metadata-unread/files/slices/ObservationSurface.swift`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
 
 ## Requested change
 

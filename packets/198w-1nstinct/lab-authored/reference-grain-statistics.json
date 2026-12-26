@@ -11,7 +11,7 @@
   "consumer_binary_or_checkout_verified": false,
   "provenance": {
     "grain_sanitized_sha256": "79484d7f696dda78eb8f500c2a314c77d5a765a4acfb051e8b27472856d74365",
-    "grain_sanitized_git_blob_verified": "31d63e1652b91bf02329e829b55691f268976653",
+    "grain_sanitized_git_blob_verified": "[product blob]",
     "texture_sha256_sender_manifest": "bf425971ca9aeb49b676ab2c8f4bb9ebebc7d116ab2923a237fbbb2eea278d53",
     "texture_bytes_sender_manifest": 4096,
     "texture_present": false,

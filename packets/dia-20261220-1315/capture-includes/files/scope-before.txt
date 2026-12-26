@@ -1,4 +1,4 @@
-# extracted verbatim from snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/README-SCOPE.md, the "What is in it" paragraph
+# extracted verbatim from snapshots/[product pin]/README-SCOPE.md, the "What is in it" paragraph
 What is in it (product source only): `archive/gor/build.sh`, `archive/gor/INSTALLED-VERSION.tsv`,
 `archive/gor/Sources/gor`, `archive/gor/Packages/gorav/Sources` with its `source-lock.json` and `Package.swift`,
 `archive/gor/Tests/Structure`, `archive/gor/architecture`, `archive/gor/docs/receipts`,

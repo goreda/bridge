@@ -51,7 +51,7 @@ samples, with nothing in the line saying so. `workSamples` is worse: it is trunc
 
 `Sources/GorAVMetalPresenter/core/FrameCadence.swift`, 139 lines, 6,267 bytes,
 sha256 `c23a71f6ea1ec4cb63aa8c6bd30e2748abc9bae74879acd01f5b194c65cf0561`,
-blob `9e090d6a8a98b6e57515fdb41643bd5ee6cc32cd`, at gorav main `7a353238743367701e7d84fc97eee1791b5d6ffe`
+blob `[product blob]`, at gorav main `7a353238743367701e7d84fc97eee1791b5d6ffe`
 (`snapshots/main-bytes/gorav-7a3532387-modules/FILES.tsv`).
 
 ## The delta

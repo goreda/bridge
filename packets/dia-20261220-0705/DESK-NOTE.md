@@ -4,7 +4,7 @@ One card, `gor-import-gate-scope`, cut on the widened gate. This is the card tha
 
 ## What it measures, and where the tree is
 
-The gate files are at `snapshots/d13661aba-imports`; the Sources tree they judge is `snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5` with the three files at `snapshots/d13661aba-imports-sources` laid over it, which is the Sources tree at `d13661aba`. The wrapper stages those three captures and measures the staged tree; it checks the overlay files' bytes and sha256 against their own manifest first, so the staging is the tree the card names and not an approximation of it.
+The gate files are at `snapshots/d13661aba-imports`; the Sources tree they judge is `snapshots/[product pin]` with the three files at `snapshots/d13661aba-imports-sources` laid over it, which is the Sources tree at `d13661aba`. The wrapper stages those three captures and measures the staged tree; it checks the overlay files' bytes and sha256 against their own manifest first, so the staging is the tree the card names and not an approximation of it.
 
 ## One count corrected
 

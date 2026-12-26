@@ -1,5 +1,5 @@
 {
-  "base": "e83b0d2101a811f0a52529ee28e56699322253cc",
+  "base": "[product pin]",
   "files": [
     {
       "path": "archive/gor/Sources/gor/GorCore/BuildID.swift",

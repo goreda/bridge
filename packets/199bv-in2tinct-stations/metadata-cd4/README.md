@@ -1,6 +1,6 @@
 # H0710 Media/UI/Modes metadata supplement
 
-Base: goreda/instinct mac-source-sync-20261103 at cd4c134e0c87009f92f0e37a6a5b0fcd6c0bda01.
+Base: goreda/instinct mac-source-sync-20261103 at [product pin].
 All 25 inventory SHA256, byte and line counts were independently checked against this base. Package.swift matches the base bytes. No product implementation bodies are included.
 
 Scope: the 12 listed GorSources files move to Sources/gor/Media; the 8 named UI files move to Sources/gor/UI; the 5 named Music/IPTV mode files move to Sources/gor/Modes. Preserve each basename. Session/Picture and every other station are outside this supplement. Final integration belongs to the structure writer, not the lab.

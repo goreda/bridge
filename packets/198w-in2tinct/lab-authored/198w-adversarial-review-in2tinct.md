@@ -1,7 +1,7 @@
 # arch-198w L2 - Adversarial review: variance-gate removal in 629d4fb
 
 Reviewer: in2tinct (this Instinct). Date: 2026-11-17. Bridge tip under review: `fb828d25d5d1910f08e0c43c0b983d2d28ce1b32`.
-Artifact under review: `packets/198w-in2tinct/629d4fb-grain.diff` (7944 bytes, sha256 `6a935915cb104fe0461713ed2f56a7917f73691fa2d33eab977943a809045ccf`), commit `629d4fb9421066402b5df410faa138653b5e2358` ("U-G1 Class S: preserve interior flat grain, nonzero floor and visible amount").
+Artifact under review: `packets/198w-in2tinct/629d4fb-grain.diff` (7944 bytes, sha256 `6a935915cb104fe0461713ed2f56a7917f73691fa2d33eab977943a809045ccf`), commit `[product pin]` ("U-G1 Class S: preserve interior flat grain, nonzero floor and visible amount").
 
 ## Scope and provenance
 

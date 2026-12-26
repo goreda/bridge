@@ -4,7 +4,7 @@ Project: gorav. Kind: change.
 Base: gorav 052d96f6f
 
 The bytes this card names are the vendored `Packages/gorav` tree on the bridge at
-`snapshots/052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd`; the file the card reads is
+`snapshots/[product pin]`; the file the card reads is
 `Sources/GorAVMetalPresenter/core/FrameCadence.swift`, sha256 `c23a71f6ea1ec4cb63aa8c6bd30e2748abc9bae74879acd01f5b194c65cf0561`, and the patch must apply to exactly those bytes.
 
 **Who calls this today (rule 172).** `MetalPresenterTelemetry.swift` holds the cadence at `:62`, feeds it at `:67`, gates on its

@@ -1,8 +1,8 @@
 [
   {
     "id": "W-gdb-199h-1nstinct-32",
-    "old_commit": "53e432389878148fb58381e331b6ecd5e48dfc43",
-    "commit": "a9bd651ac356b8cf6a4a933b10cb44952358e431",
+    "old_commit": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-32",
     "qualification": "NONQUALIFIED",
     "pin_repair": {
@@ -15,8 +15,8 @@
   },
   {
     "id": "W-gdb-199h-1nstinct-33",
-    "old_commit": "6133f4864206a7bb5cef9e0c45fff87d1697f8ab",
-    "commit": "6d7cb5b6d43d35a819344843a0567c70547d99b8",
+    "old_commit": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-33",
     "qualification": "NONQUALIFIED",
     "pin_repair": {
@@ -29,8 +29,8 @@
   },
   {
     "id": "W-gdb-199h-1nstinct-34",
-    "old_commit": "643cd4dd0b390bc380635be5ee1f9dc1a4f698aa",
-    "commit": "4cbc36a3f802a5386f767c4388ae16df6336e4e6",
+    "old_commit": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-34",
     "qualification": "NONQUALIFIED",
     "pin_repair": {
@@ -43,8 +43,8 @@
   },
   {
     "id": "W-gdb-199h-1nstinct-36",
-    "old_commit": "9358af35cc6b0cb6e1781f8eee892ba3ceebc452",
-    "commit": "57419b729b71616e0910144425877c86fead377e",
+    "old_commit": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-36",
     "qualification": "NONQUALIFIED",
     "pin_repair": {
@@ -57,8 +57,8 @@
   },
   {
     "id": "W-gdb-199h-1nstinct-39",
-    "old_commit": "450dc3d369eb918a98668511915037ad524774cd",
-    "commit": "6dd6d5ec31cdf1e92e2664877e426c66b672b71e",
+    "old_commit": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-39",
     "qualification": "NONQUALIFIED",
     "pin_repair": {

@@ -1,4 +1,4 @@
-# archive/gor/Sources/gor/App/AppDelegate-Menu.swift at delivery-a3@4c05aab759531ff825caf91b29f4d972d02ae040
+# archive/gor/Sources/gor/App/AppDelegate-Menu.swift at delivery-a3@[product pin]
 # whole file sha256=91cafa091a3c7cc3ab9a71ff6f331e28270e36e96e82b6d102523841ef99ebc3 bytes=122669 lines=1874
 # whole file NOT disclosed: 1 line(s) carry a private runtime id (488)
 # verbatim text of lines 1024-1074 minus the held lines, each replaced by a marker

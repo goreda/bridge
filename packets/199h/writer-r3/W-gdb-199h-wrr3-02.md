@@ -15,7 +15,7 @@ Outcomes: a production change with executed semantic tests, or 'verified-not-nee
  "writer": "1nstinct or in2tinct (earliest claim wins)",
  "code_owner": "Claiming lab owns only the listed production files for this packet; integrator owns host wiring and move composition",
  "product_repo": "goreda/instinct",
- "product_sha": "35f553acd14333437db53253023c01137a9e843f",
+ "product_sha": "[product pin]",
  "touched_files": [
   {
    "path": "archive/gor/Resources/vendor/mpv/scripts/photon-grain.lua",
@@ -46,7 +46,7 @@ Outcomes: a production change with executed semantic tests, or 'verified-not-nee
  "run_proof": {
   "version": 1,
   "product_repo": "goreda/instinct",
-  "product_sha": "35f553acd14333437db53253023c01137a9e843f",
+  "product_sha": "[product pin]",
   "command": "python3 archive/gor/Tests/Architecture/199h-d5r3/W-gdb-199h-wrr3-02.py",
   "system": "Linux",
   "clean_checkout": true,

@@ -53,7 +53,7 @@ in gorav main at `dc5a15bbb5b478111b0c6559f69282be7a0a0d38`; in the vendored pac
 `dc5a15bbb5b478111b0c6559f69282be7a0a0d38`.
 
 The vendored figure is measured, not assumed: `archive/gor/Packages/gorav/source-lock.json` at the delivery tip
-`61f749b2a7d01d4cba9d3c23c8ce498261c73dba` is 71,363 B, 582 lines, sha256
+`[product pin]` is 71,363 B, 582 lines, sha256
 `694a9d54c14581a8377ce4eb37d2890ce7911b9c0a47270782f089e748350807`, its `revision` field is the sha above, and
 its 570-file table lists `Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift` at
 `3fc9145da6965bfd6bb60cf7e8c19ff86f3c34115544310624a5987c87b5b171`, which is the byte-for-byte sha of that file

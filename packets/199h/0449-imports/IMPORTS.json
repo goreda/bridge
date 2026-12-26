@@ -1,8 +1,8 @@
 [
   {
     "id": "W-gdb-199h-1nstinct-33",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
-    "commit": "6133f4864206a7bb5cef9e0c45fff87d1697f8ab",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-33",
     "qualification": "NONQUALIFIED",
     "caveat": "Linux Foundation bracketed IPv6 loopback rejected, uppercase HTTP rejected; compatibility only, native Foundation NOT_RUN. Full native/AppKit/process/network/camera/font rendering NOT_RUN. Selected extracted helper scope only.",
@@ -10,8 +10,8 @@
   },
   {
     "id": "W-gdb-199h-1nstinct-32",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
-    "commit": "53e432389878148fb58381e331b6ecd5e48dfc43",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-32",
     "qualification": "NONQUALIFIED",
     "caveat": "Defensive malformed-input hardening, not observed live incident. Full native/AppKit/process/network/camera/font rendering NOT_RUN. Selected extracted helper scope only.",
@@ -19,8 +19,8 @@
   },
   {
     "id": "W-gdb-199h-1nstinct-34",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
-    "commit": "643cd4dd0b390bc380635be5ee1f9dc1a4f698aa",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-34",
     "qualification": "NONQUALIFIED",
     "caveat": "Defensive malformed-input hardening, not observed live incident. Full native/AppKit/process/network/camera/font rendering NOT_RUN. Selected extracted helper scope only.",
@@ -28,8 +28,8 @@
   },
   {
     "id": "W-gdb-199h-1nstinct-36",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
-    "commit": "9358af35cc6b0cb6e1781f8eee892ba3ceebc452",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-36",
     "qualification": "NONQUALIFIED",
     "caveat": "Fixed empty-vars branch traps on greatestFiniteMagnitude size due quarter-bucket Int conversion; caller-domain bound unverified. Full native/AppKit/process/network/camera/font rendering NOT_RUN. Selected extracted helper scope only.",
@@ -37,8 +37,8 @@
   },
   {
     "id": "W-gdb-199h-1nstinct-35",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
-    "commit": "79ae871dbbefd573071e0ff2c263a11b240261f9",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-35",
     "qualification": "NONQUALIFIED",
     "caveat": "Baseline traps signal4; first single-guard mutant SURVIVES, second removes both Int guards and traps4. Finite-domain limits remain. Full native/AppKit/process/network/camera/font rendering NOT_RUN. Selected extracted helper scope only.",
@@ -46,8 +46,8 @@
   },
   {
     "id": "W-gdb-199h-1nstinct-38",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
-    "commit": "5107fc029fb3f04ddc3798a3e0ab84983f8ee493",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-38",
     "qualification": "NONQUALIFIED",
     "caveat": "Double-encoded dotdot and encoded NUL admitted; no demonstrated exploit or second decoder. Full native/AppKit/process/network/camera/font rendering NOT_RUN. Selected extracted helper scope only.",
@@ -55,8 +55,8 @@
   },
   {
     "id": "W-gdb-199h-1nstinct-37",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
-    "commit": "3a43639b97c3318796af4cdc114740b66d04cec1",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-37",
     "qualification": "NONQUALIFIED",
     "caveat": "Defensive malformed-input hardening, not observed live incident. Full native/AppKit/process/network/camera/font rendering NOT_RUN. Selected extracted helper scope only.",
@@ -64,8 +64,8 @@
   },
   {
     "id": "W-gdb-199h-1nstinct-39",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
-    "commit": "450dc3d369eb918a98668511915037ad524774cd",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-39",
     "qualification": "NONQUALIFIED",
     "caveat": "Defensive malformed-input hardening, not observed live incident. Full native/AppKit/process/network/camera/font rendering NOT_RUN. Selected extracted helper scope only.",
@@ -73,8 +73,8 @@
   },
   {
     "id": "W-gdb-199h-1nstinct-40",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
-    "commit": "03f842da708e84c09ae5e3444479cb39b241173d",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199h-1nstinct-40",
     "qualification": "NONQUALIFIED",
     "caveat": "Aggregate CPU sum can overflow for huge finite input; cycles terminate, normal process domain much smaller. Full native/AppKit/process/network/camera/font rendering NOT_RUN. Selected extracted helper scope only.",

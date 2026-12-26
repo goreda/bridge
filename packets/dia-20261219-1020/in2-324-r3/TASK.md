@@ -1,10 +1,10 @@
 # in2-324-r3 - the present heartbeat names why it has no line, instead of answering nil for four different silences
 
 Re-cut by the desk at 2026-12-19T10:20:49+0300. First cut by docs/feed/feed.py at 2026-12-19T08:11:47+0300; r2 at packets/dia-20261219-0811/in2-324-r2.
-Lab in2. Base vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd.
+Lab in2. Base vendored:gor@[product pin].
 Gap: the product file: - heartbeatLine() answers nil for four different silences - nothing noted yet, every sample aged out, every note dropped as invalid, and a now that is not a time - so a caller that stayed silent cannot say which
 Platform: none beyond Foundation
-Consumer: 25 call site(s) of the symbol in the product tree this round read (vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd)
+Consumer: 25 call site(s) of the symbol in the product tree this round read (vendored:gor@[product pin])
 
 ## Revision r3 - one value, in two places
 

@@ -3,7 +3,7 @@
     "id": "W-gdb-199f-1nstinct-28",
     "lab": "1nstinct",
     "repo": "/tmp/198y-s2",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "engine": false,
     "paths": [
       "archive/gor/Sources/gor/Viewport/Viewport.swift"
@@ -26,7 +26,7 @@
     "id": "W-gdb-199f-1nstinct-29",
     "lab": "1nstinct",
     "repo": "/tmp/198y-s2",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "engine": false,
     "paths": [
       "archive/gor/Sources/gor/GorSources/TorrentManager.swift"
@@ -49,7 +49,7 @@
     "id": "W-gdb-199f-1nstinct-30",
     "lab": "1nstinct",
     "repo": "/tmp/198y-s2",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "engine": false,
     "paths": [
       "archive/gor/Sources/gor/GorPlatformMac/PanelFocusTraversal.swift"

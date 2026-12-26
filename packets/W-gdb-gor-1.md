@@ -10,7 +10,7 @@ No private repository, account, network, or local worktree is required.
 All input bytes appear in the executable Python block below.
 
 ## Source pin and sanitization
-Source pin: `8f025463a48f3e01b0fff950fb70fe5a847751a7`.
+Source pin: `[product pin]`.
 The fixture contains exact `GorFitSize` / `GorFitRect` declarations from
 `archive/gor/Sources/gor/GorFit.swift`, and exact `currentMainPlayback` /
 `isMainPlaybackCurrent` methods from `PPController.swift` at that pin.

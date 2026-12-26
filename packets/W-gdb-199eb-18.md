@@ -1,8 +1,8 @@
 # W-gdb-199eb-18: lane-e-construction
 Revision:199ef. Prior199eb excerpt and199ee patch-only forms RETIRED. Same ID, team 1nstinct, lane lane/1nstinct/lane-e-construction, and earliest symbol claim preserved.
 State: REISSUED_FULL_TARGET_CUSTODY_RECONCILE. This record does not invent a new unclaimed assignment or undo an earlier application.
-Target: goreda/instinct archive/gor/Sources/gor/Picture/ExportEncoder.swift@83ad4e39f8df442fd10e638a5a3c3f67ea848692
-Blob: e61f08c09e6acef3020c96244564e3eac8ce0560
+Target: goreda/instinct archive/gor/Sources/gor/Picture/ExportEncoder.swift@[product pin]
+Blob: [product blob]
 Complete target attached: [ExportEncoder.swift](199ef/W-gdb-199eb-18/ExportEncoder.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/Picture/ExportEncoder.swift)
 Attachment SHA256: add8a5e8e127fd20e62ec1f8c0cf177d47afd756cde9690f8bd02082af16478d

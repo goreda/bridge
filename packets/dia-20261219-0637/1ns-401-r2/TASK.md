@@ -1,9 +1,9 @@
 # 1ns-401-r2 - a packet that produces no cue says why instead of returning an empty array (re-cut: the refusal conforms to Error)
 
-Cut by docs/feed/feed.py at 2026-12-19T06:37:16+0300. Lab 1ns. Base vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd.
+Cut by docs/feed/feed.py at 2026-12-19T06:37:16+0300. Lab 1ns. Base vendored:gor@[product pin].
 Gap: Sources/GorAVSubtitles/EmbeddedCuePacket.swift: - EmbeddedCueDecoder.cues answers [] for five different reasons: non-finite timing, non-positive duration, empty payload, bytes that are not UTF-8, and a parser refusal
 Platform: none beyond Foundation
-Consumer: 22 call site(s) of the symbol in the product tree this round read (vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd)
+Consumer: 22 call site(s) of the symbol in the product tree this round read (vendored:gor@[product pin])
 
 ## Acceptance
 

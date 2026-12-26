@@ -3,7 +3,7 @@
 # GOR_ROOT must point at a gor checkout; REV is the revision the tables were generated at.
 set -e
 cd "$(dirname "$0")/files/routed"
-REV="${REV:-a8153e1a6654b3c6143a6669b77055cef88b3b69}"
+REV="${REV:-[product pin]}"
 PYTHONDONTWRITEBYTECODE=1 python3 routed_names.py "${GOR_ROOT:?set GOR_ROOT to a gor checkout}" "$REV" > .regen-names.tsv
 cmp -s .regen-names.tsv routed-names.tsv || { echo "REGEN_MISMATCH names"; exit 1; }
 PYTHONDONTWRITEBYTECODE=1 python3 routed_names.py "${GOR_ROOT:?}" "$REV" --sites > .regen-sites.tsv

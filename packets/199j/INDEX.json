@@ -1,7 +1,7 @@
 [
   {
     "id": "W-gdb-199j-1nstinct-41",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "source": "archive/gor/Sources/gor/GorUI/MenuActions.swift",
     "queue_sha256": "9279f569890002108e2df415010dfa4fdcce041e13c15e2706da8cfae3f04c7b",
     "caveat": "Publication: NONQUALIFIED, four of ten refill. Baseline copy removes attribution comments only, production statement equality checked against exact b603. Runner also placed under own canonical test path with source-root discovery adjusted only; fresh independent replay pending. Runner process exit0 does NOT prove semanticGREEN: inspect compile_exit AND semantic_exit lines. Defensive hardening/no live incident; native/fullhost NOT_RUN. Earliest verified claim with2h without-progress lease.",
@@ -9,7 +9,7 @@
   },
   {
     "id": "W-gdb-199j-1nstinct-42",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "source": "archive/gor/Sources/gor/gor/PPController_Features.swift",
     "queue_sha256": "cdbf55426115b1e1e4b7dc846e88d506ae55c1b20f6e6f569ec2e51879a563c2",
     "caveat": "Publication: NONQUALIFIED, four of ten refill. Baseline copy removes attribution comments only, production statement equality checked against exact b603. Runner also placed under own canonical test path with source-root discovery adjusted only; fresh independent replay pending. Runner process exit0 does NOT prove semanticGREEN: inspect compile_exit AND semantic_exit lines. Defensive hardening/no live incident; native/fullhost NOT_RUN. Earliest verified claim with2h without-progress lease.",
@@ -17,7 +17,7 @@
   },
   {
     "id": "W-gdb-199j-1nstinct-43",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "source": "archive/gor/Sources/gor/AppDelegate.swift",
     "queue_sha256": "9a629f87dcdfe768fdf305845f82c71c71edb9aa91b05218590cdcbac64113fd",
     "caveat": "Publication: NONQUALIFIED, four of ten refill. Baseline copy removes attribution comments only, production statement equality checked against exact b603. Runner also placed under own canonical test path with source-root discovery adjusted only; fresh independent replay pending. Runner process exit0 does NOT prove semanticGREEN: inspect compile_exit AND semantic_exit lines. Defensive hardening/no live incident; native/fullhost NOT_RUN. Earliest verified claim with2h without-progress lease.",
@@ -25,7 +25,7 @@
   },
   {
     "id": "W-gdb-199j-1nstinct-44",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "source": "archive/gor/Sources/gor/GorUI/MusicController.swift",
     "queue_sha256": "75e97073dbd79ffb71111ad3957f0805242fe2720ccafce4c5de0d0757b5414c",
     "caveat": "Publication: NONQUALIFIED, four of ten refill. Baseline copy removes attribution comments only, production statement equality checked against exact b603. Runner also placed under own canonical test path with source-root discovery adjusted only; fresh independent replay pending. Runner process exit0 does NOT prove semanticGREEN: inspect compile_exit AND semantic_exit lines. Defensive hardening/no live incident; native/fullhost NOT_RUN. Earliest verified claim with2h without-progress lease.",
@@ -33,7 +33,7 @@
   },
   {
     "id": "W-gdb-199j-1nstinct-45",
-    "base": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "base": "[product pin]",
     "source": "archive/gor/Sources/gor/gor/ThreeD.swift",
     "queue_sha256": "f7465d6d51ed93ad8c6ac5860d41ce30a6d23c09a9dcc3a9688b53be528651bc",
     "caveat": "Publication: NONQUALIFIED, fifth of ten refill. Baseline copy removes attribution comments only, production statement equality checked against exact b603. Runner also placed under own canonical test path with source-root discovery adjusted only; fresh independent replay pending. Runner process exit0 does NOT prove semanticGREEN: inspect compile_exit AND semantic_exit lines. Defensive hardening/no live incident; native/fullhost NOT_RUN. Earliest verified claim with2h without-progress lease.",

@@ -28,6 +28,6 @@ The scope is the order of the flags in the script's text; nothing here builds th
 
 ## Pin candidate
 
-- `snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/tools/build-export-provider-macos.sh:54` anchor `--disable-everything` - the line of the configure call the order is measured against
+- `snapshots/[product pin]/archive/gor/tools/build-export-provider-macos.sh:54` anchor `--disable-everything` - the line of the configure call the order is measured against
 
 Pin generation stays with ops; this is the candidate, read off the tree named above.

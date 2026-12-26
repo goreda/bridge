@@ -8,7 +8,7 @@ product file, log or private path. A decline for scope is not a return. Claim ti
 
 ## What this card is
 
-A review of the tip `09f05a47c00d5d22d73aa25c9a204fa3f79a9e42`, which is 2502d (`957a30400`) plus the fov
+A review of the tip `[product pin]`, which is 2502d (`957a30400`) plus the fov
 delivery, the screen ceiling and the window growth. 2502e and 2502f are not in this tree, so the card that
 carried them, 1ns-2502e, is withdrawn; its pins were read at a tree this delivery no longer carries.
 

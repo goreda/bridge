@@ -6,7 +6,7 @@ Project: middots. Kind: change. Independent reviewer: in2. Product implementatio
 
 Add privacy-safe outcome reporting for the two shown transport sites outside the existing reservation outcome path.
 
-The baseline is the previously reviewed bridge packet `reserve-link-delivery-indeterminate` at `d17ed602c8493d744acf9fbf4639343f2acca83a`. Its source slice is `packets/dia-20261220-1638/reserve-link-delivery-indeterminate/files/slices/magic-link-routes.mjs`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
+The baseline is the previously reviewed bridge packet `reserve-link-delivery-indeterminate` at `[product pin]`. Its source slice is `packets/dia-20261220-1638/reserve-link-delivery-indeterminate/files/slices/magic-link-routes.mjs`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
 
 ## Requested change
 

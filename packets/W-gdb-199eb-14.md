@@ -1,8 +1,8 @@
 # W-gdb-199eb-14: popular-bt4g
 Revision:199ef. Prior199eb excerpt and199ee patch-only forms RETIRED. Same ID, team 1nstinct, lane lane/1nstinct/popular-bt4g, and earliest symbol claim preserved.
 State: REISSUED_FULL_TARGET_CUSTODY_RECONCILE. This record does not invent a new unclaimed assignment or undo an earlier application.
-Target: goreda/instinct archive/gor/Sources/gor/Media/MagnetBrowser.swift@83ad4e39f8df442fd10e638a5a3c3f67ea848692
-Blob: 60d81bd64f18c8ca371fbee7466f634272ca1575
+Target: goreda/instinct archive/gor/Sources/gor/Media/MagnetBrowser.swift@[product pin]
+Blob: [product blob]
 Complete target attached: [MagnetBrowser.swift](199ef/W-gdb-199eb-14/MagnetBrowser.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/Media/MagnetBrowser.swift)
 Attachment SHA256: e1d3913fda04b2fc0ef93758477c47fbbe910ab46a2f7294beebd1e9c307a9db

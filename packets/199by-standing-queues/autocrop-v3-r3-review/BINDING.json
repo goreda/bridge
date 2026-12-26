@@ -1,5 +1,5 @@
 {
-  "base": "374c2b9e14bfbf1614091767c83ce4ce3f07bac8",
+  "base": "[product pin]",
   "revision": "r3",
   "source_path": "Sources/gor/ThreeD/Source.swift",
   "post_source_sha256": "24d52ffea02f6462f548ccc083530349f3f72f0cf6df590aa3638acf705d201a",

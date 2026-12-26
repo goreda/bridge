@@ -4,7 +4,7 @@ Project: gorav. Kind: change.
 Base: gorav 052d96f6f
 
 The bytes this card names are the vendored `Packages/gorav` tree on the bridge at
-`snapshots/052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd`; the file the card reads is `Sources/GorAVNativeProbeKit/NativeProbe.swift`,
+`snapshots/[product pin]`; the file the card reads is `Sources/GorAVNativeProbeKit/NativeProbe.swift`,
 sha256 `189a8b7dc53029717fa6b9787a9d9cb11b06f3ea7801c759a7bc60fa39682d82`, and the patch must apply to exactly those bytes.
 
 **Which landed card this completes.** None. The lease card (`implement-lease-acquire-refusal-names-its-reason`) changed

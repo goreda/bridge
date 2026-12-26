@@ -2,7 +2,7 @@
   "packet_id": "W-gdb-199j-1nstinct-44",
   "lab": "1nstinct",
   "product_repo": "goreda/instinct",
-  "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+  "product_sha": "[product pin]",
   "scope": "archive/gor/Sources/gor/GorUI/MusicController.swift",
   "touched_files": [
     "archive/gor/Sources/gor/GorUI/MusicController.swift"
@@ -69,6 +69,6 @@
     "diff_sha256": "9849ba10a5b0288e7c90ecdc1026c334b9f1a5b09201f3235f40612daeec3a3e",
     "fixed_sha256": "873b9a3f9df8e0b623c794aaa8651a8b24544457dac61d59e447bc7cc7c57e93",
     "pinned_sha256": "defeb53352a310b9ce2a7334b489e4342eb3b9c16e546d69adab7ad07e633d80",
-    "pinned_extraction": "goreda/instinct @ b60352dabc87fe8519832999b4af639f37d786f8; 2 attribution/provenance comment line(s) elided before hashing (run-aware strip: trigger plus continuation lines)"
+    "pinned_extraction": "goreda/instinct @ [product pin]; 2 attribution/provenance comment line(s) elided before hashing (run-aware strip: trigger plus continuation lines)"
   }
 }

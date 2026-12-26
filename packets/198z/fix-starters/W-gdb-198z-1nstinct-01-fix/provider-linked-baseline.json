@@ -18,7 +18,7 @@
   "A14_A17": [
     {
       "packet": 14,
-      "source_pin": "b60352dabc87fe8519832999b4af639f37d786f8",
+      "source_pin": "[product pin]",
       "inline_hashes": "PASS",
       "exit": 1,
       "result": "BASELINE_DEFECT_REPRODUCED",
@@ -26,7 +26,7 @@
     },
     {
       "packet": 15,
-      "source_pin": "b60352dabc87fe8519832999b4af639f37d786f8",
+      "source_pin": "[product pin]",
       "inline_hashes": "PASS",
       "exit": 1,
       "result": "BASELINE_DEFECT_REPRODUCED",
@@ -34,7 +34,7 @@
     },
     {
       "packet": 16,
-      "source_pin": "b60352dabc87fe8519832999b4af639f37d786f8",
+      "source_pin": "[product pin]",
       "inline_hashes": "PASS",
       "exit": 1,
       "result": "BASELINE_DEFECT_REPRODUCED",
@@ -42,7 +42,7 @@
     },
     {
       "packet": 17,
-      "source_pin": "b60352dabc87fe8519832999b4af639f37d786f8",
+      "source_pin": "[product pin]",
       "inline_hashes": "PASS",
       "exit": 1,
       "result": "BASELINE_DEFECT_REPRODUCED",

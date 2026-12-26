@@ -1,4 +1,4 @@
-# archive/gor/Tests/portable/SubtitleMenuCommands/main.swift at delivery-a3@4c05aab759531ff825caf91b29f4d972d02ae040
+# archive/gor/Tests/portable/SubtitleMenuCommands/main.swift at delivery-a3@[product pin]
 # whole file sha256=e7c3be7baa92a933766b365c95a0dc8ed0de9472710f8cf64c1f98b73ae737c3 bytes=2377 lines=44
 # whole file NOT disclosed: 1 line(s) carry a private runtime id (16)
 # verbatim text of lines 19-44 minus the held lines, each replaced by a marker

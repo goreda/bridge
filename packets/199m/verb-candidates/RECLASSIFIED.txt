@@ -1,4 +1,4 @@
-RECLASSIFIED (r4): inventory rows that are NOT stock candidates, with the bytes that decide it. Pin gor 55e11d70ee6bad7d7d7373a275eeebd0a5157eee.
+RECLASSIFIED (r4): inventory rows that are NOT stock candidates, with the bytes that decide it. Pin gor [product pin].
 
 1. menu-zoom and menu-pan: the owner-visible zoom and pan verbs go to the host through gor_fit and are handled there, so they are not host-default-refused and not new stock.
 Menu call sites (zoom, pan):

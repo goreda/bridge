@@ -5,9 +5,9 @@ State: request only, not accepted or started. This independent validation supple
 ## CROP v9
 
 **Candidate chain**
-- Parent: `644b9e088813ab101cb41abdc1efd60043c55514`
-- `d12fba48f8f100906123e5488ad48526382f5d65` is an initial patch, not final: same-commit emits are missing.
-- `f7142464afcd8ae647bed350b313262dd6e453fa` is intermediate, not final: same-commit emit was added, but `Source.current_sha256` needs repinning and `update_integrity` is RED.
+- Parent: `[product pin]`
+- `[product pin]` is an initial patch, not final: same-commit emits are missing.
+- `[product pin]` is intermediate, not final: same-commit emit was added, but `Source.current_sha256` needs repinning and `update_integrity` is RED.
 - Do not accept either intermediate. Require the exact final candidate SHA and parent before testing.
 
 **Acceptance gates**
@@ -30,9 +30,9 @@ State: request only, not accepted or started. This independent validation supple
 
 **Candidate**
 - Branch: `blink/b4-normal-playback`
-- Parent: `644b9e088813ab101cb41abdc1efd60043c55514`
-- Candidate: `dcdf2610421858b26c8d9bf14d1cbbb1a49519ed`
-- Superseded candidate: `3f82344838cf6f582eaa049ab1061e3cb4160df5` (historical reference only; do not use for current validation).
+- Parent: `[product pin]`
+- Candidate: `[product pin]`
+- Superseded candidate: `[product pin]` (historical reference only; do not use for current validation).
 - Five-path patch with targeted delivery emit.
 
 **Acceptance gates**

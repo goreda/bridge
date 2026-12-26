@@ -30,7 +30,7 @@ prefix the routed tables do not, so it is stripped on both sides. `--explain` pr
 
 ## The pins
 
-- gor revision: `a8153e1a6654b3c6143a6669b77055cef88b3b69`
+- gor revision: `[product pin]`
 - inventory: `deliveries/gor-inventory-provenance-20261219/inventory-a8153e1a-regen.tsv`
   (sha256 `8c68135a2be4f497b720e00ee6b8a2e7cb6defc55fc4577993cc6495abd3d469`, 1,091 rows)
 - routed tables: `packets/dia-20261219-1058/in2-facade-routed-01/files/routed/routed-sites.tsv`

@@ -5,7 +5,7 @@ set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 TREE="${1:-}"
 if [ -z "$TREE" ]; then
-  echo "usage: bash run.sh <tree>   (the capture the card names; snapshots/ec7aa855e-vendor-provision over snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5)"
+  echo "usage: bash run.sh <tree>   (the capture the card names; snapshots/ec7aa855e-vendor-provision over snapshots/[product pin])"
   exit 2
 fi
 FIX="files/fixture"

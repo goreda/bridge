@@ -10,7 +10,7 @@ import re
 import tempfile
 import sys
 PACKET = 'W-gdb-198y-1nstinct-17'
-PIN = 'bb3e0ea0b839d1b90179b0c95c93257ca3685fb8'
+PIN = '[product pin]'
 FILENAME = 'PPControllerMenuQueries.swift'
 STATION = 'GorUI'
 EXPECTED_SHA256 = 'e0776408c8ed4c5fd79859fe7a14c65fe632e5e9ddb6f368f0887664dcfb7bd9'

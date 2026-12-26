@@ -12,7 +12,7 @@ import re
 import sys
 import tempfile
 
-CONFIG = {'id': 'W-gdb-198y-1nstinct-04', 'filename': 'ArchiveRandom.swift', 'station': 'GorSources', 'sha256': 'd06654d43b0d6688beddf28e069826baaf864855e8f044c0e5363923ef98ee96', 'nominal_types': ['ArchiveRandom'], 'source_product_pin_sender_reported': 'bb3e0ea0b839d1b90179b0c95c93257ca3685fb8'}
+CONFIG = {'id': 'W-gdb-198y-1nstinct-04', 'filename': 'ArchiveRandom.swift', 'station': 'GorSources', 'sha256': 'd06654d43b0d6688beddf28e069826baaf864855e8f044c0e5363923ef98ee96', 'nominal_types': ['ArchiveRandom'], 'source_product_pin_sender_reported': '[product pin]'}
 
 class Rejected(Exception):
     pass

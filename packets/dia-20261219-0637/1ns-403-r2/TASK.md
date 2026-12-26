@@ -1,9 +1,9 @@
 # 1ns-403-r2 - a dropped sidecar candidate says whether its path or its format was empty (re-cut: non-failable admission)
 
-Cut by docs/feed/feed.py at 2026-12-19T06:37:16+0300. Lab 1ns. Base vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd.
+Cut by docs/feed/feed.py at 2026-12-19T06:37:16+0300. Lab 1ns. Base vendored:gor@[product pin].
 Gap: Sources/GorAVSubtitles/SubtitleSidecarPlan.swift: - SubtitleSidecarCandidate.init? answers nil for two different reasons: an empty path and an empty format
 Platform: none beyond Foundation
-Consumer: 104 call site(s) of the symbol in the product tree this round read (vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd)
+Consumer: 104 call site(s) of the symbol in the product tree this round read (vendored:gor@[product pin])
 
 ## Acceptance
 

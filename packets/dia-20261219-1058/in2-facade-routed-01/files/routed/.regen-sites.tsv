@@ -1,5 +1,5 @@
 # routed sites, generated - one row per routed call site; a row is a ROUTING claim at that site
-# revision: a8153e1a6654b3c6143a6669b77055cef88b3b69
+# revision: [product pin]
 # status: static = the name is written at the site; alias = the inventory marks the name as a source constant; dynamic = built at run time and NOT decided either way
 name	inventory_type	operation	call site	status
 audio		property-mutate	Packages/gorav/Sources/GorAVPlaybackCore/MPVDefaultKeymap.swift:26	static

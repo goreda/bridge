@@ -44,10 +44,10 @@ pointed at anything real:
 
 ## The pins
 
-- gor revision: `a8153e1a6654b3c6143a6669b77055cef88b3b69`
+- gor revision: `[product pin]`
 - regenerated inventory: `deliveries/gor-inventory-provenance-20261219/inventory-a8153e1a-regen.tsv`
   (sha256 `8c68135a2be4f497b720e00ee6b8a2e7cb6defc55fc4577993cc6495abd3d469`, 1,091 rows)
-- shipped inventory: `snapshots/a8153e1a6654b3c6143a6669b77055cef88b3b69/archive/gor/Tests/PlayerBackend/mpv-surface.tsv`
+- shipped inventory: `snapshots/[product pin]/archive/gor/Tests/PlayerBackend/mpv-surface.tsv`
   (1,079 rows)
 - routed tables: `packets/dia-20261219-1058/in2-facade-routed-01/files/routed/routed-sites.tsv`
   (159 site rows, sha256 `00d497d3...`) and `routed-names.tsv` (56 names, sha256 `d53bb425...`)

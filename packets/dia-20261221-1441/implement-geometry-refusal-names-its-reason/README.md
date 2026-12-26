@@ -1,7 +1,7 @@
 # implement-geometry-refusal-names-its-reason
 
 Project: gorav. Kind: change.
-Base: gorav 052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd
+Base: gorav [product pin]
 
 These are text arms: Metal runs on macOS and the desk runs Linux, so nothing here executes the renderer. The checks read the two
 source files the card names; the lab's own run is the witness for behaviour.

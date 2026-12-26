@@ -1,4 +1,4 @@
-# archive/gor/Tests/GorAVLogLines/main.swift at delivery-a3@4c05aab759531ff825caf91b29f4d972d02ae040
+# archive/gor/Tests/GorAVLogLines/main.swift at delivery-a3@[product pin]
 # whole file sha256=8be9d5a99719cd29d3f115b6941d57d9734c47b3549a9c841ad9b56b4b10030b bytes=7519 lines=89
 # whole file NOT disclosed: 2 line(s) carry a private runtime id (77,80)
 # verbatim text of lines 64-89 minus the held lines, each replaced by a marker

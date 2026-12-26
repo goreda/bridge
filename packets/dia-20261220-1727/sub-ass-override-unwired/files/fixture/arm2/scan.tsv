@@ -1,8 +1,8 @@
 file	line	text
-snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/subtitle-tests/SubtitlePlanTests.swift	253	// in2-180: sub-ass-override=force - force drops the cue's ASS overrides, the configured style wins
-snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/subtitle-tests/SubtitlePlanTests.swift	290	// ===== 1ns-225: CONF-global-sub-ass-override follow-through =====
-snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleController.swift	37	/// 1ns-225 (LEDGER CONF-global-sub-ass-override): the configured ASS
-snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitlePlan.swift	202	// in2-180 (LEDGER CONF-global-sub-ass-override, mpv.conf [global]
-snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitlePlan.swift	203	// sub-ass-override=force): the plan's ASS-override policy. With force, the
-snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitlePlan.swift	214	// 1ns-225 (LEDGER CONF-global-sub-ass-override follow-through): the
-snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitlePlan.swift	220	/// [global] sub-ass-override.
+snapshots/[product pin]/archive/gor/Packages/gorav/Sources/subtitle-tests/SubtitlePlanTests.swift	253	// in2-180: sub-ass-override=force - force drops the cue's ASS overrides, the configured style wins
+snapshots/[product pin]/archive/gor/Packages/gorav/Sources/subtitle-tests/SubtitlePlanTests.swift	290	// ===== 1ns-225: CONF-global-sub-ass-override follow-through =====
+snapshots/[product pin]/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleController.swift	37	/// 1ns-225 (LEDGER CONF-global-sub-ass-override): the configured ASS
+snapshots/[product pin]/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitlePlan.swift	202	// in2-180 (LEDGER CONF-global-sub-ass-override, mpv.conf [global]
+snapshots/[product pin]/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitlePlan.swift	203	// sub-ass-override=force): the plan's ASS-override policy. With force, the
+snapshots/[product pin]/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitlePlan.swift	214	// 1ns-225 (LEDGER CONF-global-sub-ass-override follow-through): the
+snapshots/[product pin]/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitlePlan.swift	220	/// [global] sub-ass-override.

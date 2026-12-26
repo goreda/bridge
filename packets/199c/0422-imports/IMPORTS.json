@@ -1,8 +1,8 @@
 [
   {
     "id": "W-gdb-199c-1nstinct-16",
-    "base": "c5f851abda90f7dd247dc02ee46cb651b2010fdc",
-    "commit": "b68734d0c7f121b8d7de8a79fa98f29ee42f99ec",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199c-1nstinct-16",
     "qualification": "NONQUALIFIED",
     "caveat": "Manifest unchanged; not install candidate. A17 finite valid geometry trace only, no UI acceptance.",
@@ -12,8 +12,8 @@
   },
   {
     "id": "W-gdb-199c-1nstinct-17",
-    "base": "c5f851abda90f7dd247dc02ee46cb651b2010fdc",
-    "commit": "d46364f5eaf17aed865106cd098cffb46888b695",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199c-1nstinct-17",
     "qualification": "NONQUALIFIED",
     "caveat": "Manifest unchanged; not install candidate. A17 finite valid geometry trace only, no UI acceptance.",

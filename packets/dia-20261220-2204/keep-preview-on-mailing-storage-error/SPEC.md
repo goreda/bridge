@@ -6,7 +6,7 @@ Project: middots. Kind: change. Independent reviewer: in2. Product implementatio
 
 Make a failed stored-selection read fall back to Preview without silently choosing a different mailing document.
 
-The baseline is the previously reviewed bridge packet `mailing-default-switches-on-storage-failure` at `d0092b10d4f8058ea0c2ace84b5dd9c4733d874a`. Its source slice is `packets/dia-20261220-1824/mailing-default-switches-on-storage-failure/files/slices/admin.js`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
+The baseline is the previously reviewed bridge packet `mailing-default-switches-on-storage-failure` at `[product pin]`. Its source slice is `packets/dia-20261220-1824/mailing-default-switches-on-storage-failure/files/slices/admin.js`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
 
 ## Requested change
 

@@ -3,7 +3,7 @@
 set -uo pipefail
 cd "$(dirname "$0")" || exit 1
 ROOT=$(cd ../../.. && pwd)
-TREE="$ROOT/snapshots/bea7bd8d2404af0636dc4176d12bb923017fd6b5"
+TREE="$ROOT/snapshots/[product pin]"
 fails=0; checks=0
 CK="python3 files/check-gor-provider-recipe-order.py"
 

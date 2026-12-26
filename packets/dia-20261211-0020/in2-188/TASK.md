@@ -3,7 +3,7 @@
 Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 Issued under blocks dia-20261210-2355 C and D, dia-20261210-2355-add J, and the desk cut block dia-20261211-0020.
 
-Target tree: goreda/gorav. LEDGER row: `W2-001` ("pause before frame0", snapshot 2ddfc14e381ea308d68b38e8a81b583dd1ffc3e8).
+Target tree: goreda/gorav. LEDGER row: `W2-001` ("pause before frame0", snapshot [product pin]).
 
 Base export of the anchor file: `packets/dia-20261210-1150/in2-174/files/Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift`, 2789 lines, sha256 `813693cca26906dea2bfd782fef1c3a1493e696c62a312d3f1f2dd9837e80e82`.
 

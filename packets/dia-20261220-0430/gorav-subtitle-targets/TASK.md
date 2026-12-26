@@ -33,7 +33,7 @@ Run with `PRODUCT_TREE` pointing at a checkout of that tree:
 
 ## What the desk did not measure
 
-the lane is not on the bridge; the desk resolved all four anchors against the vendored tree at `snapshots/052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd`, where they match line for line. Whether the delivery tip still carries them is the lab's anchored run.
+the lane is not on the bridge; the desk resolved all four anchors against the vendored tree at `snapshots/[product pin]`, where they match line for line. Whether the delivery tip still carries them is the lab's anchored run.
 
 ## Accept
 

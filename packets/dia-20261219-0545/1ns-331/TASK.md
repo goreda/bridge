@@ -40,7 +40,7 @@ admission is the same boundary and kept the `nil`.
 
 `Sources/GorAVMetalPresenter/core/RendererTargetSize.swift`, 18 lines, 650 bytes,
 sha256 `d6b73622f8c5487cbaf90c46a892ce653be833928abf0586b5522b265bd52a41`,
-blob `5ecf2bcf28725fc5eabcc0a3ab48ba9d928fec01`, at gorav main `7a353238743367701e7d84fc97eee1791b5d6ffe`
+blob `[product blob]`, at gorav main `7a353238743367701e7d84fc97eee1791b5d6ffe`
 (`snapshots/main-bytes/gorav-7a3532387-modules/FILES.tsv`, 21 files, every one hashed against its blob at that ref).
 
 ## The delta

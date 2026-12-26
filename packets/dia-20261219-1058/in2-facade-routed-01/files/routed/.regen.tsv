@@ -1,5 +1,5 @@
 # routed names, generated - a name here is a ROUTING claim, not a runtime support claim
-# revision: a8153e1a6654b3c6143a6669b77055cef88b3b69
+# revision: [product pin]
 # source: Swift files under the product tree that emit IPC commands; 56 name(s)
 # format: name<TAB>files that route it
 audio	Packages/gorav/Sources/GorAVPlaybackCore/MPVDefaultKeymap.swift,Packages/gorav/Sources/keypress-tests/main.swift,Sources/gor/UI/MenuActions.swift

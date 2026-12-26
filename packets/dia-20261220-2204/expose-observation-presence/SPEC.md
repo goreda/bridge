@@ -6,7 +6,7 @@ Project: gor. Kind: change. Independent reviewer: 1ns. Product implementation be
 
 Expose whether a value was ever published without changing the existing value-only read or notification contract.
 
-The baseline is the previously reviewed bridge packet `none-means-two-things` at `3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a`. Its source slice is `packets/dia-20261220-1814/none-means-two-things/files/slices/ObservationSurface.swift`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
+The baseline is the previously reviewed bridge packet `none-means-two-things` at `[product pin]`. Its source slice is `packets/dia-20261220-1814/none-means-two-things/files/slices/ObservationSurface.swift`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
 
 ## Requested change
 

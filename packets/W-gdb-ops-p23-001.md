@@ -24,7 +24,7 @@ No credentials, keys, tokens, passwords, user data, personal files, private endp
 
 ## Pinned family inputs (22:50 update for G0853 BLOCKED_INPUT, T7 mirror to 1nstinct)
 
-Common product source pin: goreda/instinct 56181f7699d792a3a3e095caf2e807a551be46f9, directory archive/gor/Resources/vendor/mpv/scripts/. Target product revision: goreda/gorav main 31ffba3ae35a13d316b92a16ee78ce17b57d8741. Product repositories remain private; these identifiers are source provenance, not an access grant. Ops verified the four source hashes directly from that commit. No source execution or GLSL equality result is claimed by this update.
+Common product source pin: goreda/instinct [product pin], directory archive/gor/Resources/vendor/mpv/scripts/. Target product revision: goreda/gorav main 31ffba3ae35a13d316b92a16ee78ce17b57d8741. Product repositories remain private; these identifiers are source provenance, not an access grant. Ops verified the four source hashes directly from that commit. No source execution or GLSL equality result is claimed by this update.
 
 | Family | Pinned source and SHA256 | Capture/implementation boundary |
 |---|---|---|

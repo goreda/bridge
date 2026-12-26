@@ -8,7 +8,7 @@ product file, log or private path. A decline for scope is not a return. Claim ti
 
 ## What this card is
 
-A review of LAB 2502e, a five-file change on delivery base `778901834e5b0a70cf1811d122128e464d9d1536` (+79/-10).
+A review of LAB 2502e, a five-file change on delivery base `[product pin]` (+79/-10).
 The previous round rejected 2502c 4/4 NO, and the root cause is different this time: **the zoom does not grow the
 film rectangle. It happens as an fov inside `vr180_look`** - one `set_property` on `user-data/vr180-look/fov` - and the
 window's ui height is then derived from that fov through `vrFovScale` and clamped against a ceiling. This card asks the
@@ -16,13 +16,13 @@ owner's own five questions about that behaviour, in the order the spec asks them
 
 ## Pins
 
-Each row is the line's own text, read off the delivered tree at `778901834e5b0a70cf1811d122128e464d9d1536` by
+Each row is the line's own text, read off the delivered tree at `[product pin]` by
 ops, who found all 13. `files/pins.tsv` is the same table in machine form: pin, file, line, anchor, role, note.
 
 **p129 superseded.** Its pins came from the lane's working copy, and seven rows missed the delivered tree by
 two to four lines; `p9` also carried a different line: in the delivered tree the windowed ceiling is the
 window's own screen's `visibleFrame`, not `visibleFrame` alone. This table was read off the delivered tree
-`778901834e5b0a70cf1811d122128e464d9d1536`. The card id is the same, so a receipt must name the table it was
+`[product pin]`. The card id is the same, so a receipt must name the table it was
 measured against: this one.
 
 | pin | file:line | the line's own text | role |

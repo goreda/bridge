@@ -7,7 +7,7 @@ Base: gor 18e767792
 
 Expose whether a value was ever published without changing the existing value-only read or notification contract.
 
-The baseline is the previously reviewed bridge packet `none-means-two-things` at `3f0ab6d5d668e74892b6e9ee8ee67d8a94a1409a`. Its source slice is carried in this packet at `files/slices/ObservationSurface.swift`: 5851 bytes, its digest in the payload, 163 lines, with six named line anchors in `files/anchors.tsv` and one pins row in `files/pins.tsv`. This card asks for a product change; no implementation is supplied here.
+The baseline is the previously reviewed bridge packet `none-means-two-things` at `[product pin]`. Its source slice is carried in this packet at `files/slices/ObservationSurface.swift`: 5851 bytes, its digest in the payload, 163 lines, with six named line anchors in `files/anchors.tsv` and one pins row in `files/pins.tsv`. This card asks for a product change; no implementation is supplied here.
 
 ## Requested change
 

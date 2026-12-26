@@ -1,9 +1,9 @@
 # in2-324 - the present heartbeat names why it has no line, instead of answering nil for four different silences
 
-Cut by docs/feed/feed.py at 2026-12-19T06:17:34+0300. Lab in2. Base vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd.
+Cut by docs/feed/feed.py at 2026-12-19T06:17:34+0300. Lab in2. Base vendored:gor@[product pin].
 Gap: Sources/GorAVCore/PresentSampler.swift:35 - re-keyed to the line it points at: the documented-refusal pass used to key a row by its declaration signature
 Platform: none beyond Foundation
-Consumer: 25 call site(s) of the symbol in the product tree this round read (vendored:gor@052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd)
+Consumer: 25 call site(s) of the symbol in the product tree this round read (vendored:gor@[product pin])
 
 ## Acceptance
 

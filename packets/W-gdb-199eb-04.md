@@ -1,8 +1,8 @@
 # W-gdb-199eb-04: crop-consensus
 Revision:199ef. Prior199eb excerpt and199ee patch-only forms RETIRED. Same ID, team 1nstinct, lane lane/1nstinct/crop-consensus, and earliest symbol claim preserved.
 State: REISSUED_FULL_TARGET_CUSTODY_RECONCILE. This record does not invent a new unclaimed assignment or undo an earlier application.
-Target: goreda/instinct archive/gor/Sources/gor/Picture/CropDetector.swift@83ad4e39f8df442fd10e638a5a3c3f67ea848692
-Blob: 98c8d0558be0aa017dc6ee48a60c39ac3976fea3
+Target: goreda/instinct archive/gor/Sources/gor/Picture/CropDetector.swift@[product pin]
+Blob: [product blob]
 Complete target attached: [CropDetector.swift](199ef/W-gdb-199eb-04/CropDetector.swift)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/Picture/CropDetector.swift)
 Attachment SHA256: 6941f9b23ecb22ec4fbdf97af01cb127e3ece5a6dc26b67410383f93fbef5140

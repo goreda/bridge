@@ -1,5 +1,5 @@
 packet: W-gdb-gor-1
-product pin: 408752f7427425c5c55c0fc55cdf6f27f06c8c40
+product pin: [product pin]
 execution time: 2026-11-16 01:05 +03
 python: 3.10.12
 result: PASS for the named gate only

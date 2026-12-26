@@ -10,7 +10,7 @@ carries the table that can ground one.
 - **`routed_names.py`** - the generator. It reads the Swift that emits IPC commands and extracts the
   name the product actually routes, one per line, sorted, with the files that route it. It is in the
   packet so you can regenerate the table and see it is derived rather than hand-written.
-- **`routed-names.tsv`** - its output at gor revision `a8153e1a6654b3c6143a6669b77055cef88b3b69`. The header carries the revision and the
+- **`routed-names.tsv`** - its output at gor revision `[product pin]`. The header carries the revision and the
   source range.
 - **`inventory-rows.tsv`** - the whole inventory, undecided.
 - **`ledger_from_table.py`** - the decision rule: a row is `covered` when its name appears in

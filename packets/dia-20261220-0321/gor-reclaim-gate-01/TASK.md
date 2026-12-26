@@ -21,7 +21,7 @@ The card also carries the two sides that make the question concrete: the registr
 release (`p4`), and the two product call sites that register through it (`p5`, `p6`). What a proof would have to
 witness is visible from those four lines.
 
-Pins, read off the delivered tree `09f05a47c00d5d22d73aa25c9a204fa3f79a9e42`:
+Pins, read off the delivered tree `[product pin]`:
 
 - `LifetimeRegistry.swift`: `archive/gor/Packages/gorav/Sources/GorAVPlaybackCore/LifetimeRegistry.swift`, 350
   lines, blob `f5776c49`.

@@ -10,7 +10,7 @@ import re
 import tempfile
 import sys
 PACKET = 'W-gdb-198y-1nstinct-18'
-PIN = 'bb3e0ea0b839d1b90179b0c95c93257ca3685fb8'
+PIN = '[product pin]'
 FILENAME = 'PanelFocus.swift'
 STATION = 'GorPlatformMac'
 EXPECTED_SHA256 = '617b617586a9f12900bed807f162cd0000d86bd082fa06fa3754a91ffe3374a5'

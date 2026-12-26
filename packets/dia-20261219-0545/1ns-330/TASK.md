@@ -40,7 +40,7 @@ in this card are the same adapter's calls for the hand and the discard path.
 
 `Sources/GorAVNativeProbeKit/NativeProbe.swift`, 181 lines, 10,517 bytes,
 sha256 `189a8b7dc53029717fa6b9787a9d9cb11b06f3ea7801c759a7bc60fa39682d82`,
-blob `c67937a952510f57bac7625a4898ee1332851ac8`.
+blob `[product blob]`.
 
 Read at gorav main `935c5c1a` (the `in2-6-r2` packet's copy of the module) and **byte-identical** to the
 copy in `snapshots/main-bytes/gorav-4b651d8d-modules` at gorav main `4b651d8d`: the two files hash the

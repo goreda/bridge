@@ -1,8 +1,8 @@
 # W-gdb-199eb-12: wt-stale-analysis
 Revision:199ef. Prior199eb excerpt and199ee patch-only forms RETIRED. Same ID, team 1nstinct, lane lane/1nstinct/wt-stale-analysis, and earliest symbol claim preserved.
 State: REISSUED_FULL_TARGET_CUSTODY_RECONCILE. This record does not invent a new unclaimed assignment or undo an earlier application.
-Target: goreda/instinct archive/gor/Resources/vendor/wt_server/wt_server.mjs@83ad4e39f8df442fd10e638a5a3c3f67ea848692
-Blob: edc23aba0a285686d190738634f2848784ee6ad9
+Target: goreda/instinct archive/gor/Resources/vendor/wt_server/wt_server.mjs@[product pin]
+Blob: [product blob]
 Complete target attached: [wt_server.mjs](199ef/W-gdb-199eb-12/wt_server.mjs)
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Resources/vendor/wt_server/wt_server.mjs)
 Attachment SHA256: d62d04beac0b24dccf00c13fc09fcb5cc199f3b325e85de498f74107b78de9b8

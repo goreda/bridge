@@ -6,7 +6,7 @@ Project: gor. Kind: change. Independent reviewer: 1ns. Product implementation be
 
 Expose rewrite preparation failure separately from valid unchanged shader output, preserving existing route output.
 
-The baseline is the previously reviewed bridge packet `shader-bake-returns-its-input` at `d0092b10d4f8058ea0c2ace84b5dd9c4733d874a`. Its source slice is `packets/dia-20261220-1824/shader-bake-returns-its-input/files/slices/PhotonSharpShaderGenerator.swift`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
+The baseline is the previously reviewed bridge packet `shader-bake-returns-its-input` at `[product pin]`. Its source slice is `packets/dia-20261220-1824/shader-bake-returns-its-input/files/slices/PhotonSharpShaderGenerator.swift`. The file and named ranges are pinned in `files/pins.tsv` and `files/anchors.tsv`. This new card asks for a product change, not another baseline verdict. No implementation is supplied.
 
 ## Requested change
 

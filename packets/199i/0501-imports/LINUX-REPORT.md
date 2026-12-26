@@ -1,6 +1,6 @@
 # 199i B36/B37 independent replay
 
-Scope: exact host-vendored archive/gor/Packages/gorav sources in the b60352dabc87fe8519832999b4af639f37d786f8 packet, not goravmain cf3. Original outer archive SHA256 3a26ded5fab92e117cddf389193a6c929b2422aea614b614c9b4ebb1b0669a62 verified. All 25 listed internal file digests match. Both unified patches apply without repair and reproduce fixed materialized bytes exactly. No refs changed.
+Scope: exact host-vendored archive/gor/Packages/gorav sources in the [product pin] packet, not goravmain cf3. Original outer archive SHA256 3a26ded5fab92e117cddf389193a6c929b2422aea614b614c9b4ebb1b0669a62 verified. All 25 listed internal file digests match. Both unified patches apply without repair and reproduce fixed materialized bytes exactly. No refs changed.
 
 Swift 6.0.3 Linux, explicit -Onone/-O. Both baselines compile and fail assertions; no compile failure counted as semantic RED.
 

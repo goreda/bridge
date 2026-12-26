@@ -1,7 +1,7 @@
 {
   "repository": "goreda/instinct",
   "source_prefix": "archive/gor",
-  "source_pin": "55e11d70ee6bad7d7d7373a275eeebd0a5157eee",
+  "source_pin": "[product pin]",
   "files": {
     "Sources/gor/GorAVBackend/GorAVPlayerHost.swift": "feeff2f4db3bbf75063f853d3eb24cfb916b401975237873d0316e1a719d9368",
     "Sources/gor/GorUI/MenuActions.swift": "49ad911cdd14d119a12a91ec34cd6062d6c246b018a35d5932dd00d563aaddcc",

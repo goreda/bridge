@@ -1,5 +1,5 @@
 {
-  "base": "e83b0d2101a811f0a52529ee28e56699322253cc",
+  "base": "[product pin]",
   "manifest_sha256": "ALL_MATCH",
   "patch_apply_check_exit": 0,
   "production_scope": "Only parseCommit method bytes changed; all other BuildID bytes identical",

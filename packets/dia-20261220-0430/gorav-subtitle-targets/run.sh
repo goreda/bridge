@@ -36,7 +36,7 @@ printf '%s\n' "$out" | grep -q "^REFUSED FILE_NOT_IN_TREE" && echo "OK missing t
 
 ROOT=$(cd ../../.. && pwd)
 checks=$((checks+1)); echo "case 6: anchored run against the bridge tree the desk can read"
-out=$(PRODUCT_TREE="$ROOT/snapshots/052d96f6f7af2e5bc0e9e7426cb19fdfbcf658fd" $CK files/pins.tsv TASK.md 2>&1); rc=$?
+out=$(PRODUCT_TREE="$ROOT/snapshots/[product pin]" $CK files/pins.tsv TASK.md 2>&1); rc=$?
 printf '%s\n' "$out"
 [ "$rc" -eq 0 ] || { echo "ANCHORED_FAILED rc=$rc"; fails=$((fails+1)); }
 printf '%s\n' "$out" | grep -qx "gorav-subtitle-targets_ANCHORS_OK rows=4 checked=4" && echo "OK anchored line" || { echo "ANCHORED_LINE_MISSING"; fails=$((fails+1)); }

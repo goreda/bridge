@@ -1,40 +1,40 @@
 [
   {
     "id": "W-gdb-199c-1nstinct-14",
-    "base": "c5f851abda90f7dd247dc02ee46cb651b2010fdc",
-    "commit": "11a171d2bf2149951fdc91bacc80b026f620b57c",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199c-1nstinct-14",
     "qualification": "NONQUALIFIED",
     "caveat": "Lane-b independent Linux source tests only, fullhost/native NOT_RUN; manifest unchanged."
   },
   {
     "id": "W-gdb-199c-1nstinct-15",
-    "base": "c5f851abda90f7dd247dc02ee46cb651b2010fdc",
-    "commit": "b2181e16d30387e2686c385f00e3a0d11c59169c",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199c-1nstinct-15",
     "qualification": "NONQUALIFIED",
     "caveat": "Lane-b independent Linux source tests only, fullhost/native NOT_RUN; manifest unchanged."
   },
   {
     "id": "W-gdb-199c-1nstinct-18",
-    "base": "c5f851abda90f7dd247dc02ee46cb651b2010fdc",
-    "commit": "b5b5818bf12e18ae313b6df5111a77023c758ca1",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199c-1nstinct-18",
     "qualification": "NONQUALIFIED",
     "caveat": "Lane-b independent Linux source tests only, fullhost/native NOT_RUN; manifest unchanged."
   },
   {
     "id": "W-gdb-199c-1nstinct-19",
-    "base": "c5f851abda90f7dd247dc02ee46cb651b2010fdc",
-    "commit": "979c4cfe4ee4f5f32c7e26a2e56909c43454bbee",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199c-1nstinct-19",
     "qualification": "NONQUALIFIED",
     "caveat": "Lane-b independent Linux source tests only, fullhost/native NOT_RUN; manifest unchanged."
   },
   {
     "id": "W-gdb-199c-1nstinct-20",
-    "base": "c5f851abda90f7dd247dc02ee46cb651b2010fdc",
-    "commit": "2cdd65745ec95a87f3c2ead47fa5515ad57766fe",
+    "base": "[product pin]",
+    "commit": "[product pin]",
     "branch": "lane/lab-1nstinct-W-gdb-199c-1nstinct-20",
     "qualification": "NONQUALIFIED",
     "caveat": "Lane-b independent Linux source tests only, fullhost/native NOT_RUN; manifest unchanged."

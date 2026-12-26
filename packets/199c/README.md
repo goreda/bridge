@@ -5,7 +5,7 @@
 These are prerequisite defect fixes, not U2 parity. No production fix, source lease claim, push, shared move or delivery-ref change has been made. The packets are ready for coordinator claim and writer work. A complete lease registry was not available. All named exclusions in the supplied conflict map and the additional root fixtures/kits cleanup exclusion were checked; coordinator must resolve any later concurrent claims.
 
 Lab B base: goreda/gorav cf3e3f1772033dbc8465b19689e93f53c60006ce.
-Lab A base: goreda/instinct b60352dabc87fe8519832999b4af639f37d786f8, isolated S2 candidate with station paths, not a delivered-ref assertion.
+Lab A base: goreda/instinct [product pin], isolated S2 candidate with station paths, not a delivered-ref assertion.
 
 ## Actual starter evidence
 Swift 6.0.3 on Linux compiled actual production inputs for 12 packets and exposed their expected defects: 10 ordinary assertion failures and 2 process traps (subtitle time hashing and observation integer conversion). Packet B20 is an explicit red compile starter because the additive SRT limits API does not exist yet. No red result is counted as completed product work. Acceptance requires source change plus all semantic tests passing and writer edge-case extensions described in each packet.

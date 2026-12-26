@@ -53,7 +53,7 @@ at our pins it gives `still_routed=15 lost=120`, which matches yours.
 
 - inventory: `deliveries/gor-inventory-provenance-20261219/inventory-a8153e1a-regen.tsv`
   (`8c68135a…`, 1,091 rows)
-- shipped: `snapshots/a8153e1a6654b3c6143a6669b77055cef88b3b69/archive/gor/Tests/PlayerBackend/mpv-surface.tsv`
+- shipped: `snapshots/[product pin]/archive/gor/Tests/PlayerBackend/mpv-surface.tsv`
   (1,079 rows)
 - routed sites: `packets/dia-20261219-1058/in2-facade-routed-01/files/routed/routed-sites.tsv`
   (`00d497d3…`, 159 rows)

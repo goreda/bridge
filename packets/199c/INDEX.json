@@ -4,7 +4,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/GorPlaybackModel/EngineObservation.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-08.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "87e1e67b6f8526e5a35e3b9be992a53d911aaa6b5303129d8e5fd00e7f396b2a",
     "state": "OPEN",
     "lease_hours": 2
@@ -14,7 +14,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/GorAVBackend/GorAVStreamAdmission.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-09.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "9185d930010c56963d412e731572e10aaf3abcda7105f21fcda6a018a531239f",
     "state": "OPEN",
     "lease_hours": 2
@@ -24,7 +24,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/GorCore/BuildID.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-10.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "d98728d4464413c695c6e2dec63004f2b2e0b4bafb7cba502d2bfd6c6acccffa",
     "state": "OPEN",
     "lease_hours": 2
@@ -34,7 +34,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/Stereo/StereoGeometry.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-11.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "4e0e603cca5d6c230bd5f1ffe97e71502a4150444b7284f306288b94580e0b56",
     "state": "OPEN",
     "lease_hours": 2
@@ -44,7 +44,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/GorSources/TransferTicketContext.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-12.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "9407ed92f55722c77799f1a7b75a31bafedf24043577c963265ca67b92b76570",
     "state": "OPEN",
     "lease_hours": 2
@@ -54,7 +54,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/Camera/BlinkEpisodes.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-13.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "5981b4d902a63c53fb6f4c6bd94c861ce947e4df21c766b41dde2016799c67f8",
     "state": "OPEN",
     "lease_hours": 2
@@ -64,7 +64,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/Camera/BinocularGaze.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-14.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "bafa3bd691b1d747cb4be592d76a09093869243aef4af33923f60918cb9e7473",
     "state": "OPEN",
     "lease_hours": 2
@@ -74,7 +74,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/Camera/Pose192d.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-15.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "0e19736e0b46e9c45dfbbb0139f10c09b9a5f21c970711428661bbcce850527f",
     "state": "OPEN",
     "lease_hours": 2
@@ -84,7 +84,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/Camera/PoseMeasurementValidity.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-16.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "a5f01f7a9f9f0f22315a56d90b31654f90882d254dced3f2be134b7f3640e294",
     "state": "OPEN",
     "lease_hours": 2
@@ -94,7 +94,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/Subtitles/SubtitleTiltGeometry.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-17.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "79e8feca2abdec42564e24f545841b0379cae7771a9d9f4971a63681b7db0ea0",
     "state": "OPEN",
     "lease_hours": 2
@@ -104,7 +104,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/GorAVBackend/GorAVHostMotion.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-18.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "267e5637ff2d1825d180f3083f93865a4cbdcd8ca8a0276913ca21415a13f894",
     "state": "OPEN",
     "lease_hours": 2
@@ -114,7 +114,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/Subtitles/SubtitlePreferences.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-19.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "ffe14b76d3a18df634bdb65328a5aa13bc8be210ecb764f40978c4d78641f606",
     "state": "OPEN",
     "lease_hours": 2
@@ -124,7 +124,7 @@
     "lab": "1nstinct",
     "source": "archive/gor/Sources/gor/Camera/HeadPose.swift",
     "test_argv": "python3 archive/gor/Tests/Architecture/199c/W-gdb-199c-1nstinct-20.py",
-    "product_sha": "b60352dabc87fe8519832999b4af639f37d786f8",
+    "product_sha": "[product pin]",
     "sha256": "6dbf692ad72294be9d423b3ed5da17f2722ae2102474047f3b21b8cdd68b113c",
     "state": "OPEN",
     "lease_hours": 2
