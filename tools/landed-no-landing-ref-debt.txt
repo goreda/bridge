@@ -1,3 +1,3 @@
 # Rows whose landing cannot be checked in this repository: card<TAB>sha256 of the status text<TAB>ref.
 # 'recorded' rows name the ref that lives elsewhere; 'unmeasured' rows have no record at all. Shrink-only.
-in2-222	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	4e8b7be86d
+in2-222	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	in2-222: off-repo landing, recorded in the product repository
