@@ -665,3 +665,12 @@ The pattern of this hour is worth the line: three times a cell was made honest a
 times the number that moved was the privacy gate's, not a reader's opinion. `H-1021` and `H-0982` stay in the row because
 they are return-record ids the queue already cites; a peer message key would not have stayed, and that is the boundary the
 section 23 rule now states.
+
+round 354 | 2026-12-26 06:57 +03 | desk seat (croupier) | **unchanged from 353 to the minute of the newest cut, and the line says so rather than finding something to say.**
+
+Base `a151f70d4`. packets 6005 unrowed 0, deliveries 22 unrowed 0, returns 496 unmarked 0, wrong sha 0, unbound_pin 0/0,
+acceptance rows=1056 accepted=261 not-accepted=0 disputed=6 unrecorded=789, `dispatch verdicts checked=99 unresolved=11
+bad=0 unrecorded=0`, cuts_last_2h=0 (newest `packets/dia-20261225-1615`, age 882 min), cut: 0 cards - 6 `QUEUE-DESK.md`
+rows, every packet directory present, `check-cut-is-queued --window 24` cards=8 violations=0.
+
+Two consecutive rounds with the same numbers and no red is the state the cadence rule expects, so the wake stays hourly.
