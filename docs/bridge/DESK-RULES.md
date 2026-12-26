@@ -554,20 +554,26 @@ common point is not carelessness: in each one the absence of a check looked like
 So the exit code carries the verdict, not the sentence: **0 means judged clean, 1 means judged red, 2 means the run
 could not judge, and 3 means NOT_RUN with the missing input named.** A run that prints NOT_RUN and exits 0 has told
 two different stories, and the reader believes the code.
-## 44. Acceptance is never derived from a commit subject that names the card
+## 44. Acceptance is never derived from a commit subject
 
-The acceptance column was backfilled on 2026-12-26 from five sources, and for 42 rows the source was a listing of
-commit subjects. Some of those subjects said the opposite of acceptance - one round note reads that three cards were
-"not on the delivery branch", and the three were written down as accepted. The table had produced acceptance out of
-its own evidence against itself.
+A card id appearing in a commit subject is a *mention*, not an acceptance. Only an explicit landing statement
+counts: the subject says the change landed, or a return record carries a verified landing. `STATE:`, `Inbox:`,
+`inbox:`, `records:`, `docs/BACKLOG:`, `Merge lane/...`, receipt subjects, "open on the bridge", "not on the
+delivery branch" and "desk note" are records; they never accept a card.
 
-The rule: **a card is accepted only on an explicit landing or acceptance statement. A subject that mentions the
-card's id is a record, not an acceptance; STATE, inbox, backlog and records subjects are records by their own
-words.** A row whose acceptance was derived that way carries `derived-not-verified`, so the derivation stays visible
-instead of being laundered into a state.
+Retroactive: every acceptance backfilled from the commit-subject listing is marked `derived-not-verified` rather
+than accepted - 42 rows, all of them in the ten-day-and-older bucket. Nine of them name a commit that says the card
+did not land; the other thirty-three name a change and still need the tree check.
 
-The general shape is the day's lesson: a label derived from a source is not a verified fact, and fixing the count
-does not fix the derivation.
+The other 225 backfilled rows do not come from commit subjects: 121 from `RETURNS-1NS.md`, 61 from
+`RETURNS-1N2TINCT.md`, 33 from `docs/bridge/CLEARANCE.tsv`, 10 from `docs/bridge/CLAIMS.tsv`. A return record or a
+clearance record is a source; a commit subject is a hint. That distinction is the point: the table is not
+untrustworthy from end to end - one of its sources is, and a source can be fixed.
+
+Why the rule exists: a derived label is a guess, and a guess standing where an acceptance stands produced a 45-card
+list of which at least nine were provably not work that ever landed. The evidence rows that name which commit each
+derivation rests on travel on the private channel, because they name product revisions.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.

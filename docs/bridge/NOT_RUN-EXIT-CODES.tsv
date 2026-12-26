@@ -1,0 +1,19 @@
+# Read on 2026-12-26: every file in the tree where NOT_RUN and "exit 0" appear together, read as code rather than
+# grepped. A grep that sees both in one file has not seen them in one branch - that mistake produced a 14-file
+# list where two files were the fault. Fixing the fault in one place would have been theatre; changing the other
+# twelve would have been noise. This is the record so the next grep produces the true list.
+path	branch	exit_code	verdict	note
+packets/199j/W-gdb-199j-1nstinct-44/run_packet.py	SWIFTC unset	77	not-the-fault	non-zero: the run cannot claim success, but 77 is not the vocabulary's 3
+packets/199j/W-gdb-199j-1nstinct-45/run_packet.py	SWIFTC unset	77	not-the-fault	same harness, same branch
+packets/199j/W-gdb-199j-1nstinct-42/run_packet.py	SWIFTC unset	77	not-the-fault	same harness, same branch
+packets/199j/W-gdb-199j-1nstinct-43/run_packet.py	SWIFTC unset	77	not-the-fault	same harness, same branch
+packets/199j/W-gdb-199j-1nstinct-41/run_packet.py	SWIFTC unset	77	not-the-fault	same harness, same branch
+packets/dia-20261219-1300/in2-1101-warning-budget-double-list/files/budget/tools/gorav-warning-budget.sh	report field (no card id, no cold-start marker, no build units)	0	not-a-verdict	NOT_RUN here is a field inside a report line; exit 0 says the report ran, not that the measurement was clean
+packets/dia-20261219-2128/1ns-kni-identity-chain-01/files/harness.py	sidecar absent	3 (was 0)	was-the-fault	fixed 2026-12-26: prints the missing input and exits 3
+packets/dia-20261220-2204/keep-preview-on-mailing-storage-error/files/check-baseline.py	pin path resolves at no commit	3 (was 0)	was-the-fault	fixed 2026-12-26: prints the missing input and exits 3
+packets/dia-20261221-2002/implement-expose-observation-presence/run.sh	comment only; launcher propagates the check's code	0 or 1	not-the-fault	NOT_RUN appears in the card line, not in a branch
+packets/dia-20261221-2008/implement-report-shader-rewrite-unavailable/run.sh	comment only	0 or 1	not-the-fault	same shape
+packets/dia-20261221-2009/implement-explain-video-source-refusal/run.sh	comment only	0 or 1	not-the-fault	same shape
+packets/dia-20261221-2031/implement-media-title-reads-with-its-own-fallback/run.sh	comment only	0 or 1	not-the-fault	same shape
+tools/check-return-evidence.py	docstring text only	n/a	not-the-fault	NOT_RUN appears in the explanation, not in a branch
+tools/check-landed-claims.py	landed without a commit	1	not-the-fault	prints a red, exits 1

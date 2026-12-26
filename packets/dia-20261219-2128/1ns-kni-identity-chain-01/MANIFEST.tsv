@@ -3,10 +3,10 @@ TASK.md	2526	e604d707e72a84136f89e44b88aafc49c844d4236f0055f47fad99f07186480b	ca
 WITHDRAWN.md	604	e5655cb2b255c333ff370348715948721b1524c341019d72e1dd728e5eb1f9ec	payload	present	
 files/expected/pinned.tsv	89	e878f51baee573edacc621172db9844d0f8ad270cfd9836a4c653833f4c06dec	payload	present	
 files/glyphs.json	21343	4164734b32367f4dd157f32fa1ac8e048d1b18d41e2765d627f51663608809b7	payload	present	
-files/harness.py	560	9a152da5fcc4ed208b024a1b11f0b5869e5e759fbf02261e4ca698a5e3d5c951	payload	present	
+files/harness.py	850	d503de9bad9332bcc6ddad462f395d70f9cdabd779d4e1a0802c2254f37949e8	payload	present	
 files/pair-arm.json	74	f9902792f5ed3676e2ca7ba75dbad8afe02ad055e9fad1cbfb78ce8c22f97928	payload	present	
 files/pair.json	86	ed611f156c6d1a63897526c8a11dcfb72e487b761eb5a738c7dbbfe19667b5ee	payload	present	
-run.sh	1326	8a5b0413713b981df3104f325370e27aa4fb34538233487d65abf60946cec927	check	present	
+run.sh	1551	9508783c078bef2b30048b971920719663d8c7926a83ceab4fd85123c7817567	check	present	
 glyphs.json	-	-	payload	never-carried	-
 harness.py	-	-	payload	never-carried	-
 pair.json	-	-	payload	never-carried	-
