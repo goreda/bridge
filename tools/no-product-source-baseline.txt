@@ -183,7 +183,7 @@ c67256623cad4e4dd6935cd55a51fe556ff4c3a54d2c68d322b2804b94daba8a	packets/dia-202
 644d237ae993525643c096b0c4e9df81ae0f0c29efd11bbbc5e441f68a6d9364	packets/dia-20261219-1720/1ns-ring-iou-bold-01/files/ring/ring_stats.py	not found in the delivery, gor, gorav, kni or middots history - the provenance test of 2026-12-25 (blob sha against every object of each history). A five-history statement, not a claim about authorship.
 dfdd0112c42f8d05904b77e243cbc2e09d3b2957d8517680275d7f8fd424f091	packets/dia-20261219-2128/1ns-kni-degenerate-spans-01/files/harness.py	packet harness: a packet's own harness
 1a7db0c7ae7da666452ab4f4e74b89b3ddf5ac06346aa71812bbbdde4bc31405	packets/dia-20261219-2128/1ns-kni-force-span-01/files/harness.py	packet harness: a packet's own harness
-9a152da5fcc4ed208b024a1b11f0b5869e5e759fbf02261e4ca698a5e3d5c951	packets/dia-20261219-2128/1ns-kni-identity-chain-01/files/harness.py	packet harness: a packet's own harness
+d503de9bad9332bcc6ddad462f395d70f9cdabd779d4e1a0802c2254f37949e8	packets/dia-20261219-2128/1ns-kni-identity-chain-01/files/harness.py	packet harness: a packet's own harness
 f0832eaf6ffb9122ee53c7d532be0677e61e9fb290cefcdc6155515fd4bd15b3	packets/dia-20261219-2128/1ns-kni-measure-lines-01/files/harness.py	packet harness: a packet's own harness
 316ec323e17384ce3daeae002756801393aeaf8b6aab873a60623408dfb1c4e3	packets/dia-20261219-2128/1ns-kni-raw-ring-scale-01/files/harness.py	packet harness: a packet's own harness
 3da67065a6e3c1ffd857f84f9d20cf8beac2ecfcb75abbc3f42b8cfb5f8361ab	packets/dia-20261219-2132/1ns-kni-dump-parity-01/files/harness.py	packet harness: a packet's own harness
