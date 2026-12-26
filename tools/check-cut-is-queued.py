@@ -244,6 +244,96 @@ def redaction(base):
     return True, packets, blocks, lines, "ok"
 
 
+PLACEHOLDERS = ("[product blob]", "[product path]", "[product pin]")
+
+
+def correction_lines(pairs):
+    """(ok, reason). A substitution of locators is a correction, not a cut. Per LINE, three conditions.
+
+    2026-12-26 (main): the gate read any modified card as a re-cut, which was right until the desk had to take product
+    blob identities out of ninety public cards. Every edit to a card's TASK.md or SPEC.md then looked like a cut of a
+    card nobody queued, and the refusal was correct by the rule and wrong about the tree. The sub-case is decided on
+    the shape of the diff, like the redaction sub-case above, and never on a word in a commit message:
+      1. per line, not per file and not per commit - the added line must be the removed line with a locator replaced by
+         a placeholder. One added line of instruction text anywhere in the push and this is not a correction;
+      2. the direction is checked, but not in bytes. A placeholder is LONGER than the abbreviation it replaces -
+         `[product blob]` is fourteen characters and the identity it hides was eight - so a byte test would refuse every
+         real substitution and accept an invented sentence that happened to be short. What is checked instead is that
+         every non-placeholder character of the added line appears in the removed line in the same order (which is what
+         the match does) and that each placeholder covers a non-empty span of the removed line, so nothing is invented
+         and no identity is left behind;
+      3. an added line with no removed line beside it is an addition, and an addition is a cut.
+    A push that carries a correction and a real cut together fails condition 3 and is refused as a cut: the exemption
+    fails closed, because the alternative is an exemption that hides a new card.
+    """
+    if not pairs:
+        return False, "no changed line pair"
+    for _path, old, new in pairs:
+        if old is None:
+            return False, "a line is added with no line removed beside it: %r" % new[:70]
+        rx = re.escape(new)
+        for ph in PLACEHOLDERS:
+            rx = rx.replace(re.escape(ph), r"(.+?)")
+        m = re.fullmatch(rx, old)
+        if not m:
+            return False, "an added line is not the removed line with locators substituted: %r" % new[:70]
+        if any(g is None or g == "" for g in m.groups()):
+            return False, "a placeholder covers nothing in the removed line: %r" % new[:70]
+    return True, "ok"
+
+
+def correction(base):
+    """(ok, packets, files, lines, reason) for the diff in front of this tree, packets/ only."""
+    r = subprocess.run(["git", "diff", "-U0", gatebase.range_args(base), "--", "packets/"],
+                       capture_output=True, text=True, cwd=str(ROOT))
+    if r.returncode != 0 or not r.stdout.strip():
+        return False, set(), 0, 0, "no diff"
+    cur = None
+    pending = []
+    pairs = []
+    for line in r.stdout.split("\n"):
+        if line.startswith("+++ b/"):
+            cur = line[6:]
+            pending = []
+            continue
+        if line.startswith("--- a/") or line.startswith("diff --git") or line.startswith("@@"):
+            continue
+        if not cur:
+            continue
+        if line.startswith("-"):
+            pending.append(line[1:])
+        elif line.startswith("+"):
+            old = pending.pop(0) if pending else None
+            pairs.append((cur, old, line[1:]))
+    ok, reason = correction_lines(pairs)
+    if not ok:
+        return False, set(), 0, 0, reason
+    packets = {"/".join(p.split("/")[:2]) for p, _o, _n in pairs if p.count("/") >= 1}
+    return True, packets, len({p for p, _o, _n in pairs}), len(pairs), "ok"
+
+
+def self_test():
+    """Two arms, and the negative is the one that matters."""
+    ok = True
+    good = [("packets/d/x/SPEC.md", "the blob 1a2b3c4 sits at the path", "the blob [product blob] sits at the path"),
+            ("packets/d/x/TASK.md", "run files/check.py and compare", "run files/check.py and compare")]
+    okk, why = correction_lines(good)
+    print("SELFTEST correction_substitution %s reason=%s" % ("OK" if okk else "FAIL", why))
+    ok = ok and okk
+    bad = good + [("packets/d/x/SPEC.md", "a card asks for one thing", "a card asks for one thing and also this")]
+    nok, why = correction_lines(bad)
+    good_neg = (not nok)
+    print("SELFTEST correction_with_added_sentence %s reason=%s" % ("OK" if good_neg else "FAIL", why))
+    ok = ok and good_neg
+    invented = [("packets/d/x/SPEC.md", "the blob 1a2b3c4", "the blob [product blob] and also a sentence")]
+    lok, why = correction_lines(invented)
+    good_dir = (not lok)
+    print("SELFTEST correction_invents_text %s reason=%s" % ("OK" if good_dir else "FAIL", why))
+    ok = ok and good_dir
+    print("CUT_QUEUED_SELFTEST_%s" % ("OK" if ok else "FAIL"))
+    return 0 if ok else 1
+
+
 def ref_dirs():
     """The cut directories the diff in front of this tree adds or changes.
 
@@ -285,6 +375,15 @@ def ref_dirs():
         # A push that removes fenced code and does not satisfy every condition is refused with the reason, because
         # the near-miss is the case that matters: a redaction commit that also edits a line of the card.
         print("CUT_QUEUED_REDACTION_REFUSED %s" % red_reason)
+    cor_ok, cor_packets, cor_files, cor_lines, cor_reason = correction(base)
+    if cor_ok:
+        # A correction is not a cut. Named on the line with its counts, so the exemption is visible in every run
+        # rather than remembered by whoever wrote it.
+        print("CUT_QUEUED_CORRECTION files=%d lines=%d packets=%d (a diff that only replaces a locator with a "
+              "placeholder is a correction, not a cut)" % (cor_files, cor_lines, len(cor_packets)))
+        kept = [p for p in kept if "/".join(p.split("/")[:2]) not in cor_packets]
+    elif kept and cor_reason not in ("no diff", "no changed line pair"):
+        print("CUT_QUEUED_CORRECTION_REFUSED %s" % cor_reason)
     return [pathlib.Path(d) for d in cut_dirs_from_paths(kept)]
 
 
@@ -365,6 +464,8 @@ def note_manifest_only():
 
 
 def main(argv):
+    if "--self-test" in argv:
+        return self_test()
     lab = labs()
     use_ref = "--ref" in argv
     window = 0
