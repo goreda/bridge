@@ -613,6 +613,25 @@ when the row is still open - measured both ways, a deleted card with an open row
 cards with closed rows are not.
 
 The sibling of rule 46: an absent record is not a decision, and an unrecorded retirement is not a retirement.
+## 48. The ledger's most important number is how many cards entered the product, not how many there are
+
+Main, 2026-12-26 22:01: "bir defterin en onemli sayisi kac kart var degil, kac kart urune girdi." A count of rows
+says how much paper the desk holds; the count that matters is the cards whose change is in a product tree. So
+`accepted-pending-landing` is not one number: it is at least two, and they are different work.
+
+- a card whose change is in the product and whose row carries no landing commit is a **ledger** fault: the product
+  already has it, and what is missing is the record;
+- a card whose change is in no product tree is **product** work, and it is open however old the row is.
+
+Measured on 2026-12-26 over the 219 pending rows: 39 are named by a commit in a product repository whose message
+carries the card's name, and 177 are named by none. The second bucket is "no product commit names this card", which
+is not the same as "not landed" - a change can land without its commit naming the card - so the two buckets are
+printed as two fields and neither is called the total.
+
+A row in `docs/CROUPIER.tsv` is not evidence for this. Its `path` is a path in the bridge, so it records that a
+packet was placed here, not that a product took it: the first measurement of this split counted those rows and read
+215 of 219 as landed, which measured the wrong tree entirely.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
