@@ -623,10 +623,22 @@ says how much paper the desk holds; the count that matters is the cards whose ch
   already has it, and what is missing is the record;
 - a card whose change is in no product tree is **product** work, and it is open however old the row is.
 
-Measured on 2026-12-26 over the 219 pending rows: 39 are named by a commit in a product repository whose message
-carries the card's name, and 177 are named by none. The second bucket is "no product commit names this card", which
-is not the same as "not landed" - a change can land without its commit naming the card - so the two buckets are
-printed as two fields and neither is called the total.
+The first attempt at this split counted cards named by a commit in a product repository whose message carries the
+card's name: 39 of 219 named, 177 named by none. That second number was withdrawn the same evening because it is a
+measure of absence wearing a count's clothes - a change lands without its commit naming the card, so "no naming
+commit" says nothing about whether the product took it.
+
+The measure that stands is the file, not the name: a card's packet names the product paths it touches, and each
+path's last change in a product tree is a fact. `tools/card-product-touch.py` reports three fields over the 219
+pending rows - moved_after_cut=17 (the product has the files, the row has no landing commit: ledger work),
+never_moved_after_cut=27 (product work), unmeasured=175 - and the unmeasured field carries its own breakdown rather
+than being folded into either bucket: 143 packets name no product path, 23 name paths in no tree this box holds,
+5 exist only in the archive copy (one import commit, no product history), 4 rows have no cut date. Matching the
+packets' file names against the trees gained nothing: of the 143, none matched one path uniquely.
+
+**Beside a number, say what it does not count** (main, 2026-12-26 22:07). The withdrawn 177 did not count commits
+that fail to name the card. The unmeasured 175 does not count a single card as untouched. A number that arrives
+without the sentence about what it leaves out reads as a total, and a total is the one thing a desk's count is not.
 
 A row in `docs/CROUPIER.tsv` is not evidence for this. Its `path` is a path in the bridge, so it records that a
 packet was placed here, not that a product took it: the first measurement of this split counted those rows and read
