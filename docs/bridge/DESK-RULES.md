@@ -495,6 +495,32 @@ worse than a list that names nothing, because nothing gets asked about it.
 
 Archive: none. The reason is the measurement in this rule, not an incident.
 
+## 39. A card is asked once, per card, whether each of its lines may stand on a public bridge
+
+Before a card is cut, every line the desk writes is asked one question: can this line stand on a public bridge? The
+card and the packet path are public; where the product is, is not. When a line cannot answer yes - a product ref, a
+file sha, a byte size, a line count, a product path - the card is produced in two forms together: a public form that
+names the target and says its coordinates travel on the private channel, and a private form that carries the values.
+One form cannot be both public and complete, so a single form is half a card. On 2026-12-26 a card landed on the
+bridge carrying the product's ref, the file's sha256, its byte size and its line count in its SPEC and again in its
+target table, with the intake sentence carrying a fifth value one layer out, because the question was asked of the
+card as a whole rather than of each line, and the clearance measures had judged the packet's integrity rather than
+its content. The launcher's public copy does not verify the private coordinate, and the card says so in one
+sentence: a check that cannot see the value must not read as one that saw it.
+
+Archive: none. The reason is the incident in this rule.
+
+## 40. A patch asserts that what it applies onto exists on origin, not in the clone
+
+A patch carries a base, and the base is a claim about origin: the bytes it applies onto are there, at the ref it
+names, whatever the cutting clone happens to hold. A clone's HEAD is evidence of what the cutter read and never of
+what the applier will find, so the base comes from `git ls-remote origin refs/heads/main` at the cut and the patch
+report carries that line. A stale local ref once produced a whole report against a tree nobody else had, and in the
+same clone a `git checkout -B main origin/main` moved to a ref that was not origin's tip. The sentence the desk
+writes with every patch: "a patch asserts that what it applies onto exists on ORIGIN, not in my clone."
+
+Archive: none. The reason is the incident in this rule.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
