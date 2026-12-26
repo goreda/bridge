@@ -90,6 +90,10 @@ def rows_at(rev, relpath):
     A dropped row is no longer in the manifest, so a regeneration cannot know it was ever there unless it is told
     which revision to read. --restore-from names one and its rows are unioned into the set this run derives states for
     (2026-12-25, main).
+    Because those rows are inputs to this run's own derivation and not a second writer, there is one writer per
+    run and no ordering between a restore and a write: "which of the two wins where they touch the same row" has no
+    answer to compute, and a dry pass (`--restore-from <rev>` with no `--write`) reports what a restore would change
+    before anything is written (2026-12-26, main: the question was asked twice in fourteen hours).
     """
     out = subprocess.run(["git", "show", "%s:%s" % (rev, relpath)], capture_output=True, text=True, cwd=str(ROOT))
     rows = {}
