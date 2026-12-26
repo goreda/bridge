@@ -142,6 +142,22 @@ Archive: 28, 30, 36, 41, 57, 87, 89.
 
 The bridge is public; that is a property, not an accident. What may travel is product material and digests, which are facts about bytes rather than the bytes. What may not is a home path, a media file name, a session id, a user name or any of the owner's own data. Two cards reached the public bridge with the owner's real plan line inside them and were withdrawn the same evening. A privacy allowance names one exact path and is pinned both ways; the gate's skip list is a finding, not a convenience. Which repositories travel is a grant with a scope: gorav material goes over the bridge, gor, middots and kni source does not, and a repository's visibility is checked before a field enters it. Nothing in this rule is permission to place product content on the bridge. The question about product source is now answered by the owner's own standing rule that nothing private is made public: the bridge is never a source carrier - not a product source file, not product source inside a note, not product source in a row - and what travels is the requirement and the observable behaviour. A lab that needs source gets it by a route that is not this repository, and a route that turns out to be too narrow is a route question, not a reason to place source here. The morning that decided it: three public-copy leaks in one day, all of them prose we wrote in good faith, which is the argument that source on this surface is a mistake waiting for a date rather than a policy.
 
+A product file's name beside a git blob identity is neither source nor metadata; it is a product-source locator, and the table
+has no class for it because its two classes cannot hold it. Source is the bytes, metadata is a fact about a file that does not
+point at its content, and an address says which file and which byte sequence without carrying either. An abbreviated identity
+cannot be resolved without the private repository; a full one is an exact object that anyone holding a copy can produce and
+anyone at all can verify, so the two differ in strength and not in kind, and a full identity is refused in a rationale outright.
+So a rationale says why a file is exempt and does not make the file findable: where a row has to show that a card or spec named
+the file, it cites the line by file and line, path segments and blob identities are both substituted in the quoted form, the
+unedited sentence stays in the private record, and the row adds no identifier of its own. The class header in
+`tools/no-product-source-baseline.txt` therefore requires five things of every row it admits: the reason in the class's own
+terms with no identifiers of its own; the cited line with its file and line whenever the row names a product file; the quoted
+form with both substitutions applied and the original named where it can be read; a statement that every identifier in the row
+comes from that citation; and the row's own path under the roots the class allows. On 2026-12-26 one row's rationale carried two
+product file names with abbreviated blob sha1s inside a quotation of a public spec, which is the case that shows why the
+substitution has to cover identities and not only paths, and why closing such a row by deleting the identifiers is cosmetic
+while the spec that carries them is the decision that matters.
+
 Archive: 27, 56, 101, 105, 115, 128, 134, 209.
 
 ## 16. No identifier enters the bridge, and a residue is decided rather than discovered
