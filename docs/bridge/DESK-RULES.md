@@ -521,6 +521,18 @@ writes with every patch: "a patch asserts that what it applies onto exists on OR
 
 Archive: none. The reason is the incident in this rule.
 
+## 41. The seat that pushes to a delivery tree writes the landing, in that commit
+
+`landing_commit` was empty on all 1,059 rows on 2026-12-26, and the reason is not that people forgot: nobody owned
+the column. The dispatcher cannot know a landing; the seat that lands does not open the table. So the owner is the
+seat that pushes to the delivery tree, and the rule is one line: **the push that closes a card writes that card's
+name and that push's commit into `docs/DISPATCH.tsv` in the same commit, and no row may say `landed` without both.**
+
+It is bound to the mechanism, not to memory: `tools/check-landed-claims.py` refuses a row whose status says landed
+while its landing commit is empty, and names any row that carries a commit while its acceptance cell says otherwise.
+An empty column is not a defect and not a lie - it is an unowned column, and the difference matters: a defect is
+something someone should have done, an unowned column is something nobody was asked to do.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.

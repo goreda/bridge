@@ -68,10 +68,24 @@ def main(argv):
     for n, card in unexpected:
         print('EDIT_UNEXPECTED line=%d card=%s: this row was not one of the cards the edit meant to change'
               % (n, card or '(none)'))
+    # A separate control from the card set: does any row in the table claim a landing it cannot name? This is the
+    # 27-row fault of 2026-12-26, and it is a field-consistency question, not an edit-scope one.
+    li = hdr.index('landing_commit')
+    si = hdr.index('status')
+    claims = 0
+    for i, ln in enumerate(after[1:], 2):
+        f = ln.split('\t')
+        if len(f) <= max(li, si):
+            continue
+        if f[si] == 'landed' and not f[li].strip():
+            print('EDIT_LANDING_UNNAMED line=%d card=%s: status says landed, landing_commit is empty'
+                  % (i, f[icard] or '(none)'))
+            claims += 1
+    print('EDIT_LANDING claims_without_commit=%d' % claims)
     print('EDIT_SUMMARY rows_before=%d rows_after=%d changed_rows=%d expected_cards=%d unexpected=%d missing=%d'
           % (len([l for l in before[1:] if l.strip()]), len([l for l in after[1:] if l.strip()]),
              len(changed), len(set(expect)), len(unexpected), len(missing)))
-    return 1 if (unexpected or missing) else 0
+    return 1 if (unexpected or missing or claims) else 0
 
 
 if __name__ == '__main__':
