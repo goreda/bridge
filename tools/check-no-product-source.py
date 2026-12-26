@@ -551,6 +551,31 @@ def self_test():
             print("SELFTEST provenance %s clean_run=(checked=%d failed=%d) planted_run=(failed=%d) rc=%d"
                   % ("OK" if good else "FAIL", before[0], before[1], c2["provenance_failed"], rc2))
             ok = ok and good
+    # 7. the marker branch, which until 2026-12-26 could not be excused at all: a marker finding is excused only by
+    # a row that NAMES the marker that fired, and a row naming it stops excusing the file the moment the file
+    # changes. Four directions, because the teeth are in the middle two.
+    with tempfile.TemporaryDirectory() as tmp:
+        body = "the card names middots-sync-token and carries no code\n"
+        rel = "packets/d/notes/SPEC.md"
+        res = []
+        build(tmp, {"notes/SPEC.md": body}, [])
+        c, l, rc = scan(["packets"], tmp)
+        res.append(("no_row", (c["violations"], rc) == (1, 1)
+                    and any(x.startswith("PRODUCT_SOURCE packets/d/notes/SPEC.md carries 'middots-sync-token'") for x in l)))
+        build(tmp, {"notes/SPEC.md": body}, [row(rel, body, "card prose naming a product identifier: marker 'middots-sync-token'")])
+        c, _l, rc = scan(["packets"], tmp)
+        res.append(("named_excused", (c["excused"], c["violations"], rc) == (1, 0, 0)))
+        build(tmp, {"notes/SPEC.md": body}, [row(rel, body, "card prose naming a product identifier")])
+        c, l, rc = scan(["packets"], tmp)
+        res.append(("unnamed_refused", (c["excused"], c["violations"], rc) == (0, 1, 1)
+                    and any(x.startswith("EXEMPTION_UNSEEN") for x in l)))
+        build(tmp, {"notes/SPEC.md": body}, [row(rel, body + "edited\n", "card prose naming a product identifier: marker 'middots-sync-token'")])
+        c, l, rc = scan(["packets"], tmp)
+        res.append(("stale_sha", (c["changed"], c["excused"], rc) == (1, 0, 1)
+                    and any(x.startswith("EXEMPTION_CHANGED") for x in l)))
+        good = all(v for _n, v in res)
+        print("SELFTEST marker_exemption %s %s" % ("OK" if good else "FAIL", " ".join("%s=%s" % (n, v) for n, v in res)))
+        ok = ok and good
     print("NO_PRODUCT_SOURCE_SELFTEST_%s" % ("OK" if ok else "FAIL"))
     return 0 if ok else 1
 
