@@ -109,11 +109,12 @@ def ancestor_report(state, rows, head):
         when = (r.get("cleared_at") or "").strip()
         if card and ref and when >= latest_at.get(card, ""):
             latest[card], latest_at[card] = ref, when
-    fix, key, cleared, resolved = [], [], 0, 0
-    recorded, unver = [], []
+    fix, key, cleared = [], [], 0
+    unver_rows = []
+    outcome = {}            # row index -> one of resolved / fix / unverifiable; one row, one outcome
     hexref = re.compile(r'^[0-9a-f]{7,40}$')
     place = re.compile(r'recorded\s+(?:in|at|on|elsewhere:?)\s+(\S.*)$', re.I)
-    for r in rows[1:]:
+    for idx, r in enumerate(rows[1:]):
         if len(r) <= max(col, card_i, pin_i):
             continue
         if (r[col] or "").strip() != "cleared":
@@ -121,43 +122,43 @@ def ancestor_report(state, rows, head):
         cleared += 1
         card, pin = r[card_i].strip(), r[pin_i].strip().lower()
         card_refs = refs.get(card, [])
-        # one outcome per row, decided in this order: a ref that resolves, then a value that names where the record
-        # lives, then nothing that can be checked. Counting a row in two buckets is the defect this replaces.
         if [x for x in card_refs if pin and (x.startswith(pin) or pin.startswith(x))]:
-            resolved += 1
+            outcome[idx] = "resolved"
             continue
-        anc, here, said = [], None, []
+        anc, why_unver = [], []
         for ref in card_refs:
             if hexref.match(ref):
                 got = git("merge-base", "--is-ancestor", ref, pin)
                 if got.returncode == 0:
                     anc.append(ref)
                 elif got.returncode not in (0, 1):
-                    said.append((ref, (got.stderr or "git could not answer").strip().splitlines()[:1]))
+                    why_unver.append((ref, (got.stderr or "git could not answer").strip().splitlines()[:1]))
                 else:
-                    fix.append((card, pin))
+                    outcome[idx] = "fix"
                 continue
             m = place.search(ref)
-            if m and m.group(1).strip():
-                here = here or (ref, m.group(1).strip().rstrip('.'))
-            else:
-                said.append((ref, ["neither a ref nor a label naming where the record lives"]))
+            if not (m and m.group(1).strip()):
+                why_unver.append((ref, ["neither a ref nor a label naming where the record lives"]))
         if anc:
-            resolved += 1
+            outcome[idx] = "resolved"
             ref = anc[0]
             same = git("diff", "--name-only", ref, pin, "--", "packets/*/" + card, "returns/" + card)
             if same.returncode != 0:
-                unver.append((card, pin, ref, (same.stderr or "git could not diff").strip().splitlines()[:1]))
+                outcome[idx] = "unverifiable"
+                unver_rows.append((card, pin, ref, (same.stderr or "git could not diff").strip().splitlines()[:1]))
                 continue
             key.append((card, pin, ref, "yes" if not same.stdout.strip() else "no"))
-        elif here:
-            recorded.append((card, pin, here[0], here[1]))
-        elif said:
-            for ref, why in said:
-                unver.append((card, pin, ref, why))
-        elif not card_refs:
+        elif outcome.get(idx) != "fix" and why_unver:
+            outcome[idx] = "unverifiable"
+            unver_rows.append((card, pin, why_unver[0][0], why_unver[0][1]))
+        elif outcome.get(idx) != "fix" and not card_refs:
+            outcome[idx] = "fix"
+        if outcome.get(idx) == "fix":
             fix.append((card, pin))
-    for card, pin in fix:
+    resolved = sum(1 for v in outcome.values() if v == "resolved")
+    fix_rows = sorted({(c, p) for c, p in fix})
+    unver_keys = sorted({(c, p) for c, p, _r, _w in unver_rows})
+    for card, pin in fix_rows:
         print("CLEARANCE_ANCESTOR_FIX %s pin=%s no cleared_ref is an ancestor of the pin - the cell claims a clearance this packet never got" % (card, pin[:9]))
     for card, pin, ref, same in key:
         print("CLEARANCE_ANCESTOR_KEY %s pin=%s cleared_ref=%s card_files_identical=%s - the card's own files are unchanged between the refs, which is not proof the clearance's evidence survived; the row is a decision about the key and not a defect" % (card, pin[:9], ref[:9], same))
@@ -175,8 +176,16 @@ def ancestor_report(state, rows, head):
             print("CLEARANCE_ANCESTOR_RECORDED %s newest_cleared_ref=%r record_at=%s - the value is not a ref and says where the clearance record lives; the claim is carried by that record, not by this tree" % (card, ref, where))
         else:
             print("CLEARANCE_ANCESTOR_UNVERIFIABLE %s newest_cleared_ref=%r - the value is not a ref and does not say where the record lives, so the clearance claim cannot be checked" % (card, ref))
-    print("CLEARANCE_ANCESTOR rows_cleared=%d resolved=%d fix=%d key=%d | cards_with_label=%d label_names_a_record=%d label_says_nothing=%d - three outcomes counted apart: resolved (the clearance resolves at the pin or an ancestor), recorded_elsewhere (the value names where the record lives), unverifiable (nothing says where, and the claim cannot be checked - red). fix rows are to be fixed; key rows are a decision about the key, not a defect" % (cleared, resolved, len(fix), len(key), len(labels), len([x for x in labels if x[2]]), len([x for x in labels if not x[2]])))
-    return 1 if (fix or [x for x in labels if not x[2]]) else 0
+    for card, pin, ref, why in unver_rows:
+        print("CLEARANCE_ANCESTOR_UNVERIFIABLE_ROW %s pin=%s value=%r %s - the clearance claim cannot be checked" % (card, pin[:9], ref, why))
+    # A summary whose parts do not add up to its whole is not printed as a result. This line was wrong before the check
+    # existed: it printed rows_cleared=57 resolved=57 fix=0 key=2, and a reader who added the parts got 59.
+    parts = resolved + len(fix_rows) + len(unver_keys)
+    if parts != cleared:
+        print("CLEARANCE_ANCESTOR_ARITHMETIC_RED rows_cleared=%d parts_sum=%d resolved=%d fix=%d unverifiable_rows=%d - the parts do not add up to the whole, so no result line is printed" % (cleared, parts, resolved, len(fix_rows), len(unver_keys)))
+        return 1
+    print("CLEARANCE_ANCESTOR rows_cleared=%d = resolved=%d (of which key=%d) + fix=%d + unverifiable_rows=%d | cards_with_label=%d (label_names_a_record=%d, label_says_nothing=%d) - two units: rows for the first four counts, cards for the label counts" % (cleared, resolved, len(key), len(fix_rows), len(unver_keys), len(labels), len([x for x in labels if x[2]]), len([x for x in labels if not x[2]])))
+    return 1 if (fix_rows or unver_keys or [x for x in labels if not x[2]]) else 0
 
 
 def main():
