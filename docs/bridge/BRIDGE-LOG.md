@@ -726,3 +726,9 @@ The wake's own trigger was checked and is not met on the authoritative measure: 
 round 361 | 2026-12-26 13:58 +03 | desk seat (croupier) | **identical to 360 except the age of the newest cut; nothing landed and nothing moved.**
 
 Base `3929aca3a`. rows 14852, packets 6005 unrowed 0 unreadable 0, deliveries 22 unrowed 0, returns 496 unmarked 0, wrong sha bridge 0 gorav 0 instinct 0, unbound_pin_missing 0 unbound_pin_wrong 0, acceptance rows 1056 accepted 261 not-accepted 0 disputed 6 unrecorded 789. pin_packets_2h 0 (newest `packets/dia-20261225-1615`, age 1303 min), cards_dispatched_2h 0, returns_received_2h 0. Cut: zero cards; the queue holds 6 rows and every one already has a packet directory.
+
+round 362 | 2026-12-26 15:58 +03 | desk seat (croupier) | **the returns ledger landed three times this round; every other number is 361's.**
+
+Base `556e380c6`. rows 14852, packets 6005 unrowed 0 unreadable 0, deliveries 22 unrowed 0, returns 496 unmarked 0, wrong sha bridge 0 gorav 0 instinct 0, unbound_pin_missing 0 unbound_pin_wrong 0, acceptance rows 1057 accepted 261 not-accepted 0 disputed 6 unrecorded 790 (one more row and one more unrecorded than 361, from the dispatch row landed at 15:04). pin_packets_2h 0 (newest `packets/dia-20261225-1615`, age 1423 min), cards_dispatched_2h 0, returns_received_2h 0. Cut: zero cards; the queue holds 6 rows and every one already has a packet directory.
+
+Landings between 361 and 362, all in `RETURNS-1NS.md`: `c7816099` (landing is a state, not a coordinate - 115 rows and the header rule, 17 pin cells reading `product`), `579ac5b92` (19 lines carrying a desk clock time, three cells whose subject was the lab's finding), `71ab0c82` (two cells that still described the return), `556e380c6` (the row class: ten evidence cells and one verdict that named the subject). Each was verified at origin by `verify-origin.py` and read back.
