@@ -424,7 +424,11 @@ def main(argv):
     # There is no fourth. A `refused` bucket sat here and nothing ever incremented it, so `refused=0` was a number the
     # tool never measured (removed 2026-12-25, main). If a refusal becomes a real event, the counter comes back with
     # something that increments it and a test that proves the increment.
-    print("regen packets=%d changed=%d unchanged=%d no_manifest=%d never_carried_rows=%d%s"
+    # The counter is named for what it measures. It used to read never_carried_rows=140, which the person who wrote
+    # the tool read as "140 rows created in this state" when the number was rows PASSED THROUGH - on 2026-12-26 a
+    # renewal over 60 packets printed 140, and the rows had been there before it (140 before, 140 after, 0 added).
+    # A counter whose name is ambiguous is a defect in the tool, not in the reader (main, 2026-12-26).
+    print("regen packets=%d changed=%d unchanged=%d no_manifest=%d rows_kept_in_state_never_carried=%d%s"
           % (len(packets), changed, unchanged, no_manifest, never_carried_rows,
              "" if write else " dry_run=1"))
     if changed + unchanged + no_manifest != len(packets):
