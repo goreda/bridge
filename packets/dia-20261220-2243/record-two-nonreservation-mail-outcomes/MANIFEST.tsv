@@ -2,6 +2,6 @@ path	bytes	sha256	role	state	removed_by
 SPEC.md	1946	5a66127cc147b2cfcaf68af496ed234dcc0e6f1dab75d1fb7fa8c5a992d5184b	card	present	
 files/anchors.tsv	357	19e0ba06b6962ba27224d8dc85a0de1f5a66042ab13c3d8bcf32fb157d254560	payload	present	
 files/check-baseline.py	811	608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	payload	present	
-files/pins.tsv	220	7b87c54423f572407082f4a3a84633f4976442e20177b3bc16cf5e17373a486d	payload	present	
+files/pins.tsv	247	751791cc1444bb234f5180d308d90aa5e0e6de15f4fcf1454b835bd77c76bd38	payload	present	
 run.sh	71	590cc0178936c1dc65bea022879d95ecc6c948f6d206880cdaf7d19fd8f12583	launcher	present	
 files/slices/magic-link-routes.mjs	-	-	payload	never-carried	-

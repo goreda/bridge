@@ -16,11 +16,18 @@ for p in pins:
     if len(b) != int(p['bytes']) or digest(b) != p['sha256']:
         sys.exit('PIN_BASELINE_MISMATCH '+p['path'])
     src[p['path']] = b
-    copy = open(p['copy'],'rb').read()
     state = p.get('copy_state','EXACT')
-    if state == 'EXACT':
+    if state == 'NOT_CARRIED':
+        # 2026-12-26: a copy of a product file is product source, so the packet may not carry one. The row keeps the
+        # bytes it pins and says it carries none; the state prints in the OK line, so a reader sees which rows are
+        # pinned without a copy instead of reading an absence as a pass.
+        if p['copy'].strip() not in ('-', '') or os.path.exists(p['copy']):
+            sys.exit('NOT_CARRIED_BUT_PRESENT '+p['copy'])
+    elif state == 'EXACT':
+        copy = open(p['copy'],'rb').read()
         if copy != b: sys.exit('PIN_COPY_MISMATCH '+p['copy'])
     elif state == 'REDACTED':
+        copy = open(p['copy'],'rb').read()
         sl, cl = b.splitlines(keepends=True), copy.splitlines(keepends=True)
         if len(sl) != len(cl): sys.exit('REDACT_LINE_COUNT_MISMATCH '+p['copy'])
         for i,(x,y) in enumerate(zip(sl,cl),1):

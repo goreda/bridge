@@ -2,6 +2,6 @@ path	bytes	sha256	role	state	removed_by
 SPEC.md	1906	ba86aed307cc90c3cbbe87980b3ea5f423a14b9dd7bfab8471e9d5fd6e1056c7	card	present	
 files/anchors.tsv	425	e2d0e8dfe36525e35cfbb001a06a4c07e744092ea19dd953cead370aca693a7a	payload	present	
 files/check-baseline.py	811	608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	payload	present	
-files/pins.tsv	208	ae481ad4e0eafe8011d503f917d98553f8d1f58efe403fdbf646c3611ccc98ae	payload	present	
+files/pins.tsv	235	adcac05644e19305887ff882c19c7c3de441334ef0c96218d22bd22c95fd8b0a	payload	present	
 run.sh	71	590cc0178936c1dc65bea022879d95ecc6c948f6d206880cdaf7d19fd8f12583	launcher	present	
 files/slices/ObservationSurface.swift	-	-	payload	never-carried	-

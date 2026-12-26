@@ -2,6 +2,6 @@ path	bytes	sha256	role	state	removed_by
 SPEC.md	1938	610572631eb8cb5885af6e07ac49c2abc3ce5f5fa01a7c1626e8a18a33ed5c91	card	present	
 files/anchors.tsv	426	6417f07b3278c1ae5c19221d15c618441fb0f7866d96a1657d4bbaf42753a1c9	payload	present	
 files/check-baseline.py	811	608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	payload	present	
-files/pins.tsv	225	86813f6ab55036c76aeda81587f788505cd340eb35cdb0f4d0bc69a5405a9ecb	payload	present	
+files/pins.tsv	252	c65bc17f1693115c5da148c9771e08ce8026040df7238142f014083270b3057b	payload	present	
 run.sh	71	590cc0178936c1dc65bea022879d95ecc6c948f6d206880cdaf7d19fd8f12583	launcher	present	
 files/slices/PhotonSharpShaderGenerator.swift	-	-	payload	never-carried	-

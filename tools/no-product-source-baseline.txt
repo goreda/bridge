@@ -332,9 +332,9 @@ fbf5e52cbab54875075c1b6e7c707b01a9b6676a5c7a9010b39f2260a3a24f75	packets/dia-202
 608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	packets/dia-20261220-2243/explain-video-source-refusal/files/check-baseline.py	packet harness: a packet's own checker
 608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	packets/dia-20261220-2243/read-media-title-with-safe-fallback/files/check-baseline.py	packet harness: a packet's own checker
 608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	packets/dia-20261220-2243/record-two-nonreservation-mail-outcomes/files/check-baseline.py	packet harness: a packet's own checker
-29214db8f7e212c5f93eaef4f24f8bd3fa216e04f621c292ffff7d4c68b08431	packets/dia-20261220-2330/implement-hls-state-recovery/files/check-baseline.py	packet harness: a packet's own checker
-29214db8f7e212c5f93eaef4f24f8bd3fa216e04f621c292ffff7d4c68b08431	packets/dia-20261220-2330/implement-recoverable-fence-refusal/files/check-baseline.py	packet harness: a packet's own checker
-29214db8f7e212c5f93eaef4f24f8bd3fa216e04f621c292ffff7d4c68b08431	packets/dia-20261220-2335/report-what-cleanup-left/files/check-baseline.py	packet harness: a packet's own checker
+f950c5fd4b538905111df65239e7b3ab72c664639662ce5c1e07f9ea9aeb354e	packets/dia-20261220-2330/implement-hls-state-recovery/files/check-baseline.py	packet harness: a packet's own checker
+f950c5fd4b538905111df65239e7b3ab72c664639662ce5c1e07f9ea9aeb354e	packets/dia-20261220-2330/implement-recoverable-fence-refusal/files/check-baseline.py	packet harness: a packet's own checker
+f950c5fd4b538905111df65239e7b3ab72c664639662ce5c1e07f9ea9aeb354e	packets/dia-20261220-2335/report-what-cleanup-left/files/check-baseline.py	packet harness: a packet's own checker
 fbf5e52cbab54875075c1b6e7c707b01a9b6676a5c7a9010b39f2260a3a24f75	packets/dia-20261221-0059/implement-mail-status-answer/files/fixture/arm1/sync.js	synthetic fixture: fixture bytes built for the packet, not a product file
 6f7cbe3162249644902b780d03bd49af51ef4612a3cf0ebbfcc294cdecd8c3fd	packets/dia-20261221-0059/implement-mail-status-answer/files/fixture/arm2/sync.js	synthetic fixture: fixture bytes built for the packet, not a product file
 5b1b8465b5424cc8a1465cc6d52ff7781ddba0d1999f6254640f882577f9d29d	packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/check-patched.py	packet harness: a packet's own checker
