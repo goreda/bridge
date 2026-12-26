@@ -34,6 +34,16 @@ Archive: 4, 95, 104, 148, 159.
 
 A card is one gate row end to end rather than one function, and cards are cut from a main-bytes snapshot rather than from the per-card archive. A card is not a whole file. Its base is main's copy of the file at the moment of the cut, read from `git ls-remote origin refs/heads/main` at that moment, and the card states `base=<blob> lines=<n>`. A base taken from a message is stale before the patch is built, which happened twice in one night, and a pending list is measured against the target's tip rather than carried from memory. The proof that a delta is right is the applied file's sha256 equalling the value the card declared; numstat is not proof. A mismatch at application is refused, never re-based by the applier. A report names the base it used, not the base it was given: the two differ whenever the target moved, and a sentence that repeats the assignment reads as evidence of a measurement nobody made.
 
+The base count is the laboratory's to measure, and every card asks for it. Until 2026-12-24 the desk held compile authority and
+the base number was the desk's; when that authority was pulled, cards began saying "no measured base count travels with this
+card" and asked for a base run as a courtesy. That sentence stopped being true on 2026-12-26: a laboratory ran a SwiftPM target
+at the pin on Linux Swift 6.0.3 and returned a base count of 38 on the unpatched bytes and a candidate count of 43 after the
+patch, both reproducing. The module it patched imports Foundation and nothing else, and the package declares its test target
+with a single source file, which is the whole reason the run needed neither the rig nor a Mac. So a card asks for four things
+and no longer excuses itself from any of them: the base run on unpatched bytes with its count, the candidate run with its count,
+both exit codes, and the first build error when it does not build. A card that still says no measured base count travels with it
+is asking a laboratory for less than the laboratory can give.
+
 Archive: 2, 15, 16, 33, 38, 61, 62, 63, 65, 68, 163.
 
 ## 4. A delta enters only if it typechecks, and a new type compiles the whole lane
