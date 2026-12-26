@@ -23,6 +23,20 @@ Four row states (2026-12-25, main):
   missing-       a row the tree should be able to satisfy and cannot. Only this one is a fault, and this tool never
   unexplained    writes it: it is what the gate reports when a `present` row's file is not there.
 
+Two counts from 2026-12-25 are written here as derivation, not as counts, because a number whose derivation is
+unwritten is what keeps a card open for fourteen hours:
+
+  601            the regenerated row count for `in2-5-r4` under a prefix that did not exist in the packet (a tree the
+                 privacy purge removed) - NOT a row count of its MANIFEST.tsv, which holds 45 rows. The set is not
+                 reproducible from today's tree: that prefix does not exist in it, so 601 cannot be re-derived here
+                 and must never be read as a current count. The prefix is not named here because it is a product
+                 tree component and rule 4 refuses those in a record; it is in the private desk record.
+  four           tree-level removed rows from the same sweep. Named by kind only; they cannot be tied to rows this
+                 tree still carries, so they are a record of a past state, not a set to reconcile against.
+
+A record of a past state is allowed to be unreproducible; it is not allowed to look like a current count. When a
+number in this file cannot be re-derived from the tree, it says so in the same sentence that gives it.
+
 The 134 packets that used to be refused outright are the third state: pins.tsv in 26 packets, check_pins.py in 20,
 Package.swift in 18, three GorAVSubtitles sources in 14 each. Their manifests were authored from the card text, not
 generated from a tree, so there is no true byte count to write and refusing only moved the fact into a count. A row
@@ -89,11 +103,11 @@ def rows_at(rev, relpath):
 
     A dropped row is no longer in the manifest, so a regeneration cannot know it was ever there unless it is told
     which revision to read. --restore-from names one and its rows are unioned into the set this run derives states for
-    (2026-12-25, main).
-    Because those rows are inputs to this run's own derivation and not a second writer, there is one writer per
-    run and no ordering between a restore and a write: "which of the two wins where they touch the same row" has no
-    answer to compute, and a dry pass (`--restore-from <rev>` with no `--write`) reports what a restore would change
-    before anything is written (2026-12-26, main: the question was asked twice in fourteen hours).
+    (2026-12-25, main), so there is one writer per run and no overlap to order: a restored row and a derived row are
+    the same row to this tool, and the run prints one state for it. Because those rows are inputs to this run's own
+    derivation and not a second writer, "which of the two wins where they touch the same row" has no answer to
+    compute, and a dry pass (`--restore-from <rev>` with no `--write`) reports what a restore would change before
+    anything is written (2026-12-26, main: the question was asked twice in fourteen hours).
     """
     out = subprocess.run(["git", "show", "%s:%s" % (rev, relpath)], capture_output=True, text=True, cwd=str(ROOT))
     rows = {}
