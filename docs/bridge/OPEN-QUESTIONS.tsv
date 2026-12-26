@@ -1,4 +1,2 @@
-# Questions this desk has raised and deliberately NOT answered. One row per question; answered rows are closed by
-# writing the answer here with the date it was settled, never by deleting the row.
 raised	question	why_it_matters	status
 2026-12-26	Is a card that is closed on its own row but never entered the product really closed?	Six cards measured untouched in the product on 2026-12-26 while their own status said superseded, retired or withdrawn: equal-sum-two-populations, gorav-import-closure, gorav-two-digests, in2-227, implement-a-backend-refusal-keeps-its-code, implement-a-missing-transfer-is-not-an-out-of-route-value. A row can be closed by a decision that predates the product work, and nothing in the ledger says which kind of closure it was.	open
