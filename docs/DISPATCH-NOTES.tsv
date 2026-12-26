@@ -363,3 +363,22 @@ implement-a-gate-must-not-report-against-a-ref-it-cannot-resolve	cut 2026-12-25 
 implement-a-bare-component-word-is-not-a-product-path	cut 2026-12-25 at `packets/dia-20261225-1500/implement-a-bare-component-word-is-not-a-product-path` - bridge-internal card: no lab, no packet dispatch. Rule 4 refuses a bare component word: the docstring of the record that raised it begins with the English word for the test tree, and that word alone was the finding, beside two findings in the same record that were real paths. The control table lives in tools/tests/test_bridge_no_source.py and this card's text does not copy the shapes, on purpose. packet_commit is left empty: the pin is this packet's landing commit, and the desk does not write a sha it has not seen.
 in2-7-r2	words-only declined: in2 verified the packet and declined admission-control reachability testing, claiming no test result; the time and the message id are in the desk record. Written into the status cell before the vocabulary, moved here 2026-12-26 so the cell could carry the word that says the same thing.
 in2-228-r4	card voided by its own measurement (FeedRefusal already present, witness passes without patch); the clearance record stays as a date, it is not deleted.
+in2-324-r3	landing: ops, assigned 2026-12-26 19:40
+implement-counts-mode-names-its-unmapped-family	landing: ops, assigned 2026-12-26 19:40
+implement-media-title-reads-with-its-own-fallback	landing: ops, assigned 2026-12-26 19:40
+implement-termination-reason-snapshots-its-evidence	landing: ops, assigned 2026-12-26 19:40
+implement-srt-missing-end-is-not-a-bad-timestamp	landing: ops, assigned 2026-12-26 19:40
+implement-present-record-refusal-names-its-reason	landing: ops, assigned 2026-12-26 19:40
+implement-export-line-failure-names-itself	landing: ops, assigned 2026-12-26 19:40
+implement-windowed-restore-clamps-to-the-visible-range	landing: ops, assigned 2026-12-26 19:40
+report-zoomed-rail-origin-against-the-ceiling	landing: ops, assigned 2026-12-26 19:40
+implement-a-feed-refusal-names-which-refusal	landing: ops, assigned 2026-12-26 19:40
+implement-fetch-calls-carry-their-deadline	landing: ops, assigned 2026-12-26 19:40
+implement-admin-probe-read-has-its-own-deadline	landing: ops, assigned 2026-12-26 19:40
+report-an-export-assertion-that-may-not-be-true	landing: ops, assigned 2026-12-26 19:40
+implement-a-check-that-cannot-check-does-not-pass	landing: ops, assigned 2026-12-26 19:40
+implement-a-failed-mail-link-can-be-retried	landing: ops, assigned 2026-12-26 19:40
+implement-lease-acquire-refusal-names-its-reason	adjudication: architect, queued 2026-12-26 21:00
+implement-scale-refusal-names-which-bound	adjudication: architect, queued 2026-12-26 21:00
+in2-219	adjudication: architect, queued 2026-12-26 21:00
+in2-223	adjudication: architect, queued 2026-12-26 21:00
