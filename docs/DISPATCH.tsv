@@ -1057,4 +1057,4 @@ implement-a-bare-component-word-is-not-a-product-path	desk	2026-12-25T15:00:00+0
 implement-the-manifest-test-can-reach-its-own-case	desk	2026-12-25T16:15:00+03:00			unrecorded			desk					no				not-asked	desk		unrecorded	0
 1ns-harness-target-list	1ns				not-landed	not applicable - no list exists; source returns/1ns-harness-target-list/README.md					unmeasured		no					desk	returns/1ns-harness-target-list/README.md	unrecorded	0
 
-implement-middots-admin-titles-sessionstorage	in2	2026-12-26T20:55:00+0300			unrecorded			in2	middots				no		not-asked		not-asked	desk		unrecorded	1
+implement-middots-admin-titles-sessionstorage	in2	2026-12-26T20:55:00+0300	404f323d6		unrecorded			in2	middots				no		not-asked		not-asked	desk		unrecorded	1
