@@ -6,7 +6,12 @@
 # The rig typechecks against stub surfaces; this goes one step further for targets whose whole point is
 # arithmetic and decisions: it builds the module chain as real libraries (the stub modules are built as
 # libraries too, because a stub only typechecks until something has to link), links the target, and runs
-# it. Nothing here is a Mac build: the frameworks are stubs, so anything that touches AppKit or Metal
+# it.
+#
+# The counts are a printed-line convention, not a parse of test results: a pass is a line starting
+# ALL_CHECKS_PASS and a failure is a line starting "FAIL ". A target that prints neither returns
+# convention=absent rather than failed-checks=0, because zero failures on a target that asserted nothing is
+# not a clean run. Nothing here is a Mac build: the frameworks are stubs, so anything that touches AppKit or Metal
 # cannot run, and a target that does is refused rather than faked.
 set -uo pipefail
 TREE="${1:?usage: runwitness TREE TARGET...}"; shift
@@ -68,7 +73,14 @@ for t in "$@"; do
   out=$(LD_LIBRARY_PATH="$L" "$L/bin-$t" 2>&1); st=$?
   pass=$(printf '%s\n' "$out" | grep -c '^ALL_CHECKS_PASS')
   fail=$(printf '%s\n' "$out" | grep -c '^FAIL ')
-  echo "runwitness: $t exit=$st failed-checks=$fail $(printf '%s\n' "$out" | tail -1 | cut -c1-100)"
+  # A target that prints neither line shape has told us nothing, and zero failures would read as a clean run
+  # (2026-12-26, main: a count attached to the wrong object). The two cases are printed differently, so a reader
+  # cannot mistake "no convention lines seen" for "convention lines seen and none failed".
+  if [ "$pass" -eq 0 ] && [ "$fail" -eq 0 ]; then
+    echo "runwitness: $t exit=$st convention=absent - printed neither ALL_CHECKS_PASS nor FAIL, so zero failures here means the convention was not met, not that the run was clean"
+  else
+    echo "runwitness: $t exit=$st passes=$pass failed-checks=$fail $(printf '%s\n' "$out" | tail -1 | cut -c1-100)"
+  fi
   printf '%s\n' "$out" | grep '^FAIL ' | sed 's/^/runwitness:   /'
   [ $st -eq 0 ] || rc=1
 done
