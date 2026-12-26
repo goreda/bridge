@@ -544,6 +544,16 @@ does not go into the table.**
 An unowned column is not a defect and not a lie; it is an unowned column, and it is worse than a missing one,
 because a missing column cannot be mistaken for a record. Every count this desk got wrong today started with a
 column nobody was writing.
+## 43. No check may print NOT_RUN and exit 0
+
+Three times on 2026-12-26 the same shape turned up: a check that could not read its input said so in words and then
+exited clean - a packet harness whose pin path resolved at no commit printed `NOT_RUN path withheld` and exited 0, a
+landing column nobody wrote read as a record, and a chain of six landings ran with no landing assertion at all. The
+common point is not carelessness: in each one the absence of a check looked like a check that passed.
+
+So the exit code carries the verdict, not the sentence: **0 means judged clean, 1 means judged red, 2 means the run
+could not judge, and 3 means NOT_RUN with the missing input named.** A run that prints NOT_RUN and exits 0 has told
+two different stories, and the reader believes the code.
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
