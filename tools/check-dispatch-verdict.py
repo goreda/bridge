@@ -69,13 +69,22 @@ def main():
                 return True
         return False
     no_commit_debt, no_commit_seen = {}, set()
-    debt_path = pathlib.Path('tools/landed-no-commit-debt.txt')
+    debt_path = pathlib.Path('tools/landed-no-landing-ref-debt.txt')
     if debt_path.exists():
         for ln in debt_path.read_text(encoding='utf-8').split('\n'):
             if not ln.strip() or ln.startswith('#'):
                 continue
             c, _, d = ln.partition('\t')
             no_commit_debt.setdefault(c.strip(), set()).add(d.strip())
+    landing_refs = {}
+    clear_path = pathlib.Path('docs/bridge/CLEARANCE.tsv')
+    if clear_path.exists():
+        for ln in clear_path.read_text(encoding='utf-8').split('\n'):
+            if not ln.strip() or ln.startswith('#') or ln.startswith('card\t'):
+                continue
+            c = ln.split('\t')
+            if len(c) >= 2 and c[0].strip() and c[1].strip():
+                landing_refs.setdefault(c[0].strip(), []).append(c[1].strip())
     findings, need, closed, empty = [], set(), 0, 0
     unverified = 0
     for n, ln in enumerate(lines[1:], start=2):
@@ -117,15 +126,20 @@ def main():
         if status == '':
             empty += 1
             status = 'unrecorded'
-        if verified == 'yes' and not (cells[li].strip() if li < len(cells) else ''):
+        # 2026-12-26 (main, after the gate won the argument): landing_verified=yes means the row POINTS AT a landing
+        # record - a clearance row carrying a cleared_ref, or its equivalent. Verification travels by reference, not
+        # by sha: the published table never carries a product commit id (LANDING_SHA_PUBLISHED above), so a rule that
+        # demanded one here would be unenforceable. This replaces the earlier "empty landing_commit is a finding",
+        # which could never be satisfied by a legal row.
+        if verified == 'yes' and not landing_refs.get(card):
             dg = hashlib.sha256(cells[ci].encode()).hexdigest()
             if card in no_commit_debt and dg in no_commit_debt[card]:
                 no_commit_seen.add(card)
-                print('%s:%d LANDED_NO_COMMIT %s [debt] landing_verified=yes with an empty landing_commit'
+                print('%s:%d LANDED_NO_LANDING_REF %s [debt] landing_verified=yes with no landing record referenced'
                       % (a.dispatch, n, card))
             else:
-                findings.append('%s:%d LANDED_NO_COMMIT %s landing_verified=yes with an empty landing_commit'
-                                % (a.dispatch, n, card))
+                findings.append('%s:%d LANDED_NO_LANDING_REF %s landing_verified=yes but no clearance row carries a '
+                                'cleared_ref for this card' % (a.dispatch, n, card))
         if status not in CLOSED:
             need.add(card)
             digest = hashlib.sha256(cells[ci].encode()).hexdigest()
@@ -175,8 +189,8 @@ def main():
                     break
     stale = sorted(set(no_commit_debt) - no_commit_seen)
     for card in stale:
-        print('LANDED_NO_COMMIT_DEBT_STALE %s the row no longer carries landing_verified=yes with an empty commit, '
-              'so the debt entry has to leave the file' % card)
+        print('LANDED_NO_LANDING_REF_DEBT_STALE %s the row now points at a landing record, so the debt entry has to '
+              'leave the file' % card)
     if stale and a.prune_debt:
         # A list that only prints its stale rows grows by reading: the entry is still there on the next run and the
         # next reader counts it. --prune-debt is the step that drops them, and it prints each drop so the removal is
@@ -185,7 +199,7 @@ def main():
                 if ln.startswith('#') or not ln.strip() or ln.partition('\t')[0].strip() not in stale]
         debt_path.write_text("\n".join(kept).rstrip("\n") + "\n", encoding='utf-8')
         for card in stale:
-            print('LANDED_NO_COMMIT_DEBT_DROPPED %s' % card)
+            print('LANDED_NO_LANDING_REF_DEBT_DROPPED %s' % card)
     for card in sorted(set(baseline) - need):
         findings.append('%s BASELINE_STALE %s the row no longer needs the exception' % (a.baseline, card))
     for f in findings:
