@@ -152,7 +152,7 @@ design, and a sparse column is a different thing: it means the fact is recorded 
 
 <!-- BEGIN GENERATED: acceptance values (docs/bridge/ACCEPTANCE-VALUES.tsv) -->
 
-One of 6 values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed`, `unrecorded`, `accepted-pending-landing` and `landed`.
+One of 7 values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed`, `unrecorded`, `accepted-pending-landing`, `landed` and `derived-not-verified`.
 
 | value | written when | what it means |
 | --- | --- | --- |
@@ -162,6 +162,7 @@ One of 6 values, on every row, and no empty cell: `accepted`, `not-accepted`, `d
 | `unrecorded` | no written record names the card's acceptance | the permanent state of a card whose acceptance was never written; it is not a backlog and it does not mean the card was refused |
 | `accepted-pending-landing` | a written source names the card's acceptance and no landing commit is on the row | the card is accepted and still waiting to land; the state main split out of `accepted` on 2026-12-26, because one word was carrying two facts |
 | `landed` | a written source names the card's acceptance and the row names the landing commit | accepted and in the tree; a row may not say this while landing_commit is empty, and tools/check-landed-claims.py refuses it |
+| `derived-not-verified` | the acceptance cell was derived from a record that merely names the card, not from a landing statement | main, 2026-12-26: a commit subject that mentions a card id is a record, not an acceptance. Written where a derivation was found and the source does not say the work landed |
 
 <!-- END GENERATED -->
 

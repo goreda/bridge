@@ -554,6 +554,20 @@ common point is not carelessness: in each one the absence of a check looked like
 So the exit code carries the verdict, not the sentence: **0 means judged clean, 1 means judged red, 2 means the run
 could not judge, and 3 means NOT_RUN with the missing input named.** A run that prints NOT_RUN and exits 0 has told
 two different stories, and the reader believes the code.
+## 44. Acceptance is never derived from a commit subject that names the card
+
+The acceptance column was backfilled on 2026-12-26 from five sources, and for 42 rows the source was a listing of
+commit subjects. Some of those subjects said the opposite of acceptance - one round note reads that three cards were
+"not on the delivery branch", and the three were written down as accepted. The table had produced acceptance out of
+its own evidence against itself.
+
+The rule: **a card is accepted only on an explicit landing or acceptance statement. A subject that mentions the
+card's id is a record, not an acceptance; STATE, inbox, backlog and records subjects are records by their own
+words.** A row whose acceptance was derived that way carries `derived-not-verified`, so the derivation stays visible
+instead of being laundered into a state.
+
+The general shape is the day's lesson: a label derived from a source is not a verified fact, and fixing the count
+does not fix the derivation.
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
