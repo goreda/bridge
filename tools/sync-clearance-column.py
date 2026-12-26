@@ -37,6 +37,12 @@ CLEARANCE = ROOT / "docs" / "bridge" / "CLEARANCE.tsv"
 
 def state_of(note):
     head = note.strip().split(" ")[0].strip(":-,;").upper()
+    low = note.lower()
+    # A human row that says the clearance was granted again at the re-cut IS a clearance - the words are the grant,
+    # and the row now names the exact ref it was granted for (rule 45). Without this, a re-grant written in prose
+    # read as not-asked while its own row said cleared.
+    if "cleared by hand" in low or "granted again" in low:
+        return "cleared"
     if head == "CLEAR":
         return "cleared"
     if head.startswith(("HOLD", "REFUSE", "RED", "REJECT")):
@@ -93,19 +99,12 @@ def state_for(state, card, pin):
     carries when the bytes it read are the bytes at the pin.
     """
     pin = (pin or "").strip().lower()
-    hits = [(ref, s) for (c, ref), (s, _n) in state.items() if c == card and ref and pin
-            and (ref.startswith(pin) or pin.startswith(ref))]
+    # Exact equality, not a prefix: a clearance is given for one ref, and a shortened or lengthened form is a
+    # different claim (rule 45). The dispatch gate has always compared exactly; this one matched by prefix, which is
+    # how two seats came to read one row two ways.
+    hits = [(ref, s) for (c, ref), (s, _n) in state.items() if c == card and ref and pin and ref == pin]
     if hits:
         return hits[0][1]
-    # A clearance does not survive a change of ref on its own (rule 45). The one way it moves is a human row that
-    # says it was granted again at the re-cut - the intake seat's own exception, which is a record and not a rule.
-    for (c, ref), (s, note) in sorted(state.items()):
-        if c != card or not ref:
-            continue
-        low = note.lower()
-        if "re-cut" in low and ("by hand" in low or "regrant" in low or "granted again" in low):
-            # The row itself is the grant; its wording is not a state the classifier has to re-read.
-            return "cleared"
     return "not-asked"
 
 

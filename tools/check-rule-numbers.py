@@ -1,83 +1,70 @@
 #!/usr/bin/env python3
-"""Rule numbers are unique, and a duplicate is refused with the existing rule's title.
+"""A rule number is permanent: it may be retired, it may never be given to another rule.
 
-A rule number that names two rules names nothing. This reads every `## <n>. <title>` heading in docs/bridge/DESK-RULES.md
-and fails on a duplicate, quoting the number, both titles and the line of the first one, so the writer can see what they
-collided with instead of being told a number is taken.
+Why (main, 2026-12-26): the clearance rule was added as rule 29 on 2026-12-23 (DESK-RULES-REVISIONS.md, revision 16).
+By 2026-12-26 rule 29 in DESK-RULES.md was a rule about patches, and the clearance rule had lost its number - so a
+tool docstring citing "rule 29" pointed at the wrong rule, and a seat reading it had no way to tell. That is not a
+wrong citation; it is a number that moved. A number that can be reassigned makes every citation a guess.
+
+So: two rules may not share a number, and a number that has been retired may not come back. The retired numbers live
+in tools/rule-numbers-retired.txt, one per line, with the reason; the file starts empty because nothing has been
+retired yet, and it exists so that the first retirement is a record and not an omission.
+
+Usage: tools/check-rule-numbers.py [--rules PATH] [--retired PATH]
+Exit: 0 = no duplicate number and no retired number in use, 1 = one of those, 2 = the rules file could not be read.
 """
-import argparse
+import pathlib
 import re
-import subprocess
 import sys
-from pathlib import Path
 
-def _commit():
-    """The commit this count was read at, printed beside it.
-
-    Rule 12 says a number travels with what counted it; a rule that says it and a line that prints it are different
-    things, and only one of them catches the message that quotes a count from a tree it did not measure (main,
-    2026-12-23 11:54).
-    """
-    try:
-        out = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True)
-        return out.stdout.strip() or "unknown"
-    except Exception:
-        return "unknown"
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+HEADING = re.compile(r'^##\s+(\d+)\.\s+(.*)$')
 
 
-HEADING = re.compile(r'^## (\d+)\. (.+?)\s*$')
-
-
-def rules(path):
-    out = []
-    for n, line in enumerate(Path(path).read_text(encoding='utf-8').splitlines(), 1):
-        m = HEADING.match(line)
-        if m:
-            out.append((int(m.group(1)), m.group(2), n))
-    return out
-
-
-def duplicates(rs):
-    seen, dups = {}, []
-    for num, title, line in rs:
-        if num in seen:
-            dups.append((num, seen[num][0], seen[num][1], title, line))
+def main(argv):
+    rules = ROOT / 'docs/bridge/DESK-RULES.md'
+    retired = ROOT / 'tools/rule-numbers-retired.txt'
+    if '--rules' in argv:
+        rules = pathlib.Path(argv[argv.index('--rules') + 1])
+    if '--retired' in argv:
+        retired = pathlib.Path(argv[argv.index('--retired') + 1])
+    if not rules.is_file():
+        print('RULE_NUMBERS_UNREADABLE %s' % rules)
+        return 2
+    seen, dupes = {}, []
+    for ln in rules.read_text(encoding='utf-8').split('\n'):
+        m = HEADING.match(ln.strip())
+        if not m:
+            continue
+        n = int(m.group(1))
+        if n in seen:
+            dupes.append((n, seen[n], m.group(2)[:60]))
         else:
-            seen[num] = (title, line)
-    return dups
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--file', default='docs/bridge/DESK-RULES.md')
-    ap.add_argument('--known', default='', help='file of duplicate numbers already recorded, one per line')
-    ap.add_argument('--quiet', action='store_true')
-    a = ap.parse_args()
-    rs = rules(a.file)
-    dups = duplicates(rs)
-    known = set()
-    if a.known:
-        for line in Path(a.known).read_text(encoding='utf-8').splitlines():
-            line = line.split('#', 1)[0].strip()
-            if line.isdigit():
-                known.add(int(line))
-    new = [d for d in dups if d[0] not in known]
-    if not a.quiet:
-        print('RULE_NUMBERS commit=%s rules=%d highest=%d duplicates=%d known=%d new=%d'
-              % (_commit(), len(rs), max((r[0] for r in rs), default=0), len(dups), len(dups) - len(new), len(new)))
-        # What this number counts, said in the output rather than in a commit message. On 2026-12-23 the numbered
-        # rules moved to docs/bridge/RULES-ARCHIVE.md and then to a private repository, and a doctrine file replaced
-        # them; a count whose denominator a reader cannot open is a number nobody outside can check, so the scope
-        # travels with it (main, 2026-12-23 11:46).
-        print('RULE_NUMBERS scope: public doctrine only (%s); the private archive is not counted'
-              % a.file)
-    for num, title, line, title2, line2 in dups:
-        tag = 'KNOWN' if num in known else 'DUPLICATE'
-        print('RULE_NUMBERS %s %d: %r (line %d) and %r (line %d)' % (tag, num, title, line, title2, line2))
-    if new:
+            seen[n] = m.group(2)[:60]
+    dead = []
+    if retired.is_file():
+        for ln in retired.read_text(encoding='utf-8').split('\n'):
+            ln = ln.strip()
+            if not ln or ln.startswith('#'):
+                continue
+            try:
+                n = int(ln.split('\t')[0])
+            except ValueError:
+                continue
+            if n in seen:
+                dead.append((n, seen[n]))
+    for n, first, again in dupes:
+        print('RULE_NUMBER_DUPLICATE %d: "%s" and "%s" share a number' % (n, first, again))
+    for n, title in dead:
+        print('RULE_NUMBER_REUSED %d: retired, and the file carries "%s"' % (n, title))
+    print('RULE_NUMBERS rules=%d highest=%d duplicates=%d retired_in_use=%d'
+          % (len(seen), max(seen) if seen else 0, len(dupes), len(dead)))
+    if dupes or dead:
+        print('RULE_NUMBERS_RED duplicates=%d retired_in_use=%d' % (len(dupes), len(dead)))
         return 1
+    print('RULE_NUMBERS_OK duplicates=0 retired_in_use=0')
     return 0
 
 
 if __name__ == '__main__':
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

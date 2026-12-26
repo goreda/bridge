@@ -1,0 +1,7 @@
+# Rule numbers that are retired: one per line as <number><TAB><reason>. A retired number may never be given to a
+# new rule (main, 2026-12-26). Empty on purpose: nothing has been retired since the rule was written, and an empty
+# record is the honest state - the alternative is a number that comes back and a citation nobody can trust.
+#
+# Why the rule exists: the clearance rule was added as 29 on 2026-12-23 (DESK-RULES-REVISIONS.md revision 16). By
+# 2026-12-26 rule 29 was a rule about patches and the clearance rule had no number at all; the clearance rule is now
+# 45. A tool docstring citing 29 pointed at a different rule for three days, and nobody could see it from the text.

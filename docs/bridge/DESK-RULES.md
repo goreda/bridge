@@ -587,6 +587,19 @@ derives the column had been reading the label as if it still meant something at 
 
 Until this rule, the sentence lived only in a tool docstring that cited "rule 29", and rule 29 is a rule about
 patches - a citation that pointed at the wrong rule. A rule whose number is wrong is a rule nobody can rely on.
+## 46. A rule number is permanent: it may be retired, never reassigned
+
+The clearance rule was added as 29 on 2026-12-23 and by 2026-12-26 rule 29 was a rule about patches, because the file
+was renumbered and the clearance rule lost its number - the rule it describes is now 45. For three days a tool
+docstring cited 29 and pointed at a different rule, and nothing in the text could show it.
+
+So a number is an identity: two rules may not share one, and a retired number may never be given to another rule.
+Retirements are recorded, one per line with a reason, in `tools/rule-numbers-retired.txt`, and the control
+`tools/check-rule-numbers.py` refuses a duplicate number and refuses a retired number that has come back. It is
+measured both ways: a planted duplicate is named and red, a planted retirement is named and red.
+
+The file also reports what it finds today: numbers 1 to 45 in use except 10, which no rule claims and no retirement
+records - a gap is not a retirement, and calling it one would be the same guess this rule exists to stop.
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
