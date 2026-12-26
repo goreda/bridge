@@ -325,7 +325,7 @@ f16cb65a42d641fab6db08c7da8a2c66fddc14b089115d0e8febebd9b5f7f0fa	packets/dia-202
 fbf5e52cbab54875075c1b6e7c707b01a9b6676a5c7a9010b39f2260a3a24f75	packets/dia-20261220-1920/keep-the-mail-status/files/fixture/arm1/sync.js	synthetic fixture: fixture bytes built for the packet, not a product file
 6f7cbe3162249644902b780d03bd49af51ef4612a3cf0ebbfcc294cdecd8c3fd	packets/dia-20261220-1920/keep-the-mail-status/files/fixture/arm2/sync.js	synthetic fixture: fixture bytes built for the packet, not a product file
 608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	packets/dia-20261220-2204/expose-observation-presence/files/check-baseline.py	packet harness: a packet's own checker
-608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	packets/dia-20261220-2204/keep-preview-on-mailing-storage-error/files/check-baseline.py	packet harness: a packet's own checker
+7980806fb71a8c24cffde76907a2a99383f05060ca44daa005ed9d33b3485ef2	packets/dia-20261220-2204/keep-preview-on-mailing-storage-error/files/check-baseline.py	packet harness: a packet's own checker
 608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	packets/dia-20261220-2204/report-shader-rewrite-unavailable/files/check-baseline.py	packet harness: a packet's own checker
 608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	packets/dia-20261220-2204/show-rejected-font-drop-count/files/check-baseline.py	packet harness: a packet's own checker
 608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	packets/dia-20261220-2243/bound-transcribe-counters-read/files/check-baseline.py	packet harness: a packet's own checker
