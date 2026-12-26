@@ -1,5 +1,14 @@
 #!/usr/bin/env python3
-"""A row that says `landed` must name the commit it landed as.
+"""A row that says `landed` must carry a verification record, not a published commit.
+
+2026-12-27 (main's decision): the landing commit is not published. DISPATCH-COLUMNS says `landing_commit`
+is empty in every row and `check-dispatch-verdict.py` refuses a value there (LANDING_SHA_PUBLISHED), so
+requiring the commit here made the two gates impossible to satisfy on one row. This check now asks for the
+verification record instead: `landing_verified` must be `yes` (the landing is visible in this repository)
+or `recorded` (the landing record is elsewhere and the ref is named in the debt file). A bare `landed`
+with neither is still refused - the check is not loosened, the KIND of evidence it asks for changed.
+
+Original note follows. A row that says `landed` must name the commit it landed as.
 
 Main, 2026-12-26 21:06: on that day 27 rows carried status=landed and an empty landing_commit, and one of them
 also said its landing was verified. "Accepted but not landed" is a missing record; "landed" with nothing behind
@@ -53,17 +62,17 @@ def main(argv):
     bad, pending, stale, landed, unmarked = [], 0, [], 0, []
     for n, r in rows():
         acc = r.get('acceptance', '')
-        commit = r.get('landing_commit', '')
-        if r.get('status') == 'landed' and not commit:
+        verified = r.get('landing_verified', '')
+        if r.get('status') == 'landed' and verified not in ('yes', 'recorded'):
             bad.append((n, r))
         # `landed` counts the rows that name a landing commit, whatever their acceptance cell says. Counting only
         # the rows whose acceptance cell already agrees is how a counter reports a subset and calls it a total
         # (main, 2026-12-26 21:10): on that day every row had an empty landing_commit and the total was 0.
-        if commit:
+        if verified in ('yes', 'recorded'):
             landed += 1
             if acc != 'landed':
                 unmarked.append((n, r.get('card', ''), acc or '(empty)'))
-        if acc in ('accepted', 'accepted-pending-landing') and not commit:
+        if acc in ('accepted', 'accepted-pending-landing') and verified not in ('yes', 'recorded'):
             pending += 1
             when = r.get('dispatched_at', '')
             try:
@@ -75,7 +84,7 @@ def main(argv):
             if age >= days and not named:
                 stale.append((age, n, r.get('card', '')))
     for n, r in bad:
-        print('LANDED_CLAIM line=%d %s: status says landed, landing_commit is empty'
+        print('LANDED_CLAIM line=%d %s: status says landed and carries no verification record (landing_verified=yes|recorded)'
               % (n, r.get('card', '')))
     # A category that quietly joins a total is a category that does not exist (main, 2026-12-26): an unjudgeable row
     # is not accepted, not landed and not pending, and it enters none of the counts below.
