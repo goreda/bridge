@@ -31,6 +31,7 @@ import hashlib
 import os
 import subprocess
 import sys
+import clearance_state as cs  # noqa: E402  (tools/ is the script directory)
 
 try:
     import git_depth
@@ -58,28 +59,27 @@ def stale_ref_rows():
     """
     import csv as _csv
     rows = list(_csv.DictReader(open(CLEARANCE, encoding="utf-8"), delimiter="\t"))
-    at_pin, regrant = set(), set()
+    at_pin = set()
     for r in rows:
         card = (r.get("card") or "").strip()
         ref = (r.get("cleared_ref") or "").strip().lower()
-        note = (r.get("note") or "").lower()
         if not card:
             continue
-        if re.fullmatch(r"[0-9a-f]{7,40}", ref):
+        # One shape for a ref, shared with every other tool that reads this field: a 7-to-40-hex prefix is a
+        # different claim from the full ref, and this branch held its own idea of the shape (1ns, 2026-12-26).
+        if cs.shape_ok(ref):
             at_pin.add((card, ref))
-        if "re-cut" in note and ("by hand" in note or "regrant" in note or "granted again" in note):
-            regrant.add(card)
     out = []
     for n, r in enumerate(_csv.DictReader(open(DISPATCH, encoding="utf-8"), delimiter="\t"), 2):
         if (r.get("clearance") or "").strip() != "cleared":
             continue
         card = (r.get("card") or "").strip()
         pin = (r.get("packet_commit") or "").strip().lower()
-        if card in regrant:
-            continue
         # Exact, like the dispatched branch below it (rule 45). This control matched by prefix for one hour, which
         # made the same file hold two rules for the same field - the shape 1ns caught by reading the file rather than
-        # the list of files.
+        # the list of files. The card-level re-grant skip that used to sit above this line made a row unjudged as soon
+        # as its card carried any re-grant note, whatever ref that note named (main, 2026-12-26 22:28): a re-grant is
+        # a clearance only when the record carries the effective dispatch row's own ref by name.
         if any(c == card and ref == pin for c, ref in at_pin if pin):
             continue
         out.append((n, card, pin))
