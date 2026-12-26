@@ -128,6 +128,14 @@ Archive: 10, 19, 26, 43, 67, 79, 80, 100, 107, 130, 149, 150.
 
 A file is named by `(ref, sha256, git blob, lines)`, each labelled. Two people measured the same two files at the same ref and reported different hashes with identical line counts; nothing had diverged, they were different hash functions of the same bytes. A blob sha is read from the repo, never hashed from a download. A digest is measured before it is written and a pin is copied whole: a landed card carried a 41-character pin, a 40-character sha with a stray character typed by hand, and nothing failed because nothing checked it. A pin is computed on the file the reader will read and says which file that is; the 0833 packet pinned slices, and a digest of a slice proves the slice. A witness pin names the bytes it is evidence for. A sha in a queue row, a report or a message carries one of three states, and the record says which.
 
+A card's public half names a product file by path and line and never by a blob identity. An address in a public instruction is a
+map of the private tree, and the instruction does not need it: a path inside the packet and a line are what lets a laboratory
+find the file and read the line, and an identity adds nothing to that. Verification against an identity belongs in the private
+assignment the laboratory holds, so a card that wants to say "check that this is the bytes I mean" says it by path and line and
+lets the assignment carry the identity. The rule runs forward: cards already out are not re-cut for it, because a card's text is
+the record of what a laboratory was asked to do, and rewriting many of them is not the same act as cleaning an exemption
+rationale in a table.
+
 Archive: 11, 36, 58, 69, 73, 78, 92, 113, 166, 168.
 
 ## 14. A snapshot is not the record, and a copy is not the file
