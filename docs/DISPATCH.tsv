@@ -1055,3 +1055,4 @@ implement-the-landing-helper-cannot-land-a-pure-move	desk	2026-12-25T14:46:00+03
 implement-a-gate-must-not-report-against-a-ref-it-cannot-resolve	desk	2026-12-25T14:37:00+03:00			unrecorded	the desk		desk	bridge								not-asked			unrecorded
 implement-a-bare-component-word-is-not-a-product-path	desk	2026-12-25T15:00:00+03:00			unrecorded	the desk		desk	bridge								not-asked			unrecorded
 implement-the-manifest-test-can-reach-its-own-case	desk	2026-12-25T16:15:00+03:00			unrecorded			desk					no				not-asked	desk		unrecorded
+1ns-harness-target-list	1ns				not-landed	not applicable - no list exists; source returns/1ns-harness-target-list/README.md					unmeasured		no					desk	returns/1ns-harness-target-list/README.md	unrecorded
