@@ -748,3 +748,9 @@ no ledger row covers, and `pulled` is the set of return directories with no pull
 `tools/queue-state.py` now prints `pending`, and splits it into `full_packet` (the packet carries files/ or run.sh) and
 `not_built` (a task and no build), because those two are different work. Measured at `94e58b20c`: pending=6,
 full_packet=3, not_built=3, landing_assertion=1.
+
+round 365 | 2026-12-26 18:58 +03 | desk seat (croupier) | **four landings by other seats moved the tree; the queue did not move, and its three full packets now carry landing assertions.**
+
+Base `2efc537d9`. placed 0 (product files in HEAD that no ledger row covers), pulled 0 (return directories with no pulled mark), deliveries 22 unrowed 0, returns 496 unmarked 0, wrong sha bridge 0 gorav 0 instinct 0. Queue: pending=6, full_packet=3, not_built=3, landing_assertion=3. unbound_pin_missing 0 unbound_pin_wrong 0. acceptance rows 1057 accepted 261 not-accepted 0 disputed 6 unrecorded 790. pin_packets_2h 0 (newest `packets/dia-20261225-1615`, age 1603 min), cards_dispatched_2h 0, returns_received_2h 0. Cut: zero cards; the queue holds 6 rows and every one already has a packet directory.
+
+The four landings between 364 and this round are not the desk's: `05a717db4` (manifest test fixtures), `e5ef690d8` and `cf5150bef` (packets 0755 and 0801 each get a landing assertion, both red at the cut), `2efc537d9` (cut-is-queued: a card carries its own marker). Two numbers moved and each has its cause: packets 6005 to 6007 is two new LANDING.txt files, because `packets` counts files under `packets/`, not directories; landing_assertion 1 to 3 is those same two assertions.
