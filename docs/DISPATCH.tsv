@@ -1002,7 +1002,7 @@ implement-a-gate-with-no-capture-is-not-clean	in2		e6e40e6722500a5bd373caadc72dc
 review-the-receipt-line-resolves	1ns	2026-12-23T00:30:00+03:00	a48edbd2d75d238a68752bb68cdbf430e433ecd8		unrecorded								no				not-asked	-		unrecorded	0
 review-what-a-status-line-must-carry	1ns	2026-12-23T01:00:00+03:00	c7a31cf2c6de2df97e802cbf055bbc7467c0e241		unrecorded								no				not-asked	-		unrecorded	0
 implement-expire-trims-the-cadence-samples	1ns	2026-12-23T03:19:04+03:00	f396ae681714e3f38a09f2b3f08df21f8a9fdeaf		landed			gorav-mimari	gorav		unmeasured						not-asked	-		unrecorded	0
-implement-fetch-calls-carry-their-deadline	in2	2026-12-23T03:35:54+03:00	d715b3046b2bf191d051baf982bd14a3b7a5040e	2eb75789a1328a92aa032e42c6e63ee940429db7	returned	RETURNS-IN2TINCT.md, card implement-fetch-calls-carry-their-deadline		the middots seat	middots		unmeasured						not-asked	-		accepted	0
+implement-fetch-calls-carry-their-deadline	in2	2026-12-23T03:35:54+03:00	d715b3046b2bf191d051baf982bd14a3b7a5040e	258949e96	superseded	RETURNS-IN2TINCT.md, card implement-fetch-calls-carry-their-deadline; superseded by 2026-12-26		the middots seat	middots		unmeasured						not-asked	-		accepted	0
 implement-expire-is-idempotent	1ns	2026-12-23T04:29:41+03:00	c1468d4fced94802c7647da72e5e1b1c0e178ed8		unrecorded												cleared	-		accepted	0
 implement-join-path-carries-its-status	in2	2026-12-23T04:32:11+03:00	7e75bdd8711c782e82dc63d444ccaa70e1d1814e		unrecorded			middots seat	middots								cleared	-		accepted	0
 implement-admin-probe-read-has-its-own-deadline	in2	2026-12-23T05:13:23+03:00	45ed1bfceaf16c8b75d5e02bd8ebda97731ed2a5		returned	docs/bridge/RETURN-CORRECTIONS-20261224.tsv, card implement-admin-probe-read-has-its-own-deadline		middots seat	middots		unmeasured						not-asked	-		accepted	0
@@ -1025,7 +1025,7 @@ implement-overlay-trace-names-fractional-and-two-edge-overflow	in2		c3bad5c67cb5
 implement-seek-leg-does-not-mute-on-a-teardown-nil	in2		e0d259b71dee4c07faef42322b8ee32f879e51ca		withdrawn			in2	gorav				yes		intake seat	2026-12-23T21:59:00+03:00	cleared	-	not recorded: the packet carries SPEC.md (2659 B) and TASK.md (857 B) with no README and no MANIFEST role that distinguishes them; searched the packet, deliveries/, INBOX-IN2TINCT.md and INBOX-1NS.md and none names the text the lab was given	accepted	0
 report-whether-the-wireframe-expected-value-or-the-measurement-is-wrong	1ns	2026-12-23T17:19:40+03:00	6e12ffe00f9abb91d0eff82e05550462e101f704	709fd751b7458343043b67303cb2a24ac214ac0e	superseded			1ns	instinct				yes				not-asked	-		accepted	0
 implement-an-outage-is-not-a-missing-flow	in2	2026-12-23T17:19:38+03:00	a4060c7c08c70ee4103d35fb9d99354b0538dc47	855bde1880664d0127a085df0d12deb9ac247b41	superseded			in2	middots				yes				cleared	-		accepted	0
-implement-fetch-calls-carry-their-deadline	in2		d715b3046b2bf191d051baf982bd14a3b7a5040e	2eb75789a1328a92aa032e42c6e63ee940429db7	superseded	RETURNS-IN2TINCT.md, card implement-fetch-calls-carry-their-deadline		in2	middots				yes				not-asked	-		accepted	0
+implement-fetch-calls-carry-their-deadline	in2		d715b3046b2bf191d051baf982bd14a3b7a5040e	258949e96	superseded	RETURNS-IN2TINCT.md, card implement-fetch-calls-carry-their-deadline; superseded by 2026-12-26		in2	middots				yes				not-asked	-		accepted	0
 implement-a-device-failure-is-not-a-missing-flow	in2	2026-12-23T17:46:49+03:00	fccd4ea4bead2eb9db72b70f214b1534318d7a9b		retired	peer record 17:48:48 (relayed by the i2i agent 17:48; the material is held privately by the desk)	implement	in2	middots				yes				cleared	-		accepted	0
 report-an-info-line-that-misses-its-key-is-not-an-absent-key	1ns		67111fa1460f99c15c32f1e99b57afe90f02cfff		unrecorded	record		1ns	gorav								cleared	-		accepted	0
 implement-a-backend-refusal-keeps-its-code	in2		525550aa9f0d15d44eff210c41ae16c5951c2d8b	1637f86af038496ddb9ee13829052d3f908da542	unrecorded			in2	gorav								cleared	-		accepted	0
@@ -1056,6 +1056,5 @@ implement-a-gate-must-not-report-against-a-ref-it-cannot-resolve	desk	2026-12-25
 implement-a-bare-component-word-is-not-a-product-path	desk	2026-12-25T15:00:00+03:00			unrecorded	the desk		desk	bridge								not-asked			unrecorded	0
 implement-the-manifest-test-can-reach-its-own-case	desk	2026-12-25T16:15:00+03:00			unrecorded			desk					no				not-asked	desk		unrecorded	0
 1ns-harness-target-list	1ns				not-landed	not applicable - no list exists; source returns/1ns-harness-target-list/README.md					unmeasured		no					desk	returns/1ns-harness-target-list/README.md	unrecorded	0
-
-implement-middots-admin-titles-sessionstorage	in2	2026-12-26T20:55:00+0300	404f323d6		unrecorded			in2	middots				no		not-asked		not-asked	desk		unrecorded	1
-implement-middots-fetch-calls-carry-their-deadline	in2	2026-12-26T21:00:00+0300	258949e96		unrecorded			in2	middots				no		not-asked		not-asked	desk		unrecorded	1
+implement-middots-admin-titles-sessionstorage	in2	2026-12-26T20:55:00+0300	bf8fc942f		unrecorded			in2	middots				no		not-asked		not-asked	desk		unrecorded	1
+implement-middots-fetch-calls-carry-their-deadline	in2	2026-12-26T21:00:00+0300	258949e96		unrecorded	re-cut: the same card as the 2026-12-23 dispatch, which was returned and accepted and never landed; this is a second cut, not a second card		in2	middots				no		not-asked		not-asked	desk		unrecorded	1
