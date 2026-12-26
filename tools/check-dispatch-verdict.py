@@ -74,8 +74,10 @@ def main():
         for ln in debt_path.read_text(encoding='utf-8').split('\n'):
             if not ln.strip() or ln.startswith('#'):
                 continue
-            c, _, d = ln.partition('\t')
-            no_commit_debt.setdefault(c.strip(), set()).add(d.strip())
+            f = ln.split('\t')
+            if len(f) < 2:
+                continue
+            no_commit_debt.setdefault(f[0].strip(), set()).add(f[1].strip())
     landing_refs = {}
     clear_path = pathlib.Path('docs/bridge/CLEARANCE.tsv')
     if clear_path.exists():
@@ -126,20 +128,36 @@ def main():
         if status == '':
             empty += 1
             status = 'unrecorded'
-        # 2026-12-26 (main, after the gate won the argument): landing_verified=yes means the row POINTS AT a landing
-        # record - a clearance row carrying a cleared_ref, or its equivalent. Verification travels by reference, not
-        # by sha: the published table never carries a product commit id (LANDING_SHA_PUBLISHED above), so a rule that
-        # demanded one here would be unenforceable. This replaces the earlier "empty landing_commit is a finding",
-        # which could never be satisfied by a legal row.
-        if verified == 'yes' and not landing_refs.get(card):
+        # 2026-12-26 (main, second pass): the check asks the CLAIM, not the status vocabulary. Keying it on which
+        # status words are closed opens a new hole with every word added to the vocabulary - in2-222 was 'landed',
+        # closed, and its verified-but-trace-less landing walked through green.
+        # Three values, and the value says where the landing can be seen:
+        #   yes        the landing is visible in THIS repository, so its ref must resolve here;
+        #   recorded   the landing record is elsewhere (a clearance row's cleared_ref) and does not resolve here - a
+        #              legitimate value, carried as debt with the ref NAMED so a reader sees "cannot be checked here"
+        #              instead of reading "verified";
+        #   unmeasured no record at all.
+        if verified == 'yes':
+            refs = [r for r in landing_refs.get(card, []) if resolves(r)]
+            if not refs:
+                findings.append('%s:%d LANDING_VERIFIED_UNRESOLVABLE %s landing_verified=yes but no clearance ref for '
+                                'this card resolves in this repository' % (a.dispatch, n, card))
+        elif verified == 'recorded':
+            refs = landing_refs.get(card, [])
             dg = hashlib.sha256(cells[ci].encode()).hexdigest()
+            named = refs[-1] if refs else '-'
             if card in no_commit_debt and dg in no_commit_debt[card]:
                 no_commit_seen.add(card)
-                print('%s:%d LANDED_NO_LANDING_REF %s [debt] landing_verified=yes with no landing record referenced'
-                      % (a.dispatch, n, card))
+                print('%s:%d LANDING_RECORDED_ELSEWHERE %s [debt] landing_verified=recorded, ref %s does not resolve '
+                      'in this repository' % (a.dispatch, n, card, named))
             else:
-                findings.append('%s:%d LANDED_NO_LANDING_REF %s landing_verified=yes but no clearance row carries a '
-                                'cleared_ref for this card' % (a.dispatch, n, card))
+                findings.append('%s:%d LANDING_RECORDED_UNLISTED %s landing_verified=recorded with ref %s and no debt '
+                                'row naming it' % (a.dispatch, n, card, named))
+        elif verified == 'unmeasured':
+            # No record at all. This is the counted state, not a finding: the summary prints the count so a reader
+            # sees how many rows carry it, and flooding the findings with one line per row would make the gate red
+            # about the majority of the table instead of about the claim that lies (2026-12-26).
+            unverified += 1
         if status not in CLOSED:
             need.add(card)
             digest = hashlib.sha256(cells[ci].encode()).hexdigest()
@@ -157,7 +175,7 @@ def main():
             unverified += 1
             print('%s:%d LANDED_UNVERIFIED %s verdict landed, landing_verified=unmeasured'
                   % (a.dispatch, n, card))
-        elif status == 'landed' and verified != 'yes':
+        elif status == 'landed' and verified not in ('yes', 'recorded'):
             findings.append('%s:%d LANDED_NOT_VERIFIED %s verdict landed but landing_verified=%r'
                             % (a.dispatch, n, card, verified))
         # 2026-12-26 (main): landing_verified=yes and an empty landing_commit may not share a row. A verified cell

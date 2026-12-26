@@ -1,7 +1,3 @@
-# Rows written before the 2026-12-26 rule that landing_verified=yes and an empty landing_commit may not
-# share a row. Shrink-only: a row leaves when its landing_commit is written or its verification is withdrawn.
-# card<TAB>sha256 of the status text it carried.
-implement-hls-state-recovery	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc
-implement-close-termination-reason	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc
-implement-counts-rows-wait-for-a-complete-count	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc
-implement-colour-refusal-names-its-cause	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc
+# Rows whose landing cannot be checked in this repository: card<TAB>sha256 of the status text<TAB>ref.
+# 'recorded' rows name the ref that lives elsewhere; 'unmeasured' rows have no record at all. Shrink-only.
+in2-222	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	4e8b7be86d
