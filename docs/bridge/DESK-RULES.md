@@ -364,52 +364,73 @@ hand (2026-12-26).
 
 Archive: none. The reason is the measurement in this rule, not an incident.
 
-## 38. A card's source reaches a lab as a per-card private packet, cut once and pinned
+## 38. A card's source reaches a lab as one filtered project packet per pin, and cards travel separately
 
 Block 2536 took product source off the public bridge, and with it the carriage every earlier card relied on: a card cut
 before it can be written perfectly and still be unsendable, because nothing in it carries the bytes a lab needs to resolve
-its own paths. The shape that works is a packet assembled per card and sent privately: a filtered subtree archive pinned to
-a commit, a manifest of that archive, the card text, the witness, and a private assignment. A whole-repo archive was refused
-and a single file was refused, which is what makes this a rule rather than one option among several. The lab needs enough
-tree for the card's paths to resolve, and no more tree than the card's boundary.
+its own paths. The shape that works is one filtered project tree, cut once per pin and sent privately to each recipient: an
+archive pinned to a commit, a manifest of every path with its bytes and sha256, and a commit inventory so the receiver binds
+the tar to the commit rather than to the archive's own manifest. Cards, witnesses and private assignments travel beside that
+tree, one message per card. They are not cut into it. A whole-repo archive was refused and a single file was refused, and so
+was every per-card slice sent tonight, which is what makes this a rule rather than one option among several.
+
+The reason is not economy, and it is the paragraph that stops the next seat from re-cutting. A card that asks for a census,
+a count or a call-site inventory cannot be verified from a packet whose contents were chosen by the same grep the card asks
+the lab to check: the lab would be certifying a boundary it never saw. Four cards went out tonight as per-card slices and the
+receiving seat refused all four, on a card whose whole question was every reader of a value at the pin. A slice is a packet
+in which the desk has already done the searching the card asks the lab to do.
+
+So the packet's boundary is the project's source at the pin, not the card's root: every source file and every test, plus the
+package the card patches. What stays per card is the three things that carry instructions and must not be shared between
+cards: the card text, the witness, and the private assignment.
 
 The five attachments, and what each one is for:
 
-1. The subtree archive: the project tree filtered to the card's root, at a commit, with repo-relative paths kept, so the
-   card's paths resolve inside the packet exactly as they resolve in the product. It carries the file the card patches,
-   not the neighbouring module that happens to be open: a packet holding a plausible file the card does not name is the
-   most expensive kind, because it unpacks, compiles and returns a result about the wrong component.
-2. The manifest: one row per archived file with path, bytes, sha256 and the git blob it came from. It is how a lab shows the
-   packet it unpacked is the packet that was cut, without a second channel to ask.
-3. The card text: the delta, the acceptance condition, and the base the card was measured against.
-4. The witness: the runner or check the lab will use to show the condition went green, when the card names one.
+1. The project tree: the project's source at a commit, filtered by class rather than by card, with repo-relative paths kept,
+   so a path the card or the lab's own search names resolves inside it exactly as it resolves in the product. It carries
+   every source file and every test, which is what makes a census, a count or a call-site inventory checkable at all.
+2. The manifest: one row per archived path with bytes, sha256 and the git blob it came from, so a lab shows the tree it
+   unpacked is the tree that was cut, without a second channel to ask.
+3. The commit inventory: the tree listing of the same commit, so the tar is bound to the commit and not only to the manifest
+   that travelled beside it.
+4. The card text: the delta, the acceptance condition, and the base the card was measured against.
 5. The private assignment: what to apply, on what base, and what not to touch. It is the only attachment that carries
    instructions, and it carries them because the public card cannot name a private pin. It also carries the coordinates,
    and where the same line sits at one number in the packet's tree and another in the product's own main, it names both
    and says which tree each belongs to. A packet without that sentence gets the coordinate wrong in the direction that
    looks right: the lab edits a line that reads identically and is not the line the card measured.
 
-Three roles, and none of them does another's. Ops cuts the archive from the private tree, pins it to a commit and reports the
-counts. The desk writes the card and the private assignment, and checks the packet against the paths the card names. The i2i
-seat sends, inside five attachments and twenty megabytes. The desk does not cut the archive, and the seat does not assemble
-the packet.
+A witness the tree does not already hold travels with its card and the assignment names the file; a witness the tree holds is
+named by path and not carried twice. Two archives holding byte-identical files ask the receiver to reconcile two copies of
+the same bytes, and that is worse than naming the path.
+
+Three roles, and none of them does another's. Ops cuts the tree from the private source, pins it to a commit and reports the
+counts. The desk writes the card and the private assignment, and checks every path the card names against the pin. The i2i
+seat sends. The tree, the manifest and the commit inventory travel once per pin to each recipient; each card then travels as
+one message carrying its card text and its private assignment, plus its witness when the tree does not hold it, inside the
+five-attachment and twenty-megabyte limit. The desk does not cut the tree, and the seat does not assemble the packet.
 
 Exclusions are named as classes rather than as a list of files, and each class carries its one-line reason in the manifest
-header: other products' trees, generated and vendored material, build output and binaries, secrets and personal data, and
-anything outside the card's root. A manifest that only lists what was left out leaves the lab unable to tell a boundary
-from an omission.
+header: other products' trees, build output and binaries, vendored archives, secrets and personal data, and licensed material
+whose licence does not travel. A manifest that only lists what was left out leaves the lab unable to tell a boundary from an
+omission.
 
-Two properties are cheap at the cut and expensive afterwards. The archive is pinned to a commit and never regenerated: a
-re-cut is a new archive with a new sha, never the old archive rebuilt against a new base, because the manifest's identity is
-the sha of the bytes that were actually sent. And the counts are reported before packaging, because a packet whose size
-nobody predicted fails at the attachment limit after the cut, the pin and the manifest are already done.
+An exclusion pass that removes nothing says so and shows the census that proves it. An empty filter that reads like a filter
+that worked is worse than no filter: the wider tree cut this morning carried 138 binary members, 19 files with machine-path
+indicators and six with URL userinfo under a note that said filtering had removed nothing, and the receiving seat found all
+of it before the packet went anywhere.
+
+Two properties are cheap at the cut and expensive afterwards. The tree is pinned to a commit and never regenerated: a re-cut
+is a new archive with a new sha, never the old archive rebuilt against a new base, because the manifest's identity is the sha
+of the bytes that were actually sent. And the counts are reported before packaging, because a packet whose size nobody
+predicted fails at the attachment limit after the cut, the pin and the manifest are already done.
 
 The ask that comes before the packet is held to the same standard, because the ask is the packet's contents a few minutes
 early. A path the desk names to the assembler is checked against the pin before it is named: one ask carried two runner paths
 that do not exist at that pin, read off a different tree, and the assembler spent a cut discovering it. A wrong path in an ask
-is a wrong packet, and it is the same defect as a stale line number, one layer out. So the file a payload line names is checked
-against the card's own gap line and against the pin, and a list that names a plausible file in the right area is worse than a
-list that names nothing, because nothing gets asked about it.
+is a wrong packet, and it is the same defect as a stale line number, one layer out. So the file a payload line names is
+checked against the card's own gap line and against the pin, and a list that names a plausible file in the right area is
+worse than a list that names nothing, because nothing gets asked about it.
 
 Archive: none. The reason is the measurement in this rule, not an incident.
 
