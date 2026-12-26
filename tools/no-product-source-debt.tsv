@@ -7,7 +7,7 @@
 # The gate refuses any finding that is not here; the count below may only fall.
 # The block rows this list used to carry were redacted from the cards: see docs/bridge/REDACTIONS.tsv,
 # where 64a97f1f4 records blocks=906 and the true count is 900 (see fffde3b83).
-# count=97
+# count=96
 artifacts/HDR-P-GOR-114-115-source-review/verify.py	b497102828f78ddd8bdeb2a61c976a7f66ac6acc7d54ae036d8d161cc252a70d	PRODUCT_SOURCE
 deliveries/gor-inventory-provenance-20261219-r2/histogram.py	78622eb152749f271ca92754671b712f57c60a42706b170045c206f6e74dff49	PRODUCT_SOURCE
 deliveries/gor-inventory-provenance-20261219/check-delta-disjoint.py	1c4a2c0a27e52850b59111c5d4f8433d79805dbed8649bee37744ea41f0edc10	PRODUCT_SOURCE
@@ -36,7 +36,6 @@ inputs/199h/d5-10/production-integrity-gate.py	cba3f632818e0809fbf252f13b6bf2dbe
 inputs/exit-codes-table-audit-4c05aab75953/resolve_sites.py	d02bf458c104aafe80a04bce9f80ce51fe7c5c1472aeadad0d24e9d6a72184cd	PRODUCT_SOURCE
 kits/b7-transport-flake/gen_mutants.py	a72cdaa2877b824ede72299fdc53aad823d8868c54b83bd15365b62ce56b1940	PRODUCT_SOURCE
 kits/b7-transport-flake/tests/synth_server.py	b174dff104e976b39a9f22d9e124dedb44395c07d002f7cc24af8537bd72c37c	PRODUCT_SOURCE
-packets/dia-20261221-0520/implement-token-read-reports-its-failure/SPEC.md	5fdb09007a44b9d37802c4a288d0461a5792ab33d053bdd05a0d09e2deeb79d4	PRODUCT_SOURCE
 packets/dia-20261221-0520/implement-token-read-reports-its-failure/files/check.py	154536ed15b85717da31359169808a22b94cee1d002b05e5628f61e801f4fa24	PRODUCT_SOURCE
 receipts/197f/tls-completed-replays/patch-tls-close-order.py	b89e3b1654c42a11b6c3963f53ffce4a119e8ce4c76905e132ffe49606dfded0	PRODUCT_SOURCE
 receipts/197f/tls-completed-replays/patch-tls-verified.py	b731baa95ced9df4c7c28e6327145cc8a6c22dbc6955d5a78c526abeec19b709	PRODUCT_SOURCE

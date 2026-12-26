@@ -354,6 +354,28 @@ def scan(dirs, root):
                         body = ""
                     marker = next((m for m in PRODUCT_MARKERS if m in body), None)
                     if marker:
+                        # A marker finding may be excused, but only by a row that NAMES the marker that fired
+                        # (2026-12-26, main: settle the rule-versus-prose collision with a class, rule unchanged).
+                        # The marker list still decides what is a finding; the row decides whether a documentation
+                        # file that merely talks about an identifier is the case the marker exists for. A row that
+                        # does not name the marker excuses nothing, so a leaked source file under a harmless name
+                        # cannot inherit an excuse written for a card. This branch used to append a finding and
+                        # continue without ever consulting the table, so a marker finding could not be excused at
+                        # all - no class could have been written for it.
+                        row = table.get(rel)
+                        if row and marker in row[1]:
+                            seen.add(rel)
+                            actual = hashlib.sha256(f.read_bytes()).hexdigest()
+                            if actual == row[0]:
+                                excused += 1
+                            else:
+                                changed += 1
+                                bad += 1
+                                lines.append("EXEMPTION_CHANGED %s row=%s actual=%s (this path is blessed for other "
+                                             "content; a blessed path may not carry new content - justify this "
+                                             "content with its own row, or remove it)"
+                                             % (rel, row[0][:12], actual[:12]))
+                            continue
                         violations += 1
                         findings.append(("PRODUCT_SOURCE", rel,
                                          "carries %r (product source by content, whatever the path is called)"
