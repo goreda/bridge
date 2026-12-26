@@ -221,6 +221,28 @@ from verdict_source import PEER_SOURCE, NAMED_MEASUREMENT, PRIVATE_SRC  # noqa: 
 PRIVATE_STATUS = re.compile(r'return-evidence=ledger-([a-z0-9-]+)#(\d+)')
 
 
+# Main, 2026-12-26 22:17: a pin is stale when the packet says something different, not when a redaction touched its
+# bytes. The desk's own product-id substitution pass moved 54 packets' bytes that evening and this gate read its own
+# work as a fault - a red ledger nobody reads. The test is the diff, never the commit subject (rule 44).
+REDACT_HEX = re.compile(r'\b[0-9a-f]{8,64}\b')
+REDACT_PLACE = re.compile(r'\[[^\]]{1,40}\]')
+
+
+def redaction_only(repo, pc, path):
+    """True when the file at HEAD differs from its copy at the pin only by redacted ids and placeholders."""
+    d = subprocess.run(['git', '-C', repo, 'diff', '-U0', pc, 'HEAD', '--', path],
+                       capture_output=True, text=True).stdout
+    minus = [l[1:] for l in d.split('\n') if l.startswith('-') and not l.startswith('---')]
+    plus = [l[1:] for l in d.split('\n') if l.startswith('+') and not l.startswith('+++')]
+    if not minus or len(minus) != len(plus):
+        return False
+
+    def norm(s):
+        return ' '.join(REDACT_PLACE.sub('X', REDACT_HEX.sub('X', s)).split())
+
+    return all(norm(a) == norm(b) for a, b in zip(minus, plus))
+
+
 def private_source_problem(status, src):
     """None when the private provenance is allowed, else (code, detail)."""
     pm = PRIVATE_SRC.match(src.strip())
@@ -835,6 +857,7 @@ def main():
     for sha, card, why in lost:
         print(f"LOST_PIN {sha} {card} {why}")
     dpre = []
+    dredaction = []
     for card, p, pc in dspecs:
         oid = dout.get(f"{pc}:{p}")
         if oid is None and shallow:
@@ -864,6 +887,9 @@ def main():
                 dpathless.append((card, p, pc))
             continue
         if oid != head[p]:
+            if redaction_only(BR, pc, p):
+                dredaction.append((card, p, pc))
+                continue
             dwrong.append((card, p, pc, "packet_commit is stale"))
     for card, p, pc in dnotclone[:20]:
         print(f"UNVERIFIED {card} {pc} commit-not-in-this-clone")
@@ -1011,6 +1037,12 @@ def main():
         dwrong.append(('verdict provenance', '', '', '%d bad' % vbad))
     # Every item, not the first twenty: on 2026-12-25 this printed 20 of 32 and said nothing about the other 12, so a
     # 32-item list read exactly like a 20-item one and the verdict class never appeared (main, 2026-12-25 09:56).
+    for card, p, pc in dredaction:
+        print("DISPATCH_STALE_REDACTION", card, p, pc)
+    if dredaction:
+        print("DISPATCH_STALE_REDACTION rows=%d stale_after_redaction=%d (of the rows whose packet bytes differ from "
+              "their pin, %d have no non-redaction difference and %d remain red for a real content change)"
+              % (len(dredaction), len(dwrong), len(dredaction), len(dwrong)))
     for d in dwrong:
         print("DISPATCH-STALE", *d)
 

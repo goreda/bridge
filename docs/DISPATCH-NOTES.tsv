@@ -382,3 +382,4 @@ implement-lease-acquire-refusal-names-its-reason	adjudication: architect, queued
 implement-scale-refusal-names-which-bound	adjudication: architect, queued 2026-12-26 21:00
 in2-219	adjudication: architect, queued 2026-12-26 21:00
 in2-223	adjudication: architect, queued 2026-12-26 21:00
+keep-preview-on-mailing-storage-error	the packet stopped naming a product file when the card's scope was corrected; the pin follows the correction
