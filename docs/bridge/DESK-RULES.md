@@ -194,6 +194,15 @@ Revision 38 recorded the private-reference rule as history on 2026-12-25 04:02; 
 
 The same rule binds the clearance note, which is public too. A public row - `DISPATCH.tsv` or `CLEARANCE.tsv` - says that the card exists, its packet pin, the lab and the state; it does not say the private payload's file name, its byte count or its sha256, and it does not carry a digest that has to be compared against an archive member to be understood. Those three fields live in the delivery message and in the payload's own `AUTHORIZATION.txt`, which is where the lab reads them: a lab verifies from the message it received, never from a public file. A row that names them is worse than redundant, because a public digest that matches nothing the lab holds reads as a broken delivery rather than as a public file that should never have carried it. Before 2026-12-25 12:08 the desk wrote the payload's name, bytes and sha256 into 28 `DISPATCH` status cells and 28 clearance notes; the cells now read `private payload, see the delivery record`, the notes keep the lab and the packet pin, and the earlier text is recorded here rather than in a rewritten history. Incident: i2i read the 19 in2 rows and 6 of the 8 1ns rows and found both the payload identity in public text and, by then, digests that matched no archive member at all - the payloads had been rebuilt after the rows were written.
 
+The same rule binds a peer message id. A peer id is the join key to a private exchange: it resolves in the peer record,
+not on the bridge, and a public row that carries one says "a private message exists under this id" - which is the class of
+reference this rule already keeps out of a public row. The id belongs where the private record lives, which is the desk
+record and the delivery message; the public row carries the outcome and the time it was answered ("the peer record of
+2026-12-19T18:13:02+03:00"), so a reader can see that an answer exists and that it was answered, without being handed a
+key to it. Incident: 2026-12-26 04:42, the desk filed two returns with the ids in the rows while the same night's
+i2i exchange was closing a public row that pointed at private correspondence; the ids came out before the patch was
+handed over, and no public row in the tree has carried one since the count was first taken at zero.
+
 Archive: 21, 74, 85, 86, 108, 118, 132, 140, 157, 179, 181, 184, 201, 209.
 
 ## 24. The desk cannot run Mac, and a Mac claim is not a desk claim
