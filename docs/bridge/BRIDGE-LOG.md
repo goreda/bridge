@@ -736,3 +736,7 @@ Landings between 361 and 362, all in `RETURNS-1NS.md`: `c7816099` (landing is a 
 round 363 | 2026-12-26 16:58 +03 | desk seat (croupier) | **identical to 362 except the age of the newest cut; nothing landed and nothing moved.**
 
 Base `d297b663a`. rows 14852, packets 6005 unrowed 0 unreadable 0, deliveries 22 unrowed 0, returns 496 unmarked 0, wrong sha bridge 0 gorav 0 instinct 0, unbound_pin_missing 0 unbound_pin_wrong 0, acceptance rows 1057 accepted 261 not-accepted 0 disputed 6 unrecorded 790. pin_packets_2h 0 (newest `packets/dia-20261225-1615`, age 1483 min), cards_dispatched_2h 0, returns_received_2h 0. Cut: zero cards; the queue holds 6 rows and every one already has a packet directory.
+
+round 364 | 2026-12-26 17:58 +03 | desk seat (croupier) | **identical to 363 except the age of the newest cut; nothing landed and nothing moved.**
+
+Base `0d456a63a`. rows 14852, packets 6005 unrowed 0 unreadable 0, deliveries 22 unrowed 0, returns 496 unmarked 0, wrong sha bridge 0 gorav 0 instinct 0, unbound_pin_missing 0 unbound_pin_wrong 0, acceptance rows 1057 accepted 261 not-accepted 0 disputed 6 unrecorded 790. pin_packets_2h 0 (newest `packets/dia-20261225-1615`, age 1543 min), cards_dispatched_2h 0, returns_received_2h 0. Cut: zero cards; the queue holds 6 rows and every one already has a packet directory.
