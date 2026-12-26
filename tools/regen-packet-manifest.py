@@ -26,13 +26,15 @@ Four row states (2026-12-25, main):
 Two counts from 2026-12-25 are written here as derivation, not as counts, because a number whose derivation is
 unwritten is what keeps a card open for fourteen hours:
 
-  601            the regenerated row count for `in2-5-r4` under a prefix that did not exist in the packet (a tree the
-                 privacy purge removed) - NOT a row count of its MANIFEST.tsv, which holds 45 rows. The set is not
-                 reproducible from today's tree: that prefix does not exist in it, so 601 cannot be re-derived here
-                 and must never be read as a current count. The prefix is not named here because it is a product
-                 tree component and rule 4 refuses those in a record; it is in the private desk record.
+  601            a regenerated row count for one packet in this sweep, taken under a path prefix that packet did not
+                 hold - NOT a row count of its MANIFEST.tsv, which has 45 rows. Neither the prefix nor the set is in
+                 today's tree (a tree the privacy purge removed), so 601 cannot be re-derived here and must never be
+                 read as a current count. The prefix and the derivation are in the private desk record.
   four           tree-level removed rows from the same sweep. Named by kind only; they cannot be tied to rows this
                  tree still carries, so they are a record of a past state, not a set to reconcile against.
+
+A record of a past state is allowed to be unreproducible; it is not allowed to look like a current count. When a
+number in this file cannot be re-derived from the tree, it says so in the same sentence that gives it.
 
 A record of a past state is allowed to be unreproducible; it is not allowed to look like a current count. When a
 number in this file cannot be re-derived from the tree, it says so in the same sentence that gives it.
