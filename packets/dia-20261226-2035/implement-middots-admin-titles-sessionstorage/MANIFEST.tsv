@@ -1,0 +1,7 @@
+path	bytes	sha256	role	state	removed_by
+SPEC.md	3847	2bc1823d47282f35a4ec48ccb41dc7067c5e9941379e8306fe7501bf4235b1a9	card	present	
+LANDING.txt	182	17487e546e52fd0deefa857cfd1088100f2b4ade8859f71d4bd146f9b66ffff3	payload	present	
+files/target.tsv	51	b56be386b6f055f8ee9155c4485511a512d2c894bf890d9eb3464e07e4ef4d0e	payload	present	
+files/pins.tsv	479	0ccb399a27feefb139b1baac946636eea4a37e6b9c11b881deae09b78d54fd03	payload	present	
+files/check_card_coordinates.py	4653	c86c79941acc9bd1fed4ffa345f849c241b19a50173e376861b7fc85aaddc663	payload	present	
+run.sh	79	4fdba0d56574607e4bf5dcb308145db14b4a7621001bd2ee1fd8fd693031dcdb	launcher	present	

@@ -1,0 +1,1 @@
+none - the landing assertion is a product coordinate (a file, a symbol or a test command), so it travels with the private assignment for this card rather than into the public record
