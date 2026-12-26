@@ -14849,3 +14849,5 @@ packets/dia-20261222-1600/implement-a-backend-refusal-keeps-its-code/files	bridg
 packets/dia-20261222-1800/implement-a-fontsize-refusal-names-its-cause/files	bridge@ab4cd85918a8d5db68d197a2c6685626287ead1e	implement-a-fontsize-refusal-names-its-cause	2026-12-22T18:05:19+03:00					1
 packets/dia-20261222-1805/implement-a-missing-transfer-is-not-an-out-of-route-value/files	bridge@f879ed8efee36ba0372cd43e72f604e418922802	implement-a-missing-transfer-is-not-an-out-of-route-value	2026-12-22T18:05:20+03:00					1
 packets/dia-20261223-0320/implement-expire-trims-the-cadence-samples/files	goreda/bridge@f396ae681714e3f38a09f2b3f08df21f8a9fdeaf	implement-expire-trims-the-cadence-samples	2026-12-23T03:29:22+03:00				2026-12-23T03:40:52+03:00	1
+returns/1ns-harness-target-list	goreda/bridge@933e450e397d6e15354fa193a45219503bcff585	1ns-harness-target-list	2026-12-26T04:45:21+03:00	2026-12-26T04:45:21+03:00				
+returns/in2-7-r2	goreda/bridge@933e450e397d6e15354fa193a45219503bcff585	in2-7-r2	2026-12-26T04:45:21+03:00	2026-12-26T04:45:21+03:00				
