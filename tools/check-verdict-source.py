@@ -62,10 +62,47 @@ def rows_from_file(path):
     return rows
 
 
+NAMED_ROW = re.compile(r'^(\S+\.(?:md|tsv)),\s*card\s+(\S+),\s*([A-Za-z][A-Za-z -]*?)\s+cell$')
+
+
+def named_row(src, card, root):
+    """A citation by row, not by line: `FILE, card <name>, <cell> cell`.
+
+    2026-12-26: a verdict_source held by a line number had already drifted once (159 to 175) when the ledger it pointed
+    into was edited above it. The line number is a coordinate of the file's layout; the card and the cell are not.
+    Resolves when the file exists, it carries a row for that card, and the named cell is one of that table's headers.
+    """
+    m = NAMED_ROW.match(src)
+    if not m:
+        return None
+    name, row_card, cell = m.group(1), m.group(2), m.group(3).strip()
+    path = root / name
+    if not path.is_file():
+        return False, 'the file %s does not exist in this tree' % name
+    lines = path.read_text(encoding='utf-8').split('\n')
+    head = None
+    for l in lines:
+        if l.startswith('|') and 'card' in l:
+            head = [c.strip().strip('`') for c in l.strip().strip('|').split('|')]
+            break
+    if head is None:
+        return False, '%s carries no table with a card column' % name
+    if row_card != card:
+        return False, 'the citation names card %s, not this row\'s card %s' % (row_card, card)
+    if cell not in head:
+        return False, '%s has no cell named %r (its cells: %s)' % (name, cell, ', '.join(head))
+    if not any(l.startswith('| `%s`' % row_card) or l.startswith('| %s |' % row_card) for l in lines):
+        return False, '%s carries no row for %s' % (name, row_card)
+    return True, 'a named row'
+
+
 def judge(card, src, vc, root):
     """(ok, why). The classes are the round gate's own, in its own order."""
     if vc.PEER_SOURCE.match(src) or vc.NAMED_MEASUREMENT.match(src) or vc.PRIVATE_SRC.match(src):
         return True, 'a named source'
+    nr = named_row(src, card, root)
+    if nr is not None:
+        return nr
     if ':' not in src or not src.rpartition(':')[2].isdigit():
         return False, ('it is not a citation: expected <file>:<line> that resolves, or a named measurement '
                        '(measured <date> <time>, desk run <time>, peer record <stamp>)')
