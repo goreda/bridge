@@ -600,6 +600,19 @@ measured both ways: a planted duplicate is named and red, a planted retirement i
 
 The file also reports what it finds today: numbers 1 to 45 in use except 10, which no rule claims and no retirement
 records - a gap is not a retirement, and calling it one would be the same guess this rule exists to stop.
+## 47. A card whose record was destroyed is not closed
+
+A card whose packet record is gone cannot be judged: it is not accepted, not landed and not open. It is
+`unjudgeable`, it enters no total - not a count, not a percentage, not a denominator - and it is not to be
+resurrected without new evidence. Measured on 2026-12-26: two cards lost their payload to a cleanup, and the choice
+was between calling them closed (a decision nobody made) and leaving them open (work nobody can do).
+
+The fault behind it is the deletion, not the label: **a cleanup may not delete a packet that carries an open card.**
+`tools/check-cleanup-open-cards.py` reads a commit's deletions, resolves each deleted card to its row, and refuses
+when the row is still open - measured both ways, a deleted card with an open row is red and four deleted synthetic
+cards with closed rows are not.
+
+The sibling of rule 46: an absent record is not a decision, and an unrecorded retirement is not a retirement.
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.

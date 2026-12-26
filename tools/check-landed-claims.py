@@ -77,6 +77,11 @@ def main(argv):
     for n, r in bad:
         print('LANDED_CLAIM line=%d %s: status says landed, landing_commit is empty'
               % (n, r.get('card', '')))
+    # A category that quietly joins a total is a category that does not exist (main, 2026-12-26): an unjudgeable row
+    # is not accepted, not landed and not pending, and it enters none of the counts below.
+    unj = [(n, r.get('card', '')) for n, r in rows() if r.get('acceptance') == 'unjudgeable']
+    for n, card in unj:
+        print('UNJUDGEABLE_EXCLUDED line=%d %s: enters no total - not accepted, not landed, not pending' % (n, card))
     for n, card, acc in unmarked:
         print('LANDED_UNMARKED line=%d %s: a landing commit is on the row and acceptance says %s'
               % (n, card, acc))
@@ -86,7 +91,8 @@ def main(argv):
                   % (n, card, age))
     oldest = max((a for a, _n, _c in stale), default=0)
     print('LANDED_CLAIMS landed=%d landed_without_commit=%d accepted_pending_landing=%d stale_accepted=%d '
-          'stale_after_days=%d oldest_stale_days=%d' % (landed, len(bad), pending, len(stale), days, oldest))
+          'stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d'
+          % (landed, len(bad), pending, len(stale), days, oldest, len(unj)))
     print('LANDED_CLAIMS_RED landed_without_commit=%d' % len(bad) if bad else 'LANDED_CLAIMS_OK landed_without_commit=0')
     return 1 if bad else 0
 
