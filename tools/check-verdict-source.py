@@ -62,7 +62,7 @@ def rows_from_file(path):
     return rows
 
 
-NAMED_ROW = re.compile(r'^(\S+\.(?:md|tsv)),\s*card\s+(\S+),\s*([A-Za-z][A-Za-z -]*?)\s+cell$')
+NAMED_ROW = re.compile(r'^(\S+\.(?:md|tsv)),\s*card\s+(\S+)(?:,\s*([A-Za-z][A-Za-z -]*?)\s+cell)?$')
 
 
 def named_row(src, card, root):
@@ -75,11 +75,16 @@ def named_row(src, card, root):
     m = NAMED_ROW.match(src)
     if not m:
         return None
-    name, row_card, cell = m.group(1), m.group(2), m.group(3).strip()
+    name, row_card, cell = m.group(1), m.group(2), (m.group(3) or '').strip()
     path = root / name
     if not path.is_file():
         return False, 'the file %s does not exist in this tree' % name
     lines = path.read_text(encoding='utf-8').split('\n')
+    if name.endswith('.tsv'):
+        # a tsv row is `card<TAB>...`: the card is the first field, with or without backticks
+        if not any(l.split('\t')[0].strip().strip('`') == row_card for l in lines):
+            return False, '%s carries no row for %s' % (name, row_card)
+        return True, 'a named row'
     head = None
     for l in lines:
         if l.startswith('|') and 'card' in l:
@@ -89,9 +94,10 @@ def named_row(src, card, root):
         return False, '%s carries no table with a card column' % name
     if row_card != card:
         return False, 'the citation names card %s, not this row\'s card %s' % (row_card, card)
-    if cell not in head:
+    if cell and cell not in head:
         return False, '%s has no cell named %r (its cells: %s)' % (name, cell, ', '.join(head))
-    if not any(l.startswith('| `%s`' % row_card) or l.startswith('| %s |' % row_card) for l in lines):
+    row_re = re.compile(r'^\|\s*`?%s`?\s*\|' % re.escape(row_card))
+    if not any(row_re.match(l) for l in lines):
         return False, '%s carries no row for %s' % (name, row_card)
     return True, 'a named row'
 
