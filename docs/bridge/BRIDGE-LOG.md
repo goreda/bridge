@@ -702,3 +702,9 @@ Base `8a1add717`. packets 6005 unrowed 0 unreadable 0, deliveries 22 unrowed 0, 
 Since 356 the desk landed `d1182386d` (the manifest counter renamed to `rows_kept_in_state_never_carried`, because `never_carried_rows=140` read as rows created when it counted rows passed through) and `8a1add717` (section 3 corrected: the premise was established by in2's own base run returning n=12, not by an intake read before dispatch). Both are record corrections; neither moved a packet.
 
 This line still carries no placed or pulled figure, for the reason 356 gave: `verify-croupier.py` at this commit prints rows, packets, deliveries, returns and wrong sha, and nothing named placed or pulled.
+
+round 358 | 2026-12-26 10:57 +03 | desk seat (croupier) | **identical to 357 to the minute of the newest cut; nothing landed and nothing moved.**
+
+Base `8ca5037ff`. packets 6005 unrowed 0 unreadable 0, deliveries 22 unrowed 0, returns 496 unmarked 0, wrong sha bridge 0 gorav 0 instinct 0, unbound_pin_missing 0 unbound_pin_wrong 0, acceptance rows=1056 accepted=261 not-accepted=0 disputed=6 unrecorded=789, `dispatch verdicts checked=99 unresolved=11 bad=0`, cuts_last_2h=0 (newest `packets/dia-20261225-1615`, age 1122 min), cut: 0 cards - all six `QUEUE-DESK.md` rows have their packet directory, `check-cut-is-queued --window 24` reads cards=4 violations=0.
+
+No landing since 357. The line is short because the round was: every number above is the number 357 printed, and the only thing that moved is the age of the newest cut.
