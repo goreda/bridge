@@ -320,3 +320,15 @@ The verdict carries one line about it, read from the staged tree's own MANIFEST:
 
 Without `--ffmpeg` the line says `ffmpeg=unrecorded`, because `ffmpeg=yes` without a version is a claim nobody can
 check.
+
+## No fake tool on the PATH, ever
+
+A stub named `swiftc`, `swift`, `node`, `python`, `gh` or `git` that answers `exit 0` turns every gate that asks
+"did it compile" into a green that compiled nothing. Measured 2026-12-26: a 17-byte `#!/bin/sh` + `exit 0` file
+named `swiftc` sat in a scratch bin directory on an ops host. It was not on `PATH` (`shutil.which('swift')` and
+`shutil.which('swiftc')` both returned None) and nothing in this repo or in `rig/` referenced it, and it was
+deleted the same day. On `PATH` it would have made every compile arm pass on a host with no Swift at all.
+
+The rule is unconditional: no fake tool goes on the `PATH` anywhere, for any purpose, tests included. A gate that
+can be fooled about whether a compiler exists is not a gate, and a green produced by one is worse than a red,
+because it is the green a reader trusts.
