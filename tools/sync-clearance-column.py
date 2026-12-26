@@ -145,7 +145,7 @@ def ancestor_report(state, rows, head):
         cleared += 1
         card, pin = r[card_i].strip(), r[pin_i].strip().lower()
         card_refs = refs.get(card, [])
-        if [x for x in card_refs if pin and (x.startswith(pin) or pin.startswith(x))]:
+        if [x for x in card_refs if pin and (x.startswith(pin) or pin.startswith(x))]:  # prefix-ok: the ancestor/key path compares card refs for ancestry, not the clearance ref for equality
             outcome[idx] = "resolved"
             continue
         anc, why_unver = [], []

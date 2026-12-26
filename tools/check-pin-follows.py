@@ -228,7 +228,7 @@ def queue_rows(known_path):
                 continue
             d = dirs[0]
             last = last_touch(d)
-            if last and not (last.startswith(pin) or pin.startswith(last)):
+            if last and not (last.startswith(pin) or pin.startswith(last)):  # prefix-ok: compares the last-change commit, not the clearance ref
                 why = "pins %s but %s last changed at %s" % (pin[:9], d, last[:9])
             if not why:
                 continue
@@ -303,7 +303,7 @@ def main(argv=None):
                 print("PIN_MISSING %s: the row is live and names no packet_commit; %s last changed at %s"
                       % (r["card"], d, last[:9]))
                 bad += 1
-            elif last and last != pin and not pin.startswith(last) and not last.startswith(pin):
+            elif last and last != pin and not pin.startswith(last) and not last.startswith(pin):  # prefix-ok: compares the last-change commit, not the clearance ref
                 # A short pin and the full sha it abbreviates are the same commit, not a stale pin.
                 # Only a directory the pin already carries can go stale: its last change must be the pin itself.
                 # A directory last changed BEFORE the pin is an older cut of the same card, not a stale pin.

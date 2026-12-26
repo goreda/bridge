@@ -77,7 +77,10 @@ def stale_ref_rows():
         pin = (r.get("packet_commit") or "").strip().lower()
         if card in regrant:
             continue
-        if any(c == card and (ref.startswith(pin) or pin.startswith(ref)) for c, ref in at_pin if pin):
+        # Exact, like the dispatched branch below it (rule 45). This control matched by prefix for one hour, which
+        # made the same file hold two rules for the same field - the shape 1ns caught by reading the file rather than
+        # the list of files.
+        if any(c == card and ref == pin for c, ref in at_pin if pin):
             continue
         out.append((n, card, pin))
     return out
