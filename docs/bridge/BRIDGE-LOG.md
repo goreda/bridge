@@ -630,3 +630,21 @@ in the returns row. The class is closed by `8a36131a9`: `tools/check-verdict-sou
 rows `docs/DISPATCH.tsv` changes and imports the round gate's own regexes rather than restating them. Put back the prose
 cell from 00:50 and it refuses at the push, naming the card and the cell; that is the answer to whether the routine path
 would have caught it five hours earlier than the round did.
+
+round 352 | 2026-12-26 05:02 +03 | desk seat (croupier) | **the filing landed with two peer ids in it and came out again the same hour; the gate measured both halves.**
+
+Base `313502818`. packets 6005 unrowed 0, deliveries 22 unrowed 0, returns 496 unmarked 0, wrong sha 0, unbound_pin 0/0,
+acceptance rows=1056 accepted=261 not-accepted=0 disputed=6 unrecorded=789, `dispatch verdicts checked=99 unresolved=11
+bad=0 unrecorded=0`, cuts_last_2h=0 (newest `packets/dia-20261225-1615`, age 767 min), cut: 0 cards - `QUEUE-DESK.md` holds
+6 rows and every packet directory they name exists, `check-cut-is-queued --window 24` reads cards=8 violations=0.
+
+The round opened on `933e450e3` and read `returns 496 unmarked 2`: the two return directories the filing placed had no
+`CROUPIER.tsv` row, and once they had rows neither carried `pulled_at`. `d26738c14` writes both marks and the count returns
+to 0. Then the correction landed as `313502818`: both return READMEs are disposition-only, the returns row and the two
+dispatch cells lose their timestamps, the `target_tree` cell keeps the bare tree name without its revision, and section 23
+loses "the time it was answered" and gains the sentence that a newer rule cannot license what an older boundary forbade.
+
+Measured, not asserted: the privacy gate read `fail=4 MESSAGE_ID=4` on the superseded filing and `fail=0 findings=2269` on
+both the corrected one and the correction. The lesson is not that the ids were caught by a reader. It is that the gate that
+would have stopped them was in the push path and read them, and the same class of pointer is what 1ns flagged in the returns
+index an hour earlier - the desk was about to add the thing it was closing.
