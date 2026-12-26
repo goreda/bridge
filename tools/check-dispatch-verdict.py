@@ -24,6 +24,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dispatch', default='docs/DISPATCH.tsv')
     ap.add_argument('--baseline', default='tools/dispatch-verdict-baseline.txt')
+    ap.add_argument('--prune-debt', action='store_true',
+                    help='drop debt entries whose finding is gone, and print what was dropped')
     ap.add_argument('--tree-path', action='append', default=None,
                     help='a clone to resolve landing commits against; repeatable. Defaults to this repository '
                          'and $HOME/work/{middots,gorav,gor}. The object set is printed with the summary, because '
@@ -115,6 +117,15 @@ def main():
         if status == '':
             empty += 1
             status = 'unrecorded'
+        if verified == 'yes' and not (cells[li].strip() if li < len(cells) else ''):
+            dg = hashlib.sha256(cells[ci].encode()).hexdigest()
+            if card in no_commit_debt and dg in no_commit_debt[card]:
+                no_commit_seen.add(card)
+                print('%s:%d LANDED_NO_COMMIT %s [debt] landing_verified=yes with an empty landing_commit'
+                      % (a.dispatch, n, card))
+            else:
+                findings.append('%s:%d LANDED_NO_COMMIT %s landing_verified=yes with an empty landing_commit'
+                                % (a.dispatch, n, card))
         if status not in CLOSED:
             need.add(card)
             digest = hashlib.sha256(cells[ci].encode()).hexdigest()
@@ -142,15 +153,6 @@ def main():
         # and the digest of the status text it carried: a card alone would let the same card's text change and stay
         # covered. A row not in the list is a finding; a list row whose finding is gone is reported so the list has
         # to shrink rather than quietly outlive its need.
-        if verified == 'yes' and not (cells[li].strip() if li < len(cells) else ''):
-            dg = hashlib.sha256(cells[ci].encode()).hexdigest()
-            if card in no_commit_debt and dg in no_commit_debt[card]:
-                no_commit_seen.add(card)
-                print('%s:%d LANDED_NO_COMMIT %s [debt] landing_verified=yes with an empty landing_commit'
-                      % (a.dispatch, n, card))
-            else:
-                findings.append('%s:%d LANDED_NO_COMMIT %s landing_verified=yes with an empty landing_commit'
-                                % (a.dispatch, n, card))
         # resolution is not asked of the published cell any more: the sha is not published, so this gate cannot
         # resolve it. It asks landing_verified, which the seat fills from its own resolution in the product
         # repository, and it refuses a published sha outright (LANDING_SHA_PUBLISHED above).
@@ -171,9 +173,19 @@ def main():
                 if re.search(r'(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{8,}(?![0-9a-f])', cell):
                     findings.append('%s:%d CELL_HEX notes cell carries %r' % (notes.name, ln_no, cell[:60]))
                     break
-    for card in sorted(set(no_commit_debt) - no_commit_seen):
+    stale = sorted(set(no_commit_debt) - no_commit_seen)
+    for card in stale:
         print('LANDED_NO_COMMIT_DEBT_STALE %s the row no longer carries landing_verified=yes with an empty commit, '
               'so the debt entry has to leave the file' % card)
+    if stale and a.prune_debt:
+        # A list that only prints its stale rows grows by reading: the entry is still there on the next run and the
+        # next reader counts it. --prune-debt is the step that drops them, and it prints each drop so the removal is
+        # as visible as the addition was (main, 2026-12-26 11:41).
+        kept = [ln for ln in debt_path.read_text(encoding='utf-8').split('\n')
+                if ln.startswith('#') or not ln.strip() or ln.partition('\t')[0].strip() not in stale]
+        debt_path.write_text("\n".join(kept).rstrip("\n") + "\n", encoding='utf-8')
+        for card in stale:
+            print('LANDED_NO_COMMIT_DEBT_DROPPED %s' % card)
     for card in sorted(set(baseline) - need):
         findings.append('%s BASELINE_STALE %s the row no longer needs the exception' % (a.baseline, card))
     for f in findings:
