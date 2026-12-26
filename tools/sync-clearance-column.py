@@ -62,8 +62,8 @@ def table():
         when = (r.get("cleared_at") or "").strip()
         key = (card, ref)
         if key not in latest or when > latest[key][0]:
-            latest[key] = (when, state_of(r.get("note") or ""))
-    return {k: s for k, (_w, s) in latest.items()}
+            latest[key] = (when, state_of(r.get("note") or ""), (r.get("note") or ""))
+    return {k: (s, n) for k, (_w, s, n) in latest.items()}
 
 
 # A row asks for clearance in more shapes than one: a qualifier can sit between the preposition and the word, and
@@ -93,21 +93,19 @@ def state_for(state, card, pin):
     carries when the bytes it read are the bytes at the pin.
     """
     pin = (pin or "").strip().lower()
-    hits = [(ref, s) for (c, ref), s in state.items() if c == card and ref and pin
+    hits = [(ref, s) for (c, ref), (s, _n) in state.items() if c == card and ref and pin
             and (ref.startswith(pin) or pin.startswith(ref))]
     if hits:
         return hits[0][1]
-    for (c, ref), s in sorted(state.items()):
-        if c != card or not ref or not pin:
+    # A clearance does not survive a change of ref on its own (rule 45). The one way it moves is a human row that
+    # says it was granted again at the re-cut - the intake seat's own exception, which is a record and not a rule.
+    for (c, ref), (s, note) in sorted(state.items()):
+        if c != card or not ref:
             continue
-        if len(ref) == 40 and len(pin) == 40:
-            # The card's TEXT is what a clearance reads: a re-cut adds a directory and a purge removes payload, and
-            # neither changes what the card asked for. So the carry is decided by the card text files that exist at
-            # both refs and are byte-identical, not by the whole packet directory.
-            a, b = card_files(card, ref), card_files(card, pin)
-            text = [p for p in set(a) & set(b) if p.rsplit("/", 1)[-1] in ("SPEC.md", "TASK.md")]
-            if text and all(a[p] == b[p] for p in text):
-                return s
+        low = note.lower()
+        if "re-cut" in low and ("by hand" in low or "regrant" in low or "granted again" in low):
+            # The row itself is the grant; its wording is not a state the classifier has to re-read.
+            return "cleared"
     return "not-asked"
 
 

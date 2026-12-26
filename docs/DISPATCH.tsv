@@ -606,7 +606,7 @@ in2-229	in2	2026-12-19T04:17:08+03:00	f498425c68e2f3a026929d3d04c387ced2d19e14		
 1ns-332	1ns	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		accepted-pending-landing	0
 in2-226-r4	in2	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		unrecorded	0
 in2-227-r4	in2	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		unrecorded	0
-in2-228-r4	in2	2026-12-19T04:29:13+03:00	17a018c1f7d2623b94adc2ebfc4fda13f7057971	b5892dae4f9ac089d95d8d94392e0e66aca351f6	void								no				cleared	-		accepted-pending-landing	0
+in2-228-r4	in2	2026-12-19T04:29:13+03:00	17a018c1f7d2623b94adc2ebfc4fda13f7057971	b5892dae4f9ac089d95d8d94392e0e66aca351f6	void								no				not-asked	-		accepted-pending-landing	0
 1ns-403	1ns	2026-12-19T05:24:19+03:00	e6b707ffd8cc10fc7e7c89cea9b0be7affc832ca		unrecorded								no				not-asked	-		accepted-pending-landing	0
 1ns-403-r2	1ns	2026-12-19T05:39:48+03:00	212bd6019cccc231a9908950cfe168b6726fb539	edf1a1f2fd681f9b053b0a0693c3e0d3e992e91f	superseded								no				not-asked	-		unrecorded	0
 1ns-404	1ns	2026-12-19T05:40:25+03:00	a2fa39f2b038571aba25af4bb00c02b84d85e43a		unrecorded								no				not-asked	-		unrecorded	0
