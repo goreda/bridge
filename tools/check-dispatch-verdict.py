@@ -18,7 +18,7 @@ Exit 0 clean, 1 findings, 2 could not read its input.
 """
 import argparse, hashlib, os, pathlib, re, subprocess, sys
 
-CLOSED = {'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'blocked', 'parked', 'cleared', 'unrecorded', 'withdrawn', 'superseded', 'not-a-card', 'retired'}
+CLOSED = {'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'blocked', 'parked', 'cleared', 'unrecorded', 'withdrawn', 'superseded', 'not-a-card', 'retired', 'void'}
 
 def main():
     ap = argparse.ArgumentParser()

@@ -484,7 +484,7 @@ in2-219	in2	2026-12-12T13:02:58+03:00	863cf6ba84feabf6414a575fd3e08b1456211990		
 in2-22	in2	2026-12-07T15:52:41+03:00	2fe12405eaed27653e6b838d44623f8f3b1ecdb3		unrecorded								no				not-asked	-		unrecorded
 in2-220	in2	2026-12-12T13:10:33+03:00	1e7f2acbb55075cc6887970baa238bbed22827d3		unrecorded								no				cleared	-		accepted
 in2-221	in2	2026-12-12T14:00:08+03:00	8a4d0348c160f0ecb6867e545640a3d8b1e6c41f		unrecorded								no				cleared	-		accepted
-in2-222	in2	2026-12-25T21:23:00+03:00	15d1ae994103eaade74b9e02f350c669e2f9438d	b03975609f217f156daec7cd41c90a82126bd597	landed in gorav, landing target: private			gor-lane	gor		yes	2026-12-25T23:55:00+03:00	no		i2i-seat	2026-12-25T21:23:00+03:00	cleared	-		accepted
+in2-222	in2	2026-12-25T21:23:00+03:00	15d1ae994103eaade74b9e02f350c669e2f9438d	b03975609f217f156daec7cd41c90a82126bd597	landed			gor-lane	gor		yes	2026-12-25T23:55:00+03:00	no		i2i-seat	2026-12-25T21:23:00+03:00	cleared	-		accepted
 in2-223	in2	2026-12-12T13:57:36+03:00	5fdb7b66d876a9d1d23a9e26c064cd633b8a0c79		unrecorded								no				cleared	-		disputed
 in2-224	in2	2026-12-12T14:18:42+03:00	f4f806340658ae43092fbc3b339c3e938c33475d		unrecorded								no				not-asked	-		unrecorded
 in2-23	in2	2026-12-07T16:06:45+03:00	c96079c04c213d94bb6e5f5da4014f1e1106a6d9		unrecorded								no				not-asked	-		unrecorded
@@ -606,7 +606,7 @@ in2-229	in2	2026-12-19T04:17:08+03:00	f498425c68e2f3a026929d3d04c387ced2d19e14		
 1ns-332	1ns	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		accepted
 in2-226-r4	in2	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		unrecorded
 in2-227-r4	in2	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		unrecorded
-in2-228-r4	in2	2026-12-19T04:29:13+03:00	17a018c1f7d2623b94adc2ebfc4fda13f7057971	b5892dae4f9ac089d95d8d94392e0e66aca351f6	unrecorded								no				cleared	-		accepted
+in2-228-r4	in2	2026-12-19T04:29:13+03:00	17a018c1f7d2623b94adc2ebfc4fda13f7057971	b5892dae4f9ac089d95d8d94392e0e66aca351f6	void								no				cleared	-		accepted
 1ns-403	1ns	2026-12-19T05:24:19+03:00	e6b707ffd8cc10fc7e7c89cea9b0be7affc832ca		unrecorded								no				not-asked	-		accepted
 1ns-403-r2	1ns	2026-12-19T05:39:48+03:00	212bd6019cccc231a9908950cfe168b6726fb539	edf1a1f2fd681f9b053b0a0693c3e0d3e992e91f	superseded								no				not-asked	-		unrecorded
 1ns-404	1ns	2026-12-19T05:40:25+03:00	a2fa39f2b038571aba25af4bb00c02b84d85e43a		unrecorded								no				not-asked	-		unrecorded
