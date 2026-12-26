@@ -35,14 +35,14 @@ DISPATCH = ROOT / "docs" / "DISPATCH.tsv"
 CLEARANCE = ROOT / "docs" / "bridge" / "CLEARANCE.tsv"
 
 
-def state_of(note):
+def state_of(note, ref=""):
     head = note.strip().split(" ")[0].strip(":-,;").upper()
     low = note.lower()
-    # A human row that says the clearance was granted again at the re-cut IS a clearance - the words are the grant,
-    # and the row now names the exact ref it was granted for (rule 45). Without this, a re-grant written in prose
-    # read as not-asked while its own row said cleared.
+    # A human row that says the clearance was granted again at the re-cut IS a clearance - but only when it names the
+    # ref it granted (rule 45). A re-grant without a ref does not say which cut it covers, and the desk had to settle
+    # one by date tonight, which is a fallback and not a rule.
     if "cleared by hand" in low or "granted again" in low:
-        return "cleared"
+        return "cleared" if re.fullmatch(r"[0-9a-f]{40}", ref or "") else "not-asked"
     if head == "CLEAR":
         return "cleared"
     if head.startswith(("HOLD", "REFUSE", "RED", "REJECT")):
@@ -68,7 +68,7 @@ def table():
         when = (r.get("cleared_at") or "").strip()
         key = (card, ref)
         if key not in latest or when > latest[key][0]:
-            latest[key] = (when, state_of(r.get("note") or ""), (r.get("note") or ""))
+            latest[key] = (when, state_of(r.get("note") or "", ref), (r.get("note") or ""))
     return {k: (s, n) for k, (_w, s, n) in latest.items()}
 
 
