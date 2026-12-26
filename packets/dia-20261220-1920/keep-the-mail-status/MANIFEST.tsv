@@ -11,5 +11,5 @@ files/fixture/arm2/sync.js	1271	6f7cbe3162249644902b780d03bd49af51ef4612a3cf0ebb
 files/pins.tsv	503	9f9a67cb79d19f821ba24bd13b9d7a1f87cb0010db5560bc48ac283257619559	data	present	
 files/slices/first_line.txt	4	be2c3620350e767fec3a49958f7e2f9e55f971bb9494c990e9be6130d99e4b6e	data	present	
 files/slices/scan.tsv	93	398c666a655dfb899dd6335eba52b78c6281101475ebe03ee611126be788b77d	data	present	
-files/slices/sync.js	1262	1f300e32f8177a972e91764da06b90a692e3993c051746a085ed5abca188816b	data	present	
+files/slices/sync.js	1262	1f300e32f8177a972e91764da06b90a692e3993c051746a085ed5abca188816b	data	removed	slices-purge-2026-12-26 privacy
 run.sh	974	617fdcad1fb4454e52168adf048596a080fd3a5d8d02bcef8ce2bea78c3d93b2	check	present	

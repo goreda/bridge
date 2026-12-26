@@ -1,4 +1,8 @@
 # Any quote in a row - a naming line, a rationale, a note - carries no product path and no product blob
+# 2026-12-26: seven rows left this table with their files. They were excused as "synthetic fixture: slices cut
+# for the packet, not a product tree" and that was wrong: they were real product excerpts, so the owner's rule
+# made them product source and their bytes left the tree. A stale excuse is a red line here, so the rows are
+# gone and the reason they were wrong is kept in the commit that removed them, not in a row that excuses nothing.
 # identity: product-path segments become [product path] and abbreviated or full blob identities become
 # [product blob], both stated here so no row improvises, and the row names where the unedited sentence can be
 # read. The rule covers the rationale field as much as a quoted naming line: on 2026-12-26 a rationale written
@@ -310,22 +314,16 @@ fb1defd7b38f578737b22032c18cad5af77dc81e91cb3ab2336ef4b54bb78fd8	packets/dia-202
 ecf92eb415d37bce2461087b279e81514d97166e7021bccc6e09aaca33d66d8c	packets/dia-20261220-1558/equal-sum-two-populations/files/check-coincidence.py	packet harness: a packet's own checker
 88ef86da1602a0b5fb664620d901270bc960b9100649ea60659473818235b52b	packets/dia-20261220-1814/drop-discards-a-rejected-font/files/fixture/arm1/app.js	synthetic fixture: fixture bytes built for the packet, not a product file
 39de6619c658dfe9f67210c424196c25ea21690ea6573efc3f3294a8b62dcae3	packets/dia-20261220-1814/drop-discards-a-rejected-font/files/fixture/arm2/app.js	synthetic fixture: fixture bytes built for the packet, not a product file
-72445e679aabe0f0b67f3ebb5f9b7e582b995eeb26faecbfe54cc22de84bc54d	packets/dia-20261220-1814/drop-discards-a-rejected-font/files/slices/app.js	synthetic fixture: slices cut for the packet, not a product tree
 f2e3bd6b32102664bfe582a32b77a83c978f372f960d364ad998d49ce00bc173	packets/dia-20261220-1814/parent-message-path-cannot-run/files/fixture/arm1/app.js	synthetic fixture: fixture bytes built for the packet, not a product file
 bcf8d30505ab46268ce0adbb4f0ed84431fc420199acc7e76f11472b959bf16e	packets/dia-20261220-1814/parent-message-path-cannot-run/files/fixture/arm2/app.js	synthetic fixture: fixture bytes built for the packet, not a product file
-e041650cd1f6cbd4c3019dc7d7027a2ebdeb7489e5bc121ca56c017e6d9679e7	packets/dia-20261220-1814/parent-message-path-cannot-run/files/slices/app.js	synthetic fixture: slices cut for the packet, not a product tree
 c1ec9ae4a070b1626b4df0eafd0663ca31537dc4be00de5bcb52ec3ba5f7605e	packets/dia-20261220-1814/wipe-loop-aborts-on-throw/files/fixture/arm1/app.js	synthetic fixture: fixture bytes built for the packet, not a product file
 9ab3f7e54b29b3c10da8c78134597b9e794419ec84ae6b05443d78f164ca8378	packets/dia-20261220-1814/wipe-loop-aborts-on-throw/files/fixture/arm2/app.js	synthetic fixture: fixture bytes built for the packet, not a product file
-84d89650638558318a59268b701b0aef06ef6075f3aeb2d10e1af6fe15c5eecb	packets/dia-20261220-1814/wipe-loop-aborts-on-throw/files/slices/app.js	synthetic fixture: slices cut for the packet, not a product tree
 fbf5e52cbab54875075c1b6e7c707b01a9b6676a5c7a9010b39f2260a3a24f75	packets/dia-20261220-1824/mail-action-loses-the-server-answer/files/fixture/arm1/sync.js	synthetic fixture: fixture bytes built for the packet, not a product file
 097d887e6bf8eb63a08239cca6b2e701c2598d6adf836ebe086d6fbd51ee332b	packets/dia-20261220-1824/mail-action-loses-the-server-answer/files/fixture/arm2/sync.js	synthetic fixture: fixture bytes built for the packet, not a product file
-1f300e32f8177a972e91764da06b90a692e3993c051746a085ed5abca188816b	packets/dia-20261220-1824/mail-action-loses-the-server-answer/files/slices/sync.js	synthetic fixture: slices cut for the packet, not a product tree
 15269f93c2e3a8e784a259e467f548886f90dafa6c7f044ef263025670648c9f	packets/dia-20261220-1824/mailing-default-switches-on-storage-failure/files/fixture/arm1/admin.js	synthetic fixture: fixture bytes built for the packet, not a product file
 f16cb65a42d641fab6db08c7da8a2c66fddc14b089115d0e8febebd9b5f7f0fa	packets/dia-20261220-1824/mailing-default-switches-on-storage-failure/files/fixture/arm2/admin.js	synthetic fixture: fixture bytes built for the packet, not a product file
-bde71948ec843e8741b2107289dc27038e44bc5914bf229737443cd92a767cdd	packets/dia-20261220-1824/mailing-default-switches-on-storage-failure/files/slices/admin.js	synthetic fixture: slices cut for the packet, not a product tree
 fbf5e52cbab54875075c1b6e7c707b01a9b6676a5c7a9010b39f2260a3a24f75	packets/dia-20261220-1920/keep-the-mail-status/files/fixture/arm1/sync.js	synthetic fixture: fixture bytes built for the packet, not a product file
 6f7cbe3162249644902b780d03bd49af51ef4612a3cf0ebbfcc294cdecd8c3fd	packets/dia-20261220-1920/keep-the-mail-status/files/fixture/arm2/sync.js	synthetic fixture: fixture bytes built for the packet, not a product file
-1f300e32f8177a972e91764da06b90a692e3993c051746a085ed5abca188816b	packets/dia-20261220-1920/keep-the-mail-status/files/slices/sync.js	synthetic fixture: slices cut for the packet, not a product tree
 608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	packets/dia-20261220-2204/expose-observation-presence/files/check-baseline.py	packet harness: a packet's own checker
 608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	packets/dia-20261220-2204/keep-preview-on-mailing-storage-error/files/check-baseline.py	packet harness: a packet's own checker
 608c0a4024708935f5fdcc23019089f0a3a7df44c34a0b4826ffb6a0e88b760f	packets/dia-20261220-2204/report-shader-rewrite-unavailable/files/check-baseline.py	packet harness: a packet's own checker
@@ -339,7 +337,6 @@ fbf5e52cbab54875075c1b6e7c707b01a9b6676a5c7a9010b39f2260a3a24f75	packets/dia-202
 29214db8f7e212c5f93eaef4f24f8bd3fa216e04f621c292ffff7d4c68b08431	packets/dia-20261220-2335/report-what-cleanup-left/files/check-baseline.py	packet harness: a packet's own checker
 fbf5e52cbab54875075c1b6e7c707b01a9b6676a5c7a9010b39f2260a3a24f75	packets/dia-20261221-0059/implement-mail-status-answer/files/fixture/arm1/sync.js	synthetic fixture: fixture bytes built for the packet, not a product file
 6f7cbe3162249644902b780d03bd49af51ef4612a3cf0ebbfcc294cdecd8c3fd	packets/dia-20261221-0059/implement-mail-status-answer/files/fixture/arm2/sync.js	synthetic fixture: fixture bytes built for the packet, not a product file
-1f300e32f8177a972e91764da06b90a692e3993c051746a085ed5abca188816b	packets/dia-20261221-0059/implement-mail-status-answer/files/slices/sync.js	synthetic fixture: slices cut for the packet, not a product tree
 5b1b8465b5424cc8a1465cc6d52ff7781ddba0d1999f6254640f882577f9d29d	packets/dia-20261221-0417/implement-report-unsaved-mailing-layout/files/check-patched.py	packet harness: a packet's own checker
 cfb8c7297277f1d3fc58160535dc0cf4e0d655ecf56f3616fb6e7bdda41465ac	packets/dia-20261222-0214/implement-overlay-trace-reports-the-edge-it-leaves/files/arm1/overlay-trace.py	not found in the delivery, gor, gorav, kni or middots history - the provenance test of 2026-12-25 (blob sha against every object of each history). A five-history statement, not a claim about authorship.
 1eb8bc7d5e6d1220f8617871034ca672b631d659f1a72255254ee937e9a8dfb9	packets/dia-20261222-0214/implement-overlay-trace-reports-the-edge-it-leaves/files/arm2/overlay-trace.py	not found in the delivery, gor, gorav, kni or middots history - the provenance test of 2026-12-25 (blob sha against every object of each history). A five-history statement, not a claim about authorship.

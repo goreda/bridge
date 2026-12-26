@@ -7,7 +7,7 @@ files/fixture/arm1/scan.tsv	1275	f8a5530e5f468bd40c013965ebe1a187f4d7742a792a3ac
 files/fixture/arm2/mpv.conf	6804	e9eb63d3aa36cc0c9cdab60eb6592783d9debad4b16b075fdc7bdc0bfa1502e1	data	present	
 files/fixture/arm2/scan.tsv	1190	09b0bdf37df96fc550f89597acf18e38a7c9d85c2f34d21a1810b381e01b9f6f	data	present	
 files/pins.tsv	978	2253de3c2b278a5abd02d188f49433d0d824fc143b4e1bc5729cc6fc76937f9d	data	present	
-files/slices/mpv.conf	6781	b7f7e571f43c67cbda1439ee2c5bd713825a9011b1c67b3901ac6cd587d397cd	data	present	
+files/slices/mpv.conf	6781	b7f7e571f43c67cbda1439ee2c5bd713825a9011b1c67b3901ac6cd587d397cd	data	removed	slices-purge-2026-12-26 privacy
 files/slices/scan.tsv	1190	09b0bdf37df96fc550f89597acf18e38a7c9d85c2f34d21a1810b381e01b9f6f	data	present	
 run.sh	977	757450c08de7e278ec535bc829d183dcda5f91be96c2baec2ef380de96944d8e	check	present	
 files/fixture/arm1/SubtitleController.swift	6905	4b9a7486b8507856b292a50c19ed3f855394df9f1f866c1d71cb8eea6290d7b2	data	removed	071748820 privacy

@@ -9,7 +9,7 @@ files/fixture/arm2/admin.js	1008	f16cb65a42d641fab6db08c7da8a2c66fddc14b089115d0
 files/fixture/arm2/first_line.txt	4	626e40367602fe56cb5b14c1df78f2b5c043b44e415d64c89d0d980492e42588	data	present	
 files/fixture/arm2/scan.tsv	106	1c1de7be9c5d6f6580fb6ed6336b6dd2ad3f775d245e665740ccc4a75d86d699	data	present	
 files/pins.tsv	506	8ad64593e32a2757ef6bdf7adaadc43805a58cb6a3783fb7373dca48d01118a7	data	present	
-files/slices/admin.js	951	bde71948ec843e8741b2107289dc27038e44bc5914bf229737443cd92a767cdd	data	present	
+files/slices/admin.js	951	bde71948ec843e8741b2107289dc27038e44bc5914bf229737443cd92a767cdd	data	removed	slices-purge-2026-12-26 privacy
 files/slices/first_line.txt	4	626e40367602fe56cb5b14c1df78f2b5c043b44e415d64c89d0d980492e42588	data	present	
 files/slices/scan.tsv	106	1c1de7be9c5d6f6580fb6ed6336b6dd2ad3f775d245e665740ccc4a75d86d699	data	present	
 run.sh	1009	c9a664c9392188ca0502b84a0740a9de37c76abe9468ce7dda10dbc042f21c5b	check	present	
