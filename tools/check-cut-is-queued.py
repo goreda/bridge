@@ -121,6 +121,18 @@ def stamp_ok(d):
 MANIFEST_ONLY = {}
 
 
+def cut_today(d):
+    """True when the directory's own stamp is today's date: the cut window this gate's rule is about.
+
+    Main, 2026-12-26 21:20: fixing a file in a cut directory from last week is not a new cut, and demanding a queue
+    row for every card in it would either add rows that say "queued" about work nobody is doing, or block the fix.
+    The exclusion is printed and counted - an exclusion nobody can see is the same fault as a count with no fact
+    behind it.
+    """
+    m = re.search(r"dia-(\d{8})-(\d{4})$", d.name)
+    return bool(m) and m.group(1) == datetime.datetime.now().strftime("%Y%m%d")
+
+
 def cut_dirs_from_paths(paths):
     """A cut directory is one whose diff touches something other than MANIFEST.tsv.
 
@@ -513,6 +525,7 @@ def main(argv):
         return 0
     cards = bad = internal = 0
     markerless = []
+    historical_dirs = historical_cards = 0
     for d in dirs:
         ok, why = stamp_ok(d)
         if not ok and str(d) in ahead_frozen():
@@ -548,6 +561,13 @@ def main(argv):
                           f"and no queue to check")
                     bad += 1
             elif not queued(card, want) and not closed_now(card):
+                if not cut_today(pathlib.Path(d)):
+                    # A directory stamped before today is not this run's cut: its cards are counted and named as
+                    # historical, not refused.
+                    historical_cards += 1
+                    print(f"CUT_QUEUED_HISTORICAL {card}: no row in {want}, and the cut directory is not today's "
+                          f"({d}); counted, not refused")
+                    continue
                 print(f"CUT_QUEUED_MISSING {card}: no row in {want} (cut in {d})")
                 bad += 1
     note_manifest_only()
