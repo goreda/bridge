@@ -50,14 +50,19 @@ def main(argv):
         days = int(argv[argv.index('--stale-days') + 1])
     quiet = '--quiet' in argv
     now = datetime.datetime.now(datetime.timezone.utc)
-    bad, pending, stale, landed = [], 0, [], 0
+    bad, pending, stale, landed, unmarked = [], 0, [], 0, []
     for n, r in rows():
         acc = r.get('acceptance', '')
         commit = r.get('landing_commit', '')
         if r.get('status') == 'landed' and not commit:
             bad.append((n, r))
-        if acc == 'landed' or (acc in ('accepted', 'accepted-pending-landing') and commit):
+        # `landed` counts the rows that name a landing commit, whatever their acceptance cell says. Counting only
+        # the rows whose acceptance cell already agrees is how a counter reports a subset and calls it a total
+        # (main, 2026-12-26 21:10): on that day every row had an empty landing_commit and the total was 0.
+        if commit:
             landed += 1
+            if acc != 'landed':
+                unmarked.append((n, r.get('card', ''), acc or '(empty)'))
         if acc in ('accepted', 'accepted-pending-landing') and not commit:
             pending += 1
             when = r.get('dispatched_at', '')
@@ -72,6 +77,9 @@ def main(argv):
     for n, r in bad:
         print('LANDED_CLAIM line=%d %s: status says landed, landing_commit is empty'
               % (n, r.get('card', '')))
+    for n, card, acc in unmarked:
+        print('LANDED_UNMARKED line=%d %s: a landing commit is on the row and acceptance says %s'
+              % (n, card, acc))
     if not quiet:
         for age, n, card in sorted(stale, reverse=True):
             print('STALE_ACCEPTED line=%d %s: accepted %d days ago, no landing commit, no named blocker'

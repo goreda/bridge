@@ -55,13 +55,23 @@ def main(argv):
             unexpected.append((start, card))
         if fields != len(hdr):
             print('EDIT_ROW_WIDTH line=%d fields=%d header=%d' % (start, fields, len(hdr)))
+    changed_cards = set()
+    for start in changed:
+        f = after[start - 1].split('\t') if start - 1 < len(after) else []
+        if len(f) > icard:
+            changed_cards.add(f[icard])
+    # A row shift loses a card as easily as it corrupts one, and the loss is the quieter fault: the edit says it
+    # changed a card, and that card's row is not among the changed lines at all.
+    missing = [c for c in expect if c not in changed_cards]
+    for c in missing:
+        print('EDIT_EXPECTED_MISSING %s: this card was expected to change and no row of it did' % c)
     for n, card in unexpected:
         print('EDIT_UNEXPECTED line=%d card=%s: this row was not one of the cards the edit meant to change'
               % (n, card or '(none)'))
-    print('EDIT_SUMMARY rows_before=%d rows_after=%d changed_rows=%d expected_cards=%d unexpected=%d'
+    print('EDIT_SUMMARY rows_before=%d rows_after=%d changed_rows=%d expected_cards=%d unexpected=%d missing=%d'
           % (len([l for l in before[1:] if l.strip()]), len([l for l in after[1:] if l.strip()]),
-             len(changed), len(set(expect)), len(unexpected)))
-    return 1 if unexpected else 0
+             len(changed), len(set(expect)), len(unexpected), len(missing)))
+    return 1 if (unexpected or missing) else 0
 
 
 if __name__ == '__main__':
