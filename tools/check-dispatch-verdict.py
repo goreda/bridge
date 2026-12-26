@@ -66,6 +66,14 @@ def main():
             if r.returncode == 0:
                 return True
         return False
+    no_commit_debt, no_commit_seen = {}, set()
+    debt_path = pathlib.Path('tools/landed-no-commit-debt.txt')
+    if debt_path.exists():
+        for ln in debt_path.read_text(encoding='utf-8').split('\n'):
+            if not ln.strip() or ln.startswith('#'):
+                continue
+            c, _, d = ln.partition('\t')
+            no_commit_debt.setdefault(c.strip(), set()).add(d.strip())
     findings, need, closed, empty = [], set(), 0, 0
     unverified = 0
     for n, ln in enumerate(lines[1:], start=2):
@@ -127,6 +135,22 @@ def main():
         elif status == 'landed' and verified != 'yes':
             findings.append('%s:%d LANDED_NOT_VERIFIED %s verdict landed but landing_verified=%r'
                             % (a.dispatch, n, card, verified))
+        # 2026-12-26 (main): landing_verified=yes and an empty landing_commit may not share a row. A verified cell
+        # with nothing to verify reads green on the return path and sends the next reader looking for a landing that
+        # the row never named; the row is written when the commit is known, and until then it is not written.
+        # The rule starts today, so the rows written before it are carried in a shrink-only debt list, keyed by card
+        # and the digest of the status text it carried: a card alone would let the same card's text change and stay
+        # covered. A row not in the list is a finding; a list row whose finding is gone is reported so the list has
+        # to shrink rather than quietly outlive its need.
+        if verified == 'yes' and not (cells[li].strip() if li < len(cells) else ''):
+            dg = hashlib.sha256(cells[ci].encode()).hexdigest()
+            if card in no_commit_debt and dg in no_commit_debt[card]:
+                no_commit_seen.add(card)
+                print('%s:%d LANDED_NO_COMMIT %s [debt] landing_verified=yes with an empty landing_commit'
+                      % (a.dispatch, n, card))
+            else:
+                findings.append('%s:%d LANDED_NO_COMMIT %s landing_verified=yes with an empty landing_commit'
+                                % (a.dispatch, n, card))
         # resolution is not asked of the published cell any more: the sha is not published, so this gate cannot
         # resolve it. It asks landing_verified, which the seat fills from its own resolution in the product
         # repository, and it refuses a published sha outright (LANDING_SHA_PUBLISHED above).
@@ -147,6 +171,9 @@ def main():
                 if re.search(r'(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{8,}(?![0-9a-f])', cell):
                     findings.append('%s:%d CELL_HEX notes cell carries %r' % (notes.name, ln_no, cell[:60]))
                     break
+    for card in sorted(set(no_commit_debt) - no_commit_seen):
+        print('LANDED_NO_COMMIT_DEBT_STALE %s the row no longer carries landing_verified=yes with an empty commit, '
+              'so the debt entry has to leave the file' % card)
     for card in sorted(set(baseline) - need):
         findings.append('%s BASELINE_STALE %s the row no longer needs the exception' % (a.baseline, card))
     for f in findings:
