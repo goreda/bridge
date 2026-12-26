@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""A row that says `landed` must name the commit it landed as.
+
+Main, 2026-12-26 21:06: on that day 27 rows carried status=landed and an empty landing_commit, and one of them
+also said its landing was verified. "Accepted but not landed" is a missing record; "landed" with nothing behind
+it is a false statement, and the second is the heavier fault. So this check refuses the second outright, and
+counts the first so it cannot go quiet again.
+
+It also splits the accepted rows into the two states main asked for:
+  accepted-pending-landing  accepted, and no landing commit
+  landed                    accepted, and the landing commit is on the row
+and marks a pending row `stale-accepted` when it is older than the threshold (main, 2026-12-26: two days - the
+card that started this was lost in three, which is hearing about it after the fact).
+
+A named blocker keeps the stamp off but not the row out of the count: a card waiting on the owner's decision is
+still not landed, and the number at the top of the round is about the work, not about the stamp.
+
+Usage:
+    tools/check-landed-claims.py [--stale-days N] [--quiet]
+Exit: 0 = no landed row lacks a commit, 1 = at least one does.
+"""
+import datetime
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DISPATCH = ROOT / 'docs' / 'DISPATCH.tsv'
+# A row whose state already says it is not waiting on a landing. Naming one of these is a named blocker.
+NOT_WAITING = {'blocked', 'parked', 'withdrawn', 'retired', 'superseded', 'void', 'not-a-card', 'not-landed'}
+BLOCKED_WORDS = re.compile(r'(?i)\b(blocked by|awaiting (the )?owner|owner decision|gate refused)\b')
+
+
+def rows():
+    lines = DISPATCH.read_text().split('\n')
+    hdr = lines[0].split('\t')
+    out = []
+    for i, ln in enumerate(lines[1:], 2):
+        if not ln.strip():
+            continue
+        f = ln.split('\t')
+        f += [''] * (len(hdr) - len(f))
+        out.append((i, dict(zip(hdr, f))))
+    return out
+
+
+def main(argv):
+    days = 2
+    if '--stale-days' in argv:
+        days = int(argv[argv.index('--stale-days') + 1])
+    quiet = '--quiet' in argv
+    now = datetime.datetime.now(datetime.timezone.utc)
+    bad, pending, stale, landed = [], 0, [], 0
+    for n, r in rows():
+        acc = r.get('acceptance', '')
+        commit = r.get('landing_commit', '')
+        if r.get('status') == 'landed' and not commit:
+            bad.append((n, r))
+        if acc == 'landed' or (acc in ('accepted', 'accepted-pending-landing') and commit):
+            landed += 1
+        if acc in ('accepted', 'accepted-pending-landing') and not commit:
+            pending += 1
+            when = r.get('dispatched_at', '')
+            try:
+                at = datetime.datetime.fromisoformat(when.replace('+0300', '+03:00').replace('+03:00', '+03:00'))
+            except ValueError:
+                continue
+            age = (now - at.astimezone(datetime.timezone.utc)).days
+            named = r.get('status') in NOT_WAITING or bool(BLOCKED_WORDS.search(r.get('verdict_source', '')))
+            if age >= days and not named:
+                stale.append((age, n, r.get('card', '')))
+    for n, r in bad:
+        print('LANDED_CLAIM line=%d %s: status says landed, landing_commit is empty'
+              % (n, r.get('card', '')))
+    if not quiet:
+        for age, n, card in sorted(stale, reverse=True):
+            print('STALE_ACCEPTED line=%d %s: accepted %d days ago, no landing commit, no named blocker'
+                  % (n, card, age))
+    oldest = max((a for a, _n, _c in stale), default=0)
+    print('LANDED_CLAIMS landed=%d landed_without_commit=%d accepted_pending_landing=%d stale_accepted=%d '
+          'stale_after_days=%d oldest_stale_days=%d' % (landed, len(bad), pending, len(stale), days, oldest))
+    print('LANDED_CLAIMS_RED landed_without_commit=%d' % len(bad) if bad else 'LANDED_CLAIMS_OK landed_without_commit=0')
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv[1:]))
