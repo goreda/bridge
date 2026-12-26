@@ -44,10 +44,13 @@ def scratch(no_rename_detection=False):
     open(os.path.join(d, "d", "keep.txt"), "w").write("one\ntwo\nthree\n")
     open(os.path.join(d, "d", "mover.txt"), "w").write("a\nb\nc\nd\ne\nf\ng\nh\n")
     os.makedirs(os.path.join(d, "tools"), exist_ok=True)
-    helper = run(["git", "show", "%s:tools/land-patch.sh" % BASE], REPO)
-    if helper.returncode != 0:
-        return None, "the helper is not readable at %s" % BASE[:10]
-    open(os.path.join(d, "tools", "land-patch.sh"), "w").write(helper.stdout)
+    # The helper is read from the working tree, not from a fixed commit: a witness pinned to a base can only ever
+    # measure the helper as it was at the cut, so it can never assert that the change landed. Read from the tree and the
+    # same witness is red before the change and green after it (2026-12-26).
+    helper_path = os.path.join(REPO, "tools", "land-patch.sh")
+    if not os.path.exists(helper_path):
+        return None, "the helper is not readable at %s" % helper_path
+    open(os.path.join(d, "tools", "land-patch.sh"), "w").write(open(helper_path).read())
     run(["git", "add", "-A"], d)
     run(["git", "commit", "-qm", "base"], d)
     return d, ""

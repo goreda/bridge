@@ -56,6 +56,11 @@ value checked by `git cat-file --batch-check`:
 The two numbers a reader has to keep apart: 9 is one column, 14 is three columns and the clearance file. A single count that
 does not say which columns it read is not a count.
 
+**Measured again on 2026-12-26 at `4bb60863d`**, by the same witness against the live ledger: `pins=1273 unresolved=614
+malformed=1`. The figure moved because the ledger grew and because the count is taken against the objects this clone holds
+after a fetch; the 14 above stays as the cut's measurement at `aad4209c9`, and neither number is the card's subject. The
+premise is that no gate resolves pins at all, and that is still true at this revision.
+
 ## What the witness measures
 
 `bash run.sh` runs `files/check.py`, which resolves the pins of three shipped fixture ledgers and then the live ledger:
