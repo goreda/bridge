@@ -1,0 +1,6 @@
+base_pin	path	first_line	bytes	self_sha256
+	SPEC.md	1	3685	cc886c58056f8cdc8f5444fe17b37292a6589bb2606aa7b5e663d69f60c1eebd
+	LANDING.txt	1	182	17487e546e52fd0deefa857cfd1088100f2b4ade8859f71d4bd146f9b66ffff3
+	files/target.tsv	1	51	b56be386b6f055f8ee9155c4485511a512d2c894bf890d9eb3464e07e4ef4d0e
+	files/check_card_coordinates.py	1	4653	c86c79941acc9bd1fed4ffa345f849c241b19a50173e376861b7fc85aaddc663
+	run.sh	1	79	4fdba0d56574607e4bf5dcb308145db14b4a7621001bd2ee1fd8fd693031dcdb
