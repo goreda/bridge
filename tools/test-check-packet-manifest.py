@@ -37,8 +37,8 @@ def main():
     fail = 0
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)
-        good = packet(root, "cut/good", {"SPEC.md": b"card\n"}, ["SPEC.md"])
-        bad = packet(root, "cut/bad", {"SPEC.md": b"card\n", "EXTRA.md": b"unlisted\n"}, ["SPEC.md"])
+        good = packet(root, "dia-cut/good", {"SPEC.md": b"card\n"}, ["SPEC.md"])
+        bad = packet(root, "dia-cut/bad", {"SPEC.md": b"card\n", "EXTRA.md": b"unlisted\n"}, ["SPEC.md"])
 
         ok = subprocess.run([sys.executable, str(CHECK), str(good)], capture_output=True, text=True)
         if ok.returncode != 0 or "PACKET_MANIFEST_OK" not in ok.stdout:
@@ -62,7 +62,7 @@ def main():
         if "AUDIT_PACKET_MANIFESTS packets=2 ok=1 stale=1" not in audit.stdout:
             print("FAIL the audit did not count one stale packet: %r" % audit.stdout)
             fail = 1
-        if "STALE packets/cut/bad" not in audit.stdout:
+        if "STALE packets/dia-cut/bad" not in audit.stdout:
             print("FAIL the audit did not name the stale packet: %r" % audit.stdout)
             fail = 1
 
@@ -82,7 +82,7 @@ def main():
         # The other direction: a clean tree must print the tree's own numbers, not a silent zero.
         clean_root = Path(tmp) / "clean"
         clean_root.mkdir()
-        packet(clean_root, "cut/only", {"SPEC.md": b"card\n"}, ["SPEC.md"])
+        packet(clean_root, "dia-cut/only", {"SPEC.md": b"card\n"}, ["SPEC.md"])
         clean = subprocess.run([sys.executable, str(CHECK), "--all", "--root", str(clean_root)],
                                capture_output=True, text=True)
         if clean.returncode != 0 or "PACKET_MANIFEST_OK scope=tree packets=1 rows=1" not in clean.stdout:
