@@ -100,7 +100,19 @@ def ancestor_report(state, rows, head):
     for (card, ref), _st in state.items():
         if ref:
             refs.setdefault(card, []).append(ref)
-    fix, key, unknown, cleared = [], [], [], 0
+    # The row's clearance is what its NEWEST clearance row says. Reading every historical value let a card that once
+    # cleared a real ref count as resolved even after its newest row replaced that ref with a label (in2-222, 2026-12-26).
+    latest, latest_at = {}, {}
+    for r in csv.DictReader(open(CLEARANCE, encoding="utf-8"), delimiter="\t"):
+        card = (r.get("card") or "").strip()
+        ref = (r.get("cleared_ref") or "").strip().lower()
+        when = (r.get("cleared_at") or "").strip()
+        if card and ref and when >= latest_at.get(card, ""):
+            latest[card], latest_at[card] = ref, when
+    fix, key, cleared, resolved = [], [], 0, 0
+    recorded, unver = [], []
+    hexref = re.compile(r'^[0-9a-f]{7,40}$')
+    place = re.compile(r'recorded\s+(?:in|at|on|elsewhere:?)\s+(\S.*)$', re.I)
     for r in rows[1:]:
         if len(r) <= max(col, card_i, pin_i):
             continue
@@ -108,33 +120,63 @@ def ancestor_report(state, rows, head):
             continue
         cleared += 1
         card, pin = r[card_i].strip(), r[pin_i].strip().lower()
-        cand = [x for x in refs.get(card, []) if pin and (x.startswith(pin) or pin.startswith(x))]
-        if cand:
+        card_refs = refs.get(card, [])
+        # one outcome per row, decided in this order: a ref that resolves, then a value that names where the record
+        # lives, then nothing that can be checked. Counting a row in two buckets is the defect this replaces.
+        if [x for x in card_refs if pin and (x.startswith(pin) or pin.startswith(x))]:
+            resolved += 1
             continue
-        anc = []
-        for ref in refs.get(card, []):
-            got = git("merge-base", "--is-ancestor", ref, pin)
-            if got.returncode == 0:
-                anc.append(ref)
-            elif got.returncode not in (0, 1):
-                unknown.append((card, pin, ref, (got.stderr or "git could not answer").strip().splitlines()[:1]))
-        if not anc:
+        anc, here, said = [], None, []
+        for ref in card_refs:
+            if hexref.match(ref):
+                got = git("merge-base", "--is-ancestor", ref, pin)
+                if got.returncode == 0:
+                    anc.append(ref)
+                elif got.returncode not in (0, 1):
+                    said.append((ref, (got.stderr or "git could not answer").strip().splitlines()[:1]))
+                else:
+                    fix.append((card, pin))
+                continue
+            m = place.search(ref)
+            if m and m.group(1).strip():
+                here = here or (ref, m.group(1).strip().rstrip('.'))
+            else:
+                said.append((ref, ["neither a ref nor a label naming where the record lives"]))
+        if anc:
+            resolved += 1
+            ref = anc[0]
+            same = git("diff", "--name-only", ref, pin, "--", "packets/*/" + card, "returns/" + card)
+            if same.returncode != 0:
+                unver.append((card, pin, ref, (same.stderr or "git could not diff").strip().splitlines()[:1]))
+                continue
+            key.append((card, pin, ref, "yes" if not same.stdout.strip() else "no"))
+        elif here:
+            recorded.append((card, pin, here[0], here[1]))
+        elif said:
+            for ref, why in said:
+                unver.append((card, pin, ref, why))
+        elif not card_refs:
             fix.append((card, pin))
-            continue
-        ref = anc[0]
-        same = git("diff", "--name-only", ref, pin, "--", "packets/*/" + card, "returns/" + card)
-        if same.returncode != 0:
-            unknown.append((card, pin, ref, (same.stderr or "git could not diff").strip().splitlines()[:1]))
-            continue
-        key.append((card, pin, ref, "yes" if not same.stdout.strip() else "no"))
     for card, pin in fix:
         print("CLEARANCE_ANCESTOR_FIX %s pin=%s no cleared_ref is an ancestor of the pin - the cell claims a clearance this packet never got" % (card, pin[:9]))
     for card, pin, ref, same in key:
         print("CLEARANCE_ANCESTOR_KEY %s pin=%s cleared_ref=%s card_files_identical=%s - the card's own files are unchanged between the refs, which is not proof the clearance's evidence survived; the row is a decision about the key and not a defect" % (card, pin[:9], ref[:9], same))
-    for card, pin, ref, why in unknown:
-        print("CLEARANCE_ANCESTOR_UNKNOWN %s pin=%s ref=%s %s" % (card, pin[:9], ref[:9], why))
-    print("CLEARANCE_ANCESTOR rows_cleared=%d fix=%d key=%d unknown=%d - fix rows are to be fixed; key rows are a decision about the key, not a defect" % (cleared, len(fix), len(key), len(unknown)))
-    return 1 if (fix or unknown) else 0
+    # The label case is counted per CARD, not per row: a value that is not a ref and names where the record lives is a
+    # property of the card's newest clearance row, and one card can sit behind several DISPATCH rows. Counted apart from
+    # the row counts so the two units are never added together.
+    labels = []
+    for card, ref in sorted(latest.items()):
+        if hexref.match(ref):
+            continue
+        m = place.search(ref)
+        labels.append((card, ref, m.group(1).strip().rstrip('.') if m and m.group(1).strip() else None))
+    for card, ref, where in labels:
+        if where:
+            print("CLEARANCE_ANCESTOR_RECORDED %s newest_cleared_ref=%r record_at=%s - the value is not a ref and says where the clearance record lives; the claim is carried by that record, not by this tree" % (card, ref, where))
+        else:
+            print("CLEARANCE_ANCESTOR_UNVERIFIABLE %s newest_cleared_ref=%r - the value is not a ref and does not say where the record lives, so the clearance claim cannot be checked" % (card, ref))
+    print("CLEARANCE_ANCESTOR rows_cleared=%d resolved=%d fix=%d key=%d | cards_with_label=%d label_names_a_record=%d label_says_nothing=%d - three outcomes counted apart: resolved (the clearance resolves at the pin or an ancestor), recorded_elsewhere (the value names where the record lives), unverifiable (nothing says where, and the claim cannot be checked - red). fix rows are to be fixed; key rows are a decision about the key, not a defect" % (cleared, resolved, len(fix), len(key), len(labels), len([x for x in labels if x[2]]), len([x for x in labels if not x[2]])))
+    return 1 if (fix or [x for x in labels if not x[2]]) else 0
 
 
 def main():
