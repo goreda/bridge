@@ -1,7 +1,7 @@
 path	bytes	sha256	role	state	removed_by
 LEDGER-NOTE.md	231	f8d40b6b7d723d2f058460361103020539d3a612fdb2d0228ce535f6f4090c84	note	present	
-SPEC.md	3158	60e5d593961bac7fab708eb9b0d65ff8843d26b582efd1ee67fc63d3b9803a3d	card	present	
+SPEC.md	3131	aba774ba0616022ad038a7f410a6363b01d672bfdcb19fbe84d6ba5d115515b7	card	present	
 files/check-gor-provider-recipe-order.py	2275	66fd267e3a07fa687b86422c5523dbd9904118d594e01a7147d6c6a0a54162af	payload	present	
 files/check-pins.py	1207	3246dd92f39516ea9a63e5bcb4d2ba8f827de5a75a29631e25599b3515f4906a	payload	present	
 files/pins.tsv	102	182e8dde59713bd2b75d8037477e83cee4dcaaa7f173f3fc6f4c2efbfd02fb77	payload	present	
-run.sh	2535	44cff67a356d9eea0279bf218cf64fa54ea6b957cb3c0cd6d6711e721091fe22	check	present	
+run.sh	2508	0878432255f0e7fd19c4a40b92e75719ba172a530677cb0b7b80937ef3223830	check	present	

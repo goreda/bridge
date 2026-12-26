@@ -6,7 +6,7 @@ files/check-structure-v5.sh	14543	d0b2d98422bd264b1177ce03769f595484059dec92e047
 files/check-structure-v6.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload	present	
 files/fixture-broken/docs/STATIONS.tsv	6	6b6269d5404d77b9f11b4dd98327eba507e77ae402ba1a575d237b9bee7df27d	payload	present	
 files/fixture-clean/docs/STATIONS.tsv	6	6b6269d5404d77b9f11b4dd98327eba507e77ae402ba1a575d237b9bee7df27d	payload	present	
-files/gates.tsv	413	ce0577a7ed5c7165541d61f4b814994940af3ff73195a569fa2a74dc910e057a	data	present	
+files/gates.tsv	386	68916be2415e8d07352189225a7372da236c6c7f5d77fe60d724bb80d7872468	data	present	
 run.sh	942	42b000a9b6437ecde94c997f4a3576d9aba4d7eb3c285202a2faa56943c74577	check	present	
 files/fixture-broken/Sources/gor/Media/Probe.swift	160	c5f653142e0fae3268ba60c1d4acdf7ad3594fc393198ee7e07c11f74cc2750a	payload	removed	5e7f139d5 privacy
 files/fixture-broken/Sources/gor/Media/ProbeUser.swift	120	f174e123512190aaee11d2b34886f6c90661cf0c80de79a916d20cbf149b2110	payload	removed	5e7f139d5 privacy

@@ -1,19 +1,19 @@
 path	bytes	sha256	role	state	removed_by
-TASK.md	4916	9406e3ae37aa5a6a70c4537966babcd8f4ecf8244d33bf82c364e3bce335b198	card	present	
+TASK.md	4889	434c9d44e2bd6e3cab960752a10c0d5f30f977a76668292d2fcd455f8c4ad60b	card	present	
 files/routed/.ledger.tsv	132120	7f3d12e53301e655588c2fbd485260a3c670419dde55599bcc50b017fd4bed19	payload	present	
-files/routed/.regen-names.tsv	4756	d53bb42593c2011f2faf720970ba900be6c582b08d1f2d545d67da6a0f8cca86	payload	present	
-files/routed/.regen-sites.tsv	12560	00d497d334d714a59dd9ee373459c0bce33a5e8daf50cbf130a40932a9c9f548	payload	present	
-files/routed/.regen.tsv	4756	d53bb42593c2011f2faf720970ba900be6c582b08d1f2d545d67da6a0f8cca86	payload	present	
+files/routed/.regen-names.tsv	4729	74f0bef5242412e91cb630f6e2aba55288f7467b64f9b042faaf530adfb11d25	payload	present	
+files/routed/.regen-sites.tsv	12533	8c7474556a82dc95a23f7a9af81609b670a2c366e113de91407614c53868dde7	payload	present	
+files/routed/.regen.tsv	4729	74f0bef5242412e91cb630f6e2aba55288f7467b64f9b042faaf530adfb11d25	payload	present	
 files/routed/absent-names.txt	3115	600afcda61f04c0200eb10dea8a750b66ac33082908186ed20c015b4e554bc1d	payload	present	
 files/routed/inventory-rows.tsv	88682	7135cc120c5e32941656f6025d658624e75493db27dc06d2b31f1eaa8fb95a0d	payload	present	
 files/routed/inventory.py	5637	aaa8cef53291903dc9aa36e8425bebe13f87b0083c51d8f75633f777b9fd7838	payload	present	
 files/routed/ledger_check.py	4492	e0243fbc59a49f2b39a9159d12b3c0e35cfdc2bd569f18cded3a7a07e91c10cf	payload	present	
 files/routed/ledger_from_table.py	1659	e376da9bcaed0d83a24115fc93dbcb00a4d9442c3d1fd194ba333b290384d52f	payload	present	
-files/routed/routed-names.tsv	4756	d53bb42593c2011f2faf720970ba900be6c582b08d1f2d545d67da6a0f8cca86	payload	present	
-files/routed/routed-sites.tsv	12560	00d497d334d714a59dd9ee373459c0bce33a5e8daf50cbf130a40932a9c9f548	payload	present	
+files/routed/routed-names.tsv	4729	74f0bef5242412e91cb630f6e2aba55288f7467b64f9b042faaf530adfb11d25	payload	present	
+files/routed/routed-sites.tsv	12533	8c7474556a82dc95a23f7a9af81609b670a2c366e113de91407614c53868dde7	payload	present	
 files/routed/routed_names.py	5681	ab0140c158039cf854c1a1a018a0a4f38b44ac09fae6e277d2a026990d07221d	payload	present	
 files/routed/sites_check.py	1146	33803e9aab74245f2f5cee995d481c364462c76878f1b11f3abc3308ce1db871	payload	present	
-run.sh	859	e190d76a40650f980020f5d3d573010ba09315cf7bb36361b7340fd7ed4429ec	check	present	
+run.sh	832	594a6bbb6a2b5bf545078bb0166c1561cfdf0f05e7f13ec8be399e7bdece9838	check	present	
 routed/absent-names.txt	-	-	payload	never-carried	-
 routed/inventory-rows.tsv	-	-	payload	never-carried	-
 routed/ledger_from_table.py	-	-	payload	never-carried	-
@@ -21,9 +21,9 @@ routed/routed-names.tsv	-	-	payload	never-carried	-
 routed/routed-sites.tsv	-	-	payload	never-carried	-
 routed/routed_names.py	-	-	payload	never-carried	-
 routed/.ledger.tsv	132120	7f3d12e53301e655588c2fbd485260a3c670419dde55599bcc50b017fd4bed19	payload	prefix-duplicate	-
-routed/.regen-names.tsv	4756	d53bb42593c2011f2faf720970ba900be6c582b08d1f2d545d67da6a0f8cca86	payload	prefix-duplicate	-
-routed/.regen-sites.tsv	12560	00d497d334d714a59dd9ee373459c0bce33a5e8daf50cbf130a40932a9c9f548	payload	prefix-duplicate	-
-routed/.regen.tsv	4756	d53bb42593c2011f2faf720970ba900be6c582b08d1f2d545d67da6a0f8cca86	payload	prefix-duplicate	-
+routed/.regen-names.tsv	4756	d53bb42593c2011f2faf720970ba900be6c582b08d1f2d545d67da6a0f8cca86	payload	bytes-elsewhere	-
+routed/.regen-sites.tsv	12560	00d497d334d714a59dd9ee373459c0bce33a5e8daf50cbf130a40932a9c9f548	payload	bytes-elsewhere	-
+routed/.regen.tsv	4756	d53bb42593c2011f2faf720970ba900be6c582b08d1f2d545d67da6a0f8cca86	payload	bytes-elsewhere	-
 routed/inventory.py	5637	aaa8cef53291903dc9aa36e8425bebe13f87b0083c51d8f75633f777b9fd7838	payload	prefix-duplicate	-
 routed/ledger_check.py	4492	e0243fbc59a49f2b39a9159d12b3c0e35cfdc2bd569f18cded3a7a07e91c10cf	payload	prefix-duplicate	-
 routed/sites_check.py	1146	33803e9aab74245f2f5cee995d481c364462c76878f1b11f3abc3308ce1db871	payload	prefix-duplicate	-

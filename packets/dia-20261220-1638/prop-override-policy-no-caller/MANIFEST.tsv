@@ -1,7 +1,7 @@
 path	bytes	sha256	role	state	removed_by
 SPEC.md	2045	342d9f4f216c161051e6d229925a49b5c2b1e9b692044a7bba48edcdafa5df7e	card	present	
 files/check.py	1877	abd20fb8689f4b16a0c24a152f315ec7be4cba6276e77444c41aa0dbfe7e45a8	payload	present	
-files/pins.tsv	938	6d331fcc47d706f5911682d899c013e2aaa40a1c52790715bde69aa3bbb63ced	data	present	
+files/pins.tsv	857	b81e2b5d5bff31bd9303c6caae213b3dc4e84a9cc3165fdd3a40579114b3b00e	data	present	
 run.sh	913	2bd3f3a7c3548a848b52b5f1bf635b3dbce4dacb0d9da830015fd8658b0536b9	check	present	
 files/fixture/arm1/SubtitleController.swift	6905	4b9a7486b8507856b292a50c19ed3f855394df9f1f866c1d71cb8eea6290d7b2	data	removed	071748820 privacy
 files/fixture/arm1/SubtitlePlan.swift	30519	3842a55857391b1ae9b9604052fc7d317e77e2dc597a81432843e825ed4fa0af	data	removed	071748820 privacy

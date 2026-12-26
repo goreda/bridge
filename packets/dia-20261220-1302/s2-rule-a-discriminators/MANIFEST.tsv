@@ -1,6 +1,6 @@
 path	bytes	sha256	role	state	removed_by
 SPEC.md	2827	c45a9496caedb058d920548f45653f2d1c410aef2851f4c2f941e5c71ed525a1	card	present	
-files/check-discriminators.py	4369	c702fec78591c04d97969a0c115d2fc30b9f398194fdde41b87fd3579c12b64e	payload	present	
+files/check-discriminators.py	4342	52bb4c55abdef578fba48da2f0c5e043b698d2c24b52bda52e2d61d61f6ffb71	payload	present	
 files/check-structure-after-declaration-only.sh	27678	b8b3d3c50060c80597336468141245af689ddadec0b8c89889664bb14235fd5c	payload	present	
 files/check-structure-after-header-bound.sh	28026	2c2fac8b1e5cbdaf9d7f993e91881b62bcf57460b6db7d78c79c1c0a0340b8a8	payload	present	
 files/check-structure-before.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload	present	

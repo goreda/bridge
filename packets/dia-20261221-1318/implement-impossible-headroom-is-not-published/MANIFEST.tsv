@@ -1,5 +1,5 @@
 path	bytes	sha256	role	state	removed_by
-SPEC.md	4619	88607c3df93f4fc62202045a2d242de0f3e52f60950754196dda4191c77867d5	card	present	
+SPEC.md	4592	0e11820cdb2023ee9d45c3d5f9a03e7ba7482932ad87fc40c92d326319f81a26	card	present	
 files/arms.tsv	170	1d52574659d87216309031d1ec2872427eb642fff39df10e06eed181287653fb	data	present	
 files/check.py	2788	d26d0df0acfbfbb8b57994bc146afc368304ec806deee0768886f0b0a678e75c	payload	present	
 files/pins.tsv	1011	1135df543aec8e0fd5d2766ea445556530615a4a7a7d40da5c5e07537b10ca49	data	present	

@@ -1,6 +1,6 @@
 path	bytes	sha256	role	state	removed_by
 SPEC.md	2134	a283bc9beddf64860cf50e64dbddb20be539ea77e2a3cb363212a3271d1e476a	card	present	
-files/check-stem.py	3807	bbd301e4f36c9dad29f4cd171292531e8f6f7eda66f2cc66eee0c167766e750d	payload	present	
+files/check-stem.py	3780	255f6fa11870cc081c344d4d302ee1ae63efb3ca822b7831bbe9746312b86696	payload	present	
 files/check-structure.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload	present	
 files/fx-hyphen-name/docs/STATIONS.tsv	9	f26a0a9bbe7b18acb2fd04854f2fe5ab0bfdb66102a24983823d47b41ff761b1	payload	present	
 files/fx-plain-name/docs/STATIONS.tsv	9	f26a0a9bbe7b18acb2fd04854f2fe5ab0bfdb66102a24983823d47b41ff761b1	payload	present	

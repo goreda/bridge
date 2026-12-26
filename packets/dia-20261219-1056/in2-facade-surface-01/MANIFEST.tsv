@@ -1,6 +1,6 @@
 path	bytes	sha256	role	state	removed_by
 LEDGER-NOTE.md	101	1983d7ae8b5c7f63edfd795213f85982777ab362d3c54ae8b9f4256aeee52f05	payload	present	
-TASK.md	2227	92ab1ecf8f478ad68725121a370d77b7bb06e304622b53e2c2a348da747aee35	card	present	
+TASK.md	2200	9b8204172761de8c094d93e33bd122bfd4da6e14dc65065f13335d05d1af155c	card	present	
 files/facade/example-ledger.tsv	1542	a522742d63cef3fd555d5a21402074f76b8656021578231937e3e0285d59eb8b	payload	present	
 files/facade/inventory.py	5637	aaa8cef53291903dc9aa36e8425bebe13f87b0083c51d8f75633f777b9fd7838	payload	present	
 files/facade/ledger_check.py	4492	e0243fbc59a49f2b39a9159d12b3c0e35cfdc2bd569f18cded3a7a07e91c10cf	payload	present	

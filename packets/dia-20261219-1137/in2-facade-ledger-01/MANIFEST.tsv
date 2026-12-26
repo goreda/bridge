@@ -1,6 +1,6 @@
 path	bytes	sha256	role	state	removed_by
 LEDGER-NOTE.md	100	e86c2b9b84e9e79f5bb6924417aa0bc0b380c66ddfaca984b9e2929bced5fbd8	payload	present	
-TASK.md	3590	c25738ee5a7d210ddea91f14eb97182e4b8f4d95f346215bdb8c51b0d369468f	card	present	
+TASK.md	3563	9302d625a6dd78f8740d66e9e1db763e56982ea917f6eb4e501798c59956602f	card	present	
 files/ledger/fixture/inventory.tsv	251	19bc29333d04e367dfbefd5de95bef0f93ba8363057e98ff1ddd578ef7b036eb	payload	present	
 files/ledger/fixture/routed-names.tsv	152	bb8c22a8a73985a42dfc6391d273efdc71326b1dcd09234bbe0e51c0dcc43092	payload	present	
 files/ledger/fixture/routed-sites.tsv	149	08f54aaabeb12a9e6be1a67ba467e4a35cff8379d2496f3f95daea1a97d09c5b	payload	present	

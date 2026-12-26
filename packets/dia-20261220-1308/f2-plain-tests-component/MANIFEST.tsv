@@ -1,6 +1,6 @@
 path	bytes	sha256	role	state	removed_by
-SPEC.md	3604	e49b25bf68b759c4794b0d6966b59aeb982dce73d46ca48150d27427b159cd5c	card	present	
-files/check-f2-plain.py	4661	c2aabc071ba31fea3b5b6ccc4a00e1dfb08af2d1ed8c7f76ae1403dd97013b51	payload	present	
+SPEC.md	3577	309e62bb1a8d7119f0b158d5d65f021e036e14dd3bb3b46b6b7713ff021d858e	card	present	
+files/check-f2-plain.py	4634	546883f49d2b24a59b6845e04c03ad9ee14f543b8d9c2652a940b6e4a211dce8	payload	present	
 files/check-structure-after.sh	28081	21892e6f2c42347d1d92d42025c6e0ebfe6473f8f186241a39ea98bac60c4c55	payload	present	
 files/check-structure-before.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload	present	
 files/fx-hyphen-tests/docs/STATIONS.tsv	12	bdd83682e726276f770417cf74bdf645639fa87cb629db57745b53a5e669e5de	payload	present	

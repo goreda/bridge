@@ -1,7 +1,7 @@
 path	bytes	sha256	role	state	removed_by
 LEDGER-NOTE.md	237	d54bae77e277ee613ef8fc407a2d4ad028d383587c09a0e6a9177640695bc219	note	present	
-SPEC.md	2974	323fa9a23bf1e77ff0ed4bcb34ddc58ffe295219e734daf7000e779272e91052	card	present	
+SPEC.md	2947	0a477ff3b0c262593fe1a047381a78aade64b0fe936f06f95723c5338881cb08	card	present	
 files/check-gor-whisper-pin.py	2031	0a9170a22b5648687419b084bd84e39d1c1627eb735dfbec10e4d02c830ee3de	payload	present	
 files/check-pins.py	1207	3246dd92f39516ea9a63e5bcb4d2ba8f827de5a75a29631e25599b3515f4906a	payload	present	
 files/pins.tsv	141	c96ffce0515d6368fd8e2f488b7c1148942a8c4b92f311bc2a6b01af31b62f12	payload	present	
-run.sh	2185	5815119605e7012d6676ef74b4567864e4c83d97bd756bfda1679cceee43208c	check	present	
+run.sh	2158	9e4bc4c6823f06bb3cab8f652bbac79b4ec2dfac88857e5ac655bd498b3f69fd	check	present	

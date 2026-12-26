@@ -1,5 +1,5 @@
 path	bytes	sha256	role	state	removed_by
-TASK.md	6087	ea08646f29a014f6c4ed95d58e977a7517000eb6378ec7c28b5f6198a3d4e15d	card	present	
+TASK.md	6035	04e0c8548241aa28f25242ad90d4e352788600d7abb5e37e237db1187da1c607	card	present	
 files/check/layer-check.sh	2354	621df8f4acd57d551920a96dabc3d32bfdbec72bf6ed584f9b072a77dc93a737	payload	present	
 files/fixture-clean/LAYER-MAP.md	120	73d68da6a2309fb7386b7e55382ae14ca24d27bd6b4ec650fff92016431cc31e	payload	present	
 files/fixture-upward/LAYER-MAP.md	120	73d68da6a2309fb7386b7e55382ae14ca24d27bd6b4ec650fff92016431cc31e	payload	present	

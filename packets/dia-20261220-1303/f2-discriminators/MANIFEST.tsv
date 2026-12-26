@@ -1,6 +1,6 @@
 path	bytes	sha256	role	state	removed_by
 SPEC.md	3113	2490b976de7926fc64da6dea5bc969a5174fa67b083440b82f453f0885848e8c	card	present	
-files/check-f2-disc.py	5027	d29b0040f8e7914fdae40b82977d142893c35c507dc67aec0d94b5399aa5bc7c	payload	present	
+files/check-f2-disc.py	5000	a3b25800377bdd96a26ca6a78c52f6b8e0d95d714735b549023a01b4bdbaf7a9	payload	present	
 files/check-structure-after.sh	28081	21892e6f2c42347d1d92d42025c6e0ebfe6473f8f186241a39ea98bac60c4c55	payload	present	
 files/check-structure-before.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload	present	
 files/f2-after.txt	1010	8604f0fa41924d16c99bfb9c250a3acc2adc7a8f6a61d618272ad248f52ee145	data	present	

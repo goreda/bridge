@@ -8,4 +8,4 @@ files/fixture/vendor-manifest.tsv	518	6e0ecd82900dac7c071f4da3b6732df2919ea580dd
 files/fixture/vendor/mpv/bin/mpv	6	afd9cf8f7c8ac0018e004e5666fdf56beab15cb321de5f3b6aa85930e53a0a43	payload	present	
 files/fixture/vendor/node/lib/libnode.dylib	7	5889468730cead5b2a225d39d8b340e7b8b322e9c7f362568d3c09da43b1493f	payload	present	
 files/pins.tsv	224	162c950f815c86efc23149eecd04425f2622fc739da0fa81d83f09578daad862	payload	present	
-run.sh	1907	69fcc0dca9a225f44f41271b7886ad3f35f3ec2da704cebbf3c6a55b6ceda63d	check	present	
+run.sh	1880	162a9fb9ad0219da90ed4e820b37f517db51e4b309842419a0e1cd82134a3036	check	present	

@@ -1,5 +1,5 @@
 path	bytes	sha256	role	state	removed_by
-TASK.md	2215	963afe3def8042c8565b2815b3d9c94b14271460a82fe08cbcb6eeaae96e809d	card	present	
+TASK.md	2161	8c73c3f518d9a1c0c9c5939566d15a11f09108bd5c682ab8fd3b3c5bfb03ef22	card	present	
 run.sh	124	18a982a9efae343dbdb78faf2fe920f6c83aed18501ddb069fc50f843bafc1e9	check	present	
 files/Package.swift	-	-	payload	removed	071748820 privacy
 files/Sources/GorAVSubtitles/ASSParser.swift	-	-	payload	removed	5e7f139d5 privacy

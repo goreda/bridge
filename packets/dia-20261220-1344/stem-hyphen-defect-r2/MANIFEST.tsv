@@ -1,7 +1,7 @@
 path	bytes	sha256	role	state	removed_by
 RESTORED.md	829	3bdb04bdcc837d05158989aa39a7d8db15acbf78fc10f8c5523cdc1c1cd48f16	payload	present	
-SPEC.md	3045	ec9d4a7bec7453b6d19265f206ce4dbcdcdb95cbf3dcc703c95a153e4067e105	card	present	
-files/check-stem-r2.py	4817	4dec369baebe1a563b7d42f5fa7285543bfbd1ed4d191b04fb5c2f54d071ac21	payload	present	
+SPEC.md	3018	8338ee52c0a13a2d478e678adf40b73901c30ce53906152374ef1594541459f4	card	present	
+files/check-stem-r2.py	4790	2601da9dd539ff9aa7b15be6801ecc9c67c71d18624e5ab3bb118c949ccb631b	payload	present	
 files/gate-a.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload	present	
 files/gate-b.sh	27445	5ad59c90464ec3c96facef61666adab82d43d5293016cf6280b0af2c7bc24607	payload	present	
 files/input/docs/STATIONS.tsv	9	f26a0a9bbe7b18acb2fd04854f2fe5ab0bfdb66102a24983823d47b41ff761b1	payload	present	

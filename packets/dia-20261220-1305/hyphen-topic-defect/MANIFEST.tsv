@@ -5,6 +5,6 @@ files/check-structure-v5.sh	14543	d0b2d98422bd264b1177ce03769f595484059dec92e047
 files/check-structure-v6.sh	27444	08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9	payload	present	
 files/fixture-control/docs/STATIONS.tsv	14	48288bb471a8514c2731c4a398fe7e501a855c5c9a436dc48c8b7fe72136d16a	payload	present	
 files/fixture-hyphen/docs/STATIONS.tsv	15	84d20aaa65ef3cc81f936cf13ad15a9660a25fd0523b8204a8e7509c387fa9d7	payload	present	
-files/gates.tsv	344	02475131ed1c6fc393608eb47f926607d05cb1c71272865269bc54f75069e305	data	present	
+files/gates.tsv	317	b14a22b6e64219b30de079e93f087118ada5de82ed8da4096b40ec162ea66951	data	present	
 files/hyphen-topic-files.tsv	1809	dc93402c3394b97474ca84706118b03441003d5163730f581bc6ce6538ca7aeb	data	present	
 run.sh	438	dd467e3ae31d6e85d792fe283a2d88a07a90f8e55ab953afa7bec3d038463211	check	present	

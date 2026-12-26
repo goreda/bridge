@@ -1,5 +1,5 @@
 path	bytes	sha256	role	state	removed_by
-SPEC.md	4702	9ae842aef2a90b8b5833452a5e9853b9ecbf22221aa2c3a102756568f73cf1c6	card	present	
+SPEC.md	4675	4b3d57541b3508893299e046c1163eabc1ef0f7cbc02c364f42cf905fac0881e	card	present	
 files/arms.tsv	186	7db34c2d25962070a8678671c6e15d46924cd8c3f12a3fb256cad4c542dacb59	evidence	present	
 files/check.py	3093	0bdc37fe24084e5cded375ac267d9290c3a6f4f99778d311e5f80ab8aaee0092	evidence	present	
 files/claim-fields.txt	80	9e491db31a5b623d1bd12fde7f2463e27654df86da59a552404520b5b717201b	evidence	present	

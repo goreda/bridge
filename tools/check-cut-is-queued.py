@@ -298,7 +298,7 @@ def correction(base):
             continue
         if line.startswith("--- a/") or line.startswith("diff --git") or line.startswith("@@"):
             continue
-        if not cur:
+        if not cur or pathlib.PurePosixPath(cur).name == "MANIFEST.tsv":
             continue
         if line.startswith("-"):
             pending.append(line[1:])

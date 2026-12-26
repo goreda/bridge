@@ -1,5 +1,5 @@
 path	bytes	sha256	role	state	removed_by
 SPEC.md	1704	2ab92616fbba8ac7117237197743d6015fd4d6fc84c7c9103ae734e635829112	card	present	
 files/check-latest-stale.py	2212	236fe70f2774daa53af23bc1110651bf07a3a38f3069c11c08ba2b354cde55b8	payload	present	
-files/snapshots.tsv	1979	b0270b4b5aad39b11d439ac43a3d57269b3ecbdc3384427e1df52cad5911cd65	payload	present	
+files/snapshots.tsv	1547	942014ca314083b1a5ceb52b180d5390f187671ab0e2941874ae90e89f3135bf	payload	present	
 run.sh	437	e4356b074cfab4e7404467b0980b0905bd28fdf83a88ad0a3d48fdfd860a396b	check	present	
