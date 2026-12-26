@@ -1,7 +1,7 @@
 path	bytes	sha256	role	state	removed_by
 README.md	352	2d3a2d90a335a44a1d0b7231da016e7561185465f07a252d565705eab3c42b4f	payload	present	
 SPEC.md	3503	e6a843a2c83999f24da9e9996b41a8d79585bb92eee27dd6bfd408ac7c5100be	payload	present	
-SUPERSEDED.md	578	44b73dfe60576478705b33b5966bd05b9a8e723ba21b33a96c5f0c10797a398f	marker	present	
+SUPERSEDED.md	584	8616dd22cb04fa457b0b9fda9dacf6d074f16d42aacc43a0172e84e0e0b9e79a	marker	present	
 files/SECRET-SCAN.txt	239	82437b28b01ea94ea613d100a573e213f2dd335dafbb36bf15fa580bcb65d296	evidence	present	
 files/arms.tsv	193	cab521bc57e66b2d0abf5db6a255bce1d3b567aca5d970f272136c0d827aa3e8	evidence	present	
 files/check.py	1618	203cf2b7ed3c7ee447ab7dee0af70a49549d0c46dd8ead9e1877fda9ebe1dc72	evidence	present	

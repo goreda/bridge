@@ -1,4 +1,4 @@
 path	bytes	sha256	role	state	removed_by
-SPEC.md	1319	f617821081f175c2dda70aad60fe625343a984748464dc7e3b125b9434f37d50	payload	present	
+SPEC.md	1325	2cada264971c4d799a9e0e7000f1387f48cfc6835e6abbacad0629c7d9601ae4	payload	present	
 files/check-two-digests.py	1147	c969d348c85d8ca4bedfcdf69dc0fe768e7f4ad38c5dff914af2c6b8b0151654	payload	present	
-run.sh	1699	e1ea2417e3906840b5dd94de4fba7e2f462fa138cb876b2a38790e5691c9d9a9	payload	present	
+run.sh	1673	b1d9716b9644b601a2969f004926ff60a27dd58352a48e7d002e69f09ce1de9f	payload	present	
