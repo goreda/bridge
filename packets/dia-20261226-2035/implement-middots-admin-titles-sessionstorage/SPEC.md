@@ -56,7 +56,7 @@ no product source bytes are carried here, that the card text and the target row 
 manifest describes the bytes on disk. It does not check the target row - a check that cannot see the value must not read
 as one that saw it.
 
-**Deliverable.** One patch, applicable to the base bytes the private assignment names, carrying the acceptance above and
+**Deliverable.** One patch, against the base bytes the private assignment names, carrying the acceptance above and
 exactly one LEDGER row. The card carries no peer id, and the return's receipt line is prefixed `desk receipt:`.
 
-Executable acceptance: the desk runs `bash run.sh` and its output stands alone; the lab delivers a patch applicable to the base bytes the private assignment names, the acceptance tests above, and one LEDGER row.
+Executable acceptance: the desk runs `bash run.sh` and its output stands alone; the lab delivers a patch against the base bytes the private assignment names, the acceptance tests above, and one LEDGER row.
