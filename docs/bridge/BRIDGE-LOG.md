@@ -740,3 +740,11 @@ Base `d297b663a`. rows 14852, packets 6005 unrowed 0 unreadable 0, deliveries 22
 round 364 | 2026-12-26 17:58 +03 | desk seat (croupier) | **identical to 363 except the age of the newest cut; nothing landed and nothing moved.**
 
 Base `0d456a63a`. rows 14852, packets 6005 unrowed 0 unreadable 0, deliveries 22 unrowed 0, returns 496 unmarked 0, wrong sha bridge 0 gorav 0 instinct 0, unbound_pin_missing 0 unbound_pin_wrong 0, acceptance rows 1057 accepted 261 not-accepted 0 disputed 6 unrecorded 790. pin_packets_2h 0 (newest `packets/dia-20261225-1615`, age 1543 min), cards_dispatched_2h 0, returns_received_2h 0. Cut: zero cards; the queue holds 6 rows and every one already has a packet directory.
+
+Measure change 18:05 +03 (from round 365): the round line names what `placed` and `pulled` count, and the queue's own
+state is printed beside them as a separate field. The reason is a line that read `placed 0` next to `queue 6 rows, all
+cut` and was read as "nothing is waiting to land" for twenty-six hours. `placed` is the set of product files in HEAD that
+no ledger row covers, and `pulled` is the set of return directories with no pulled mark; neither of them is the queue.
+`tools/queue-state.py` now prints `pending`, and splits it into `full_packet` (the packet carries files/ or run.sh) and
+`not_built` (a task and no build), because those two are different work. Measured at `94e58b20c`: pending=6,
+full_packet=3, not_built=3, landing_assertion=1.
