@@ -18,7 +18,12 @@ Exit 0 clean, 1 findings, 2 could not read its input.
 """
 import argparse, hashlib, os, pathlib, re, subprocess, sys
 
-CLOSED = {'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'blocked', 'parked', 'cleared', 'unrecorded', 'withdrawn', 'superseded', 'not-a-card', 'retired', 'void'}
+CLOSED = {'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'blocked', 'parked', 'cleared',
+          'unrecorded', 'withdrawn', 'superseded', 'not-a-card', 'retired', 'void',
+          # 2026-12-26 (main, 21:23): these are STATES, not findings. The acceptance column gained
+          # accepted-pending-landing and derived-not-verified today, and a gate that reads a new state as an open
+          # verdict turns today's correction into twenty false reds tomorrow - and a gate nobody reads.
+          'accepted-pending-landing', 'derived-not-verified'}
 
 def main():
     ap = argparse.ArgumentParser()
