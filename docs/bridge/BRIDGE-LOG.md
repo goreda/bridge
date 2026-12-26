@@ -674,3 +674,13 @@ bad=0 unrecorded=0`, cuts_last_2h=0 (newest `packets/dia-20261225-1615`, age 882
 rows, every packet directory present, `check-cut-is-queued --window 24` cards=8 violations=0.
 
 Two consecutive rounds with the same numbers and no red is the state the cadence rule expects, so the wake stays hourly.
+
+round 355 | 2026-12-26 07:57 +03 | desk seat (croupier) | **nothing red, and the only number that moved is the cut-queue window sliding off this morning's cards.**
+
+Base `9755f828c`. packets 6005 unrowed 0, deliveries 22 unrowed 0, returns 496 unmarked 0, wrong sha 0, unbound_pin 0/0,
+acceptance rows=1056 accepted=261 not-accepted=0 disputed=6 unrecorded=789, `dispatch verdicts checked=99 unresolved=11
+bad=0 unrecorded=0`, cuts_last_2h=0 (newest `packets/dia-20261225-1615`, age 942 min), cut: 0 cards - every `QUEUE-DESK.md`
+row's packet directory exists, `check-cut-is-queued --window 24` reads cards=5 violations=0.
+
+`cards=5` against 354's `cards=8` is the window, not a change on the tree: the 24-hour window now starts after this
+morning's 07:55, 08:01 and 07:39 cuts. The card count itself is unchanged and no violation appeared.
