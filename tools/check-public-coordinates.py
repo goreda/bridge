@@ -531,9 +531,18 @@ def main():
             if args.lines:
                 found = ', '.join('%s=%d' % (k, len(v)) for k, v in h.items() if v)
                 print('PUBLIC_COORDINATES %s:%d %s' % (name, n, found))
-    print('PUBLIC_COORDINATES_TOTALS lines=%d product_sha=%d product_file=%d file_line=%d symbol_line=%d sources_path=%d files=%d code_case=%d'
-          % (red_lines, totals['product_sha'], totals['product_file'], totals['file_line'],
-             totals['symbol_line'], totals['sources_path'], len(FILES), totals['code_case']))
+    # Two lines, never one (main, 2026-12-26 19:46): a coordinate is a pointer into the private tree, and a camelCase
+    # symbol name is a name, not a pointer. The migration's finish line is about coordinates only; mixing the symbol
+    # count into it makes "nothing left" unreachable and turns the gate into noise. The symbol class keeps its own line
+    # and its own card, so it is neither closed nor dropped.
+    coords = (totals['product_sha'] + totals['product_file'] + totals['file_line']
+              + totals['symbol_line'] + totals['sources_path'])
+    print('PUBLIC_COORDINATES_TOTALS lines=%d coordinate_hits=%d product_sha=%d product_file=%d file_line=%d '
+          'symbol_line=%d sources_path=%d files=%d'
+          % (red_lines, coords, totals['product_sha'], totals['product_file'], totals['file_line'],
+             totals['symbol_line'], totals['sources_path'], len(FILES)))
+    print('PUBLIC_COORDINATES_SYMBOLS hits=%d code_case=%d - a symbol name is a name, not a coordinate: its own class, '
+          'its own card, not part of the coordinate totals above' % (totals['code_case'], totals['code_case']))
     coord_rc = coord_baseline_classes(args.write_baseline)
     surface_rc = docs_surface_classes(args.write_baseline)
     packets_rc = packets()
