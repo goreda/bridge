@@ -75,13 +75,39 @@ ASKING = re.compile(r"wait(?:s|ing)?\s+(?:on|for)\s+(?:\S+\s+){0,4}clearance"
                     r"|pending\s+clearance|clearance\s+pending", re.I)
 
 
+def card_files(card, ref):
+    """The card's own files at a ref: path and blob, for the packet directory named for that card."""
+    out = git("ls-tree", "-r", ref, "--", "packets").stdout.split("\n")
+    want = "/" + card + "/"
+    return {ln.split("\t")[1]: ln.split()[2] for ln in out if ln and want in ln}
+
+
 def state_for(state, card, pin):
-    """The state a row carries: a clearance binds only at the pin it read, and a short pin is the commit it abbreviates."""
+    """The state a row carries: a clearance binds at the pin it read, and it carries to a re-cut when the card's own
+    files are byte-identical at the new pin.
+
+    Measured on 2026-12-26: two cards were cleared, then re-cut (and one had product bytes purged from its packet), so
+    the pin moved and this function answered `not-asked` about a card whose clearance record was still true and whose
+    card text was unchanged. Two seats then read the same row two ways - the cell said cleared, this derivation said
+    not-asked - and a reader had no way to tell which to believe. The rule is now one rule in one place: the clearance
+    carries when the bytes it read are the bytes at the pin.
+    """
     pin = (pin or "").strip().lower()
     hits = [(ref, s) for (c, ref), s in state.items() if c == card and ref and pin
             and (ref.startswith(pin) or pin.startswith(ref))]
     if hits:
         return hits[0][1]
+    for (c, ref), s in sorted(state.items()):
+        if c != card or not ref or not pin:
+            continue
+        if len(ref) == 40 and len(pin) == 40:
+            # The card's TEXT is what a clearance reads: a re-cut adds a directory and a purge removes payload, and
+            # neither changes what the card asked for. So the carry is decided by the card text files that exist at
+            # both refs and are byte-identical, not by the whole packet directory.
+            a, b = card_files(card, ref), card_files(card, pin)
+            text = [p for p in set(a) & set(b) if p.rsplit("/", 1)[-1] in ("SPEC.md", "TASK.md")]
+            if text and all(a[p] == b[p] for p in text):
+                return s
     return "not-asked"
 
 
