@@ -1,6 +1,6 @@
 # in2-202 - OBS-F01, OBS-F02: a refused video-geometry input names the field that failed
 
-Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `HostTransform.swift` has blob `c019ff4d` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
+Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `HostTransform.swift` has blob `[product blob]` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
 
 Provenance: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 
@@ -8,7 +8,7 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 Rank 9 of `BACKLOG-IN2TINCT.md`'s 15:33 refill, from the architect's missing-fields table `docs/OBS-MISSING-FIELDS-2026-12-11.tsv` (rows `OBS-F01`, `OBS-F02`). Measured at the base:
 
-- `Sources/GorAVPlaybackCore/HostTransform.swift`, 4,427 B, 80 lines, blob `c019ff4d`, sha256 `7d9e3f3f355689d6...`
+- `Sources/GorAVPlaybackCore/HostTransform.swift`, 4,427 B, 80 lines, blob `[product blob]`, sha256 `7d9e3f3f355689d6...`
 - `effectiveVideoRect` `:67-75` refuses four inputs with one guard, `:68`: `guard drawableW > 0, drawableH > 0, frameW > 0, frameH > 0 else { return nil }`
 - `effectiveVideoGeometry` `:77-80` propagates the same `nil` at `:78`
 

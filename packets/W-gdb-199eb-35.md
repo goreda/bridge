@@ -7,7 +7,7 @@ Complete target attached: [AppDelegate.swift](../199ef/W-gdb-199eb-35/AppDelegat
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/App/AppDelegate.swift)
 Attachment SHA256: 27ab4c7c2466c53273af2c961b63e611db59247930cc9f15ebea2701f1ac0de7
 Projection: source complete except one owner-message identifier removed from a comment (line 3367, replaced by "[owner message id removed]"); no executable behavior omitted. The Blob above is the git blob of the unredacted file at the pin; the attachment SHA256 is of the redacted bytes.
-Previous pin: archive/gor/Sources/gor/App/AppDelegate.swift@37ccb29b7403bbc35b276ab5600947979de42f7d blob c5178dc12fdea2630a7636907a2ce9c38f7cb37e (superseded by the pin above)
+Previous pin: archive/gor/Sources/gor/App/AppDelegate.swift@37ccb29b7403bbc35b276ab5600947979de42f7d blob [product blob] (superseded by the pin above)
 
 Change: Keep PiP source replacement from reopening a second process or leaving stale overlay.
 Return: the whole changed target file, preserving the same relative product path. No excerpt/private-repo access is needed to read this input. Include changed symbols, base SHA, known limits and actual output. Do not create a satellite file; newly required source files need an explicit block line naming them. If a station writer has since moved the target, return the conflict and current destination evidence before editing.

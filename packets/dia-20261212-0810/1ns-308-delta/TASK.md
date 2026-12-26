@@ -2,7 +2,7 @@
 
 **Acceptance, one sentence:** a refusal that today answers one bare `false`/`nil` names its condition, and the existing signature keeps answering exactly what it answered before.
 
-**This card is a delta, not a whole file.** `files/PhotonAdmission.delta.patch` applies to `Sources/GorAVPlaybackCore/PhotonAdmission.swift` at gorav main `4b651d8d` - `base=ad4d4137 lines=434`. The base copy beside it is a record of the exact bytes the delta was cut against, not something to install.
+**This card is a delta, not a whole file.** `files/PhotonAdmission.delta.patch` applies to `Sources/GorAVPlaybackCore/PhotonAdmission.swift` at gorav main `4b651d8d` - `base=[product blob] lines=434`. The base copy beside it is a record of the exact bytes the delta was cut against, not something to install.
 
 ```
 hunks=1 removed=6 added=50 outside_region=0

@@ -4,7 +4,7 @@ Status: startable source/emitter task, not accepted parity. Consuming integrator
 
 ## Exact inputs
 
-Bridge ref `14c53ca`, path `inputs/198k/mpv/scripts/photon-chrome.lua`, git blob `563eebc6cc7f10474283fb2092d0130a7e414d57`, SHA256 `d0ebe78af3dd3d2ed13bdd7d2f0960f7803cf31e709b96a40191c78285ee92ca`, 39969bytes. Verify these bytes before work; fail visibly on mismatch. Shared helper, if needed: same ref `inputs/198k/mpv/scripts/photon-common.lua`, blob `762a731a930a0bb76b029b7c33ca782ce85bf47b`, SHA256 `827d96e2cc7ab0c56861383d8e8fe0a7834bd545e99c934e9ec5f03acb57b4f7`.
+Bridge ref `14c53ca`, path `inputs/198k/mpv/scripts/photon-chrome.lua`, git blob `[product blob]`, SHA256 `d0ebe78af3dd3d2ed13bdd7d2f0960f7803cf31e709b96a40191c78285ee92ca`, 39969bytes. Verify these bytes before work; fail visibly on mismatch. Shared helper, if needed: same ref `inputs/198k/mpv/scripts/photon-common.lua`, blob `[product blob]`, SHA256 `827d96e2cc7ab0c56861383d8e8fe0a7834bd545e99c934e9ec5f03acb57b4f7`.
 
 The existing published file is the entire source of the template, constants and substitutions. Do not fetch/copy any private source or invent a replacement template. Do not read or supply TEX_BLUENOISE, media, fonts or user state. This packet does not need grain or any texture resource.
 

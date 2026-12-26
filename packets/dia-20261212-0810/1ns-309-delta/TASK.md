@@ -2,7 +2,7 @@
 
 **Acceptance, one sentence:** a frame the adaptive look cannot measure names the condition - a zero width, a zero height, a zero stride, an overflowing row size, a stride smaller than one row, an overflowing row offset, an overflowing frame size, a buffer shorter than the frame - instead of answering the same `nil` as "not dark".
 
-**This card is a delta, not a whole file.** `files/StereoLookProducer.delta.patch` applies to `Sources/GorAVPlaybackCore/StereoLookProducer.swift` at gorav main `4b651d8d` - `base=bba6e10d lines=417`. The base copy beside it records the exact bytes the delta was cut against; it is not something to install.
+**This card is a delta, not a whole file.** `files/StereoLookProducer.delta.patch` applies to `Sources/GorAVPlaybackCore/StereoLookProducer.swift` at gorav main `4b651d8d` - `base=[product blob] lines=417`. The base copy beside it records the exact bytes the delta was cut against; it is not something to install.
 
 ```
 hunks=2 removed=11 added=62 outside_region=0

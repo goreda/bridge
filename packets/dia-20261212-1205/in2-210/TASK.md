@@ -6,7 +6,7 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 ## Why this row
 
-Measured at the pin, `Sources/GorAVMacShell/AudioUnitSink.swift` - **94,024 B, 1,588 lines, git blob sha1 `c99229f0`**:
+Measured at the pin, `Sources/GorAVMacShell/AudioUnitSink.swift` - **94,024 B, 1,588 lines, git blob sha1 `[product blob]`**:
 
 - line **1** is `#if canImport(AppKit) && canImport(CoreAudio)`
 - line **1587** is its `#endif`

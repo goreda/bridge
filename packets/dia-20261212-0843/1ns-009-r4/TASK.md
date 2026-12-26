@@ -9,10 +9,10 @@ measurement; Gate B belongs to the macOS runner.
 
 | file | blob | lines | bytes | sha256 |
 |---|---|---|---|---|
-| `core/MetalRenderer.swift` | `100d0ddf` | 2777 | 155205 | `0c741cbd...` |
-| `core/MetalPresenter.swift` | `3477b7f5` | 1522 | 87602 | `a2adba08...` |
-| `core/MetalPresenterTelemetry.swift` | `fbe7c64e` | 136 | 6563 | `86147727...` |
-| `cli/MetalCheck.swift` (not edited) | `b9b10e86` | 547 | 33768 | `87feac97...` |
+| `core/MetalRenderer.swift` | `[product blob]` | 2777 | 155205 | `0c741cbd...` |
+| `core/MetalPresenter.swift` | `[product blob]` | 1522 | 87602 | `a2adba08...` |
+| `core/MetalPresenterTelemetry.swift` | `[product blob]` | 136 | 6563 | `86147727...` |
+| `cli/MetalCheck.swift` (not edited) | `[product blob]` | 547 | 33768 | `87feac97...` |
 
 The first two come from `snapshots/main-bytes/gorav-lane-9da4d2f2-card9/`, the last two from the desk's own
 export. `MetalCheck.swift` is untouched by this delta and keeps its blob; that is part of the acceptance.
@@ -42,7 +42,7 @@ files measure.
 
 - All three patches apply to the declared bases; the applied files' sha256 are the values above, and the applied
   line counts are 2,799 / 1,526 / 139.
-- `cli/MetalCheck.swift` after the patch: blob `b9b10e86`, 547 lines - unchanged.
+- `cli/MetalCheck.swift` after the patch: blob `[product blob]`, 547 lines - unchanged.
 - Textual checks: `Error, Sendable, Equatable` on `CloseResidual`; `commitRefused` is not part of this card;
   `close` still has one name; `windowShouldClose` records `residual.pendingCount`.
 

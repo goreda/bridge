@@ -1,6 +1,6 @@
 # in2-198 - PROP-frame-drop-count, PROP-mistimed-frame-count, PROP-vo-delayed-frame-count: three drop rows become one typed, monotonic reading
 
-Block dia-20261212-1104. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `CaptureStats/CaptureStats.swift` has blob `0bd0b1eb` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
+Block dia-20261212-1104. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `CaptureStats/CaptureStats.swift` has blob `[product blob]` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
 
 Provenance: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 
@@ -8,7 +8,7 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 Rank 8 of `BACKLOG-IN2TINCT.md`. The module keeps presenter counters in `CaptureCounter` - eighteen cases, all presenter-side - and nothing for the three decoder rows the lab reports. Measured at the base:
 
-- `Sources/GorAVPlaybackCore/CaptureStats/CaptureStats.swift`, 3,269 B, 74 lines, blob `0bd0b1eb`, sha256 `5c3137980915d12e…`
+- `Sources/GorAVPlaybackCore/CaptureStats/CaptureStats.swift`, 3,269 B, 74 lines, blob `[product blob]`, sha256 `5c3137980915d12e…`
 - `CaptureCounter` (`:4-11`) has `uploads`, `visibleUploads`, `noPixels`, … `ticketRefusals` and **no** decoder drop case
 - grep across the export: no `dropCount`, no `mistimed`, no `delayedFrame` anywhere
 

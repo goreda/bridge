@@ -8,13 +8,13 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 Rank 14 of `BACKLOG-IN2TINCT.md`'s 15:33 refill, from the architect's missing-fields table `docs/OBS-MISSING-FIELDS-2026-12-11.tsv` (row `OBS-F05`). Measured in the supplied export:
 
-- `Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift`, 187,470 B, 3,115 lines, blob `e1294361`, sha256 `1810f77e6af30a1b...` (the video adapter; its header says "AUTHORED_R4 replacement, r5 source revision")
+- `Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift`, 187,470 B, 3,115 lines, blob `[product blob]`, sha256 `1810f77e6af30a1b...` (the video adapter; its header says "AUTHORED_R4 replacement, r5 source revision")
   - re-measured at `d200b350`: **191,214 B, 3,171 lines, blob `0bd743e5`**; 56 lines have moved since the export, so every line anchor below carries its new number beside the old one.
 - the pixel format is named as a string at `:2025` (`pixelFormat: name`), the frame size at `:2026` (`width`/`height`)
   - re-measured at `d200b350653424ff3e6700a022b484134866a7f7` (the file has drifted: 191,214 B, 3,171 lines, blob `0bd743e5`): the pixel format is at **`:2075`**, `selectedStreamIndex: videoStreamIndex, pixelFormat: name,`, line sha1 `5c39651df77d3c8da0ad68c5eecb6ff8c5e651cb`; the frame size is at **`:2076`**, `width: Int(frame.width), height: Int(frame.height),`, line sha1 `6b001be052f0b0a447a4a54715468c09d712798c`
 - the colour facts are NAMED strings with `"unspecified"` when libavutil has none: `:2154-2167`
   - re-measured: the colour block is **`:2444-2450`**, `public struct L3HDRSignalInfo` with `colorPrimaries` at **`:2445`**, line sha1 `cafdf082a67e285ce74afe1af1d0746a3589771a`, and the construction at **`:2499`** `return L3HDRSignalInfo(`, line sha1 `50e7d996b7fe14f325dfd8101be2f98b38ab0472`. The named `"unspecified"` strings are unchanged in kind.
-- `Sources/GorAVFFmpegAdapter/MediaInventory.swift` (12,090 B, 245 lines, blob `d5970f53`) carries the pixel aspect as `pixelAspect: Double?` `:232`
+- `Sources/GorAVFFmpegAdapter/MediaInventory.swift` (12,090 B, 245 lines, blob `[product blob]`) carries the pixel aspect as `pixelAspect: Double?` `:232`
   - re-measured: unchanged - 12,090 B, 245 lines, blob `d5970f53`, and `pixelAspect` is still at **`:232`**, line sha1 `6ec44ae560787e5bc5f8ebdda1ac267417758881`
 - grep across the export: **no** `video-params` anywhere
 

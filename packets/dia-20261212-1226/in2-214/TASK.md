@@ -6,11 +6,11 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 ## Why this row, measured
 
-At the pin, `Sources/GorAVPlaybackCore/LabMusicMode.swift` is **4,299 B, 93 lines, git blob `59550de2`** - a complete classifier (`LabMusicModeSession`, `reset`, `setExplicitAudioOnly`, `setTrackInventory`, `evaluate`) whose header (`:1-5`) calls itself an "additive consumer seam".
+At the pin, `Sources/GorAVPlaybackCore/LabMusicMode.swift` is **4,299 B, 93 lines, git blob `[product blob]`** - a complete classifier (`LabMusicModeSession`, `reset`, `setExplicitAudioOnly`, `setTrackInventory`, `evaluate`) whose header (`:1-5`) calls itself an "additive consumer seam".
 
 **It has no consumer in the product, and that is a measurement, not an impression:** a code search of the shipped tree finds `LabMusicModeSession` in **exactly two files** - the file itself and the **archived** parity harness `archive/kits/b10-musicmode/parity/main.swift` - and `LabMusicPresentation` in **one**, the file itself. The type is shipped and correct and unreachable.
 
-**But the thing it needs already exists.** `GorAVEmbeddedSession.swift` (`Sources/GorAVEmbeddedShell`, **152,506 B / 2,790 lines / blob `33de451f`**) already walks the media inventory, builds `TrackSurfaceContainerTrack(index:kind:codec:language:title:isDefault:isAttachedPicture:)` at `:525-528`, and publishes `.trackSurfaceChanged(TrackSurfaceSnapshot?)` at `:138`. `TrackSurfaceSnapshot` (`Sources/GorAVPlaybackCore/TrackSurface.swift`, **30,240 B / 580 lines / blob `6af1b638`**) carries `trackList: [TrackListEntry]`, and a `TrackListEntry` carries `type` and `isAlbumArt`. Both numbers the classifier wants are already on the surface.
+**But the thing it needs already exists.** `GorAVEmbeddedSession.swift` (`Sources/GorAVEmbeddedShell`, **152,506 B / 2,790 lines / blob `[product blob]`**) already walks the media inventory, builds `TrackSurfaceContainerTrack(index:kind:codec:language:title:isDefault:isAttachedPicture:)` at `:525-528`, and publishes `.trackSurfaceChanged(TrackSurfaceSnapshot?)` at `:138`. `TrackSurfaceSnapshot` (`Sources/GorAVPlaybackCore/TrackSurface.swift`, **30,240 B / 580 lines / blob `[product blob]`**) carries `trackList: [TrackListEntry]`, and a `TrackListEntry` carries `type` and `isAlbumArt`. Both numbers the classifier wants are already on the surface.
 
 So this card does not invent a consumer: it connects an event that is already published to a classifier that already exists.
 
@@ -52,7 +52,7 @@ S1 audio with no video is audio-only, S2 audio plus a real video is video, S3 au
 
 ## Seam or dead weight? The three measurements the row needs
 
-1. **In the shipped tree:** yes - `Sources/GorAVPlaybackCore/LabMusicMode.swift`, blob `59550de2`.
+1. **In the shipped tree:** yes - `Sources/GorAVPlaybackCore/LabMusicMode.swift`, blob `[product blob]`.
 2. **Does it compile:** yes - it built in this card's module run (exit 0).
 3. **Named in a delivery manifest:** no individual manifest names it; it ships as part of the `GorAVPlaybackCore` target directory, which is why it reaches a product without a caller.
 

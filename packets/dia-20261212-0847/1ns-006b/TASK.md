@@ -6,7 +6,7 @@ Second half of card 6; the `LeaseTable` half is card 6 a.
 
 ## Base, verified
 
-`Sources/GorAVNativeProbeKit/PacketFeedMachine.swift`, 117 lines, blob `994626d5d4d55182009370cb493a7f8dd311d5f4`.
+`Sources/GorAVNativeProbeKit/PacketFeedMachine.swift`, 117 lines, blob `[product blob]`.
 
 ## The card's shape could not carry its own acceptance, and the consumer count settles it
 

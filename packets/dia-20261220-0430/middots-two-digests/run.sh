@@ -21,7 +21,7 @@ out=$(python3 files/check-two-digests.py "$ARM" 2>&1); rc=$?
 show "$out" "$rc"
 [ "$rc" -eq 1 ] || { echo "RED_ARM_EXIT_$rc"; fails=$((fails+1)); }
 printf '%s\n' "$out" | grep -qx "content_sha256 mismatch app.js" && echo "OK sha line" || { echo "SHA_LINE_MISSING"; fails=$((fails+1)); }
-printf '%s\n' "$out" | grep -q "^git_blob mismatch app.js manifest=acc818c4f77206723561def6bab9fdf883cd1a7e computed=" && echo "OK blob line" || { echo "BLOB_LINE_MISSING"; fails=$((fails+1)); }
+printf '%s\n' "$out" | grep -q "^git_blob mismatch app.js manifest=[product blob] computed=" && echo "OK blob line" || { echo "BLOB_LINE_MISSING"; fails=$((fails+1)); }
 printf '%s\n' "$out" | grep -qx "DIGESTS_FAIL 7/8" && echo "OK red count" || { echo "RED_COUNT_WRONG"; fails=$((fails+1)); }
 rm -rf "$ARM"
 

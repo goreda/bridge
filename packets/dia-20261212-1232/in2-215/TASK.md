@@ -8,8 +8,8 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 | path | lines | git blob | measured |
 |---|---|---|---|
-| `Sources/hud-state-tests/hud-vectors.json` | 1,230 | `f41fc0a4` | 53,333 B at `7e9446b5` |
-| `Sources/hud-state-tests/main.swift` | 150 | `b4d03e07` | 7,039 B at `7e9446b5` |
+| `Sources/hud-state-tests/hud-vectors.json` | 1,230 | `[product blob]` | 53,333 B at `7e9446b5` |
+| `Sources/hud-state-tests/main.swift` | 150 | `[product blob]` | 7,039 B at `7e9446b5` |
 | `Sources/hud-state-tests/lua-harness.lua` | - | - | **carried** in the tree (present at the pin) |
 
 Read them from the repo at the pin with `git rev-parse 7e9446b5:<path>`; nothing is copied here, so a moved base cannot hide behind a stale copy.

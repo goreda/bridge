@@ -6,7 +6,7 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 ## Why this row
 
-Measured at the pin, `Sources/seek-pacing-tests/ClockScenarioReplay.swift` - **2,930 B, 56 lines, git blob sha1 `d264b537`**:
+Measured at the pin, `Sources/seek-pacing-tests/ClockScenarioReplay.swift` - **2,930 B, 56 lines, git blob sha1 `[product blob]`**:
 
 - line **4** is the header's claim: `// Replays kits/clock-scenarios/scenarios.json against the production AVSyncDecider.`
 - that path is not in the tree: `kits/` carries `cue-batch-fixtures`, `e1-corpus`, `sidecar-fixtures`, `timepos-vectors` and `vtt-fixtures`, and no `clock-scenarios` directory

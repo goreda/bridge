@@ -2,7 +2,7 @@
 
 **Acceptance, one sentence:** a refusal that today answers one bare `false`/`nil` names its condition, and the existing signature keeps answering exactly what it answered before.
 
-**This card is a delta, not a whole file.** `files/PlaybackCore.delta.patch` applies to `Sources/GorAVPlaybackCore/PlaybackCore.swift` at gorav main `4b651d8d` - `base=f257ee4d lines=1690`. The base copy beside it is a record of the exact bytes the delta was cut against, not something to install.
+**This card is a delta, not a whole file.** `files/PlaybackCore.delta.patch` applies to `Sources/GorAVPlaybackCore/PlaybackCore.swift` at gorav main `4b651d8d` - `base=[product blob] lines=1690`. The base copy beside it is a record of the exact bytes the delta was cut against, not something to install.
 
 ```
 hunks=1 removed=10 added=79 outside_region=0

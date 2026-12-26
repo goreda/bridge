@@ -7,7 +7,7 @@ measurement.
 
 ## Base, verified, and it is card 9's result
 
-`Sources/GorAVMetalPresenter/core/MetalPresenter.swift`, blob `5603de2f`, **1,526 lines**, content sha256
+`Sources/GorAVMetalPresenter/core/MetalPresenter.swift`, blob `[product blob]`, **1,526 lines**, content sha256
 `baeaacde...` - the file as it stands after card 9 landed. Cut on this, not on the card's `3477b7f5`/1522: the
 card says `after=9`, and a delta against the pre-9 bytes would revert `closeResidualPending` and
 `residual.pendingCount`.

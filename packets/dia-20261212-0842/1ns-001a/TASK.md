@@ -10,8 +10,8 @@ deltas: site 1-2's target needs the FFmpeg adapter and its fixture, and site 4's
 
 | file | lines | blob | content sha256 |
 |---|---|---|---|
-| `Sources/timing-ledger-tests/ClockScenarioReplay.swift` | 56 | `d264b537` | `4ed363da...` |
-| `Sources/avsync-golden-tests/AVSyncGoldenChecker.swift` | 60 | `9c9805f0` | `45068d51...` |
+| `Sources/timing-ledger-tests/ClockScenarioReplay.swift` | 56 | `[product blob]` | `4ed363da...` |
+| `Sources/avsync-golden-tests/AVSyncGoldenChecker.swift` | 60 | `[product blob]` | `45068d51...` |
 
 Both verified in the desk's box before cutting: blob and line count match the card.
 

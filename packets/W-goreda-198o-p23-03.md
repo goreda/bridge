@@ -4,7 +4,7 @@ Status: startable source/emitter task, not accepted parity. Consuming integrator
 
 ## Exact inputs
 
-Bridge ref `14c53ca`, path `inputs/198k/mpv/scripts/photon-negativ.lua`, git blob `fa540b521c2b32e225ecb0c5dcc8b5e039ee784c`, SHA256 `971f4c189c3e1a54bd556446f110787d6d98c60c449d92d0cd28371463cebb80`, 60714bytes. Verify these bytes before work; fail visibly on mismatch. Shared helper, if needed: same ref `inputs/198k/mpv/scripts/photon-common.lua`, blob `762a731a930a0bb76b029b7c33ca782ce85bf47b`, SHA256 `827d96e2cc7ab0c56861383d8e8fe0a7834bd545e99c934e9ec5f03acb57b4f7`.
+Bridge ref `14c53ca`, path `inputs/198k/mpv/scripts/photon-negativ.lua`, git blob `[product blob]`, SHA256 `971f4c189c3e1a54bd556446f110787d6d98c60c449d92d0cd28371463cebb80`, 60714bytes. Verify these bytes before work; fail visibly on mismatch. Shared helper, if needed: same ref `inputs/198k/mpv/scripts/photon-common.lua`, blob `[product blob]`, SHA256 `827d96e2cc7ab0c56861383d8e8fe0a7834bd545e99c934e9ec5f03acb57b4f7`.
 
 The existing published file is the entire source of the template, constants and substitutions. Do not fetch/copy any private source or invent a replacement template. Do not read or supply TEX_BLUENOISE, media, fonts or user state. This packet does not need grain or any texture resource.
 

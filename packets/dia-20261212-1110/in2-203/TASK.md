@@ -1,6 +1,6 @@
 # in2-203 - OBS-F01, OBS-F02: a stereo admission that does not match says which field failed
 
-Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `StereoLookStageSource.swift` has blob `92d3030f` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
+Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `StereoLookStageSource.swift` has blob `[product blob]` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
 
 Provenance: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 
@@ -8,7 +8,7 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 Rank 10 of `BACKLOG-IN2TINCT.md`'s 15:33 refill, from the architect's missing-fields table `docs/OBS-MISSING-FIELDS-2026-12-11.tsv` (rows `OBS-F01`, `OBS-F02`). Measured at the base:
 
-- `Sources/GorAVPlaybackCore/StereoLookStageSource.swift`, 14,605 B, 276 lines, blob `92d3030f`, sha256 `20f3d9dc7b741942...`
+- `Sources/GorAVPlaybackCore/StereoLookStageSource.swift`, 14,605 B, 276 lines, blob `[product blob]`, sha256 `20f3d9dc7b741942...`
 - `matches(session:source:sourceGeneration:acceptanceEpoch:)` `:101-106` is one Bool over seven conditions: session `:103`, source `:103`, sourceGeneration `:104`, acceptanceEpoch `:104`, then `selectedVideoIndex >= 0`, `uncroppedWidth > 0`, `uncroppedHeight > 0` on `:105`
 - the admission's fields are at `:70-82`; the type is `@_spi(NativeStereoAdmission)`-constructed at `:84-99`
 

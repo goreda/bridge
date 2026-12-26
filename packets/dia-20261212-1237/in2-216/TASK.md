@@ -8,7 +8,7 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 | path | lines | git blob | content sha256 |
 |---|---|---|---|
-| `Sources/GorAVPlaybackCore/IdleReading.swift` | 58 | `811f41b0` | `1e8ee7879ca8e4e9f8ad3a53201784b8c415099aa493590425f4ded510647e3a` |
+| `Sources/GorAVPlaybackCore/IdleReading.swift` | 58 | `[product blob]` | `1e8ee7879ca8e4e9f8ad3a53201784b8c415099aa493590425f4ded510647e3a` |
 
 2,275 B at `7e9446b5`. Read it with `git rev-parse 7e9446b5:Sources/GorAVPlaybackCore/IdleReading.swift`.
 

@@ -6,7 +6,7 @@ Issued under blocks dia-20261210-2355 C/D and dia-20261211-0005.
 ## Base pin
 
 - Snapshot directory: `snapshots/main-bytes/gorav-0c01c0c7/`, gorav main `0c01c0c7036db3feaa9ea3bb3c93eb15f7806e71`.
-- File cut from: `Sources/GorAVPlaybackCore/EmbeddedVolumeState.swift`, sha256 `e95c97abbc107372c6ff5228a2398338c58bc7d2b5771b9815eaa69ea68a15a5`, git blob sha1 `4b41708906135d0bc31b1c2ac97b06ed8c082626`, 9257 bytes, 206 lines.
+- File cut from: `Sources/GorAVPlaybackCore/EmbeddedVolumeState.swift`, sha256 `e95c97abbc107372c6ff5228a2398338c58bc7d2b5771b9815eaa69ea68a15a5`, git blob sha1 `[product blob]`, 9257 bytes, 206 lines.
 - Row milestone: **M1**.
 - `files/base-EmbeddedVolumeState.swift` is that file byte for byte.
 

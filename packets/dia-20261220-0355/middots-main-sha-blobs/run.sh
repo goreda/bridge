@@ -35,7 +35,7 @@ printf " " >> "$ARM/app.js"
 out=$(python3 files/check-main-sha-blobs.py "$ARM" 2>&1); rc=$?
 show "$out" "$rc"
 [ "$rc" -eq 1 ] || { echo "RED_ARM_EXIT_$rc"; fails=$((fails+1)); }
-printf '%s\n' "$out" | grep -q "^blob mismatch app.js claim=acc818c4f77206723561def6bab9fdf883cd1a7e computed=" && echo "OK mismatch line" || { echo "MISMATCH_LINE_MISSING"; fails=$((fails+1)); }
+printf '%s\n' "$out" | grep -q "^blob mismatch app.js claim=[product blob] computed=" && echo "OK mismatch line" || { echo "MISMATCH_LINE_MISSING"; fails=$((fails+1)); }
 printf '%s\n' "$out" | grep -qx "BLOBS_FAIL 2/3" && echo "OK red count" || { echo "RED_COUNT_WRONG"; fails=$((fails+1)); }
 rm -rf "$ARM"
 

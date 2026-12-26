@@ -5,8 +5,8 @@ Project: middots. Work: prove the three blob sha1s `MAIN-SHA.txt` claims.
 ## The gap, and why it is not "there is no checker"
 
 `snapshots/middots-lane1-6db9794/MAIN-SHA.txt` states, in prose, that three blobs were compared
-"three ways" and names their git blob sha1s: `account.js 4e26e159`, `app.js acc818c4`, and
-`service/src/magic-link-routes.mjs 0e4f5826`. Every later middots claim leans on that sentence.
+"three ways" and names their git blob sha1s: `account.js [product blob]`, `app.js [product blob]`, and
+`service/src/magic-link-routes.mjs [product blob]`. Every later middots claim leans on that sentence.
 Nothing in the tree recomputes those three values, so a byte that drifts from `app.js` leaves the
 sentence true-looking and false in fact.
 
@@ -26,6 +26,6 @@ sentence true-looking and false in fact.
 - Green: `python3 files/check-main-sha-blobs.py <snapshot>` -> `BLOBS_OK 3/3`, exit 0.
 - Short list: one claim line removed from `MAIN-SHA.txt` -> `claim count 2 != 3` and `BLOBS_FAIL`, exit 1.
 - Red: one byte appended to `app.js` in a copy that is green first ->
-  `blob mismatch app.js claim=acc818c4f77206723561def6bab9fdf883cd1a7e computed=<sha1>`,
+  `blob mismatch app.js claim=[product blob] computed=<sha1>`,
   `BLOBS_FAIL 2/3`, exit 1.
 - `run.sh` prints `ALL_CHECKS_PASS n=3`.

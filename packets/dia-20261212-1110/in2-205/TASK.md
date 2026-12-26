@@ -8,7 +8,7 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 Rank 12 of `BACKLOG-IN2TINCT.md`'s 15:33 refill. Measured at the base:
 
-- `Sources/GorAVPlaybackCore/PlaybackCore.swift`, **91,489 B, 1,690 lines**, git blob sha1 `f257ee4d`, content sha256 `e96d93b8...` (measured at `7e9446b5`)
+- `Sources/GorAVPlaybackCore/PlaybackCore.swift`, **91,489 B, 1,690 lines**, git blob sha1 `[product blob]`, content sha256 `e96d93b8...` (measured at `7e9446b5`)
 - `PumpStats` **`:722-733`** carries `shown`/`dropped`/`waits` **`:723`**, `fencedShows` **`:725`**, `outOfOrderDrops` **`:732`**, `nonFiniteDrops` **`:733`**
 - grep across the whole export: **no** `decoderDrop`, **no** `dropCount` - the product has no decoder-level drop counter at this pin
 
@@ -28,7 +28,7 @@ A reader who finds an old snapshot in a packet is not looking at a stale card: t
 
 ## Anchor expiry - these numbers are a snapshot, not a constant
 
-The anchors above are true **as of `7e9446b5`**. They move when the file moves, and it is already queued to move: the `warnings-zero` lane carries `PlaybackCore.swift` at blob `2308a38c` (content sha256 `8d6836e7...`, 100,532 B, 1,847 lines).
+The anchors above are true **as of `7e9446b5`**. They move when the file moves, and it is already queued to move: the `warnings-zero` lane carries `PlaybackCore.swift` at blob `[product blob]` (content sha256 `8d6836e7...`, 100,532 B, 1,847 lines).
 
 **An anchor moves by the hunk it sits above, not by the file's growth.** The file grows 157 lines, but only from the first changed hunk onward, and that hunk is `:466`. So when `warnings-zero` lands: `PumpStats :722` becomes **`:810`** (+88), while `PushOutcome :1573` becomes **`:1730`** (+157). Measured on the lane, not derived:
 

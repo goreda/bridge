@@ -6,12 +6,12 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 ## Why this row
 
-Measured at the pin, `Sources/avsync-golden-tests/AVSyncGoldenChecker.swift` - **3,446 B, 60 lines, git blob sha1 `9c9805f0`**:
+Measured at the pin, `Sources/avsync-golden-tests/AVSyncGoldenChecker.swift` - **3,446 B, 60 lines, git blob sha1 `[product blob]`**:
 
 - **`:51-54`** is the argument gate: `guard CommandLine.arguments.count == 2` and nothing else. The fixture path is `CommandLine.arguments[1]` (`:55`), taken as a bare string.
 - **`:45-50`** is the only place the fixture is named, and it names the *argument*, not a path: `//   avsync-golden-tests <goldens.json>`.
 - **`:25`** is what a wrong path does today: `runAVSyncGoldens` cannot load it, prints `FAIL cannot load \(path)`, returns `(0, 1)`, and the entry point exits **1**. A missing fixture is therefore scored as a **product FAIL row**, indistinguishable from a golden that disagrees with the decider.
-- The documented home `kits/avsync-goldens/goldens.json` **does not exist at the pin** (read at `7e9446b5`: HTTP 404). The fixture is at `archive/kits/avsync-goldens/goldens.json` - **14,744 B, 667 lines, blob `e0c0f14a`**.
+- The documented home `kits/avsync-goldens/goldens.json` **does not exist at the pin** (read at `7e9446b5`: HTTP 404). The fixture is at `archive/kits/avsync-goldens/goldens.json` - **14,744 B, 667 lines, blob `[product blob]`**.
 
 **Consumer, and what a user sees wrong:** the only check that runs the production `AVSyncDecider` against recorded goldens cannot find its own fixture from the tree it ships in, and when a caller guesses wrong the run reports a product failure instead of refusing to measure. The two readings - "the decider disagrees" and "the fixture was not there" - are the same exit code and the same row shape.
 

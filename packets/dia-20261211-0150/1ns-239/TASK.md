@@ -6,7 +6,7 @@ Issued under blocks dia-20261210-2355 C/D and dia-20261211-0005. Rank 1 of the r
 ## Base pin
 
 - Snapshot directory: `snapshots/main-bytes/gorav-0c01c0c7/`, gorav main `0c01c0c7036db3feaa9ea3bb3c93eb15f7806e71`.
-- File cut from: `Sources/GorAVPlaybackCore/EmbeddedVolumeState.swift`, sha256 `e95c97abbc107372c6ff5228a2398338c58bc7d2b5771b9815eaa69ea68a15a5`, git blob sha1 `4b41708906135d0bc31b1c2ac97b06ed8c082626`, 9257 bytes, 206 lines, read off `FILES.tsv` in that snapshot.
+- File cut from: `Sources/GorAVPlaybackCore/EmbeddedVolumeState.swift`, sha256 `e95c97abbc107372c6ff5228a2398338c58bc7d2b5771b9815eaa69ea68a15a5`, git blob sha1 `[product blob]`, 9257 bytes, 206 lines, read off `FILES.tsv` in that snapshot.
 - `files/base-EmbeddedVolumeState.swift` is that file byte for byte.
 
 Two LEDGER rows in one card because they land in one function family, which is the merge rule: `PROP-mute` (mpv property mute) and `PROP-ao-mute` (mpv property ao-mute). Today the module carries `EmbeddedAudioState`, `EmbeddedVolumeOutcome`, `EmbeddedAOMuteSupport`, `isValidLevel`, `effectiveLevel` and `isSealed`, but there is no read path that reports mute as a state beside the level it remembered, and no typed refusal for a sealed state.

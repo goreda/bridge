@@ -54,7 +54,7 @@ failing to compile, and reports nothing that exists at the base as missing.
 
 `minDecisionSamples = 12` (**:1102**) and `mayDecide` (**:1104**) refuse any decision below 12 valid
 samples, with the 2/3 quorum at **:1107**. **That floor is in the tree and it is in the owner's build**: the
-same `CropDetector.swift` - sha256 `797a4eb1...`, blob `78e2a28a...`, 1,538 lines - is in his build at
+same `CropDetector.swift` - sha256 `797a4eb1...`, blob `[product blob]...`, 1,538 lines - is in his build at
 `8a861e1f` and at the branch tip `fc5a69f0`.
 
 So "his build lacks the floor" is not available as an explanation, and this card does not offer it. The

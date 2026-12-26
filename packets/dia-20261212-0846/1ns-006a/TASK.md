@@ -10,7 +10,7 @@ card asks) or leaving one cause unnamed (less than the card asks); the architect
 
 ## Base, verified
 
-`Sources/GorAVNativeProbeKit/LeaseTable.swift`, 83 lines, blob `b08fc886b7032ef96075b29868e545e37e126345`.
+`Sources/GorAVNativeProbeKit/LeaseTable.swift`, 83 lines, blob `[product blob]`.
 
 ## The delta
 

@@ -3,7 +3,7 @@
 Issued 2026-12-06 by goreda for the architect block dia-20261206-1640. Public bridge only; no private repo is needed.
 
 Product item: the camera pip window sits in a corner of the player window and snaps to the nearest corner after a drag.
-Target file (attached, complete): Pip.swift @ blob sha e2236bea81f732c1e6a979f9f8d992b0edcc505c (goreda/instinct, branch mac-source-sync-20261103, commit 9ed090b0, path archive/gor/Sources/gor/Camera/Pip.swift). Read class CameraPipWindow: cornerFrame and nearestCorner.
+Target file (attached, complete): Pip.swift @ blob sha [product blob] (goreda/instinct, branch mac-source-sync-20261103, commit 9ed090b0, path archive/gor/Sources/gor/Camera/Pip.swift). Read class CameraPipWindow: cornerFrame and nearestCorner.
 
 Add, as pure functions with no new imports (CoreGraphics types only, what the file already imports):
 - static func safeArea(screenFrame: CGRect, visibleFrame: CGRect, topInset: CGFloat, fullscreen: Bool) -> CGRect

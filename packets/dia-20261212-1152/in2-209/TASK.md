@@ -8,8 +8,8 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 Measured at the pin, both copies read whole:
 
-- `Sources/GorAVMacShell/AudioUnitSink.swift` - **94,024 B, 1,588 lines, git blob sha1 `c99229f0`**
-- `docs/aul12/AudioUnitSink.swift` - **94,689 B, 1,603 lines, git blob sha1 `b88b34c8`**
+- `Sources/GorAVMacShell/AudioUnitSink.swift` - **94,024 B, 1,588 lines, git blob sha1 `[product blob]`**
+- `docs/aul12/AudioUnitSink.swift` - **94,689 B, 1,603 lines, git blob sha1 `[product blob]`**
 - the product file retires a generation, calls `ctx.detach()` at `:1317` and appends a teardown note ending `note: "disposeStatus=0 readersDrained=1"` - and **never releases the retained root**
 - the docs copy carries the release on the clean path: an `r3.1 (AUL-12)` block that mints `ProviderReleaseProof.proven(after: ProviderReleaseEvidence(registrationID:generation:disposeStatus:readersDrained:producerWitnessed:receiptGeneration:))` and calls `registry.reclaim(rid, proof:)` only when the proof exists, with the ledger note carrying `releasedTombstone=`
 - the copy is in **no target**: `aul12` appears in no manifest and nowhere else in the repo (the refill's absence proof, quoted as its measurement)

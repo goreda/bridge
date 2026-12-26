@@ -7,7 +7,7 @@ measurement; the five acceptance causes and the `resetButStopped` seam are the r
 
 ## Base, verified
 
-`Sources/GorAVMacShell/AudioUnitSink.swift`, 94,024 B, 1,588 lines, blob `c99229f0`, content sha256 `ee4e72f7...`
+`Sources/GorAVMacShell/AudioUnitSink.swift`, 94,024 B, 1,588 lines, blob `[product blob]`, content sha256 `ee4e72f7...`
 (from `snapshots/gorav-lane-5e35bcb1-cards-5-1c-8/`). My earlier copy was `f98e3497`/1585, three lines behind.
 
 ## The delta

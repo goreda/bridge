@@ -6,7 +6,7 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 ## Why this row
 
-Measured at the pin, `Sources/GorAVMetalPresenter/core/MetalPresenter.swift` - **87,602 B, 1,522 lines, git blob sha1 `3477b7f5`**:
+Measured at the pin, `Sources/GorAVMetalPresenter/core/MetalPresenter.swift` - **87,602 B, 1,522 lines, git blob sha1 `[product blob]`**:
 
 - `showOverlay(_ overlay: PresenterOverlay) -> PresentOutcome` at **`:1314`**, `@MainActor @discardableResult`
 - its body is three statements: `guard !closed` -> `.sealed` at **`:1315`**, `guard let ml = view.metalLayer` -> `.noDrawable` at **`:1316`**, then the render call at `:1317`

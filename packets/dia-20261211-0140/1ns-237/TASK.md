@@ -6,7 +6,7 @@ Issued under blocks dia-20261210-2355 C/D and dia-20261211-0005. Rank 1 of the r
 ## Base pin
 
 - Snapshot directory: `snapshots/main-bytes/gorav-0c01c0c7/`, gorav main `0c01c0c7036db3feaa9ea3bb3c93eb15f7806e71`.
-- File cut from: `Sources/GorAVSubtitles/SubtitleAutoLoad.swift`, sha256 `5a99db1d1d1ca5aeb75641f184c1389874b4b0d2ac558744ca63b1849de303e8`, git blob sha1 `3b35314369d27261985c06f4e94635829fa0d1a9`, 4162 bytes, 78 lines (read off `FILES.tsv` in that snapshot).
+- File cut from: `Sources/GorAVSubtitles/SubtitleAutoLoad.swift`, sha256 `5a99db1d1d1ca5aeb75641f184c1389874b4b0d2ac558744ca63b1849de303e8`, git blob sha1 `[product blob]`, 4162 bytes, 78 lines (read off `FILES.tsv` in that snapshot).
 - The copy in `files/base-SubtitleAutoLoad.swift` is that file, byte for byte.
 
 **Where the order was wrong, and why this card is cut differently.** The order said to read the sidecar search seam out of `SubtitleSidecarPlan.swift`. That file is a selection policy over candidates that discovery already produced, and its own header says it: "no Foundation dependency, no file I/O, no discovery". It takes no configured path list and never sees a directory. The only seam in the module that lists directories is `SubtitleAutoLoad.discover(forVideoPath:)`, so `sub-file-paths` belongs there. The order's acceptance shape is unchanged; its file is corrected on the bytes.

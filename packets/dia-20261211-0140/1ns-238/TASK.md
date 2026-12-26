@@ -6,7 +6,7 @@ Issued under blocks dia-20261210-2355 C/D and dia-20261211-0005. Rank 2 of the r
 ## Base pin
 
 - Snapshot directory: `snapshots/main-bytes/gorav-0c01c0c7/`, gorav main `0c01c0c7036db3feaa9ea3bb3c93eb15f7806e71`.
-- File cut from: `Sources/GorAVSubtitles/SubtitleAutoLoad.swift`, sha256 `5a99db1d1d1ca5aeb75641f184c1389874b4b0d2ac558744ca63b1849de303e8`, git blob sha1 `3b35314369d27261985c06f4e94635829fa0d1a9`.
+- File cut from: `Sources/GorAVSubtitles/SubtitleAutoLoad.swift`, sha256 `5a99db1d1d1ca5aeb75641f184c1389874b4b0d2ac558744ca63b1849de303e8`, git blob sha1 `[product blob]`.
 - `files/base-SubtitleAutoLoad.swift` is that file byte for byte, so the base run is well defined even before 237 returns.
 
 **Chained on 1ns-237.** Both cards are on this one file, and 237 lands the search-path seam. Apply this card on top of 237's returned `SubtitleAutoLoad.swift`, keep 237's `searchDirectories` and `entriesByDirectory` signatures exactly as they came back, and if the two cannot be reconciled say so and stop rather than rewriting 237. If 237's return has not landed when you start, say so and take the next card.

@@ -1,6 +1,6 @@
 # in2-201 - OBS-F01, OBS-F02: the presented frame size is published, and its absence carries a reason
 
-Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `HostTransform.swift` has blob `c019ff4d` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
+Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `HostTransform.swift` has blob `[product blob]` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
 
 Provenance: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 
@@ -8,9 +8,9 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 Rank 8 of `BACKLOG-IN2TINCT.md`'s 15:33 refill, from the architect's missing-fields table `docs/OBS-MISSING-FIELDS-2026-12-11.tsv` (rows `OBS-F01`, `OBS-F02`). Measured at the base:
 
-- `Sources/GorAVPlaybackCore/HostTransform.swift`, 4,427 B, 80 lines, blob `c019ff4d`, sha256 `7d9e3f3f355689d6...`
+- `Sources/GorAVPlaybackCore/HostTransform.swift`, 4,427 B, 80 lines, blob `[product blob]`, sha256 `7d9e3f3f355689d6...`
 - `EffectiveVideoGeometry` `:56-64` already carries `frameWidth`/`frameHeight` `:57` as two `Int`s, next to `drawableWidth`/`drawableHeight` `:58` and the on-screen `rect` `:59`
-- the session publishes that geometry as one optional: `Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift` (152,393 B, 2,789 lines, blob `87337ae0`), `:174-175`, documented as "nil before the first presented frame"
+- the session publishes that geometry as one optional: `Sources/GorAVEmbeddedShell/GorAVEmbeddedSession.swift` (152,393 B, 2,789 lines, blob `[product blob]`), `:174-175`, documented as "nil before the first presented frame"
 - grep across the export: no `PresentedFrameSize`, no `presentedFrameSize`
 
 So the size exists only as two non-optional `Int`s inside a geometry that exists, and the absence is one `nil` covering three different situations - not yet presented, never on this source, and values that are not usable - with only the first documented. A caller cannot tell them apart.

@@ -2,12 +2,12 @@
 
 Project: middots. Kind: guard.
 
-One claim: The lane's account.js bytes recompute to the digest MAIN-SHA.txt prints for the lane, 4e26e159, and FILES.tsv carries the same value; the short digest 2353d969 is named as main's beside it. Main's bytes, the full ref and the file's origin are UNPROVEN.
+One claim: The lane's account.js bytes recompute to the digest MAIN-SHA.txt prints for the lane, [product blob], and FILES.tsv carries the same value; the short digest 2353d969 is named as main's beside it. Main's bytes, the full ref and the file's origin are UNPROVEN.
 Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 
 ## The pin
 
-- `MAIN-SHA.txt:10` - `account.js                       4e26e159ba70a724178302f70e4cfd362926d6cb   (main: 2353d969)`
+- `MAIN-SHA.txt:10` - `account.js                       [product blob]   (main: 2353d969)`
 
 ## Acceptance (python3 only; no node, no Swift, no Xcode, no git)
 

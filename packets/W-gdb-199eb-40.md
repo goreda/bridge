@@ -7,7 +7,7 @@ Complete target attached: [ExportAsSeenAction.swift](../199ef/W-gdb-199eb-40/Exp
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/App/ExportAsSeenAction.swift)
 Attachment SHA256: 42683e2a3bdda77d84a916e6be7652620d3d92dfef15cc0b19a1478c0516c42f
 Projection: complete file as stored at the pin; no content removed or edited by the writer. Blob hash recomputed from the attached bytes.
-Previous pin: archive/gor/Sources/gor/App/ExportAsSeenAction.swift@37ccb29b7403bbc35b276ab5600947979de42f7d blob 0ec7e2fbbda985277d502420ac49679966812adc (repinned to remote tip 1a2ed9a3; the 199eh station move is not on the remote)
+Previous pin: archive/gor/Sources/gor/App/ExportAsSeenAction.swift@37ccb29b7403bbc35b276ab5600947979de42f7d blob [product blob] (repinned to remote tip 1a2ed9a3; the 199eh station move is not on the remote)
 
 Change: Keep the export panel terminal error/output state visible after asynchronous runner completion.
 Return: the whole changed target file, preserving the same relative product path. No excerpt/private-repo access is needed to read this input. Include changed symbols, base SHA, known limits and actual output. Do not create a satellite file; newly required source files need an explicit block line naming them. If a station writer has since moved the target, return the conflict and current destination evidence before editing.

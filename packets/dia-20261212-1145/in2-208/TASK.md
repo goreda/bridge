@@ -6,7 +6,7 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 ## Why this row
 
-Measured at `7e9446b5` (`Sources/real-seek-tests/RealSeekTests.swift`, 7,801 B, 126 lines, git blob sha1 `88d18760`):
+Measured at `7e9446b5` (`Sources/real-seek-tests/RealSeekTests.swift`, 7,801 B, 126 lines, git blob sha1 `[product blob]`):
 
 - `:21` the kit root is `ProcessInfo.processInfo.environment["GORAV_KIT"] ?? FileManager.default.currentDirectoryPath`
 - `:22` the required fixture is `"\(KIT)/fixtures/seekcheck-src.mp4"`

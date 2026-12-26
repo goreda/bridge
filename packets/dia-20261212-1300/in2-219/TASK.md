@@ -8,8 +8,8 @@ Provenance: owner decision 2026-12-12 12:58, option (2) - carry the inventory's 
 
 | path | lines | git blob | measured |
 |---|---|---|---|
-| `Sources/GorAVMetalPresenter/core/MetalPresenter.swift` | 1,522 | `3477b7f5` | 87,602 B at `7e9446b5` |
-| `Sources/GorAVFFmpegAdapter/MediaInventory.swift` | 245 | `d5970f53` | 12,090 B at `7e9446b5` |
+| `Sources/GorAVMetalPresenter/core/MetalPresenter.swift` | 1,522 | `[product blob]` | 87,602 B at `7e9446b5` |
+| `Sources/GorAVFFmpegAdapter/MediaInventory.swift` | 245 | `[product blob]` | 12,090 B at `7e9446b5` |
 
 `DisplaySize.swift` (the display-size rule this card builds on) is on the bridge at `ca0ab33d` and is **not** re-carried here.
 

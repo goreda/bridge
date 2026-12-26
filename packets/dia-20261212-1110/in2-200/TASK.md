@@ -1,6 +1,6 @@
 # in2-200 - PROP-video-params-aspect, PROP-keepaspect, PROP-keepaspect-window: one typed window-aspect plan, and an impossible fit is refused
 
-Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `WindowModePlan.swift` has blob `2097cd5e` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
+Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `WindowModePlan.swift` has blob `[product blob]` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
 
 Provenance: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 
@@ -8,7 +8,7 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 Rank 10 of `BACKLOG-IN2TINCT.md`. The module owns the window geometry and has no aspect in it, so the app carries a literal. Measured at the base:
 
-- `Sources/GorAVPlaybackCore/WindowModePlan.swift`, 8,349 B, 173 lines, blob `2097cd5e`, sha256 `34ae95ec28c8e6d8...`
+- `Sources/GorAVPlaybackCore/WindowModePlan.swift`, 8,349 B, 173 lines, blob `[product blob]`, sha256 `34ae95ec28c8e6d8...`
 - that file carries `WindowFrame`, `WindowMode`, `WindowModeRefusal`, `WindowModeDecision`, `PipSize` and `WindowModeState`, and `PipSize.fit` already refuses a fit whose dimension rounds to zero at `1e-3`
 - grep across the export: **no aspect anywhere** - no `keepaspect`, no `video-params/aspect`, no ratio type
 

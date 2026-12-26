@@ -7,7 +7,7 @@ same module - a redeclaration error, which is what the lab measured.
 
 ## What is measured on the tree (pin `7e9446b5`)
 
-`Sources/GorAVPlaybackCore/LifetimeRegistry.swift` - **350 lines, git blob `f5776c49...`** (measured
+`Sources/GorAVPlaybackCore/LifetimeRegistry.swift` - **350 lines, git blob `[product blob]...`** (measured
 2026-12-12 14:16):
 
 - `:48` `public struct ProviderReleaseProof: Sendable { internal init() {} }` - the type exists, with an

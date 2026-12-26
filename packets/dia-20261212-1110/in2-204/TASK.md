@@ -1,6 +1,6 @@
 # in2-204 - OBS-F01, OBS-F02: an out-of-band grain scene value is refused by name, not silently skipped
 
-Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `PhotonGrainRuntime.swift` has blob `864ecb15` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
+Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `PhotonGrainRuntime.swift` has blob `[product blob]` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
 
 Provenance: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 
@@ -8,7 +8,7 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 Rank 11 of `BACKLOG-IN2TINCT.md`'s 15:33 refill, the product-native grain row. Measured at the base:
 
-- `Sources/GorAVPlaybackCore/PhotonGrainRuntime.swift`, 14,895 B, 194 lines, blob `864ecb15`, sha256 `37ee77bd9377fe0f...`
+- `Sources/GorAVPlaybackCore/PhotonGrainRuntime.swift`, 14,895 B, 194 lines, blob `[product blob]`, sha256 `37ee77bd9377fe0f...`
 - `sceneFeed` `:110-121`; the four channels are written by one loop at `:112`: `for (key,v) in [("GR_FRAME_PEAK",f.smoothPeak), ("GR_SCENE_CONTRAST",f.smoothContrast), ("GR_NOISE_LEVEL",f.smoothNoise), ("GR_MOTION_LEVEL",f.motion)] { if v.isFinite, v>=0, v<=1 { p[key]=v } }`
 - the runtime already throws for time (`:100`, `:111`, `PhotonGrainRuntimeError.invalidTime`) and has an error enum at `:3` with three cases
 

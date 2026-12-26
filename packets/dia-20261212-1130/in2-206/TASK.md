@@ -8,7 +8,7 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 Rank 13 of `BACKLOG-IN2TINCT.md`'s 15:33 refill, from the architect's missing-fields table `docs/OBS-MISSING-FIELDS-2026-12-11.tsv` (rows `OBS-F03`, `OBS-F04`). Measured in the supplied export:
 
-- `Sources/GorAVFFmpegAdapter/MediaInventory.swift`, 12,090 B, 245 lines, blob `d5970f53`, sha256 `1440e01590e1d472...`
+- `Sources/GorAVFFmpegAdapter/MediaInventory.swift`, 12,090 B, 245 lines, blob `[product blob]`, sha256 `1440e01590e1d472...`
 - `NativeStereoEntryEvidence` `:223-245` carries the opened decoder's coded size as `uncroppedWidth` `:230` / `uncroppedHeight` `:231`, and the pixel aspect as `pixelAspect: Double?` `:232` with its origin `:233`
 - there is no display size anywhere: nothing multiplies the coded size by the aspect
 

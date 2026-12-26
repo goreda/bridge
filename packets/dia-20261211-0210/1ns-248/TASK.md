@@ -6,7 +6,7 @@ Issued under blocks dia-20261210-2355 C/D and dia-20261211-0005.
 ## Base pin
 
 - Snapshot directory: `snapshots/main-bytes/gorav-0c01c0c7/`, gorav main `0c01c0c7036db3feaa9ea3bb3c93eb15f7806e71`.
-- File cut from: `Sources/GorAVPlaybackCore/HostTransform.swift`, sha256 `7d9e3f3f355689d6f1e558f1a14c5d096c931ba02ca3d5dbfa712f19bddd2d49`, git blob sha1 `c019ff4da91bb0c6c1945665c41e7c2848be5ae8`, 4427 bytes, 80 lines.
+- File cut from: `Sources/GorAVPlaybackCore/HostTransform.swift`, sha256 `7d9e3f3f355689d6f1e558f1a14c5d096c931ba02ca3d5dbfa712f19bddd2d49`, git blob sha1 `[product blob]`, 4427 bytes, 80 lines.
 - Row milestone: **M2**. This card builds ahead of the M1 gate on purpose; goreda widened the card definition on 2026-12-11 02:50 so an M2 row may be a card, with the milestone named in the header so a reader knows why.
 - `files/base-HostTransform.swift` is that file byte for byte.
 

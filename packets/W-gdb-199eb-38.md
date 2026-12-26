@@ -7,7 +7,7 @@ Complete target attached: [MagnetBrowser.swift](../199ef/W-gdb-199eb-38/MagnetBr
 Issue-time refreshed snapshot: [complete file](../snapshots/LATEST/archive/gor/Sources/gor/Media/MagnetBrowser.swift)
 Attachment SHA256: e1d3913fda04b2fc0ef93758477c47fbbe910ab46a2f7294beebd1e9c307a9db
 Projection: complete file as stored at the pin; no content removed or edited by the writer. Blob hash recomputed from the attached bytes.
-Previous pin: archive/gor/Sources/gor/Media/MagnetBrowser.swift@37ccb29b7403bbc35b276ab5600947979de42f7d blob 60d81bd64f18c8ca371fbee7466f634272ca1575 (superseded by the pin above)
+Previous pin: archive/gor/Sources/gor/Media/MagnetBrowser.swift@37ccb29b7403bbc35b276ab5600947979de42f7d blob [product blob] (superseded by the pin above)
 
 Change: Keep row identity stable when seed counts update and tie-breaks are equal.
 Return: the whole changed target file, preserving the same relative product path. No excerpt/private-repo access is needed to read this input. Include changed symbols, base SHA, known limits and actual output. Do not create a satellite file; newly required source files need an explicit block line naming them. If a station writer has since moved the target, return the conflict and current destination evidence before editing.

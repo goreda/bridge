@@ -8,8 +8,8 @@ Provenance: backlog row **rank 13** of the 2026-12-11 15:33 refill in `BACKLOG-I
 
 | path | lines | git blob | measured |
 |---|---|---|---|
-| `Sources/GorAVFFmpegAdapter/MediaInventory.swift` | 245 | `d5970f53` | 12,090 B at `7e9446b5` |
-| `Sources/GorAVPlaybackCore/HostTransform.swift` | 80 | `c019ff4d` | 4,427 B at `7e9446b5` |
+| `Sources/GorAVFFmpegAdapter/MediaInventory.swift` | 245 | `[product blob]` | 12,090 B at `7e9446b5` |
+| `Sources/GorAVPlaybackCore/HostTransform.swift` | 80 | `[product blob]` | 4,427 B at `7e9446b5` |
 
 ## Why this row, measured
 

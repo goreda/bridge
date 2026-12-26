@@ -2,7 +2,7 @@ card=2  base=48f72c99  lines=395  sites=2  tree=6b4f6441  revision=r2
 
 # Card 2: `loadIdx` partial accept, and the `filepos` fallback
 
-Delta against `Sources/GorAVPlaybackCore/LabVobSubDecoder.swift`, 395 lines, blob `48f72c99`, content sha256
+Delta against `Sources/GorAVPlaybackCore/LabVobSubDecoder.swift`, 395 lines, blob `[product blob]`, content sha256
 `4c9b9ab9b5c5c638531b8de2b31b4e77ee23a85f333227cac95ad106c73daa4b`. The base copy beside the patch is the exact
 byte record the delta was cut against.
 

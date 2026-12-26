@@ -1,6 +1,6 @@
 # in2-199 - LAUNCH-cache, LAUNCH-cache-secs, LAUNCH-cache-pause-initial: the launch cache cluster is rendered from the policy, not written by hand in the app
 
-Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `CacheParity/CacheTuningPolicy.swift` has blob `4037abd0` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
+Block dia-20261212-1110. Module: GorAVPlaybackCore. Size M1. Base pin: gorav `7e9446b5` (shipped main). The anchor file `CacheParity/CacheTuningPolicy.swift` has blob `[product blob]` at that ref, the same blob it has in the `5d90e4a7` export the anchors were read from - measured at both refs, not assumed.
 
 Provenance: full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 
@@ -8,10 +8,10 @@ Provenance: full run requested by architect block dia-20261207-1415, forwarded b
 
 Rank 9 of `BACKLOG-IN2TINCT.md`. The module already holds gor's pinned launch cache surface as a value, and the app still writes the three arguments as literals. Measured at the base:
 
-- `Sources/GorAVPlaybackCore/CacheParity/CacheTuningPolicy.swift`, 17,202 B, 294 lines, blob `4037abd0`, sha256 `798739d590394e0e...`
+- `Sources/GorAVPlaybackCore/CacheParity/CacheTuningPolicy.swift`, 17,202 B, 294 lines, blob `[product blob]`, sha256 `798739d590394e0e...`
 - that file carries the three fields - `cacheEnabled` `:72`, `cacheSecs` `:74`, `cachePauseInitial` `:76` - and the pinned launch baseline at `:128-138` (`--cache=yes`, `--cache-secs=8`, `--cache-pause-initial=no`, each line naming its row), the per-kind table at `:176-202` and the pixeldrain override at `:232-238`
 - the **outbound** direction does not exist: grep across the whole export finds no `"--cache` string literal, no `launchArguments` and no `CacheLaunchArguments`
-- `Sources/GorAVPlaybackCore/PlayArguments.swift` (1,966 B, 43 lines, blob `c60c0aeb`) is the positional `gorav-play` grammar and carries no `cache` mention at all, so it is not the builder
+- `Sources/GorAVPlaybackCore/PlayArguments.swift` (1,966 B, 43 lines, blob `[product blob]`) is the positional `gorav-play` grammar and carries no `cache` mention at all, so it is not the builder
 
 So the table is inbound only, and the launch array is an app-side literal. This card adds the inverse direction for the three launch rows.
 

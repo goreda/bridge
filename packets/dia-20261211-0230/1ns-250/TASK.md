@@ -6,7 +6,7 @@ Issued under blocks dia-20261210-2355 C/D and dia-20261211-0005.
 ## Base pin
 
 - Snapshot directory: `snapshots/main-bytes/gorav-0c01c0c7/`, gorav main `0c01c0c7036db3feaa9ea3bb3c93eb15f7806e71`.
-- File cut from: `Sources/GorAVSubtitles/SubtitleSidecarPlan.swift`, sha256 `8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846`, git blob sha1 `b61f306ff361f9e268d51d322a4fc812def1692d`, 9518 bytes, 207 lines.
+- File cut from: `Sources/GorAVSubtitles/SubtitleSidecarPlan.swift`, sha256 `8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846`, git blob sha1 `[product blob]`, 9518 bytes, 207 lines.
 - Row milestone: **M1**.
 - `files/base-SubtitleSidecarPlan.swift` is that file byte for byte.
 

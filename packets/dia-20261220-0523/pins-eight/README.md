@@ -22,7 +22,7 @@ Every literal below was read back from the named line by this packet's own check
 
 - file: `snapshots/middots-lane1-6db9794/FILES.tsv` line 3
 - literal: `app.js\tacc818c4f77206723561def6bab9fdf883cd1a7e\t3145\t6ac2b5dcbc7117ee94d4907bfff8fa429f03847784a3a818183e00efa1a52bb3\t189598\t6db97946cd9b8c7259b32967a625376397b3632c`
-- claim: This row's three numbers describe app.js and all three are recomputable: lines column 3145 = wc -l app.js 3145; bytes 189598 = stat 189598; git_blob acc818c4 = sha1('blob 189598\0' + bytes) acc818c4f77206723561def6bab9fdf883cd1a7e.
+- claim: This row's three numbers describe app.js and all three are recomputable: lines column 3145 = wc -l app.js 3145; bytes 189598 = stat 189598; git_blob [product blob] = sha1('blob 189598\0' + bytes) [product blob].
 
 ## P4 - named but absent
 
@@ -45,13 +45,13 @@ Every literal below was read back from the named line by this packet's own check
 ## P7 - MAIN-SHA field vs the tree
 
 - file: `snapshots/main-bytes/gorav-4b651d8d-modules/MAIN-SHA.txt` line 29
-- literal: `  Sources/GorAVPlaybackCore/PlaybackCore.swift  blob f257ee4d22651979548e199d3081aa14f2695edd,`
-- claim: MAIN-SHA names PlaybackCore.swift's blob, size and line count (this line plus line 30). Measured on the captured file: sha1('blob 91489\0'+bytes) = f257ee4d22651979548e199d3081aa14f2695edd, 91,489 B, wc -l 1,690.
+- literal: `  Sources/GorAVPlaybackCore/PlaybackCore.swift  blob [product blob],`
+- claim: MAIN-SHA names PlaybackCore.swift's blob, size and line count (this line plus line 30). Measured on the captured file: sha1('blob 91489\0'+bytes) = [product blob], 91,489 B, wc -l 1,690.
 
 ## P8 - two trees, two digests for one file
 
 - file: `snapshots/middots-lane1-6db9794/MAIN-SHA.txt` line 10
-- literal: `  account.js                       4e26e159ba70a724178302f70e4cfd362926d6cb   (main: 2353d969)`
-- claim: The lane's account.js and main's are different bytes and both digests are named here. Measured: the lane file's git blob sha1 is 4e26e159ba70a724178302f70e4cfd362926d6cb, the same value FILES.tsv carries; the main digest 2353d969 is not the lane's, which is the point of the comparison.
+- literal: `  account.js                       [product blob]   (main: 2353d969)`
+- claim: The lane's account.js and main's are different bytes and both digests are named here. Measured: the lane file's git blob sha1 is [product blob], the same value FILES.tsv carries; the main digest 2353d969 is not the lane's, which is the point of the comparison.
 
 What is not measured here: product behaviour, compile, and repository origin. These are byte pins, nothing more.

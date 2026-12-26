@@ -3,7 +3,7 @@
 Issued 2026-12-06 by goreda for the architect block dia-20261206-1640. Public bridge only.
 
 Product item: the person mask from Vision flickers at the edge between frames; blur and light levels 1..3 need a stable edge.
-Target file (attached, complete): GorEffects.swift @ blob sha e2f6b47de127b2a72dcd52047c196181ba552c2c (goreda/instinct, branch mac-source-sync-20261103, commit 9ed090b0, path archive/gor/Sources/gor/Camera/GorEffects.swift). Read class CameraGorEffects and where it builds the mask.
+Target file (attached, complete): GorEffects.swift @ blob sha [product blob] (goreda/instinct, branch mac-source-sync-20261103, commit 9ed090b0, path archive/gor/Sources/gor/Camera/GorEffects.swift). Read class CameraGorEffects and where it builds the mask.
 
 Return pure functions on Float buffers, no new imports (Foundation only):
 - struct MaskSmoother { init(width: Int, height: Int); mutating func step(_ mask: [Float]) -> [Float]; mutating func reset() }
