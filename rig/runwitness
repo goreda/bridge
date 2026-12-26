@@ -13,6 +13,17 @@
 # convention=absent rather than failed-checks=0, because zero failures on a target that asserted nothing is
 # not a clean run. Nothing here is a Mac build: the frameworks are stubs, so anything that touches AppKit or Metal
 # cannot run, and a target that does is refused rather than faked.
+#
+# WHERE THE PIN LIVES. The delivery pin is a commit in goreda/instinct, on branch mac-source-sync-20261103, and the
+# gorav tree is archive/gor/Packages/gorav inside it - not a commit in goreda/gorav. Measured 2026-12-26: 83a4d3e8f3
+# resolves in the instinct clone and is fatal in every other local clone, which is correct and not a missing pin.
+#
+# KNOWN LIMIT, measured at that pin on 2026-12-26 and left unfixed on purpose. The module chain below is a fixed list
+# of four modules, and C targets are discovered by a top-level *.h. A C module whose headers live under include/ with
+# its module.modulemap at the module root is therefore not seen: GorAVAudioClock is that shape, GorAVAudioClockSwift
+# needs it, and audio-delay-tests failed at link with "no such module 'GorAVAudioClockSwift'". That is a discovery
+# gap, not a counter result - no live target has exercised the counts above - and extending discovery is its own
+# landing. Until then, a target whose dependencies leave the four-module chain will not link here.
 set -uo pipefail
 TREE="${1:?usage: runwitness TREE TARGET...}"; shift
 HERE="$(cd "$(dirname "$0")" && pwd)"
