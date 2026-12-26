@@ -644,6 +644,21 @@ A row in `docs/CROUPIER.tsv` is not evidence for this. Its `path` is a path in t
 packet was placed here, not that a product took it: the first measurement of this split counted those rows and read
 215 of 219 as landed, which measured the wrong tree entirely.
 
+## 49. A pending count carries three numbers: measured, unmeasurable, and why
+
+Main, 2026-12-26 22:13: "bundan sonra bir 'bekleyen' sayisi yazarken yaninda uc sayi duracak - olculen,
+olculemeyen, ve olculemeyenin nedenleri. Tek sayi, bugun dort kez yaniltti."
+
+A pending number is not one fact. Over the pending rows of 2026-12-26 the split was measured=44,
+unmeasurable=175, and the reasons were 143 packets naming no product path, 23 paths in no tree this box holds,
+5 paths living only in the archive copy, 4 rows with no cut date. Printed as "44" it would have read as "44 cards
+waiting" and been wrong by a factor of five; printed as "219 pending" it says nothing about how much of that is
+work, how much is record, and how much nobody can see from here.
+
+The rule is rule 48's sibling and it is stricter: 48 says a number carries the sentence about what it leaves out,
+49 says the leaving-out is itself counted, with its reasons, in the same breath. A total that hides its own
+unmeasured part is the shape of every number that misled this desk today.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
