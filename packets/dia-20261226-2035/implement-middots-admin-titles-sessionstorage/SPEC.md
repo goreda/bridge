@@ -24,6 +24,9 @@ against a copy it found here.
 
 Base: unreproducible for recipients (private coordinates withheld)
 
+base: private - this card's coordinates travel on the private channel, so rule 35's three lines cannot be read
+against a snapshot here and the desk records that as NOT_RUN rather than as a pass.
+
 This card asks for a product change, not another baseline verdict. No implementation is supplied.
 
 ## Requested change

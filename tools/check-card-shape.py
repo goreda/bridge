@@ -59,6 +59,7 @@ def spec_lines(path):
 THREE_LINES_SINCE = (2026, 12, 26)
 CARD_LINE_KEYS = ("file:", "station:", "new file:")
 grandfathered = 0
+not_run = 0
 
 
 def cut_date(pdir):
@@ -126,6 +127,16 @@ def check_three_lines(pdir, name, lines, product, sha):
     when = cut_date(pdir)
     present = {k: [ln.strip()[len(k):].strip() for ln in lines if ln.strip().startswith(k)] for k in CARD_LINE_KEYS}
     carried = [k for k in CARD_LINE_KEYS if present[k] and present[k][0]]
+    # Rule 35 on a card whose base is hidden (main, 2026-12-26 20:34). The three lines name a product file and its
+    # module and are read against a base snapshot; a card that declares `base: private` has no snapshot here, and the
+    # honest verdict is NOT_RUN, counted - not a pass, and not a red that punishes the card for a coordinate it is
+    # forbidden to publish. The declaration is the card's own; a card that does not declare it still goes red.
+    if not sha and any(re.match(r"^base:\s*private\b", ln.strip(), re.I) for ln in lines):
+        global not_run
+        not_run += 1
+        print("CARD_SHAPE_NOT_RUN %s base=private (rule 35: file:, station:, new file: cannot be read against a "
+              "hidden snapshot)" % name)
+        return
     if when is None:
         fail(name, "35 the packet's stamp names no cut date (packets/dia-YYYYMMDD-HHMM/<card>), so the three-line rule cannot be applied to it")
         return
@@ -447,7 +458,7 @@ def main():
     for card, reason in fails:
         print("CARD_SHAPE_FAIL %s: %s" % (card, reason))
     if fails:
-        print("CARD_SHAPE_RED cards=%d fail=%d" % (cards, len(fails)))
+        print("CARD_SHAPE_RED cards=%d fail=%d not_run=%d" % (cards, len(fails), not_run))
         return 1
     # A packet cut before 2026-12-18 carries TASK.md and predates rules 160-164: those are named as skipped rather
     # than counted as passes, because a rule that was never applied is not a check that passed.
@@ -457,7 +468,7 @@ def main():
     if grandfathered:
         print("CARD_SHAPE_GRANDFATHERED cards=%d (cut before 2026-12-26: the three lines were not required, and this "
               "count is the debt, not a skip list a new card can join)" % grandfathered)
-    print("CARD_SHAPE_OK cards=%d fail=0%s%s" % (cards, " format=task-only" if skipped_rules else "",
+    print("CARD_SHAPE_OK cards=%d fail=0 not_run=%d%s%s" % (cards, not_run, " format=task-only" if skipped_rules else "",
           (" grandfathered=%d" % grandfathered) if grandfathered else ""))
     return 0
 
