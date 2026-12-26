@@ -90,3 +90,43 @@ were decided, and 809 after. The band fired, the categories were re-read one by 
 to be the tree growing, not a category failing: `release-receipts/` +98 (a directory that did not exist at the
 previous ref), `service/` +50, `release-manifests/` +23, `test/` +6, `tools/` +5, `tests/` +2, root +4. A band that
 fires and is then explained by the tree is a band that worked. It is not a number to reproduce.
+
+## The single pattern list, and where it runs (2026-12-26, main's rule)
+
+This package was declared clean on its first cut and was not. The scan that cleared it looked for personal addresses and
+keys, and did not look for message identifiers at all: three record files went out carrying the owner's message ids, and a
+second pass with the widened list found seven more files carrying the same class of value (message ids whose body encodes
+the owner's phone number, and the phone number itself, in four code and test files).
+
+The rule, from this cut forward and for every archive whatever its source: **one list, every member, no exceptions for
+files that are records rather than source.**
+
+    msgid            phonemsg-  wamid.  peermsg-  agentmsg-  imsgmsg-  wareact-  phonereact-
+    personal address any mailbox on a deliverable domain (not .test / .invalid / example.*)
+    key / token      private key blocks, and the usual provider prefixes
+    absolute owner path   /Users/<name>/  /home/<name>/
+
+Every one of those patterns runs over **every member of the archive**, not over source files only. A record file is not
+exempt: `RETENTION.tsv` and an approvals `.json` carried ids precisely because they are records.
+
+The scan is a candidate finder, not a verdict: a fake id (`wamid.TESTID...`, `wamid.PATH0...`, `phonemsg-01ABCDEFGH`) is
+well-formed on purpose and must be reported as a shape example, kept and counted separately. A hit list that mixes real
+ids with fixtures produces a number nobody can act on.
+
+### How the identity was removed, and why two placeholders
+
+- In prose and record files, the id became the phrase `owner message, id withheld`: the sentence keeps its meaning, the
+  identity is gone. Three files.
+- In code and tests, the real id was replaced by a well-formed fake of the same shape (`wamid.TESTID000000000000000000`,
+  `phonemsg-01TESTID000000000000000000`) and the owner's phone by `+999000000000`. A phrase with spaces inside a message-id
+  string would break the parsing the test exists to check; a same-shape fake keeps the test meaningful and carries nothing.
+- Ten files differ from the base ref for this reason and only this reason. The archive is therefore **the base tree plus
+  ten placeholder substitutions**, and the manifest records the substituted bytes. It is not byte-identical to the ref, and
+  saying "the archive is the ref" would be false.
+
+### The leak is still in the repo
+
+The substitutions were made in the cut, not in the source: the middots tree at the base ref still carries the owner's
+message ids, his phone number hardcoded as the retention owner handle, and the ids inside test fixtures. A later cut from
+that tree will leak again unless the owner's seat fixes the tree. The honest fix at the source is a config value for the
+owner handle and fixture ids that were never real; that change is not this desk's to make.
