@@ -659,6 +659,28 @@ The rule is rule 48's sibling and it is stricter: 48 says a number carries the s
 49 says the leaving-out is itself counted, with its reasons, in the same breath. A total that hides its own
 unmeasured part is the shape of every number that misled this desk today.
 
+## 50. A fix to a field is not made until it is made in every tool that reads or derives that field
+
+Main, 2026-12-26 22:18, on the desk's own sentence: "ayni alani tureten IKINCI bir arac varsa, duzeltme o aracda da
+yoksa yine yoktur."
+
+The incident: the re-grant check was given one rule holding both the shape of a ref and its equality with the row's
+pin, and the commit that did it was reported as closing the split. It closed it in `tools/check-clearance-regrant.py`.
+The clearance column is derived by `tools/sync-clearance-column.py`, whose `state_of` still accepted any full ref, and
+1ns read the column on public main and said the two paths were still two. They were right: a field with two readers
+had one of them fixed.
+
+So a field's rule lives in one module (`tools/verdict_source.py`, `tools/clearance_state.py`) and
+`tools/check-shared-resolver.py` refuses a tool that reads or derives it without importing that module, unless the
+exemption list gives a reason. The gate covers every field the desk has split so far, and a new field is added to it
+the day it is split, not the day it is noticed.
+
+The corollary is about where a fix has to land to exist at all: **what is on public main is the only thing an
+outsider sees.** A fix that lives in a lane, a branch or an unmerged clone does not exist for a reader, and a desk
+that reports it as closed has reported the wrong tree. Measured 2026-12-26: `1940a22a2d` was an ancestor of public
+main and 1ns could not resolve it, which was their clone being behind - but the substantive objection underneath it
+was true, because the column's deriver had not been fixed at all.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.

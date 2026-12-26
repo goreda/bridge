@@ -19,9 +19,10 @@ import csv
 import pathlib
 import re
 import sys
+import clearance_state as cs  # noqa: E402  (tools/ is the script directory)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-REGRANT = re.compile(r'(?i)(cleared by hand|granted again|regrant)')
+
 
 
 def main(argv):
@@ -52,12 +53,12 @@ def main(argv):
     grants = no_ref = not_pin = sup_ref = ambiguous = 0
     for n, r in enumerate(rows, 2):
         note = r.get('note') or ''
-        if not REGRANT.search(note):
+        if not cs.is_regrant(note):
             continue
         grants += 1
         ref = (r.get('cleared_ref') or '').strip().lower()
         card = (r.get('card') or '').strip()
-        if not re.fullmatch(r'[0-9a-f]{40}', ref):
+        if not cs.shape_ok(ref):
             print('REGRANT_NO_REF %s line=%d: the row grants a clearance again and names no full ref (%r), so it '
                   'does not say which cut it covers' % (card, n, ref[:50]))
             no_ref += 1

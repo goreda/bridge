@@ -21,16 +21,26 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
 FIELD = 'verdict_source'
 SHARED = 'verdict_source'
+# A second field, for the same reason: the clearance state was derived by two tools, one testing the shape of a ref
+# and one testing membership, and 1ns found the column still accepting a ref that was never the row's pin
+# (2026-12-26 22:17). Main's rule, 22:18: a fix to a field is not made until it is made in every tool that reads or
+# derives that field.
+FIELDS = [
+    {'field': 'verdict_source', 'shared': 'verdict_source',
+     'exempt': 'docs/bridge/SHARED-RESOLVER-EXEMPT.tsv'},
+    {'field': 'not-asked', 'shared': 'clearance_state',
+     'exempt': 'docs/bridge/SHARED-CLEARANCE-EXEMPT.tsv'},
+]
 EXEMPT = ROOT / 'docs' / 'bridge' / 'SHARED-RESOLVER-EXEMPT.tsv'
 # A file that answers "does this cell point at something" carries one of these.
 RESOLVING = re.compile(r"rpartition\(':'\)|NAMED_ROW|named_row|PEER_SOURCE|NAMED_MEASUREMENT|PRIVATE_SRC")
 
 
-def exemptions():
-    if not EXEMPT.is_file():
+def exemptions(path=EXEMPT):
+    if not path.is_file():
         return None
     out = {}
-    for line in EXEMPT.read_text(encoding='utf-8').split('\n')[1:]:
+    for line in path.read_text(encoding='utf-8').split('\n')[1:]:
         if not line.strip():
             continue
         f = line.split('\t')
@@ -40,38 +50,41 @@ def exemptions():
 
 
 def main():
-    ex = exemptions()
-    if ex is None:
-        print('SHARED_RESOLVER_EXEMPT_UNREADABLE %s' % EXEMPT)
-        return 2
-    shared = 0
-    bad = []
-    exempted = 0
-    for path in sorted(HERE.glob('*.py')):
-        name = path.name
-        if name == SHARED + '.py' or name == pathlib.Path(__file__).name:
-            continue
-        text = path.read_text(encoding='utf-8')
-        if FIELD not in text:
-            continue
-        imports = re.search(r'^\s*(from %s import|import %s)' % (SHARED, SHARED), text, re.M)
-        if imports:
-            shared += 1
-            continue
-        if name in ex:
-            exempted += 1
-            continue
-        if RESOLVING.search(text):
-            bad.append((name, 'resolves the field with its own rule'))
-        else:
-            bad.append((name, 'reads the field and is not in the exemption list with a reason'))
-    for name, why in bad:
-        print('SHARED_RESOLVER_SPLIT %s: %s - import tools/%s.py or record why it does not resolve the field'
-              % (name, why, SHARED))
-    print('SHARED_RESOLVER rows=%d shared=%d exempt=%d split=%d'
-          % (shared + exempted + len(bad), shared, exempted, len(bad)))
-    if bad:
-        print('SHARED_RESOLVER_RED split=%d' % len(bad))
+    total_bad = []
+    rows = shared = exempted = 0
+    for spec in FIELDS:
+        ex = exemptions(ROOT / spec['exempt'])
+        if ex is None:
+            print('SHARED_RESOLVER_EXEMPT_UNREADABLE %s' % (ROOT / spec['exempt']))
+            return 2
+        for path in sorted(HERE.glob('*.py')):
+            name = path.name
+            if name in (spec['shared'] + '.py', pathlib.Path(__file__).name):
+                continue
+            text = path.read_text(encoding='utf-8')
+            if spec['field'] not in text:
+                continue
+            rows += 1
+            if re.search(r'^\s*(from %s import|import %s)' % (spec['shared'], spec['shared']), text, re.M):
+                shared += 1
+                continue
+            if name in ex:
+                exempted += 1
+                continue
+            if spec['field'] == 'verdict_source' and not RESOLVING.search(text):
+                total_bad.append((name, spec['shared'], 'reads the field and is not in %s with a reason' % spec['exempt']))
+                continue
+            if spec['field'] == 'verdict_source':
+                total_bad.append((name, spec['shared'], 'resolves the field with its own rule'))
+            else:
+                total_bad.append((name, spec['shared'], 'derives the clearance state with its own rule'))
+    for name, shared_mod, why in total_bad:
+        print('SHARED_RESOLVER_SPLIT %s: %s - import tools/%s.py or record why it does not derive this field'
+              % (name, why, shared_mod))
+    print('SHARED_RESOLVER fields=%d rows=%d shared=%d exempt=%d split=%d'
+          % (len(FIELDS), rows, shared, exempted, len(total_bad)))
+    if total_bad:
+        print('SHARED_RESOLVER_RED split=%d' % len(total_bad))
         return 1
     print('SHARED_RESOLVER_OK split=0')
     return 0

@@ -1,0 +1,4 @@
+file	why it derives a clearance state without the shared rule
+check-returned-landing.py	it reads the clearance cell to decide whether a returned card needs a landing, and derives no clearance state
+check-shared-resolver.py	unclassified: derive it through the shared rule or say why
+derive-clearance.py	it proposes a clearance from the packet and the returns evidence and writes no cell; it reads the column, it does not decide a re-grant

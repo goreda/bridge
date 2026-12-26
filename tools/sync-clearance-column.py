@@ -29,20 +29,23 @@ import csv
 import pathlib
 import re
 import sys
+import clearance_state as cs  # noqa: E402  (tools/ is the script directory)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DISPATCH = ROOT / "docs" / "DISPATCH.tsv"
 CLEARANCE = ROOT / "docs" / "bridge" / "CLEARANCE.tsv"
 
 
-def state_of(note, ref=""):
+def state_of(note, ref="", pins=frozenset()):
     head = note.strip().split(" ")[0].strip(":-,;").upper()
     low = note.lower()
     # A human row that says the clearance was granted again at the re-cut IS a clearance - but only when it names the
     # ref it granted (rule 45). A re-grant without a ref does not say which cut it covers, and the desk had to settle
     # one by date tonight, which is a fallback and not a rule.
-    if "cleared by hand" in low or "granted again" in low:
-        return "cleared" if re.fullmatch(r"[0-9a-f]{40}", ref or "") else "not-asked"
+    if cs.is_regrant(note):
+        # A full ref is a shape; a clearance is a claim about one row's ref. Both tests live in
+        # tools/clearance_state.py so this deriver and the re-grant check cannot answer differently again.
+        return cs.regrant_state(ref, pins)
     if head == "CLEAR":
         return "cleared"
     if head.startswith(("HOLD", "REFUSE", "RED", "REJECT")):
@@ -68,13 +71,28 @@ def table():
         when = (r.get("cleared_at") or "").strip()
         key = (card, ref)
         if key not in latest or when > latest[key][0]:
-            latest[key] = (when, state_of(r.get("note") or "", ref), (r.get("note") or ""))
+            latest[key] = (when, state_of(r.get("note") or "", ref, PINS.get(card, frozenset())),
+                           (r.get("note") or ""))
     return {k: (s, n) for k, (_w, s, n) in latest.items()}
 
 
 # A row asks for clearance in more shapes than one: a qualifier can sit between the preposition and the word, and
 # "awaits" is a different verb from "waits". The first version of this pattern missed both, and the sentence it missed
 # was the one in the tree (2026-12-24). The five sentences it is tested against are in the tool's own test.
+def pins_by_card():
+    """Each card's packet pins from the dispatch table: what a re-grant has to match."""
+    out = {}
+    d = ROOT / "docs" / "DISPATCH.tsv"
+    for r in csv.DictReader(open(d, encoding="utf-8"), delimiter="\t"):
+        card = (r.get("card") or "").strip()
+        pin = (r.get("packet_commit") or "").strip().lower()
+        if card and pin:
+            out.setdefault(card, set()).add(pin)
+    return out
+
+
+PINS = pins_by_card()
+
 ASKING = re.compile(r"wait(?:s|ing)?\s+(?:on|for)\s+(?:\S+\s+){0,4}clearance"
                     r"|await(?:s|ing)?\s+(?:\S+\s+){0,4}clearance"
                     r"|asks?\s+for\s+(?:\S+\s+){0,4}clearance"
