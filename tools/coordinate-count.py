@@ -91,11 +91,16 @@ def free_text(text, path):
 def main(argv):
     rev = None
     product_repo = "/home/sandbox/work/gorav"
+    emit = None
     files = []
     i = 0
     while i < len(argv):
         if argv[i] == "--rev":
             rev = argv[i + 1]
+            i += 2
+            continue
+        if argv[i] == "--emit":
+            emit = argv[i + 1]
             i += 2
             continue
         if argv[i] == "--product-repo":
@@ -134,6 +139,10 @@ def main(argv):
               "product-sha=%-4d unresolved-hex=%-5d bare-file=%d"
               % (f, total, counts["file:line"], counts["Sources/"], counts["bytes"], len(hits), len(pins), bare,
                  prod_short, unknown_short, bare_swift))
+    if emit:
+        with open(emit, "w", encoding="utf-8") as fh:
+            fh.write("hits=%d\nbare-line=%d\nproduct-sha=%d\nunresolved-hex=%d\nbare-file=%d\npins=%d\n"
+                     % (total_hits, total_bare, total_prod, total_unknown, total_swift, total_pins))
     print("COORDINATES hits=%d pins=%d bare-line=%d product-sha=%d unresolved-hex=%d bare-file=%d (six fields, six sets: pins are "
           "allowed by the rule and are not hits; a bare line number is a coordinate that lost its file name; a short "
           "revision that resolves in the product tree is a product coordinate; a short revision that resolves in "
