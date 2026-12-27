@@ -130,7 +130,7 @@ open(os.path.join(_repo, 'docs-note.md'), 'w').write('a pending change that is n
 os.makedirs(os.path.join(_repo, 'tools'), exist_ok=True)
 open(os.path.join(_repo, 'tools', 'a-gate.py'), 'w').write('# a pending tools change\n')
 rc, out = _changed()
-ok = rc == 0 and 'ledger=not-consulted' in out and 'files_scanned=2' in out
+ok = rc == 0 and 'ledger=counted' in out and 'files_scanned=2' in out
 print('OK --changed scans a tools/ and docs/ round like any other text file' if ok
       else 'FAIL --changed did not scan the tools-only round: rc=%d %s' % (rc, out.strip()))
 if not ok:
@@ -140,7 +140,7 @@ if not ok:
 os.makedirs(os.path.join(_repo, 'deliveries', 'd1'), exist_ok=True)
 open(os.path.join(_repo, 'deliveries', 'd1', 'MANIFEST.tsv'), 'w').write('file\tsha256\n')
 rc, out = _changed()
-ok = rc == 0 and 'ledger=not-consulted' in out and 'files_scanned=' in out
+ok = rc == 0 and 'ledger=counted' in out and 'files_scanned=' in out
 print('OK --changed scans a cut path\'s text file without a card list' if ok
       else 'FAIL --changed did not scan a changed cut path: rc=%d %s' % (rc, out.strip()))
 if not ok:
@@ -181,7 +181,7 @@ if not ok:
 # A ledger row without a reason is refused, and a row whose finding is gone is stale: the ledger only shrinks.
 _led = _tf2.mkdtemp()
 os.makedirs(os.path.join(_led, 'tools'))
-open(os.path.join(_led, 'tools', 'card-privacy-baseline.tsv'), 'w').write('some/file.md\tMEDIA_TAG\t\n')
+open(os.path.join(_led, 'tools', 'card-privacy-baseline.tsv'), 'w').write('some/file.md\tMEDIA_TAG\t1\t\n')
 _p = _sp2.run([sys.executable, CHECK, '--tree', _led], capture_output=True, text=True)
 ok = _p.returncode != 0 and 'CARD_PRIVACY_BASELINE_INVALID' in _p.stdout
 print('OK a ledger row with no reason is refused' if ok
@@ -192,7 +192,7 @@ if not ok:
 _led2 = _tf2.mkdtemp()
 os.makedirs(os.path.join(_led2, 'tools'))
 open(os.path.join(_led2, 'tools', 'card-privacy-baseline.tsv'), 'w').write(
-    'gone/file.md\tMEDIA_TAG\ta reason, but the finding is gone\n')
+    'gone/file.md\tMEDIA_TAG\t1\ta reason, but the finding is gone\n')
 _p = _sp2.run([sys.executable, CHECK, '--tree', _led2], capture_output=True, text=True)
 ok = _p.returncode != 0 and 'stale_rows=1' in _p.stdout
 print('OK a ledger row whose finding is gone is stale and red' if ok
@@ -200,7 +200,40 @@ print('OK a ledger row whose finding is gone is stale and red' if ok
 if not ok:
     fails += 1
 
-print('checks=18 fails=%d' % fails)
+# Debt is carried, not touched: a file whose finding the ledger names stays green when it is edited, and a finding
+# the ledger does not name is red at once. Measured 2026-12-27: with the ledger ignored here, one comment line in a
+# debt file turned 255 old findings into a red, which made 2,247 files untouchable.
+os.makedirs(os.path.join(_repo, 'tools'), exist_ok=True)
+_debt = os.path.join(_repo, 'debt-note.md')
+open(_debt, 'w').write('measured at Playback/Gorav.swift:1280\n')
+_git('add', '-A')
+_git('commit', '-qm', 'a file that carries one coordinate')
+open(os.path.join(_repo, 'tools', 'card-privacy-baseline.tsv'), 'w').write(
+    'debt-note.md\tPRODUCT_COORDINATE\t1\tcarried by the fixture, for this test only\n')
+open(_debt, 'a').write('\nan edit that adds no finding\n')
+rc, out = _changed()
+ok = rc == 0 and 'carried=' in out and 'new=0' in out and 'ledger=counted' in out
+print('OK an edit to a debt file carries its debt and stays green' if ok
+      else 'FAIL editing a debt file went red on debt it already had: rc=%d %s' % (rc, out.strip()))
+if not ok:
+    fails += 1
+
+open(_debt, 'a').write('\nand now a second one, at Playback/Gorav.swift:1300\n')
+rc, out = _changed()
+ok = rc != 0 and 'new=' in out and 'PRODUCT_COORDINATE' in out
+print('OK a new coordinate in a debt file is red' if ok
+      else 'FAIL a new coordinate in a debt file went green: rc=%d %s' % (rc, out.strip()))
+if not ok:
+    fails += 1
+
+# The exceptions are printed by name, not only counted, so the next reader does not have to open the source.
+ok = 'CARD_PRIVACY_EXCEPTION docs/DISPATCH.tsv' in out
+print('OK the exceptions are named in the output' if ok
+      else 'FAIL the exceptions are only counted: %s' % out.strip())
+if not ok:
+    fails += 1
+
+print('checks=21 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL'); sys.exit(1)
 print('SELFTEST_OK')

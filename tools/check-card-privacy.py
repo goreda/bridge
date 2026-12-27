@@ -33,16 +33,16 @@ PATTERNS = [
 EXCEPTIONS = {
     'docs/DISPATCH.tsv': ("a line reference into the bridge's own public file; not a product location",
                           {'PRODUCT_COORDINATE'}),
-    # A gate and its test carry the patterns they refuse as definitions, not as findings. Measured 2026-12-27: the
-    # scanner matched its own source on the home-path and media-extension rules, and its test on the coordinate rule.
-    'tools/check-card-privacy.py': ('the scanner itself: its patterns are definitions, not findings', set(
-        k for k, _ in PATTERNS)),
+    # A gate and its test carry the patterns they refuse as definitions, not as findings. Measured 2026-12-27: this
+    # scanner trips its own home-path and media-tag rules on the pattern text, and the test trips the session, path
+    # and coordinate rules on its fixtures. The exemption is the rule that was measured, not the file.
+    'tools/check-card-privacy.py': ('the scanner itself: these are its own pattern definitions',
+                                    {'HOME_PATH', 'MEDIA_TAG'}),
     'tools/test-check-card-privacy.py': ("the gate's own negative fixtures, which must contain what it refuses",
-                                         set(k for k, _ in PATTERNS)),
-    # The ledger is a list of paths; a path is the row, not a finding. Only the two rules a path can trip are exempt,
-    # so a value written into a reason is still read.
-    'tools/card-privacy-baseline.tsv': ('the debt ledger lists paths, and a path is the row, not a finding',
-                                       {'MEDIA_FILE', 'PRODUCT_COORDINATE'}),
+                                         {'SESSION_ID', 'HOME_PATH', 'PRODUCT_COORDINATE'}),
+    # The ledger is a list of paths; a path is the row, not a finding. Only the rule a path trips is exempt, so a
+    # value written into a reason is still read.
+    'tools/card-privacy-baseline.tsv': ('the debt ledger lists paths, and a path is the row', {'MEDIA_FILE'}),
 }
 
 # A file over this size, or one that does not decode as UTF-8, is not text this gate can read; it is named as
@@ -165,13 +165,13 @@ def load_baseline(root='.'):
             if not line.strip() or line.startswith('#'):
                 continue
             fields = line.split('\t')
-            if len(fields) != 3 or not fields[2].strip():
-                problems.append('%s:%d: a ledger row is path, rule and a reason' % (BASELINE, n))
+            if len(fields) != 4 or not fields[3].strip() or not fields[2].strip().isdigit():
+                problems.append('%s:%d: a ledger row is path, rule, count and a reason' % (BASELINE, n))
                 continue
             if (fields[0], fields[1]) in rows:
                 problems.append('%s:%d: duplicate row %s %s' % (BASELINE, n, fields[0], fields[1]))
                 continue
-            rows[(fields[0], fields[1])] = fields[2].strip()
+            rows[(fields[0], fields[1])] = (int(fields[2]), fields[3].strip())
     return rows, problems
 
 
@@ -186,6 +186,11 @@ def scan_tree(root='.'):
         for _n, kind, _t in hits:
             findings[(rel, kind)] = findings.get((rel, kind), 0) + 1
     return findings, hit_files, scanned
+
+
+def _print_exceptions():
+    for path in sorted(EXCEPTIONS):
+        print('CARD_PRIVACY_EXCEPTION %s - %s' % (path, EXCEPTIONS[path][0]))
 
 
 def main():
@@ -207,8 +212,8 @@ def main():
         with open(os.path.join(a.tree, BASELINE), 'w', encoding='utf-8') as f:
             f.write('# path\trule\treason - debt, not permission: a row carries a finding that was already public when\n')
             f.write('# the rule landed. The ledger may only shrink; the commit that removes a finding drops its row.\n')
-            for path, rule in sorted(findings):
-                f.write('%s\t%s\t%s\n' % (path, rule, reason))
+            for (path, rule), count in sorted(findings.items()):
+                f.write('%s\t%s\t%d\t%s\n' % (path, rule, count, reason))
         print('CARD_PRIVACY_BASELINE_WRITTEN rows=%d' % len(findings))
         return 0
 
@@ -231,15 +236,32 @@ def main():
             print('CARD_PRIVACY_NO_INPUT %d pending change(s), none a text file: a measurement that read nothing'
                   % len(pending))
             return 1
-        bad = 0
+        ledger, problems = load_baseline(a.tree)
+        if problems:
+            for problem in problems:
+                print('CARD_PRIVACY_BASELINE_INVALID %s' % problem)
+            return 1
+        # The ledger is consulted per file and per rule: touching a file that carries debt does not red on the debt it
+        # already had, and adding a finding the ledger does not name is red at once. Measured 2026-12-27 the other way
+        # round (the ledger ignored here): one comment line in a debt file turned 255 old findings into a red, which
+        # would have made 2,247 files untouchable and taught everyone to route around the gate.
+        # The ledger carries a count per (path, rule): the debt a file already had is carried, and a finding past
+        # that count is new and red. Without the count, a second coordinate in a debt file would ride on the first.
+        budget = {k: v[0] for k, v in ledger.items()}
+        carried = new = 0
         for rel in files:
             for n, kind, text in scan(os.path.join(a.tree, rel), rel):
-                bad += 1
+                if budget.get((rel, kind), 0) > 0:
+                    budget[(rel, kind)] -= 1
+                    carried += 1
+                    continue
+                new += 1
                 if not a.quiet:
                     print('%s:%d: %s: <redacted %d chars>' % (rel, n, kind, len(text)))
-        print('CARD_PRIVACY files=%d findings=%d files_scanned=%d of %d changed file(s) carried=0 new=%d '
-              'ledger=not-consulted' % (len(files), bad, len(files), len(pending), bad))
-        return 1 if bad else 0
+        print('CARD_PRIVACY files=%d findings=%d files_scanned=%d of %d changed file(s) carried=%d new=%d '
+              'ledger=counted' % (len(files), carried + new, len(files), len(pending), carried, new))
+        _print_exceptions()
+        return 1 if new else 0
 
     if a.paths:
         files = []
@@ -274,8 +296,13 @@ def main():
         for problem in problems:
             print('CARD_PRIVACY_BASELINE_INVALID %s' % problem)
         return 1
-    carried = {k: v for k, v in findings.items() if k in ledger}
-    new = {k: v for k, v in findings.items() if k not in ledger}
+    carried, new = {}, {}
+    for key, count in findings.items():
+        allowed = ledger.get(key, (0, ''))[0]
+        if allowed:
+            carried[key] = min(count, allowed)
+        if count > allowed:
+            new[key] = count - allowed
     stale = sorted(k for k in ledger if k not in findings)
     if not a.quiet:
         for (rel, kind), count in sorted(new.items()):
@@ -285,6 +312,7 @@ def main():
     print('CARD_PRIVACY files=%d findings=%d files_scanned=%d with_findings=%d carried=%d new=%d stale_rows=%d '
           'exceptions=%d' % (scanned, sum(carried.values()) + sum(new.values()), scanned, len(hit_files),
                              sum(carried.values()), sum(new.values()), len(stale), len(EXCEPTIONS)))
+    _print_exceptions()
     return 1 if (new or stale) else 0
 
 
