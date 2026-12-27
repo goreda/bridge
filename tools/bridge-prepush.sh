@@ -103,6 +103,9 @@ run_gate() {
     return $_rc
 }
 
+# The coverage counter and the push script must read one record file, and the write must be reachable. A counter that
+# reports zero because its writer sits after `exit 0` is measuring the writer, not the pushes.
+run_gate python3 tools/test-push-record-path.py || { echo "PREPUSH_REFUSED the push script and the coverage counter do not agree on one record file, or the write cannot run"; exit 1; }
 run_gate python3 tools/gen-acceptance-doc.py --check || { echo "PREPUSH_REFUSED the acceptance vocabulary and the doc disagree; edit docs/bridge/ACCEPTANCE-VALUES.tsv and run tools/gen-acceptance-doc.py"; exit 1; }
 run_gate python3 tools/check-bridge-no-source.py --changed || { echo "PREPUSH_REFUSED check-bridge-no-source.py found product source in this push; it does not go on the public bridge"; exit 1; }
 # Public text does not point at a place the reader cannot reach (2026-12-26): a 7-40 hex token in a public field is a

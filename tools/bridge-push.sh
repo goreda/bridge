@@ -23,7 +23,13 @@
 #   - prepush exited non-zero for any reason;
 #   - there is nowhere to push: no origin remote and no BRIDGE_PUSH_URL.
 set -e
-BRIDGE_PUSH_RECORD="${BRIDGE_PUSH_RECORD:-$HOME/.bridge-push-record.tsv}"u
+BRIDGE_PUSH_RECORD="${BRIDGE_PUSH_RECORD:-$HOME/.bridge-push-record.tsv}"
+
+# The one record that a push went through this script. Coverage is measured against it, and a direct git push leaves
+# no line here. It is written on the success path, before the exit, or it is not written at all.
+record_push() {
+    printf '%s\t%s\n' "$(git rev-parse HEAD)" "$(date -Iseconds)" >> "$BRIDGE_PUSH_RECORD"
+}
 
 rev="${1:?usage: tools/bridge-push.sh <rev> [ref]}"
 ref="${2:-main}"
@@ -105,6 +111,7 @@ while : ; do
 
   if git push "$target" "$rev:$ref"; then
     [ "$attempt" -gt 1 ] && echo "bridge-push: pushed on attempt $attempt of $max_attempts after the remote moved."
+    record_push
     exit 0
   fi
   # A rejection means the remote moved between the fetch and the push. Anything else is a real refusal.
@@ -115,7 +122,4 @@ while : ; do
   echo "bridge-push: the push was rejected (attempt $attempt of $max_attempts); the remote moved, so fetch, rebase, prepush and retry."
   sleep 2
 done
-# The only record that a push went through this script: coverage is measured against it, and a direct git push
-# leaves no line here.
-printf '%s\t%s\n' "$(git rev-parse HEAD)" "$(date -Iseconds)" >> "$BRIDGE_PUSH_RECORD"
 
