@@ -577,9 +577,9 @@ w-0265-ssa-v4-format	in2	2026-11-01T05:13:12+03:00	02a3b76d558fda551630aac617974
 1ns-319	1ns	2026-12-13T02:33:10+03:00	5b8a9961c16c19b7479a7a773fbe04f21c9706d7		unrecorded								no				not-asked	-		unrecorded	0
 1ns-320	1ns	2026-12-13T07:03:13+03:00	368f19e289c0122fa1049cbe723f457fdb13b2ab		superseded								no				not-asked	-		unrecorded	0
 1ns-320	1ns	2026-12-14T00:16:51+03:00	368f19e289c0122fa1049cbe723f457fdb13b2ab	343500604d9b2d9a16aaf053745acde76554c1ea	unrecorded								no				not-asked	-		unrecorded	0
-1ns-321	1ns	2026-12-14T18:38:23+03:00	5d20ec5636dd032f480d8e44af3030e5d0462215		unrecorded												not-asked	-		accepted-pending-landing	0
+1ns-321	1ns	2026-12-14T18:38:23+03:00	5d20ec5636dd032f480d8e44af3030e5d0462215		withdrawn						unmeasured						not-asked	-		unrecorded	0
 in2-5-r2	in2	2026-12-15T18:45:00+03:00	b92abebc93a7601d9a0fca49f6d360d8019593ae	14d668a0657fe05b901d68ad4ff09d6dc6cdddc4	unrecorded								no				not-asked	-		unrecorded	0
-1ns-322	1ns	2026-12-15T18:45:00+03:00	83e95b164f6c4553deb0c9f8ab365274b5d295ea		unrecorded												not-asked	-		accepted-pending-landing	0
+1ns-322	1ns	2026-12-15T18:45:00+03:00	83e95b164f6c4553deb0c9f8ab365274b5d295ea		retired						unmeasured						not-asked	-		unrecorded	0
 in2-6-r2	in2	2026-12-15T19:53:42+03:00	f7ffb404bd92c0acac8041a2b78ef91f542dadb5	b274355403a4f3c95f4d249475669d03eb9f52f2	unrecorded								no				not-asked	-		unrecorded	0
 in2-7	in2	2026-12-15T22:58:39+03:00	ec96c3997d2be81455e35d5a59dbb9dceb71a195	c3c74efdb8243344b41d9eb0cbd04b1189e93512	superseded								no				not-asked	-		unrecorded	0
 1ns-324	1ns	2026-12-16T00:16:46+03:00	ec0117635d046200dadb0f88d1ef7f13299baa6b		unrecorded								no				not-asked	-		unrecorded	0
@@ -597,17 +597,17 @@ in2-227-r3	in2	2026-12-19T04:07:27+03:00	e4a5e4bf7c540d1740e064229554f6548505902
 in2-228-r3	in2	2026-12-19T04:07:27+03:00	e4a5e4bf7c540d1740e064229554f65485059028	89ae47a7286af8238d9bf0b69fea5c70a0c523c1	retired								no				not-asked	-		unrecorded	0
 1ns-325	1ns	2026-12-19T04:14:32+03:00	62f32f5868f99af9c05d1fe97e468c0b7695c4a1		unrecorded								no				not-asked	-		unrecorded	0
 1ns-326	1ns	2026-12-19T04:14:32+03:00	62f32f5868f99af9c05d1fe97e468c0b7695c4a1		unrecorded								no				not-asked	-		unrecorded	0
-1ns-400	1ns	2026-12-19T04:17:08+03:00	2b9ecd3c723dbbd4253d7bb665849585a60b289d		unrecorded								no				not-asked	-		accepted-pending-landing	0
-1ns-401	1ns	2026-12-19T04:17:08+03:00	2b9ecd3c723dbbd4253d7bb665849585a60b289d		unrecorded								no				not-asked	-		accepted-pending-landing	0
+1ns-400	1ns	2026-12-19T04:17:08+03:00	2b9ecd3c723dbbd4253d7bb665849585a60b289d		returned				gorav		no		no				not-asked	-		accepted-pending-landing	0
+1ns-401	1ns	2026-12-19T04:17:08+03:00	2b9ecd3c723dbbd4253d7bb665849585a60b289d		returned				gorav		no		no				not-asked	-		accepted-pending-landing	0
 1ns-402	1ns	2026-12-19T04:17:08+03:00	2b9ecd3c723dbbd4253d7bb665849585a60b289d		unrecorded								no				not-asked	-		accepted-pending-landing	0
 in2-229	in2	2026-12-19T04:17:08+03:00	f498425c68e2f3a026929d3d04c387ced2d19e14		unrecorded								no				not-asked	-		unrecorded	0
 1ns-330	1ns	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		accepted-pending-landing	0
-1ns-331	1ns	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		accepted-pending-landing	0
+1ns-331	1ns	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		returned						no		no				not-asked	-		accepted-pending-landing	0
 1ns-332	1ns	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		absent-at-tip						unmeasured		no				not-asked	-		unrecorded	0
 in2-226-r4	in2	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		unrecorded	0
 in2-227-r4	in2	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		unrecorded	0
 in2-228-r4	in2	2026-12-19T04:29:13+03:00	17a018c1f7d2623b94adc2ebfc4fda13f7057971	b5892dae4f9ac089d95d8d94392e0e66aca351f6	void								no				not-asked	-		unrecorded	0
-1ns-403	1ns	2026-12-19T05:24:19+03:00	e6b707ffd8cc10fc7e7c89cea9b0be7affc832ca		unrecorded								no				not-asked	-		accepted-pending-landing	0
+1ns-403	1ns	2026-12-19T05:24:19+03:00	e6b707ffd8cc10fc7e7c89cea9b0be7affc832ca		returned				gorav		no		no				not-asked	-		accepted-pending-landing	0
 1ns-403-r2	1ns	2026-12-19T05:39:48+03:00	212bd6019cccc231a9908950cfe168b6726fb539	edf1a1f2fd681f9b053b0a0693c3e0d3e992e91f	superseded								no				not-asked	-		unrecorded	0
 1ns-404	1ns	2026-12-19T05:40:25+03:00	a2fa39f2b038571aba25af4bb00c02b84d85e43a		unrecorded								no				not-asked	-		unrecorded	0
 1ns-401-r2	1ns	2026-12-19T05:46:27+03:00	212bd6019cccc231a9908950cfe168b6726fb539	586ff331913ae9beeab6a71d235e742e6e169607	superseded								no				not-asked	-		unrecorded	0
@@ -927,7 +927,7 @@ implement-expose-observation-presence	1ns	2026-12-21T20:04:11+03:00	302600eacf87
 implement-report-shader-rewrite-unavailable	1ns	2026-12-21T20:09:39+03:00	808308ec85c945e1a83c71e8f8bdb63acb42d06b		unrecorded	record	bytes=unknown	gor-lane	gor				no				not-asked	-		unrecorded	0
 implement-explain-video-source-refusal	1ns	2026-12-21T20:12:23+03:00	302600eacf8798f31e33d43d48378ebc76ba958d		unrecorded				gor				no				cleared	-		unmeasurable-here	0
 implement-f2-exemption-reads-the-modules-own-spelling	1ns	2026-12-21T20:18:05+03:00	a4c184482eccd343d73f90b940a80038204ca1b1	741ec9965f161adf73cd2704b92ed1b3da13d655	unrecorded				gor				no				cleared	-		unmeasurable-here	0
-implement-f2-counts-its-own-false-positives	1ns	2026-12-21T20:20:41+03:00	35688a4eb81669900242cd519e7b9315e9fc92d0		unrecorded								no				cleared	-		accepted-pending-landing	0
+implement-f2-counts-its-own-false-positives	1ns	2026-12-21T20:20:41+03:00	35688a4eb81669900242cd519e7b9315e9fc92d0		unrecorded	measurement card: the SPEC says in its own words that it changes nothing, so there is no landing to wait for; accepted 2026-12-21 20:26 with a 9/9 payload and 48 findings across 41 paths; the product run is NOT_RUN and the gate is carried exactly as the tree ships it						2026-12-27T05:12:00+03:00	no				cleared	-		nothing-to-land	0
 implement-counts-mode-names-its-unmapped-families	1ns	2026-12-21T20:32:57+03:00	6f7cc1d58cab9a36a0c327c8160b9d6b5bb8a46c		returned	peer record 2026-12-21T20:46 #1					unmeasured		no				not-asked	-		accepted-pending-landing	0
 implement-media-title-reads-with-its-own-fallback	1ns	2026-12-21T20:35:52+03:00	982564ee9f1e2b5e0162f65d30cb0cfefe5824e9		returned	peer record 2026-12-21T20:46 #1					unmeasured		no				not-asked	-		accepted-pending-landing	0
 1ns-306	1ns	2026-12-12T07:20:00+03:00	872c7abdbc65a69a73fa09a9a8252ad12cee29d8		withdrawn	record							no				not-asked	-		unrecorded	0

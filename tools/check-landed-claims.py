@@ -64,6 +64,9 @@ def main(argv):
     bad, pending, stale, landed, unmarked = [], 0, [], 0, []
     witnessed = 0  # 2026-12-27: a landing a named lane measured, with no record to point at. Counted
                   # apart from `landed` so the number of landings that rest on a witness stays visible.
+    nothing_to_land = 0  # 2026-12-27: acceptance=nothing-to-land - an accepted measurement card. It can never land,
+                         # so it is counted and printed apart from the queue; and it may not carry a landing record,
+                         # because a row that landed something is not a row with nothing to land.
     unmeasurable = 0  # 2026-12-27: acceptance=unmeasurable-here - the question cannot be answered from
                       # this desk and needs one file:line from the product tree. Counted and printed, never
                       # folded into 'pending': a queue nobody can chase reads as work and is a gap.
@@ -83,6 +86,19 @@ def main(argv):
             landed += 1
             if acc != 'landed':
                 unmarked.append((n, r.get('card', ''), acc or '(empty)'))
+        if acc == 'nothing-to-land':
+            nothing_to_land += 1
+            vs = r.get('verdict_source', '').strip()
+            va = r.get('verified_at', '').strip()
+            if not vs or not va:
+                bad.append((n, r))
+                print('NOTHING_TO_LAND_UNMEASURED line=%d %s: acceptance says nothing to land and the row names no '
+                      'verdict or no time it was measured' % (n, r.get('card', '')))
+            if verified in ('yes', 'recorded', 'witnessed'):
+                bad.append((n, r))
+                print('NOTHING_TO_LAND_HAS_LANDING line=%d %s: acceptance says nothing to land and landing_verified=%s '
+                      '- a row that landed something is not a row with nothing to land'
+                      % (n, r.get('card', ''), verified))
         if acc == 'unmeasurable-here':
             unmeasurable += 1
         if acc in ('accepted', 'accepted-pending-landing') and verified not in ('yes', 'recorded'):
@@ -112,9 +128,9 @@ def main(argv):
             print('STALE_ACCEPTED line=%d %s: accepted %d days ago, no landing commit, no named blocker'
                   % (n, card, age))
     oldest = max((a for a, _n, _c in stale), default=0)
-    print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_commit=%d accepted_pending_landing=%d unmeasurable_here=%d '
+    print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_commit=%d accepted_pending_landing=%d nothing_to_land=%d unmeasurable_here=%d '
           'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d'
-          % (landed, witnessed, len(bad), pending, unmeasurable, len(stale), days, oldest, len(unj)))
+          % (landed, witnessed, len(bad), pending, nothing_to_land, unmeasurable, len(stale), days, oldest, len(unj)))
     print('LANDED_CLAIMS_RED landed_without_commit=%d' % len(bad) if bad else 'LANDED_CLAIMS_OK landed_without_commit=0')
     return 1 if bad else 0
 

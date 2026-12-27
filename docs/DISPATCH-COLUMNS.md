@@ -95,6 +95,9 @@ a measurement gap.
                           `unmeasurable_here`; it is a gap in the desk's reach, not a debt of the desk's
     unjudgeable           the question cannot be asked at all: the card pins no product path or file:line, so there is
                           nothing to look for. Enters no total - not accepted, not landed, not pending
+    nothing-to-land       the card was accepted and there is no change to land: it is a measurement card. Counted and
+                          printed apart from the pending queue, because a measurement card can never land and keeping
+                          it in the queue makes the queue say something untrue
 
 A row may not sit in `accepted-pending-landing` unless someone can still land it. When the answer is "only the product
 tree can say", the cell says `unmeasurable-here`, and when the card never said where to look it says `unjudgeable`.
