@@ -729,6 +729,16 @@ before the rule that must not.
 
 A revision that appears inside a directory name is part of the path and stays, because the lab walks that path to reach the snapshot it names; the same revision is not also written into the sentence as a coordinate. Naming the path and naming the revision are two separate acts, and only the second one is refused. When a command is the evidence, the command stays but the product path inside it becomes a placeholder, and the row says what the placeholder stands for, so the command is still runnable against a reader's own checkout. The gap this closes was found the expensive way: a row that verified a snapshot could not say which snapshot without the directory name, and the directory name carries the revision it was taken from.
 
+## 54. A source location is not an artifact
+
+Three things look alike in a row and are not the same thing:
+
+1. A file path with a line or a line range names a place in the product's source. It comes out, and the row points at the private assignment.
+2. A bare revision names no file. It is opaque, and every file's revision in the tree is public anyway, so chasing it buys nothing. It stays.
+3. A snapshot directory, a closure identifier, a fixture blob's hash - these name an artifact or a measurement input, not a place in the source. They stay, because removing them removes the record: a closure identifier says which set was measured, and a fixture blob is what makes a measurement reproducible. The cell says why it stays.
+
+One row can hold two of the three. The test for each mention is the sentence itself: does this name a place in the source, or does it identify an artifact or a measurement. The first comes out, the second stays, and the third category carries its reason in the row.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
