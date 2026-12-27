@@ -17,6 +17,14 @@ Four refusals, named:
 
 Exit 0 when every packet is admitted, 1 when any is refused, 2 when there is nothing to read.
 
+A refusal is a state, not an event: it is aged. `check-refused-age.py` beside this gate keeps the first time each packet
+was refused and prints a finding once that age passes the limit main set (12 hours, 2026-12-27 18:46):
+
+    REFUSED_FINDING surface=.. packet=.. codes=.. age_h=.. limit_h=.. refusals=.. synthetic=.. reason=..
+
+A finding does not change this gate's exit code - the refusal already reds it, and a second red for being old would
+teach the reader that age is a different fault instead of the same one left unanswered.
+
 Per rule 23 the tool announces itself in one machine-readable line:
 
     verdict=<OK|RED|GAP> queue_admission packets=<n> ok=<n> red=<n> base=<the tree it read>
@@ -160,8 +168,35 @@ def write_log(root, judged, ok, red, legacy, by_patch, by_report):
         print("QUEUE_ADMISSION_LOG_NOT_WRITTEN %s" % exc)
 
 
+def record_and_judge(refusals, full_run):
+    """The age of a refusal is a property of the refusal, not of the run that noticed it. The ledger lives outside the
+    tree for the reason the counter does: a file written inside the tree dirties the push that wrote it. A clock that
+    cannot run says so in a line rather than passing quietly, because a rule nobody has watched fire is still an
+    intention."""
+    tool = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check-refused-age.py")
+    if not os.path.isfile(tool):
+        print("QUEUE_REFUSED_AGE_UNMEASURED no check-refused-age.py beside this gate, so no refusal here has an age")
+        return 0, 0.0
+    cmd = [sys.executable, tool] + (["--full-run"] if full_run else [])
+    payload = "".join("queue_admission\t%s\t%s\t%s\n" % row for row in refusals)
+    try:
+        run = subprocess.run(cmd, input=payload, capture_output=True, text=True)
+    except OSError as exc:
+        print("QUEUE_REFUSED_AGE_UNMEASURED %s" % exc)
+        return 0, 0.0
+    sys.stdout.write(run.stdout)
+    if run.returncode != 0:
+        last = (run.stderr.strip().splitlines() or [""])[-1][:200]
+        print("QUEUE_REFUSED_AGE_UNMEASURED rc=%d %s" % (run.returncode, last))
+        return 0, 0.0
+    found = re.search(r"findings=(\d+)", run.stdout)
+    age = re.search(r"oldest_h=([\d.]+)", run.stdout)
+    return (int(found.group(1)) if found else 0), (float(age.group(1)) if age else 0.0)
+
+
 def main(argv):
     root = os.getcwd()
+    full_run = "--ref" not in argv
     if "--ref" in argv:
         argv = [a for a in argv if a != "--ref"]
         dirs = argv[1:] or added_packets(root)
@@ -178,6 +213,7 @@ def main(argv):
         return 2
     ok = red = legacy = 0
     by_patch = by_report = 0
+    refusals = []
     for d in dirs:
         name = os.path.basename(d.rstrip("/"))
         when = cut_date(d)
@@ -190,6 +226,7 @@ def main(argv):
             print("QUEUE_REFUSED %-58s %s" % (name, ",".join(codes)))
             for code in codes:
                 print("  %-18s %s" % (code, FIX.get(code, "")))
+            refusals.append((name, ",".join(codes), " | ".join(FIX.get(code, "") for code in codes)))
         else:
             ok += 1
             by_patch += carried == "patch"
@@ -198,8 +235,9 @@ def main(argv):
     print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d by_patch=%d by_report=%d"
           % (len(dirs), ok + red, ok, red, legacy, by_patch, by_report))
     write_log(root, ok + red, ok, red, legacy, by_patch, by_report)
-    print("verdict=%s queue_admission packets=%d judged=%d ok=%d red=%d legacy=%d base=%s"
-          % ("OK" if red == 0 else "RED", len(dirs), ok + red, ok, red, legacy, tree_id(root)))
+    findings, oldest_h = record_and_judge(refusals, full_run)
+    print("verdict=%s queue_admission packets=%d judged=%d ok=%d red=%d legacy=%d findings=%d oldest_h=%.1f base=%s"
+          % ("OK" if red == 0 else "RED", len(dirs), ok + red, ok, red, legacy, findings, oldest_h, tree_id(root)))
     return 0 if red == 0 else 1
 
 
