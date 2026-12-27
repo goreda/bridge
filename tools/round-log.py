@@ -117,9 +117,10 @@ def main():
            field(acc, "derived-not-verified"), field(acc, "unjudgeable"), field(acc, "nothing-to-land"),
            field(acc, "no-ledger"), field(acc, "unmeasurable-here"), field(acc, "pending-measurement")))
     undispatched = cut_undispatched()
-    numbers += (" cards_cut_undispatched %d ledger=bridge (packet directories whose card has no dispatch time on any "
-                "row; a card cut and never sent leaves the same trace as no card. This ledger is the bridge's; the lab "
-                "keeps its own, and the two are not added)" % len(undispatched))
+    numbers += (" cards_with_no_dispatch_time %d ledger=bridge (packet directories whose card carries no dispatch time "
+                "on any row of docs/DISPATCH.tsv. It reads the dispatch column, not the tree: a card sent and landed "
+                "through some other path still reads as unsent here, and this count was wrong that way once today. The "
+                "lab keeps its own list of unsent cards and the two are not added)" % len(undispatched))
     cut = field(queue, "pending")
     if cut == "0":
         numbers += " Cut carried zero cards: the queue holds no un-cut row."
