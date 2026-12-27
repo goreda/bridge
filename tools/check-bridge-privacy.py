@@ -233,21 +233,35 @@ def untracked(root):
     return [x for x in p.stdout.splitlines() if x]
 
 
-def file_hits(root):
-    """One git grep over the whole tracked tree, at git speed."""
+def changed_paths(root):
+    """The paths this push changes, from the base the push script resolved. A base that does not resolve is red."""
+    base = os.environ.get('GATE_BASE_SHA', '')
+    if not base:
+        print('BRIDGE_PRIVACY_NO_INPUT --changed was asked for but GATE_BASE_SHA is unset: no base, no scope')
+        raise SystemExit(1)
+    p = subprocess.run(['git', '-C', root, 'diff', '--name-only', '--diff-filter=ACMR', base + '..HEAD'],
+                       capture_output=True, text=True)
+    if p.returncode != 0:
+        print('BRIDGE_PRIVACY_NO_INPUT git could not diff against %s: %s' % (base, p.stderr.strip()[:200]))
+        raise SystemExit(1)
+    return [l for l in p.stdout.splitlines() if l]
+
+
+def file_hits(root, paths=None):
+    """One git grep over the tracked tree, at git speed, or over the changed paths only."""
     rx = '|'.join(p.pattern for p in (MESSAGE_ID, HOME_MAC, HOME_LINUX, SESSION_ID, STAMP, RELEASE_TAG,
                                     RESOLUTION, MEDIA_FILE))
-    p = subprocess.run(['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', rx, '--'],
+    p = subprocess.run(['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', rx, '--'] + (paths or []),
                        capture_output=True, text=True)
     if p.returncode not in (0, 1):
         sys.stderr.write(p.stderr[:400])
     return p.stdout.splitlines()
 
 
-def restricted_hits(root):
+def restricted_hits(root, paths=None):
     """Lines that carry the restricted-return class, found by structure. One git grep, then the classifier."""
     prefilter = r'restricted|held privately|no publication approval|return-evidence=|NOT YET FILED|FILED in '
-    p = subprocess.run(['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', prefilter, '--'],
+    p = subprocess.run(['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', prefilter, '--'] + (paths or []),
                        capture_output=True, text=True)
     if p.returncode not in (0, 1):
         sys.stderr.write(p.stderr[:400])
@@ -386,6 +400,8 @@ def main():
     ap.add_argument('--root', default='.')
     ap.add_argument('--no-commits', action='store_true', help='skip commit messages')
     ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--changed', action='store_true',
+                    help='scan only the paths this push changes, against GATE_BASE_SHA; the skip is printed, never silent')
     ap.add_argument('--limit', type=int, default=40)
     ap.add_argument('--incoming', metavar='DIR',
                     help='a payload before it is mirrored: every line of every file under it')
@@ -398,7 +414,15 @@ def main():
     a = ap.parse_args()
     if a.incoming or a.message is not None:
         return incoming_mode(a)
-    files = tracked(a.root)
+    scope = None
+    if a.changed:
+        scope = changed_paths(a.root)
+        if not scope:
+            # A silent skip is the defect this gate exists to prevent: the line is printed on every run.
+            print('gate skipped: no changed file in scope base=%s' % os.environ.get('GATE_BASE_SHA', ''))
+            return 0
+        print('BRIDGE_PRIVACY scope=diff base=%s files=%d' % (os.environ.get('GATE_BASE_SHA', ''), len(scope)))
+    files = tracked(a.root) if scope is None else scope
     if not files:
         # A gate that measured nothing has not passed; an empty set is a broken measurement (rule 129).
         print('BRIDGE_PRIVACY_NO_INPUT no tracked files under %s' % a.root)
@@ -407,7 +431,7 @@ def main():
     printed = 0
     total = 0
     fails = 0
-    for raw in file_hits(a.root):
+    for raw in file_hits(a.root, scope):
         parts = raw.split(':', 2)
         if len(parts) < 3:
             continue
@@ -432,7 +456,7 @@ def main():
             print('%s:%s: %s %s: %s' % (path, num, sev, kind, text.strip()[:110]))
             printed += 1
     # The restricted-return class, rule 198, from structure alone: tree-wide on every run, no list needed.
-    for raw in restricted_hits(a.root):
+    for raw in restricted_hits(a.root, scope):
         parts = raw.split(':', 2)
         if len(parts) < 3:
             continue

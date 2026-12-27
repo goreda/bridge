@@ -112,7 +112,9 @@ run_gate python3 tools/check-bridge-no-source.py --changed || { echo "PREPUSH_RE
 # locator, and it counts only if this repository can open it. 64-hex digests and the two DISPATCH pin columns are exempt
 # by name, because a digest identifies content rather than resolving to a payload.
 run_gate python3 tools/check-public-locators.py || { echo "PREPUSH_REFUSED check-public-locators.py found a hex token in public text that does not resolve in this repository; replace it with a label that names where the record lives"; exit 1; }
-BRIDGE_PRIVACY_VALUES="$values" run_gate python3 tools/check-bridge-privacy.py || { echo "PREPUSH_REFUSED check-bridge-privacy.py found a hit; a hit is a stop"; exit 1; }
+# Scoped to the paths this push changes: the full scan costs 39 s on every push and measures the same tree the
+# post-push verification reads in full anyway. The skip is printed on every run - a silent skip is the defect.
+BRIDGE_PRIVACY_VALUES="$values" run_gate python3 tools/check-bridge-privacy.py --changed || { echo "PREPUSH_REFUSED check-bridge-privacy.py found a hit; a hit is a stop"; exit 1; }
 # A rule may not illustrate itself with a real coordinate (2026-12-23, three times in one day). The gate runs its own
 # proof first, so a gate that stopped being able to go red is caught here rather than trusted.
 run_gate python3 tools/test-check-rule-examples.py >/dev/null || { echo "PREPUSH_REFUSED the rule-example gate's own proof fails"; exit 1; }
