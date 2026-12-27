@@ -98,3 +98,16 @@ a measurement gap.
 
 A row may not sit in `accepted-pending-landing` unless someone can still land it. When the answer is "only the product
 tree can say", the cell says `unmeasurable-here`, and when the card never said where to look it says `unjudgeable`.
+
+## `landing_verified` says where the proof is, not how sure we are
+
+    yes        the landing is visible in THIS repository: the card's clearance ref resolves here
+    recorded   there is a record elsewhere (the product repository) and the debt file
+               tools/landed-no-landing-ref-debt.txt names it for this card
+    witnessed  there is no record to point at: a named lane measured the landing at a named time, and the row carries
+               the witness and the date in verdict_source and verified_at. Weaker than `recorded` on purpose - the
+               count is printed apart from the landed count so the number of landings that rest on someone's word
+               stays visible
+    unmeasured no record at all; this is a counted state, not a finding
+
+`landing_commit` stays empty in every row: the published table never carries a product commit id.

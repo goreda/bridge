@@ -72,7 +72,7 @@ def check(path, baseline):
                 # 2026-12-25: a landed row whose landing nobody verified keeps its status and says so here.
                 # The alternative - writing a `yes` nobody measured - is the defect this column was built to stop.
                 unverified_landed.append(card)
-            elif first == "landed" and ver not in ("yes", "recorded"):
+            elif first == "landed" and ver not in ("yes", "recorded", "witnessed"):
                 # 2026-12-27 (the desk, after main's 01:43 decision): `recorded` is a verification record too. It
                 # says the landing is real and its record lives in the product repository, named in
                 # tools/landed-no-landing-ref-debt.txt - the row cannot resolve it here, and check-dispatch-verdict
@@ -80,7 +80,7 @@ def check(path, baseline):
                 # that decision approved (three product landings and in2-222), and it sits in the cut chain at
                 # docs/bridge/precut.sh, so the refusal would have stopped the next cut rather than the row.
                 bad.append(f"{card}: landed but landing_verified={ver!r} - a landed row is backed by an "
-                           f"authorized check (landing_verified=yes or recorded)")
+                           f"authorized check (landing_verified=yes, recorded or witnessed)")
             elif first == "returned" and ver not in ("no", "unmeasured", "not-asked", ""):
                 # 2026-12-25: `unmeasured` joins the values a returned row may carry. A returned row that nobody has
                 # looked for in the product is not a `no`; forcing it to say `no` is what produced nine verdicts with

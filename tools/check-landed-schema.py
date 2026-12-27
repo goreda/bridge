@@ -8,9 +8,9 @@ and when. A gate that reads one cell cannot see a row whose cells contradict eac
 
 Rules, and they are deliberately scoped:
 - every `landed` row names its verdict_source and its verified_at;
-- a `landed` row whose landing_verified is `recorded` also names its target_tree and its integrator, and carries
-  evidence in its verdict cell or in its note - a product file token, a named tree map, or a named measurement.
-  `recorded` means the proof is not in this repository, so the row has to say where to look;
+- a `landed` row whose landing_verified is `recorded` or `witnessed` also names its target_tree and its integrator,
+  and carries evidence in its verdict cell or in its note - a product file token, a named tree map, or a named
+  measurement. Both mean the proof is not in this repository, so the row has to say where to look;
 - a `landed` row whose landing_verified is `yes` is exempt from target_tree and integrator: its proof is a clearance
   ref that resolves in this repository, and check-dispatch-verdict already asks for it.
 
@@ -65,7 +65,7 @@ def main():
         for cell in ('verdict_source', 'verified_at'):
             if not r[idx[cell]].strip():
                 findings.append('LANDED_SCHEMA_EMPTY %s %s is empty on a landed row' % (card, cell))
-        if ver == 'recorded':
+        if ver in ('recorded', 'witnessed'):
             for cell in ('target_tree', 'integrator'):
                 if not r[idx[cell]].strip():
                     findings.append('LANDED_SCHEMA_EMPTY %s %s is empty on a landed row whose proof is elsewhere'

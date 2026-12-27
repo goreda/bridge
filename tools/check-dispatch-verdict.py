@@ -120,6 +120,7 @@ def main():
         shallow = False
     findings, need, closed, empty = [], set(), 0, 0
     unmeasured = []
+    witnessed = 0
     unverified = 0
     for n, ln in enumerate(lines[1:], start=2):
         if not ln.strip():
@@ -190,6 +191,21 @@ def main():
             else:
                 findings.append('%s:%d LANDING_RECORDED_UNLISTED %s landing_verified=recorded with ref %s and no debt '
                                 'row naming it' % (a.dispatch, n, card, named))
+        elif verified == 'witnessed':
+            # 2026-12-27 (the desk, main's assignment): the THIRD record type. `yes` means a ref resolves here;
+            # `recorded` means there is a record elsewhere and the debt file names it; `witnessed` means there is no
+            # record to point at - a named lane measured the landing at a named time and the row carries that. It is
+            # weaker than `recorded` on purpose and the count is printed apart from the landed count, so a reader can
+            # see how many landings rest on someone's word rather than on a record.
+            vs = cells[hdr.index('verdict_source')].strip() if 'verdict_source' in hdr else ''
+            va = cells[hdr.index('verified_at')].strip() if 'verified_at' in hdr else ''
+            witnessed += 1
+            if not vs or not va:
+                findings.append('%s:%d LANDING_WITNESS_UNNAMED %s landing_verified=witnessed and the row names no '
+                                'witness or no date' % (a.dispatch, n, card))
+            if card in no_commit_debt:
+                findings.append('%s:%d LANDING_WITNESS_HAS_DEBT %s landing_verified=witnessed and a debt row names a '
+                                'ref: a witnessed landing has no ref to name' % (a.dispatch, n, card))
         elif verified == 'unmeasured':
             # No record at all. This is the counted state, not a finding: the summary prints the count so a reader
             # sees how many rows carry it, and flooding the findings with one line per row would make the gate red
@@ -212,7 +228,7 @@ def main():
             unverified += 1
             print('%s:%d LANDED_UNVERIFIED %s verdict landed, landing_verified=unmeasured'
                   % (a.dispatch, n, card))
-        elif status == 'landed' and verified not in ('yes', 'recorded'):
+        elif status == 'landed' and verified not in ('yes', 'recorded', 'witnessed'):
             findings.append('%s:%d LANDED_NOT_VERIFIED %s verdict landed but landing_verified=%r'
                             % (a.dispatch, n, card, verified))
         # 2026-12-26 (main): landing_verified=yes and an empty landing_commit may not share a row. A verified cell
@@ -261,8 +277,8 @@ def main():
         print(m)
     for f in findings:
         print(f)
-    print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d object_set=%s'
-          % (len([l for l in lines[1:] if l.strip()]), closed, empty, len(need), len(need & set(baseline)), len(baseline), len(findings),
+    print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d witnessed=%d object_set=%s'
+          % (len([l for l in lines[1:] if l.strip()]), closed, empty, len(need), len(need & set(baseline)), len(baseline), len(findings), witnessed,
              ','.join(os.path.basename(os.path.abspath(d)) or d for d in trees) or 'NONE'))
     # 2026-12-25 (main): bare pass token; the row count and the finding count go on the verdict line.
     # 2026-12-27: one verdict token per run. A run that could not measure may not also print OK - the two would be

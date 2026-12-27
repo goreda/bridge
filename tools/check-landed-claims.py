@@ -62,17 +62,23 @@ def main(argv):
     quiet = '--quiet' in argv
     now = datetime.datetime.now(datetime.timezone.utc)
     bad, pending, stale, landed, unmarked = [], 0, [], 0, []
+    witnessed = 0  # 2026-12-27: a landing a named lane measured, with no record to point at. Counted
+                  # apart from `landed` so the number of landings that rest on a witness stays visible.
     unmeasurable = 0  # 2026-12-27: acceptance=unmeasurable-here - the question cannot be answered from
                       # this desk and needs one file:line from the product tree. Counted and printed, never
                       # folded into 'pending': a queue nobody can chase reads as work and is a gap.
     for n, r in rows():
         acc = r.get('acceptance', '')
         verified = r.get('landing_verified', '')
-        if r.get('status') == 'landed' and verified not in ('yes', 'recorded'):
+        if r.get('status') == 'landed' and verified not in ('yes', 'recorded', 'witnessed'):
             bad.append((n, r))
         # `landed` counts the rows that name a landing commit, whatever their acceptance cell says. Counting only
         # the rows whose acceptance cell already agrees is how a counter reports a subset and calls it a total
         # (main, 2026-12-26 21:10): on that day every row had an empty landing_commit and the total was 0.
+        if verified == 'witnessed':
+            witnessed += 1
+            if acc != 'landed':
+                unmarked.append((n, r.get('card', ''), acc or '(empty)'))
         if verified in ('yes', 'recorded'):
             landed += 1
             if acc != 'landed':
@@ -91,7 +97,7 @@ def main(argv):
             if age >= days and not named:
                 stale.append((age, n, r.get('card', '')))
     for n, r in bad:
-        print('LANDED_CLAIM line=%d %s: status says landed and carries no verification record (landing_verified=yes|recorded)'
+        print('LANDED_CLAIM line=%d %s: status says landed and carries no verification record (landing_verified=yes|recorded|witnessed)'
               % (n, r.get('card', '')))
     # A category that quietly joins a total is a category that does not exist (main, 2026-12-26): an unjudgeable row
     # is not accepted, not landed and not pending, and it enters none of the counts below.
@@ -106,9 +112,9 @@ def main(argv):
             print('STALE_ACCEPTED line=%d %s: accepted %d days ago, no landing commit, no named blocker'
                   % (n, card, age))
     oldest = max((a for a, _n, _c in stale), default=0)
-    print('LANDED_CLAIMS landed=%d landed_without_commit=%d accepted_pending_landing=%d unmeasurable_here=%d '
+    print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_commit=%d accepted_pending_landing=%d unmeasurable_here=%d '
           'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d'
-          % (landed, len(bad), pending, unmeasurable, len(stale), days, oldest, len(unj)))
+          % (landed, witnessed, len(bad), pending, unmeasurable, len(stale), days, oldest, len(unj)))
     print('LANDED_CLAIMS_RED landed_without_commit=%d' % len(bad) if bad else 'LANDED_CLAIMS_OK landed_without_commit=0')
     return 1 if bad else 0
 
