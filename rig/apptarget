@@ -236,7 +236,11 @@ def build_stub_set(stubs, stubmod, swiftc, cache):
                   file=sys.stderr)
         stamp_stubmod(stubmod, "failed", Path(stubs), "0/%d" % len(pending),
                       "stub set imports form a cycle: " + " -> ".join(cycle))
-        return 2
+        # The tuple, not an int: the two callers unpack (built, failed), and returning 2 here made a
+        # refusal read as `TypeError: cannot unpack non-iterable int object` - a crash that named
+        # neither the cycle nor the set (measured 2026-12-27, both here and on a set that simply
+        # failed to build).
+        return [], ["cycle: " + " -> ".join(cycle)]
     built_stubs, failed_stubs = [], []
     for name in order:
         rc_s, out_s = run([str(swiftc), "-emit-module", "-parse-as-library",
@@ -258,7 +262,7 @@ def build_stub_set(stubs, stubmod, swiftc, cache):
         stamp_stubmod(stubmod, "failed", Path(stubs),
                       "%d/%d" % (len(built_stubs), len(built_stubs) + len(failed_stubs)),
                       "stub set did not build: " + ", ".join(failed_stubs[:8]))
-        return 2
+        return built_stubs, failed_stubs
     print("apptarget: stub set built %d/%d module(s) in the order their imports resolve%s" % (
         len(built_stubs), len(pending),
         (", failed: " + ", ".join(failed_stubs)) if failed_stubs else ""), file=sys.stderr)
@@ -314,13 +318,13 @@ def main():
             return 2
         _stubmod.mkdir(parents=True, exist_ok=True)
         _built, _failed = build_stub_set(_stubs, _stubmod, _swiftc, _work / "module-cache")
-        stamp_stubmod(_stubmod, "partial" if _failed else "ok", _stubs,
+        stamp_stubmod(_stubmod, "failed" if _failed else "ok", _stubs,
                       "%d/%d" % (len(_built), len(_built) + len(_failed)),
                       ("stub set built; failed: " + ", ".join(_failed)) if _failed else "stub set built")
         print("apptarget: stubs-only set=%s files=%d sha1=%s built=%d/%d%s" % (
             _stubs.name, _files, _sha1, len(_built), len(_built) + len(_failed),
             (", failed: " + ", ".join(_failed)) if _failed else ""))
-        return 0 if not _failed else 1
+        return 0 if not _failed else (2 if not _built else 1)
     if not args.tree:
         # Nothing named: take the tree that was dropped into /workspace, if there is exactly one.
         cands = sorted(p for p in Path("/workspace").glob("*")

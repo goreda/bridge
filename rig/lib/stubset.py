@@ -72,6 +72,15 @@ def verify_stubmod(stubmod, stubs):
     if not got:
         return False, ("the %s in %s records no stubs_sha1 (it predates identity recording), so the set it "
                        "was built from cannot be checked against %s" % (STAMP, stubmod, stubs))
+    # A set that did not finish building is refused whatever its sha1 says: the modules that DID build
+    # carry the set's identity, so a sha1 match is not evidence that the set is whole. Measured
+    # 2026-12-27: a stub edit left AppKit unbuildable, 29 of 34 modules built, and the stamp's sha1
+    # matched the set - only the status line distinguished it.
+    if stamp.get("status", "") != "ok":
+        return False, ("the stub set did not finish building: %s in %s says status=%s (%s); rebuild with "
+                       "`rig/apptarget --stubs-only --stubs %s --stub-modules %s`"
+                       % (STAMP, stubmod, stamp.get("status", "unrecorded"),
+                          stamp.get("note", "no note"), stubs, stubmod))
     if got != sha1:
         return False, ("the stub set changed: the modules in %s were built from sha1 %s (%s), and the set at %s "
                        "is sha1 %s now - rebuild with `rig/apptarget --stubs-only --stubs %s --stub-modules %s`, "
