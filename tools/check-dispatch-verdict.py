@@ -70,7 +70,16 @@ def main():
             card, _, digest = ln.partition('\t')
             baseline.setdefault(card, set()).add(digest.strip())
     trees = a.tree_path or ['.'] + [os.path.join(os.path.expanduser('~'), 'work', d) for d in ('middots', 'gorav', 'gor')]
-    trees = [d for d in trees if os.path.isdir(os.path.join(d, '.git')) or os.path.isdir(os.path.join(d, 'objects'))]
+    def is_tree(d):
+        # A clone carries .git/ as a directory; a linked worktree (git worktree add) carries .git as a FILE
+        # that points at the main clone's gitdir. Dropping the worktree from the object set made the same
+        # commit green in one tree and red in the other (2026-12-27: object_set=NONE inside a worktree, and
+        # two rows reported unresolvable while their commits sat in the object store the whole time).
+        if os.path.isdir(os.path.join(d, '.git')) or os.path.isdir(os.path.join(d, 'objects')):
+            return True
+        r = subprocess.run(['git', '-C', d, 'rev-parse', '--git-dir'], capture_output=True, text=True)
+        return r.returncode == 0
+    trees = [d for d in trees if is_tree(d)]
     def resolves(sha):
         if len(sha) != 40 or any(c not in '0123456789abcdef' for c in sha.lower()):
             return False
