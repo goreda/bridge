@@ -130,23 +130,77 @@ open(os.path.join(_repo, 'docs-note.md'), 'w').write('a pending change that is n
 os.makedirs(os.path.join(_repo, 'tools'), exist_ok=True)
 open(os.path.join(_repo, 'tools', 'a-gate.py'), 'w').write('# a pending tools change\n')
 rc, out = _changed()
-ok = rc == 0 and 'CARD_PRIVACY_NO_CUT_PENDING' in out and 'none on a cut path' in out
-print('OK --changed with only tools/ and docs/ pending is no cut, and green' if ok
-      else 'FAIL --changed went red on a tools-only round: rc=%d %s' % (rc, out.strip()))
+ok = rc == 0 and 'ledger=not-consulted' in out and 'files_scanned=2' in out
+print('OK --changed scans a tools/ and docs/ round like any other text file' if ok
+      else 'FAIL --changed did not scan the tools-only round: rc=%d %s' % (rc, out.strip()))
 if not ok:
     fails += 1
 
-# A cut path pending with no card text is the state rule 129 is about, and stays red.
+# A cut path is scanned like every other changed text file now; the card-filename list is gone.
 os.makedirs(os.path.join(_repo, 'deliveries', 'd1'), exist_ok=True)
 open(os.path.join(_repo, 'deliveries', 'd1', 'MANIFEST.tsv'), 'w').write('file\tsha256\n')
 rc, out = _changed()
-ok = rc != 0 and 'CARD_PRIVACY_NO_INPUT' in out and 'pending cut change' in out
-print('OK --changed refuses a cut path with no card under packets/' if ok
-      else 'FAIL --changed passed a cut that forgot its card: rc=%d %s' % (rc, out.strip()))
+ok = rc == 0 and 'ledger=not-consulted' in out and 'files_scanned=' in out
+print('OK --changed scans a cut path\'s text file without a card list' if ok
+      else 'FAIL --changed did not scan a changed cut path: rc=%d %s' % (rc, out.strip()))
 if not ok:
     fails += 1
 
-print('checks=13 fails=%d' % fails)
+# The defect the inversion exists for: a public file that is not card text, carrying a product coordinate.
+open(os.path.join(_repo, 'rig-note.md'), 'w').write('the seam is at Playback/Gorav.swift:1280 in the product tree\n')
+rc, out = _changed()
+ok = rc != 0 and 'PRODUCT_COORDINATE' in out
+print('OK --changed refuses a product coordinate in a file that is not card text' if ok
+      else 'FAIL a product coordinate outside card text went green: rc=%d %s' % (rc, out.strip()))
+if not ok:
+    fails += 1
+os.remove(os.path.join(_repo, 'rig-note.md'))
+
+# The default scope is the tree: a tree carrying such a file is red without anyone naming that file.
+_tree = _tf2.mkdtemp()
+os.makedirs(os.path.join(_tree, 'rig'))
+open(os.path.join(_tree, 'rig', 'README.md'), 'w').write('measured at Playback/Gorav.swift:1280 and build.sh:13\n')
+_p = _sp2.run([sys.executable, CHECK, '--tree', _tree], capture_output=True, text=True)
+ok = _p.returncode != 0 and 'PRODUCT_COORDINATE' in _p.stdout and 'files_scanned=1' in _p.stdout
+print('OK the default scope is the tree, and a product coordinate is refused' if ok
+      else 'FAIL the whole-tree default went green on a coordinate: rc=%d %s' % (_p.returncode, _p.stdout.strip()))
+if not ok:
+    fails += 1
+
+# The one named exception: a line reference into the bridge's own public file.
+_exc = _tf2.mkdtemp()
+os.makedirs(os.path.join(_exc, 'docs'))
+open(os.path.join(_exc, 'docs', 'DISPATCH.tsv'), 'w').write('row\tsee DISPATCH.tsv:1006\n')
+_p = _sp2.run([sys.executable, CHECK, '--tree', _exc], capture_output=True, text=True)
+ok = _p.returncode == 0 and 'new=0' in _p.stdout and 'stale_rows=0' in _p.stdout
+print('OK the named exception for the bridge\'s own file holds' if ok
+      else 'FAIL the named exception did not hold: rc=%d %s' % (_p.returncode, _p.stdout.strip()))
+if not ok:
+    fails += 1
+
+# A ledger row without a reason is refused, and a row whose finding is gone is stale: the ledger only shrinks.
+_led = _tf2.mkdtemp()
+os.makedirs(os.path.join(_led, 'tools'))
+open(os.path.join(_led, 'tools', 'card-privacy-baseline.tsv'), 'w').write('some/file.md\tMEDIA_TAG\t\n')
+_p = _sp2.run([sys.executable, CHECK, '--tree', _led], capture_output=True, text=True)
+ok = _p.returncode != 0 and 'CARD_PRIVACY_BASELINE_INVALID' in _p.stdout
+print('OK a ledger row with no reason is refused' if ok
+      else 'FAIL a ledger row with no reason passed: rc=%d %s' % (_p.returncode, _p.stdout.strip()))
+if not ok:
+    fails += 1
+
+_led2 = _tf2.mkdtemp()
+os.makedirs(os.path.join(_led2, 'tools'))
+open(os.path.join(_led2, 'tools', 'card-privacy-baseline.tsv'), 'w').write(
+    'gone/file.md\tMEDIA_TAG\ta reason, but the finding is gone\n')
+_p = _sp2.run([sys.executable, CHECK, '--tree', _led2], capture_output=True, text=True)
+ok = _p.returncode != 0 and 'stale_rows=1' in _p.stdout
+print('OK a ledger row whose finding is gone is stale and red' if ok
+      else 'FAIL a stale ledger row went green: rc=%d %s' % (_p.returncode, _p.stdout.strip()))
+if not ok:
+    fails += 1
+
+print('checks=18 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL'); sys.exit(1)
 print('SELFTEST_OK')

@@ -20,7 +20,34 @@ PATTERNS = [
     ('SESSION_FIELD', re.compile(r'\bplayer=\d{8}-')),
     ('MEDIA_TAG', re.compile(r'\b(?:1080p|2160p|720p|480p|WEB-DL|WEBRip|BluRay|BDRip|AMZN|DD_?5[._]1)\b')),
     ('MEDIA_FILE', re.compile(r'\.(?:mp4|mkv|mov|m4v|avi|srt|vtt|ass)\b', re.I)),
+    # A product coordinate: a source file name and a line number. It is a location inside a tree that is not on the
+    # bridge, so the bridge does not carry it. Measured 2026-12-27: none of the five patterns above matches one, which
+    # is how a public README gained seven of them and this gate said nothing - it was not looking at that file at all.
+    ('PRODUCT_COORDINATE', re.compile(
+        r'\b[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:swift|c|cc|cpp|h|hpp|m|mm|metal|json|sh|py|tsv|yml|yaml|swiftpm):\d+\b')),
 ]
+
+# Named exceptions, each with its reason and the rules it is exempt from. An exception is a line the desk has to
+# defend, so it names the rule: a file may legitimately point at its own public sibling, and that is not the same
+# thing as pointing at a product location in a tree the bridge does not carry.
+EXCEPTIONS = {
+    'docs/DISPATCH.tsv': ("a line reference into the bridge's own public file; not a product location",
+                          {'PRODUCT_COORDINATE'}),
+    # A gate and its test carry the patterns they refuse as definitions, not as findings. Measured 2026-12-27: the
+    # scanner matched its own source on the home-path and media-extension rules, and its test on the coordinate rule.
+    'tools/check-card-privacy.py': ('the scanner itself: its patterns are definitions, not findings', set(
+        k for k, _ in PATTERNS)),
+    'tools/test-check-card-privacy.py': ("the gate's own negative fixtures, which must contain what it refuses",
+                                         set(k for k, _ in PATTERNS)),
+    # The ledger is a list of paths; a path is the row, not a finding. Only the two rules a path can trip are exempt,
+    # so a value written into a reason is still read.
+    'tools/card-privacy-baseline.tsv': ('the debt ledger lists paths, and a path is the row, not a finding',
+                                       {'MEDIA_FILE', 'PRODUCT_COORDINATE'}),
+}
+
+# A file over this size, or one that does not decode as UTF-8, is not text this gate can read; it is named as
+# unread rather than counted as clean.
+TEXT_MAX_BYTES = 2000000
 
 # What a cut writes. A round that only touches tools/, docs/ or the desk ledgers is not cutting anything, so there is
 # no card to look for, and a red there is a red about nothing (2026-12-21, after a tools-only push set turned precut
@@ -75,34 +102,117 @@ def card_files_for(paths):
     return sorted(files)
 
 
-def scan(path):
+def is_text(path):
+    try:
+        if os.path.getsize(path) > TEXT_MAX_BYTES:
+            return False
+        with open(path, 'rb') as f:
+            chunk = f.read(4096)
+    except OSError:
+        return False
+    if b'\x00' in chunk:
+        return False
+    try:
+        chunk.decode('utf-8')
+    except UnicodeDecodeError:
+        return False
+    return True
+
+
+def tree_text_files(root='.'):
+    """Every text file the tree carries, so the default scope is the tree and not a list of paths.
+
+    The list of card filenames this gate used to read was the defect: a file the list did not name was never opened,
+    and 2026-12-27 a public README carrying seven product coordinates was green because of it. A list always leaves
+    one file out; the tree does not.
+    """
+    p = subprocess.run(['git', 'ls-files', '-z'], capture_output=True, cwd=root)
+    names = [x.decode('utf-8', 'surrogateescape') for x in p.stdout.split(b'\x00') if x] if p.returncode == 0 else []
+    if not names:
+        for dirpath, dirnames, filenames in os.walk(root):
+            dirnames[:] = [d for d in dirnames if d != '.git']
+            for name in filenames:
+                names.append(os.path.relpath(os.path.join(dirpath, name), root))
+    return sorted(n for n in names if is_text(os.path.join(root, n)))
+
+
+def scan(path, rel=None):
+    exempt = EXCEPTIONS.get(rel, (None, set()))[1] if rel else set()
     out = []
     with open(path, encoding='utf-8') as f:
         for n, line in enumerate(f, 1):
             for kind, rx in PATTERNS:
+                if kind in exempt:
+                    continue
                 if rx.search(line):
                     out.append((n, kind, line.strip()[:120]))
                     break
     return out
 
+BASELINE = 'tools/card-privacy-baseline.tsv'
+
+
+def load_baseline(root='.'):
+    """The debt ledger: path, rule, reason. A row without a reason is refused, and a row whose finding is gone is
+    stale - the ledger may only shrink, and it shrinks in the commit that removes the finding it records."""
+    path = os.path.join(root, BASELINE)
+    rows, problems = {}, []
+    if not os.path.exists(path):
+        return rows, problems
+    with open(path, encoding='utf-8') as f:
+        for n, line in enumerate(f, 1):
+            line = line.rstrip('\n')
+            if not line.strip() or line.startswith('#'):
+                continue
+            fields = line.split('\t')
+            if len(fields) != 3 or not fields[2].strip():
+                problems.append('%s:%d: a ledger row is path, rule and a reason' % (BASELINE, n))
+                continue
+            if (fields[0], fields[1]) in rows:
+                problems.append('%s:%d: duplicate row %s %s' % (BASELINE, n, fields[0], fields[1]))
+                continue
+            rows[(fields[0], fields[1])] = fields[2].strip()
+    return rows, problems
+
+
+def scan_tree(root='.'):
+    """Every finding in every text file the tree carries, keyed by (path, rule)."""
+    findings, hit_files, scanned = {}, [], 0
+    for rel in tree_text_files(root):
+        scanned += 1
+        hits = scan(os.path.join(root, rel), rel)
+        if hits:
+            hit_files.append(rel)
+        for _n, kind, _t in hits:
+            findings[(rel, kind)] = findings.get((rel, kind), 0) + 1
+    return findings, hit_files, scanned
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('paths', nargs='*', help='card-text files, or directories to search for SPEC.md or TASK.md')
+    ap.add_argument('paths', nargs='*', help='files, or directories to search for card text')
     ap.add_argument('--changed', action='store_true',
-                    help='the card text of the packets this working tree adds or changes; nothing pending is no cut')
+                    help='every text file this working tree adds or changes; the ledger is not consulted')
+    ap.add_argument('--tree', default='.', help='the tree to read')
+    ap.add_argument('--write-baseline', action='store_true', help='rewrite the ledger from the tree as it stands')
     ap.add_argument('--quiet', action='store_true')
     a = ap.parse_args()
     if a.changed and a.paths:
         ap.error('give paths or --changed, not both')
-    if not a.changed and not a.paths:
-        ap.error('give card-text paths, or --changed')
-    files = []
+
+    if a.write_baseline:
+        findings, _hit, _scanned = scan_tree(a.tree)
+        reason = ('carried from the 2026-12-27 audit: public before the rule, and the bridge history is not '
+                  'rewritten (BLOCK 2536 c)')
+        with open(os.path.join(a.tree, BASELINE), 'w', encoding='utf-8') as f:
+            f.write('# path\trule\treason - debt, not permission: a row carries a finding that was already public when\n')
+            f.write('# the rule landed. The ledger may only shrink; the commit that removes a finding drops its row.\n')
+            for path, rule in sorted(findings):
+                f.write('%s\t%s\t%s\n' % (path, rule, reason))
+        print('CARD_PRIVACY_BASELINE_WRITTEN rows=%d' % len(findings))
+        return 0
+
     if a.changed:
-        # Three states, because precut runs on every round and not only on a cut:
-        #   nothing pending, or nothing on a cut path -> no cut is being made, and a red here would train the desk to
-        #                                                ignore red; a tools/ or docs/ change cuts nothing
-        #   a cut path pending, no card text          -> a cut that forgot its card: the state rule 129 is about
-        #   a cut path pending, with card text        -> the normal scan below
         try:
             pending = pending_changes(gatebase.resolve())
         except gatebase.BaseUnresolved as exc:
@@ -110,41 +220,73 @@ def main():
         if pending is None:
             print('CARD_PRIVACY_NO_INPUT git could not list the working tree')
             return 1
-        cut = [p for p in pending if is_cut_path(p)]
-        if not cut:
-            print('CARD_PRIVACY_NO_CUT_PENDING %d pending change(s), none on a cut path (%s), so no card text to read'
-                  % (len(pending), ', '.join(CUT_PATH_PREFIXES)))
+        files = [p for p in pending if is_text(os.path.join(a.tree, p))]
+        if not pending:
+            # Nothing is pending, so nothing was asked of this gate. Rule 129 is about a run that was asked to
+            # measure something and did not; a clean tree is not that run, and red here would train the desk to read
+            # past red on every quiet round.
+            print('CARD_PRIVACY_NO_CUT_PENDING 0 pending change(s), so there is nothing to scan')
             return 0
-        files = card_files_for(cut)
         if not files:
-            print('CARD_PRIVACY_NO_INPUT %d pending cut change(s) and no SPEC.md or TASK.md under packets/' % len(cut))
+            print('CARD_PRIVACY_NO_INPUT %d pending change(s), none a text file: a measurement that read nothing'
+                  % len(pending))
             return 1
-    for p in a.paths:
-        if os.path.isdir(p):
-            for root, _dirs, names in os.walk(p):
-                for name in CARD_TEXT:
-                    if name in names:
-                        files.append(os.path.join(root, name))
-                        break
-        else:
-            files.append(p)
-    files.sort()
-    if not files:
-        # Zero card-text files is a broken measurement, not a clean packet (rule 129).
-        where = 'the packets this working tree changes' if a.changed else ' '.join(a.paths)
-        print('CARD_PRIVACY_NO_INPUT no SPEC.md or TASK.md under %s' % where)
+        bad = 0
+        for rel in files:
+            for n, kind, text in scan(os.path.join(a.tree, rel), rel):
+                bad += 1
+                if not a.quiet:
+                    print('%s:%d: %s: <redacted %d chars>' % (rel, n, kind, len(text)))
+        print('CARD_PRIVACY files=%d findings=%d files_scanned=%d of %d changed file(s) carried=0 new=%d '
+              'ledger=not-consulted' % (len(files), bad, len(files), len(pending), bad))
+        return 1 if bad else 0
+
+    if a.paths:
+        files = []
+        for p in a.paths:
+            if os.path.isdir(p):
+                for root, _dirs, names in os.walk(p):
+                    for name in CARD_TEXT:
+                        if name in names:
+                            files.append(os.path.join(root, name))
+                            break
+            else:
+                files.append(p)
+        files.sort()
+        if not files:
+            print('CARD_PRIVACY_NO_INPUT no SPEC.md or TASK.md under %s' % ' '.join(a.paths))
+            return 1
+        bad = 0
+        for f in files:
+            for n, kind, text in scan(f, os.path.relpath(f, a.tree)):
+                bad += 1
+                if not a.quiet:
+                    print('%s:%d: %s: <redacted %d chars>' % (f, n, kind, len(text)))
+        print('CARD_PRIVACY files=%d findings=%d files_scanned=%d of %d given file(s) carried=0 new=%d'
+              % (len(files), bad, len(files), len(files), bad))
+        return 1 if bad else 0
+
+    # The default is the tree, not a list of paths: a list always leaves one file out, and on 2026-12-27 that file was
+    # a public README carrying seven product coordinates while this gate read only card text.
+    findings, hit_files, scanned = scan_tree(a.tree)
+    ledger, problems = load_baseline(a.tree)
+    if problems:
+        for problem in problems:
+            print('CARD_PRIVACY_BASELINE_INVALID %s' % problem)
         return 1
-    bad = 0
-    for f in files:
-        for n, kind, text in scan(f):
-            bad += 1
-            if not a.quiet:
-                # The finding is located, not quoted. A gate whose job is to find a private value in card text must not put
-                # that value in a diagnostic: a diagnostic is a log, a log is a file, and this gate runs where the tree and the
-                # log may not have the same audience. File and line open the finding; the value stays where it was found.
-                print('%s:%d: %s: <redacted %d chars>' % (f, n, kind, len(text)))
-    print('CARD_PRIVACY files=%d findings=%d' % (len(files), bad))
-    return 1 if bad else 0
+    carried = {k: v for k, v in findings.items() if k in ledger}
+    new = {k: v for k, v in findings.items() if k not in ledger}
+    stale = sorted(k for k in ledger if k not in findings)
+    if not a.quiet:
+        for (rel, kind), count in sorted(new.items()):
+            print('%s: %s: %d finding(s), not in the ledger' % (rel, kind, count))
+        for rel, kind in stale:
+            print('%s: %s: ledger row with no finding left; drop the row in the commit that removed it' % (rel, kind))
+    print('CARD_PRIVACY files=%d findings=%d files_scanned=%d with_findings=%d carried=%d new=%d stale_rows=%d '
+          'exceptions=%d' % (scanned, sum(carried.values()) + sum(new.values()), scanned, len(hit_files),
+                             sum(carried.values()), sum(new.values()), len(stale), len(EXCEPTIONS)))
+    return 1 if (new or stale) else 0
+
 
 if __name__ == '__main__':
     sys.exit(main())
