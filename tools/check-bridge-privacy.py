@@ -279,8 +279,9 @@ def read_values(path):
         return None
 
 
-def commit_hits(root):
-    """Every commit message, all refs."""
+def commit_hits(root, values=(), pushing=()):
+    """Every commit message, all refs. No line text is returned: a classified line may carry the very value
+    the list exists to keep out, and a gate that prints what it caught is a second way out."""
     out = subprocess.run(['git', '-C', root, 'log', '--all', '--format=%x01%H%x02%B'], capture_output=True,
                          text=True).stdout
     rows = []
@@ -292,10 +293,18 @@ def commit_hits(root):
         for line in body.splitlines():
             kind = classify(line)
             if kind:
-                rows.append((sha[:8], kind, line.strip()[:110]))
+                rows.append((sha[:8], kind, 'the line carries a class this gate refuses; the line is not printed'))
             rkind = classify_restricted(line)
             if rkind:
                 rows.append((sha[:8], 'commit_' + rkind, 'the line carries the class; the value is not printed'))
+            # The values themselves, on the commit surface: until 2026-12-27 this loop never looked at them, so a
+            # restricted value in a commit message was invisible to the gate. A value is named by the commit and
+            # never printed.
+            for v in values:
+                if v and v in line:
+                    rows.append((sha[:8], 'RESTRICTED_VALUE',
+                                 'a value on the private restricted list, not printed here'))
+                    break
     return rows
 
 
@@ -475,8 +484,16 @@ def main():
                 printed += 1
 
     if not a.no_commits:
-        for sha, kind, text in commit_hits(a.root):
-            sev = 'WARN' if kind.startswith('commit_RESTRICTED') else severity(kind, 'commit')
+        pushing = set(subprocess.run(['git', '-C', a.root, 'rev-list', 'origin/main..HEAD'], capture_output=True,
+                                     text=True).stdout.split())
+        pushing = {x[:8] for x in pushing}
+        for sha, kind, text in commit_hits(a.root, values or (), pushing):
+            if kind == 'RESTRICTED_VALUE':
+                # A value in a commit that is being pushed now can still be taken out of the push, so it is a stop.
+                # A value in older history cannot, and a gate that fails forever on history is one nobody reads.
+                sev = 'FAIL' if sha in pushing else 'WARN'
+            else:
+                sev = 'WARN' if kind.startswith('commit_RESTRICTED') else severity(kind, 'commit')
             total += 1
             if sev == 'FAIL':
                 fails += 1
