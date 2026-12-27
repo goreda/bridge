@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Write the round's own line into docs/bridge/BRIDGE-LOG.md.
+
+Main, 2026-12-27: a public liveness line that depends on someone remembering to type it is fragile, and it was
+measured that way - the log went silent at round 366 (2026-12-26 20:07) while the desk ran every round and reported
+each one, because no tool wrote the file and the desk stopped. The round writes its line now: this script measures the
+round's numbers, numbers the line itself, and appends it. The desk writes by hand only the exception - a sentence the
+numbers cannot carry.
+
+Format is the file's own: `round N | <stamp> +03 | desk seat (croupier) | <headline>` and then the numbers.
+
+Usage:
+  python3 tools/round-log.py --base <sha> [--headline TEXT] [--note TEXT] [--dry-run]
+"""
+import argparse
+import datetime
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+LOG = ROOT / "docs" / "bridge" / "BRIDGE-LOG.md"
+
+
+def run(args):
+    r = subprocess.run([sys.executable] + args, capture_output=True, text=True, cwd=str(ROOT))
+    out = (r.stdout or "").strip().split("\n")
+    return out[-1] if out else ""
+
+
+def last_round(text):
+    nums = [int(m.group(1)) for m in re.finditer(r"^round (\d+)", text, re.M)]
+    return max(nums) if nums else 0
+
+
+def field(line, key):
+    m = re.search(r"\b%s=([^\s,]+)" % re.escape(key), line or "")
+    return m.group(1) if m else "?"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--base", required=True, help="the commit the round measured")
+    ap.add_argument("--headline", default="", help="one clause naming what the round did, if anything moved")
+    ap.add_argument("--note", default="", help="a sentence the numbers cannot carry; written as its own paragraph")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+
+    queue = run(["tools/queue-state.py"])
+    two_h = run(["/home/sandbox/work/cuts2h.py"])
+    pins = run(["/home/sandbox/work/pin-split.py"])
+    acc = run(["tools/dispatch-status.py", "--acceptance"])
+    # One call: it takes about twenty seconds and reading it twice would double the round's cost for nothing.
+    croup_first = ""
+    r = subprocess.run([sys.executable, "tools/verify-croupier.py", "--gor-repo", "/home/sandbox/work/gorav",
+                        "--instinct-repo", "/home/sandbox/work/instinct"], capture_output=True, text=True, cwd=str(ROOT))
+    for line in (r.stdout or "").split("\n"):
+        if line.startswith("commit "):
+            croup_first = line
+            break
+    m = re.search(r"packets (\d+) unrowed (\d+)", croup_first)
+    d = re.search(r"deliveries (\d+) unrowed (\d+)", croup_first)
+    ret = re.search(r"returns (\d+) unmarked (\d+)", croup_first)
+    wrong = re.search(r"wrong sha: bridge (\d+) gorav (\d+) instinct (\d+)", (r.stdout or ""))
+    head_rem = re.search(r"HEAD_REMAINDER files=(\d+)", (r.stdout or ""))
+
+    text = LOG.read_text(encoding="utf-8")
+    n = last_round(text) + 1
+    stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    headline = a.headline.strip() or "nothing new"
+    numbers = (
+        "Base `%s`. placed %s (product files in HEAD that no ledger row covers; HEAD_REMAINDER files=%s), "
+        "pulled %s (return directories with no pulled mark; returns %s unmarked %s), deliveries %s unrowed %s, "
+        "wrong sha %s/%s/%s, queue pending %s full_packet %s not_built %s landing_assertion %s, "
+        "pin_packets_2h %s cards_dispatched_2h %s returns_received_2h %s, pins unbound missing %s wrong %s, "
+        "acceptance unrecorded %s accepted-pending-landing %s landed %s derived-not-verified %s unjudgeable %s "
+        "nothing-to-land %s no-ledger %s."
+        % (a.base,
+           head_rem.group(1) if head_rem else "?", head_rem.group(1) if head_rem else "?",
+           "0" if ret and ret.group(2) == "0" else "?",
+           ret.group(1) if ret else "?", ret.group(2) if ret else "?",
+           d.group(1) if d else "?", d.group(2) if d else "?",
+           wrong.group(1) if wrong else "?", wrong.group(2) if wrong else "?", wrong.group(3) if wrong else "?",
+           field(queue, "pending"), field(queue, "full_packet"), field(queue, "not_built"),
+           field(queue, "landing_assertion"),
+           field(two_h, "pin_packets_2h"), field(two_h, "cards_dispatched_2h"), field(two_h, "returns_received_2h"),
+           field(pins, "unbound_pin_missing"), field(pins, "unbound_pin_wrong"),
+           field(acc, "unrecorded"), field(acc, "accepted-pending-landing"), field(acc, "landed"),
+           field(acc, "derived-not-verified"), field(acc, "unjudgeable"), field(acc, "nothing-to-land"),
+           field(acc, "no-ledger")))
+    cut = field(queue, "pending")
+    if cut == "0":
+        numbers += " Cut carried zero cards: the queue holds no un-cut row."
+
+    entry = "\nround %d | %s +03 | desk seat (croupier) | **%s**\n\n%s\n" % (n, stamp, headline, numbers)
+    if a.note.strip():
+        entry += "\n%s\n" % a.note.strip()
+    if a.dry_run:
+        print(entry)
+        return 0
+    LOG.write_text(text.rstrip("\n") + "\n" + entry, encoding="utf-8")
+    print("ROUND_LOG_WRITTEN round=%d file=%s base=%s" % (n, LOG.relative_to(ROOT), a.base))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

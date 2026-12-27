@@ -15,6 +15,8 @@ One goreda worker holds the standing bridge desk seat. The seat is chosen by gor
 - Keeps running while goreda is on the delivery branch or with the owner (0005 D). That is the point of the seat.
 - Owes the labs these service times (0005 C): answer 30 min, mirror 60 min, Linux run 2 h, decision in the run's round, cards 60 min. A miss is one line in the lab's inbox naming the service time that was missed.
 - Writes the rules it works by in `docs/bridge/DESK-RULES.md`, the round log in `docs/bridge/BRIDGE-LOG.md`, decisions in `returns/DESK-*.md`, cards in `QUEUE-1NS.md` and `QUEUE-IN2TINCT.md`, cut-ready backlog in `BACKLOG-1NS.md` and `BACKLOG-IN2TINCT.md`, lab-facing lines in `INBOX-1NS.md` and `INBOX-IN2TINCT.md`, and the morning line in `STATE.md`.
+- Writes the round log by running `tools/round-log.py --base <sha>`: the line is the round's own output, not something the desk remembers to type. A log line that depends on memory is how the record went silent from round 366 to 367 while the rounds ran (2026-12-27).
+- A change to this seat's standard is made in this file FIRST and in the wake SECOND. Behaviour moving before the file is the same fault in a different place: the published standard is what a reader trusts, and it does not change by itself.
 
 ## What the seat does not do
 
