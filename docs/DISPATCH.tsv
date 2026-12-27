@@ -1049,7 +1049,7 @@ cffmpeg-cannot-build-in-our-boxes-missing-static-libs	rig seat	2026-12-25T02:46:
 gate-landing-claim-reads-a-negation-as-a-claim	desk	2026-12-25T03:05:00+03:00			retired			desk			no	2026-12-25T03:05:00+03:00	no				not-asked	desk		unrecorded	0
 gate-arch-baseline-stale-by-two-rows	desk	2026-12-25T03:12:00+03:00			retired			desk	gor		no	2026-12-25T03:14:00+03:00					not-asked	desk		unrecorded	0
 implement-subtitle-cue-delivery-names-its-nil	1ns	2026-12-25T03:59:00+03:00	3e3300335c308a9da777af7e3d8bf8b112223cff		withdrawn			1ns seat	gorav						intake seat	2026-12-25T03:59:00+03:00	cleared			unrecorded	0
-implement-a-ledger-pin-that-does-not-resolve-is-red	desk				unrecorded			the desk	goreda/bridge								not-asked	-		unrecorded	0
+implement-a-ledger-pin-that-does-not-resolve-is-red	desk				landed			ops	goreda/bridge		yes	2026-12-27T14:07:00+03:00					not-asked	-		unrecorded	0
 implement-the-landing-helper-can-land-a-move	desk	2026-12-25T08:01:00+03:00	afe6de60293d058bdbda73bdfcb4bf223428be85		retired												not-asked			unrecorded	0
 implement-the-landing-helper-cannot-land-a-pure-move	desk	2026-12-25T14:46:00+03:00			unrecorded	the desk		desk	bridge								not-asked			unrecorded	0
 implement-a-gate-must-not-report-against-a-ref-it-cannot-resolve	desk	2026-12-25T14:37:00+03:00			absent-at-tip	the desk		desk	bridge								not-asked			unrecorded	0
