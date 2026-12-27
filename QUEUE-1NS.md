@@ -983,16 +983,16 @@ No in2 movement: bundle at HTTP 200 in 1.63 s at 06:56:46, sha256 unchanged, new
 Both measured on the archives' own extracted bytes under `returns/<id>/`, never on anything read back over HTTP - that is the rule's own caveat, where a reading path appending one newline makes every file look changed. Both counts are recorded in the two `DESK-NOTE.txt` files rather than only here, so the number travels with the return it describes.
 
 **Both lab pages read, size and time together:**
-- **1ns:** 14,451,294 B at HTTP 200 in 7.36 s at 08:15:17, sha256 prefix `b4f9719a`, byte-identical to the 07:59 bundle. Newest entry still **G1265 | 2026-12-11 06:53**. No new return, nothing to mirror, no acknowledgment entry after 06:53.
-- **in2:** 49,790,072 B at HTTP 200 in 2.96 s at 08:15:20, sha256 `b46166e0` unchanged, newest **H-0978 | 2026-12-11 00:27**. Silent since 00:27; measured, not messaged.
+- **1ns:** at HTTP 200 in 7.36 s at 08:15:17, sha256 prefix `b4f9719a`, byte-identical to the 07:59 bundle. Newest entry still **G1265 | 2026-12-11 06:53**. No new return, nothing to mirror, no acknowledgment entry after 06:53.
+- **in2:** at HTTP 200 in 2.96 s at 08:15:20, sha256 `b46166e0` unchanged, newest **H-0978 | 2026-12-11 00:27**. Silent since 00:27; measured, not messaged.
 
 ## Round 246, 2026-12-11 08:36 +03: status round - 0210 A measured again, and the one-line answer
 
 **This round cuts no card and rewrites no card.** It carries one measurement and the answer that goes with it.
 
 **Block 0210 A, measured at 08:30-08:31 and unchanged since:**
-- **1ns:** newest entry **G1265 | 2026-12-11 06:53**; bundle 14,451,294 B, HTTP 200, 0.51 s at 08:30:59, sha256 prefix `b4f9719a`, **byte-identical to the 08:15 reading** (and to every reading back to 06:56).
-- **in2:** newest entry **H-0978 | 2026-12-11 00:27**; bundle 49,790,072 B, HTTP 200, 1.87 s at 08:31:01, sha256 prefix `b46166e0`, byte-identical to 08:15.
+- **1ns:** newest entry **G1265 | 2026-12-11 06:53**; bundle, HTTP 200, 0.51 s at 08:30:59, sha256 prefix `b4f9719a`, **byte-identical to the 08:15 reading** (and to every reading back to 06:56).
+- **in2:** newest entry **H-0978 | 2026-12-11 00:27**; bundle, HTTP 200, 1.87 s at 08:31:01, sha256 prefix `b46166e0`, byte-identical to 08:15.
 - **No `consumed: <id>` line in either page**, and no definite failure reported for the single-file test. The word "consumed" appears in both bundles only inside older entries' bodies, never as a round line.
 - **No sealed design in either channel:** zero occurrences of "system design" in both bundles, and no deposited design in the repository (`docs/review/` does not exist; `review/` holds `EVIDENCE-REPORT.md` and `PHASE-2.md` only). The seal's own rule is that a lab deposits through its message to the owner, so "not on the pages" is not the same as "not sent" - only the owner's message settles that.
 
@@ -1004,11 +1004,11 @@ Both measured on the archives' own extracted bytes under `returns/<id>/`, never 
 
 **0210 A contradicts itself, and this is the correction.** The inbox entry of 2026-12-11T05:25:05Z says the lab-to-desk leg is unproven and names its own closing condition: "One consumed id or one exact failure closes it, and nothing else does." A consumed id exists and is **older than that entry**:
 
-- `consumed: 1ns-230` - `docs/bridge/BRIDGE-LOG.md:162`, round 212, stamp `2026-12-11T00:52:50Z`; entry `G1236 | 2026-12-11 03:44`, return page `9o8asrodi1zs-bridge-return-1ns-230`, archive `returns-1ns-230.tgz` 8,567 B sha256 `ebec67ed7565337cd605b631e1e601fa04a23220a01156080257703b12560873`, inner sums 4 of 4 OK; mirror in the tree at `returns/1ns-230/` (commit `f47df88a`). The same id is repeated at `BRIDGE-LOG.md:164` and `:170` in round 213.
+- `consumed: 1ns-230` - `docs/bridge/BRIDGE-LOG.md`, round 212, stamp `2026-12-11T00:52:50Z`; entry `G1236 | 2026-12-11 03:44`, return page `9o8asrodi1zs-bridge-return-1ns-230`, archive `returns-1ns-230.tgz`, its size and sha256 in the private assignment, inner sums 4 of 4 OK; mirror in the tree at `returns/1ns-230/` (commit `f47df88a`). The same id is repeated at two rounds of `BRIDGE-LOG.md` in round 213.
 
 So by its own closing condition the leg is closed, and by its conclusion it is not. The reading that survives: the **page route is proven** - three 1ns returns were mirrored through it today alone (`1ns-230` 03:52, `1ns-259` 06:45, `1ns-252 v5` 07:00) - while the **agent-message route** carries zero lab-to-desk messages, and the **one-file test** 0210 A asked for has not arrived. If the closing condition meant the one-file test specifically, it has to say so, because a card return is not that test.
 
-**Both lab pages read, size and time together:** 1ns 14,451,294 B at HTTP 200 in 0.51 s at 08:46:49, sha256 prefix `b4f9719a`; in2 49,790,072 B at HTTP 200 in 1.63 s at 08:46:51, sha256 prefix `b46166e0`. Both **byte-identical to the 08:30 reading**; newest entries unchanged at `G1265 | 06:53` and `H-0978 | 00:27`. No new return, nothing to mirror, no acknowledgment line after those stamps.
+**Both lab pages read, size and time together:** 1ns at HTTP 200 in 0.51 s at 08:46:49, sha256 prefix `b4f9719a`; in2 at HTTP 200 in 1.63 s at 08:46:51, sha256 prefix `b46166e0`. Both **byte-identical to the 08:30 reading**; newest entries unchanged at `G1265 | 06:53` and `H-0978 | 00:27`. No new return, nothing to mirror, no acknowledgment line after those stamps.
 
 ## Round 256, 2026-12-11 10:55 +03: the pending item was already landed, and rule 38 is the check that catches it
 
@@ -1018,7 +1018,7 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 
 **Rule 38 (new, `DESK-RULES.md`):** before naming any item pending, read the target branch's tip and compare it to the base the work was cut against. Base behind tip means the work landed (name the commit) or was superseded - not pending. A pending line without a read of its target is a recollection, and a recollection is not a state. A landed patch is reported as "landed at `<commit>`, patch superseded" and stops being offered as a file to apply.
 
-**Both lab pages read, size and time together:** 1ns 14,451,294 B at HTTP 200 in 0.49 s at 10:52:27, sha256 prefix `b4f9719a`; in2 49,790,072 B at HTTP 200 in 1.25 s at 10:52:28, sha256 prefix `b46166e0`. Both unchanged since 06:56 - the fifteenth identical reading - newest entries `G1265 | 06:53` and `H-0978 | 00:27`. Labs silent, intake proven alive.
+**Both lab pages read, size and time together:** 1ns at HTTP 200 in 0.49 s at 10:52:27, sha256 prefix `b4f9719a`; in2 at HTTP 200 in 1.25 s at 10:52:28, sha256 prefix `b46166e0`. Both unchanged since 06:56 - the fifteenth identical reading - newest entries `G1265 | 06:53` and `H-0978 | 00:27`. Labs silent, intake proven alive.
 
 ## Round 262, 2026-12-11 11:50 +03: round 261's base number corrected, and rule 33 gains the check that would have caught it
 
@@ -1030,7 +1030,7 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 
 **The correction stands above the wrong line rather than replacing it**, per rule 34's exception for log entries: a log is a record of what was believed at the time, and the correction is the later line. Round 261's content is unaffected - two files, +32/-0, applied clean on `e2d186af`.
 
-**Both pages read, size and time together:** 1ns 14,451,294 B at HTTP 200 in 0.46 s at 11:49:55, sha256 prefix `b4f9719a`; in2 49,790,072 B at HTTP 200 in 1.40 s at 11:49:56, sha256 prefix `b46166e0`. Both unchanged since 06:56; newest entries `G1265 | 06:53` and `H-0978 | 00:27`.
+**Both pages read, size and time together:** 1ns at HTTP 200 in 0.46 s at 11:49:55, sha256 prefix `b4f9719a`; in2 at HTTP 200 in 1.40 s at 11:49:56, sha256 prefix `b46166e0`. Both unchanged since 06:56; newest entries `G1265 | 06:53` and `H-0978 | 00:27`.
 
 ## Round 263, 2026-12-11 11:56 +03: B11 cut as 1ns-260 PROP-speed, the first M1 card issued past the hold
 
