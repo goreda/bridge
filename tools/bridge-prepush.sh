@@ -147,4 +147,4 @@ run_gate python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED c
 run_gate python3 tools/check-no-product-source.py || { echo "PREPUSH_REFUSED check-no-product-source.py found product source that is not in the debt list"; exit 1; }
 run_gate python3 tools/check-packet-landing.py || { echo "PREPUSH_REFUSED check-packet-landing.py found a packet with no landing assertion and no reasoned none; a packet whose landing nobody can check is a packet nobody can close"; exit 1; }
 
-run_gate python3 tools/check-card-acceptance.py --changed || { echo "PREPUSH_REFUSED check-card-acceptance.py found a newly cut card with no acceptance and no acceptance due line - the record is born at the start of the work, not at its end"; exit 1; }echo "PREPUSH_OK gates=$gates nothing=$nothing"
+run_gate python3 tools/check-card-acceptance.py --changed || { echo "PREPUSH_REFUSED check-card-acceptance.py found a newly cut card with no acceptance and no acceptance due line - the record is born at the start of the work, not at its end"; exit 1; }
