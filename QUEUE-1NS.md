@@ -395,7 +395,7 @@ Open 1ns cards: 13 (218, 219-revise, 221, 222, 224, 214-v3 run, 215-v2 run, B04-
 
 1ns-225's base is in2-180's returned plan file (`f8d90a84`), not the main tip: the main-tip export at 5cb5d9a has zero occurrences of `SubtitleOverridePolicy`. The card carries a scope decision the desk makes here, because the grounding left it open: the parse becomes a pure `SubtitleOverridePolicy(configuredValue:)` in the module (so it is Linux-testable), and the read of the seeded `mpv.conf` stays in the app as a one-line diff marked NOT_RUN on macOS. Caller scope pinned: the two `SubtitlePlanContentID.compute` sites in the controller file the private assignment names, and `SubtitlePlanProducer` has no product call site at all.
 
-1ns-226's base is 219's returned `SubtitleTrack.swift` (`1ea63882`), and the card is gated: it does not start until 219's revision is green, because 219 is red on D5, D6b and D8 and a carry run on a red base proves nothing. The three hunks are additive in `SubtitleTrack.swift` (`:19-42`, `:33-42`, `:112-114`) and read `doc.scaledBorderAndShadow` from 221's return (`0b8f15e9`).
+1ns-226's base is 219's returned track file, and the card is gated: it does not start until 219's revision is green, because 219 is red on D5, D6b and D8 and a carry run on a red base proves nothing. The three hunks are additive in that file and read `doc.scaledBorderAndShadow` from 221's return.
 
 Open 1ns cards: 15 (the previous 13 plus these two). Floor of 9 met; the backlog file is now empty of cut-ready rows and its refill is named below.
 
@@ -407,9 +407,9 @@ Open 1ns cards: 15 (the previous 13 plus these two). Floor of 9 met; the backlog
 
 **222 accepted and closed**: 42 PASS 0 FAIL, rc=0, red on the untouched base because `ShadowRect` and `resolveShadow` do not exist there.
 
-**224 back as a revise with two defects, not one**: the product enum `FontSizeRefusal` at `SubtitleTypography.swift:58` lacks `Error` conformance so the `Result` cannot compile; and the base run was red for the runner's own reason, `-parse-as-library` on the top-level-code `SubtitleControllerTests.swift` (:33/:34). The desk's own `RUN-COMMAND.md` caused the second one and is rewritten this round.
+**224 back as a revise with two defects, not one**: the product enum `FontSizeRefusal` in the typography file lacks `Error` conformance so the `Result` cannot compile; and the base run was red for the runner's own reason, `-parse-as-library` on the top-level-code controller test file, at the two lines the private assignment names. The desk's own `RUN-COMMAND.md` caused the second one and is rewritten this round.
 
-**214 v3 and 215 v2 are an invocation error, not a card defect**: the module was built from 213's `ASSParser.swift` (`855f9574`), which has no `SubtitleColour`, so the tests reported 12 and 13 out-of-scope references. Both returned files define the type (214 v3 `094c5019` at :95, 215 v2 `82549e21` at :101, with `MpvColourRefusal: Error` at :76 and :82), and 215 v2's base `094c5019` defines it too. They re-run against their own returned file; nothing in either card changes.
+**214 v3 and 215 v2 are an invocation error, not a card defect**: the module was built from 213's returned parser file, which has no `SubtitleColour`, so the tests reported 12 and 13 out-of-scope references. Both returned files define the type (each in its own returned file, at the line the private assignment names, with `MpvColourRefusal: Error` declared), and 215 v2's base defines it too. They re-run against their own returned file; nothing in either card changes.
 
 `packets/dia-20261211-0040/RUN-COMMAND.md` is rewritten: two runner shapes (`@main` compiles with `-parse-as-library`, top-level code without it), the module glob must be the card's returned files and its sha256 stated, `ALL_CHECKS_PASS n=<count>` is required, and a base run that fails to compile is only a red when the reason is the card's new API being absent.
 
@@ -422,8 +422,8 @@ Open 1ns cards: 14 (218, 219-revise, 227-recut of 221, 224-revise, 214-v3 re-run
 221, 214 v3 and 215 v2 came back with the same defect at three different times: a card run that is `rc=0` with a bare `ALL_CHECKS_PASS` and no count, because the helper logs only on failure. The rule is now written once in `packets/dia-20261211-0105/COUNTING-RUNNER.md` and applied to three separate cards, product files untouched and bases unchanged:
 
 - **1ns-227** (221): product `0b8f15e9`, base `753c2779`.
-- **1ns-228** (214 v3): product `094c5019`, base `855f9574`; base red is `cannot find 'SubtitleColour' in scope` at the test's `:148`, `:149`, `:150`, 64 calls uncounted.
-- **1ns-229** (215 v2): product `82549e21`, base `094c5019`; base red is `Style has no member 'borderColour'` at `:189` and `ASSParser has no member 'resolveBorderColour'` at `:194`, not SubtitleColour, 75 calls uncounted.
+- **1ns-228** (214 v3): the product and base revisions are in the private assignment; base red is `cannot find 'SubtitleColour' in scope` at three lines of the test, 64 calls uncounted.
+- **1ns-229** (215 v2): the product and base revisions are in the private assignment; base red is `Style has no member 'borderColour'` at one line of the style file and `ASSParser has no member 'resolveBorderColour'` at another, not SubtitleColour, 75 calls uncounted.
 
 229 also carries the chain run: 228's rewritten test against 229's product file, because 229's file is a superset and integration applies 213 → 214 → 215. That run is the last unknown between those two rows and INTEGRATE.
 
