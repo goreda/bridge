@@ -68,7 +68,11 @@ def main():
     text = LOG.read_text(encoding="utf-8")
     n = last_round(text) + 1
     stamp = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
-    headline = a.headline.strip() or "nothing new"
+    # "nothing new" is a claim about the queue as much as about the tree: a round that says it while the queue holds
+    # two unbuilt cards is the same fault as a bare count. The default names the queue's own state instead.
+    pending = field(queue, "pending")
+    headline = a.headline.strip() or ("nothing new" if pending == "0"
+                                      else "queue holds %s card(s) cut and not landed; no new arrival" % pending)
     numbers = (
         "Base `%s`. placed %s (product files in HEAD that no ledger row covers; HEAD_REMAINDER files=%s), "
         "pulled %s (return directories with no pulled mark; returns %s unmarked %s), deliveries %s unrowed %s, "
