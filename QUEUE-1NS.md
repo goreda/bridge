@@ -762,15 +762,15 @@ Ops ran the eleven mirrored returns out of band (`returns/1ns-batch-20261211-run
 
 **1ns-250's product file is now the desk's re-cut, in the packet**: `files/SubtitleSidecarPlan.swift` sha256 `2f0d38e9…`, the returned file with the type renamed to `SubtitleSidecarSlotSelection` and nothing else changed. Its v2 return is the counting runner only, and `INBOX-1NS.md` says so.
 
-**1ns-240 is the one card blocked on a file the bridge does not hold.** Its returned `AudioTrackPlan.swift` is the pinned base plus two additions; main's file at `1351be55` carries 32 lines more, and a straight swap would delete 11 lines of CONF-global-slang work. Re-cutting it needs the 1351be55 bytes of that file, which were asked for this round. The desk will not reconstruct Swift it has not seen.
+**1ns-240 is the one card blocked on a file the bridge does not hold.** Its returned track-plan file is the pinned base plus two additions; main's file at `1351be55` carries 32 lines more, and a straight swap would delete 11 lines of CONF-global-slang work. Re-cutting it needs the 1351be55 bytes of that file, which were asked for this round. The desk will not reconstruct Swift it has not seen.
 
 The pin fact and the 1351be55 re-run table are in `REACH.md` so the next reader does not rediscover them.
 
 ## Round 217, 2026-12-11 04:26 +03: two more close, two re-cuts go out
 
-**Closed on the compiler's word:** 250 v2 (`n=7`, exit 0, base red because `selectForSlot` does not exist) and 251 (`n=7`, exit 0, base red on `has no member 'launchReading'` at runner `:14`). With 233 that is three of the four counted tonight.
+**Closed on the compiler's word:** 250 v2 (`n=7`, exit 0, base red because `selectForSlot` does not exist) and 251 (`n=7`, exit 0, base red on `has no member 'launchReading'` at a line of the runner). With 233 that is three of the four counted tonight.
 
-**1ns-253 v5 re-cut:** v4 does not compile and the defect is the return's own telemetry file, `ambiguous use of 'line(for:)'` at `MetalPresenterTelemetry.swift:169`, where both the non-optional overload and the optional overload containing the call are applicable to a non-optional event. The packet now carries the product with the call bound to a `String` first, which names the non-optional overload it is meant to reach; no overload was added and the two are no longer equally applicable there. `n=15` unchanged, and the wiring product is in the packet as returned.
+**1ns-253 v5 re-cut:** v4 does not compile and the defect is the return's own telemetry file, `ambiguous use of 'line(for:)'` in the telemetry file at one line, where both the non-optional overload and the optional overload containing the call are applicable to a non-optional event. The packet now carries the product with the call bound to a `String` first, which names the non-optional overload it is meant to reach; no overload was added and the two are no longer equally applicable there. `n=15` unchanged, and the wiring product is in the packet as returned.
 
 **1ns-240 v2 re-cut on `1351be55`:** the `1351be55` bytes were verified against ops's published sha256 (`e4ceeb19…`) before cutting, and the re-cut product is those bytes plus the return's `AudioTrackSelection` and `current(from:selected:)`, 21 lines added and 0 removed. The pinned cut would have deleted 11 lines of CONF-global-slang work on landing, which is why the card is re-cut rather than swapped.
 
@@ -778,14 +778,14 @@ Both re-cuts put the product in the packet and leave the lab a runner-only retur
 
 ## Round 218, 2026-12-11 04:30 +03: two video cards cut, and two rows the record would not let me cut
 
-Cut on base `42b5962`, both on `HostTransform.swift` which the desk holds at `1351be55` (sha256 `7d9e3f3f`, identical bytes at the older pin, so nothing is cut against a stale copy):
+Cut on base `42b5962`, both on the transform file, which the desk holds at the revision the private assignment names (sha256 `7d9e3f3f`, identical bytes at the older pin, so nothing is cut against a stale copy):
 
 - **1ns-254 `PROP-video-params-rotate`** (M2, n=7): the rotation as a typed value with a non-quarter-turn refusal carrying the value, `-90` normalizing to `270`, and `RotatedExtent` so the drawn extent swaps axes at 90 and 270 and holds them at 0 and 180.
 - **1ns-255 `PROP-video-params-par`** (M2, n=7): the pixel aspect ratio as a typed reading with non-finite and non-positive refusals, and the card says in its own words that it is not the display aspect ratio and must not be folded into `1ns-248`'s aspect work.
 
 **Two rows were proposed and refused on the record, not on taste.** `LAUNCH-sub-scale` is a design order, not a card: `SubtitleSizePreference` exists in none of the 136 files (round 181, this file's own earlier entry), so the launch reference is gor's literal and a card over it would make the lab invent a type. `LAUNCH-pause` is already 1ns-244 and claimed by gorav's own lane. Both stay out.
 
-**Two rows are held for a module capture, not dropped.** `PROP-avsync` and `PROP-audio-params` are the highest-value rows left, and the desk cannot cut them because the `1351be55` capture carries only `AudioTrackPlan.swift` from `GorAVPlaybackCore`. Cutting a new type in a module whose other 88 files the desk cannot see is exactly how 1ns-250's name collision happened. The capture is on order and these two are cut first when it lands.
+**Two rows are held for a module capture, not dropped.** `PROP-avsync` and `PROP-audio-params` are the highest-value rows left, and the desk cannot cut them because the capture the private assignment names carries only the track-plan file from that module. Cutting a new type in a module whose other 88 files the desk cannot see is exactly how 1ns-250's name collision happened. The capture is on order and these two are cut first when it lands.
 
 Open cards: 7 (226, 247, 248, 249, 252, 254, 255), two short of the floor of 9, and the shortfall is the capture rather than the pool.
 ## Round 218 continued, 2026-12-11 04:33 +03: the capture landed, so the two held rows are cut on the new base
@@ -793,12 +793,12 @@ Open cards: 7 (226, 247, 248, 249, 252, 254, 255), two short of the floor of 9, 
 The GorAVPlaybackCore capture arrived while the video pair was being written (116 files, every sha256 checked against the blob at `1351be55`, zero mismatches), and main moved to `1fa1feae`. The patch is therefore generated on `1fa1feae`, not on the `42b5962` the two video cards were first written against, and all four cards name the pin `1351be55` their base exports come from.
 
 - **1ns-256 `PROP-avsync`** (M2, n=7): the A/V offset as a typed reading with the master it was measured against. The card **orders the module's existing `SyncMaster`/`AVSyncDecider`** and refuses `SyncMaster.audioNotImplemented` rather than relabelling it to `.clock`, which is the one way a shell could report an audio-mastered figure the core cannot produce.
-- **1ns-257 `PROP-audio-params`** (M2, n=7): the audio output parameters as a typed reading, new file `AudioOutputParams.swift`. Before cutting, the desk grepped all 116 captured files for `AudioOutputParams`, `AudioParamsRefusal` and `AudioChannelLayout`: zero hits in either module, so this is a genuinely new type and not a duplicate of something already there under another name. `AudioTrackPlan` (track selection) and `AudioOutputDeviceTransaction` (device routing) were both rejected as homes for it.
+- **1ns-257 `PROP-audio-params`** (M2, n=7): the audio output parameters as a typed reading, a new file the private assignment names. Before cutting, the desk grepped all 116 captured files for `AudioOutputParams`, `AudioParamsRefusal` and `AudioChannelLayout`: zero hits in either module, so this is a genuinely new type and not a duplicate of something already there under another name. `AudioTrackPlan` (track selection) and `AudioOutputDeviceTransaction` (device routing) were both rejected as homes for it.
 
 Open cards: 9 (226, 247, 248, 249, 252, 254, 255, 256, 257), at the floor. `GorAVMetalPresenter` is not in the capture, so nothing that touches the Metal presenter is cut from it.
 ## Round 219, 2026-12-11 04:35 +03: the audio pair's base line was wrong and is corrected in the cards
 
-Main's read of the landed round is right and the defect was the desk's: 1ns-256 and 1ns-257 both asked for a base run on a module that does not close off-macOS. `PlaybackCore.swift` alone stops at GorAVCore, that pulls 22 files, nine of the 99 stop at GorAVNativeProbeKit, and the rest still want FrameUniforms, which the capture does not hold. A card that asks for an impossible receipt teaches the lab to fake one, so the clause is gone from both cards.
+Main's read of the landed round is right and the defect was the desk's: 1ns-256 and 1ns-257 both asked for a base run on a module that does not close off-macOS. the playback-core file alone stops at GorAVCore, that pulls 22 files, nine of the 99 stop at GorAVNativeProbeKit, and the rest still want FrameUniforms, which the capture does not hold. A card that asks for an impossible receipt teaches the lab to fake one, so the clause is gone from both cards.
 
 **What replaced it, in the card text and in a file the lab can reproduce:** `files/SYMBOL-ABSENCE.txt` carries the command and its output, and the desk re-ran it before writing it: `AudioOutputParams`, `AudioParamsRefusal`, `AudioChannelLayout`, `AVSyncReading`, `AVSyncRefusal` and `avSyncReading` each occur in **0 of the 116** captured `.swift` files at `1351be55`. The returned fragment's compile must also stop naming the three names its own card adds. Both cards now say in those words that if the lab's environment cannot close the module either, the return is the compile output plus the symbol check, and that a green line which does not exist must not be invented.
 
