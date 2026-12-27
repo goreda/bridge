@@ -776,3 +776,7 @@ This is the first line the round wrote itself, through tools/round-log.py. The d
 round 369 | 2026-12-27 10:43 +03 | desk seat (croupier) | **nothing new**
 
 Base `f8eeccefd`. placed 0 (product files in HEAD that no ledger row covers; HEAD_REMAINDER files=0), pulled 0 (return directories with no pulled mark; returns 496 unmarked 0), deliveries 22 unrowed 0, wrong sha 0/0/0, queue pending 0 full_packet 0 not_built 0 landing_assertion 0, pin_packets_2h 0 cards_dispatched_2h 0 returns_received_2h 0, pins unbound missing 0 wrong 0, acceptance unrecorded 838 accepted-pending-landing 14 landed 10 derived-not-verified 42 unjudgeable 85 nothing-to-land 2 no-ledger 3. Cut carried zero cards: the queue holds no un-cut row.
+
+round 370 | 2026-12-27 11:13 +03 | desk seat (croupier) | **nothing new**
+
+Base `250ff353d`. placed 0 (product files in HEAD that no ledger row covers; HEAD_REMAINDER files=0), pulled 0 (return directories with no pulled mark; returns 496 unmarked 0), deliveries 22 unrowed 0, wrong sha 0/0/0, queue pending 1 full_packet 0 not_built 1 landing_assertion 0, pin_packets_2h 1 cards_dispatched_2h 1 returns_received_2h 0, pins unbound missing 0 wrong 0, acceptance unrecorded 839 accepted-pending-landing 14 landed 10 derived-not-verified 42 unjudgeable 85 nothing-to-land 2 no-ledger 3.
