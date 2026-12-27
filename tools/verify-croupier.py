@@ -1040,9 +1040,15 @@ def main():
     for card, p, pc in dredaction:
         print("DISPATCH_STALE_REDACTION", card, p, pc)
     if dredaction:
-        print("DISPATCH_STALE_REDACTION rows=%d stale_after_redaction=%d (of the rows whose packet bytes differ from "
-              "their pin, %d have no non-redaction difference and %d remain red for a real content change)"
-              % (len(dredaction), len(dwrong), len(dredaction), len(dwrong)))
+        # The old line printed len(dwrong) twice and called it "remain red for a real content change". dwrong holds
+        # every wrong item, verdict provenance included, so the sentence described one set and counted another: on
+        # 2026-12-27 it claimed one real content change while no dispatch row had a stale pin. The two are printed
+        # apart, each with the name of what it counts.
+        content = sum(1 for w in dwrong if len(w) > 3 and 'packet_commit is stale' in str(w[3]))
+        print("DISPATCH_STALE_REDACTION rows=%d redaction_only=%d content_changed=%d other_wrong=%d - rows counts the "
+              "pins whose bytes differ from the tree only by the redaction pass; content_changed counts dispatch rows "
+              "whose pin differs for another reason; other_wrong is every other wrong item, verdict provenance included"
+              % (len(dredaction), len(dredaction), content, len(dwrong) - content))
     for d in dwrong:
         print("DISPATCH-STALE", *d)
 
