@@ -32,10 +32,10 @@ PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
 # A named measurement says what was measured and when, and no path anywhere in the cell.
 # A named measurement is decided by POSITION, not by which characters it is allowed to hold (main, 2026-12-27):
 # it opens with a keyword, and a date follows the keyword before any path or file:line marker. After that date the cell
-# is free to carry paths and line numbers, because in these cells a path IS the evidence - `witnessed by the gorav
-# lane's read, 2026-12-27 05:33: Sources/GorAVSubtitles/SubtitleCueDelivery.swift:26 names five refusal cases`. A cell
-# that goes straight from the keyword to a path is a cloak - `witnessed by Sources/x.swift:12` - because then the
-# keyword points at the path and there is no measurement in it. The whole cell is accepted; the semicolon rule does not
+# is free to carry paths and line numbers, because in these cells a path IS the evidence: the lab's cells read
+# `witnessed by the <lane>'s read, <date> <time>: <path>:<line> names the mechanism`. A cell that goes straight from
+# the keyword to a path is a cloak - `witnessed by <path>:<line>` - because then the keyword points at the path and
+# there is no measurement in it. No real product path is written here; the bridge carries none. The whole cell is accepted; the semicolon rule does not
 # split it, since these cells carry `; ` inside their evidence.
 DATE = re.compile(r'\b\d{4}-\d{2}-\d{2}\b')
 # A clock time is the other way the table says when: `peer record 13:09:10 (isolated run 13:10:30)`, `desk run 22:08`.
