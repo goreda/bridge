@@ -332,3 +332,41 @@ deleted the same day. On `PATH` it would have made every compile arm pass on a h
 The rule is unconditional: no fake tool goes on the `PATH` anywhere, for any purpose, tests included. A gate that
 can be fooled about whether a compiler exists is not a gate, and a green produced by one is worse than a red,
 because it is the green a reader trusts.
+
+## The language mode matches the tree, and the blind spot was one flag (2026-12-27)
+
+Measured on `goreda/instinct`, gor tree at `050c9ab6` (delivery tip `cba42e10`): `archive/gor/Package.swift` and
+`archive/gor/Packages/gorav/Package.swift` declare no `swiftLanguageVersions`; both say only
+`// swift-tools-version:5.9`, and SwiftPM's default with no declaration is Swift 5 language mode. The tree's own
+generated dump agrees: `archive/gor/Tests/Architecture/package-gor.json:27` records
+`"swiftLanguageVersions" : null`. `archive/gor/build.sh` never passes `-swift-version`; the only flag it adds to
+`swift build` is `-Xswiftc -module-cache-path` (line 13 at `cba42e10`). `goreda/gorav` at `98e35adf` is the same.
+
+So a run that passes `-swift-version 5` matches the tree, and matching the tree is correct. Do not change it to v6
+on the theory that the owner's Mac is on v6: the manifest and `build.sh` both say v5, and the 2026-12-27 Mac log
+settles it on its own - the diagnosis at `EmbeddedSessionSeam.swift:108` appears there as `warning:`, three times,
+with `note: The missing import of module 'GorAVMacShell' will be added implicitly` beside it. The compiler adds the
+missing import itself, and the line is a warning on that machine, not the cause of the module's failure.
+
+The real blind spot was `-suppress-warnings`, not the language mode: with Swift 6.0.3 in v5 mode and warnings on,
+that same warning is produced (rc=0, 101 warnings). Suppressing warnings is what hid it, and a suppressed warning is
+a diagnosis the gate chose not to read.
+
+That matters more than it looks, because the failure this was hiding is silent. In the same log the module's death
+is one line, `error: emit-module command failed with exit code 1 (use -v to see invocation)`, with no reason on it.
+The root cause of that build was not a wrong diagnosis; it was a compiler that said nothing. A rig that only counts
+typechecked files would have said "green" about the same silence. What it owes is the sentence the compiler did not
+print - which is why a warning nobody suppresses is worth more here than a rule nobody broke.
+
+What this Linux host can and cannot say about that tree, measured with Swift 6.0.3
+(`Swift version 6.0.3 (swift-6.0.3-RELEASE)`, x86_64-unknown-linux-gnu): `swift build --target gor` never reaches the
+app target - without a provider it stops at `Packages/gorav/Sources/CFFmpeg/provider_required.c:8`, and with real
+FFmpeg 7.1 headers exported it builds CFFmpeg and 16 gorav modules and then stops at `GorAVEmbeddedShell` with
+`Sources/GorAVEmbeddedShell/EmbeddedSessionSeam.swift:12:8: error: no such module 'AppKit'`. Nineteen of twenty
+Apple modules probed are absent from this toolchain; only `CoreFoundation` is present. Of the 89 `.swift` files under
+`Sources/gor`, 59 import an Apple-only module (AppKit first in 50 of them), 4 import `Darwin`, and the remaining 26
+reach type checking only with the gorav Clang module `GorAVCAtomics` wired in, where their only errors are four
+`cannot find 'PhotonFont' in scope` - a symbol defined in a file that a missing framework keeps out of the set.
+
+A Linux stop at `AppKit` therefore says nothing about the tree. On the Mac `AppKit` exists, that line passes, and the
+build reaches `:108`. Use it as evidence that this host has no Apple SDK, never as evidence about the tree.
