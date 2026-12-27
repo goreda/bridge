@@ -130,6 +130,23 @@ def check(dispatch, grandfathered, emit=False):
     missing = [r for r in returned if not routed(r, idx) and not private_landing(r, idx)
                and not block_of(r, idx)[0]]
     words = [r for r in rows if is_words(r, idx)]
+    # 2026-12-27 (main): a card cut from today on names where it would land. Seventeen returned rows carry no target
+    # tree at all, and the reason is not the ledger - it is that the card was cut without one, so when the return came
+    # back there was nowhere to route it. Chasing those seventeen backwards is not the fix; refusing the next one is.
+    # The rule starts at the date below, so the rows already in the table are not re-judged by it.
+    NO_TREE_FROM = datetime.date(2026, 12, 27)
+    no_target = []
+    for r in rows:
+        if not r[idx['dispatched_at']].strip() or r[idx['target_tree']].strip():
+            continue
+        if first_word(r, idx) in ('not-a-card', 'void', 'withdrawn', 'superseded', 'retired'):
+            continue
+        try:
+            when = datetime.date.fromisoformat(r[idx['dispatched_at']].strip()[:10])
+        except ValueError:
+            continue
+        if when >= NO_TREE_FROM:
+            no_target.append((r[idx['card']].strip(), r[idx['dispatched_at']].strip()))
     missing_keys = {key_of(r, idx) for r in missing}
     grand = read_grandfathered(grandfathered)
     grand_set = set(grand)
@@ -169,11 +186,14 @@ def check(dispatch, grandfathered, emit=False):
             continue
         if age > BLOCK_DAYS:
             blocked_bad.append((key_of(r, idx)[0], "%d days" % age))
+    for card, when in no_target:
+        print("DISPATCH_NO_TARGET %s dispatched %s with no target_tree (a card cut from 2026-12-27 on names where it lands)"
+              % (card, when))
     for card, why in blocked_bad:
         print("RETURN_ROUTE_BLOCK_STALE %s blocked for %s (a block older than %d days is an omission)" % (card, why, BLOCK_DAYS))
     print("RETURN_ROUTE commit=%s returned_rows=%d missing=%d grandfathered=%d new=%d stale=%d words_only=%d private_landing=%d"
           % (_commit(), len(returned), len(missing_keys), len(missing_keys & grand_set), len(new), len(stale), len(words), len(private)))
-    return 1 if (new or stale or bad_words or blocked_bad) else 0
+    return 1 if (new or stale or bad_words or blocked_bad or no_target) else 0
 
 
 def main():
