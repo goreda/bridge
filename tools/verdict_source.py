@@ -9,6 +9,13 @@ The cell is one of:
   a row citation            `FILE, card <card>[, <cell> cell]` - resolves by finding the card's row
   a line citation           `FILE:<line>` where that line names the card (kept for the cells already written)
 
+A cell may carry a citation and then a sentence about it: `FILE, card <card>; landed per the ...`. The rule, written
+on main's word 2026-12-27: try the WHOLE cell first; only if that fails, take the part before the first semicolon; and
+if the part after it resolves as a citation too, the cell carries two citations and `resolve` says so instead of
+silently taking the first. The test is not "is there a semicolon" - a semicolon is how a sentence follows a citation -
+it is whether the text after it is prose or another citation. Measured when the rule was written: 21 cells carry a
+semicolon, 0 of their tails look like a citation or resolve on their own.
+
 `resolve` answers (ok, why, lineno). lineno is the 1-based line of the card's row for a row citation, so a caller
 that reads the cited text (the round gate's echo test) reads the same line the citation names.
 """
@@ -67,15 +74,25 @@ def named_row(src, card, root):
 def resolve(src, card, root, named_patterns=()):
     """(ok, why, lineno). named_patterns are the caller's compiled named-source regexes."""
     src = (src or '').strip()
-    # A cell may carry a citation and then a sentence about it: `RETURNS-1NS.md, card <card>; landed per the ...`
-    # (measured 2026-12-27 on the first witnessed row). The citation is the part before the first semicolon, resolved
-    # as one; the sentence after it is not a second citation and is not read as one.
-    if ';' in src:
-        head = src.partition(';')[0].strip()
-        if head:
-            ok, why, line = resolve(head, card, root, named_patterns)
-            if ok:
-                return ok, why, line
+    ok, why, line = _resolve_one(src, card, root, named_patterns)
+    if ok or ';' not in src:
+        return ok, why, line
+    head, _, tail = src.partition(';')
+    head, tail = head.strip(), tail.strip()
+    if not head:
+        return ok, why, line
+    hok, hwhy, hline = _resolve_one(head, card, root, named_patterns)
+    if not hok:
+        return ok, why, line
+    if tail and _resolve_one(tail, card, root, named_patterns)[0]:
+        return False, ('the cell carries two citations - the part before the semicolon and the part after it both '
+                       'resolve - and a gate that reads one cell must not take the first silently'), None
+    return hok, hwhy, hline
+
+
+def _resolve_one(src, card, root, named_patterns=()):
+    """One citation, with no semicolon handling: the body of the resolver."""
+    src = (src or '').strip()
     for p in named_patterns:
         if p.match(src):
             return True, 'a named source', None
