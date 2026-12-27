@@ -30,11 +30,42 @@ PEER_SOURCE = re.compile(r'^(peer record|desk run) (\d{4}-\d{2}-\d{2}T)?\d{2}:\d
 # carries the same reference in its status.
 PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
 # A named measurement says what was measured and when, and no path anywhere in the cell.
-# A named measurement may carry a clock time, and a clock time has a colon: `measured 2026-12-27 05:33`. The old shape
-# excluded every colon so that a file:line citation could not be read as a measurement, and the cost was that the desk's
-# own way of writing a time never resolved (main, 2026-12-27). The guard stays, narrowed to what it was for: a path with
-# a line number.
-NAMED_MEASUREMENT = re.compile(r'^(measured|desk run|peer record)\b(?!.*\.(?:md|tsv):\d)[^/]*$')
+# A named measurement is decided by POSITION, not by which characters it is allowed to hold (main, 2026-12-27):
+# it opens with a keyword, and a date follows the keyword before any path or file:line marker. After that date the cell
+# is free to carry paths and line numbers, because in these cells a path IS the evidence - `witnessed by the gorav
+# lane's read, 2026-12-27 05:33: Sources/GorAVSubtitles/SubtitleCueDelivery.swift:26 names five refusal cases`. A cell
+# that goes straight from the keyword to a path is a cloak - `witnessed by Sources/x.swift:12` - because then the
+# keyword points at the path and there is no measurement in it. The whole cell is accepted; the semicolon rule does not
+# split it, since these cells carry `; ` inside their evidence.
+DATE = re.compile(r'\b\d{4}-\d{2}-\d{2}\b')
+# A clock time is the other way the table says when: `peer record 13:09:10 (isolated run 13:10:30)`, `desk run 22:08`.
+CLOCK = re.compile(r'\b\d{2}:\d{2}(:\d{2})?\b')
+FILE_LINE = re.compile(r'\.\w{1,6}:\d')
+
+
+class _NamedMeasurement:
+    """A measurement that says when it was taken before it says where it looked."""
+
+    KEYWORD = re.compile(r'^(measured|desk run|peer record|witnessed by)\b')
+
+    def match(self, src):
+        m = self.KEYWORD.match(src or '')
+        if not m:
+            return None
+        rest = src[m.end():]
+        cut = rest.find('/')
+        if cut < 0:
+            cut = len(rest)
+        fl = FILE_LINE.search(rest)
+        if fl and fl.start() < cut:
+            cut = fl.start()
+        when = DATE.search(rest)
+        if when is None or when.start() >= cut:
+            when = CLOCK.search(rest)
+        return when if when and when.start() < cut else None
+
+
+NAMED_MEASUREMENT = _NamedMeasurement()
 
 # The named-source shapes a cell may use. They live here so that a caller cannot be stricter than the resolver it
 # calls: main, 2026-12-27 - a gate that passed an empty list to `resolve` accepted only a `<file>:<line>` or a
