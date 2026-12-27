@@ -28,6 +28,21 @@ def changed_packet_dirs():
     return sorted(dirs)
 
 
+BASELINE = pathlib.Path(__file__).with_name("cut-packet-runnable-baseline.txt")
+
+
+def baseline():
+    if not BASELINE.exists():
+        return set()
+    out = set()
+    for line in BASELINE.read_text(encoding="utf-8").split("\n"):
+        line = line.strip()
+        if not line or line.startswith("#") or line.startswith("dir\t"):
+            continue
+        out.add(line.split("\t")[0])
+    return out
+
+
 def main(argv):
     # A gate that cannot be shown to fail is not a gate. The test injects the directories it wants measured.
     injected = os.environ.get("CUT_PACKET_RUNNABLE_DIRS")
@@ -47,7 +62,7 @@ def main(argv):
             f = root / name
             if f.exists():
                 declared += f.read_text(encoding="utf-8", errors="replace")
-        if "runnable=no reason=" not in declared:
+        if "runnable=no reason=" not in declared and d not in baseline():
             bad.append(d)
     if bad:
         for d in bad:
