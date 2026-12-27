@@ -73,6 +73,11 @@ MEDIA_FILE = re.compile(r'[A-Za-z0-9._-]{12,}\.(?:mp4|mkv|mov|m4v|avi)\b')
 # (`phonereact-`, `wareact-`) are in the same id space as messages and are counted with them. The bare prefix alone
 # stays legal, because the rules that forbid it have to be able to name it.
 MSG_PREFIX = r'(?:peermsg|phonemsg|imsgmsg|agentmsg|phonereact|wareact)'
+# A coordinate into a Swift file that this repository does not contain: the product's own file name and the line
+# inside it. The class is about WHERE, not WHAT - the comment's meaning belongs on the bridge, the product's
+# internal layout belongs in the product's repository. Zero is the threshold, and a fixture exemption does not
+# cover it: a file excused as "not product source" is still not excused for naming the product's files.
+PRODUCT_LOCATION = re.compile(r'\b[A-Za-z0-9_.-]+\.swift:\d+\b')
 MESSAGE_ID = re.compile(r'\b' + MSG_PREFIX + r'-[0-9A-Z]{20,}\b'
                         r'|\b' + MSG_PREFIX + r'-[0-9A-Za-z]{4,}(?:…|\.\.\.)'
                         r'|\bwamid[-.][A-Za-z0-9+/=_-]{20,}\b'
@@ -191,6 +196,8 @@ def severity(kind, where):
 def classify(text):
     """First matching class for one line, or None."""
     text = ALLOWED_PATH_RX.sub('<allowed-path>', text)
+    if PRODUCT_LOCATION.search(text):
+        return 'PRODUCT_LOCATION'
     if MESSAGE_ID.search(text):
         return 'MESSAGE_ID'
     for rx, kind in ((HOME_MAC, 'HOME_PATH'), (HOME_LINUX, 'HOME_PATH_LINUX')):
@@ -233,6 +240,26 @@ def untracked(root):
     return [x for x in p.stdout.splitlines() if x]
 
 
+PRODUCT_LOCATION_DEBT = 'tools/bridge-product-location-debt.tsv'
+
+
+def product_location_debt():
+    """Per-file counts this class already found when it was introduced. A row may fall; a row may not rise, and a
+    path with no row may not appear. Without this the class would have to refuse a tree it inherited."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'bridge-product-location-debt.tsv')
+    debt = {}
+    if not os.path.exists(path):
+        return debt
+    with open(path, encoding='utf-8') as f:
+        for line in f:
+            if not line.strip() or line.startswith('#'):
+                continue
+            parts = line.rstrip('\n').split('\t')
+            if len(parts) >= 2 and parts[1].strip().isdigit():
+                debt[parts[0]] = int(parts[1])
+    return debt
+
+
 def changed_paths(root):
     """The paths this push changes, from the base the push script resolved. A base that does not resolve is red."""
     base = os.environ.get('GATE_BASE_SHA', '')
@@ -250,7 +277,7 @@ def changed_paths(root):
 def file_hits(root, paths=None):
     """One git grep over the tracked tree, at git speed, or over the changed paths only."""
     rx = '|'.join(p.pattern for p in (MESSAGE_ID, HOME_MAC, HOME_LINUX, SESSION_ID, STAMP, RELEASE_TAG,
-                                    RESOLUTION, MEDIA_FILE))
+                                    RESOLUTION, MEDIA_FILE, PRODUCT_LOCATION))
     p = subprocess.run(['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', rx, '--'] + (paths or []),
                        capture_output=True, text=True)
     if p.returncode not in (0, 1):
@@ -431,14 +458,18 @@ def main():
     printed = 0
     total = 0
     fails = 0
+    debt = product_location_debt()
+    product_location_by_path = {}
     for raw in file_hits(a.root, scope):
         parts = raw.split(':', 2)
         if len(parts) < 3:
             continue
         path, num, text = parts
-        if path in EXEMPT_FILES:
-            continue
         kind = classify(text)
+        # A fixture exemption excuses "this file is not product source". It does not excuse a coordinate into the
+        # product's own files, so that class is judged before the exemption and on every path.
+        if path in EXEMPT_FILES and kind != 'PRODUCT_LOCATION':
+            continue
         if not kind:
             continue
         if kind == 'MESSAGE_ID' and path.startswith('snapshots/'):
@@ -448,6 +479,8 @@ def main():
             continue
         where = surface(path)
         sev = severity(kind, where)
+        if kind == 'PRODUCT_LOCATION':
+            product_location_by_path[path] = product_location_by_path.get(path, 0) + 1
         total += 1
         if sev == 'FAIL':
             fails += 1
@@ -544,6 +577,23 @@ def main():
             print('  %s - untracked, not scanned' % p)
         if len(others) > 10:
             print('  ... %d more untracked paths not printed' % (len(others) - 10))
+    # The product-location class is named on every run, green or red, and its debt is judged here: a row may fall,
+    # a row may not rise, and a path with no row may not appear. A class that prints only when it fires reads as a
+    # class that does not exist.
+    grown = []
+    for path, n in sorted(product_location_by_path.items()):
+        was = debt.get(path, 0)
+        if n > was:
+            grown.append((path, was, n))
+    print('product-location: %d line%s in %d file%s, debt_rows=%d grown=%d'
+          % (by_kind.get('PRODUCT_LOCATION', 0), '' if by_kind.get('PRODUCT_LOCATION', 0) == 1 else 's',
+             len(product_location_by_path), '' if len(product_location_by_path) == 1 else 's', len(debt), len(grown)))
+    for path, was, n in grown[:20]:
+        print('  PRODUCT_LOCATION_GROWN %s debt=%d found=%d - the class may only shrink; describe where the call '
+              'sits instead of naming the product file and line' % (path, was, n))
+    if len(grown) > 20:
+        print('  ... %d more grown paths not printed' % (len(grown) - 20))
+    fails += len(grown)
     parts = ' '.join('%s=%d' % (k, v) for k, v in sorted(by_kind.items()))
     line = ('BRIDGE_PRIVACY files=%d findings=%d fail=%d untracked=%s %s'
             % (len(files), total, fails, 'unmeasured' if others is None else len(others), parts)).rstrip()
