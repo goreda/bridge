@@ -405,7 +405,7 @@ def ref_dirs():
         print("CUT_QUEUED_CORRECTION files=%d lines=%d packets=%d (a diff that only replaces a locator with a "
               "placeholder is a correction, not a cut)" % (cor_files, cor_lines, len(cor_packets)))
         kept = [p for p in kept if "/".join(p.split("/")[:2]) not in cor_packets]
-    elif kept and cor_reason not in ("no diff", "no changed line pair"):
+    elif kept and cor_reason not in ("no diff", "no changed line pair", "nothing removed"):
         print("CUT_QUEUED_CORRECTION_REFUSED %s" % cor_reason)
     return [pathlib.Path(d) for d in cut_dirs_from_paths(kept)]
 

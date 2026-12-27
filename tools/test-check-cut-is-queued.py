@@ -15,11 +15,12 @@ def case(with_row):
         root = pathlib.Path(d)
         (root / "docs").mkdir()
         (root / "docs" / "DISPATCH.tsv").write_text(HEAD + "a-card\t1ns\t2026-12-23\tx\t\tdispatched\t\t\t\t\t\t\t\t\n", encoding="utf-8")
-        (root / "packets" / "dia-20261223-0320" / "a-card").mkdir(parents=True)
-        (root / "packets" / "dia-20261223-0320" / "a-card" / "SPEC.md").write_text("# a-card\n", encoding="utf-8")
-        (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n\n" + ("| `a-card` | `packets/dia-20261223-0320/a-card` | `private` | ready |\n" if with_row else ""), encoding="utf-8")
+        stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M")
+        (root / "packets" / ("dia-" + stamp) / "a-card").mkdir(parents=True)
+        (root / "packets" / ("dia-" + stamp) / "a-card" / "SPEC.md").write_text("# a-card\n", encoding="utf-8")
+        (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n\n" + ("| `a-card` | `packets/dia-%s/a-card` | `private` | ready |\n" % stamp if with_row else ""), encoding="utf-8")
         env = dict(os.environ, CUT_ROOT=str(root))
-        return subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "check-cut-is-queued.py"), "packets/dia-20261223-0320"],
+        return subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "check-cut-is-queued.py"), "packets/dia-%s" % stamp],
                               capture_output=True, text=True, env=env, cwd=str(root))
 
 
@@ -102,12 +103,13 @@ def desk_case(with_row):
         root = pathlib.Path(d)
         (root / "docs").mkdir()
         (root / "docs" / "DISPATCH.tsv").write_text(HEAD + "a-card\tdesk\t2026-12-25\tx\t\tunrecorded\t\t\t\t\t\t\t\n", encoding="utf-8")
-        (root / "packets" / "dia-20261225-0320" / "a-card").mkdir(parents=True)
-        (root / "packets" / "dia-20261225-0320" / "a-card" / "SPEC.md").write_text("# a-card\n", encoding="utf-8")
+        stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M")
+        (root / "packets" / ("dia-" + stamp) / "a-card").mkdir(parents=True)
+        (root / "packets" / ("dia-" + stamp) / "a-card" / "SPEC.md").write_text("# a-card\n", encoding="utf-8")
         (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n", encoding="utf-8")
-        (root / "QUEUE-DESK.md").write_text("# QUEUE — desk\n\n" + ("| `a-card` | `desk` | cut | `packets/dia-20261225-0320/a-card` | `assert test x` | cut, not landed |\n" if with_row else ""), encoding="utf-8")
+        (root / "QUEUE-DESK.md").write_text("# QUEUE — desk\n\n" + ("| `a-card` | `desk` | cut | `packets/dia-%s/a-card` | `assert test x` | cut, not landed |\n" if with_row else ""), encoding="utf-8")
         env = dict(os.environ, CUT_ROOT=str(root))
-        return subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "check-cut-is-queued.py"), "packets/dia-20261225-0320"],
+        return subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "check-cut-is-queued.py"), "packets/dia-%s" % stamp],
                               capture_output=True, text=True, env=env, cwd=str(root))
 
 
