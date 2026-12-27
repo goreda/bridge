@@ -258,7 +258,7 @@ card	lab	dispatched_at	packet_commit	superseded_packet_commit	status	verdict_sou
 1ns-309-tests-fix	1ns	2026-12-12T08:31:35+03:00	4692624d9a64cfc31a8ede0effe8ca29c22faeae		unrecorded								no				not-asked	-		unrecorded	0
 1ns-31	1ns	2026-12-07T17:26:07+03:00	a6accbc59579861134b44ff8fa4973e8c2f0f6b9		unrecorded								no				not-asked	-		unrecorded	0
 1ns-310	1ns	2026-12-12T14:55:39+03:00	9b04a39bea9d6b2799898e9406077dd08184d0da		unrecorded								no				not-asked	-		unrecorded	0
-1ns-311	1ns	2026-12-12T15:25:16+03:00	a387175107b94ef70132a7ceae46607ea9136ae7		unrecorded								no				not-asked	-		unrecorded	0
+1ns-311	1ns	2026-12-12T15:25:16+03:00	322fbd45d4aa48da360881027b00a9aeb5e3fe9f		unrecorded								no	PIN-UPDATE			not-asked	-		unrecorded	0
 1ns-312	1ns	2026-12-12T14:34:35+03:00	0f4e9ffd37b6c825ffdf790df846528ebc7142e0		unrecorded								no				not-asked	-		unrecorded	0
 1ns-313	1ns	2026-12-12T14:34:35+03:00	795505c0c1a4950726abdf31e2b520381b130e8b		unrecorded								no				not-asked	-		unrecorded	0
 1ns-314	1ns	2026-12-12T14:34:35+03:00	9c6248729239416d722107179763c867b2ac8e97		unrecorded								no				not-asked	-		unrecorded	0
@@ -468,7 +468,7 @@ in2-203	in2	2026-12-12T11:38:13+03:00	1c82cf1cac3703f7dd81c1b5c34d44ac5908f039		
 in2-204	in2	2026-12-12T11:38:13+03:00	1c82cf1cac3703f7dd81c1b5c34d44ac5908f039		unrecorded								no				not-asked	-		unrecorded	0
 in2-205	in2	2026-12-12T11:51:26+03:00	ed7a83d9ed78c61eb41bef5598726d1e1d5bd1a5		unrecorded								no				not-asked	-		unrecorded	0
 in2-206	in2	2026-12-12T11:38:13+03:00	394f18c5c891b28d691675320609c1657a9e61b8		unrecorded								no				not-asked	-		unrecorded	0
-in2-207	in2	2026-12-12T11:38:30+03:00	7d7a6083822bda886dc02066015b16317804cd78		unrecorded								no				not-asked	-		unrecorded	0
+in2-207	in2	2026-12-12T11:38:30+03:00	9874913b990f1bb4531e1b7075d030c042413ddd		unrecorded								no	PIN-UPDATE			not-asked	-		unrecorded	0
 in2-208	in2	2026-12-12T11:45:31+03:00	d68544cf000fd7f2d61ec2128902f1650046e1db		unrecorded								no				not-asked	-		unrecorded	0
 in2-209	in2	2026-12-12T11:53:46+03:00	09e8324746eb2c41c71766136731a4480ab543c1		unrecorded								no				not-asked	-		unrecorded	0
 in2-21	in2	2026-12-07T15:52:41+03:00	2fe12405eaed27653e6b838d44623f8f3b1ecdb3		unrecorded								no				not-asked	-		unrecorded	0
@@ -480,7 +480,7 @@ in2-214	in2	2026-12-12T12:28:39+03:00	188dcb021f2b970de96dfe37f6d60d5a37e8568f		
 in2-215	in2	2026-12-12T12:33:24+03:00	311d1614fe0728c94812de8bfab55f365e495f35		unrecorded								no				not-asked	-		unrecorded	0
 in2-216	in2	2026-12-12T12:38:40+03:00	efedd2d91d189b6bb9e71fa37b96c8aca47fe2d3		unrecorded								no				not-asked	-		unrecorded	0
 in2-217	in2	2026-12-12T12:43:05+03:00	033f56c1ca4d3afd93e5960296e9d6731aa7a274		unrecorded								no				not-asked	-		unrecorded	0
-in2-219	in2	2026-12-12T13:02:58+03:00	863cf6ba84feabf6414a575fd3e08b1456211990		retired	cannot be judged: the packet payload was removed by the 2026-12-25 cleanup 071748820 and no copy exists in either repository, so the card can be read but not judged; unjudgeable enters no total; not to be resurrected without new evidence							no				cleared	-		unjudgeable	0
+in2-219	in2	2026-12-12T13:02:58+03:00	322fbd45d4aa48da360881027b00a9aeb5e3fe9f		retired	cannot be judged: the packet payload was removed by the 2026-12-25 cleanup 071748820 and no copy exists in either repository, so the card can be read but not judged; unjudgeable enters no total; not to be resurrected without new evidence							no	PIN-UPDATE			cleared	-		unjudgeable	0
 in2-22	in2	2026-12-07T15:52:41+03:00	2fe12405eaed27653e6b838d44623f8f3b1ecdb3		unrecorded								no				not-asked	-		unrecorded	0
 in2-220	in2	2026-12-12T13:10:33+03:00	1e7f2acbb55075cc6887970baa238bbed22827d3		landed	landed in the product repository, acceptance by file evidence, not re-run			gorav		yes	2026-12-27T01:45:00+03:00	no				cleared	-		landed	0
 in2-221	in2	2026-12-12T14:00:08+03:00	8a4d0348c160f0ecb6867e545640a3d8b1e6c41f		landed	landed in the product repository, acceptance by file evidence, not re-run			gorav		yes	2026-12-27T01:45:00+03:00	no				cleared	-		landed	0
@@ -598,16 +598,16 @@ in2-228-r3	in2	2026-12-19T04:07:27+03:00	e4a5e4bf7c540d1740e064229554f6548505902
 1ns-325	1ns	2026-12-19T04:14:32+03:00	62f32f5868f99af9c05d1fe97e468c0b7695c4a1		unrecorded								no				not-asked	-		unrecorded	0
 1ns-326	1ns	2026-12-19T04:14:32+03:00	62f32f5868f99af9c05d1fe97e468c0b7695c4a1		unrecorded								no				not-asked	-		unrecorded	0
 1ns-400	1ns	2026-12-19T04:17:08+03:00	2b9ecd3c723dbbd4253d7bb665849585a60b289d		landed	witnessed by the gorav lane's read, 2026-12-27 05:33: the refusal type names five cases (closed, foreignSession, staleGeneration, nonFiniteFilmTime, sequenceExhausted), the outcome carries the refusal, and the sampling entry point returns the reason on every refusal and counts it; the file's own comment says five conditions used to share a single nil. The file and line are on the private record		gorav mimari	gorav		witnessed	2026-12-27T05:35:00+03:00	no				not-asked	-		landed	0
-1ns-401	1ns	2026-12-19T04:17:08+03:00	2b9ecd3c723dbbd4253d7bb665849585a60b289d		returned			gorav mimari	gorav		no		no				not-asked	-		accepted-pending-landing	0
+1ns-401	1ns	2026-12-19T04:17:08+03:00	2b9ecd3c723dbbd4253d7bb665849585a60b289d		returned	returned 2026-12-19 04:20 Europe/Istanbul in returns/1ns-400-401-402/ (entry G1312, filed by the croupier on the same pass); the desk filed the return and left this cell empty, which is the hole this sentence fills		gorav mimari	gorav		no		no				not-asked	-		accepted-pending-landing	0
 1ns-402	1ns	2026-12-19T04:17:08+03:00	2b9ecd3c723dbbd4253d7bb665849585a60b289d		unrecorded								no				not-asked	-		accepted-pending-landing	0
 in2-229	in2	2026-12-19T04:17:08+03:00	f498425c68e2f3a026929d3d04c387ced2d19e14		unrecorded								no				not-asked	-		unrecorded	0
 1ns-330	1ns	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		accepted-pending-landing	0
-1ns-331	1ns	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		returned			gorav mimari	gorav		unmeasured		no				not-asked	-		accepted-pending-landing	0
+1ns-331	1ns	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		returned	returned 2026-12-19 04:24 Europe/Istanbul in returns/1ns-330-331-332/ (entry G1314, filed by the croupier); the desk filed the return and left this cell empty		gorav mimari	gorav		unmeasured		no				not-asked	-		accepted-pending-landing	0
 1ns-332	1ns	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		absent-at-tip						unmeasured		no				not-asked	-		unrecorded	0
 in2-226-r4	in2	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		unrecorded	0
 in2-227-r4	in2	2026-12-19T04:29:13+03:00	b5892dae4f9ac089d95d8d94392e0e66aca351f6		unrecorded								no				not-asked	-		unrecorded	0
 in2-228-r4	in2	2026-12-19T04:29:13+03:00	17a018c1f7d2623b94adc2ebfc4fda13f7057971	b5892dae4f9ac089d95d8d94392e0e66aca351f6	void								no				not-asked	-		unrecorded	0
-1ns-403	1ns	2026-12-19T05:24:19+03:00	e6b707ffd8cc10fc7e7c89cea9b0be7affc832ca		returned			gorav mimari	gorav		no		no				not-asked	-		accepted-pending-landing	0
+1ns-403	1ns	2026-12-19T05:24:19+03:00	e6b707ffd8cc10fc7e7c89cea9b0be7affc832ca		returned	returned with the same pass as 1ns-401-r2, in returns/1ns-403-r2/ (see the filing note in returns/1ns-401-r2/); the desk filed the return and left this cell empty		gorav mimari	gorav		no		no				not-asked	-		accepted-pending-landing	0
 1ns-403-r2	1ns	2026-12-19T05:39:48+03:00	212bd6019cccc231a9908950cfe168b6726fb539	edf1a1f2fd681f9b053b0a0693c3e0d3e992e91f	superseded								no				not-asked	-		unrecorded	0
 1ns-404	1ns	2026-12-19T05:40:25+03:00	a2fa39f2b038571aba25af4bb00c02b84d85e43a		unrecorded								no				not-asked	-		unrecorded	0
 1ns-401-r2	1ns	2026-12-19T05:46:27+03:00	212bd6019cccc231a9908950cfe168b6726fb539	586ff331913ae9beeab6a71d235e742e6e169607	superseded								no				not-asked	-		unrecorded	0
