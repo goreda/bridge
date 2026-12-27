@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""A card is not cut without its acceptance, or without the moment its acceptance will be written.
+
+Main, 2026-12-27 11:17: "sayi her kart kesildiginde bir artiyorsa, onu tur satirinda gormek borcu KAYDEDER, kapatmaz."
+Measured the same hour: `acceptance = unrecorded` read 836 at 693efad93, 838 at c9e451aa6 and 839 at 250ff353d - it
+grows by one every time a card is cut with nothing written, and only falls when a card's acceptance is recorded. A
+count that grows with the desk's own work is not a backlog to watch; it is a rule the cut does not enforce.
+
+So the cut enforces it. A newly cut packet carries one of:
+
+  an acceptance section   a heading in TASK.md or SPEC.md that states what decides the card - acceptance,
+                          definition of done, done means, done when, acceptance criterion
+  acceptance due          a line saying when the acceptance will be written, in the form
+                          `acceptance due: <event>` - for the card whose criterion genuinely cannot be known at cut
+                          time. The record is born at the start of the work either way: a criterion now, or the
+                          moment it will be written, named.
+
+Nothing else is accepted, because "we will know it when we see it" is what produced 839 rows with the field empty.
+
+Scope: the packets this push adds or changes (`--changed`), or every packet older than the rule with `--all`, which
+the baseline excuses - a card cut before today is counted, not refused, the way every other rule here treats history.
+
+Usage: check-card-acceptance.py [--changed|--all] [packet ...]
+Exit 0 green, 1 red.
+"""
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+BASELINE = ROOT / "tools" / "card-acceptance-baseline.txt"
+ACCEPT_HEAD = re.compile(r"^#+\s*(acceptance|definition of done|done means|done when|acceptance criterion)\b", re.I)
+DUE = re.compile(r"^\s*acceptance due:\s*\S", re.I)
+
+
+def baseline():
+    if not BASELINE.is_file():
+        return set()
+    return {l.strip() for l in BASELINE.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
+
+
+def verdict(packet):
+    """(ok, why). A packet carries an acceptance section, or a named moment for one."""
+    for name in ("TASK.md", "SPEC.md"):
+        f = packet / name
+        if not f.is_file():
+            continue
+        text = f.read_text(errors="replace")
+        if any(ACCEPT_HEAD.match(l.strip()) for l in text.splitlines()):
+            return True, "an acceptance section in %s" % name
+        if any(DUE.match(l) for l in text.splitlines()):
+            return True, "an acceptance due line in %s" % name
+    return False, "no acceptance section and no acceptance due line in TASK.md or SPEC.md"
+
+
+def changed_packets():
+    base = subprocess.run(["git", "merge-base", "HEAD", "origin/main"], capture_output=True, text=True, cwd=str(ROOT))
+    if base.returncode != 0:
+        return None
+    r = subprocess.run(["git", "diff", "--name-status", "%s...HEAD" % base.stdout.strip(), "--", "packets/"],
+                       capture_output=True, text=True, cwd=str(ROOT))
+    if r.returncode != 0:
+        return None
+    out = set()
+    for line in r.stdout.split("\n"):
+        if not line.strip():
+            continue
+        parts = line.split("\t")
+        if parts[0].startswith("D"):
+            continue
+        path = pathlib.PurePosixPath(parts[-1])
+        if len(path.parts) >= 3:
+            # packets/<cut date>/<card>/... - the CARD is the third part, and the first version of this read the cut
+            # date as the packet, so every changed card came back with no acceptance section by construction.
+            out.add(ROOT / path.parts[0] / path.parts[1] / path.parts[2])
+    return sorted(out)
+
+
+def main(argv):
+    base = baseline()
+    if "--all" in argv:
+        packets = sorted({p.parent for p in (ROOT / "packets").glob("*/*/TASK.md")} |
+                         {p.parent for p in (ROOT / "packets").glob("*/*/SPEC.md")})
+    elif "--changed" in argv:
+        packets = changed_packets()
+        if packets is None:
+            print("CARD_ACCEPTANCE_NOT_RUN the base could not be resolved, so nothing was measured")
+            return 3
+    else:
+        packets = [pathlib.Path(a) for a in argv if not a.startswith("--")]
+        if not packets:
+            print("CARD_ACCEPTANCE_NOT_RUN no packet named and neither --changed nor --all given")
+            return 3
+    bad = exempt = ok = 0
+    for p in packets:
+        # A packet named on the command line may live outside this tree (a test fixture): read it where it is, and
+        # only use the tree-relative form for the baseline and for the output.
+        path = p if p.is_absolute() else (ROOT / p)
+        try:
+            rel = str(path.relative_to(ROOT))
+        except ValueError:
+            rel = str(path)
+        if not path.is_dir():
+            continue
+        good, why = verdict(path)
+        if good:
+            ok += 1
+            continue
+        if rel in base:
+            exempt += 1
+            continue
+        bad += 1
+        print("CARD_ACCEPTANCE_MISSING %s: %s" % (rel, why))
+    print("card_acceptance checked=%d ok=%d baselined=%d missing=%d" % (ok + exempt + bad, ok, exempt, bad))
+    print("CARD_ACCEPTANCE_%s checked=%d ok=%d baselined=%d missing=%d"
+          % ("OK" if not bad else "RED", ok + exempt + bad, ok, exempt, bad))
+    return 0 if not bad else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
