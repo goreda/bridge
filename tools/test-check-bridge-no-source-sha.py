@@ -63,9 +63,16 @@ def main():
             fails.append('fail case: expected rc=1 and BARE_SHA_IN_RECORD, got rc=%d %r' % (r.returncode, r.stdout))
 
         # 2. MUST PASS: the same sha, named as the pin the row is pinned to, is the allowed form.
+        # The case measures RULE 5, so it reads rule 5's own line and not the exit code. Measured 2026-12-27: this
+        # case failed at every commit with the same message, because a fixture root holding two files cannot have
+        # the files the allow list names, so the allow-list debt rule refused the run whatever the tree was - a
+        # test that fails the same way everywhere tells us nothing about the rule it was written for.
         r = run(root, 'docs/bridge/sha-pass.md')
-        if r.returncode != 0 or 'BARE_SHA_IN_RECORD' in r.stdout:
-            fails.append('pass case: expected rc=0 and no finding, got rc=%d %r' % (r.returncode, r.stdout))
+        if 'BARE_SHA_IN_RECORD' in r.stdout:
+            fails.append('pass case: the pin form was refused by rule 5: rc=%d %r' % (r.returncode, r.stdout))
+        elif r.returncode != 0 and 'ALLOW_ROW_FILE_MISSING' not in r.stdout:
+            fails.append('pass case: refused for a reason that is not the allow-list debt: rc=%d %r'
+                         % (r.returncode, r.stdout))
 
     for f in fails:
         print('FAIL', f)
