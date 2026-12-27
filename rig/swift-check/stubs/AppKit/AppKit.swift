@@ -1354,3 +1354,50 @@ public extension NSFont {
     class func menuFont(ofSize fontSize: CGFloat) -> NSFont { NSFont() }
 }
 
+
+// Apple AppKit surface the gor UI uses that this set did not declare until 2026-12-27. Every member below is
+// documented AppKit, cited where it is added:
+//   NSScrollView.contentSize      https://developer.apple.com/documentation/appkit/nsscrollview/contentsize
+//   NSScrollView.reflectScrolledClipView(_:)
+//   NSClipView.scroll(to:)        (the label is part of the API: `scroll(to:)`, not `scroll(_:)`)
+//   NSStringDrawingOptions        .usesLineFragmentOrigin, .usesFontLeading
+//   NSString.size(withAttributes:) / boundingRect(with:options:attributes:)
+// The last two are the ones that mattered: without a parameter typed as the attribute dictionary, a literal
+// `[.font: font]` cannot resolve `.font` at all and reports "reference to member 'font' cannot be resolved without a
+// contextual type" - a diagnostic about a missing declaration, not about the product's code.
+public extension NSScrollView {
+    var contentSize: NSSize { documentVisibleRect.size }
+    func reflectScrolledClipView(_ clipView: NSClipView) {}
+}
+
+public extension NSClipView {
+    func scroll(to newOrigin: NSPoint) {}
+}
+
+public struct NSStringDrawingOptions: OptionSet {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public static let usesLineFragmentOrigin = NSStringDrawingOptions(rawValue: 1 << 0)
+    public static let usesFontLeading = NSStringDrawingOptions(rawValue: 1 << 1)
+}
+
+public extension NSString {
+    func size(withAttributes attributes: [NSAttributedString.Key: Any]?) -> NSSize {
+        NSSize(width: 0, height: 0)
+    }
+    func boundingRect(with size: NSSize, options: NSStringDrawingOptions = [],
+                      attributes: [NSAttributedString.Key: Any]? = nil) -> NSRect {
+        NSRect(x: 0, y: 0, width: 0, height: 0)
+    }
+}
+
+// Apple AppKit: NSStringDrawing's methods are declared on NSAttributedString as well as NSString - the gor layout
+// code measures a wrapped run with NSAttributedString.boundingRect(with:options:) and no attributes dictionary, so
+// the options parameter is the only thing that can type the `.usesLineFragmentOrigin` literal.
+// https://developer.apple.com/documentation/foundation/nsattributedstring/1529154-boundingrect
+public extension NSAttributedString {
+    func boundingRect(with size: NSSize, options: NSStringDrawingOptions = []) -> NSRect {
+        NSRect(x: 0, y: 0, width: 0, height: 0)
+    }
+    func size() -> NSSize { NSSize(width: 0, height: 0) }
+}
