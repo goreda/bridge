@@ -43,7 +43,7 @@ BARE_WORD = re.compile(r"\blines?\s+[0-9]{1,4}\b(?!/)")
 # A product file name with no path in front is still a product coordinate. A name that is part of a path or of a
 # file-and-line pair is counted by those fields already, so it is excluded here: the lookbehind refuses a name that
 # follows a slash or a word character, the lookahead refuses one that a line number follows.
-BARE_SWIFT = re.compile(r"(?<![A-Za-z0-9_/])[A-Za-z][A-Za-z0-9_]*\.swift\b(?!:\d)")
+BARE_SWIFT = re.compile(r"(?<![A-Za-z0-9_/-])[A-Za-z][A-Za-z0-9_]*\.swift\b(?!:\d)")
 
 
 def resolves(token, repo="."):
