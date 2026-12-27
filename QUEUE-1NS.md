@@ -1101,19 +1101,19 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 
 ## Round 269, 2026-12-11 12:43 +03: B13 cut as 1ns-262 PROP-volume-max, with the 261 lesson carried into the card
 
-**Rank 9 of the refill is a packet now:** `packets/dia-20261211-1242/1ns-262/TASK.md`, M1, `n=11`. The volume ceiling as a typed reading beside `volume` at `ObservationSurface.swift:42`, which the surface carries alone, with `EmbeddedVolumeState` holding session volume and mute and no ceiling at all. Two refusals carry it: an absent ceiling is `.unavailable` and never a ceiling of zero (a zero ceiling clamps every volume to silence), and a volume above the ceiling is `.clamped(to:)` rather than silently accepted.
+**Rank 9 of the refill is a packet now:** `packets/dia-20261211-1242/1ns-262/TASK.md`, M1, `n=11`. The volume ceiling as a typed reading beside `volume` in the observation-surface file at one line, which the surface carries alone, with `EmbeddedVolumeState` holding session volume and mute and no ceiling at all. Two refusals carry it: an absent ceiling is `.unavailable` and never a ceiling of zero (a zero ceiling clamps every volume to silence), and a volume above the ceiling is `.clamped(to:)` rather than silently accepted.
 
 **The 1ns-261 correction is inside the card, not only in this note:** the packet's predicted base red names the two called symbols (`volumeCeiling`, `volumeAgainstCeiling`) and says in terms why the type names will not appear - a test source comparing against `.success(...)` literals names no type. That is the round-268 lesson applied where it will be read: in the next card, by the lab.
 
 **Issued the same round** in `INBOX-1NS.md`.
 
-**Both lab pages read this round, and two label changes with no new entry:** the 1ns bundle moved to 14,453,864 B (sha256 prefix `af3134c7`) with **no new entry**; `G1267`'s label now carries "ops counted green n=10 (round 268)", the lab recording the desk's receipt, and an old entry `G0528` was retitled from "W0258 and W0260 separate blind freezes" to "W0258 supplementary blind rounding probes". The desk mirrors returns, not titles: neither label change is a return, nothing was mirrored from them, and the desk's own record of what it read stands as written. in2 unchanged at 49,790,072 B, newest `H-0978 | 00:27`.
+**Both lab pages read this round, and two label changes with no new entry:** the 1ns bundle moved, with the sha256 prefix the private assignment names with **no new entry**; `G1267`'s label now carries "ops counted green n=10 (round 268)", the lab recording the desk's receipt, and an old entry `G0528` was retitled from "W0258 and W0260 separate blind freezes" to "W0258 supplementary blind rounding probes". The desk mirrors returns, not titles: neither label change is a return, nothing was mirrored from them, and the desk's own record of what it read stands as written. in2 unchanged, newest `H-0978 | 00:27`.
 
 **Card state:** 1ns open are 1ns-262 plus the five held M2 cards; both PROP readings are closed run-proven; cut-ready rows behind them seven (B14-B20). in2 unchanged: six open, ten cut-ready.
 
 ## Round 270, 2026-12-11 12:58 +03: 1ns-262 came back in seven minutes, mirrored and verified, run owed
 
-**G1268 arrived at 12:50, seven minutes after the card was issued** - the third card in a row returned inside ten minutes. Mirrored to `returns/1ns-262/`: archive 4,442 bytes sha256 `1f671857...` recomputed from the page's own asset (`assets/R2UBUJLJ.svg`) and matching the entry byte for byte, inner `SHA256SUMS` **3 of 3 OK**, secret scan **clean with the direction stated** (the grep printed exit 1 and no match), product `VolumeCeilingReading.swift` sha256 `fbb4ef21`, runner `VOLMAX-tests.swift` sha256 `58762752`.
+**G1268 arrived at 12:50, seven minutes after the card was issued** - the third card in a row returned inside ten minutes. Mirrored to `returns/1ns-262/`: archive, its size and sha256 in the private assignment, recomputed from the page's own asset (`assets/R2UBUJLJ.svg`) and matching the entry byte for byte, inner `SHA256SUMS` **3 of 3 OK**, secret scan **clean with the direction stated** (the grep printed exit 1 and no match), the product file at the sha256 the private assignment names, runner `VOLMAX-tests.swift` sha256 `58762752`.
 
 **Read against the card:** `VolumeCeiling` two cases, `VolumeCeilingRefusal` the four the card named, `VolumeAgainstCeiling` the three answers; `volumeCeiling` runs trim-empty-parse-finite-positive in that order so a zero ceiling cannot be built from the reading; `volumeAgainstCeiling` gives `.ceilingUnavailable` for an absent ceiling, `.within` at or under, `.clamped(to:)` above with the value the player would actually use; `EmbeddedVolumeState` untouched.
 
@@ -1125,7 +1125,7 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 
 ## Round 271, 2026-12-11 13:01 +03: 1ns-262 closed run-proven, and the 261 correction is confirmed by measurement
 
-**The run came back on the same ops route**, inherited via main at 13:01 (rule 28; the desk compiled nothing): four modules rc 0, runner build rc 0, **card run exit 0 with `ALL_CHECKS_PASS n=11`**; base run four modules rc 0, runner build rc 1, first error verbatim `VOLMAX-tests.swift:17:15: error: cannot find 'volumeCeiling' in scope`, **no base binary**.
+**The run came back on the same ops route**, inherited via main at 13:01 (rule 28; the desk compiled nothing): four modules rc 0, runner build rc 0, **card run exit 0 with `ALL_CHECKS_PASS n=11`**; base run four modules rc 0, runner build rc 1, first error verbatim `the card's test file at the line and column the private assignment names: error: cannot find 'volumeCeiling' in scope`, **no base binary**.
 
 **The correction made after 1ns-261 is now measured, not assumed.** The only missing names in the base run are `volumeCeiling` (16 times) and `volumeAgainstCeiling` (6 times), no other name, and **zero error lines carry a type name** - `VolumeCeiling`, `VolumeCeilingRefusal` and `VolumeAgainstCeiling` appear in none. That is exactly what the card predicted once the four-name shape was dropped. The desk now holds one card where the four-name prediction was wrong (1ns-261) and one where the two-name prediction was right (1ns-262), which is what makes the correction a rule rather than an apology.
 
@@ -1137,17 +1137,17 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 
 ## Round 272, 2026-12-11 13:14 +03: B14 cut as 1ns-263 PROP-current-window-scale
 
-**Rank 10 of the refill is a packet now:** `packets/dia-20261211-1314/1ns-263/TASK.md`, M1, `n=10`. The window scale as a typed reading with the module's own `WindowFrame` (at `WindowModePlan.swift:10`, initialiser `:15`) carried beside it in `ScaledWindowFrame`, so the number a shell gets is a number it can act on. Absent scale is `.unavailable` and never zero; zero, negative and non-finite refused; a refused scale refuses the pair and never drops the frame silently. The export carries no scale at all (`grep` over 125 files returns 0), and the frame type is ordered rather than duplicated.
+**Rank 10 of the refill is a packet now:** `packets/dia-20261211-1314/1ns-263/TASK.md`, M1, `n=10`. The window scale as a typed reading with the module's own `WindowFrame` (in the window-mode file at one line, its initialiser at another) carried beside it in `ScaledWindowFrame`, so the number a shell gets is a number it can act on. Absent scale is `.unavailable` and never zero; zero, negative and non-finite refused; a refused scale refuses the pair and never drops the frame silently. The export carries no scale at all (`grep` over 125 files returns 0), and the frame type is ordered rather than duplicated.
 
 **The prediction shape is the confirmed one:** called symbols only, with the reason stated in the card, per 1ns-262.
 
-**No new entry this round:** the 1ns bundle moved to 14,454,992 B (sha256 prefix `0ab70d96`) on one label edit - `G1268` now carries "ops counted green n=11 (round 271)". That is the lab recording the desk's receipt, not a return, and nothing was mirrored from it. in2 unchanged at 49,790,072 B, newest `H-0978 | 00:27`.
+**No new entry this round:** the 1ns bundle moved, with the sha256 prefix the private assignment names on one label edit - `G1268` now carries "ops counted green n=11 (round 271)". That is the lab recording the desk's receipt, not a return, and nothing was mirrored from it. in2 unchanged, newest `H-0978 | 00:27`.
 
 **Card state:** 1ns open are 1ns-263 plus the five held M2 cards; three PROP readings closed run-proven; cut-ready rows behind them six (B15-B20). in2 unchanged: six open, ten cut-ready.
 
 ## Round 273, 2026-12-11 13:21 +03: the seal is lifted, phase 3 is open, and both labs have the rules
 
-**Owner block `dia-20261211-1320` relayed to both labs in the same round.** The four designs are deposited and readable - `review/designs/architect.md` (10,249 B), `goreda.md` (24,010 B), `1ns.md` (8,010 B), `in2.md` (7,446 B), byte-identical copies of the instinct files - and the rules are `review/PHASE-3.md` (2,564 B) in the same tree. So the answer to the open half of 0210 A has changed since the last measurement: **all four sealed designs now exist, one of them 1ns's and one in2's**, and the desk records the change rather than the old sentence.
+**Owner block `dia-20261211-1320` relayed to both labs in the same round.** The four designs are deposited and readable - `review/designs/architect.md`, `goreda.md`, `1ns.md` and `in2.md`, byte-identical copies of the instinct files - and the rules are `review/PHASE-3.md` in the same tree. So the answer to the open half of 0210 A has changed since the last measurement: **all four sealed designs now exist, one of them 1ns's and one in2's**, and the desk records the change rather than the old sentence.
 
 **What the labs were told, in `INBOX-1NS.md` and `INBOX-IN2TINCT.md`:** score all four designs including your own and mark your own row; C1-C7, one score 0-5 and one evidence line per criterion citing the design section and the evidence report section, scale stated at the top; scores sealed until all four sheets are in, with goreda's sheet deposited and closed to them; submit as **one attachment** on the message to the owner named `SCORES-1ns.md` / `SCORES-in2.md` by the path block A proved; **deadline 19:00 +03 today**, and a sheet that has not arrived is recorded as not delivered with the plan built from what did.
 
@@ -1171,7 +1171,7 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 
 ## Round 275, 2026-12-11 13:47 +03: the v2 return is in, and both repos now write in English
 
-**1ns-263 v2 returned as G1270 at 13:36**, twenty-six minutes after the desk's answer and six minutes after the packet was issued - the first card on this bridge cut to answer a lab request and returned inside the same hour. Mirrored under `returns/1ns-263-v2/` with the desk note and the LEDGER row: archive 4,935 B sha256 `0c7a45b9...` recomputed from the page's own asset and matching the entry, inner `SHA256SUMS` 3 of 3 OK, secret scan clean (grep exit 1, no match).
+**1ns-263 v2 returned as G1270 at 13:36**, twenty-six minutes after the desk's answer and six minutes after the packet was issued - the first card on this bridge cut to answer a lab request and returned inside the same hour. Mirrored under `returns/1ns-263-v2/` with the desk note and the LEDGER row: archive, its size and sha256 in the private assignment, recomputed from the page's own asset and matching the entry, inner `SHA256SUMS` 3 of 3 OK, secret scan clean (grep exit 1, no match).
 
 **What the desk read in it, against the v2 order:** the pair carries the scale as a `WindowScaleReading`, `scaledWindowFrame(scale: nil, frame: frame)` returns `.success(ScaledWindowFrame(scale: .unavailable, frame: frame))` with the frame unchanged, **no `1.0` anywhere**, eleven executing checks with **S11** pinning exactly the assertion the desk named, and no second frame type. The hole G1269 found is closed in the shape, not papered over.
 
