@@ -57,6 +57,15 @@ def main():
     print(("PASS" if d else "FAIL") + " card-cell-naming-a-path-is-refused=%d" % (0 if d else 1))
     ok = ok and d
 
+    # The arm this gate needed and did not have (main, 2026-12-27): a rule that refuses must carry, as a test, the
+    # legitimate work it must not refuse. Here that is a row written before the rule took effect: it names a path,
+    # it is residue, and it passes. Without this arm a future tightening that swept history would go green.
+    old_row = run({"old-cells.tsv": "card\tstatus_note\ny-card\t2026-12-20 05:00: the mechanism is in "
+                                    "Sources/GorAVCore/Boundary.swift line 2\n"})
+    e = ("PRODUCT_PATH_IN_RECORD" not in old_row) and ("RESIDUE" in old_row or "RECORD_PATHS" in old_row)
+    print(("PASS" if e else "FAIL") + " a-row-before-the-rule-is-not-refused=%d" % (0 if e else 1))
+    ok = ok and e
+
     print("TEST_NO_SOURCE_RECORD_PATHS_" + ("OK" if ok else "FAILED"))
     return 0 if ok else 1
 

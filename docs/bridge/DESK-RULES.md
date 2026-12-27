@@ -706,6 +706,25 @@ is the one to reach past when a path and a command will do.
 Three prose lines describing what a landed tree should look like are not an assertion; the same sentence as one
 `assert test` line is. The difference is not style: the first cannot fail, and the second can.
 
+## 52. A refusing rule is written with the legitimate work it must not refuse
+
+Main, 2026-12-27 10:56: "yeni bir REDDEDICI kural yazarken kapiya once 'bu kural bugun var olan hangi mesru isi
+reddeder' diye sor, ve o isi kapiya bir test olarak koy."
+
+The incident is three in one day. The no-source rule refused a product path in a public record and held 25 card
+cells red for naming the files they are about. The near-miss redaction rule refused any diff that removed a line, and
+the desk's own manifest update was refused as a redaction attempt. Both were written against the shape in mind rather
+than the shape the tree takes, and both were caught by the desk's own work hitting them rather than by a test.
+
+So a gate that refuses carries two arms: the thing it must refuse, and the work it must let through. The second arm is
+not a courtesy - without it, a tightening that sweeps history, refuses a manifest update or blocks a card's own cut
+goes green, and a gate that refuses everything is a gate everyone routes around.
+
+Where the arms live: the gate's own test file, named in its output. `tools/test-check-cut-is-queued.py` carries a
+near-miss that must be red and a clean cut and a proper redaction that must pass;
+`tools/test-check-bridge-no-source-record-paths.py` carries a cell dated today that must be refused and a row dated
+before the rule that must not.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
