@@ -49,17 +49,18 @@ on:
         type: boolean
         default: false
       asm:
-        description: 'also build x265/x264 with assembly on (slow; weekly by schedule)'
+        description: 'also build x265/x264 with assembly on (slow; it used to be the weekly schedule job)'
         required: false
         type: boolean
         default: false
   # push: retired 2026-12-25 (owner rule 00:57). A manifest pushed to this repository is no longer a request
   # to measure it; `rig/verdict <tree> <sha>` is. The trigger is named here rather than deleted so the reason
   # survives the change.
-  # schedule restored 2026-12-25: runs-on is ubuntu-22.04, a GitHub-hosted runner, so the weekly job never
-  # touched the owner's Mac and removing it was a loss with no gain.
-  schedule:
-    - cron: '0 4 * * 1'
+  # schedule REMOVED 2026-12-27 14:33 (ops): restored on 2026-12-25 on the ground that runs-on is ubuntu-22.04,
+  # a GitHub-hosted runner. That ground is false - this account has no hosted capacity, so the weekly job never
+  # ran. BLOCKED, not closed: the blocker is "no hosted capacity on this account and no self-hosted Linux runner
+  # registered"; the gate itself lives in `rig/verdict <tree> <sha>`, which the rig runs in its own box. The
+  # trigger is named here rather than deleted, so the reason survives the change.
 
 permissions:
   contents: read
