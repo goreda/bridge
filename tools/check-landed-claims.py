@@ -64,6 +64,8 @@ def main(argv):
     bad, pending, stale, landed, unmarked = [], 0, [], 0, []
     witnessed = 0  # 2026-12-27: a landing a named lane measured, with no record to point at. Counted
                   # apart from `landed` so the number of landings that rest on a witness stays visible.
+    pending_measurement = 0  # 2026-12-27: acceptance=pending-measurement - the answer exists, it is with the lane
+                             # that holds the tree. Not a landing debt, so it is counted and printed apart.
     nothing_to_land = 0  # 2026-12-27: acceptance=nothing-to-land - an accepted measurement card. It can never land,
                          # so it is counted and printed apart from the queue; and it may not carry a landing record,
                          # because a row that landed something is not a row with nothing to land.
@@ -86,6 +88,8 @@ def main(argv):
             landed += 1
             if acc != 'landed':
                 unmarked.append((n, r.get('card', ''), acc or '(empty)'))
+        if acc == 'pending-measurement':
+            pending_measurement += 1
         if acc == 'nothing-to-land':
             nothing_to_land += 1
             vs = r.get('verdict_source', '').strip()
@@ -128,9 +132,9 @@ def main(argv):
             print('STALE_ACCEPTED line=%d %s: accepted %d days ago, no landing commit, no named blocker'
                   % (n, card, age))
     oldest = max((a for a, _n, _c in stale), default=0)
-    print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_commit=%d accepted_pending_landing=%d nothing_to_land=%d unmeasurable_here=%d '
+    print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_commit=%d accepted_pending_landing=%d pending_measurement=%d nothing_to_land=%d unmeasurable_here=%d '
           'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d'
-          % (landed, witnessed, len(bad), pending, nothing_to_land, unmeasurable, len(stale), days, oldest, len(unj)))
+          % (landed, witnessed, len(bad), pending, pending_measurement, nothing_to_land, unmeasurable, len(stale), days, oldest, len(unj)))
     print('LANDED_CLAIMS_RED landed_without_commit=%d' % len(bad) if bad else 'LANDED_CLAIMS_OK landed_without_commit=0')
     return 1 if bad else 0
 

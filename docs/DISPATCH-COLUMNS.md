@@ -98,6 +98,9 @@ a measurement gap.
     nothing-to-land       the card was accepted and there is no change to land: it is a measurement card. Counted and
                           printed apart from the pending queue, because a measurement card can never land and keeping
                           it in the queue makes the queue say something untrue
+    pending-measurement   the claim is countable, but not from this desk: the lane that holds the tree measures it. The
+                          row names the target file and line. Not a landing debt and not `unmeasurable-here` - that one
+                          is for a claim nothing anywhere can answer
 
 A row may not sit in `accepted-pending-landing` unless someone can still land it. When the answer is "only the product
 tree can say", the cell says `unmeasurable-here`, and when the card never said where to look it says `unjudgeable`.
