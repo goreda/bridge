@@ -62,15 +62,32 @@ def in_path(text, pos, token):
 
 
 def short_split(text, product_repo):
-    """Short revisions, split three ways: a product revision, a pin in this repository, or unresolved here."""
-    tokens = set(SHORT.findall(text))
-    path_tokens = {t for t in tokens if any(in_path(text, m.start(), t) for m in SHORT.finditer(text) if m.group(0) == t)}
-    tokens = tokens - path_tokens
-    product = {t for t in tokens if resolves(t, product_repo)}
-    pins = {t for t in tokens - product if resolves(t)}
-    unknown = tokens - product - pins
-    count = lambda s: sum(len(re.findall(r"(?<![0-9A-Za-z])%s(?![0-9A-Za-z])" % t, text)) for t in s)
-    return count(product), count(pins), count(unknown)
+    """Short revisions, counted once per occurrence and split by what each occurrence is.
+
+    A token that sits inside a path in one place and stands alone in another is a path there and a revision here, so the
+    decision is per occurrence. Deciding per token dropped the standalone occurrence too, which made the count smaller
+    than the text it measured.
+    """
+    product = pins = unknown = 0
+    seen = {}
+    for m in SHORT.finditer(text):
+        token = m.group(0)
+        if in_path(text, m.start(), token):
+            continue
+        if token not in seen:
+            if resolves(token, product_repo):
+                seen[token] = "product"
+            elif resolves(token):
+                seen[token] = "pin"
+            else:
+                seen[token] = "unknown"
+        if seen[token] == "product":
+            product += 1
+        elif seen[token] == "unknown":
+            unknown += 1
+        else:
+            pins += 1
+    return product, pins, unknown
 
 
 def read(rev, path):
