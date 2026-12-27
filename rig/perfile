@@ -453,6 +453,7 @@ def main():
     # and red and gets fewer than files has been told an incomplete sentence (main, 2026-12-25:
     # clean=1 red=2 on five files, and Torrent.swift's 85 diagnostics fell in neither).
     notreal_files = []
+    verdicts = []          # (path, real, own_count, classes) - one row per file, for the three-valued lines
     cascade = 0
     cascade_after_platform = 0
     cascade_sites = []
@@ -557,6 +558,27 @@ def main():
     total = 0
     first = ""
     objc_sites = []
+    # Identity first, before a single file is measured: a run pointed at one tree while the checkout is
+    # another produces no measurement at all, so it cannot be quoted as a verdict about either.
+    _import_subprocess = __import__("subprocess")
+    _checkout = ""
+    try:
+        _q = _import_subprocess.run(["git", "-C", str(args.tree), "rev-parse", "HEAD"],
+                                    capture_output=True, text=True, timeout=20)
+        if _q.returncode == 0:
+            _checkout = _q.stdout.strip()
+    except Exception:
+        _checkout = ""
+    _measured = (args.tree_sha or _checkout).strip()
+    if _checkout and _measured and _checkout != _measured:
+        print("perfile: TREE-MISMATCH measured=%s checkout=%s - the run was asked to judge one tree while the "
+              "checkout is another; no verdict is produced" % (_measured, _checkout), file=sys.stderr)
+        return 3
+    if len(_measured) != 40 or any(c not in "0123456789abcdef" for c in _measured):
+        print("perfile: NOT_RUN sha=%s reason=identity-unrecorded - the tree has no 40-hex identity, so no line "
+              "here can say which tree it is about" % (_measured or "unrecorded"), file=sys.stderr)
+        return 3
+
     for f in files:
         f_orig = rev.get(f, f)
         platform_at_file_start = platform   # this file's own platform diagnostics, for the cascade rule below
@@ -837,10 +859,44 @@ def main():
             notreal_files.append((f_orig, own_count,
                                   stubgap - snap[0], platform - snap[1], cascade - snap[2],
                                   context - snap[3], unresolved - snap[4], len(objc_sites) - snap[5]))
+        verdicts.append((f_orig, len(real), own_count,
+                         {"stub-gap": stubgap - snap[0], "platform": platform - snap[1],
+                          "cascade": cascade - snap[2], "context": context - snap[3],
+                          "unresolved": unresolved - snap[4], "objc": len(objc_sites) - snap[5]}))
         if args.progress:
             print("perfile: file %s %s diagnostics=%d" % (
                 f_orig, "red" if real else ("not-real" if own_count else "clean"),
                 len(real) if real else own_count), flush=True)
+
+    # THE VERDICT LINES: three values, and every one of them says which tree it is about.
+    #
+    # A verdict that cannot name the tree it measured will eventually be quoted about another one, and the fix
+    # is a field rather than more care (main, 2026-12-25). So: PASS, FAIL and NOT_RUN each carry `sha=<40 hex>`,
+    # the coverage line carries it too, and a line without it is not a verdict at all - a reader that finds no
+    # sha must read the line as NOT_RUN, because the tree it describes is unknown.
+    #
+    # The identity is the checkout's HEAD when the caller did not name one. If the caller names a sha that is
+    # not the checkout's, this run measures something other than what it was pointed at: it prints both and
+    # produces no verdict, exit non-zero. Not a red - nothing.
+
+    _app = str(Path(args.app).resolve()) + "/"
+    def _relname(p):
+        return p[len(_app):] if p.startswith(_app) else p
+
+    _p = _f = _n = 0
+    for _path, _real, _own, _cl in verdicts:
+        if _real:
+            _f += 1
+            print("perfile: FAIL sha=%s file=%s real=%d" % (_measured, _relname(_path), _real))
+        elif _own == 0:
+            _p += 1
+            print("perfile: PASS sha=%s file=%s" % (_measured, _relname(_path)))
+        else:
+            _n += 1
+            _why = ",".join("%s=%d" % (k, v) for k, v in sorted(_cl.items()) if v)
+            print("perfile: NOT_RUN sha=%s file=%s reason=%s" % (_measured, _relname(_path), _why or "unclassified"))
+    print("perfile: coverage sha=%s decidable=%d/%d pass=%d fail=%d not_run=%d"
+          % (_measured, _p + _f, _p + _f + _n, _p, _f, _n))
 
     for (nf, nd, sg, pl, ca, cx, un, ob) in notreal_files:
         print("perfile: NOT-REAL %s diagnostics=%d real=0 (stub-gaps=%d platform=%d cascade=%d context=%d "
