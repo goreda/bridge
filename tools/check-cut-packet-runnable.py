@@ -31,6 +31,9 @@ def changed_packet_dirs():
 BASELINE = pathlib.Path(__file__).with_name("cut-packet-runnable-baseline.txt")
 
 
+BASELINE_FROZEN_AT = 8  # the eight older task packets; the list may shrink, never grow
+
+
 def baseline():
     if not BASELINE.exists():
         return set()
@@ -47,6 +50,11 @@ def main(argv):
     # A gate that cannot be shown to fail is not a gate. The test injects the directories it wants measured.
     injected = os.environ.get("CUT_PACKET_RUNNABLE_DIRS")
     dirs = [d for d in injected.split(":") if d] if injected else changed_packet_dirs()
+    if len(baseline()) > BASELINE_FROZEN_AT:
+        print("CUT_PACKET_RUNNABLE_RED the baseline holds %d entries, frozen at %d: a new packet must carry "
+              "runnable=no reason= rather than a line here, or the list becomes a second exception book"
+              % (len(baseline()), BASELINE_FROZEN_AT))
+        return 1
     bad = []
     for d in dirs:
         root = pathlib.Path(d)

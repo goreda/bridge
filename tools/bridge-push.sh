@@ -22,7 +22,8 @@
 #   - the worktree is not at <rev>, so prepush would measure a different tree than the one being pushed;
 #   - prepush exited non-zero for any reason;
 #   - there is nowhere to push: no origin remote and no BRIDGE_PUSH_URL.
-set -eu
+set -e
+BRIDGE_PUSH_RECORD="${BRIDGE_PUSH_RECORD:-$HOME/.bridge-push-record.tsv}"u
 
 rev="${1:?usage: tools/bridge-push.sh <rev> [ref]}"
 ref="${2:-main}"
@@ -114,3 +115,7 @@ while : ; do
   echo "bridge-push: the push was rejected (attempt $attempt of $max_attempts); the remote moved, so fetch, rebase, prepush and retry."
   sleep 2
 done
+# The only record that a push went through this script: coverage is measured against it, and a direct git push
+# leaves no line here.
+printf '%s\t%s\n' "$(git rev-parse HEAD)" "$(date -Iseconds)" >> "$BRIDGE_PUSH_RECORD"
+
