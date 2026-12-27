@@ -162,6 +162,11 @@ def cut_dirs_from_paths(paths):
     return sorted(cuts)
 
 
+# A near-miss redaction or correction is a REFUSAL, not a message (main, 2026-12-27): the gate printed "REFUSED" and
+# exited 0 on a real cut, so the word was on a line about a run that refused nothing. These are counted as violations
+# by main(), which is what makes the word true.
+NEAR_MISS_REFUSED = []
+
 REDACTION_MARKER = re.compile(r"^\[product source removed 2026-12-25: \d+ lines of product code; BLOCK 2536\(a\)\]$")
 
 
@@ -397,6 +402,7 @@ def ref_dirs():
     elif kept and red_reason not in ("no diff", "no added line", "nothing removed"):
         # A push that removes fenced code and does not satisfy every condition is refused with the reason, because
         # the near-miss is the case that matters: a redaction commit that also edits a line of the card.
+        NEAR_MISS_REFUSED.append("redaction: %s" % red_reason)
         print("CUT_QUEUED_REDACTION_REFUSED %s" % red_reason)
     cor_ok, cor_packets, cor_files, cor_lines, cor_reason = correction(base)
     if cor_ok:
@@ -405,7 +411,8 @@ def ref_dirs():
         print("CUT_QUEUED_CORRECTION files=%d lines=%d packets=%d (a diff that only replaces a locator with a "
               "placeholder is a correction, not a cut)" % (cor_files, cor_lines, len(cor_packets)))
         kept = [p for p in kept if "/".join(p.split("/")[:2]) not in cor_packets]
-    elif kept and cor_reason not in ("no diff", "no changed line pair", "nothing removed"):
+    elif kept and not NEAR_MISS_REFUSED and cor_reason not in ("no diff", "no changed line pair", "nothing removed"):
+        NEAR_MISS_REFUSED.append("correction: %s" % cor_reason)
         print("CUT_QUEUED_CORRECTION_REFUSED %s" % cor_reason)
     return [pathlib.Path(d) for d in cut_dirs_from_paths(kept)]
 
@@ -534,7 +541,8 @@ def main(argv):
         # otherwise read as though nothing under packets/ had moved at all.
         note_manifest_only()
         return 0
-    cards = bad = internal = 0
+    cards = internal = 0
+    bad = len(NEAR_MISS_REFUSED)
     markerless = []
     historical_dirs = historical_cards = 0
     for d in dirs:

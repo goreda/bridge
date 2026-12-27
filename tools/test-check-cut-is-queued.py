@@ -4,6 +4,7 @@ import datetime
 import os
 import pathlib
 import subprocess
+import subprocess as sp
 import sys
 import tempfile
 
@@ -143,6 +144,46 @@ def bad_dir_case():
                               capture_output=True, text=True, env=env, cwd=str(root))
 
 
+REDACTION_MARK = "[product source removed 2026-12-25: 2 lines of product code; BLOCK 2536(a)]"
+
+
+def redaction_case(kind):
+    """The redaction branch, three ways (main, 2026-12-27).
+
+    The gate printed "REFUSED" and exited 0 on a real cut, so the word was on a line about a run that refused
+    nothing. It refuses now, and the three arms are what keeps that from becoming a gate that refuses real work:
+    a near-miss is red, a clean cut that removes nothing says nothing, a proper redaction passes.
+    """
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        (root / "docs").mkdir()
+        (root / "tools").mkdir()
+        (root / "docs" / "DISPATCH.tsv").write_text(HEAD + "a-card\t1ns\t2026-12-27\tx\t\tdispatched\t\t\t\t\t\t\n", encoding="utf-8")
+        (root / "tools" / "check-no-product-source.py").write_text('print("blocks=0")\n', encoding="utf-8")
+        stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M")
+        card = root / "packets" / ("dia-" + stamp) / "a-card"
+        card.mkdir(parents=True)
+        (card / "SPEC.md").write_text("# a-card\n```\nproduct line one\nproduct line two\n```\n", encoding="utf-8")
+        (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n\n| `a-card` | `packets/dia-%s/a-card` | `private` | ready |\n" % stamp, encoding="utf-8")
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+        for cmd in (["git", "init", "-q", "-b", "main"], ["git", "add", "-A"], ["git", "commit", "-qm", "base"]):
+            sp.run(cmd, cwd=str(root), env=env, check=True, capture_output=True)
+        if kind == "nearmiss":
+            (card / "SPEC.md").write_text("# a-card\n```\n%s\n```\nand a sentence the redaction had no business adding\n" % REDACTION_MARK, encoding="utf-8")
+            msg = "purge"
+        elif kind == "proper":
+            (card / "SPEC.md").write_text("# a-card\n```\n%s\n```\n" % REDACTION_MARK, encoding="utf-8")
+            msg = "purge\n\nREDACTION blocks=1 lines=2"
+        else:
+            (card / "SPEC.md").write_text("# a-card\n```\nproduct line one\nproduct line two\n```\na new card sentence\n", encoding="utf-8")
+            msg = "cut"
+        sp.run(["git", "add", "-A"], cwd=str(root), env=env, check=True, capture_output=True)
+        sp.run(["git", "commit", "-qm", msg], cwd=str(root), env=env, check=True, capture_output=True)
+        e = dict(env, CUT_ROOT=str(root), CUT_REF_RANGE="HEAD~1...HEAD")
+        return sp.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "check-cut-is-queued.py"), "--ref"],
+                      capture_output=True, text=True, env=e, cwd=str(root))
+
+
 def main():
     red, green = case(False), case(True)
     c_red, c_green = committed_case(False), committed_case(True)
@@ -172,6 +213,16 @@ def main():
     print(("PASS" if b_ok else "FAIL") + f" positional-not-a-dir={b.returncode}")
     ok = red.returncode == 1 and "CUT_QUEUED_MISSING" in red.stdout and green.returncode == 0 and "CUT_QUEUED_OK" in green.stdout and c_ok and w_ok and b_ok and desk_ok and noq_ok and none_ok and plain_ok
     print(("PASS" if ok else "FAIL") + f" empty-queue={red.returncode} ({red.stdout.strip().splitlines()[0] if red.stdout.strip() else ''}) with-row={green.returncode}")
+    near = redaction_case("nearmiss")
+    near_ok = near.returncode != 0 and "CUT_QUEUED_REDACTION_REFUSED" in near.stdout
+    print(("PASS" if near_ok else "FAIL") + f" redaction-near-miss-is-red={near.returncode}")
+    clean = redaction_case("clean")
+    clean_ok = clean.returncode == 0 and "REFUSED" not in clean.stdout
+    print(("PASS" if clean_ok else "FAIL") + f" clean-cut-says-nothing={clean.returncode}")
+    proper = redaction_case("proper")
+    proper_ok = proper.returncode == 0 and "CUT_QUEUED_REDACTION blocks=1" in proper.stdout
+    print(("PASS" if proper_ok else "FAIL") + f" proper-redaction-passes={proper.returncode}")
+    ok = ok and near_ok and clean_ok and proper_ok
     print("TEST_CUT_QUEUED_" + ("OK" if ok else "FAILED"))
     return 0 if ok else 1
 
