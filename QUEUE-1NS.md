@@ -242,7 +242,7 @@ The eighth card is 1ns-216, cut on the owner's decision of 12:55: the `LAUNCH-vo
 
 The rows left over are the reason there is no ninth card, and this line is that reason rather than a card that pretends to be one. The M1 none rows 1ns can reach are exhausted: the seven subtitle discovery and selection rows went into the 1150 cut, and the rows left are
 
-- PROP-ao-mute, PROP-audio, PROP-mute, LAUNCH-pause: their gor call sites are AppKit app files (MenuActions.swift, AppDelegate.swift, MPVCommand.swift) and they carry no pure rule to pull out, so they are macOS-only and belong to team 2, not to a Linux card. LAUNCH-volume is no longer in this list: it is 1ns-216.
+- PROP-ao-mute, PROP-audio, PROP-mute, LAUNCH-pause: their gor call sites are three AppKit app files the private assignment names and they carry no pure rule to pull out, so they are macOS-only and belong to team 2, not to a Linux card. LAUNCH-volume is no longer in this list: it is 1ns-216.
 - CONF-global-sub-gauss: no separate behaviour from the blur gate on in2-177; cutting it here would be a duplicate card.
 - PROP-user-data-gor-test-vr-sub-dial: user-data is a session-level container and the gorav package has no session target these labs can build; the row needs a home decision before it can be a card.
 - ENGINE-E1-fallback, ENGINE-E1-heat: owner-capture and ops dependent, not a code card.
@@ -250,7 +250,7 @@ The rows left over are the reason there is no ninth card, and this line is that 
 
 Routes the owner closed at 12:55: the decoder-lane defects stay in the decoder lane with their own evidence (collision risk), and a LEDGER addition is not product work. The macOS rows go to team 2 as file:line plus patch if team 2 has capacity.
 
-Base note: the tip at 12:55 was 5cb5d9a; `Sources/GorAVSubtitles/SubtitleTypography.swift` at that tip differs from the 12:49 read used by the 14 packets only by a trailing newline, and each packet's BASE-SHA256.txt pins the bytes the lab starts from.
+Base note: the tip at 12:55 was the revision the private assignment names; the typography file at that tip differs from the 12:49 read used by the 14 packets only by a trailing newline, and each packet's BASE-SHA256.txt pins the bytes the lab starts from.
 
 ## Cut 2026-12-10 13:18 (block dia-20261210-1315 B4, architect spec of 09:52)
 
@@ -346,7 +346,7 @@ That is the amend-B rule applied honestly: no thin slice to reach a number, and 
 | 1ns-212 | subtitle-sidecar-plan-tests | 21 PASS 0 FAIL rc=0 | run PASS, integrate |
 | 1ns-213 | subtitle-ass-tests | ALL_CHECKS_PASS rc=0 | run PASS, integrate |
 | 1ns-216 | embedded-volume-tests | 60 PASS 0 FAIL rc=0 | run PASS, integrate |
-| 1ns-214 | subtitle-ass-tests | DID NOT COMPILE: 18 errors, all in the card's own ASSTests.swift | REVISE, card defect |
+| 1ns-214 | subtitle-ass-tests | DID NOT COMPILE: 18 errors, all in the card's own test file | REVISE, card defect |
 | 1ns-215 | subtitle-ass-tests | DID NOT COMPILE: 24 errors, same file and pattern | REVISE, card defect |
 
 All eight ran on goreda/gorav main `5d90e4a7` with Linux Swift 6.0.3, by ops; the desk records the log lines and does not re-run them.
@@ -377,7 +377,7 @@ Ops ran the batch on Linux Swift 6.0.3 at gorav main `5d90e4a7`, module `GorAVSu
 
 Closed on their run lines: **220** (SubtitlePlanTests 51/0), **223** product half (SubtitleTrackTests 28/0), **B01** (8/0), **B02** (5/0), **B03** (6/0), **B08** (4/0). Six cards.
 
-**223's SRTTests.swift is a hollow green** and the desk does not count it: the file prints zero checks and exits 0 with ALL_CHECKS_PASS. A file that asserts nothing is not half a green, so that half goes back as -revise: carry the checks or drop the file.
+**223's test file is a hollow green** and the desk does not count it: the file prints zero checks and exits 0 with ALL_CHECKS_PASS. A file that asserts nothing is not half a green, so that half goes back as -revise: carry the checks or drop the file.
 
 **219 is red**: 30 PASS 3 FAIL, rc=1. D5 windows-1254 Turkish decodes with the codepage; D6b failed BOM decode falls to the codepage then refuses; D8 the existing utf-8 fixture is byte-identical through the decode seam. D8 runs plain UTF-8 through `load(path:)` with no codepage in the path, so a missing codepage cannot explain it. The test file also does not compile against the base tree, because `SubtitleTrack.decode` does not exist there: there is no base run and no red-to-green, and that is written down rather than implied.
 
@@ -588,10 +588,10 @@ Snapshot on the bridge verified 01:50: `snapshots/main-bytes/gorav-0c01c0c7/` at
 
 Cut, each header carrying the snapshot directory and the source file's blob sha256:
 
-- **1ns-237 = `CONF-global-sub-file-paths`**, against `SubtitleAutoLoad.swift` sha256 `5a99db1d…`, 10 checks, expected `ALL_CHECKS_PASS n=10`, base run red naming `searchDirectories`.
+- **1ns-237 = `CONF-global-sub-file-paths`**, against the auto-load file, at the sha256 the private assignment names, 10 checks, expected `ALL_CHECKS_PASS n=10`, base run red naming `searchDirectories`.
 - **1ns-238 = `CONF-global-sub-auto`**, same file, chained on 237, 12 checks, expected `n=12`, base run red naming `SubtitleAutoLoadMode`.
 
-One order corrected on the bytes: rank 1 said to cut against `SubtitleSidecarPlan.swift`, which is a selection policy over candidates with "no file I/O, no discovery" in its own header and no configured path list. The seam is discovery, so the card is cut against `SubtitleAutoLoad`. The order's acceptance shape is unchanged.
+One order corrected on the bytes: rank 1 said to cut against the sidecar-plan file, which is a selection policy over candidates with "no file I/O, no discovery" in its own header and no configured path list. The seam is discovery, so the card is cut against the auto-load file. The order's acceptance shape is unchanged.
 
 Rank 3 `sub-fonts-dir` demoted to a design order on evidence: none of the 17 files expands `~~`, carries a config dir, or calls a home directory, and all three file-touching seams take an already-built path. Ranks 4 and 10 stay blocked with the reason read off main's bytes: `CueTimingRefusal`, `SkippedCue` and the three-case result with `.noActiveCue` do not exist in main's cue file (a plain struct); they exist only in 1ns-236's in-lab base.
 
@@ -605,7 +605,7 @@ The family is now accounted for row by row in `BACKLOG-1NS.md`: of 21 `none` row
 
 Worked 237 and 238 rather than sitting on them. The failure that forced the re-cut of 232 to 236 was returns shaped as bare assertions with no import, no runner and no helper, so both cards now ship `files/RUNNER-TEMPLATE.swift`: the exact return shape, with a counting `check`, `ALL_CHECKS_PASS n=<passed>`, a zero-check green that exits 1, and exit codes that separate the two. The TASK says the return must be that one runnable file, and says plainly that the desk holds no Swift toolchain and will not claim to have compiled one. Counts are unchanged: n=10 and n=12, derived from the fragments before the run.
 
-The playback/render order is written into `BACKLOG-1NS.md` as main asked, by path rather than by hope: `Sources/GorAVPlaybackCore` (99 files) and `Sources/GorAVMetalPresenter` (20), with the seven files the desk would cut from first read out of the 5d90e4a7 export it holds (`HostTransform.swift`, `FrameUniformABI.swift`, `ObservationSurface.swift`, `AspectFit.swift`, `RendererTargetSize.swift`, `SurfaceContract.swift`, `HUDStateModel.swift`) and the LEDGER rows each one lands on. That export is older than `0c01c0c7`, so it is a map and not a base: what is needed is a sha-named snapshot of those two directories at current main, with `FILES.tsv` beside it.
+The playback/render order is written into `BACKLOG-1NS.md` as main asked, by path rather than by hope: the two source directories (99 files and 20) and the seven files the desk would cut from first, all named in the private assignment, with the LEDGER row each one lands on. That export is older than current main, so it is a map and not a base: what is needed is a sha-named snapshot of those two directories at current main, with `FILES.tsv` beside it.
 
 **waiting on:** a main-bytes snapshot of GorAVPlaybackCore and GorAVMetalPresenter at current main (the next ten depend on it); 1ns-236's return (two cards cut on it); 1ns-233's typography chain (three rows); in2 185-190 unread.
 
@@ -619,8 +619,8 @@ The snapshot, recomputed rather than read off the message: 136 files, `FILES.tsv
 
 The M1 work in the same snapshot is the audio and launch families, and two cards are cut from it:
 
-- **1ns-239 `PROP-mute` + `PROP-ao-mute`** against `EmbeddedVolumeState.swift` sha256 `e95c97ab...`, 9 checks, expected `n=9`, base run red naming `muteReading`/`setMuted`/`close`. Two rows, one function family, per the merge rule.
-- **1ns-240 `PROP-audio`** against `AudioTrackPlan.swift` sha256 `f8b7d8d1...`, 7 checks, expected `n=7`, base run red naming `current(from:selected:)`. The card resolves through the existing `select(_:from:)` rather than reimplementing it.
+- **1ns-239 `PROP-mute` + `PROP-ao-mute`** against the volume-state file, at the sha256 the private assignment names, 9 checks, expected `n=9`, base run red naming `muteReading`/`setMuted`/`close`. Two rows, one function family, per the merge rule.
+- **1ns-240 `PROP-audio`** against the track-plan file, at the sha256 the private assignment names, 7 checks, expected `n=7`, base run red naming `current(from:selected:)`. The card resolves through the existing `select(_:from:)` rather than reimplementing it.
 
 Eight more M1 rows are ranked in `BACKLOG-1NS.md` with their seam and status: four need nothing, one chains on 239, two need an owner decision, and one (`CONF-global-blend-subtitles`) needs a decision on where the blend lands.
 
@@ -725,7 +725,7 @@ The two facts behind it, each with its command. The default sink is Swift `print
 
 ## Round 198, 2026-12-11 02:26 +03: the gor half of both caller cards, answered by ops's own count
 
-Both cards' second fact is rewritten. Inherited from ops against the delivered tree at `50095c2c26`: `cd archive/gor && grep -rn 'GorAVLogSink\|GorAVLogLines\|logSink' Sources/gor | wc -l` returns `0` and `Sources/gor/Playback/Gorav.swift` is in that tree, so the zero means gor never touches the sink rather than that the file is missing. The three tokens appear `73` times across `archive/gor`, all outside `Sources/gor` (`Packages/gorav`, `Tests/GorAVLogLines`, `architecture/*.tsv`), and gor writes its own engine lines with `print()` at `Gorav.swift:480`, `:489`, `:497`, `:517`, `:908`, `:914`, `:1037`, `:1365`.
+Both cards' second fact is rewritten. Inherited from ops against the delivered tree at the revision the private assignment names: `cd <gorav-kok> && grep -rn 'GorAVLogSink\|GorAVLogLines\|logSink' <uygulama-kaynak-dizini> | wc -l` returns `0`, run against your own gorav checkout, and the playback file is in that tree, so the zero means gor never touches the sink rather than that the file is missing. The three tokens appear `73` times across `archive/gor`, all outside `Sources/gor` (`Packages/gorav`, `Tests/GorAVLogLines`, `architecture/*.tsv`), and gor writes its own engine lines with `print()` at `Gorav.swift:480`, `:489`, `:497`, `:517`, `:908`, `:914`, `:1037`, `:1365`.
 
 So the channel is complete and each half names where it came from: the module emits through its own default sink, proven by S14/V14 and S15/V15; gor's own lines reach the same stdout by `print`, inherited from ops with the command and the tree sha. The desk's "consistent, not evidence" sentence stays where it was, because the desk's snapshot still holds no such file.
 

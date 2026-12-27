@@ -727,7 +727,7 @@ before the rule that must not.
 
 ## 53. A path is a path
 
-A revision that appears inside a directory name is part of the path and stays, because the lab walks that path to reach the snapshot it names; the same revision is not also written into the sentence as a coordinate. Naming the path and naming the revision are two separate acts, and only the second one is refused. The gap this closes was found the expensive way: a row that verified a snapshot could not say which snapshot without the directory name, and the directory name carries the revision it was taken from.
+A revision that appears inside a directory name is part of the path and stays, because the lab walks that path to reach the snapshot it names; the same revision is not also written into the sentence as a coordinate. Naming the path and naming the revision are two separate acts, and only the second one is refused. When a command is the evidence, the command stays but the product path inside it becomes a placeholder, and the row says what the placeholder stands for, so the command is still runnable against a reader's own checkout. The gap this closes was found the expensive way: a row that verified a snapshot could not say which snapshot without the directory name, and the directory name carries the revision it was taken from.
 
 ## Archive-only sections, and why
 
