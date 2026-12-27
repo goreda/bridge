@@ -14,6 +14,7 @@ import argparse
 import pathlib
 import re
 import sys
+import gate_line
 
 STATUS, CARD = "status", "card"
 # Rule 209's shape, applied here: a row may carry the landing's evidence as a pointer instead of as a sha. The public tree
@@ -121,8 +122,8 @@ def check(path, baseline):
         print("RETURNED_LANDING_RED")
         return 1
     # 2026-12-25 (main): bare pass token; rows, unlanded returns and pointed rows go on the verdict line.
-    print("RETURNED_LANDING_OK rows=%d returned_unlanded=%d pointed=%d violations=0"
-          % (len(rows), unlanded, len(pointed_rows)))
+    print(gate_line.ok("RETURNED_LANDING", len(rows), returned_unlanded=unlanded, pointed=len(pointed_rows))
+          if rows else gate_line.nothing("RETURNED_LANDING", "no dispatch rows in scope"))
     return 0
 
 

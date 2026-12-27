@@ -32,6 +32,7 @@ import os
 import subprocess
 import sys
 import clearance_state as cs  # noqa: E402  (tools/ is the script directory)
+import gate_line
 
 try:
     import git_depth
@@ -156,8 +157,9 @@ def main():
         print("DISPATCH_CLEARANCE_RED")
         return 1
     # 2026-12-25 (main): bare pass token; the counts go on the verdict line with the scope they describe.
-    print("DISPATCH_CLEARANCE_OK rows=%d dispatched=%d pre_rule=%d cleared=%d bad=0"
-          % (len(rows), len(dispatched), pre, len(clear)))
+    print(gate_line.ok("DISPATCH_CLEARANCE", len(rows), dispatched=len(dispatched), pre_rule=pre,
+                       cleared=len(clear), bad=0) if rows
+          else gate_line.nothing("DISPATCH_CLEARANCE", "no dispatch rows in scope"))
     return 0
 
 

@@ -34,6 +34,7 @@ import sys as _sys
 _sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import gatebase  # noqa: E402
 import sys
+import gate_line
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 # 2026-12-25 (main): `desk` is a lab with a queue now. A card whose defect and fix are both in bridge tooling has no
@@ -559,7 +560,7 @@ def main(argv):
         if held:
             unseen = "; the tree holds %d cut director%s this run did not read (newest %s)" % (
                 len(held), "y" if len(held) == 1 else "ies", held[-1])
-        print("CUT_QUEUED_NO_CUT no cut in this run's diff and none stamped inside the window" + unseen
+        print(gate_line.nothing("CUT_QUEUED", "no cut in this run's diff and none stamped inside the window") + unseen
               + ("" if not use_ref else " base=%s" % gatebase.resolve()))
         # A renewal that changed no card is still a fact this run saw, and it belongs on the line that would
         # otherwise read as though nothing under packets/ had moved at all.

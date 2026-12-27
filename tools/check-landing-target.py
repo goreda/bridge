@@ -33,6 +33,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import gate_line
 
 try:
     import git_depth
@@ -648,7 +649,7 @@ def main():
         print("LANDING_TARGET_RED")
         return 1
     # 2026-12-25 (main): bare pass token; the live rows this run evaluated go on the verdict line.
-    print("LANDING_TARGET_OK rows=%d violations=0" % live_in_scope)
+    print(gate_line.ok("LANDING_TARGET", live_in_scope, violations=0) if live_in_scope else gate_line.nothing("LANDING_TARGET", "no landing row in scope"))
     return 0
 
 

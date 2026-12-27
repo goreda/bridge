@@ -31,6 +31,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import gatebase  # noqa: E402
+import gate_line
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 SHA = re.compile(r"\b([0-9a-f]{64})\b")
@@ -190,7 +191,7 @@ def main(argv):
         # 2026-12-25 (main): the parenthetical said the scope was empty and the verdict word still said OK, so the
         # comment above claimed a fix the line did not make. An empty scope is not a pass and not a failure: the
         # word is NOTHING and it carries the scope, so no reader can take a green from a run that looked at nothing.
-        print("PACKET_BASE_NOTHING files=0 (no cut directory this tree adds or changes)")
+        print(gate_line.nothing("PACKET_BASE", "no cut directory this tree adds or changes"))
         return 0
     found, checked = findings(dirs)
     for _, _, line in found:

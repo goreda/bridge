@@ -35,6 +35,7 @@ import sys as _sys
 _sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import gatebase  # noqa: E402
 import sys
+import gate_line
 
 DECL = "tools/landing-scope-declarations.tsv"
 
@@ -104,7 +105,7 @@ def main():
         print("SCOPE_DECLARATION_RED")
         return 1
     # 2026-12-25 (main): bare pass token; rows, declared lines and the base go on the verdict line.
-    print("SCOPE_DECLARATION_OK rows=%d declared=%d bad=0 base=%s" % (len(rows), len(declared), base))
+    print(gate_line.ok("SCOPE_DECLARATION", len(rows), declared=len(declared), bad=0) if rows else gate_line.nothing("SCOPE_DECLARATION", "no landing row in scope", base=base))
     return 0
 
 

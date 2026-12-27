@@ -18,6 +18,7 @@ Exit 0 clean, 1 findings, 2 could not read its input.
 """
 import argparse, hashlib, os, pathlib, re, subprocess, sys
 import verdict_source as vresolve  # noqa: E402  (tools/ is the script directory)
+import gate_line
 
 CLOSED = {'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'blocked', 'parked', 'cleared',
           'unrecorded', 'withdrawn', 'superseded', 'not-a-card', 'retired', 'void',
@@ -297,7 +298,7 @@ def main():
         print('DISPATCH_VERDICT_NOT_MEASURABLE rows=%d findings=0 unmeasured=%d - fetch the history (git fetch '
               '--unshallow) and run again; this object set cannot answer the question' % (nrows, len(unmeasured)))
         return 3
-    print('DISPATCH_VERDICT_OK rows=%d findings=0' % nrows)
+    print(gate_line.ok('DISPATCH_VERDICT', nrows, findings=0) if nrows else gate_line.nothing('DISPATCH_VERDICT', 'no dispatch rows in scope'))
     return 0
 
 if __name__ == '__main__':

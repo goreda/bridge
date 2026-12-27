@@ -9,6 +9,7 @@ import argparse
 import pathlib
 import re
 import sys
+import gate_line
 
 DANGLING = re.compile(r"landing\s+target:\s*$", re.I)
 
@@ -36,7 +37,7 @@ def main(argv):
         print("DANGLING_LANDING_LABEL_RED")
         return 1
     # 2026-12-25 (main): bare pass token; the count was printed on the line above and not on the verdict line.
-    print("DANGLING_LANDING_LABEL_OK rows=%d dangling=0" % checked)
+    print(gate_line.ok("DANGLING_LANDING_LABEL", checked, dangling=0) if checked else gate_line.nothing("DANGLING_LANDING_LABEL", "no dispatch rows in scope"))
     return 0
 
 

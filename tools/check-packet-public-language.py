@@ -40,6 +40,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+import gate_line
 
 ROOT = Path(__file__).resolve().parent.parent
 BASELINE = Path(__file__).resolve().parent / "packet-public-language-baseline.txt"
@@ -333,7 +334,7 @@ def main(argv):
         return 1
     # 2026-12-25 (main): bare pass token; the counts it already printed above go on the verdict line too, with
     # the scope (packets, cards, files read) in the same breath.
-    print("PUBLIC_LANGUAGE_OK packets=%d cards=%d files_read=%d findings=0" % (len(packets), cards, files_read))
+    print(gate_line.ok("PUBLIC_LANGUAGE", files_read, packets=len(packets), cards=cards, findings=0) if files_read else gate_line.nothing("PUBLIC_LANGUAGE", "no packet file in the cut in hand"))
     return 0
 
 

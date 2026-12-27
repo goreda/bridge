@@ -22,6 +22,7 @@ _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import gatebase  # noqa: E402
 import re
 import sys
+import gate_line
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
 SOURCE_EXT = {".swift", ".js", ".mjs", ".ts", ".py"}
@@ -127,7 +128,7 @@ def main(argv):
     # nothing as a scan of a directory that is not there (main, 2026-12-23 13:11). It is named as a nothing, the
     # way CARD_PRIVACY_NO_CUT_PENDING and PACKET_BASE_NO_CUT already are, so a skip never reads like a pass.
     if checked == 0 and not all_mode:
-        print("PACKET_NO_BASE_BYTES_NOTHING files=0 no packet file in the cut in hand, so this gate did not run")
+        print(gate_line.nothing("PACKET_NO_BASE_BYTES", "no packet file in the cut in hand"))
         return 0
     if all_mode:
         print("PACKET_NO_BASE_BYTES_ALL_REPORT (historical corpus: reported, not blocking)")
