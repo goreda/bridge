@@ -140,6 +140,7 @@ def main(argv):
         i += 1
     files = files or FILES
     total_hits = total_pins = total_bare = total_prod = total_unknown = total_swift = 0
+    total_short_pins = 0
     print("scope: the text of the named files - paths, .swift names, line numbers, byte counts and short revisions. "
           "The contents of archives (.tar, .zip, .gz) are NOT opened and are outside this count; a clean result here "
           "says nothing about what is packed inside them")
@@ -157,6 +158,7 @@ def main(argv):
         bare = len(BARE_COLON.findall(body)) + len(BARE_WORD.findall(body))
         bare_swift = len(BARE_SWIFT.findall(body))
         prod_short, pin_short, unknown_short = short_split(body, product_repo)
+        total_short_pins += pin_short
         tokens = set(SHA40.findall(body))
         pins = {t for t in tokens if resolves(t)}
         hits = tokens - pins
@@ -168,20 +170,25 @@ def main(argv):
         total_prod += prod_short
         total_unknown += unknown_short
         print("%-24s hits=%-5d (file:line %-4d Sources/ %-4d bytes %-4d sha %-3d) pins=%-3d bare-line=%-4d "
-              "product-sha=%-4d unresolved-hex=%-5d bare-file=%d"
+              "product-sha=%-4d unresolved-hex=%-5d bare-file=%-4d pins-short=%d"
               % (f, total, counts["file:line"], counts["Sources/"], counts["bytes"], len(hits), len(pins), bare,
-                 prod_short, unknown_short, bare_swift))
+                 prod_short, unknown_short, bare_swift, pin_short))
     if emit:
         with open(emit, "w", encoding="utf-8") as fh:
             fh.write("scope: the text of the named files; archive contents (.tar, .zip, .gz) are NOT opened\n")
-            fh.write("hits=%d\nbare-line=%d\nproduct-sha=%d\nunresolved-hex=%d\nbare-file=%d\npins=%d\n"
-                     % (total_hits, total_bare, total_prod, total_unknown, total_swift, total_pins))
-    print("COORDINATES hits=%d pins=%d bare-line=%d product-sha=%d unresolved-hex=%d bare-file=%d (six fields, six sets: pins are "
+            fh.write("hits=%d\n" % total_hits)
+            fh.write("bare-line=%d\n" % total_bare)
+            fh.write("product-sha=%d\n" % total_prod)
+            fh.write("unresolved-hex=%d\n" % total_unknown)
+            fh.write("bare-file=%d\n" % total_swift)
+            fh.write("pins40=%d\n" % total_pins)
+            fh.write("pins-short=%d\n" % total_short_pins)
+    print("COORDINATES hits=%d pins40=%d pins-short=%d bare-line=%d product-sha=%d unresolved-hex=%d bare-file=%d (six fields, six sets: pins are "
           "allowed by the rule and are not hits; a bare line number is a coordinate that lost its file name; a short "
           "revision that resolves in the product tree is a product coordinate; a short revision that resolves in "
           "neither tree is unmeasurable here and is named rather than counted as a hit; a product file name with no "
           "path in front is its own count)"
-          % (total_hits, total_pins, total_bare, total_prod, total_unknown, total_swift))
+          % (total_hits, total_pins, total_short_pins, total_bare, total_prod, total_unknown, total_swift))
     return 0
 
 
