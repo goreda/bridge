@@ -725,6 +725,10 @@ near-miss that must be red and a clean cut and a proper redaction that must pass
 `tools/test-check-bridge-no-source-record-paths.py` carries a cell dated today that must be refused and a row dated
 before the rule that must not.
 
+## 53. A path is a path
+
+A revision that appears inside a directory name is part of the path and stays, because the lab walks that path to reach the snapshot it names; the same revision is not also written into the sentence as a coordinate. Naming the path and naming the revision are two separate acts, and only the second one is refused. The gap this closes was found the expensive way: a row that verified a snapshot could not say which snapshot without the directory name, and the directory name carries the revision it was taken from.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
