@@ -47,6 +47,16 @@ NO_MODULE = re.compile(r"no such module '([^']+)'")
 REQUIRED = re.compile(r"missing required module '([^']+)'")
 DIAG = re.compile(r"^(.*?):(\d+):(\d+): error: (.*)$")
 
+# A cascade is a RELATION, not a class, and it is the same rule as rig/perfile's: an inference failure
+# standing next to a #selector site or a platform diagnostic is downstream of it, so it is reported and
+# never billed as a product error. Measured 2026-12-27 on the product lane: AppDelegate-Menu.swift:675 and
+# :678 (`... isEnabled ? .on : .off`) came back product-errors=2 here while the same file, compiled in
+# isolation with its module import, was clean, and perfile called the same two lines cascade=2. A Mac-clean
+# file read as a defect because the classifier had no name for "behind something else".
+CASCADE = re.compile(r"cannot infer contextual base|cannot infer type of closure parameter"
+                     r"|requires a contextual type|cannot infer type of expression")
+AMBIGUOUS_EXPR = re.compile(r"type of expression is ambiguous without a type annotation")
+
 
 FFMPEG_MAJOR = 59  # ffmpeg 7.1, the tree Packages/gorav-provider vendors
 
@@ -283,18 +293,32 @@ def main():
         # No tree, no app target: build the set, stamp it, say what it was, stop.
         _work = Path(args.work)
         _stubmod = Path(args.stub_modules) if args.stub_modules else _work / "stubmod"
-        _stubmod.mkdir(parents=True, exist_ok=True)
         _swiftc = Path(args.swift_home) / "usr" / "bin" / "swiftc"
         if not _swiftc.is_file():
             print("apptarget: no compiler at %s (run rig/swift-check/bootstrap.sh)" % _swiftc, file=sys.stderr)
             return 2
-        _built, _failed = build_stub_set(Path(args.stubs), _stubmod, _swiftc, _work / "module-cache")
-        _files, _sha1 = set_identity(Path(args.stubs))
-        stamp_stubmod(_stubmod, "partial" if _failed else "ok", Path(args.stubs),
+        # A path that is not there is REFUSED by name, before anything is built: on 2026-12-27 this call
+        # was handed a relative path from the wrong directory and died in build_stub_set with
+        # `TypeError: cannot unpack non-iterable int object` - a crash that says nothing about what was
+        # wrong, and stamped stubs_files=0 status=failed over it.
+        _stubs = Path(args.stubs)
+        if not _stubs.is_dir():
+            print("apptarget: REFUSED - the stub set %s does not exist or is not a directory, so there is "
+                  "nothing to build; --stubs names the set (rig/swift-check/stubs in a rig checkout)"
+                  % _stubs, file=sys.stderr)
+            return 2
+        _files, _sha1 = set_identity(_stubs)
+        if not _files:
+            print("apptarget: REFUSED - the stub set %s holds no files, so it would build an empty module "
+                  "set and stamp it as one" % _stubs, file=sys.stderr)
+            return 2
+        _stubmod.mkdir(parents=True, exist_ok=True)
+        _built, _failed = build_stub_set(_stubs, _stubmod, _swiftc, _work / "module-cache")
+        stamp_stubmod(_stubmod, "partial" if _failed else "ok", _stubs,
                       "%d/%d" % (len(_built), len(_built) + len(_failed)),
                       ("stub set built; failed: " + ", ".join(_failed)) if _failed else "stub set built")
         print("apptarget: stubs-only set=%s files=%d sha1=%s built=%d/%d%s" % (
-            Path(args.stubs).name, _files, _sha1, len(_built), len(_built) + len(_failed),
+            _stubs.name, _files, _sha1, len(_built), len(_built) + len(_failed),
             (", failed: " + ", ".join(_failed)) if _failed else ""))
         return 0 if not _failed else 1
     if not args.tree:
@@ -689,7 +713,20 @@ def main():
         fw = [e for e in errs if is_framework_gap(e)]
         gaps = [e for e in errs if e not in objc and (e in fw or any(p.search(e) for p in GAPMSG))]
         plat = [e for e in errs if e not in objc and e not in gaps and any(p.search(e) for p in PLATFORM)]
-        product = [e for e in errs if e not in objc and e not in gaps and e not in plat]
+
+        def _file_of(line):
+            m = DIAG.match(line)
+            return m.group(1) if m else ""
+
+        # The cascade relation, in the file it belongs to: a file carrying a #selector site or a platform
+        # diagnostic reports its inference failures as cascade. A file carrying neither keeps them as
+        # product errors, because there is nothing for them to be downstream of.
+        _cascade_files = {_file_of(e) for e in objc} | {_file_of(e) for e in plat}
+        casc = [e for e in errs
+                if e not in objc and e not in gaps and e not in plat
+                and _file_of(e) in _cascade_files
+                and (CASCADE.search(e) or AMBIGUOUS_EXPR.search(e))]
+        product = [e for e in errs if e not in objc and e not in gaps and e not in plat and e not in casc]
 
         line = "apptarget: tree=%s sha=%s app=%s " % (tree, sha, app_dir.name)
         if not errs:
@@ -710,11 +747,16 @@ def main():
         if stubbed:
             line += " stubbed=%s" % ",".join(sorted(stubbed))
         if errs:
-            line += " product-errors=%d stub-gaps=%d objc=%d platform=%d" % (
-                len(product), len(gaps), len(objc), len(plat))
+            # cascade= is printed even when it is 0: a class that vanishes from the line cannot be
+            # checked, and the number that used to be read here was the cascade count wearing the
+            # product's name.
+            line += " product-errors=%d stub-gaps=%d objc=%d platform=%d cascade=%d" % (
+                len(product), len(gaps), len(objc), len(plat), len(casc))
         print(line)
         for e in product[:12]:
             print("apptarget: product-error " + e)
+        for e in casc[:12]:
+            print("apptarget: cascade " + e)
 
     if shimmed:
         print("apptarget: darwin-branch shimmed (rig, not product): %s" % ", ".join(sorted(shimmed)))

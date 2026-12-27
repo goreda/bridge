@@ -73,7 +73,8 @@ def verify_stubmod(stubmod, stubs):
         return False, ("the %s in %s records no stubs_sha1 (it predates identity recording), so the set it "
                        "was built from cannot be checked against %s" % (STAMP, stubmod, stubs))
     if got != sha1:
-        return False, ("the stub modules in %s were built from a set with sha1 %s (%s), not from %s (sha1 %s); "
-                       "a number measured with them would name a set they were not compiled from"
-                       % (stubmod, got, stamp.get("stubs", "path unrecorded"), stubs, sha1))
+        return False, ("the stub set changed: the modules in %s were built from sha1 %s (%s), and the set at %s "
+                       "is sha1 %s now - rebuild with `rig/apptarget --stubs-only --stubs %s --stub-modules %s`, "
+                       "because a number measured with the old modules would name a set they were not compiled "
+                       "from" % (stubmod, got, stamp.get("stubs", "path unrecorded"), stubs, sha1, stubs, stubmod))
     return True, "built from %s sha1 %s (%d files)" % (stubs, sha1, files)
