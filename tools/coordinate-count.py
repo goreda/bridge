@@ -21,7 +21,12 @@ FILES = ["QUEUE-1NS.md", "QUEUE-IN2TINCT.md", "docs/DISPATCH.tsv", "RETURNS-1NS.
 # A named column whose whole job is to carry a pin. A token here is never a hit, whatever it resolves to.
 PIN_COLUMNS = {"packet_commit", "superseded_packet_commit", "landing_commit", "pin", "packet"}
 SHA40 = re.compile(r"\b[0-9a-f]{40}\b")
-SHORT = re.compile(r"(?<![0-9a-f])[0-9a-f]{7,12}(?![0-9a-f])")
+# A revision is hex, and hex that is all digits is a number: a date stamp inside a packet or block identifier looks
+# exactly like one of these and is not a revision. The lookahead requires at least one a-f, which a date stamp never
+# has.
+# A hex string inside a word is a word: "embeddedfonts" contains eight hex characters. The guards refuse a token
+# that a letter or digit touches on either side.
+SHORT = re.compile(r"(?<![0-9A-Za-z])(?=[0-9a-f]{0,11}[a-f])[0-9a-f]{7,12}(?![0-9A-Za-z])")
 PATTERNS = {
     "file:line": re.compile(r"\b[A-Za-z0-9_+-]+\.swift:\d+"),
     "Sources/": re.compile(r"\bSources/[A-Za-z0-9_+-]+"),
@@ -35,6 +40,10 @@ BARE_COLON = re.compile(r"(?<![0-9A-Za-z_]):[0-9]{1,4}(?![0-9])")
 # A pass/fail tally ("FAIL lines 0/0/0") is a count of lines, not a reference to one, so a slash after the
 # number rules it out.
 BARE_WORD = re.compile(r"\blines?\s+[0-9]{1,4}\b(?!/)")
+# A product file name with no path in front is still a product coordinate. A name that is part of a path or of a
+# file-and-line pair is counted by those fields already, so it is excluded here: the lookbehind refuses a name that
+# follows a slash or a word character, the lookahead refuses one that a line number follows.
+BARE_SWIFT = re.compile(r"(?<![A-Za-z0-9_/])[A-Za-z][A-Za-z0-9_]*\.swift\b(?!:\d)")
 
 
 def resolves(token, repo="."):
@@ -48,7 +57,7 @@ def short_split(text, product_repo):
     product = {t for t in tokens if resolves(t, product_repo)}
     pins = {t for t in tokens - product if resolves(t)}
     unknown = tokens - product - pins
-    count = lambda s: sum(len(re.findall(r"(?<![0-9a-f])%s(?![0-9a-f])" % t, text)) for t in s)
+    count = lambda s: sum(len(re.findall(r"(?<![0-9A-Za-z])%s(?![0-9A-Za-z])" % t, text)) for t in s)
     return count(product), count(pins), count(unknown)
 
 
@@ -96,11 +105,12 @@ def main(argv):
         files.append(argv[i])
         i += 1
     files = files or FILES
-    total_hits = total_pins = total_bare = total_prod = total_unknown = 0
+    total_hits = total_pins = total_bare = total_prod = total_unknown = total_swift = 0
     print("rule: a 40-hex token that resolves as a commit in this repository is a packet pin, not a hit; a token in a "
           "named pin column is never a hit; the three path/byte patterns are hits wherever they appear; a line number "
           "without a file name is a bare-line coordinate and is counted on its own, never folded into file:line; a "
-          "short revision counts as product-sha only when it resolves as a commit in the product tree")
+          "short revision counts as product-sha only when it resolves as a commit in the product tree; a product file "
+          "name with no path in front is counted as bare-file")
     for f in files:
         text = read(rev, f)
         if text is None:
@@ -108,6 +118,7 @@ def main(argv):
         body = free_text(text, f)
         counts = {k: len(v.findall(body)) for k, v in PATTERNS.items()}
         bare = len(BARE_COLON.findall(body)) + len(BARE_WORD.findall(body))
+        bare_swift = len(BARE_SWIFT.findall(body))
         prod_short, pin_short, unknown_short = short_split(body, product_repo)
         tokens = set(SHA40.findall(body))
         pins = {t for t in tokens if resolves(t)}
@@ -116,17 +127,19 @@ def main(argv):
         total_hits += total
         total_pins += len(pins)
         total_bare += bare
+        total_swift += bare_swift
         total_prod += prod_short
         total_unknown += unknown_short
         print("%-24s hits=%-5d (file:line %-4d Sources/ %-4d bytes %-4d sha %-3d) pins=%-3d bare-line=%-4d "
-              "product-sha=%-4d unresolved-hex=%d"
+              "product-sha=%-4d unresolved-hex=%-5d bare-file=%d"
               % (f, total, counts["file:line"], counts["Sources/"], counts["bytes"], len(hits), len(pins), bare,
-                 prod_short, unknown_short))
-    print("COORDINATES hits=%d pins=%d bare-line=%d product-sha=%d unresolved-hex=%d (five fields, five sets: pins are "
+                 prod_short, unknown_short, bare_swift))
+    print("COORDINATES hits=%d pins=%d bare-line=%d product-sha=%d unresolved-hex=%d bare-file=%d (six fields, six sets: pins are "
           "allowed by the rule and are not hits; a bare line number is a coordinate that lost its file name; a short "
           "revision that resolves in the product tree is a product coordinate; a short revision that resolves in "
-          "neither tree is unmeasurable here and is named rather than counted as a hit)"
-          % (total_hits, total_pins, total_bare, total_prod, total_unknown))
+          "neither tree is unmeasurable here and is named rather than counted as a hit; a product file name with no "
+          "path in front is its own count)"
+          % (total_hits, total_pins, total_bare, total_prod, total_unknown, total_swift))
     return 0
 
 
