@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Rule 189's own negative test: the same cut is red with an empty queue and green with the row."""
+import datetime
 import os
 import pathlib
 import subprocess
@@ -15,6 +16,7 @@ def case(with_row):
         (root / "docs").mkdir()
         (root / "docs" / "DISPATCH.tsv").write_text(HEAD + "a-card\t1ns\t2026-12-23\tx\t\tdispatched\t\t\t\t\t\t\t\t\n", encoding="utf-8")
         (root / "packets" / "dia-20261223-0320" / "a-card").mkdir(parents=True)
+        (root / "packets" / "dia-20261223-0320" / "a-card" / "SPEC.md").write_text("# a-card\n", encoding="utf-8")
         (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n\n" + ("| `a-card` | `packets/dia-20261223-0320/a-card` | `private` | ready |\n" if with_row else ""), encoding="utf-8")
         env = dict(os.environ, CUT_ROOT=str(root))
         return subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "check-cut-is-queued.py"), "packets/dia-20261223-0320"],
@@ -32,10 +34,11 @@ def committed_case(with_row):
         env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
         for cmd in (["git", "init", "-q", "-b", "main"], ["git", "add", "-A"], ["git", "commit", "-qm", "base"]):
             sp.run(cmd, cwd=str(root), env=env, check=True, capture_output=True)
-        (root / "packets" / "dia-20261223-0330" / "a-card").mkdir(parents=True)
-        (root / "packets" / "dia-20261223-0330" / "a-card" / "SPEC.md").write_text("# a-card\n", encoding="utf-8")
+        stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M")
+        (root / "packets" / ("dia-" + stamp) / "a-card").mkdir(parents=True)
+        (root / "packets" / ("dia-" + stamp) / "a-card" / "SPEC.md").write_text("# a-card\n", encoding="utf-8")
         if with_row:
-            (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n\n| `a-card` | `packets/dia-20261223-0330/a-card` | `private` | ready |\n", encoding="utf-8")
+            (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n\n| `a-card` | `packets/dia-%s/a-card` | `private` | ready |\n" % stamp, encoding="utf-8")
         sp.run(["git", "add", "-A"], cwd=str(root), env=env, check=True, capture_output=True)
         sp.run(["git", "commit", "-qm", "cut"], cwd=str(root), env=env, check=True, capture_output=True)
         e = dict(env, CUT_ROOT=str(root), CUT_REF_RANGE="HEAD~1...HEAD")
@@ -81,6 +84,7 @@ def plain_row_case():
         (root / "docs").mkdir()
         (root / "docs" / "DISPATCH.tsv").write_text(HEAD + "a-card\t1ns\t2026-12-23\tx\t\tdispatched\t\t\t\t\t\t\t\t\n", encoding="utf-8")
         (root / "packets" / "dia-20261223-0320" / "a-card").mkdir(parents=True)
+        (root / "packets" / "dia-20261223-0320" / "a-card" / "SPEC.md").write_text("# a-card\n", encoding="utf-8")
         (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n\n| a-card | `open` | cut 2026-12-23 | - |\n", encoding="utf-8")
         env = dict(os.environ, CUT_ROOT=str(root))
         return subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "check-cut-is-queued.py"), "packets/dia-20261223-0320"],
@@ -99,6 +103,7 @@ def desk_case(with_row):
         (root / "docs").mkdir()
         (root / "docs" / "DISPATCH.tsv").write_text(HEAD + "a-card\tdesk\t2026-12-25\tx\t\tunrecorded\t\t\t\t\t\t\t\n", encoding="utf-8")
         (root / "packets" / "dia-20261225-0320" / "a-card").mkdir(parents=True)
+        (root / "packets" / "dia-20261225-0320" / "a-card" / "SPEC.md").write_text("# a-card\n", encoding="utf-8")
         (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n", encoding="utf-8")
         (root / "QUEUE-DESK.md").write_text("# QUEUE — desk\n\n" + ("| `a-card` | `desk` | cut | `packets/dia-20261225-0320/a-card` | `assert test x` | cut, not landed |\n" if with_row else ""), encoding="utf-8")
         env = dict(os.environ, CUT_ROOT=str(root))
@@ -118,6 +123,7 @@ def no_lab_queue_case(lab):
         row = "" if not lab else "a-card\t%s\t2026-12-25\tx\t\tunrecorded\t\t\t\t\t\t\t\n" % lab
         (root / "docs" / "DISPATCH.tsv").write_text(HEAD + row, encoding="utf-8")
         (root / "packets" / "dia-20261225-0320" / "a-card").mkdir(parents=True)
+        (root / "packets" / "dia-20261225-0320" / "a-card" / "SPEC.md").write_text("# a-card\n", encoding="utf-8")
         (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n", encoding="utf-8")
         env = dict(os.environ, CUT_ROOT=str(root))
         return subprocess.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "check-cut-is-queued.py"), "packets/dia-20261225-0320"],

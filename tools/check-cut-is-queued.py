@@ -185,6 +185,7 @@ def redaction(base):
         return False, set(), 0, 0, "no diff"
     cur = None
     removed_old, added = {}, {}
+    removed_any = 0
     for line in r.stdout.split("\n"):
         if line.startswith("+++ b/"):
             cur = line[6:]
@@ -197,9 +198,15 @@ def redaction(base):
             removed_old[cur].extend(range(start, start + count))
             continue
         if line.startswith("-") and not line.startswith("---") and cur:
+            removed_any += 1
             continue
         if line.startswith("+") and not line.startswith("+++") and cur:
             added[cur].append(line[1:])
+    if not removed_any:
+        # Nothing was removed, so this is not a redaction attempt at all - it is an ordinary cut adding card files.
+        # Measured 2026-12-27: the newest real cut printed CUT_QUEUED_REDACTION_REFUSED and exited 0, so the word
+        # refused was on a line about a run that refused nothing.
+        return False, set(), 0, 0, "nothing removed"
     if not added or not any(added.values()):
         return False, set(), 0, 0, "no added line"
     for path, adds in added.items():
@@ -317,6 +324,10 @@ def correction(base):
         elif line.startswith("+"):
             old = pending.pop(0) if pending else None
             pairs.append((cur, old, line[1:]))
+    if pairs and all(o is None for _p, o, _n in pairs):
+        # Every added line stands alone: nothing was removed, so no correction was attempted and the word refused
+        # would again be printed on a run that refused nothing (measured 2026-12-27 on the newest real cut).
+        return False, set(), 0, 0, "nothing removed"
     ok, reason = correction_lines(pairs)
     if not ok:
         return False, set(), 0, 0, reason
@@ -383,7 +394,7 @@ def ref_dirs():
         print("CUT_QUEUED_REDACTION blocks=%d lines=%d packets=%d (a diff that only removes fenced product code and "
               "adds the marker is a redaction, not a cut)" % (red_blocks, red_lines, len(red_packets)))
         kept = [p for p in kept if "/".join(p.split("/")[:2]) not in red_packets]
-    elif kept and red_reason not in ("no diff", "no added line"):
+    elif kept and red_reason not in ("no diff", "no added line", "nothing removed"):
         # A push that removes fenced code and does not satisfy every condition is refused with the reason, because
         # the near-miss is the case that matters: a redaction commit that also edits a line of the card.
         print("CUT_QUEUED_REDACTION_REFUSED %s" % red_reason)

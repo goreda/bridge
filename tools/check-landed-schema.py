@@ -76,7 +76,7 @@ def main():
             # path in verdict_source and keeps the note short).
             # One resolver for this field (tools/verdict_source.py): if the cell resolves as a citation, the row
             # carries its evidence whatever the prose around it says.
-            if vresolve.resolve(r[idx['verdict_source']], card, ROOT, [])[0]:
+            if vresolve.resolve(r[idx['verdict_source']], card, ROOT)[0]:
                 continue
             text = ' '.join([r[idx['verdict_source']]] + by_card.get(card, []))
             if not (FILE_TOKEN.search(text) or NAMED.search(text)):

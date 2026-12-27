@@ -32,6 +32,12 @@ PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
 # A named measurement says what was measured and when, and no path anywhere in the cell.
 NAMED_MEASUREMENT = re.compile(r'^(measured|desk run|peer record)\b[^/:]*$')
 
+# The named-source shapes a cell may use. They live here so that a caller cannot be stricter than the resolver it
+# calls: main, 2026-12-27 - a gate that passed an empty list to `resolve` accepted only a `<file>:<line>` or a
+# self-referencing row, so a cell saying `measured <date> <time>` could never resolve in it while it resolved in the
+# sibling gate that passed the three patterns. A gate is not allowed to be stricter than the resolver it calls.
+NAMED_SOURCES = (PEER_SOURCE, NAMED_MEASUREMENT, PRIVATE_SRC)
+
 NAMED_ROW = re.compile(r'^(\S+\.(?:md|tsv)),\s*card\s+(\S+)(?:,\s*([A-Za-z][A-Za-z -]*?)\s+cell)?$')
 
 
@@ -71,8 +77,10 @@ def named_row(src, card, root):
     return False, '%s carries no row for %s' % (name, row_card), None
 
 
-def resolve(src, card, root, named_patterns=()):
-    """(ok, why, lineno). named_patterns are the caller's compiled named-source regexes."""
+def resolve(src, card, root, named_patterns=None):
+    """(ok, why, lineno). named_patterns default to NAMED_SOURCES; a caller may add its own, not take them away."""
+    if named_patterns is None:
+        named_patterns = NAMED_SOURCES
     src = (src or '').strip()
     ok, why, line = _resolve_one(src, card, root, named_patterns)
     if ok or ';' not in src:
@@ -90,8 +98,10 @@ def resolve(src, card, root, named_patterns=()):
     return hok, hwhy, hline
 
 
-def _resolve_one(src, card, root, named_patterns=()):
+def _resolve_one(src, card, root, named_patterns=None):
     """One citation, with no semicolon handling: the body of the resolver."""
+    if named_patterns is None:
+        named_patterns = NAMED_SOURCES
     src = (src or '').strip()
     for p in named_patterns:
         if p.match(src):
