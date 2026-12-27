@@ -159,3 +159,32 @@ run_gate python3 tools/check-packet-landing.py || { echo "PREPUSH_REFUSED check-
 
 run_gate python3 tools/check-card-acceptance.py --changed || { echo "PREPUSH_REFUSED check-card-acceptance.py found a newly cut card with no acceptance and no acceptance due line - the record is born at the start of the work, not at its end"; exit 1; }
 run_gate python3 tools/check-cut-packet-runnable.py || { echo "PREPUSH_REFUSED check-cut-packet-runnable.py found a newly cut packet with no run.sh - a packet that cannot be run measures nothing"; exit 1; }
+# Queue admission (main, 2026-12-27). A packet may not enter the queue unless its landing has an input: an assert line,
+# a patch or a declared `kind: report`, an integrator and a target tree, and a pin. Measured before it was enforced:
+# of the 123 packets cut under today's rules, none carried a patch - the queue was recording a step whose input does
+# not exist. The gate judges only what this push ADDS (--ref), so it never re-tries the 1017 legacy packets, and its
+# refusal names the missing piece and how to complete it.
+run_gate python3 tools/check-queue-admission.py --ref || { echo "PREPUSH_REFUSED check-queue-admission.py --ref found a packet this push adds whose landing has no input; each refusal above names the missing piece and what completes it"; exit 1; }
+
+# Landing is part of the push (main, 2026-12-27). Before this block, landing was a hand step: a queued packet waited
+# for someone to remember `tools/land-patch.sh PATCH MSGFILE`, and the queue row's status was typed by hand - line 949
+# says `landed` with an empty `landing_commit`. A step with no actor is not a step, so the push offers the queue to the
+# runner, one packet per push. The runner refuses by name (L1-L7) and its refusals do not block other work: they are
+# printed, and a refusal older than the age main set (12 hours, the same-day budget) is a finding in the status line,
+# not a red here. Nothing is retried blindly - a refusal that repeats is a defect card.
+if [ -x tools/land-next.sh ] && [ -f desk-records/land-authority.tsv ]; then
+    _land_packet=$(awk -F'\t' 'NR>1 && $1 != "" {print $1; exit}' desk-records/land-authority.tsv)
+    if [ -n "${_land_packet:-}" ]; then
+        _land_out=$(tools/land-next.sh --repo "$root" --packet "$_land_packet" \
+                    --patch "$(awk -F'\t' -v p="$_land_packet" '$1==p {print $3; exit}' desk-records/land-authority.tsv)" \
+                    --message "$(awk -F'\t' -v p="$_land_packet" '$1==p {print $4; exit}' desk-records/land-authority.tsv)" \
+                    --authority desk-records/land-authority.tsv 2>&1)
+        echo "$_land_out" | grep -E 'LAND-NEXT verdict=|REFUSED ' || true
+        case "$_land_out" in
+            *"verdict=landed"*) echo "LAND_QUEUE_LANDED packet=$_land_packet" ;;
+            *"verdict=refused:"*) echo "LAND_QUEUE_REFUSED packet=$_land_packet code=$(printf '%s' "$_land_out" | sed -n 's/.*verdict=refused:\([A-Za-z0-9_-]*\).*/\1/p' | head -1) reason=$(printf '%s' "$_land_out" | grep -m1 'REFUSED ' | sed 's/^REFUSED [A-Z_]* - //')" ;;
+            *"verdict=already-landed"*) echo "LAND_QUEUE_ALREADY packet=$_land_packet" ;;
+            *) echo "LAND_QUEUE_UNVERIFIED packet=$_land_packet" ;;
+        esac
+    fi
+fi

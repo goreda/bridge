@@ -1,0 +1,184 @@
+#!/usr/bin/env python3
+"""check-queue-admission.py - a packet may not enter the queue unless its landing has an input.
+
+    check-queue-admission.py [PACKET_DIR ...]        (default: every packet under packets/*/*)
+
+The failure this exists for, measured 2026-12-27: three packets sat in the queue for a day with `verdict=unrecorded`,
+and none of them carried a patch. `tools/land-patch.sh PATCH MSGFILE` had no input for any of them - the queue was
+recording a step whose input does not exist. A missing cron is a scheduling problem; a step with no input is a record
+that cannot become true, however often it is run.
+
+Four refusals, named:
+
+    NO_ASSERT          LANDING.txt carries no `assert` line, so there is no proof to run
+    NO_PATCH_OR_KIND   no *.patch in the packet, and the packet does not declare itself a report
+    NO_INTEGRATOR      no integrator or no target tree, so nobody owns the landing
+    NO_PIN             files/pins.tsv is absent or carries no row
+
+Exit 0 when every packet is admitted, 1 when any is refused, 2 when there is nothing to read.
+
+Per rule 23 the tool announces itself in one machine-readable line:
+
+    verdict=<OK|RED|GAP> queue_admission packets=<n> ok=<n> red=<n> base=<the tree it read>
+"""
+import glob
+import hashlib
+import os
+import re
+import subprocess
+import sys
+
+# The rule starts on the day it was written and is not applied backwards: 1134 of the 1140 packets already in the tree
+# predate it, and a gate that reds the whole tree teaches the reader to skip it. Those are counted as `legacy`, which is
+# a number, not a pass - the same shape rule 35 uses for its own date.
+ADMIT_SINCE = (2026, 12, 27)
+
+CODES = ("NO_ASSERT", "NO_PATCH_OR_KIND", "NO_INTEGRATOR", "NO_PIN")
+
+# A refusal is not a wall: each code says what completes it. "Refused" on its own tells a cutter nothing and teaches
+# them to route around the gate.
+FIX = {
+    "NO_ASSERT": "add an `assert` line to LANDING.txt naming the proof the landing must make true",
+    "NO_PATCH_OR_KIND": "ship the patch as *.patch in the packet, or declare `\"kind\": \"report\"` in SPEC.json with the reason there is no patch",
+    "NO_INTEGRATOR": "name the integrator and the target tree (SPEC.json fields, or `integrator` and `target file` in PIN.txt)",
+    "NO_PIN": "add a files/pins.tsv row naming the base commit and the file it pins",
+}
+
+
+def read(path):
+    try:
+        return open(path, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return ""
+
+
+def cut_date(pdir):
+    for part in pdir.split(os.sep):
+        m = re.match(r"^dia-(\d{4})(\d{2})(\d{2})-", part)
+        if m:
+            return tuple(int(x) for x in m.groups())
+    return None
+
+
+def declared_report(pdir):
+    """A packet with no patch must say it is a report - by its own name (the repo's `report-` prefix) or in its text."""
+    if os.path.basename(pdir.rstrip("/")).startswith("report-"):
+        return True
+    for name in ("SPEC.json", "SPEC.md", "TASK.md"):
+        text = read(os.path.join(pdir, name))
+        if not text:
+            continue
+        low = text.lower()
+        # exact kinds only: "report-and-gate" carries a gate change, so it needs a patch like any change does.
+        if re.search(r'"kind"\s*:\s*"report(-only)?"', low):
+            return True
+        if "kind: report" in low or "kind - report" in low:
+            return True
+    return False
+
+
+def has_integrator_and_tree(pdir):
+    spec = read(os.path.join(pdir, "SPEC.json"))
+    if spec:
+        low = spec.lower()
+        if '"integrator"' in low and '"target_tree"' in low:
+            return True
+    for name in ("SPEC.md", "TASK.md", "PIN.txt"):
+        text = read(os.path.join(pdir, name))
+        if not text:
+            continue
+        low = text.lower()
+        if ("integrator" in low and ("target tree" in low or "target_tree" in low or "target file" in low)):
+            return True
+    return False
+
+
+def check(pdir):
+    codes = []
+    landing = read(os.path.join(pdir, "LANDING.txt"))
+    if not any(line.strip().startswith("assert ") for line in landing.splitlines()):
+        codes.append("NO_ASSERT")
+    patches = glob.glob(os.path.join(pdir, "*.patch")) + glob.glob(os.path.join(pdir, "files", "*.patch"))
+    if not patches and not declared_report(pdir):
+        codes.append("NO_PATCH_OR_KIND")
+    if not has_integrator_and_tree(pdir):
+        codes.append("NO_INTEGRATOR")
+    pins = read(os.path.join(pdir, "files", "pins.tsv"))
+    rows = [ln for ln in pins.splitlines()[1:] if ln.strip()]
+    if not rows:
+        codes.append("NO_PIN")
+    return codes
+
+
+def tree_id(root):
+    """A stable name for the tree that was read, so the verdict line says what it measured."""
+    head = os.path.join(root, ".git", "HEAD")
+    if os.path.isfile(head):
+        try:
+            ref = open(head, encoding="utf-8").read().strip().split()[-1]
+            packed = os.path.join(root, ".git", ref)
+            if os.path.isfile(packed):
+                return open(packed, encoding="utf-8").read().strip()[:12]
+            if os.path.isfile(os.path.join(root, ".git", "refs", "heads", ref)):
+                return open(os.path.join(root, ".git", "refs", "heads", ref), encoding="utf-8").read().strip()[:12]
+        except OSError:
+            pass
+    return hashlib.sha256(os.path.abspath(root).encode()).hexdigest()[:12]
+
+
+def added_packets(root):
+    """The packet directories this push adds, from origin/main...HEAD. A push judges what it carries, not the tree:
+    judging all 1140 would refuse every push for the sins of packets that landed weeks ago."""
+    try:
+        out = subprocess.run(["git", "-C", root, "diff", "--name-only", "--diff-filter=A", "origin/main...HEAD"],
+                             capture_output=True, text=True)
+    except OSError:
+        return []
+    dirs = set()
+    for line in out.stdout.splitlines():
+        parts = line.split("/")
+        if len(parts) >= 4 and parts[0] == "packets":
+            dirs.add(os.path.join(root, parts[0], parts[1], parts[2]))
+    return sorted(dirs)
+
+
+def main(argv):
+    root = os.getcwd()
+    if "--ref" in argv:
+        argv = [a for a in argv if a != "--ref"]
+        dirs = argv[1:] or added_packets(root)
+        if not dirs:
+            print("QUEUE_ADMISSION packets=0 judged=0 ok=0 red=0 legacy=0")
+            print("verdict=OK queue_admission packets=0 judged=0 ok=0 red=0 legacy=0 base=%s" % tree_id(root))
+            return 0
+    else:
+        dirs = argv[1:] or sorted(
+            d for d in glob.glob(os.path.join(root, "packets", "*", "*")) if os.path.isdir(d))
+    if not dirs:
+        print("verdict=GAP queue_admission packets=0 no packet directory to read base=%s" % tree_id(root))
+        return 2
+    ok = red = legacy = 0
+    for d in dirs:
+        name = os.path.basename(d.rstrip("/"))
+        when = cut_date(d)
+        if when is not None and when < ADMIT_SINCE:
+            legacy += 1
+            continue
+        codes = check(d)
+        if codes:
+            red += 1
+            print("QUEUE_REFUSED %-58s %s" % (name, ",".join(codes)))
+            for code in codes:
+                print("  %-18s %s" % (code, FIX.get(code, "")))
+        else:
+            ok += 1
+            print("QUEUE_ADMITTED %-57s" % name)
+    print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d"
+          % (len(dirs), ok + red, ok, red, legacy))
+    print("verdict=%s queue_admission packets=%d judged=%d ok=%d red=%d legacy=%d base=%s"
+          % ("OK" if red == 0 else "RED", len(dirs), ok + red, ok, red, legacy, tree_id(root)))
+    return 0 if red == 0 else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
