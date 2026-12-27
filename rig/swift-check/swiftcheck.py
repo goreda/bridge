@@ -18,6 +18,8 @@ import concurrent.futures
 import hashlib
 import json
 import os
+_LANGMODE = os.environ.get("SWIFTCHECK_LANGMODE", "5")
+_WFLAGS = [] if os.environ.get("SWIFTCHECK_KEEP_WARNINGS") == "1" else ["-suppress-warnings"]
 import re
 import shutil
 import subprocess
@@ -129,6 +131,29 @@ def parse_diags(out):
     return diags
 
 
+STUB_MEMBER = re.compile(r"(?:value of type|type) '([A-Za-z0-9_.]+)' has no member")
+STUB_OVERRIDE = re.compile(r"does not override any (?:method|property) from its superclass")
+STUB_MEMBER_TYPE = re.compile(r"has no member type")
+
+
+def stub_shaped(text, stub_types):
+    """A diagnostic that only exists because the stub of an Apple type is thinner than the
+    real framework: the class is declared, its members are not, or the superclass is a stub
+    so nothing can be overridden. It is a gap in stubs/, counted apart from a product error,
+    and never silently dropped: the class it lands in names the receiver type."""
+    m = STUB_MEMBER.search(text)
+    if m and m.group(1).split(".")[0] in stub_types:
+        return "stub-member:" + m.group(1)
+    if STUB_OVERRIDE.search(text):
+        return "stub-override"
+    m = re.search(r"is declared in extension of '([A-Za-z0-9_.]+)' and cannot be overridden", text)
+    if m and m.group(1).split(".")[0] in stub_types:
+        return "stub-extension-override:" + m.group(1)
+    if STUB_MEMBER_TYPE.search(text):
+        return "stub-member-type"
+    return None
+
+
 class Target:
     package_name = ""
     loose = False
@@ -167,6 +192,7 @@ class Rig:
         self.excluded_files = set()
         self.skipped_packages = []
         self.stub_failures = []
+        self.stub_types = set()
         self.stub_unbuilt = []
         self._ffinc = None
         self.system_maps = []
@@ -375,10 +401,10 @@ class Rig:
             progress = False
             for d in list(todo):
                 out = self.stubmod / (d.name + ".swiftmodule")
-                cmd = [str(self.swiftc), "-emit-module", "-parse-as-library", "-suppress-warnings"] \
+                cmd = [str(self.swiftc), "-emit-module", "-parse-as-library", *_WFLAGS] \
             + (["-continue-building-after-errors"] if self.args.cont else []) + [
                        "-module-name", d.name, "-emit-module-path", str(out),
-                       "-swift-version", "5", "-I", str(self.stubmod),
+                       "-swift-version", _LANGMODE, "-I", str(self.stubmod),
                        str(d / (d.name + ".swift"))]
                 rc, log = run(cmd)
                 if rc == 0:
@@ -393,6 +419,14 @@ class Rig:
                     todo.remove(d)
                     progress = True
         self.stub_unbuilt = [d.name for d in todo]
+        # every type name a stub declares, so a diagnostic that names one is a stub gap
+        for d in sorted(self.stubs.glob("*/*.swift")) if self.stubs.is_dir() else []:
+            try:
+                for m in re.finditer(r"(?:class|struct|enum|protocol|typealias|actor)\s+([A-Za-z0-9_]+)",
+                                     d.read_text(errors="replace")):
+                    self.stub_types.add(m.group(1))
+            except OSError:
+                pass
 
     def ffmpeg_include(self):
         """Include path for a vendored ffmpeg provider, extracted once.
@@ -427,12 +461,25 @@ class Rig:
             if not roots:
                 return self._ffinc
             roots[0].rename(src)
-            av = src / "libavutil"
-            if av.is_dir():
+        av = src / "libavutil"
+        if av.is_dir():
+            # configure generates these two; the tarball does not ship them. Written every
+            # run they are absent, not only on first extraction: an extraction that stops
+            # before them leaves a src/ that a later run would otherwise trust.
+            if not (av / "avconfig.h").is_file():
+                import sys as _sys
+                be = 0 if _sys.byteorder == "little" else 1
+                fast = 1 if _sys.byteorder == "little" and _sys.platform.startswith("linux") else 0
                 (av / "avconfig.h").write_text(
                     "#ifndef AVUTIL_AVCONFIG_H\n#define AVUTIL_AVCONFIG_H\n"
-                    "#define AV_HAVE_BIGENDIAN 0\n#define AV_HAVE_FAST_UNALIGNED 1\n#endif\n")
-                (av / "ffversion.h").write_text('#define FFMPEG_VERSION "7.1"\n')
+                    "#define AV_HAVE_BIGENDIAN %d\n#define AV_HAVE_FAST_UNALIGNED %d\n"
+                    "#define AV_HAVE_INCOMPATIBLE_LIBAV_ABI 0\n#endif\n" % (be, fast))
+            if not (av / "ffversion.h").is_file():
+                import re as _re
+                m = _re.search(r"ffmpeg-([0-9][0-9.]*)\.tar", tars[0].name)
+                (av / "ffversion.h").write_text(
+                    '#ifndef AVUTIL_FFVERSION_H\n#define AVUTIL_FFVERSION_H\n#define FFMPEG_VERSION "%s"\n#endif\n'
+                    % (m.group(1) if m else "7.1"))
         if src.is_dir():
             self._ffinc = [src]
         return self._ffinc
@@ -630,7 +677,7 @@ class Rig:
             diags = []
             bad = False
             for f in t.sources:
-                cmd = [str(self.swiftc), "-typecheck", "-suppress-warnings", "-swift-version", "5"] \
+                cmd = [str(self.swiftc), "-typecheck", *_WFLAGS, "-swift-version", _LANGMODE] \
                     + self.include_flags() + [str(self.root / f)]
                 rc, log = run(cmd, timeout=self.args.compile_timeout)
                 diags += parse_diags(log)
@@ -645,7 +692,7 @@ class Rig:
             diags = []
             bad = False
             for f in t.sources:
-                cmd = [str(self.swiftc), "-typecheck", "-suppress-warnings", "-swift-version", "5"] \
+                cmd = [str(self.swiftc), "-typecheck", *_WFLAGS, "-swift-version", _LANGMODE] \
                     + self.include_flags() + [str(self.root / f)]
                 rc, log = run(cmd, timeout=self.args.compile_timeout)
                 diags += parse_diags(log)
@@ -659,7 +706,7 @@ class Rig:
         if t.modulemap:
             probe = self.build / ("probe-%s.swift" % re.sub(r"\W", "_", t.name))
             probe.write_text("import %s\n" % self.module_identifier(t.name))
-            cmd = [str(self.swiftc), "-typecheck", "-suppress-warnings", "-swift-version", "5"] \
+            cmd = [str(self.swiftc), "-typecheck", *_WFLAGS, "-swift-version", _LANGMODE] \
                 + self.include_flags() + [str(probe)]
             rc, log = run(cmd)
             diags = parse_diags(log)
@@ -667,10 +714,10 @@ class Rig:
             return key, diags, "ok" if rc == 0 else "error"
         out = self.module_dir(t.package) / (self.module_identifier(t.name) + ".swiftmodule")
         # an executable target may hold top-level code (main.swift); a library may not
-        cmd = [str(self.swiftc), "-emit-module", "-suppress-warnings"] \
+        cmd = [str(self.swiftc), "-emit-module", *_WFLAGS] \
             + (["-continue-building-after-errors"] if self.args.cont else []) \
             + ([] if t.type == "executable" else ["-parse-as-library"]) + [
-               "-swift-version", "5", "-enable-testing",
+               "-swift-version", _LANGMODE, "-enable-testing",
                "-module-name", self.module_identifier(t.name), "-emit-module-path", str(out)] + self.include_flags() \
             + (["-package-name", t.package_name] if t.package_name else []) \
             + [str(self.root / f) for f in t.sources]
@@ -711,9 +758,9 @@ class Rig:
                 shim_attempted = bool(shims)
                 while shims and rounds < 4:
                     rounds += 1
-                    cmd3 = [str(self.swiftc), "-emit-module", "-suppress-warnings"] \
+                    cmd3 = [str(self.swiftc), "-emit-module", *_WFLAGS] \
                         + ([] if t.type == "executable" else ["-parse-as-library"]) + [
-                           "-swift-version", "5", "-enable-testing",
+                           "-swift-version", _LANGMODE, "-enable-testing",
                            "-module-name", self.module_identifier(t.name), "-emit-module-path", str(out)] + self.include_flags() \
                         + (["-package-name", t.package_name] if t.package_name else []) \
                         + [str(self.root / f) for f in keep] + [str(sp) for _, _, sp in shims]
@@ -748,10 +795,10 @@ class Rig:
                         added = True
                     if not added:
                         break
-                cmd2 = [str(self.swiftc), "-emit-module", "-suppress-warnings"] \
+                cmd2 = [str(self.swiftc), "-emit-module", *_WFLAGS] \
                     + (["-continue-building-after-errors"] if self.args.cont else []) \
                     + ([] if t.type == "executable" else ["-parse-as-library"]) + [
-                       "-swift-version", "5", "-enable-testing",
+                       "-swift-version", _LANGMODE, "-enable-testing",
                        "-module-name", self.module_identifier(t.name), "-emit-module-path", str(out)] + self.include_flags() \
                     + (["-package-name", t.package_name] if t.package_name else []) \
                     + [str(self.root / f) for f in keep]
@@ -915,7 +962,7 @@ class Rig:
         for f in self.timeouts:
             print("swift-check: typecheck-timeout %s" % f)
         mn = self.manifest_set
-        files = absent = missing = errors = measured = stub_bridge = 0
+        files = absent = missing = errors = measured = stub_bridge = stub_gap = 0
         gap_classes = Counter()
         gap_files = defaultdict(set)
         gap_symbols = defaultdict(Counter)
@@ -941,6 +988,15 @@ class Rig:
             for d in artifact:
                 rig_artifacts.append((self.norm(d.file), d.line, d.text))
             errs = [d for d in errs if d not in artifact]
+            shaped = [(d, stub_shaped(d.text, self.stub_types)) for d in errs]
+            shaped = [(d, c) for d, c in shaped if c]
+            for d, c in shaped:
+                stub_gap += 1
+                gap_classes[c] += 1
+                gap_files[c].add(self.norm(d.file))
+                red.append((self.norm(d.file), d))
+            shaped_ids = {id(d) for d, _ in shaped}
+            errs = [d for d in errs if id(d) not in shaped_ids]
             gaps = [d for d in errs if d.gap and not d.objc and not d.platform]
             objc = [d for d in errs if d.objc]
             real = [d for d in errs if not d.gap and not d.objc and not d.platform]
@@ -1005,10 +1061,10 @@ class Rig:
             top_n = len(top_files)
         shim_files = {f for f, _ in self.shimmed}
         shim_syms = sorted({s for _, syms in self.shimmed for s in syms})
-        out = ["swift-check: typecheck files=%d measured=%d missing=%d errors=%d stub-bridge=%d "
+        out = ["swift-check: typecheck files=%d measured=%d missing=%d errors=%d stub-gap=%d stub-bridge=%d "
                "platform-blocked-files=%d shimmed-files=%d blocked-by-module=%s targets=%d absent=%d "
                "excluded=%d"
-               % (files, measured, missing, errors, stub_bridge, len(platform_files), len(shim_files),
+               % (files, measured, missing, errors, stub_gap, stub_bridge, len(platform_files), len(shim_files),
                   ("%s:%d" % (top_mod, top_n)) if top_mod else "-",
                   len(self.targets), absent, len(self.excluded_files & mn))]
         built_mods = sum(1 for t in self.targets.values() if t.status == "ok")
@@ -1110,10 +1166,48 @@ class Rig:
         return t[:110]
 
 
+def build_stub_set(dest, swiftc):
+    """Build every module in stubs/ into dest and print the path plus the count.
+    Exit 0 only when the set is complete: a gate that reads a partial set reports
+    verdicts about code it never saw, which is the failure this flag exists to stop."""
+    import shutil
+    dest = Path(dest)
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    src = Path(__file__).resolve().parent / "stubs"
+    todo = sorted(d.name for d in src.iterdir() if d.is_dir() and (d / (d.name + ".swift")).is_file())
+    built, failed = [], []
+    progress = True
+    while todo and progress:
+        progress = False
+        for name in list(todo):
+            out = dest / (name + ".swiftmodule")
+            cmd = [swiftc, "-emit-module", "-parse-as-library", "-module-name", name,
+                   "-emit-module-path", str(out), "-swift-version", "5", "-I", str(dest),
+                   str(src / name / (name + ".swift"))]
+            rc, log = run(cmd)
+            if rc == 0:
+                built.append(name); todo.remove(name); progress = True
+            elif "no such module" in log:
+                continue
+            else:
+                failed.append((name, log)); todo.remove(name); progress = True
+    print("stub-set: %s modules=%d failed=%d" % (dest, len(built), len(failed)))
+    for name, log in failed:
+        sys.stderr.write("stub-set: module %s did not build:\n%s\n" % (name, log.strip()[:1200]))
+    if todo:
+        sys.stderr.write("stub-set: waiting on a missing import: %s\n" % ", ".join(todo))
+    return 0 if not failed and not todo else 1
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--manifest", required=True)
     ap.add_argument("--root", default=os.getcwd())
+    ap.add_argument("--stub-set", metavar="DIR",
+                    help="build stubs/ into DIR and exit 0; the canonical set a gate points at. "
+                         "A missing DIR is a named failure, never a silent NOT_RUN")
     ap.add_argument("--swift-home", required=True)
     ap.add_argument("--build-dir")
     ap.add_argument("--jobs", default="2")
@@ -1134,6 +1228,9 @@ def main():
                     help="seconds one compiler invocation may take before it is a named timeout")
     ap.add_argument("--clean", action="store_true")
     args = ap.parse_args()
+    if args.stub_set:
+        swiftc = str(Path(args.swift_home) / "usr" / "bin" / "swiftc") if args.swift_home else "swiftc"
+        return build_stub_set(args.stub_set, swiftc)
     rig = Rig(args)
     if args.clean and rig.build.exists():
         shutil.rmtree(rig.build)

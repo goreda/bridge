@@ -79,6 +79,8 @@ open class NSView: NSResponder {
     public required init?(coder: NSCoder) { super.init() }
     // Established by: Apple's AppKit documentation, NSView.makeBackingLayer() -> CALayer.
     open func makeBackingLayer() -> CALayer { CALayer() }
+    // Established by: NSView.viewDidHide(), overridden at Sources/gor/Media/Torrent.swift:848.
+    open func viewDidHide() {}
     open var frame: NSRect = .zero
     open var bounds: NSRect = .zero
     open var isFlipped: Bool { false }
@@ -706,6 +708,7 @@ open class NSButton: NSControl {
 }
 
 open class NSScrollView: NSView {
+    public override init() { super.init() }
     public override init(frame frameRect: NSRect) { super.init(frame: frameRect) }
     public required init?(coder: NSCoder) { super.init(coder: coder) }
     open var documentView: NSView?
