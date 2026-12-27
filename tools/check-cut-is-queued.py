@@ -170,6 +170,25 @@ NEAR_MISS_REFUSED = []
 REDACTION_MARKER = re.compile(r"^\[product source removed 2026-12-25: \d+ lines of product code; BLOCK 2536\(a\)\]$")
 
 
+def inside_a_fence(removed_old, base):
+    """The paths whose removed lines sit inside a fence in the old file."""
+    for path, olds in removed_old.items():
+        if not olds:
+            continue
+        old = subprocess.run(["git", "show", "%s:%s" % (base, path)], capture_output=True, text=True, cwd=str(ROOT))
+        if old.returncode != 0:
+            continue
+        fence, state = False, {}
+        for n, line in enumerate(old.stdout.split("\n"), 1):
+            if re.match(r"^\s*(```|~~~)", line):
+                fence = not fence
+                state[n] = True
+                continue
+            state[n] = fence
+        if any(state.get(n, False) for n in olds):
+            yield path
+
+
 def redaction(base):
     """(ok, packets, blocks, lines, reason). A redaction removes fenced product code and nothing else.
 
@@ -212,6 +231,11 @@ def redaction(base):
         # Measured 2026-12-27: the newest real cut printed CUT_QUEUED_REDACTION_REFUSED and exited 0, so the word
         # refused was on a line about a run that refused nothing.
         return False, set(), 0, 0, "nothing removed"
+    # A redaction removes FENCED product code. A diff that removes only ordinary lines - a manifest row being
+    # replaced, a card sentence edited - is not an attempt at one, and refusing it was measured wrong the same day:
+    # the desk's own manifest update was refused as a near-miss redaction. The fence is what makes the shape.
+    if not any(inside_a_fence(removed_old, base)):
+        return False, set(), 0, 0, "nothing removed inside a fence"
     if not added or not any(added.values()):
         return False, set(), 0, 0, "no added line"
     for path, adds in added.items():
@@ -399,7 +423,7 @@ def ref_dirs():
         print("CUT_QUEUED_REDACTION blocks=%d lines=%d packets=%d (a diff that only removes fenced product code and "
               "adds the marker is a redaction, not a cut)" % (red_blocks, red_lines, len(red_packets)))
         kept = [p for p in kept if "/".join(p.split("/")[:2]) not in red_packets]
-    elif kept and red_reason not in ("no diff", "no added line", "nothing removed"):
+    elif kept and red_reason not in ("no diff", "no added line", "nothing removed", "nothing removed inside a fence"):
         # A push that removes fenced code and does not satisfy every condition is refused with the reason, because
         # the near-miss is the case that matters: a redaction commit that also edits a line of the card.
         NEAR_MISS_REFUSED.append("redaction: %s" % red_reason)
