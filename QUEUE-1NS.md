@@ -1415,7 +1415,7 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 
 ## Round 307, 2026-12-11 19:35 +03: the desk cuts again - 1ns-271 and 1ns-272 issued from B23 and B25
 
-**With 265-270 closed and no open card left, the desk cut two of the ten backlog rows**, each against the pinned closure the desk holds rather than against the LATEST snapshot: the closure's `PlayheadPosition.swift` is `0376f99f` and its `ObservationSurface.swift` is the 20-case `0c7a3bec`, while the LATEST snapshot carries `206cbc0e` - a difference found before cutting, which is why the anchors were re-read in `snapshots/main-bytes/gorav-1351be55-modules`.
+**With 265-270 closed and no open card left, the desk cut two of the ten backlog rows**, each against the pinned closure the desk holds rather than against the LATEST snapshot: the closure's playhead file is `0376f99f` and its observation-surface file is the 20-case `0c7a3bec`, while the LATEST snapshot carries `206cbc0e` - a difference found before cutting, which is why the anchors were re-read in `snapshots/main-bytes/gorav-1351be55-modules` (that path is a snapshot directory, the captured module output the anchors were read from, not a source location).
 
 - **1ns-271 `PROP-time-pos`** (`n=12`): the tracker's read becomes a typed reading that **belongs to a generation** - a stale generation is refused and the tracker is left untouched by the refusal - and an absent position is `.none`, **never `.double(0)`**, because zero is the first frame's real position.
 - **1ns-272 `PROP-pause`** (`n=11`): the pump's three pause facts become one reading with three shapes, **`unavailable` is not `playing`** because a `false` claims the product knows it is playing, and a `paused` state with a zero pause count is a typed refusal rather than a repaired fact.
@@ -1583,7 +1583,7 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 
 **The rule it pins:** the case is **named for the state the flag reports** - `true` is `.idle`, `false` is `.loaded` (a value, not an absence), unpublished is `.unavailable` - and `.loaded` is not the claim "playing", because a paused file is loaded and not playing. An int, a string or a double is refused rather than read as truthy.
 
-**Folded in from the owner's corrections:** rule 48 now names its real source - the waiting-on line is written from **the last relay read**, a card that relay calls RUN-PROVEN stays out of it, and an unknown is written `(verdict not seen)`. **Rule 49:** every absence claim states what it did **not** scan and which absence it means, and evidence the desk did not gather itself is marked inherited. 279's `SYMBOL-ABSENCE.txt` was rewritten under that rule: its "single `hwdec` reference in the whole tree" was false (ops measured four references at 1351be55, including a **producer** in `GorAVEmbeddedSession.swift:2345`), and the honest sentence is "a line with a producer and no typed reader".
+**Folded in from the owner's corrections:** rule 48 now names its real source - the waiting-on line is written from **the last relay read**, a card that relay calls RUN-PROVEN stays out of it, and an unknown is written `(verdict not seen)`. **Rule 49:** every absence claim states what it did **not** scan and which absence it means, and evidence the desk did not gather itself is marked inherited. 279's `SYMBOL-ABSENCE.txt` was rewritten under that rule: its "single `hwdec` reference in the whole tree" was false (ops measured four references at 1351be55, including a **producer** in the embedded-session file), and the honest sentence is "a line with a producer and no typed reader".
 
 **Pages read at 21:58 (direct HTTP, both 200):** 1ns unchanged - newest `G1279`, 2026-12-11 17:04, sha256 `d2bca6bc...`; in2 unchanged - newest `H-0978`, 2026-12-11 00:27, sha256 `b46166e0...`, zero occurrences of 191-194. Nothing to mirror.
 
@@ -1611,7 +1611,7 @@ So by its own closing condition the leg is closed, and by its conclusion it is n
 
 **Standing change in the flow:** a card that touches a product file goes to ops for a compile check **before** the round is cut. The desk's own prints (rules 46, 47) catch forms; only the compiler catches an optional that was not unwrapped.
 
-**Also folded in:** 280's `SYMBOL-ABSENCE.txt` now carries ops's full-tree measurement as inherited evidence - three `idleActive` references at 1351be55, including the producer at `GorAVEmbeddedSession.swift:2344` publishing `.bool(false)`. That correction was stashed in round 320 and is landing here.
+**Also folded in:** 280's `SYMBOL-ABSENCE.txt` now carries ops's full-tree measurement as inherited evidence - three `idleActive` references at 1351be55, including the producer in the embedded-session file publishing `.bool(false)`. That correction was stashed in round 320 and is landing here.
 
 **Card state:** no open 1ns card. Cut-ready: ten, with rank 19 (the rest of the photon panel) at the top of the call-site candidates.
 
@@ -1713,7 +1713,7 @@ Why the delta rule does not cover it: a delta patch only has to be consistent in
 
 ## Round 373 (2026-12-12 07:10): 303 re-cut as 303v2 against `6243bae1`
 
-**Landed, then reverted:** 1ns-303 (372, `d3ff1a1b`) shipped a `SubtitleSidecarSession.patched.swift` cut from the `1351be55` bytes, so it did not contain 1ns-301's `cueSampleCounters` accessor (`25,28d28` against 301's patched file). The card's own diff was clean and `git apply --check` passed; the loss was only visible against the landed tip. Ops reverted it as `6243bae1`.
+**Landed, then reverted:** 1ns-303 (372, `d3ff1a1b`) shipped a patched session file cut from the bytes of closure `1351be55` (that identifier names the closure commit the card was cut against, not a source location), so it did not contain 1ns-301's `cueSampleCounters` accessor (`25,28d28` against 301's patched file). The card's own diff was clean and `git apply --check` passed; the loss was only visible against the landed tip. Ops reverted it as `6243bae1`.
 
 **Re-cut:** `1ns-303v2` at `packets/dia-20261212-0715/`, cut against `6243bae1` (which carries 301 and 302). Base `fa3a8f7e` (301's landed patched file, blob `be57e6d3`, 181 lines), patched `9f8c6dde` (194 lines). `diff base patched` names only the two lines this card rewrites, and the accessor is present. The test file is unchanged (`c8c742bd`).
 

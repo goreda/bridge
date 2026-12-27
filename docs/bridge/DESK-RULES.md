@@ -737,7 +737,7 @@ Three things look alike in a row and are not the same thing:
 2. A bare revision names no file. It is opaque, and every file's revision in the tree is public anyway, so chasing it buys nothing. It stays.
 3. A snapshot directory, a closure identifier, a fixture blob's hash - these name an artifact or a measurement input, not a place in the source. They stay, because removing them removes the record: a closure identifier says which set was measured, and a fixture blob is what makes a measurement reproducible. The cell says why it stays.
 
-One row can hold two of the three. The test for each mention is the sentence itself: does this name a place in the source, or does it identify an artifact or a measurement. The first comes out, the second stays, and the third category carries its reason in the row.
+One row can hold two of the three. The test for each mention is the sentence itself: does this name a place in the source, or does it identify an artifact or a measurement. The first comes out, the second stays, and the third category carries its reason in the row, and that reason names the artifact's kind and the measurement it belongs to: a snapshot directory and the run it captured, a closure commit and the set it defines, a fixture blob and the measurement it feeds. A reason that says only that something is an artifact is an empty reason, and an empty reason reads green the way an empty gate does. The second category has a matching limit: a revision named together with a file is no longer a bare revision, it is a place in the source, and it comes out.
 
 ## Archive-only sections, and why
 
