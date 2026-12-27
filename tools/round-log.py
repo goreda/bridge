@@ -49,14 +49,17 @@ def cut_undispatched():
     import csv
     import glob
     import os
-    cards = [os.path.basename(os.path.dirname(m)) for m in glob.glob("packets/dia-*/*/MANIFEST.tsv")]
-    dispatched = {}
+    dirs = [m for m in glob.glob("packets/dia-*/*/MANIFEST.tsv")]
+    sent = {}
     with open("docs/DISPATCH.tsv", encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
             card = (row.get("card") or "").strip()
-            if card:
-                dispatched[card] = (row.get("dispatched_at") or "").strip()
-    return [c for c in cards if not dispatched.get(c)]
+            if card and (row.get("dispatched_at") or "").strip():
+                sent[card] = True
+    # One card can have several packet directories, and one of them may have been cut after the card went out. A card
+    # is unsent only when none of its rows carries a dispatch time; counting directories would report a sent card as
+    # unsent because a duplicate directory exists.
+    return [d for d in dirs if os.path.basename(os.path.dirname(d)) not in sent]
 
 
 def main():
@@ -114,8 +117,9 @@ def main():
            field(acc, "derived-not-verified"), field(acc, "unjudgeable"), field(acc, "nothing-to-land"),
            field(acc, "no-ledger"), field(acc, "unmeasurable-here"), field(acc, "pending-measurement")))
     undispatched = cut_undispatched()
-    numbers += (" cards_cut_undispatched %d (packet directories with a MANIFEST and no dispatch time on their row; "
-                "a card cut and never sent leaves the same trace as no card)" % len(undispatched))
+    numbers += (" cards_cut_undispatched %d ledger=bridge (packet directories whose card has no dispatch time on any "
+                "row; a card cut and never sent leaves the same trace as no card. This ledger is the bridge's; the lab "
+                "keeps its own, and the two are not added)" % len(undispatched))
     cut = field(queue, "pending")
     if cut == "0":
         numbers += " Cut carried zero cards: the queue holds no un-cut row."
