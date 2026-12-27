@@ -596,7 +596,7 @@ open class NSMenuItem: NSObject {
     open var target: AnyObject?
     open var keyEquivalent: String = ""
     open var keyEquivalentModifierMask: NSEvent.ModifierFlags = []
-    open var state: ControlState = .off
+    open var state: NSControl.StateValue = .off
     open var isEnabled: Bool = true
     open var isHidden: Bool = false
     open var representedObject: Any?
@@ -606,7 +606,20 @@ open class NSMenuItem: NSObject {
     open class func separator() -> NSMenuItem { NSMenuItem() }
 }
 
-public enum ControlState: Int { case off = 0, on = 1, mixed = -1 }
+// Apple AppKit: NSControl.StateValue is a nested struct on NSControl - RawRepresentable over Int with the
+// three documented states - and NSMenuItem.state is of this type. It is deliberately not a top-level
+// `ControlState`: a top-level name collided with GorAVPlaybackCore's own public ControlState in the app
+// module and made `.on` uninferable, which is a stub artefact and not a Mac behaviour.
+// https://developer.apple.com/documentation/appkit/nscontrol/statevalue
+public extension NSControl {
+    struct StateValue: RawRepresentable, Hashable {
+        public let rawValue: Int
+        public init(rawValue: Int) { self.rawValue = rawValue }
+        public static let off = StateValue(rawValue: 0)
+        public static let on = StateValue(rawValue: 1)
+        public static let mixed = StateValue(rawValue: -1)
+    }
+}
 
 // MARK: - Controls
 // Established by: the HUD and panel controls in Sources/gor/UI.
@@ -680,7 +693,7 @@ open class NSButton: NSControl {
     open var title: String = ""
     open var isBordered: Bool = true
     open var bezelStyle: BezelStyle = .rounded
-    open var state: ControlState = .off
+    open var state: NSControl.StateValue = .off
     open var buttonType: ButtonType = .momentaryLight
     open func setButtonType(_ type: ButtonType) {}
     open var isTransparent: Bool = false
@@ -1109,8 +1122,12 @@ public extension NSFont {
     class var menuFont: NSFont { NSFont() }
 }
 
-// Apple AppKit: NSAttributedString.Key.font, the key for the font attribute, and .foregroundColor,
-// the key for the text colour (used by the menu row builder, AppDelegate-Menu.swift:385).
+// Apple AppKit: NSAttributedString.Key.font and .foregroundColor are the keys for the font and the text
+// colour (used by the menu row builder, AppDelegate-Menu.swift:385). Apple documents the keys and their
+// VALUE class - on macOS the foreground colour's value is an NSColor instance - and does not publish the
+// key's raw string: https://developer.apple.com/documentation/appkit/nsforegroundcolorattributename .
+// The string below is therefore inert here, and it is the only place this stub carries a value it cannot
+// cite: this set is typechecked, never run, so no measurement depends on it. It is declared once.
 public extension NSAttributedString.Key {
     static let font = NSAttributedString.Key("NSFont")
     static let foregroundColor = NSAttributedString.Key("NSForegroundColor")
@@ -1327,3 +1344,10 @@ extension NSSavePanel {
     open func beginSheetModal(for window: NSWindow,
                               completionHandler handler: @escaping (NSApplication.ModalResponse) -> Void) {}
 }
+
+// Apple AppKit: NSFont.menuFont(ofSize:) is a class method returning the menu font at that size.
+// https://developer.apple.com/documentation/appkit/nsfont/menufont(ofsize:)
+public extension NSFont {
+    class func menuFont(ofSize fontSize: CGFloat) -> NSFont { NSFont() }
+}
+
