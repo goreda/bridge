@@ -52,6 +52,16 @@ def main():
     if missing:
         print('LANDED_SCHEMA_UNREADABLE header lacks %s' % ', '.join(missing))
         return 2
+    # 2026-12-27 (the desk, after the peer's privacy review): a product path may not stand in a public cell - revision 38
+    # of the desk rules puts it in the private assignment, and revision 35 says a public citation either resolves in this
+    # tree or is a named measurement with no path. So this check may not demand a path here. For `recorded`, a debt row
+    # that names the ref IS the location and the path lives on the private record.
+    debt_cards = set()
+    debt_path = ROOT / 'tools' / 'landed-no-landing-ref-debt.txt'
+    if debt_path.exists():
+        for ln in debt_path.read_text(encoding='utf-8').split('\n'):
+            if ln.strip() and not ln.startswith('#'):
+                debt_cards.add(ln.split('\t')[0].strip())
     by_card = {}
     for n in notes:
         if len(n) > 1:
@@ -79,7 +89,7 @@ def main():
             if vresolve.resolve(r[idx['verdict_source']], card, ROOT)[0]:
                 continue
             text = ' '.join([r[idx['verdict_source']]] + by_card.get(card, []))
-            if not (FILE_TOKEN.search(text) or NAMED.search(text)):
+            if not (card in debt_cards or FILE_TOKEN.search(text) or NAMED.search(text)):
                 findings.append('LANDED_SCHEMA_NO_EVIDENCE %s landed_verified=recorded and neither the verdict cell '
                                 'nor a note names a product file, a tree map or a measurement' % card)
     for f in findings:

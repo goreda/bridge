@@ -123,3 +123,13 @@ tree can say", the cell says `unmeasurable-here`, and when the card never said w
     unmeasured no record at all; this is a counted state, not a finding
 
 `landing_commit` stays empty in every row: the published table never carries a product commit id.
+
+## What a public row may name
+
+A public row may name the packet pin, the lab, the target tree and the state. A base sha, a file sha256 and a product
+path belong to the private assignment and to CLEARANCE's own note. A status cell says "private send carried with the
+assignment" and nothing a reader could resolve against the private side. (Desk rules revision 38, 2026-12-25 04:02.)
+
+This is the boundary the verdict cells are written to: a witness names the lane, the time and the numbers, and the path
+and line live on the private record. The rule applies to rows written from 2026-12-27 on; the rows before it keep the
+text they were written with, because the past is not rewritten.
