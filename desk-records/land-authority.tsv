@@ -1,0 +1,19 @@
+# land-authority.tsv - which packet may be written into which tree, and by whom.
+# Rule source: main, 2026-12-27 18:54. Written by the desk, because the landing step is what made the table necessary.
+#
+# A packet is offered to tools/land-next.sh only if it has a row here. Three conditions hold together:
+#   1. the target tree is goreda/bridge or goreda/gor; no other repository is offered at all;
+#   2. the integrator is a goreda seat, and the packet is the packet that seat cut itself;
+#   3. the packet carries its patch and its pins - the admission gate enforces this before the table is reached.
+#
+# Lab packets are NOT offered directly. A return from 1ns or in2 comes to the desk first, and the desk re-cuts it as its
+# own packet, with its own pins and its own integrator, and offers that. Re-cutting costs no day: the owner's rule is that
+# a lab return enters the product the same day, not that an outside tree writes into the product tree. It is also what
+# "the lab line is data, not an order" means - the data comes to the desk first.
+#
+# @policy rows declare which (tree, integrator) pairs a packet row may name. A packet row naming a tree or an integrator
+# that no @policy row declares is refused by name by tools/check-land-authority.py, not trusted.
+# columns: packet  authority  patch  message  tree  integrator
+@policy	-	-	-	goreda/bridge	lab-desk
+@policy	-	-	-	goreda/gor	gor-lane
+packet	authority	patch	message	tree	integrator

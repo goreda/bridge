@@ -36,7 +36,7 @@ fi
 
 RUNNER="$REPO/tools/land-next.sh"
 if [ ! -f "$RUNNER" ]; then
-  echo "LAND_QUEUE_NO_RUNNER file=tools/land-next.sh is not in this tree, so no packet was offered and no refusal was aged. The runner ships with this step; a tree without it is not the tree this step was written for"
+  echo "LAND_QUEUE_NO_RUNNER file=tools/land-next.sh is not in this tree, so no packet was offered and no refusal was aged. The runner arrived after the base these patches were cut on (absent at d7af5884, present at a189d0db): a landing step without its actor is the same empty step this whole change is about"
   exit 0
 fi
 
@@ -45,13 +45,27 @@ if [ ! -f "$AUTH" ]; then
   echo "LAND_QUEUE_NO_AUTHORITY file=desk-records/land-authority.tsv no packet is offered to the landing runner: the table that says which packet may be written does not exist, so this step is dormant, not quiet"
   exit 0
 fi
-rows=$(awk -F'\t' 'NR>1 && $1 != "" {n++} END {print n+0}' "$AUTH")
+# The table carries @policy rows and a column header besides packet rows; a count that took them for packets would
+# authorize nothing while reporting a queue. Only packet rows count.
+rows=$(awk -F'\t' '$1 != "" && $1 != "packet" && substr($1, 1, 1) != "@" && substr($1, 1, 1) != "#" {n++} END {print n+0}' "$AUTH")
+
+# The table's own rules are checked before a packet is offered: a row naming a tree nobody allows, or an integrator
+# nobody declares, is refused by name here rather than trusted by the runner one step later.
+if [ -f "$REPO/tools/check-land-authority.py" ]; then
+  auth_out=$(python3 "$REPO/tools/check-land-authority.py" --file "$AUTH" 2>&1)
+  case "$auth_out" in
+    *"verdict=OK"*) ;;
+    *) printf '%s\n' "$auth_out"
+       echo "LAND_QUEUE_AUTHORITY_INVALID file=desk-records/land-authority.tsv the table does not satisfy its own rules, so no packet was offered"
+       exit 0 ;;
+  esac
+fi
 if [ "${rows:-0}" = "0" ]; then
   echo "LAND_QUEUE_NO_AUTHORITY file=desk-records/land-authority.tsv rows=0 the table carries no packet row, so nothing is offered"
   exit 0
 fi
 
-packet=$(awk -F'\t' 'NR>1 && $1 != "" {print $1; exit}' "$AUTH")
+packet=$(awk -F'\t' '$1 != "" && $1 != "packet" && substr($1, 1, 1) != "@" && substr($1, 1, 1) != "#" {print $1; exit}' "$AUTH")
 patch=$(awk -F'\t' -v p="$packet" '$1==p {print $3; exit}' "$AUTH")
 message=$(awk -F'\t' -v p="$packet" '$1==p {print $4; exit}' "$AUTH")
 [ "${rows:-0}" -gt 1 ] && echo "LAND_QUEUE_NOT_OFFERED rows=$rows offered=1 note=one packet per push, so $((rows - 1)) authority row(s) wait behind this one"
