@@ -169,14 +169,33 @@ def check_three_lines(pdir, name, lines, product, sha):
         # module's directory, so the bare name has to equal that directory's last component.
         holder = os.path.dirname(f)
         parts = holder.split("/")
-        module = parts[-1] if len(parts) >= 2 and parts[-2] == "Sources" else ""
+        # The module is the directory after `Sources`, wherever `Sources` sits. A vendored product tree carries a
+        # prefix - `archive/gor/Sources/gor/Viewport/...` - and reading only position 0 or 1 made the rule call the
+        # station `archive`, which is where the archive is, not where the code lives. Measured on the instinct subset
+        # at dd7f1bc6: the file is real, its module is `gor`, and the rule named `archive`.
+        module = ""
+        for i, part in enumerate(parts):
+            if part == "Sources" and i + 1 < len(parts):
+                module = parts[i + 1]
+                break
+        # Rule 35, bridge form (main, 2026-12-27): a bridge tool is not under Sources/<Module>, so a card cut from
+        # the bridge tree carries the top-level directory the file lives in - tools, rig, archive, state - and the
+        # base snapshot proves that directory carries the file. A product card keeps the module form. Anything else
+        # is still a failure: the second form exists so a bridge card can be measured, not so any word passes.
+        top = parts[0] if parts else ""
+        bridge_dir = bool(top) and top != "Sources" and not module and any(q.startswith(top + "/") for q in paths)
         if "/" in st or st.endswith("/"):
             fail(name, "35 station: names %r, a path; the card carries the module name the product uses, bare (%s)"
                  % (st, module or holder))
-        elif not module:
+        elif module:
+            if st.strip() != module:
+                fail(name, "35 station: names %s and the base snapshot puts %s in the module %s" % (st, f, module))
+        elif bridge_dir:
+            if st.strip() != top:
+                fail(name, "35 station: names %r and the base puts %s in the top-level directory %s"
+                     % (st, f, top))
+        else:
             fail(name, "35 station: names %r and the base puts %s outside a module directory (%s)" % (st, f, holder))
-        elif st.strip() != module:
-            fail(name, "35 station: names %s and the base snapshot puts %s in the module %s" % (st, f, module))
     low = nf.lower()
     if low.startswith("no"):
         if f in paths:
@@ -196,6 +215,94 @@ def check_three_lines(pdir, name, lines, product, sha):
                 fail(name, "35 new file: says yes and the base snapshot already carries %s" % f)
     else:
         fail(name, "35 new file: says %r; it is no, or yes and the neighbour the new file copies" % nf)
+
+
+# Rule 36 (main, 2026-12-27): a card that names a count of its own cases must name the count it actually carries.
+# The card cannot certify itself here - "the Return line and the acceptance list agree" is a claim, and one card carried
+# that claim through four revisions while its Return line said three and its list carried five. So the tool counts.
+#
+# The first cut of this rule read only the spelled words one..ten, which meant "3 cases" walked past it: a rule that
+# exists but does not measure is the failure this whole day was about. It now reads four shapes - a spelled number, a
+# digit, an explicit "case count", and an explicit "count:" - and a word it does not recognise is reported as
+# NOT_MEASURED rather than skipped, because an unmeasurable claim is not a clean one.
+WORDNUM = {w: n for n, w in enumerate(
+    "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen "
+    "eighteen nineteen twenty".split())}
+# Measured over every card in the tree: the word before "cases" is a number 30-40 times each for the small numbers,
+# and prose adjectives the rest of the time (add, with, existing, new, both, same, property, edge, refusal...). So a
+# word is a claim only when it is a number, and a vague quantifier is the one family that is a claim we cannot read.
+VAGUE = {"several", "many", "few", "dozen", "couple", "handful", "numerous", "some", "various"}
+
+
+def case_claims(text):
+    """Every place the card states how many cases it has, in the four shapes it can be written in."""
+    claims = []
+    for m in re.finditer(r"\b([A-Za-z]+)\s+(?:red-first\s+)?cases\b", text):
+        word = m.group(1).lower()
+        if word in WORDNUM:
+            claims.append(("spelled", m.group(1), WORDNUM[word]))
+        elif word in VAGUE:
+            claims.append(("vague", m.group(1), None))
+    for m in re.finditer(r"\b(\d+)\s+(?:red-first\s+)?cases\b", text):
+        claims.append(("digit", m.group(1), int(m.group(1))))
+    for m in re.finditer(r"\bcase count\b[^0-9\n]{0,8}(\d+)", text, re.I):
+        claims.append(("case-count", m.group(1), int(m.group(1))))
+    for m in re.finditer(r"\bcount\s*[:=]\s*(\d+)", text, re.I):
+        claims.append(("count", m.group(1), int(m.group(1))))
+    return claims
+
+
+def acceptance_population(body):
+    """How many cases the acceptance section enumerates, and which reading produced it.
+
+    Two shapes exist in this tree, measured over the 166 packets that carry an acceptance section: letters written
+    inline inside a numbered item (7 of them), and plain numbered items with no letters at all. Reading only
+    item-led letters returned 0 for all 7 and would have switched the rule off while it printed OK - a gate that
+    looks clean. So: a contiguous letter run starting at `a` is the population when there is one (that is the
+    enumeration), and the numbered items are the population otherwise. Neither reading is silent.
+    """
+    letters = sorted(set(re.findall(r"\(([a-z])\)", body)))
+    run = []
+    for want in "abcdefghij":
+        if want in letters:
+            run.append(want)
+        else:
+            break
+    if len(run) >= 2:
+        return len(run), "letters " + ", ".join("(%s)" % c for c in run)
+    items = re.findall(r"^\s*(\d+)\.\s+\S", body, re.M)
+    if items:
+        return len(items), "%d numbered item(s)" % len(items)
+    return 0, "nothing enumerated"
+
+
+def check_case_count(name, lines):
+    """Rule 36: the case count a card claims, against the cases its acceptance list enumerates."""
+    global not_run
+    text = "\n".join(lines)
+    m = re.search(r"^#+\s*Acceptance.*?$(.*?)(?=^#+\s|\Z)", text, re.S | re.M)
+    if not m:
+        return
+    claims = case_claims(text)
+    if not claims:
+        return
+    population, how = acceptance_population(m.group(1))
+    if not population:
+        not_run += 1
+        print("CARD_SHAPE_NOT_MEASURED %s: rule 36 found a case count and no acceptance population to count against - "
+              "counted as not_run, not as a pass" % name)
+        return
+    for shape, written, n in claims:
+        if n is None:
+            not_run += 1
+            print("CARD_SHAPE_NOT_MEASURED %s: rule 36 cannot read the case count written as %r - counted as not_run, "
+                  "not as a pass" % (name, written))
+            return
+        if n != population:
+            fail(name, "36 the card says %s cases (%s) and its acceptance list carries %d (%s): a card that names a "
+                       "count must name the count it carries, and the tool counts it, not the card"
+                 % (written, shape, population, how))
+            return
 
 
 def check_packet(pdir):
@@ -357,12 +464,14 @@ def check_packet(pdir):
         product, got = re.split(r"\s+", base[0].split(":", 1)[1].strip())
         got = got.strip("`")
         seen = []
+        sources = []
         pins_probe = os.path.join(pdir, "files", "pins.tsv")
         if os.path.isfile(pins_probe):
             with open(pins_probe, encoding="utf-8") as fh:
                 fh.readline()
                 for row in fh:
                     source = row.split("\t")[0]
+                    sources.append(source)
                     if product not in source.lower():
                         continue
                     for tok in re.findall(r"[0-9a-f]{7,40}", source):
@@ -372,6 +481,18 @@ def check_packet(pdir):
         for tok in seen:
             if not (tok.startswith(got) or got.startswith(tok)):
                 fail(name, "163 Base names %s %s, a pins row names %s" % (product, got, tok))
+        # Rule 163, bridge form (main, 2026-12-27): a bridge pin still names a commit AND a path. "bridge" on its own
+        # is not a pin, and a commit with no path pins nothing a receiver can read, so a bridge row that carries the
+        # tree and the commit but no file path is refused here rather than counted as a pin.
+        # The path requirement starts with this rule (2026-12-27) and is not applied backwards: three cards already in
+        # the tree pin the bridge tree by commit alone, and a rule that reds yesterday's cards teaches the reader to
+        # skip the shape lines. Those three are named in the dispatch record as findings instead.
+        bridge_when = cut_date(pdir)
+        if product.lower() == "bridge" and bridge_when and bridge_when >= (2026, 12, 27):
+            for source in sources:
+                if "bridge" in source.lower() and "/" not in source:
+                    fail(name, "163 bridge pin %r names no file path beside its commit; a bridge pin is commit + path"
+                         % source.strip()[:60])
 
     pins = os.path.join(pdir, "files", "pins.tsv")
     if os.path.isfile(pins):
@@ -405,6 +526,7 @@ def check_packet(pdir):
     # and says so rather than passing.
     _prod, _sha = (product, got) if base else ("", "")
     check_three_lines(pdir, name, lines, _prod, _sha)
+    check_case_count(name, lines)
 
 WITHHELD = pathlib.Path(ROOT) / "tools" / "withheld-packets.txt"
 
