@@ -94,12 +94,14 @@ def has_integrator_and_tree(pdir):
 
 
 def check(pdir):
+    """(codes, carried) - carried is "patch" or "report", the route the packet took through the gate."""
     codes = []
     landing = read(os.path.join(pdir, "LANDING.txt"))
     if not any(line.strip().startswith("assert ") for line in landing.splitlines()):
         codes.append("NO_ASSERT")
     patches = glob.glob(os.path.join(pdir, "*.patch")) + glob.glob(os.path.join(pdir, "files", "*.patch"))
-    if not patches and not declared_report(pdir):
+    carried = "patch" if patches else ("report" if declared_report(pdir) else "")
+    if not patches and not carried:
         codes.append("NO_PATCH_OR_KIND")
     if not has_integrator_and_tree(pdir):
         codes.append("NO_INTEGRATOR")
@@ -107,7 +109,7 @@ def check(pdir):
     rows = [ln for ln in pins.splitlines()[1:] if ln.strip()]
     if not rows:
         codes.append("NO_PIN")
-    return codes
+    return codes, carried
 
 
 def tree_id(root):
@@ -142,13 +144,30 @@ def added_packets(root):
     return sorted(dirs)
 
 
+def write_log(root, judged, ok, red, legacy, by_patch, by_report):
+    """One line per run, outside the repository: a measurement record must not make the tree dirty during a push."""
+    log = os.environ.get("QUEUE_ADMISSION_LOG", os.path.expanduser("~/.cache/bridge-queue-admission.tsv"))
+    try:
+        os.makedirs(os.path.dirname(log), exist_ok=True)
+        new = not os.path.exists(log)
+        with open(log, "a", encoding="utf-8") as fh:
+            if new:
+                fh.write("at\tbase\tjudged\tok\tred\tlegacy\tby_patch\tby_report\n")
+            fh.write("%s\t%s\t%d\t%d\t%d\t%d\t%d\t%d\n"
+                     % (__import__("datetime").datetime.now().isoformat(timespec="seconds"),
+                        tree_id(root), judged, ok, red, legacy, by_patch, by_report))
+    except OSError as exc:
+        print("QUEUE_ADMISSION_LOG_NOT_WRITTEN %s" % exc)
+
+
 def main(argv):
     root = os.getcwd()
     if "--ref" in argv:
         argv = [a for a in argv if a != "--ref"]
         dirs = argv[1:] or added_packets(root)
         if not dirs:
-            print("QUEUE_ADMISSION packets=0 judged=0 ok=0 red=0 legacy=0")
+            print("QUEUE_ADMISSION packets=0 judged=0 ok=0 red=0 legacy=0 by_patch=0 by_report=0")
+            write_log(root, 0, 0, 0, 0, 0, 0)
             print("verdict=OK queue_admission packets=0 judged=0 ok=0 red=0 legacy=0 base=%s" % tree_id(root))
             return 0
     else:
@@ -158,13 +177,14 @@ def main(argv):
         print("verdict=GAP queue_admission packets=0 no packet directory to read base=%s" % tree_id(root))
         return 2
     ok = red = legacy = 0
+    by_patch = by_report = 0
     for d in dirs:
         name = os.path.basename(d.rstrip("/"))
         when = cut_date(d)
         if when is not None and when < ADMIT_SINCE:
             legacy += 1
             continue
-        codes = check(d)
+        codes, carried = check(d)
         if codes:
             red += 1
             print("QUEUE_REFUSED %-58s %s" % (name, ",".join(codes)))
@@ -172,9 +192,12 @@ def main(argv):
                 print("  %-18s %s" % (code, FIX.get(code, "")))
         else:
             ok += 1
-            print("QUEUE_ADMITTED %-57s" % name)
-    print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d"
-          % (len(dirs), ok + red, ok, red, legacy))
+            by_patch += carried == "patch"
+            by_report += carried == "report"
+            print("QUEUE_ADMITTED %-57s %s" % (name, carried))
+    print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d by_patch=%d by_report=%d"
+          % (len(dirs), ok + red, ok, red, legacy, by_patch, by_report))
+    write_log(root, ok + red, ok, red, legacy, by_patch, by_report)
     print("verdict=%s queue_admission packets=%d judged=%d ok=%d red=%d legacy=%d base=%s"
           % ("OK" if red == 0 else "RED", len(dirs), ok + red, ok, red, legacy, tree_id(root)))
     return 0 if red == 0 else 1
