@@ -1,6 +1,6 @@
 // CoreVideo: only what the delivered files use, declared with Apple's signatures.
 //
-// Established by: Packages/gorav/Sources/GorAVPlaybackCore/PlaybackCore.swift:118
+// Established by: the playback core's video-output setup
 // (a stored `CVPixelBuffer`), :132 and :149 (a stored and a parameter `OSType`),
 // and the comment at :127 (CVPixelBufferGetIOSurface). No CVPixelBuffer function
 // beyond that is declared here: the callers that need more stay counted.
@@ -15,7 +15,7 @@ public typealias CVReturn = Int32
 public let kCVReturnSuccess: CVReturn = 0
 
 // Four-character codes from CVPixelFormatDescription.h; the value at
-// PlaybackCore.swift:150 picks a bi-planar video-range format.
+// The playback core picks a bi-planar video-range format.
 public let kCVPixelFormatType_420YpCbCr8BiPlanarVideoRange: OSType = 0x34323076  // '420v'
 public let kCVPixelFormatType_420YpCbCr8BiPlanarFullRange: OSType = 0x34323066   // '420f'
 public let kCVPixelFormatType_32BGRA: OSType = 0x42475241                        // 'BGRA'

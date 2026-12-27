@@ -16,7 +16,7 @@ public struct Selector: Hashable, ExpressibleByStringLiteral {
 /// `autoreleasepool` lives in the ObjectiveC module on a Mac. This rig carries an ObjectiveC module, so a
 /// `#if canImport(ObjectiveC)` branch in the tree is live here and, without this function, every such branch
 /// reports "cannot find 'autoreleasepool' in scope" - a gap in the stub set, not in the tree.
-/// First input to gor-stubs-20261225a (2026-12-25), from: TorrentSession.swift:58:36.
+/// First input to gor-stubs-20261225a (2026-12-25), from: the torrent session's delegate declaration.
 public func autoreleasepool<Result>(invoking body: () throws -> Result) rethrows -> Result {
     try body()
 }

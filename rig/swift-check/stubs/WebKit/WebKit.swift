@@ -1,7 +1,7 @@
 // WebKit: imported by the gor app target.
 //
 // Declared to the depth Sources/gor/Media/Torrent.swift uses and no further. Every member below is
-// established by a call site in that file (Torrent.swift:1169-1376), not by a wish list: a stub that
+// established by a call site in that file (the torrent reader's web-view region), not by a wish list: a stub that
 // grows past its call sites stops measuring the product and starts describing a framework nobody runs.
 @_exported import Foundation
 @_exported import AppKit

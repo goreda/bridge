@@ -1229,7 +1229,7 @@ public extension NSMenuDelegate {
 
 public extension NSWindow {
     // ignoresMouseEvents and alphaValue are NOT here: the product assigns to both
-    // (Torrent.swift:750, :3564, :3825, :3837 for the first; the same shape for the second), and a property
+    // (the torrent reader's file-open path, its two progress callbacks and its completion for the first; the same shape for the second), and a property
     // the product assigns to cannot be modelled read-only - a get-only stub turns a correct tree into a
     // diagnostic. They are settable stored properties on the class instead.
     var isExcludedFromWindowsMenu: Bool { false }
@@ -1401,7 +1401,7 @@ public extension NSApplication {
 }
 
 /// NSString.DrawingOptions, which Linux Foundation does not carry at all: the product passes
-/// `options: [.usesLineFragmentOrigin, .usesFontLeading]` to boundingRect (Torrent.swift:1000), and without the
+/// `options: [.usesLineFragmentOrigin, .usesFontLeading]` to boundingRect (the torrent reader's text-drawing path), and without the
 /// type the member lookup fails with "cannot be resolved without a contextual type". The two members are the
 /// ones the product names; the type is the platform's, so it is declared here rather than in the tree.
 public extension NSString {

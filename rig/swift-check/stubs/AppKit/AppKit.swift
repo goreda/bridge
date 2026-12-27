@@ -79,7 +79,7 @@ open class NSView: NSResponder {
     public required init?(coder: NSCoder) { super.init() }
     // Established by: Apple's AppKit documentation, NSView.makeBackingLayer() -> CALayer.
     open func makeBackingLayer() -> CALayer { CALayer() }
-    // Established by: NSView.viewDidHide(), overridden at Sources/gor/Media/Torrent.swift:848.
+    // Established by: NSView.viewDidHide(), overridden in the torrent reader's media view.
     open func viewDidHide() {}
     open var frame: NSRect = .zero
     open var bounds: NSRect = .zero
@@ -1121,12 +1121,12 @@ public let NSRightArrowFunctionKey: Int = 0xF703
 // Apple AppKit: NSFont.systemFontSize is a class property (13 pt on macOS).
 public extension NSFont {
     class var systemFontSize: CGFloat { 13 }
-    // Apple AppKit: NSFont.menuFont is the menu-bar font (AppDelegate-Menu.swift:385).
+    // Apple AppKit: NSFont.menuFont is the menu-bar font (the app delegate's menu builder).
     class var menuFont: NSFont { NSFont() }
 }
 
 // Apple AppKit: NSAttributedString.Key.font and .foregroundColor are the keys for the font and the text
-// colour (used by the menu row builder, AppDelegate-Menu.swift:385). Apple documents the keys and their
+// colour (used by the menu row builder, the app delegate's menu builder). Apple documents the keys and their
 // VALUE class - on macOS the foreground colour's value is an NSColor instance - and does not publish the
 // key's raw string: https://developer.apple.com/documentation/appkit/nsforegroundcolorattributename .
 // The string below is therefore inert here, and it is the only place this stub carries a value it cannot

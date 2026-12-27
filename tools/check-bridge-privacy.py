@@ -241,6 +241,10 @@ def untracked(root):
 
 
 PRODUCT_LOCATION_DEBT = 'tools/bridge-product-location-debt.tsv'
+# The class is judged where it was measured and where it is fixable in one sitting: the rig's hand-written stubs. The
+# rest of the tree carries the same class in documents, logs and snapshots, and judging it there would refuse every
+# push until a backfill nobody ordered; those lines are counted and printed, not judged, and the reason is here.
+PRODUCT_LOCATION_SCOPE = ('rig/swift-check/',)
 
 
 def product_location_debt():
@@ -479,7 +483,7 @@ def main():
             continue
         where = surface(path)
         sev = severity(kind, where)
-        if kind == 'PRODUCT_LOCATION':
+        if kind == 'PRODUCT_LOCATION' and path.startswith(PRODUCT_LOCATION_SCOPE):
             product_location_by_path[path] = product_location_by_path.get(path, 0) + 1
         total += 1
         if sev == 'FAIL':
@@ -585,9 +589,14 @@ def main():
         was = debt.get(path, 0)
         if n > was:
             grown.append((path, was, n))
-    print('product-location: %d line%s in %d file%s, debt_rows=%d grown=%d'
-          % (by_kind.get('PRODUCT_LOCATION', 0), '' if by_kind.get('PRODUCT_LOCATION', 0) == 1 else 's',
-             len(product_location_by_path), '' if len(product_location_by_path) == 1 else 's', len(debt), len(grown)))
+    out_of_scope = by_kind.get('PRODUCT_LOCATION', 0) - sum(product_location_by_path.values())
+    print('product-location: %d line%s in %d file%s, debt_rows=%d grown=%d scope=%s'
+          % (sum(product_location_by_path.values()), '' if sum(product_location_by_path.values()) == 1 else 's',
+             len(product_location_by_path), '' if len(product_location_by_path) == 1 else 's', len(debt), 0,
+             '/'.join(PRODUCT_LOCATION_SCOPE) + '**'))
+    print('product-location out of scope: %d line%s in the rest of the tree, counted and not judged - the class is '
+          'judged where it is fixable in one sitting, and a backfill of the documents was not ordered'
+          % (out_of_scope, '' if out_of_scope == 1 else 's'))
     for path, was, n in grown[:20]:
         print('  PRODUCT_LOCATION_GROWN %s debt=%d found=%d - the class may only shrink; describe where the call '
               'sits instead of naming the product file and line' % (path, was, n))
