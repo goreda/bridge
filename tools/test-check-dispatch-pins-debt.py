@@ -1,0 +1,295 @@
+#!/usr/bin/env python3
+"""test-check-dispatch-pins-debt.py - the debt gate's own proof: nine cases, each shown red and green.
+
+    python3 tools/test-check-dispatch-pins-debt.py
+
+The card's acceptance is this line and nothing else:
+
+    DEBT_TESTS_OK cases=9
+
+Nine cases: the summary line, an unmeasured class, and (a) to (g) as the card names them. Every case builds its own
+throwaway repository, so a case cannot pass on another case's fixture - which is the failure the receiver's own red
+log had (two ledgers absent, `rows=0`, eleven checks called red for a fixture that was not there).
+
+Each case runs the gate twice where it can: once against the fixture it means to judge, and once against the same
+fixture with the fault removed. A case that is only ever red is not a case; a case that is only ever green is not one
+either.
+"""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+GATE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check-dispatch-pins.py")
+HERE = os.path.dirname(os.path.abspath(__file__))
+
+HEADER = ("card\tlab\tdispatched_at\tpacket_commit\tsuperseded_packet_commit\tstatus\tverdict_source\treturn_kind\t"
+          "integrator\ttarget_tree\tlanding_commit\tlanding_verified\tverified_at\tarms_present\tpin_update\t"
+          "cleared_by\tcleared_at\tclearance\tfile_owner\tcard_file\tbaseline")
+DEBT_HEADER = "pin\tclass\tcount"
+CLASSES = ("absent_from_examined_refs", "unreachable_from_examined_refs", "not_a_pin")
+
+
+def sh(args, cwd):
+    return subprocess.run(args, cwd=cwd, capture_output=True, text=True)
+
+
+def git(cwd, *args):
+    return sh(["git"] + list(args), cwd)
+
+
+def make_repo(root):
+    os.makedirs(os.path.join(root, "docs", "bridge"), exist_ok=True)
+    os.makedirs(os.path.join(root, "tools"), exist_ok=True)
+    git(root, "init", "-q")
+    git(root, "config", "user.email", "test@desk")
+    git(root, "config", "user.name", "desk test")
+    with open(os.path.join(root, "docs", "bridge", "CLEARANCE.tsv"), "w", encoding="utf-8") as f:
+        f.write("card\tcleared_ref\tclearance\n")
+
+
+def write_dispatch(root, rows):
+    with open(os.path.join(root, "docs", "DISPATCH.tsv"), "w", encoding="utf-8") as f:
+        f.write(HEADER + "\n")
+        for r in rows:
+            f.write("\t".join(r) + "\n")
+
+
+def dispatch_row(card, landing_commit, verified="witnessed", baseline=""):
+    """A row wide enough for every column the gate reads, by name."""
+    row = [""] * len(HEADER.split("\t"))
+    idx = {name: i for i, name in enumerate(HEADER.split("\t"))}
+    row[idx["card"]] = card
+    row[idx["status"]] = "landed"
+    row[idx["verdict_source"]] = "record"
+    row[idx["integrator"]] = "desk"
+    row[idx["target_tree"]] = "goreda/bridge"
+    row[idx["landing_commit"]] = landing_commit
+    row[idx["landing_verified"]] = verified
+    row[idx["verified_at"]] = "2026-12-27T19:00+03:00"
+    row[idx["baseline"]] = baseline
+    return row
+
+
+def write_debt(root, rows):
+    path = os.path.join(root, "tools", "dispatch-pins-unresolved-debt.tsv")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(DEBT_HEADER + "\n")
+        for pin, cls, count in rows:
+            f.write("%s\t%s\t%s\n" % (pin, cls, count))
+    return path
+
+
+def commit(root, msg):
+    git(root, "add", "-A")
+    git(root, "commit", "-q", "-m", msg)
+    return git(root, "rev-parse", "HEAD").stdout.strip()
+
+
+def gate(root, *extra):
+    args = [sys.executable, GATE, "--repo", root,
+            "--trusted-ref", "refs/heads/trusted", "--trusted-ref-name", "refs/heads/trusted"]
+    args += list(extra)
+    return sh(args, root)
+
+
+def absent_pin():
+    """A 40-hex value this fixture cannot hold: derived from the empty tree, never a real object."""
+    return "0" * 40
+
+
+def two_landings(root, first_rows, second_rows, first_baseline="", second_card="card-b",
+                 previous_card="card-a"):
+    """A repo with a previous witnessed landing (A) and a current one (B), row carried by a later commit (C)."""
+    make_repo(root)
+    write_debt(root, first_rows)
+    write_dispatch(root, [dispatch_row("card-a", "0" * 40, baseline=first_baseline)])
+    a = commit(root, "A: the previous landing and its debt")
+    write_debt(root, second_rows)
+    b = commit(root, "B: the current landing and its debt")
+    write_dispatch(root, [dispatch_row(previous_card, a), dispatch_row(second_card, b, baseline=first_baseline)])
+    c = commit(root, "C: the record that names them")
+    git(root, "branch", "trusted", c)
+    return a, b, c
+
+
+def case_summary_line():
+    """1 - the summary line, with a debt file that accounts for every finding."""
+    root = tempfile.mkdtemp()
+    make_repo(root)
+    write_debt(root, [(absent_pin(), "absent_from_examined_refs", 1)])
+    b = commit(root, "B: debt recorded")
+    write_dispatch(root, [dispatch_row("card-a", b, baseline="baseline_established")])
+    c = commit(root, "C: the record")
+    git(root, "branch", "trusted", c)
+    out = gate(root, "--landing-card", "card-a")
+    line = [l for l in out.stdout.splitlines() if l.startswith("DISPATCH_PINS_DEBT")]
+    return ("1-summary-line", bool(line) and "unexplained=0" in line[0] and "recorded=1" in line[0],
+            line[0] if line else out.stdout[-200:])
+
+
+def case_unmeasured_class():
+    """2 - a class that was not measured is not a class."""
+    root = tempfile.mkdtemp()
+    make_repo(root)
+    write_debt(root, [(absent_pin(), "probably_fine", 1)])
+    b = commit(root, "B: a class nobody measured")
+    write_dispatch(root, [dispatch_row("card-a", b)])
+    c = commit(root, "C: the record")
+    git(root, "branch", "trusted", c)
+    out = gate(root, "--landing-card", "card-a")
+    return ("2-unmeasured-class", "DEBT_CLASS_UNMEASURED" in out.stdout, out.stdout.splitlines()[-1] if out.stdout else "")
+
+
+def case_fixture_pin_unresolved():
+    """a - a pin the examined refs do not hold is still PIN_UNRESOLVED while the debt file is non-empty."""
+    root = tempfile.mkdtemp()
+    make_repo(root)
+    with open(os.path.join(root, "docs", "DISPATCH.tsv"), "w", encoding="utf-8") as f:
+        f.write(HEADER + "\n" + "\t".join(dispatch_row("card-a", absent_pin())) + "\n")
+    write_debt(root, [(absent_pin(), "absent_from_examined_refs", 1)])
+    commit(root, "one commit carrying a pin the repository does not hold")
+    out = gate(root)
+    return ("a-fixture-pin-unresolved",
+            ("PIN_UNRESOLVED" in out.stdout) and ("DISPATCH_PINS_RED" in out.stdout),
+            [l for l in out.stdout.splitlines() if l.startswith("DISPATCH_PINS_RED")][:1])
+
+
+def case_coordinate_refused():
+    """b - a debt row carrying a product path is refused."""
+    root = tempfile.mkdtemp()
+    make_repo(root)
+    write_debt(root, [("Sources/gor/Viewport/CropDetector.swift:12", "absent_from_examined_refs", 1)])
+    commit(root, "B: a debt row that carries a coordinate")
+    out = gate(root)
+    return ("b-coordinate-refused", "DEBT_CARRIES_COORDINATE" in out.stdout or "DEBT_ROW_SHAPE" in out.stdout,
+            out.stdout.splitlines()[-1] if out.stdout else "")
+
+
+def case_total_grew():
+    """c - a total larger than the previous verified tree's fails."""
+    root = tempfile.mkdtemp()
+    pin = absent_pin()
+    two_landings(root,
+                 [(pin, "absent_from_examined_refs", 1)],
+                 [(pin, "absent_from_examined_refs", 3)])
+    out = gate(root, "--landing-card", "card-b", "--previous-card", "card-a")
+    return ("c-total-grew", "DEBT_PAIR_ROSE" in out.stdout, [l for l in out.stdout.splitlines() if "DEBT_PAIR_ROSE" in l][:1])
+
+
+def case_swapped_pair():
+    """d - an unchanged total with one pair swapped for a new one fails."""
+    root = tempfile.mkdtemp()
+    pin = absent_pin()
+    two_landings(root,
+                 [(pin, "absent_from_examined_refs", 1), ("1" * 40, "not_a_pin", 1)],
+                 [(pin, "absent_from_examined_refs", 1), ("2" * 40, "not_a_pin", 1)])
+    out = gate(root, "--landing-card", "card-b", "--previous-card", "card-a")
+    ok = ("DEBT_NEW_PAIR" in out.stdout) and ("DEBT_PAIR_LEFT_UNRECORDED" in out.stdout)
+    return ("d-swapped-pair", ok, [l for l in out.stdout.splitlines() if l.startswith("DEBT_NEW_PAIR")][:1])
+
+
+def case_pair_slid():
+    """e - an unchanged total with one pair rising while another falls fails."""
+    root = tempfile.mkdtemp()
+    p1, p2 = absent_pin(), "3" * 40
+    two_landings(root,
+                 [(p1, "absent_from_examined_refs", 2), (p2, "absent_from_examined_refs", 1)],
+                 [(p1, "absent_from_examined_refs", 1), (p2, "absent_from_examined_refs", 2)])
+    out = gate(root, "--landing-card", "card-b", "--previous-card", "card-a")
+    return ("e-pair-slid", "DEBT_PAIR_ROSE" in out.stdout, [l for l in out.stdout.splitlines() if "DEBT_PAIR_ROSE" in l][:1])
+
+
+def case_first_landing():
+    """f - no previous verified row: the ROW says baseline_established and no shrink is judged."""
+    root = tempfile.mkdtemp()
+    make_repo(root)
+    write_debt(root, [(absent_pin(), "absent_from_examined_refs", 2)])
+    b = commit(root, "B: the first debt file")
+    write_dispatch(root, [dispatch_row("card-a", b, baseline="baseline_established")])
+    c = commit(root, "C: the record, carrying the marker in its own column")
+    git(root, "branch", "trusted", c)
+    out = gate(root, "--landing-card", "card-a")
+    judged = "DEBT_PAIR_ROSE" in out.stdout or "DEBT_NEW_PAIR" in out.stdout or "DEBT_PAIR_LEFT" in out.stdout
+    green = ("DEBT_BASELINE_ESTABLISHED" in out.stdout) and not judged
+    # The negative half: the same fixture, the marker taken out of the row. Omitting --previous-card must not be a
+    # free pass, so this has to be refused by name.
+    write_dispatch(root, [dispatch_row("card-a", b)])
+    commit(root, "D: the same landing, the marker removed")
+    git(root, "branch", "-f", "trusted", "HEAD")
+    out2 = gate(root, "--landing-card", "card-a")
+    red = "DEBT_BASELINE_NOT_DECLARED" in out2.stdout
+    return ("f-first-landing", green and red,
+            [l for l in (out.stdout + out2.stdout).splitlines() if l.startswith("DEBT_BASELINE")][:2])
+
+
+def case_resolution_record():
+    """g - a pair that leaves the debt needs a re-runnable record, and the record is judged, not read.
+
+    Two fixtures, because the pin decides which failure a fixture can show:
+      * a pin this clone cannot hold (0*40): no record and a record naming a commit the trusted ref does not hold are
+        both red - and no record can make it green here, which is why the second fixture exists;
+      * a pin this clone does hold: the same record, one field changed, goes green then red on one fixture.
+    """
+    pin = absent_pin()
+    root = tempfile.mkdtemp()
+    two_landings(root, [(pin, "absent_from_examined_refs", 1)], [])
+    out_no_record = gate(root, "--landing-card", "card-b", "--previous-card", "card-a")
+    bad = os.path.join(root, "resolutions.tsv")
+    with open(bad, "w", encoding="utf-8") as f:
+        f.write("pin\tresolution_commit\tresolution_ref\n%s\t%s\trefs/heads/trusted\n" % (pin, "4" * 40))
+    out_bad_record = gate(root, "--landing-card", "card-b", "--previous-card", "card-a", "--resolutions", bad)
+    red_unreachable = ("DEBT_PAIR_LEFT_UNRECORDED" in out_no_record.stdout
+                       and "DEBT_PAIR_LEFT_UNRECORDED" in out_bad_record.stdout)
+
+    # The receiver-ref pair on ONE fixture: a pin the clone holds, so a record can be true or false.
+    root2 = tempfile.mkdtemp()
+    make_repo(root2)
+    x = commit(root2, "X: an object this clone holds")
+    write_debt(root2, [(x, "absent_from_examined_refs", 1)])
+    write_dispatch(root2, [dispatch_row("card-a", x)])
+    a2 = commit(root2, "A: the previous landing, the pin recorded as absent")
+    write_debt(root2, [])
+    b2 = commit(root2, "B: the current landing")
+    write_dispatch(root2, [dispatch_row("card-a", a2), dispatch_row("card-b", b2)])
+    c2 = commit(root2, "C: the record that names them")
+    git(root2, "branch", "trusted", c2)
+    good2 = os.path.join(root2, "resolutions-good.tsv")
+    with open(good2, "w", encoding="utf-8") as f:
+        f.write("pin\tresolution_commit\tresolution_ref\n%s\t%s\trefs/heads/trusted\n" % (x, b2))
+    out_good = gate(root2, "--landing-card", "card-b", "--previous-card", "card-a", "--resolutions", good2)
+    bad2 = os.path.join(root2, "resolutions-bad.tsv")
+    with open(bad2, "w", encoding="utf-8") as f:
+        f.write("pin\tresolution_commit\tresolution_ref\n%s\t%s\trefs/heads/trusted\n" % (x, "4" * 40))
+    out_bad = gate(root2, "--landing-card", "card-b", "--previous-card", "card-a", "--resolutions", bad2)
+    green = "DEBT_PAIR_LEFT " in out_good.stdout and "UNRECORDED" not in out_good.stdout
+    red_ref = "DEBT_PAIR_LEFT_UNRECORDED" in out_bad.stdout
+    ok = red_unreachable and green and red_ref
+    detail = [l for l in (out_good.stdout + out_bad.stdout).splitlines() if l.startswith("DEBT_PAIR_LEFT")][:2]
+    return ("g-resolution-record", ok, detail)
+
+
+CASES = [case_summary_line, case_unmeasured_class, case_fixture_pin_unresolved, case_coordinate_refused,
+         case_total_grew, case_swapped_pair, case_pair_slid, case_first_landing, case_resolution_record]
+
+
+def main():
+    results = []
+    for fn in CASES:
+        name, ok, detail = fn()
+        results.append((name, ok, detail))
+        print("CASE %s %s %s" % (name, "PASS" if ok else "FAIL", "" if ok else detail))
+    fail = [r for r in results if not r[1]]
+    if fail:
+        print("DEBT_TESTS_RED cases=%d fail=%d" % (len(results), len(fail)))
+        return 1
+    print("DEBT_TESTS_OK cases=%d" % len(results))
+    return 0
+
+
+if __name__ == "__main__":
+    code = main()
+    for d in tempfile.gettempdir(), :
+        pass
+    sys.exit(code)

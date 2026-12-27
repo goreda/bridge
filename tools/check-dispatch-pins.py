@@ -41,16 +41,51 @@ REPO = os.path.dirname(HERE)
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 PIN_COLUMNS = ("packet_commit", "superseded_packet_commit", "cleared_ref")
 
+# --- ledger debt, first landing and shrink-only (r10) -----------------------
+DEBT_REL = "tools/dispatch-pins-unresolved-debt.tsv"
+DISPATCH_REL = "docs/DISPATCH.tsv"
+CLASSES = ("absent_from_examined_refs", "unreachable_from_examined_refs", "not_a_pin")
+COORD = re.compile(r"/|\.swift$|\.[A-Za-z0-9]+:\d+")
+LANDING_FIELDS = ("landing_commit", "landing_verified", "verified_at", "baseline")
+BASELINE_MARK = "baseline_established"
+RESOLUTION_FIELDS = ("pin", "resolution_commit", "resolution_ref")
+
+
+KNOWN_ARGS = ("--repo", "--dispatch", "--clearance", "--debt", "--trusted-ref", "--trusted-ref-name",
+              "--trusted-ref-label", "--landing-card", "--previous-card", "--resolutions", "--examined-ref",
+              "--rows-out", "--audit-ref")
+
 
 def arg(name, default):
     if name in sys.argv:
-        return sys.argv[sys.argv.index(name) + 1]
+        i = sys.argv.index(name)
+        if i + 1 >= len(sys.argv):
+            return default
+        return sys.argv[i + 1]
     return default
 
 
+def unknown_args(argv):
+    """Rule 17: an argument this gate does not understand is refused, never interpreted and never ignored.
+
+    Measured 2026-12-27: the candidate gate ran normally under `--bogus`, where check-card-shape.py in the same
+    repository prints BAD_ARG and does not run. A gate that answers a question nobody asked is worse than one that
+    stops, because its green is read as an answer."""
+    bad = []
+    i = 1
+    while i < len(argv):
+        a = argv[i]
+        if a in KNOWN_ARGS:
+            i += 2
+            continue
+        bad.append(a)
+        i += 1
+    return bad
+
+
+REPO = os.path.abspath(arg("--repo", REPO))
 DISPATCH = arg("--dispatch", os.path.join(REPO, "docs", "DISPATCH.tsv"))
 CLEARANCE = arg("--clearance", os.path.join(REPO, "docs", "bridge", "CLEARANCE.tsv"))
-REPO = os.path.abspath(arg("--repo", REPO))
 
 
 def read_ledger(path):
@@ -104,8 +139,312 @@ def object_set():
     refs = [line for line in r.stdout.split("\n") if line.strip()]
     return len(refs), refs
 
+def read_debt_text(text):
+    """(pairs, refusals) - the published debt file validated on the way in: pin, class, count."""
+    pairs, bad = {}, []
+    for n, line in enumerate(text.split("\n"), 1):
+        if not line.strip() or line.startswith("#"):
+            continue
+        parts = line.rstrip("\r").split("\t")
+        if parts[0].strip() == "pin":
+            continue
+        if len(parts) != 3:
+            bad.append("DEBT_ROW_SHAPE line=%d columns=%d - a debt row carries pin, class and count and nothing else"
+                       % (n, len(parts)))
+            continue
+        pin, cls, count = (p.strip() for p in parts)
+        if cls not in CLASSES:
+            bad.append("DEBT_CLASS_UNMEASURED line=%d class=%s - a class that was not measured is not a class"
+                       % (n, cls))
+            continue
+        if any(COORD.search(c) for c in (pin, cls, count)):
+            bad.append("DEBT_CARRIES_COORDINATE line=%d - the published file may not carry a product path, a file "
+                       "name or a line number" % n)
+            continue
+        if not count.isdigit():
+            bad.append("DEBT_COUNT_UNMEASURED line=%d count=%r - a count that is not a number is not a count"
+                       % (n, count))
+            continue
+        pairs[(pin, cls)] = pairs.get((pin, cls), 0) + int(count)
+    return pairs, bad
+
+
+def read_debt(path):
+    if not path or not os.path.isfile(path):
+        return {}, []
+    with open(path, encoding="utf-8", errors="replace") as f:
+        return read_debt_text(f.read())
+
+def git_show(ref, path):
+    """The bytes of a path at a ref, or None. Every authority here is read this way, never from a working copy."""
+    r = subprocess.run(["git", "show", "%s:%s" % (ref, path)], cwd=REPO, capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def ledger_text(text):
+    if not text:
+        return None, []
+    rows = [line.split("\t") for line in text.rstrip("\n").split("\n")]
+    return rows[0], rows[1:]
+
+
+def row_for(text, card):
+    """The DISPATCH row for a card in that text. Used on the trusted ref's copy, never the working file."""
+    header, body = ledger_text(text)
+    if not header or "card" not in header:
+        return None
+    i = header.index("card")
+    for r in body:
+        if len(r) > i and r[i].strip() == card:
+            return {k: (r[header.index(k)].strip() if k in header and len(r) > header.index(k) else "")
+                    for k in LANDING_FIELDS}
+    return None
+
+
+def trusted(ref, name):
+    """(ok, why) - the ref to read must be the receiver-configured trusted ref, by exact full name.
+
+    A prefix test proves nothing about publication: a candidate can create any ref it likes. The receiver supplies
+    the name it trusts, and this compares against that name and nothing else.
+    """
+    if not ref:
+        return False, "no ref named"
+    if not name:
+        return False, "no trusted ref name configured by the receiver"
+    r = subprocess.run(["git", "rev-parse", "--symbolic-full-name", ref], cwd=REPO, capture_output=True, text=True)
+    full = r.stdout.strip()
+    if full != name:
+        return False, "%r resolves to %r, not to the configured %r" % (ref, full, name)
+    return True, ""
+
+def debt_at(commit):
+    """(pairs, refusal) - the debt bytes at that commit, read from git, never from a working copy."""
+    text = git_show(commit, DEBT_REL)
+    if text is None:
+        return None, ["DEBT_BASELINE_BYTES_ABSENT %s - the named commit carries no %s" % (commit[:9], DEBT_REL)]
+    pairs, bad = read_debt_text(text)
+    return pairs, bad
+
+
+def baseline(trusted_ref, trusted_name, card, previous_card, label="goreda/bridge@main"):
+    """(previous_pairs, mode, lines) - the baseline this landing is judged against, or why there is none.
+
+    The record is read from the trusted ref, never the working copy, and the row must not already sit in the
+    commit it names: a candidate that ships its own witnessed row cannot authorize itself.
+    """
+    lines = []
+    if not trusted_ref:
+        return None, "missing", ["DEBT_TRUSTED_REF_MISSING - the baseline is read from a published ref"]
+    ok, why = trusted(trusted_ref, trusted_name)
+    if not ok:
+        return None, "missing", ["DEBT_TRUSTED_REF_MISMATCH - %s" % why]
+    text = git_show(trusted_ref, DISPATCH_REL)
+    if text is None:
+        return None, "missing", ["DEBT_TRUSTED_DISPATCH_ABSENT %s:%s" % (trusted_ref, DISPATCH_REL)]
+    row = row_for(text, card)
+    if row is None:
+        return None, "missing", ["DEBT_LANDING_ROW_ABSENT %r - the trusted ref carries no row for this card" % card]
+    if not HEX40.match(row["landing_commit"]):
+        return None, "missing", ["DEBT_LANDING_COMMIT_EMPTY %r" % row["landing_commit"]]
+    if row["landing_verified"] != "witnessed":
+        return None, "missing", ["DEBT_LANDING_NOT_WITNESSED landing_verified=%r" % row["landing_verified"]]
+    if not row["verified_at"]:
+        return None, "missing", ["DEBT_VERIFIED_AT_EMPTY - the row must carry the time the witness line was read"]
+    anc = subprocess.run(["git", "merge-base", "--is-ancestor", row["landing_commit"], trusted_ref], cwd=REPO,
+                         capture_output=True, text=True)
+    if anc.returncode != 0:
+        return None, "missing", ["DEBT_LANDING_NOT_ON_REF - %s is not reachable from %s"
+                                 % (row["landing_commit"][:9], trusted_ref)]
+    at_landing = git_show(row["landing_commit"], DISPATCH_REL)
+    if at_landing is not None:
+        same = row_for(at_landing, card)
+        if same is not None and same["landing_commit"] == row["landing_commit"]:
+            return None, "missing", ["DEBT_BASELINE_SELF_REFERENCING - the row names the commit that already "
+                                     "carries it, so it cannot be a descendant record"]
+    mine, bad = debt_at(row["landing_commit"])
+    if mine is None:
+        return None, "missing", bad
+    # The first landing is a property of the ROW, not of a missing argument: a caller that forgets --previous-card
+    # must not be handed a free pass. The row carries `baseline_established` in its own column, and that marker is the
+    # record - a line printed to stdout would scroll away and the next reader of the ledger would see nothing
+    # (main, 2026-12-27 20:22).
+    if not previous_card:
+        if row.get("baseline", "") != BASELINE_MARK:
+            return None, "missing", ["DEBT_BASELINE_NOT_DECLARED - no previous card was named and the row does not "
+                                     "carry %r in its baseline column, so this is not a declared first landing"
+                                     % BASELINE_MARK]
+        lines.append("DEBT_BASELINE_ESTABLISHED commit=%s recorded=%d ref=%s row=%s"
+                     % (row["landing_commit"][:9], sum(mine.values()), trusted_ref, row["baseline"]))
+        return mine, "first", lines + bad
+    prow = row_for(text, previous_card)
+    if prow is None or not HEX40.match(prow["landing_commit"]):
+        return None, "missing", ["DEBT_PREVIOUS_ROW_ABSENT %r" % previous_card]
+    if prow["landing_verified"] != "witnessed":
+        return None, "missing", ["DEBT_PREVIOUS_ROW_NOT_WITNESSED %r landing_verified=%r"
+                                 % (previous_card, prow["landing_verified"])]
+    if not prow["verified_at"]:
+        return None, "missing", ["DEBT_PREVIOUS_ROW_NO_VERIFICATION_TIME %r" % previous_card]
+    panc = subprocess.run(["git", "merge-base", "--is-ancestor", prow["landing_commit"], trusted_ref], cwd=REPO,
+                          capture_output=True, text=True)
+    if panc.returncode != 0:
+        return None, "missing", ["DEBT_PREVIOUS_ROW_NOT_ON_REF %r - %s is not reachable from %s"
+                                 % (previous_card, prow["landing_commit"][:9], trusted_ref)]
+    prev, bad_prev = debt_at(prow["landing_commit"])
+    if prev is None:
+        return None, "missing", bad_prev
+    return prev, prow["landing_commit"][:9], lines + bad_prev
+
+
+def audit_ref(trusted_ref):
+    """Receiver readback on an already published ref: the debt bytes must be the bytes at the commit the latest
+    verified row names. This judges a published state, not a proposed next version."""
+    text = git_show(trusted_ref, DISPATCH_REL)
+    if text is None:
+        return 1, ["DEBT_REF_NO_DISPATCH %s" % trusted_ref]
+    header, body = ledger_text(text)
+    rows = [r for r in body if any(c.strip() for c in r)]
+    if not rows:
+        return 1, ["DEBT_REF_NO_ROWS %s" % trusted_ref]
+    best, best_at = None, ""
+    for r in rows:
+        row = {k: (r[header.index(k)].strip() if k in header and len(r) > header.index(k) else "")
+               for k in LANDING_FIELDS}
+        if row["landing_verified"] != "witnessed" or not row["verified_at"]:
+            continue
+        if not HEX40.match(row["landing_commit"]):
+            continue
+        anc = subprocess.run(["git", "merge-base", "--is-ancestor", row["landing_commit"], trusted_ref], cwd=REPO,
+                             capture_output=True, text=True)
+        if anc.returncode != 0:
+            continue
+        if row["verified_at"] > best_at:
+            best, best_at = row, row["verified_at"]
+    if best is None:
+        return 1, ["DEBT_REF_NO_WITNESSED_ROW - no row on %s is witnessed, timed and reachable from it" % trusted_ref]
+    live = git_show(trusted_ref, DEBT_REL)
+    landed = git_show(best["landing_commit"], DEBT_REL)
+    if live is None:
+        return 1, ["DEBT_REF_ABSENT %s:%s" % (trusted_ref, DEBT_REL)]
+    if landed is None:
+        return 1, ["DEBT_BASELINE_BYTES_ABSENT %s" % best["landing_commit"][:9]]
+    if live != landed:
+        return 1, ["DEBT_REF_DRIFT - the debt file on %s is not the file at %s, the commit the latest verified "
+                   "row names" % (trusted_ref, best["landing_commit"][:9])]
+    return 0, ["DEBT_REF_IN_STEP commit=%s verified_at=%s" % (best["landing_commit"][:9], best["verified_at"])]
+
+def examined_refs(spec):
+    """Every ref the classification may count as examined. The population and the object set can be taken at
+    different times, so presence and reachability are two tests, not one."""
+    out = []
+    for part in [p for p in spec.split(",") if p.strip()]:
+        r = subprocess.run(["git", "for-each-ref", "--format=%(refname)", part.strip()], cwd=REPO,
+                           capture_output=True, text=True)
+        out += [line for line in r.stdout.split("\n") if line.strip()]
+    return out
+
+
+def classify(pin, refs):
+    """not_a_pin, absent_from_examined_refs, unreachable_from_examined_refs, or resolved.
+
+    `resolved` means the object is present and an examined ref reaches it: such a value should not be in the
+    population at all, and the caller reports the population as stale rather than folding it into a class.
+    """
+    if not HEX40.match(pin):
+        return "not_a_pin"
+    if not kind_of(pin):
+        return "absent_from_examined_refs"
+    if not refs:
+        return "unmeasured"
+    for ref in refs:
+        r = subprocess.run(["git", "merge-base", "--is-ancestor", pin, ref], cwd=REPO,
+                           capture_output=True, text=True)
+        if r.returncode == 0:
+            return "resolved"
+    return "unreachable_from_examined_refs"
+
+def read_resolutions(path):
+    """pin -> (resolution_commit, resolution_ref). The three fields the card names, and nothing inferred."""
+    out = {}
+    if not path or not os.path.isfile(path):
+        return out
+    header = None
+    with open(path, encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if not line.strip() or line.startswith("#"):
+                continue
+            parts = [p.strip() for p in line.rstrip("\n").split("\t")]
+            if header is None:
+                header = parts
+                continue
+            row = dict(zip(header, parts))
+            pin = row.get("pin", "")
+            if HEX40.match(pin):
+                out[pin] = (row.get("resolution_commit", ""), row.get("resolution_ref", ""))
+    return out
+
+
+def resolution_ok(pin, rec, trusted_name):
+    """(ok, why) - re-runnable evidence: the pin exists at the named commit, and that commit is reachable from the
+    named ref. A prose sentence saying the pin is resolved is not evidence and is never accepted."""
+    if not rec:
+        return False, "no resolution record"
+    commit, ref = rec
+    if not HEX40.match(commit):
+        return False, "resolution_commit %r is not a sha" % commit
+    if not ref:
+        return False, "resolution_ref is empty"
+    okref, why = trusted(ref, trusted_name)
+    if not okref:
+        return False, "resolution_ref is not the trusted ref: %s" % why
+    if kind_of(pin) != "commit":
+        return False, "the pin does not read resolved in this clone"
+    inside = subprocess.run(["git", "merge-base", "--is-ancestor", pin, commit], cwd=REPO,
+                            capture_output=True, text=True)
+    if inside.returncode != 0:
+        return False, "the pin is not present at the named commit %s" % commit[:9]
+    reach = subprocess.run(["git", "merge-base", "--is-ancestor", commit, ref], cwd=REPO,
+                           capture_output=True, text=True)
+    if reach.returncode != 0:
+        return False, "the named commit %s is not reachable from %s" % (commit[:9], ref)
+    return True, ""
+
+
+def compare_debt(current, previous, resolutions, trusted_name):
+    """(unexplained, lines) - the three conditions, each on its own line, the total derived and never checked."""
+    unexplained, lines = 0, []
+    for (pin, cls), n in sorted(current.items()):
+        was = previous.get((pin, cls))
+        if was is None:
+            unexplained += n
+            lines.append("DEBT_NEW_PAIR %s %s count=%d - a pair may not be added" % (pin, cls, n))
+        elif n > was:
+            unexplained += n - was
+            lines.append("DEBT_PAIR_ROSE %s %s was=%d now=%d - a pair's own count may only fall or stay equal"
+                         % (pin, cls, was, n))
+    for (pin, cls), was in sorted(previous.items()):
+        if (pin, cls) in current:
+            continue
+        ok, why = resolution_ok(pin, resolutions.get(pin), trusted_name)
+        if ok:
+            lines.append("DEBT_PAIR_LEFT %s %s was=%d resolved=%s" % (pin, cls, was, resolutions[pin][0][:9]))
+            continue
+        unexplained += was
+        lines.append("DEBT_PAIR_LEFT_UNRECORDED %s %s was=%d - %s" % (pin, cls, was, why))
+    return unexplained, lines
+
 
 def main():
+    bad = unknown_args(sys.argv)
+    if bad:
+        print("BAD_ARG check-dispatch-pins.py: this gate does not understand %s, so it did not run" % " ".join(bad))
+        return 2
+    audit = arg("--audit-ref", "")
+    if audit:
+        rc, lines = audit_ref(audit)
+        for line in lines:
+            print(line)
+        print("DISPATCH_PINS_REF exit=%d ref=%s" % (rc, audit))
+        return rc
     print("SCOPE columns=%s objects=this-clone-after-fetch" % ",".join(PIN_COLUMNS))
     nrefs, refs = object_set()
     print("OBJECTS this clone holds after a full fetch: %d refs under refs/remotes/origin and refs/tags "
@@ -137,8 +476,65 @@ def main():
     for kind, f, card, value in findings:
         print("%s %s %s %s" % (kind, f, card, value))
 
+    # --- debt, first landing, shrink-only (r10) ---
+    debt_path = arg("--debt", os.path.join(REPO, DEBT_REL))
+    current, bad = read_debt(debt_path)
+    for line in bad:
+        print(line)
+    tname = arg("--trusted-ref-name", "")
+    label = arg("--trusted-ref-label", "goreda/bridge@main")
+    previous, mode, lines = baseline(arg("--trusted-ref", ""), tname, arg("--landing-card", ""),
+                                     arg("--previous-card", ""), label)
+    for line in lines:
+        print(line)
+    resolutions = read_resolutions(arg("--resolutions", ""))
+    refs = examined_refs(arg("--examined-ref", ""))
+    rows_out = arg("--rows-out", "")
+    if rows_out:
+        with open(rows_out, "w", encoding="utf-8") as f:
+            for kind, fpath, card, value in findings:
+                if kind != "PIN_UNRESOLVED":
+                    continue
+                f.write("%s\t%s\t%s\t%s\n" % (fpath, card, value, classify(value, refs)))
+    classified, stale = [], 0
+    for kind, f, card, value in findings:
+        if kind != "PIN_UNRESOLVED":
+            continue
+        cls = classify(value, refs)
+        if cls == "resolved":
+            stale += 1
+            continue
+        classified.append((value, cls))
+    counts = {"absent_from_examined_refs": 0, "unreachable_from_examined_refs": 0, "not_a_pin": 0}
+    for pair in classified:
+        counts[pair[1]] = counts.get(pair[1], 0) + 1
+    reach = str(counts["unreachable_from_examined_refs"]) if refs else "NOT_MEASURED"
+    print("DEBT_CLASS_COUNTS absent=%d unreachable=%s not_a_pin=%d stale=%d"
+          % (counts["absent_from_examined_refs"], reach, counts["not_a_pin"], stale))
+    if stale:
+        print("DEBT_POPULATION_STALE n=%d - these values resolve against the examined refs now, so the population "
+              "was taken against an older object set; they are not classified" % stale)
+    occ = {}
+    for pair in classified:
+        occ[pair] = occ.get(pair, 0) + 1
+    shortfall = {p: c - current.get(p, 0) for p, c in occ.items() if c > current.get(p, 0)}
+    unaccounted = sorted(shortfall)
+    unexplained = sum(shortfall.values()) + len(bad)
+    if unaccounted:
+        print("DEBT_UNEXPLAINED_FINDINGS n=%d pairs=%d - the debt file records fewer occurrences than the findings "
+              "carry" % (sum(shortfall.values()), len(shortfall)))
+    if previous is None:
+        unexplained += 1
+        print("DEBT_BASELINE_MISSING - shrink-only cannot be judged without a verified previous row")
+    elif mode != "first":
+        n, clines = compare_debt(current, previous, resolutions, tname)
+        unexplained += n
+        for line in clines:
+            print(line)
+    print("DISPATCH_PINS_DEBT unexplained=%d recorded=%d" % (unexplained, sum(current.values())))
     if findings:
         print("DISPATCH_PINS_RED rows=%d findings=%d resolved=%d" % (rows, len(findings), resolved))
+    if findings or unexplained:
         return 1
     print("DISPATCH_PINS_OK rows=%d resolved=%d" % (rows, resolved))
     return 0

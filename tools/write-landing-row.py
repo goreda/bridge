@@ -40,6 +40,7 @@ def main():
     ap.add_argument("--card", required=True)
     ap.add_argument("--commit", required=True)
     ap.add_argument("--witness", required=True)
+    ap.add_argument("--baseline", default="", help="baseline_established on a first landing, empty otherwise")
     ap.add_argument("--write", action="store_true", help="write the file; without it this is a dry run")
     a = ap.parse_args()
 
@@ -54,6 +55,10 @@ def main():
     i_card = header.index("card")
     i_commit = header.index("landing_commit")
     i_ver = header.index("landing_verified")
+    i_base = header.index("baseline") if "baseline" in header else None
+    if a.baseline and i_base is None:
+        print("verdict=GAP landing_row card=%s reason=no-baseline-column base=none" % a.card)
+        return 2
     before = hashlib.sha256(open(a.dispatch, "rb").read()).hexdigest()[:12]
 
     verified = "witnessed" if ("fail=0" in a.witness and "RECEIPT" in a.witness.upper()) else "landed-unverified"
@@ -66,6 +71,12 @@ def main():
         old_commit, old_ver = cells[i_commit], cells[i_ver]
         cells[i_commit] = a.commit
         cells[i_ver] = verified
+        if a.baseline and i_base is not None:
+            # The first landing is recorded in the row, not announced on stdout: a printed line scrolls away and the
+            # next reader of the ledger sees nothing (main, 2026-12-27 20:22).
+            if len(cells) <= i_base:
+                cells += [""] * (i_base + 1 - len(cells))
+            cells[i_base] = a.baseline
         lines[n - 1] = "\t".join(cells)
         print("ROW %s line=%d landing_commit %r -> %r landing_verified %r -> %r"
               % (a.card, n, old_commit, cells[i_commit], old_ver, cells[i_ver]))

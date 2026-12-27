@@ -166,6 +166,13 @@ run_gate python3 tools/check-cut-packet-runnable.py || { echo "PREPUSH_REFUSED c
 # refusal names the missing piece and how to complete it.
 run_gate python3 tools/check-queue-admission.py --ref || { echo "PREPUSH_REFUSED check-queue-admission.py --ref found a packet this push adds whose landing has no input; each refusal above names the missing piece and what completes it"; exit 1; }
 
+# Ledger debt (the r10 card, 2026-12-27). The test is the card's own acceptance and it blocks: DEBT_TESTS_OK cases=9
+# is the line the card closes on. The gate itself reports here rather than blocking, because with no debt file every
+# finding is unexplained and a blocking form would refuse every push until the first landing writes that file. The ref
+# is named once, as the card names it, with the local ref it must resolve to.
+run_gate python3 tools/test-check-dispatch-pins-debt.py || { echo "PREPUSH_REFUSED the debt gate's own proof fails - DEBT_TESTS_OK cases=9 is the card's acceptance, and a gate whose proof is red cannot judge anything"; exit 1; }
+python3 tools/check-dispatch-pins.py --trusted-ref refs/remotes/origin/main --trusted-ref-name refs/remotes/origin/main --trusted-ref-label goreda/bridge@main 2>&1 | grep -E '^(DEBT_|DISPATCH_PINS_DEBT|BAD_ARG)' || true
+
 # Landing is part of the push (main, 2026-12-27). Before this block, landing was a hand step: a queued packet waited
 # for someone to remember `tools/land-patch.sh PATCH MSGFILE`, and the queue row's status was typed by hand - line 949
 # says `landed` with an empty `landing_commit`. A step with no actor is not a step, so the push offers the queue to the
