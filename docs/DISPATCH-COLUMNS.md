@@ -75,3 +75,26 @@ The rows written before this contract existed carry free text and are listed in
 `tools/dispatch-verdict-baseline.txt`. The list may only shrink: a row that has been given a verdict leaves it,
 and a row that reappears with free text after having had a verdict is a finding. A baseline that stays larger
 than the tree's need is itself a finding, which is why the gate prints both counts.
+
+## `acceptance` says what is owed, and by whom
+
+`status` says where the card ended up; `acceptance` says what still has to happen for it to count. The two are
+separate on purpose, and the acceptance cell is the one that goes stale: on 2026-12-27, 41 rows whose status was
+already closed (superseded, retired, withdrawn, parked, void) still said they were waiting for a landing, and 146 rows
+said they were waiting when nobody on this desk could ever measure them. A queue nobody can chase reads as work; it is
+a measurement gap.
+
+    unrecorded            nothing has been said about acceptance (the value most closed rows carry)
+    accepted-pending-landing  a return was accepted and the landing is owed; someone can still land it
+    accepted              same, older spelling
+    derived-not-verified  the acceptance was derived from a reading and not verified by a run
+    landed                the change is in the product tree and the row carries its landing record
+    unmeasured            the acceptance question was asked and no measurement exists
+    unmeasurable-here     the acceptance question cannot be answered from this desk: it needs one file:line from the
+                          product tree, which does not resolve here. Counted and printed by check-landed-claims as
+                          `unmeasurable_here`; it is a gap in the desk's reach, not a debt of the desk's
+    unjudgeable           the question cannot be asked at all: the card pins no product path or file:line, so there is
+                          nothing to look for. Enters no total - not accepted, not landed, not pending
+
+A row may not sit in `accepted-pending-landing` unless someone can still land it. When the answer is "only the product
+tree can say", the cell says `unmeasurable-here`, and when the card never said where to look it says `unjudgeable`.

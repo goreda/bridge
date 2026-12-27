@@ -274,6 +274,11 @@ echo "== a returned row names where it landed (rule 186, 2026-12-23 03:10)"
 python3 tools/check-returned-landing.py || fail=1
 python3 tools/test-check-receipt-manifests-rule188.py >/dev/null || fail=1
 python3 tools/test-check-returned-landing.py >/dev/null || fail=1
+echo "== a landed row carries its own coordinates (2026-12-27, after in2-226)"
+# A row said `landed` with an empty verdict_source, target_tree, integrator and verified_at, and a note that
+# said the card was retired. Every gate asked about the verification type; none asked whether the row says
+# who landed it, where and when. This one asks the shape.
+python3 tools/check-landed-schema.py || fail=1
 echo "== a card packet carries a landing target (rule 187, 2026-12-23 03:15)"
 python3 tools/check-landing-target.py || fail=1
 python3 tools/check-dangling-landing-label.py || fail=1

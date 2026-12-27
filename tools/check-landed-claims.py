@@ -62,6 +62,9 @@ def main(argv):
     quiet = '--quiet' in argv
     now = datetime.datetime.now(datetime.timezone.utc)
     bad, pending, stale, landed, unmarked = [], 0, [], 0, []
+    unmeasurable = 0  # 2026-12-27: acceptance=unmeasurable-here - the question cannot be answered from
+                      # this desk and needs one file:line from the product tree. Counted and printed, never
+                      # folded into 'pending': a queue nobody can chase reads as work and is a gap.
     for n, r in rows():
         acc = r.get('acceptance', '')
         verified = r.get('landing_verified', '')
@@ -74,6 +77,8 @@ def main(argv):
             landed += 1
             if acc != 'landed':
                 unmarked.append((n, r.get('card', ''), acc or '(empty)'))
+        if acc == 'unmeasurable-here':
+            unmeasurable += 1
         if acc in ('accepted', 'accepted-pending-landing') and verified not in ('yes', 'recorded'):
             pending += 1
             when = r.get('dispatched_at', '')
@@ -101,9 +106,9 @@ def main(argv):
             print('STALE_ACCEPTED line=%d %s: accepted %d days ago, no landing commit, no named blocker'
                   % (n, card, age))
     oldest = max((a for a, _n, _c in stale), default=0)
-    print('LANDED_CLAIMS landed=%d landed_without_commit=%d accepted_pending_landing=%d stale_accepted=%d '
-          'stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d'
-          % (landed, len(bad), pending, len(stale), days, oldest, len(unj)))
+    print('LANDED_CLAIMS landed=%d landed_without_commit=%d accepted_pending_landing=%d unmeasurable_here=%d '
+          'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d'
+          % (landed, len(bad), pending, unmeasurable, len(stale), days, oldest, len(unj)))
     print('LANDED_CLAIMS_RED landed_without_commit=%d' % len(bad) if bad else 'LANDED_CLAIMS_OK landed_without_commit=0')
     return 1 if bad else 0
 
