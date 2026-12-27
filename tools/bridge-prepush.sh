@@ -170,21 +170,7 @@ run_gate python3 tools/check-queue-admission.py --ref || { echo "PREPUSH_REFUSED
 # for someone to remember `tools/land-patch.sh PATCH MSGFILE`, and the queue row's status was typed by hand - line 949
 # says `landed` with an empty `landing_commit`. A step with no actor is not a step, so the push offers the queue to the
 # runner, one packet per push. The runner refuses by name (L1-L7) and its refusals do not block other work: they are
-# printed, and a refusal older than the age main set (12 hours, the same-day budget) is a finding in the status line,
-# not a red here. Nothing is retried blindly - a refusal that repeats is a defect card.
-if [ -x tools/land-next.sh ] && [ -f desk-records/land-authority.tsv ]; then
-    _land_packet=$(awk -F'\t' 'NR>1 && $1 != "" {print $1; exit}' desk-records/land-authority.tsv)
-    if [ -n "${_land_packet:-}" ]; then
-        _land_out=$(tools/land-next.sh --repo "$root" --packet "$_land_packet" \
-                    --patch "$(awk -F'\t' -v p="$_land_packet" '$1==p {print $3; exit}' desk-records/land-authority.tsv)" \
-                    --message "$(awk -F'\t' -v p="$_land_packet" '$1==p {print $4; exit}' desk-records/land-authority.tsv)" \
-                    --authority desk-records/land-authority.tsv 2>&1)
-        echo "$_land_out" | grep -E 'LAND-NEXT verdict=|REFUSED ' || true
-        case "$_land_out" in
-            *"verdict=landed"*) echo "LAND_QUEUE_LANDED packet=$_land_packet" ;;
-            *"verdict=refused:"*) echo "LAND_QUEUE_REFUSED packet=$_land_packet code=$(printf '%s' "$_land_out" | sed -n 's/.*verdict=refused:\([A-Za-z0-9_-]*\).*/\1/p' | head -1) reason=$(printf '%s' "$_land_out" | grep -m1 'REFUSED ' | sed 's/^REFUSED [A-Z_]* - //')" ;;
-            *"verdict=already-landed"*) echo "LAND_QUEUE_ALREADY packet=$_land_packet" ;;
-            *) echo "LAND_QUEUE_UNVERIFIED packet=$_land_packet" ;;
-        esac
-    fi
-fi
+# printed and aged - a refusal older than the age main set (12 hours) is a finding in the status line, not a red here.
+# The offer step is its own file so it can be measured without pushing; a push that cannot run it says so rather than
+# skipping silently.
+bash tools/land-next-offer.sh --repo "$root" || echo "LAND_QUEUE_OFFER_UNMEASURED the offer step could not run, so no packet was offered and no refusal was aged"
