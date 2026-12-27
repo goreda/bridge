@@ -154,6 +154,7 @@ def main(argv):
                  prod_short, unknown_short, bare_swift))
     if emit:
         with open(emit, "w", encoding="utf-8") as fh:
+            fh.write("scope: the text of the named files; archive contents (.tar, .zip, .gz) are NOT opened\n")
             fh.write("hits=%d\nbare-line=%d\nproduct-sha=%d\nunresolved-hex=%d\nbare-file=%d\npins=%d\n"
                      % (total_hits, total_bare, total_prod, total_unknown, total_swift, total_pins))
     print("COORDINATES hits=%d pins=%d bare-line=%d product-sha=%d unresolved-hex=%d bare-file=%d (six fields, six sets: pins are "
