@@ -14,14 +14,12 @@ Three rules, each refusing rather than warning, because each is the shape the ow
                          names a product tree. A card may name a file; it may not carry the file.
   2. PRODUCT_DIFF        a unified diff, or a .patch/.diff file, that names a product path.
   3. LONG_CODE_BLOCK     a fenced block of more than 20 lines of product code inside a document.
-  4. PRODUCT_PATH_IN_RECORD  a product directory component, or a directory-qualified product path, in a table cell
-                         or a prose record the desk writes - docs/DISPATCH.tsv and docs/bridge/*.md. The component is
-                         the one rule 1 uses, widened to a bare component: archive/gor, Sources, Tests,
-                         Packages/gorav, gorav-tree. A bare file name is not a finding: a card that cannot name the
-                         file it is about is not a card, and a name is not a location. What leaves is the tree's
-                         shape - which directories exist and what lives where. The definition lives here because on
-                         2026-12-25 four scans of the same table gave 12, 15, 16 and 19: each had its own matcher,
-                         and the honest set was the union.
+  4. RECORD_PATHS         a product path inside a table cell or a prose record the desk writes. COUNTED AND PRINTED,
+                         NOT REFUSED. Block 2536 refuses content and names file paths among what may stay public; a
+                         card that cannot say which file it is about is not a card. This rule refused the path itself
+                         until 2026-12-27, when it held 25 card cells red for naming files the owner had said they may
+                         name - a gate stricter than the decision it enforces. The count stays on the line so the
+                         number is still visible; the refusal belongs to rules 1-3.
 
 What may stay public: cards, states, routing, interface descriptions, file paths, symbol names, test names, measured
 numbers and verdicts. The bridge's own tools and gates are not product source, and neither is a fixture that exists to
@@ -507,6 +505,7 @@ def main(argv=None):
     allow = allow_list()
     allow_r4 = allow_r4_list()
     findings = 0
+    path_notes = 0
 
     # The inventory: how much product source this tree still carries, against a baseline that may only go down.
     inv_files, inv_bytes, inv_swift, inv_dirs, inv_unreadable = product_inventory(root, allow)
@@ -630,9 +629,16 @@ def main(argv=None):
         if patterns:
             print('NO_SOURCE_RECORD_PATTERNS %s: %d pattern(s) allowed (a wildcard names a class, not a file): %s'
                   % (rel, len(patterns), " ".join(patterns[:6])))
-        for tok in toks:
-            findings += 1
-            print('NO_SOURCE_REFUSED %s: PRODUCT_PATH_IN_RECORD (literal): %s' % (rel, tok))
+        # Block 2536 (owner, 2026-12-25 01:25) refuses CONTENT, not location: the whole source file, the product
+        # diff, the 20+ line code block. It names "file paths" among what may stay public, because a card that
+        # cannot say which file it is about is not a card. This rule refused the path itself, which is stricter than
+        # the owner's decision, and on 2026-12-27 it held 25 card cells red for naming files the owner said they may
+        # name. The paths are counted and printed - the number stays visible - and they are not a finding.
+        if toks:
+            path_notes += len(toks)
+            print('NO_SOURCE_RECORD_PATHS %s: %d literal path(s) named and allowed - a name is not a location '
+                  '(block 2536 allows cards, states, routing, file paths): %s'
+                  % (rel, len(toks), " ".join(toks[:6])))
     # Rule 5: a sha that names no path and carries no pin word. The allow file names the cells that were already
     # there when the rule was written, so the rule measures what is added, not what it inherited.
     sha_allow = allow_sha_list()
