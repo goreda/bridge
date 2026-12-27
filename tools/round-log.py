@@ -79,7 +79,7 @@ def main():
         "wrong sha %s/%s/%s, queue pending %s full_packet %s not_built %s landing_assertion %s, "
         "pin_packets_2h %s cards_dispatched_2h %s returns_received_2h %s, pins unbound missing %s wrong %s, "
         "acceptance unrecorded %s accepted-pending-landing %s landed %s derived-not-verified %s unjudgeable %s "
-        "nothing-to-land %s no-ledger %s."
+        "nothing-to-land %s no-ledger %s unmeasurable-here %s pending-measurement %s."
         % (a.base,
            head_rem.group(1) if head_rem else "?", head_rem.group(1) if head_rem else "?",
            "0" if ret and ret.group(2) == "0" else "?",
@@ -92,7 +92,7 @@ def main():
            field(pins, "unbound_pin_missing"), field(pins, "unbound_pin_wrong"),
            field(acc, "unrecorded"), field(acc, "accepted-pending-landing"), field(acc, "landed"),
            field(acc, "derived-not-verified"), field(acc, "unjudgeable"), field(acc, "nothing-to-land"),
-           field(acc, "no-ledger")))
+           field(acc, "no-ledger"), field(acc, "unmeasurable-here"), field(acc, "pending-measurement")))
     cut = field(queue, "pending")
     if cut == "0":
         numbers += " Cut carried zero cards: the queue holds no un-cut row."
