@@ -26,6 +26,14 @@ PATTERNS = {
     "Sources/": re.compile(r"\bSources/[A-Za-z0-9_+-]+"),
     "bytes": re.compile(r"\b\d+\s*(?:B|bytes)\b"),
 }
+# A line number that lost its file name is still a coordinate: the rule says a row carries no line number, not no
+# "file:line". It gets its own field and is never folded into file:line, because one number that means two things is
+# the defect this counter exists to stop. A clock time, a ratio or a port is not a line number and is not counted:
+# the lookbehind refuses a token that follows a digit, which is what a clock time is.
+BARE_COLON = re.compile(r"(?<![0-9A-Za-z_]):[0-9]{1,4}(?![0-9])")
+# A pass/fail tally ("FAIL lines 0/0/0") is a count of lines, not a reference to one, so a slash after the
+# number rules it out.
+BARE_WORD = re.compile(r"\blines?\s+[0-9]{1,4}\b(?!/)")
 
 
 def resolves(token):
@@ -71,24 +79,29 @@ def main(argv):
         files.append(argv[i])
         i += 1
     files = files or FILES
-    total_hits = total_pins = 0
+    total_hits = total_pins = total_bare = 0
     print("rule: a 40-hex token that resolves as a commit in this repository is a packet pin, not a hit; a token in a "
-          "named pin column is never a hit; the three other patterns are hits wherever they appear")
+          "named pin column is never a hit; the three path/byte patterns are hits wherever they appear; a line number "
+          "without a file name is a bare-line coordinate and is counted on its own, never folded into file:line")
     for f in files:
         text = read(rev, f)
         if text is None:
             continue
         body = free_text(text, f)
         counts = {k: len(v.findall(body)) for k, v in PATTERNS.items()}
+        bare = len(BARE_COLON.findall(body)) + len(BARE_WORD.findall(body))
         tokens = set(SHA40.findall(body))
         pins = {t for t in tokens if resolves(t)}
         hits = tokens - pins
         total = sum(counts.values()) + len(hits)
         total_hits += total
         total_pins += len(pins)
-        print("%-24s hits=%-5d (file:line %-4d Sources/ %-4d bytes %-4d sha %-3d) pins=%d"
-              % (f, total, counts["file:line"], counts["Sources/"], counts["bytes"], len(hits), len(pins)))
-    print("COORDINATES hits=%d pins=%d (pins are allowed by the rule and are not part of hits)" % (total_hits, total_pins))
+        total_bare += bare
+        print("%-24s hits=%-5d (file:line %-4d Sources/ %-4d bytes %-4d sha %-3d) pins=%-3d bare-line=%d"
+              % (f, total, counts["file:line"], counts["Sources/"], counts["bytes"], len(hits), len(pins), bare))
+    print("COORDINATES hits=%d pins=%d bare-line=%d (three fields, three sets: pins are allowed by the rule and are "
+          "not hits; a bare line number is a coordinate that lost its file name and is its own count)"
+          % (total_hits, total_pins, total_bare))
     return 0
 
 
