@@ -98,7 +98,19 @@ def main():
             c = ln.split('\t')
             if len(c) >= 2 and c[0].strip() and c[1].strip():
                 landing_refs.setdefault(c[0].strip(), []).append(c[1].strip())
+    # 2026-12-27 (main's red on in2-220/in2-221): a `yes` row means "the landing is visible in THIS repository", and
+    # the check for it resolves a commit out of the local object store. A shallow clone (--depth) or an export without
+    # .git cannot see those commits, so the same rows go red in one tree and green in another. That is the object set
+    # failing, not the row: a gate that cannot see the object may not report the row as wrong. It says it could not
+    # measure and leaves the verdict to a clone that can - the same contract the product's provider-link-gate uses
+    # (exit 3 = could not measure, never green, never a red against the row).
+    try:
+        shallow = subprocess.run(['git', 'rev-parse', '--is-shallow-repository'], capture_output=True, text=True,
+                                 timeout=20).stdout.strip() == 'true'
+    except Exception:
+        shallow = False
     findings, need, closed, empty = [], set(), 0, 0
+    unmeasured = []
     unverified = 0
     for n, ln in enumerate(lines[1:], start=2):
         if not ln.strip():
@@ -151,8 +163,13 @@ def main():
         if verified == 'yes':
             refs = [r for r in landing_refs.get(card, []) if resolves(r)]
             if not refs:
-                findings.append('%s:%d LANDING_VERIFIED_UNRESOLVABLE %s landing_verified=yes but no clearance ref for '
-                                'this card resolves in this repository' % (a.dispatch, n, card))
+                if shallow:
+                    unmeasured.append('%s:%d LANDING_VERIFIED_NOT_MEASURABLE %s landing_verified=yes and no clearance '
+                                      'ref resolves here, but this clone is shallow: the commit is not in this object '
+                                      'set, which is not the row being wrong' % (a.dispatch, n, card))
+                else:
+                    findings.append('%s:%d LANDING_VERIFIED_UNRESOLVABLE %s landing_verified=yes but no clearance ref '
+                                    'for this card resolves in this repository' % (a.dispatch, n, card))
         elif verified == 'recorded':
             refs = landing_refs.get(card, [])
             dg = hashlib.sha256(cells[ci].encode()).hexdigest()
@@ -231,16 +248,26 @@ def main():
             print('LANDED_NO_LANDING_REF_DEBT_DROPPED %s' % card)
     for card in sorted(set(baseline) - need):
         findings.append('%s BASELINE_STALE %s the row no longer needs the exception' % (a.baseline, card))
+    for m in unmeasured:
+        print(m)
     for f in findings:
         print(f)
     print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d object_set=%s'
           % (len([l for l in lines[1:] if l.strip()]), closed, empty, len(need), len(need & set(baseline)), len(baseline), len(findings),
              ','.join(os.path.basename(os.path.abspath(d)) or d for d in trees) or 'NONE'))
     # 2026-12-25 (main): bare pass token; the row count and the finding count go on the verdict line.
-    print(('DISPATCH_VERDICT_RED rows=%d findings=%d' % (len([l for l in lines[1:] if l.strip()]), len(findings)))
-          if findings else
-          ('DISPATCH_VERDICT_OK rows=%d findings=0' % len([l for l in lines[1:] if l.strip()])))
-    return 1 if findings else 0
+    # 2026-12-27: one verdict token per run. A run that could not measure may not also print OK - the two would be
+    # read as the same result by whoever greps the last line.
+    nrows = len([l for l in lines[1:] if l.strip()])
+    if findings:
+        print('DISPATCH_VERDICT_RED rows=%d findings=%d' % (nrows, len(findings)))
+        return 1
+    if unmeasured:
+        print('DISPATCH_VERDICT_NOT_MEASURABLE rows=%d findings=0 unmeasured=%d - fetch the history (git fetch '
+              '--unshallow) and run again; this object set cannot answer the question' % (nrows, len(unmeasured)))
+        return 3
+    print('DISPATCH_VERDICT_OK rows=%d findings=0' % nrows)
+    return 0
 
 if __name__ == '__main__':
     sys.exit(main())
