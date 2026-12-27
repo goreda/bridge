@@ -784,3 +784,7 @@ Base `250ff353d`. placed 0 (product files in HEAD that no ledger row covers; HEA
 round 371 | 2026-12-27 11:43 +03 | desk seat (croupier) | **the mutant card was cut this round; the queue holds two cards cut and not landed**
 
 Base `213313bef`. placed 0 (product files in HEAD that no ledger row covers; HEAD_REMAINDER files=0), pulled 0 (return directories with no pulled mark; returns 496 unmarked 0), deliveries 22 unrowed 0, wrong sha 0/0/0, queue pending 2 full_packet 0 not_built 2 landing_assertion 0, pin_packets_2h 2 cards_dispatched_2h 2 returns_received_2h 0, pins unbound missing 0 wrong 0, acceptance unrecorded 838 accepted-pending-landing 14 landed 10 derived-not-verified 42 unjudgeable 85 nothing-to-land 2 no-ledger 3.
+
+round 372 | 2026-12-27 13:00 +03 | desk seat (croupier) | **queue holds 2 card(s) cut and not landed; no new arrival**
+
+Base `fade1ed96`. placed 0 (product files in HEAD that no ledger row covers; HEAD_REMAINDER files=0), pulled 0 (return directories with no pulled mark; returns 496 unmarked 0), deliveries 22 unrowed 0, wrong sha 0/0/0, queue pending 2 full_packet 0 not_built 2 landing_assertion 0, pin_packets_2h 1 cards_dispatched_2h 1 returns_received_2h 0, pins unbound missing 0 wrong 0, acceptance unrecorded 838 accepted-pending-landing 14 landed 10 derived-not-verified 42 unjudgeable 85 nothing-to-land 2 no-ledger 3.
