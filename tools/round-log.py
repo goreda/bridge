@@ -102,7 +102,8 @@ def main():
         "wrong sha %s/%s/%s, queue pending %s full_packet %s not_built %s landing_assertion %s, "
         "pin_packets_2h %s cards_dispatched_2h %s returns_received_2h %s, pins unbound missing %s wrong %s, "
         "acceptance unrecorded %s accepted-pending-landing %s landed %s derived-not-verified %s unjudgeable %s "
-        "nothing-to-land %s no-ledger %s unmeasurable-here %s pending-measurement %s."
+        "nothing-to-land %s no-ledger %s unmeasurable-here %s pending-measurement %s (these are rows=, not cards=; "
+        "the ledger holds one row per dispatch, so a card that went out twice counts twice)."
         % (a.base,
            head_rem.group(1) if head_rem else "?", head_rem.group(1) if head_rem else "?",
            "0" if ret and ret.group(2) == "0" else "?",

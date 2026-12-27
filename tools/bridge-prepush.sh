@@ -108,6 +108,9 @@ run_gate() {
 run_gate python3 tools/test-push-record-path.py || { echo "PREPUSH_REFUSED the push script and the coverage counter do not agree on one record file, or the write cannot run"; exit 1; }
 # A commit message says what changed, not where the product keeps it. The coordinate form is refused; the bare file
 # name stays, because naming the file a stub stands in for is legitimate and the last fifty commits showed it.
+# A row that names its own packet as the one it superseded says the packet replaced itself. The four rows that carry
+# it from before this check are listed as known-bad and kept; a new one is a named refusal.
+run_gate python3 tools/check-supersede-self.py || { echo "PREPUSH_REFUSED check-supersede-self.py found a ledger row whose superseded_packet_commit equals its packet_commit"; exit 1; }
 run_gate python3 tools/check-commit-coordinates.py || { echo "PREPUSH_REFUSED check-commit-coordinates.py found a commit message naming a product file and line"; exit 1; }
 run_gate python3 tools/gen-acceptance-doc.py --check || { echo "PREPUSH_REFUSED the acceptance vocabulary and the doc disagree; edit docs/bridge/ACCEPTANCE-VALUES.tsv and run tools/gen-acceptance-doc.py"; exit 1; }
 run_gate python3 tools/check-bridge-no-source.py --changed || { echo "PREPUSH_REFUSED check-bridge-no-source.py found product source in this push; it does not go on the public bridge"; exit 1; }
