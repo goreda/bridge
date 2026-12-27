@@ -98,6 +98,9 @@ a measurement gap.
     nothing-to-land       the card was accepted and there is no change to land: it is a measurement card. Counted and
                           printed apart from the pending queue, because a measurement card can never land and keeping
                           it in the queue makes the queue say something untrue
+    stale-pin             the card's claim was true when it was cut and the byte it pinned has changed since: it is
+                          measurable, but what is measured is no longer what the card says. Not a defect and not a
+                          landing debt - a pin that has to be re-cut against today or retired
     pending-measurement   the claim is countable, but not from this desk: the lane that holds the tree measures it. The
                           row names the target file and line. Not a landing debt and not `unmeasurable-here` - that one
                           is for a claim nothing anywhere can answer
