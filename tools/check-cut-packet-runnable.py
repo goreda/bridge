@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""A cut packet must be runnable: a new packet directory with no run.sh measures nothing.
+
+A packet that carries a task and no way to run it looks like work and is not: today one such packet was cut, named for a
+gate that proves it can fail, with no run of its own. This refuses that at the push, naming the packet, rather than
+leaving it for the lab to discover.
+
+Usage: check-cut-packet-runnable.py [--changed]
+"""
+import os
+import subprocess
+import sys
+import pathlib
+import gate_line
+
+
+def changed_packet_dirs():
+    base = subprocess.run(["git", "merge-base", "HEAD", "origin/main"], capture_output=True, text=True).stdout.strip()
+    if not base:
+        base = "HEAD~1"
+    r = subprocess.run(["git", "diff", "--name-only", "--diff-filter=A", base, "HEAD"],
+                       capture_output=True, text=True)
+    dirs = set()
+    for line in r.stdout.split("\n"):
+        p = line.strip()
+        if p.startswith("packets/dia-") and p.count("/") >= 2:
+            dirs.add("/".join(p.split("/")[:3]))
+    return sorted(dirs)
+
+
+def main(argv):
+    # A gate that cannot be shown to fail is not a gate. The test injects the directories it wants measured.
+    injected = os.environ.get("CUT_PACKET_RUNNABLE_DIRS")
+    dirs = [d for d in injected.split(":") if d] if injected else changed_packet_dirs()
+    bad = []
+    for d in dirs:
+        root = pathlib.Path(d)
+        if not root.is_dir():
+            continue
+        if not (root / "run.sh").exists():
+            bad.append(d)
+    if bad:
+        for d in bad:
+            print("CUT_PACKET_RUNNABLE_RED %s has no run.sh, so the packet measures nothing" % d)
+        return 1
+    if not dirs:
+        print(gate_line.nothing("CUT_PACKET_RUNNABLE", "no new packet directory in this run's diff"))
+        return 0
+    print(gate_line.ok("CUT_PACKET_RUNNABLE", len(dirs), unit="packets"))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
