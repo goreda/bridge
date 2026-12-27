@@ -1,19 +1,21 @@
-# Per-file counts of the product-location class when it was introduced (2026-12-27).
-# A row may fall as coordinates are replaced with descriptions; a row may not rise, and a path with no row
-# may not appear. The class is about where, not what: the meaning stays, the coordinate goes.
-# The rows below are quoted Swift compiler diagnostics kept as evidence: a quoted diagnostic keeps its text,
-# and rewriting one would falsify the record it proves. The authored coordinates in the same stub set were
-# replaced with descriptions of the call site on 2026-12-27.
+# Per-file counts of the product-location and product-file-name classes when they were introduced (2026-12-27).
+# A row may fall as a coordinate is replaced with a description of the call site; a row may not rise, and a path
+# with no row may not appear.
 #
-# INVENTORY of the bare form (a product file named without a line number), measured 2026-12-27 on the tree:
-#   63,880 lines in 3,411 files, 419 distinct product file names. By surface: build log 15,718 | markdown doc 12,730 |
-#   mirror json 11,753 | tsv record 10,618 | other 7,103 | snapshot 5,952 | swift source/comment 6.
-#   12,443 of those lines read as a quoted compiler diagnostic - the largest single part is the product's own output,
-#   not a coordinate anyone wrote. It is an inventory, not a gate: a gate over 60,000 lines of logs and quotations
-#   would bury a real red under its own noise. Judged here: the stubs and the markdown the desk writes.
+# INVENTORY of the bare form (a product file named without a line number), measured 2026-12-27:
+#   63,880 lines in 3,411 files, 419 distinct product file names.
+#   build log 15,718 | markdown doc 12,730 | mirror json 11,753 | tsv record 10,618 | snapshot 5,952
+#     = 56,771 lines, 88.9% of the total, in five named categories
+#   swift source/comment 6  = the desk's own prose, rewritten where it named a file
+#   unclassified 7,103      = NOT attributed to any category. It is not called a quotation, a log or a record,
+#                             because nobody has looked at it.
+#   12,443 lines contain an error or warning phrase and read like a quoted compiler diagnostic. That is a separate
+#   heuristic over the same lines, not the remainder of the five categories.
 #
-# path<TAB>class<TAB>count - a row may fall, a row may not rise, and a path with no row may not appear.
-# path<TAB>class<TAB>count - a row may fall, a row may not rise, and a path with no row may not appear.
+# This is an inventory, not a gate: a gate over 60,000 lines of logs, records and quotations would bury a real red
+# under its own noise. Judged here: the rig stubs and the markdown the desk writes.
+#
+# path<TAB>class<TAB>count
 rig/swift-check/stubs-20261225a/VERSION.md	PRODUCT_LOCATION	6
 rig/swift-check/stubs-20261226a/DELTA-20261226a.tsv	PRODUCT_LOCATION	2
 rig/swift-check/stubs-20261226a/VERSION.md	PRODUCT_LOCATION	6
