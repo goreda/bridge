@@ -98,6 +98,9 @@ a measurement gap.
     nothing-to-land       the card was accepted and there is no change to land: it is a measurement card. Counted and
                           printed apart from the pending queue, because a measurement card can never land and keeping
                           it in the queue makes the queue say something untrue
+    no-ledger             the card rests on a record that exists in no tree today: nothing to measure, and nothing a
+                          landing could restore. Not a landing debt and not unmeasurable - the record itself was never
+                          produced or was never committed
     stale-pin             the card's claim was true when it was cut and the byte it pinned has changed since: it is
                           measurable, but what is measured is no longer what the card says. Not a defect and not a
                           landing debt - a pin that has to be re-cut against today or retired

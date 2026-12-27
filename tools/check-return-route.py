@@ -49,7 +49,7 @@ ROUTE = ("target_tree", "integrator")
 # desk for a counterpart, not a lane: its integrator cell is EMPTY on purpose and empty is not a defect. The same holds
 # for a card the desk cannot measure here and for one that is a measurement with nothing to land. Those rows are printed
 # as DESK_RUN_NO_INTEGRATOR and are not counted as missing routing.
-NO_LANDING = ("unmeasurable-here", "nothing-to-land", "unjudgeable", "pending-measurement", "stale-pin")
+NO_LANDING = ("unmeasurable-here", "nothing-to-land", "unjudgeable", "pending-measurement", "stale-pin", "no-ledger")
 RETURNED = ("returned", "returned-accepted", "returned-unlanded")
 WORDS = "words-only"
 # 2026-12-24 (main): `blocked` is a state, not a failure. A card can be returned, unlanded, and waiting on something

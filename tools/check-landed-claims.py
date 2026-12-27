@@ -64,6 +64,7 @@ def main(argv):
     bad, pending, stale, landed, unmarked = [], 0, [], 0, []
     witnessed = 0  # 2026-12-27: a landing a named lane measured, with no record to point at. Counted
                   # apart from `landed` so the number of landings that rest on a witness stays visible.
+    no_ledger = 0  # 2026-12-27: acceptance=no-ledger - the record the card rests on is in no tree.
     stale_pin = 0  # 2026-12-27: acceptance=stale-pin - true when cut, the byte moved since. Not a defect.
     pending_measurement = 0  # 2026-12-27: acceptance=pending-measurement - the answer exists, it is with the lane
                              # that holds the tree. Not a landing debt, so it is counted and printed apart.
@@ -89,6 +90,8 @@ def main(argv):
             landed += 1
             if acc != 'landed':
                 unmarked.append((n, r.get('card', ''), acc or '(empty)'))
+        if acc == 'no-ledger':
+            no_ledger += 1
         if acc == 'stale-pin':
             stale_pin += 1
         if acc == 'pending-measurement':
@@ -135,9 +138,9 @@ def main(argv):
             print('STALE_ACCEPTED line=%d %s: accepted %d days ago, no landing commit, no named blocker'
                   % (n, card, age))
     oldest = max((a for a, _n, _c in stale), default=0)
-    print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_commit=%d accepted_pending_landing=%d pending_measurement=%d stale_pin=%d nothing_to_land=%d unmeasurable_here=%d '
+    print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_commit=%d accepted_pending_landing=%d pending_measurement=%d stale_pin=%d no_ledger=%d nothing_to_land=%d unmeasurable_here=%d '
           'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d'
-          % (landed, witnessed, len(bad), pending, pending_measurement, stale_pin, nothing_to_land, unmeasurable, len(stale), days, oldest, len(unj)))
+          % (landed, witnessed, len(bad), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, len(stale), days, oldest, len(unj)))
     print('LANDED_CLAIMS_RED landed_without_commit=%d' % len(bad) if bad else 'LANDED_CLAIMS_OK landed_without_commit=0')
     return 1 if bad else 0
 
