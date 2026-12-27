@@ -1,6 +1,6 @@
 // AudioUnit: the default-output sink's surface, declared with Apple's signatures.
 //
-// Established by: Packages/gorav/Sources/GorAVMacShell/AudioUnitSink.swift -
+// Established by: the audio-unit sink in the mac shell -
 // :405 AudioComponentDescription(componentType:componentSubType:componentManufacturer:componentFlags:componentFlagsMask:),
 // :414 AudioComponentInstanceNew(comp, &u) with `var u: AudioUnit?`,
 // :429 AudioComponentInstanceDispose(unit), :459 AudioOutputUnitStop(unit),

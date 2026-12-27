@@ -1,4 +1,4 @@
-// CoreAudio: the device-enumeration surface AudioUnitSink.swift uses.
+// CoreAudio: the device-enumeration surface the audio-unit sink uses.
 //
 // Established by: the app target's call sites for this surface (not named here: this file is public).
 // AudioObjectGetPropertyData / AudioObjectGetPropertyDataSize with an

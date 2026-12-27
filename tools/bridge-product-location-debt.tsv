@@ -4,6 +4,137 @@
 # The rows below are quoted Swift compiler diagnostics kept as evidence: a quoted diagnostic keeps its text,
 # and rewriting one would falsify the record it proves. The authored coordinates in the same stub set were
 # replaced with descriptions of the call site on 2026-12-27.
-rig/swift-check/stubs-20261225a/VERSION.md	6
-rig/swift-check/stubs-20261226a/DELTA-20261226a.tsv	2
-rig/swift-check/stubs-20261226a/VERSION.md	6
+#
+# INVENTORY of the bare form (a product file named without a line number), measured 2026-12-27 on the tree:
+#   63,880 lines in 3,411 files, 419 distinct product file names. By surface: build log 15,718 | markdown doc 12,730 |
+#   mirror json 11,753 | tsv record 10,618 | other 7,103 | snapshot 5,952 | swift source/comment 6.
+#   12,443 of those lines read as a quoted compiler diagnostic - the largest single part is the product's own output,
+#   not a coordinate anyone wrote. It is an inventory, not a gate: a gate over 60,000 lines of logs and quotations
+#   would bury a real red under its own noise. Judged here: the stubs and the markdown the desk writes.
+#
+# path<TAB>class<TAB>count - a row may fall, a row may not rise, and a path with no row may not appear.
+# path<TAB>class<TAB>count - a row may fall, a row may not rise, and a path with no row may not appear.
+rig/swift-check/stubs-20261225a/VERSION.md	PRODUCT_LOCATION	6
+rig/swift-check/stubs-20261226a/DELTA-20261226a.tsv	PRODUCT_LOCATION	2
+rig/swift-check/stubs-20261226a/VERSION.md	PRODUCT_LOCATION	6
+docs/bridge/BRIDGE-LOG.md	PRODUCT_FILE_NAME	40
+docs/bridge/DESK-RULES.md	PRODUCT_FILE_NAME	2
+docs/bridge/LEDGER-AUDIT.md	PRODUCT_FILE_NAME	1
+docs/bridge/POOL-STALENESS.md	PRODUCT_FILE_NAME	2
+docs/feed/2330-RETURNS-RECORD.md	PRODUCT_FILE_NAME	1
+docs/feed/PLACED-COLUMNS.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/1ns-404/KILLED.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-001/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-1ns-001/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-002/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-003/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-1ns-003/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-004/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-1ns-004/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-005/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-1ns-005/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-006/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-007/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-1ns-007/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-008/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-1ns-008/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-009/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-1ns-009/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-010/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-1ns-010/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-011/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-013/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-014/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-015/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-016/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-1ns-016/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-017/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-018/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-019/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-1ns-019/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-1ns-020/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-001/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-002/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-003/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-005/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-in2-005/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-006/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-in2-006/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-007/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-in2-007/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-008/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-in2-008/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-009/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-010/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-230/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-in2-230/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-231/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-232/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-233/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-234/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-in2-234/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-235/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-236/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-237/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-in2-237/TODO.md	PRODUCT_FILE_NAME	2
+docs/feed/specs/cand-in2-238/KILLED.md	PRODUCT_FILE_NAME	1
+docs/feed/specs/cand-in2-238/TODO.md	PRODUCT_FILE_NAME	2
+docs/gor/PP-SPLIT-CROP-VIEW.md	PRODUCT_FILE_NAME	6
+docs/gorav/EXPORT-REQUEST-20261210.md	PRODUCT_FILE_NAME	162
+docs/gorav/callerless-triage-desk.md	PRODUCT_FILE_NAME	10
+docs/review/1NS-CARDS-20261222.md	PRODUCT_FILE_NAME	8
+docs/review/PROMOTION-1ns-297.md	PRODUCT_FILE_NAME	3
+docs/rig-typecheck-research.md	PRODUCT_FILE_NAME	35
+docs/run5-seek-contract.md	PRODUCT_FILE_NAME	3
+rig/swift-check/README.md	PRODUCT_FILE_NAME	2
+rig/swift-check/bootstrap.sh	PRODUCT_FILE_NAME	1
+rig/swift-check/run.sh	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261225a/ApplicationServices/ApplicationServices.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261225a/Compression/Compression.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261225a/CoreML/CoreML.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261225a/CoreText/CoreText.swift	PRODUCT_FILE_NAME	2
+rig/swift-check/stubs-20261225a/IOKit/iokit.h	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261225a/MANIFEST.md	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261225a/OpenGL/gl3.h	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261225a/OpenGL/module.modulemap	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261225a/ScreenCaptureKit/ScreenCaptureKit.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261225a/Vision/Vision.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261225a/XCTest/XCTest.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261225a/os/os.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261226a/ApplicationServices/ApplicationServices.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261226a/Compression/Compression.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261226a/CoreML/CoreML.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261226a/CoreText/CoreText.swift	PRODUCT_FILE_NAME	2
+rig/swift-check/stubs-20261226a/IOKit/iokit.h	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261226a/MANIFEST.md	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261226a/OpenGL/gl3.h	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261226a/OpenGL/module.modulemap	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261226a/ScreenCaptureKit/ScreenCaptureKit.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261226a/Vision/Vision.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261226a/XCTest/XCTest.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-20261226a/os/os.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-e/ApplicationServices/ApplicationServices.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-e/Compression/Compression.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-e/CoreML/CoreML.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-e/CoreText/CoreText.swift	PRODUCT_FILE_NAME	2
+rig/swift-check/stubs-e/IOKit/iokit.h	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-e/MANIFEST.md	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-e/OpenGL/gl3.h	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-e/OpenGL/module.modulemap	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-e/ScreenCaptureKit/ScreenCaptureKit.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-e/Vision/Vision.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-e/XCTest/XCTest.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs-e/os/os.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs/ApplicationServices/ApplicationServices.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs/CommonCrypto/CommonCrypto.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs/Compression/Compression.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs/CoreML/CoreML.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs/CoreText/CoreText.swift	PRODUCT_FILE_NAME	2
+rig/swift-check/stubs/OpenGL/gl3.h	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs/OpenGL/module.modulemap	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs/PDFKit/PDFKit.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs/ScreenCaptureKit/ScreenCaptureKit.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs/WebKit/WebKit.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs/XCTest/XCTest.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/stubs/os/os.swift	PRODUCT_FILE_NAME	1
+rig/swift-check/swiftcheck.py	PRODUCT_FILE_NAME	10

@@ -1,6 +1,6 @@
-// CoreAudio: the device-enumeration surface AudioUnitSink.swift uses.
+// CoreAudio: the device-enumeration surface the audio-unit sink uses.
 //
-// Established by: Packages/gorav/Sources/GorAVMacShell/AudioUnitSink.swift -
+// Established by: the audio-unit sink in the mac shell -
 // AudioObjectGetPropertyData / AudioObjectGetPropertyDataSize with an
 // AudioObjectPropertyAddress, AudioObjectRemovePropertyListenerBlock with an
 // AudioObjectPropertyListenerBlock, kAudioObjectSystemObject,

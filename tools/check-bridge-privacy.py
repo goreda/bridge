@@ -193,11 +193,22 @@ def severity(kind, where):
     return 'WARN'
 
 
+def own_swift_names():
+    """The `.swift` names this repository carries itself. A name outside this set names someone else's file."""
+    p = subprocess.run(['git', 'ls-files', '*.swift'], capture_output=True, text=True)
+    return {os.path.basename(x) for x in p.stdout.split()}
+
+
+OWN_SWIFT_NAMES = own_swift_names()
+
+
 def classify(text):
     """First matching class for one line, or None."""
     text = ALLOWED_PATH_RX.sub('<allowed-path>', text)
     if PRODUCT_LOCATION.search(text):
         return 'PRODUCT_LOCATION'
+    if PRODUCT_FILE_NAME.search(text) and any(n not in OWN_SWIFT_NAMES for n in PRODUCT_FILE_NAME.findall(text)):
+        return 'PRODUCT_FILE_NAME'
     if MESSAGE_ID.search(text):
         return 'MESSAGE_ID'
     for rx, kind in ((HOME_MAC, 'HOME_PATH'), (HOME_LINUX, 'HOME_PATH_LINUX')):
@@ -245,6 +256,14 @@ PRODUCT_LOCATION_DEBT = 'tools/bridge-product-location-debt.tsv'
 # rest of the tree carries the same class in documents, logs and snapshots, and judging it there would refuse every
 # push until a backfill nobody ordered; those lines are counted and printed, not judged, and the reason is here.
 PRODUCT_LOCATION_SCOPE = ('rig/swift-check/',)
+# The bare form: a product file named without a line number. Judged in the same stubs and in the documents the desk
+# writes; counted and printed everywhere else. The vocabulary is structural - a `.swift` name this repository does
+# not itself carry - because holding the product's file names here would publish the list this class is about.
+PRODUCT_FILE_NAME = re.compile(r'\b[A-Za-z0-9_-]+\.swift\b')
+def in_product_name_scope(path):
+    """Where the bare form is judged: the rig's stubs, and the markdown the desk writes. A ledger row or a log
+    line is a record of what happened, not a description of the product, so it is counted and not judged."""
+    return path.startswith('rig/swift-check/') or (path.startswith('docs/') and path.endswith('.md'))
 
 
 def product_location_debt():
@@ -259,8 +278,10 @@ def product_location_debt():
             if not line.strip() or line.startswith('#'):
                 continue
             parts = line.rstrip('\n').split('\t')
-            if len(parts) >= 2 and parts[1].strip().isdigit():
-                debt[parts[0]] = int(parts[1])
+            if len(parts) >= 3 and parts[2].strip().isdigit():
+                debt[(parts[1], parts[0])] = int(parts[2])
+            elif len(parts) == 2 and parts[1].strip().isdigit():
+                debt[('PRODUCT_LOCATION', parts[0])] = int(parts[1])
     return debt
 
 
@@ -281,7 +302,7 @@ def changed_paths(root):
 def file_hits(root, paths=None):
     """One git grep over the tracked tree, at git speed, or over the changed paths only."""
     rx = '|'.join(p.pattern for p in (MESSAGE_ID, HOME_MAC, HOME_LINUX, SESSION_ID, STAMP, RELEASE_TAG,
-                                    RESOLUTION, MEDIA_FILE, PRODUCT_LOCATION))
+                                    RESOLUTION, MEDIA_FILE, PRODUCT_LOCATION, PRODUCT_FILE_NAME))
     p = subprocess.run(['git', '-C', root, 'grep', '-n', '-I', '-P', '-e', rx, '--'] + (paths or []),
                        capture_output=True, text=True)
     if p.returncode not in (0, 1):
@@ -464,6 +485,7 @@ def main():
     fails = 0
     debt = product_location_debt()
     product_location_by_path = {}
+    product_name_by_path = {}
     for raw in file_hits(a.root, scope):
         parts = raw.split(':', 2)
         if len(parts) < 3:
@@ -485,6 +507,8 @@ def main():
         sev = severity(kind, where)
         if kind == 'PRODUCT_LOCATION' and path.startswith(PRODUCT_LOCATION_SCOPE):
             product_location_by_path[path] = product_location_by_path.get(path, 0) + 1
+        if kind == 'PRODUCT_FILE_NAME' and in_product_name_scope(path):
+            product_name_by_path[path] = product_name_by_path.get(path, 0) + 1
         total += 1
         if sev == 'FAIL':
             fails += 1
@@ -585,20 +609,24 @@ def main():
     # a row may not rise, and a path with no row may not appear. A class that prints only when it fires reads as a
     # class that does not exist.
     grown = []
-    for path, n in sorted(product_location_by_path.items()):
-        was = debt.get(path, 0)
-        if n > was:
-            grown.append((path, was, n))
+    for kind, by_path in (('PRODUCT_LOCATION', product_location_by_path), ('PRODUCT_FILE_NAME', product_name_by_path)):
+        for path, n in sorted(by_path.items()):
+            was = debt.get((kind, path), 0)
+            if n > was:
+                grown.append((kind, path, was, n))
     out_of_scope = by_kind.get('PRODUCT_LOCATION', 0) - sum(product_location_by_path.values())
     print('product-location: %d line%s in %d file%s, debt_rows=%d grown=%d scope=%s'
           % (sum(product_location_by_path.values()), '' if sum(product_location_by_path.values()) == 1 else 's',
              len(product_location_by_path), '' if len(product_location_by_path) == 1 else 's', len(debt), 0,
              '/'.join(PRODUCT_LOCATION_SCOPE) + '**'))
+    print('product-file-name: %d line%s in %d file%s, judged in the stubs and in docs markdown only'
+          % (sum(product_name_by_path.values()), '' if sum(product_name_by_path.values()) == 1 else 's',
+             len(product_name_by_path), '' if len(product_name_by_path) == 1 else 's'))
     print('product-location out of scope: %d line%s in the rest of the tree, counted and not judged - the class is '
           'judged where it is fixable in one sitting, and a backfill of the documents was not ordered'
           % (out_of_scope, '' if out_of_scope == 1 else 's'))
-    for path, was, n in grown[:20]:
-        print('  PRODUCT_LOCATION_GROWN %s debt=%d found=%d - the class may only shrink; describe where the call '
+    for kind, path, was, n in grown[:20]:
+        print('  %s_GROWN %s debt=%d found=%d - the class may only shrink; describe where the call '
               'sits instead of naming the product file and line' % (path, was, n))
     if len(grown) > 20:
         print('  ... %d more grown paths not printed' % (len(grown) - 20))
