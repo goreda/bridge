@@ -29,6 +29,15 @@ name: bridge privacy gate
 # nothing; this account has no hosted capacity, so the job never ran once. The gate is not lost:
 # tools/bridge-prepush.sh runs it in front of the push, and tools/bridge-push.sh refuses a push that skipped it.
 # workflow_dispatch stays, so a human can still start it the day a hosted runner exists.
+#
+# BRANCH PROTECTION 2026-12-27 14:48 (ops): main's required status check "privacy" was REMOVED, because a required
+# check that cannot run is not a check. It requested a hosted runner this account does not have, so it never ran,
+# and every push bypassed it - the push succeeded and printed the bypass, which is how a bypass becomes background
+# noise. The gate that actually runs is tools/bridge-prepush.sh, enforced by tools/bridge-push.sh; that is the
+# door. Force pushes and deletions stay off, and the pull-request rule stays (zero approvals), which binds anyone
+# who is not an admin; the delivery token is an admin and bypasses it, and that is written here rather than
+# pretended otherwise. Measured after the change: required_status_checks=none, enforce_admins=false,
+# allow_force_pushes=false, allow_deletions=false, required_approving_review_count=0.
 on:
   workflow_dispatch:
 
