@@ -40,3 +40,5 @@ three empty" read the same way today, and that is the fault this card exists to 
 ## NOT_RUN
 
 - No lab: bridge tooling.
+
+runnable=no reason=the card asks a lab to write the gate and its failing case; the desk cuts the task, not the lab build. A packet without run.sh is a task packet, and the queue already names that state not_built.

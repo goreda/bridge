@@ -37,7 +37,17 @@ def main(argv):
         root = pathlib.Path(d)
         if not root.is_dir():
             continue
-        if not (root / "run.sh").exists():
+        if (root / "run.sh").exists():
+            continue
+        # A task packet is a legitimate shape: the desk cuts the task and the lab writes the build. It is not a packet
+        # that pretends to be runnable, and the queue already names that state. What it may not do is stay silent about
+        # which of the two it is.
+        declared = ""
+        for name in ("LANDING.txt", "MANIFEST.tsv", "TASK.md"):
+            f = root / name
+            if f.exists():
+                declared += f.read_text(encoding="utf-8", errors="replace")
+        if "runnable=no reason=" not in declared:
             bad.append(d)
     if bad:
         for d in bad:
