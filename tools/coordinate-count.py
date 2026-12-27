@@ -30,7 +30,9 @@ SHORT = re.compile(r"(?<![0-9A-Za-z])(?=[0-9a-f]{0,11}[a-f])[0-9a-f]{7,12}(?![0-
 PATTERNS = {
     "file:line": re.compile(r"\b[A-Za-z0-9_+-]+\.swift:\d+"),
     "Sources/": re.compile(r"\bSources/[A-Za-z0-9_+-]+"),
-    "bytes": re.compile(r"\b\d+\s*(?:B|bytes)\b"),
+    # "block 0205 B" is a block identifier, not a byte count: a bare B after a number is a unit only when the number
+    # is not part of a block or packet name. The lookbehind refuses the two words the desk writes before a block number.
+    "bytes": re.compile(r"(?<!block )(?<!blocks )(?<!blok )\b\d[\d,]*\s+(?:B|bytes)\b"),
 }
 # A line number that lost its file name is still a coordinate: the rule says a row carries no line number, not no
 # "file:line". It gets its own field and is never folded into file:line, because one number that means two things is
