@@ -45,6 +45,11 @@ def _commit():
 
 STATUS, CARD, WHEN = "status", "card", "dispatched_at"
 ROUTE = ("target_tree", "integrator")
+# 2026-12-27 (main): not every card owes a landing. A card whose acceptance sentence is "the desk runs run.sh" has the
+# desk for a counterpart, not a lane: its integrator cell is EMPTY on purpose and empty is not a defect. The same holds
+# for a card the desk cannot measure here and for one that is a measurement with nothing to land. Those rows are printed
+# as DESK_RUN_NO_INTEGRATOR and are not counted as missing routing.
+NO_LANDING = ("unmeasurable-here", "nothing-to-land", "unjudgeable")
 RETURNED = ("returned", "returned-accepted", "returned-unlanded")
 WORDS = "words-only"
 # 2026-12-24 (main): `blocked` is a state, not a failure. A card can be returned, unlanded, and waiting on something
@@ -127,8 +132,9 @@ def check(dispatch, grandfathered, emit=False):
     returned = [r for r in rows if is_returned(r, idx)]
     private = [r for r in returned if private_landing(r, idx)]
     blocked_rows = [(r, block_of(r, idx)) for r in rows if block_of(r, idx)[0]]
+    desk_run = [r for r in returned if r[idx['acceptance']].strip() in NO_LANDING]
     missing = [r for r in returned if not routed(r, idx) and not private_landing(r, idx)
-               and not block_of(r, idx)[0]]
+               and not block_of(r, idx)[0] and r[idx['acceptance']].strip() not in NO_LANDING]
     words = [r for r in rows if is_words(r, idx)]
     # 2026-12-27 (main): a card cut from today on names where it would land. Seventeen returned rows carry no target
     # tree at all, and the reason is not the ledger - it is that the card was cut without one, so when the return came
@@ -152,7 +158,7 @@ def check(dispatch, grandfathered, emit=False):
             continue
         if not r[idx['target_tree']].strip():
             no_target.append((r[idx['card']].strip(), r[idx['dispatched_at']].strip(), 'target_tree'))
-        elif not r[idx['integrator']].strip():
+        elif not r[idx['integrator']].strip() and r[idx['acceptance']].strip() not in NO_LANDING:
             no_target.append((r[idx['card']].strip(), r[idx['dispatched_at']].strip(), 'integrator'))
     missing_keys = {key_of(r, idx) for r in missing}
     grand = read_grandfathered(grandfathered)
@@ -193,6 +199,12 @@ def check(dispatch, grandfathered, emit=False):
             continue
         if age > BLOCK_DAYS:
             blocked_bad.append((key_of(r, idx)[0], "%d days" % age))
+    # counted, not listed: eighty-nine lines on every run is a gate nobody reads, and the point is only that these rows
+    # are NOT missing routing. A reader who wants one by name asks the table.
+    if desk_run:
+        print("DESK_RUN_NO_INTEGRATOR count=%d acceptance in (%s) - these cards' acceptance is run by the desk, so no lane "
+              "lands them and an empty integrator is not a defect"
+              % (len(desk_run), ', '.join(NO_LANDING)))
     for card, when, cell in no_target:
         print("DISPATCH_NO_TARGET %s dispatched %s with no %s (a card cut from 2026-12-27 on names where it lands and "
               "who lands it)" % (card, when, cell))
