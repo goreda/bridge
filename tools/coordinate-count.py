@@ -51,9 +51,19 @@ def resolves(token, repo="."):
                           capture_output=True).returncode == 0
 
 
+def in_path(text, pos, token):
+    """A revision inside a path is part of the path. The desk's rule allows a path, so it is not a coordinate."""
+    start = text.rfind(" ", 0, pos)
+    end = text.find(" ", pos + len(token))
+    word = text[start + 1:end if end != -1 else len(text)]
+    return "/" in word
+
+
 def short_split(text, product_repo):
     """Short revisions, split three ways: a product revision, a pin in this repository, or unresolved here."""
     tokens = set(SHORT.findall(text))
+    path_tokens = {t for t in tokens if any(in_path(text, m.start(), t) for m in SHORT.finditer(text) if m.group(0) == t)}
+    tokens = tokens - path_tokens
     product = {t for t in tokens if resolves(t, product_repo)}
     pins = {t for t in tokens - product if resolves(t)}
     unknown = tokens - product - pins
@@ -111,6 +121,9 @@ def main(argv):
         i += 1
     files = files or FILES
     total_hits = total_pins = total_bare = total_prod = total_unknown = total_swift = 0
+    print("scope: the text of the named files - paths, .swift names, line numbers, byte counts and short revisions. "
+          "The contents of archives (.tar, .zip, .gz) are NOT opened and are outside this count; a clean result here "
+          "says nothing about what is packed inside them")
     print("rule: a 40-hex token that resolves as a commit in this repository is a packet pin, not a hit; a token in a "
           "named pin column is never a hit; the three path/byte patterns are hits wherever they appear; a line number "
           "without a file name is a bare-line coordinate and is counted on its own, never folded into file:line; a "
