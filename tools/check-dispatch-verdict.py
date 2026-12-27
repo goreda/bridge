@@ -23,7 +23,13 @@ CLOSED = {'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'bl
           # 2026-12-26 (main, 21:23): these are STATES, not findings. The acceptance column gained
           # accepted-pending-landing and derived-not-verified today, and a gate that reads a new state as an open
           # verdict turns today's correction into twenty false reds tomorrow - and a gate nobody reads.
-          'accepted-pending-landing', 'derived-not-verified'}
+          'accepted-pending-landing', 'derived-not-verified',
+          # 2026-12-27 (the desk, main's proposal): a defect measured ABSENT at the tip, with no landing to
+          # point at. It is a closed state and it is NOT a landing: the row carries the reading (tree, date,
+          # file:line) and landing_verified stays unmeasured. Without this word such a row had to choose
+          # between `landed`, which claims a landing nobody can name, and `not-landed`, which says work is
+          # outstanding when nothing is.
+          'absent-at-tip'}
 
 def main():
     ap = argparse.ArgumentParser()

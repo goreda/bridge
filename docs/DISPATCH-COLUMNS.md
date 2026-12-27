@@ -6,11 +6,17 @@ return note, a seat's internal detail, an application quote, a shortened digest,
 
 ## `status` is a closed vocabulary
 
-The `status` cell takes exactly one of these fourteen words. Each is a distinct state and none substitutes for
+The `status` cell takes exactly one of these fifteen words. Each is a distinct state and none substitutes for
 another: `unlanded` and `returned` are not the same thing - one says the work is not in the tree, the other says it
 came back - and both can be true at once, which is why `unlanded` is not folded into `returned`.
 
-    landed        the work is in the target tree and an authorized check backs it (`landing_verified=yes`)
+    landed        the work is in the target tree and an authorized check backs it (`landing_verified=yes` when
+                  the landing is visible in this repository, `recorded` when the record lives in the product
+                  repository and is named in tools/landed-no-landing-ref-debt.txt)
+    absent-at-tip the defect is measured ABSENT at the tip and no landing is claimed: the row carries the
+                  reading (tree, date, file:line) and `landing_verified` stays `unmeasured`. Weaker than
+                  `landed` on purpose - it is an observation, not a landing, and it must not be used where the
+                  card's own change is demonstrably in the tree (that is `landed` with yes or recorded)
     not-landed    the work is not in the target tree
     returned      a return came back and it has not been landed (`landing_verified=no`)
     unlanded      the work is not in the tree, said without saying it came back

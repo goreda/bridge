@@ -36,7 +36,9 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DISPATCH = ROOT / 'docs' / 'DISPATCH.tsv'
 # A row whose state already says it is not waiting on a landing. Naming one of these is a named blocker.
-NOT_WAITING = {'blocked', 'parked', 'withdrawn', 'retired', 'superseded', 'void', 'not-a-card', 'not-landed'}
+NOT_WAITING = {'blocked', 'parked', 'withdrawn', 'retired', 'superseded', 'void', 'not-a-card', 'not-landed',
+               # 2026-12-27: absent-at-tip is not waiting on a landing - there is none to wait for.
+               'absent-at-tip'}
 BLOCKED_WORDS = re.compile(r'(?i)\b(blocked by|awaiting (the )?owner|owner decision|gate refused)\b')
 
 
