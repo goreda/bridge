@@ -30,7 +30,11 @@ PEER_SOURCE = re.compile(r'^(peer record|desk run) (\d{4}-\d{2}-\d{2}T)?\d{2}:\d
 # carries the same reference in its status.
 PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
 # A named measurement says what was measured and when, and no path anywhere in the cell.
-NAMED_MEASUREMENT = re.compile(r'^(measured|desk run|peer record)\b[^/:]*$')
+# A named measurement may carry a clock time, and a clock time has a colon: `measured 2026-12-27 05:33`. The old shape
+# excluded every colon so that a file:line citation could not be read as a measurement, and the cost was that the desk's
+# own way of writing a time never resolved (main, 2026-12-27). The guard stays, narrowed to what it was for: a path with
+# a line number.
+NAMED_MEASUREMENT = re.compile(r'^(measured|desk run|peer record)\b(?!.*\.(?:md|tsv):\d)[^/]*$')
 
 # The named-source shapes a cell may use. They live here so that a caller cannot be stricter than the resolver it
 # calls: main, 2026-12-27 - a gate that passed an empty list to `resolve` accepted only a `<file>:<line>` or a
