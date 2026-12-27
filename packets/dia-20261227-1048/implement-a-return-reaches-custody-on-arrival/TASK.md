@@ -27,6 +27,9 @@ Why did those two returns not reach custody. Three answers, and the fix is diffe
 - (b) a push step exists but the custody path is wrong: the 240 are outside for the same reason.
 - (c) those two arrived by another route - a lab writing directly, or something outside the card flow - and the rule's
   sentence "every return enters custody" does not describe what happens.
+- (d) a step exists and runs, in someone's hands, and was never written down. It looks like (a) from the record and it
+  is not (a): (a)'s fix is to write the step, (d)'s fix is to document a step that already works. A card that asks
+  three questions files (d) under one of them and hides the one that is true.
 
 The card does not assume the answer. It is cut because the weekly check measured the rule down, and the next step is
 the cause, not the backfill: the 240 are not to be backfilled until the cause is named.
@@ -39,6 +42,13 @@ the cause, not the backfill: the 240 are not to be backfilled until the cause is
 - if (b): the wrong path named, corrected, and the 240 shown to be outside for that reason;
 - if (c): the rule's sentence corrected to describe what actually happens, in the custody README and in the desk's
   return path, so the two do not disagree.
+
+## Revision
+
+r2, 2026-12-27 10:53 +03: the card gained the fourth answer, (d), after the desk said out loud that "a step could
+exist in someone's hands and never have been written down, which is (a) with a different fix". A question with three
+answers files the fourth under one of them; the target tree is told about the fourth on the dispatch row so it does
+not read the old question.
 
 ## NOT_RUN
 
