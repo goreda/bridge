@@ -1105,11 +1105,15 @@ public let NSRightArrowFunctionKey: Int = 0xF703
 // Apple AppKit: NSFont.systemFontSize is a class property (13 pt on macOS).
 public extension NSFont {
     class var systemFontSize: CGFloat { 13 }
+    // Apple AppKit: NSFont.menuFont is the menu-bar font (AppDelegate-Menu.swift:385).
+    class var menuFont: NSFont { NSFont() }
 }
 
-// Apple AppKit: NSAttributedString.Key.font, the key for the font attribute.
+// Apple AppKit: NSAttributedString.Key.font, the key for the font attribute, and .foregroundColor,
+// the key for the text colour (used by the menu row builder, AppDelegate-Menu.swift:385).
 public extension NSAttributedString.Key {
     static let font = NSAttributedString.Key("NSFont")
+    static let foregroundColor = NSAttributedString.Key("NSForegroundColor")
 }
 
 // DistributedNotificationCenter is Foundation's cross-process notification centre, re-exported by
