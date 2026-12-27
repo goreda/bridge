@@ -56,6 +56,7 @@ import sys
 
 SOURCE_EXT = ('.swift', '.c', '.h', '.m', '.mm', '.mjs', '.lua')
 RULE4_FROM = '2026-12-27'
+WIDE_PATH = re.compile(r'Sources/|\.swift|archive/gor|Packages/gorav')
 # No word boundary after the day: a dispatch stamp reads 2026-12-20T03:41, and \b between '20' and 'T' never
 # matches, so the first version of this read no card date at all and fell back to the note's own writing time.
 ROW_DATE = re.compile(r'(\d{4}-\d{2}-\d{2})')
@@ -774,8 +775,18 @@ def main(argv=None):
         print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list" counts facts about this gate\'s own allow list, which no longer matches the tree. The two are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
         return 1 if (findings or list_bad) else 0
     if residue_rows:
-        print('NO_SOURCE_RECORD_PATH_RESIDUE %d row(s) written before %s still carry a product path - counted, not '
-              'refused: desk revision 38 took effect on %s and the past is not rewritten' % (residue_rows, RULE4_FROM, RULE4_FROM))
+        # Two numbers, two sets, said out loud (main, 2026-12-27): the count this gate refuses on is not the total,
+        # and a reader who takes it for the total is reading a smaller tree than the one that exists.
+        _notes = base / "docs" / "DISPATCH-NOTES.tsv"
+        wider = 0
+        if _notes.is_file():
+            wider = sum(1 for _l in _notes.read_text(errors="replace").splitlines()
+                        if _l.strip() and not _l.startswith("#") and WIDE_PATH.search(_l))
+        print('NO_SOURCE_RECORD_PATH_RESIDUE %d row(s) in the records this gate reads carry a product path and are '
+              'dated before %s - counted, not refused: desk revision 38 took effect then, and the past is not '
+              'rewritten. The wider count is %d row(s) in docs/DISPATCH-NOTES.tsv carrying such a path anywhere, '
+              'whatever their date - two numbers, two sets, and the first is not the total.'
+              % (residue_rows, RULE4_FROM, wider))
     if undated:
         print('NO_SOURCE_RECORD_PATH_UNDATED %d row(s) carry a product path and no readable date - unverifiable, not '
               'exempt: %s' % (len(undated), "; ".join(undated[:4])))
