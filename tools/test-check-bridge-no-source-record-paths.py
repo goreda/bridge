@@ -48,10 +48,13 @@ def main():
     print(("PASS" if c else "FAIL") + " long-code-block-is-refused=%d" % (0 if c else 1))
     ok = ok and c
 
+    # Desk revision 38 (2026-12-25 04:02): a public row may name the packet pin, the lab, the target tree and the
+    # state; a product path belongs to the private assignment. The cell is dated today, so it is refused - and the
+    # arm went back to RED when the rule was re-tightened, which is the whole point of keeping it.
     cell = run({"cells.tsv": "card\tstatus_note\nx-card\twitnessed by the lane, 2026-12-27 05:33: "
                              "Sources/GorAVCore/Boundary.swift:2 is the mechanism\n"})
-    d = ("RECORD_PATHS" in cell) and ("PRODUCT_PATH_IN_RECORD" not in cell)
-    print(("PASS" if d else "FAIL") + " card-cell-naming-a-path-passes=%d" % (0 if d else 1))
+    d = "PRODUCT_PATH_IN_RECORD" in cell and "revision 38" in cell
+    print(("PASS" if d else "FAIL") + " card-cell-naming-a-path-is-refused=%d" % (0 if d else 1))
     ok = ok and d
 
     print("TEST_NO_SOURCE_RECORD_PATHS_" + ("OK" if ok else "FAILED"))

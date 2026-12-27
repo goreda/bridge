@@ -55,6 +55,11 @@ import gatebase  # noqa: E402
 import sys
 
 SOURCE_EXT = ('.swift', '.c', '.h', '.m', '.mm', '.mjs', '.lua')
+RULE4_FROM = '2026-12-27'
+# No word boundary after the day: a dispatch stamp reads 2026-12-20T03:41, and \b between '20' and 'T' never
+# matches, so the first version of this read no card date at all and fell back to the note's own writing time.
+ROW_DATE = re.compile(r'(\d{4}-\d{2}-\d{2})')
+
 PRODUCT_PATH = re.compile(r'(?:^|/)(?:archive/gor|Sources/|gorav-tree/|Packages/gorav)')
 FENCE = re.compile(r'^\s*```')
 DIFF_START = re.compile(r'^(diff --git |@@ -\d)')
@@ -506,6 +511,8 @@ def main(argv=None):
     allow_r4 = allow_r4_list()
     findings = 0
     path_notes = 0
+    residue = residue_rows = 0
+    undated = []
 
     # The inventory: how much product source this tree still carries, against a baseline that may only go down.
     inv_files, inv_bytes, inv_swift, inv_dirs, inv_unreadable = product_inventory(root, allow)
@@ -618,6 +625,18 @@ def main(argv=None):
     # The allow-list is the one file that cannot be exempted per entry: it names the paths it allows, by
     # construction, and a gate that fails on its own list would be failing on itself.
     own_lists = {str(ALLOW_R4.relative_to(ALLOW_R4.parents[1])), str(ALLOW.relative_to(ALLOW.parents[1]))}
+    card_dates = {}
+    _disp = base / "docs" / "DISPATCH.tsv"
+    if _disp.is_file():
+        _head = None
+        for _line in _disp.read_text(errors="replace").splitlines():
+            _cells = _line.split("\t")
+            if _head is None:
+                _head = _cells
+                continue
+            if len(_cells) >= len(_head):
+                _row = dict(zip(_head, _cells))
+                card_dates[_row.get("card", "").strip()] = _row.get("dispatched_at", "") or ""
     for rel in targets:
         if not is_record(rel) or rel in allow_r4 or rel in own_lists:
             continue
@@ -625,20 +644,45 @@ def main(argv=None):
             text = (base / rel).read_text(errors='replace')
         except Exception:
             continue
-        toks, patterns = record_paths(text)
-        if patterns:
+        # Desk revision 38 (2026-12-25 04:02): a public row may name the packet pin, the lab, the target tree and
+        # the state; a base sha, a file sha256 and a product path belong to the private assignment. The rule takes
+        # effect on rows written from 2026-12-27, and block 2536 item 3 says the past is not rewritten - so a row
+        # dated before that is residue, counted and printed, never refused, and a row with a path and no readable
+        # date is not exempt: it is unverifiable, and it is named.
+        for cells in record_rows(rel, text):
+            row = "\t".join(cells)
+            toks, patterns = record_paths(row)
+            if not toks:
+                continue
+            # The row's date is the date of the record it belongs to. A note about a card dispatched before the rule
+            # took effect is part of that card's older record, which is how the desk measured 53 of these rows; the
+            # note's own writing time would make every one of them new and demand a rewrite of history.
+            card = cells[0].strip().strip('`') if cells else ''
+            if card in card_dates:
+                # A known card: its dispatch date is the row's date, and an empty dispatch date is undated rather
+                # than a licence to read the note's own writing time - a row cannot date itself into the past.
+                dates = ROW_DATE.findall(card_dates.get(card, ''))
+            else:
+                dates = ROW_DATE.findall(row)
+            if not dates:
+                undated.append("%s: %s" % (rel, row.strip().split("\t")[0][:60]))
+                continue
+            if max(dates) < RULE4_FROM:
+                residue += len(toks)
+                residue_rows += 1
+                continue
+            for tok in toks:
+                findings += 1
+                print('NO_SOURCE_REFUSED %s: PRODUCT_PATH_IN_RECORD (literal): %s - desk revision 38, 2026-12-25 04:02: '
+                      'a public row may name the packet pin, the lab, the target tree and the state; a product path '
+                      'belongs to the private assignment' % (rel, tok))
+        toks_all, patterns_all = record_paths(text)
+        if patterns_all:
             print('NO_SOURCE_RECORD_PATTERNS %s: %d pattern(s) allowed (a wildcard names a class, not a file): %s'
-                  % (rel, len(patterns), " ".join(patterns[:6])))
-        # Block 2536 (owner, 2026-12-25 01:25) refuses CONTENT, not location: the whole source file, the product
-        # diff, the 20+ line code block. It names "file paths" among what may stay public, because a card that
-        # cannot say which file it is about is not a card. This rule refused the path itself, which is stricter than
-        # the owner's decision, and on 2026-12-27 it held 25 card cells red for naming files the owner said they may
-        # name. The paths are counted and printed - the number stays visible - and they are not a finding.
-        if toks:
-            path_notes += len(toks)
-            print('NO_SOURCE_RECORD_PATHS %s: %d literal path(s) named and allowed - a name is not a location '
-                  '(block 2536 allows cards, states, routing, file paths): %s'
-                  % (rel, len(toks), " ".join(toks[:6])))
+                  % (rel, len(patterns_all), " ".join(patterns_all[:6])))
+        if toks_all:
+            print('NO_SOURCE_RECORD_PATHS %s: %d literal path(s) named; rows dated before %s are residue, rows dated '
+                  'from it are refused' % (rel, len(toks_all), RULE4_FROM))
     # Rule 5: a sha that names no path and carries no pin word. The allow file names the cells that were already
     # there when the rule was written, so the rule measures what is added, not what it inherited.
     sha_allow = allow_sha_list()
@@ -729,6 +773,12 @@ def main(argv=None):
                  full_tree_count(root, allow, allow_r4), _base))
         print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list" counts facts about this gate\'s own allow list, which no longer matches the tree. The two are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
         return 1 if (findings or list_bad) else 0
+    if residue_rows:
+        print('NO_SOURCE_RECORD_PATH_RESIDUE %d row(s) written before %s still carry a product path - counted, not '
+              'refused: desk revision 38 took effect on %s and the past is not rewritten' % (residue_rows, RULE4_FROM, RULE4_FROM))
+    if undated:
+        print('NO_SOURCE_RECORD_PATH_UNDATED %d row(s) carry a product path and no readable date - unverifiable, not '
+              'exempt: %s' % (len(undated), "; ".join(undated[:4])))
     print('BRIDGE_NO_SOURCE files=%d findings=%d list=%d list_carried=%d list_new=%d list_fixed=%d allow=%d '
           'sha-allow=%d used=%d unused=%d cells=%d'
           % (len(targets), findings, list_findings, list_carried, list_new, list_fixed, len(allow),
