@@ -681,6 +681,31 @@ that reports it as closed has reported the wrong tree. Measured 2026-12-26: the 
 split was an ancestor of public main and the peer could not resolve it, which was their clone being behind - but the
 substantive objection underneath it was true, because the column's deriver had not been fixed at all.
 
+## 51. An acceptance criterion that can be a command is a command
+
+Main, 2026-12-27 10:51, on the card cut that morning: "bir kartin kabul kriteri, 'su dosyada su dize/komut var' diye
+yazilabiliyorsa oyle yazilir. Yazilamiyorsa kriter henuz kriter degildir."
+
+The incident is the measurement behind the rule. 838 rows carried `acceptance = unrecorded`, and when their packets
+were read, 507 named a file with a line, a call site or a run claim; 243 named only a symbol or a bare file name; 44
+named nothing; 44 had no packet text at all. The first count I produced said 180 / 47 / 567, and it was wrong for a
+reason worth keeping: it read only the sections headed with the desk's own acceptance vocabulary, and 548 packets
+carry their criterion under headings that vocabulary does not include. A criterion the desk's word list cannot find is
+not a criterion a reader will find either.
+
+So a card's acceptance is written as the thing that decides it, and when the thing that decides it is a file holding a
+string or a command that exits on it, it is written that way:
+
+    assert test grep -q returns-custody docs/bridge/RETURN-PATH.md
+
+That line is a card's whole acceptance from 2026-12-27. It names a bridge file and a string in it, and a machine reads
+it without knowing the card. `tools/check-packet-landing.py` already refuses a packet with no assertion or no reasoned
+none, and its forms are `assert symbol`, `assert test`, `assert file` - the symbol form is the weakest of the three and
+is the one to reach past when a path and a command will do.
+
+Three prose lines describing what a landed tree should look like are not an assertion; the same sentence as one
+`assert test` line is. The difference is not style: the first cannot fail, and the second can.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
