@@ -24,6 +24,7 @@ Exit 0 green, 1 findings, 2 could not read its input.
 import pathlib
 import re
 import sys
+import verdict_source as vresolve  # noqa: E402  (tools/ is the script directory)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DISPATCH = ROOT / 'docs' / 'DISPATCH.tsv'
@@ -73,6 +74,10 @@ def main():
             # the evidence may sit in the verdict cell or in the card's note; both are cells of the same row, and the
             # question is whether the row carries it, not which of the two columns won (in2-222 names its full product
             # path in verdict_source and keeps the note short).
+            # One resolver for this field (tools/verdict_source.py): if the cell resolves as a citation, the row
+            # carries its evidence whatever the prose around it says.
+            if vresolve.resolve(r[idx['verdict_source']], card, ROOT, [])[0]:
+                continue
             text = ' '.join([r[idx['verdict_source']]] + by_card.get(card, []))
             if not (FILE_TOKEN.search(text) or NAMED.search(text)):
                 findings.append('LANDED_SCHEMA_NO_EVIDENCE %s landed_verified=recorded and neither the verdict cell '

@@ -67,6 +67,15 @@ def named_row(src, card, root):
 def resolve(src, card, root, named_patterns=()):
     """(ok, why, lineno). named_patterns are the caller's compiled named-source regexes."""
     src = (src or '').strip()
+    # A cell may carry a citation and then a sentence about it: `RETURNS-1NS.md, card <card>; landed per the ...`
+    # (measured 2026-12-27 on the first witnessed row). The citation is the part before the first semicolon, resolved
+    # as one; the sentence after it is not a second citation and is not read as one.
+    if ';' in src:
+        head = src.partition(';')[0].strip()
+        if head:
+            ok, why, line = resolve(head, card, root, named_patterns)
+            if ok:
+                return ok, why, line
     for p in named_patterns:
         if p.match(src):
             return True, 'a named source', None

@@ -17,6 +17,7 @@ Rules:
 Exit 0 clean, 1 findings, 2 could not read its input.
 """
 import argparse, hashlib, os, pathlib, re, subprocess, sys
+import verdict_source as vresolve  # noqa: E402  (tools/ is the script directory)
 
 CLOSED = {'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'blocked', 'parked', 'cleared',
           'unrecorded', 'withdrawn', 'superseded', 'not-a-card', 'retired', 'void',
@@ -203,6 +204,11 @@ def main():
             if not vs or not va:
                 findings.append('%s:%d LANDING_WITNESS_UNNAMED %s landing_verified=witnessed and the row names no '
                                 'witness or no date' % (a.dispatch, n, card))
+            if vs and va and not vresolve.resolve(vs, card, pathlib.Path('.'), [])[0]:
+                # The witness cell is read by the one resolver the desk shares (tools/verdict_source.py): a witnessed
+                # landing rests on a named lane and a named time, and the citation that names them has to resolve.
+                findings.append('%s:%d LANDING_WITNESS_UNRESOLVED %s the witness cell does not resolve: %s'
+                                % (a.dispatch, n, card, vresolve.resolve(vs, card, pathlib.Path('.'), [])[1]))
             if card in no_commit_debt:
                 findings.append('%s:%d LANDING_WITNESS_HAS_DEBT %s landing_verified=witnessed and a debt row names a '
                                 'ref: a witnessed landing has no ref to name' % (a.dispatch, n, card))

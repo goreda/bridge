@@ -19,7 +19,11 @@ import collections
 import subprocess
 import sys
 
-EVIDENCE = ('yes', 'recorded')
+# The types that carry evidence. `witnessed` was added on 2026-12-27 (main, 05bfe1437): a named lane measured the
+# landing at a named time and the row carries that - weaker than `recorded`, and still evidence. The list is what
+# matters, not the count: a row moved from `landed` to `witnessed` has not lost its evidence, and a row moved to a type
+# that carries none has.
+EVIDENCE = ('yes', 'recorded', 'witnessed')
 # A reason has to be about this column, in words: a message that merely contains "verified" or "evidence" somewhere
 # is not a reason, and the first version of this list waived its own negative control because of exactly that.
 REASON = ('landing evidence', 'landing_verified', 'evidence removed', 'evidence reset', 'evidence withdrawn')
