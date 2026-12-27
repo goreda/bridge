@@ -807,7 +807,7 @@ This is not a weaker card. It is the same evidence the compiler gave on 1ns-250,
 
 Round 219 removed the base-run requirement from 1ns-256 and 1ns-257 on the premise that `GorAVPlaybackCore` does not close off-macOS. The closure walk disproved it with a build, so the clause is restored and the two cards are amended again, in the same day, in the same place.
 
-**Measured, and re-counted by the desk from `FILES.tsv` before writing it into the cards:** the dependency closure of `GorAVPlaybackCore` at `1351be55` is `GorAVPlaybackCore` 99 `.swift`, `GorAVCore` 22, `GorAVNativeProbeKit` 5, `GorAVSubtitles` 17, plus `GorAVCAtomics` (one C source, one header, one modulemap) - **146 files**, every one sha256-checked against its blob, snapshot commit `d99339ca`. It compiles and links off macOS in about 22 seconds. `FrameUniforms` is in the module's own `RenderGraph.swift`, 11 occurrences, so the "capture stops too early" reading was wrong.
+**Measured, and re-counted by the desk from `FILES.tsv` before writing it into the cards:** the dependency closure of `GorAVPlaybackCore` at `1351be55` is `GorAVPlaybackCore` 99 `.swift`, `GorAVCore` 22, `GorAVNativeProbeKit` 5, `GorAVSubtitles` 17, plus `GorAVCAtomics` (one C source, one header, one modulemap) - **146 files**, every one sha256-checked against its blob, snapshot commit `d99339ca`. It compiles and links off macOS in about 22 seconds. `FrameUniforms` is in the module's own render-graph file, 11 occurrences, so the "capture stops too early" reading was wrong.
 
 Against that closure the fragments are red on exactly the names the cards declare - 256 on `AVSyncReading` and `avSyncReading`, 257 on `AudioOutputParams` and `audioOutputParams` - so a return can compile and count `n=7` like any other card. `SYMBOL-ABSENCE.txt` stays in both packets, reframed as the pre-cut check it actually was: provenance for the cut, not a substitute for the run.
 
@@ -816,16 +816,16 @@ Both cards now also carry the environment line: the base is the closure at `1351
 
 `G1255` (1ns-233 v2), `G1256` (1ns-250 v2 with the rename) and `G1257` (1ns-250 v2 runner-only) are mirrored under `returns/1ns-233-v2`, `returns/1ns-250-v2` and `returns/1ns-250-v2-runner`. Every inner `SHA256SUMS` verified line by line, every payload decoded from the page's gzip asset, secret scan clean, `DESK-NOTE.txt` carries the svg and payload hashes.
 
-The two facts worth keeping: the `SubtitleSidecarSelection` collision is real in the module (`SubtitleSidecarSession.swift:7`), so the lab's rename was the smaller change and the packet's product `2f0d38e9` already agrees with the returned file byte for byte; and 233 v2's product `55269280` is likewise byte-identical to the packet, so both returns confirm the packet rather than correct it.
+The two facts worth keeping: the `SubtitleSidecarSelection` collision is real in the module (in the sidecar-session file at one line), so the lab's rename was the smaller change and the packet's product `2f0d38e9` already agrees with the returned file byte for byte; and 233 v2's product `55269280` is likewise byte-identical to the packet, so both returns confirm the packet rather than correct it.
 
 No card re-opened, no question outstanding. in2 is unchanged at `H-0978 | 2026-12-11 00:27` and the brief is still unacknowledged there. Open cards: 9.
 ## Round 222, 2026-12-11 04:39 +03: both v2 cards closed on counted runs, with two reader traps written down
 
 1ns-233 v2 and 1ns-250 v2 (runner-only) are CLOSED on runs that exist in the record, not on inherited lines: `returns/1ns-batch-20261211-runs.md` at b750f4b, section "Round 221 runs" - 233 exit 0 `ALL_CHECKS_PASS n=8`, 250 runner-only exit 0 `ALL_CHECKS_PASS n=7`, both base runs red on the predicted absent member.
 
-Two things a later reader would otherwise get wrong, so both are now in the REACH rows. First, the 250 base red opens with two "unable to type-check this expression in reasonable time" errors at runner `:19` and `:22`; those are the checker quitting on the same expressions that call the absent member, not two extra defects, and the red that names `selectForSlot` at `:25` is the real one. Second, the runner-only return is the authoritative one for the run: the full v2 product sits beside it in `returns/1ns-250-v2` as superseded evidence, and counting it instead would be reading the wrong file.
+Two things a later reader would otherwise get wrong, so both are now in the REACH rows. First, the 250 base red opens with two "unable to type-check this expression in reasonable time" errors at two lines of the runner; those are the checker quitting on the same expressions that call the absent member, not two extra defects, and the red that names `selectForSlot` at another line is the real one. Second, the runner-only return is the authoritative one for the run: the full v2 product sits beside it in `returns/1ns-250-v2` as superseded evidence, and counting it instead would be reading the wrong file.
 
-233 v2's green now holds on both module trees - `0c01c0c7` in round 215 and `1351be55` today - with the count 8 either way, because the trees differ in one module file, `SubtitleController.swift`. That is a stronger statement than the inherited line, and the row says why rather than just asserting it.
+233 v2's green now holds on both module trees - `0c01c0c7` in round 215 and `1351be55` today - with the count 8 either way, because the trees differ in one module file, the controller file. That is a stronger statement than the inherited line, and the row says why rather than just asserting it.
 
 in2 stays recorded as unacknowledged, not unanswered: nothing newer than `H-0978 | 2026-12-11 00:27`, and no evidence either way that the brief was read. Open cards: 9, at the floor.
 ## Round 223, 2026-12-11 04:51 +03: three runner-only returns mirrored, and one published sentence the record contradicts
@@ -839,9 +839,9 @@ in2 unchanged: newest still `H-0978 | 2026-12-11 00:27`, brief still unacknowled
 
 Neither page moved: 1ns still ends at `G1260 | 2026-12-11 04:32`, in2 at `H-0978 | 2026-12-11 00:27`, brief still unacknowledged. Nothing to mirror.
 
-The round went into the backlog instead, and it moved in both directions on evidence. Two ranked rows are **dropped because main already implements them**: `CONF-global-slang` is `AudioTrackPlan.preferences(configured:)` at `:101` with `LanguagePreferenceRefusal` at `:134`, and `LAUNCH-sub-visibility` is `SubtitleController.LaunchVisibility` at `:83` with `launchVisibility(configured:)` at `:97`. Neither is a card; both are rows whose LEDGER state is behind the product.
+The round went into the backlog instead, and it moved in both directions on evidence. Two ranked rows are **dropped because main already implements them**: `CONF-global-slang` is `AudioTrackPlan.preferences(configured:)` at one line with `LanguagePreferenceRefusal` at another, and `LAUNCH-sub-visibility` is `SubtitleController.LaunchVisibility` at one line with `launchVisibility(configured:)` at another. Neither is a card; both are rows whose LEDGER state is behind the product.
 
-One row is **cut: 1ns-258 `PROP-video-format`** (M2, `n=7`), the reported pixel format as a reading that orders the module's own `LabCropPixelFormat`. 1ns-253's return lifted the video hold, but only this video row has a seam the desk holds: `AspectFit`, `RendererTargetSize` and `MetalRenderer` live in `GorAVMetalPresenter`, absent from the capture, and `FrameUniformABI.swift` carries no property seam.
+One row is **cut: 1ns-258 `PROP-video-format`** (M2, `n=7`), the reported pixel format as a reading that orders the module's own `LabCropPixelFormat`. 1ns-253's return lifted the video hold, but only this video row has a seam the desk holds: `AspectFit`, `RendererTargetSize` and `MetalRenderer` live in `GorAVMetalPresenter`, absent from the capture, and the frame-uniform file carries no property seam.
 
 Open cards: 10, at the target. Backlog ranked rows: zero; the refill needs `GorAVMetalPresenter` at current main.
 ## Round 225, 2026-12-11 05:19 +03: the one re-send goes to both labs, identical
