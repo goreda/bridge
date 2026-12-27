@@ -1,0 +1,1 @@
+assert test grep -q returns-custody docs/bridge/RETURN-PATH.md
