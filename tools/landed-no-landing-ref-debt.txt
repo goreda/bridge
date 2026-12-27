@@ -1,5 +1,9 @@
 # Rows whose landing cannot be checked in this repository: card<TAB>sha256 of the status text<TAB>ref.
 # 'recorded' rows name the ref that lives elsewhere; 'unmeasured' rows have no record at all. Shrink-only.
-gorav-atomics-triplet	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	product repository (private record)
-gorav-manifest-bytes	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	product repository (private record)
-implement-export-line-failure-names-itself	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	product repository (private record)
+in2-226	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	product tree read at the tip; the file and line are on the row's note
+1ns-332	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	product tree read at the tip; the file and line are on the row's note
+implement-multiplier-reports-why-it-is-one	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	product tree read at the tip; the file and line are on the row's note
+implement-lease-acquire-refusal-names-its-reason	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	product tree read at the tip; the file and line are on the row's note
+implement-interval-walk-starts-at-the-window-edge	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	product tree read at the tip; the file and line are on the row's note
+implement-colour-refusal-names-its-cause	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	product tree read at the tip; the file and line are on the row's note
+in2-222	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	product repository (private record)
