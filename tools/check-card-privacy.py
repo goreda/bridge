@@ -257,7 +257,7 @@ def main():
                     continue
                 new += 1
                 if not a.quiet:
-                    print('%s:%d: %s: <redacted %d chars>' % (rel, n, kind, len(text)))
+                    print('%s:%d: %s: <redacted>' % (rel, n, kind))
         print('CARD_PRIVACY files=%d findings=%d files_scanned=%d of %d changed file(s) carried=%d new=%d '
               'ledger=counted' % (len(files), carried + new, len(files), len(pending), carried, new))
         _print_exceptions()
@@ -283,7 +283,7 @@ def main():
             for n, kind, text in scan(f, os.path.relpath(f, a.tree)):
                 bad += 1
                 if not a.quiet:
-                    print('%s:%d: %s: <redacted %d chars>' % (f, n, kind, len(text)))
+                    print('%s:%d: %s: <redacted>' % (f, n, kind))
         print('CARD_PRIVACY files=%d findings=%d files_scanned=%d of %d given file(s) carried=0 new=%d'
               % (len(files), bad, len(files), len(files), bad))
         return 1 if bad else 0

@@ -233,7 +233,15 @@ print('OK the exceptions are named in the output' if ok
 if not ok:
     fails += 1
 
-print('checks=21 fails=%d' % fails)
+# The output locates a finding and never measures the value: no text, and no length either, because a length is a
+# search space for anyone who wants the value back.
+ok = '<redacted>' in out and 'chars' not in out
+print('OK a finding is located and redacted, with no length printed' if ok
+      else 'FAIL the finding line measures the value: %s' % out.strip())
+if not ok:
+    fails += 1
+
+print('checks=22 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL'); sys.exit(1)
 print('SELFTEST_OK')
