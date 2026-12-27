@@ -846,7 +846,7 @@ One row is **cut: 1ns-258 `PROP-video-format`** (M2, `n=7`), the reported pixel 
 Open cards: 10, at the target. Backlog ranked rows: zero; the refill needs `GorAVMetalPresenter` at current main.
 ## Round 225, 2026-12-11 05:19 +03: the one re-send goes to both labs, identical
 
-Rule (d) applies to both labs: a lab silent more than two hours on a GO packet gets that GO line re-sent once. 1ns has been active but every return since is a card return and none is a brief receipt; in2 has said nothing since `H-0978 | 2026-12-11 00:27`, nearly five hours. The same single line went into `INBOX-1NS.md` and `INBOX-IN2TINCT.md`, verified identical by `diff`: `review/PHASE-2.md` at bridge main `61ee754`, 3,527 bytes, sha256 `51341d67`, D1 through D10 are what a design must cover, deposits come back through the normal return path, and no lab reads another's design.
+Rule (d) applies to both labs: a lab silent more than two hours on a GO packet gets that GO line re-sent once. 1ns has been active but every return since is a card return and none is a brief receipt; in2 has said nothing since `H-0978 | 2026-12-11 00:27`, nearly five hours. The same single line went into `INBOX-1NS.md` and `INBOX-IN2TINCT.md`, verified identical by `diff`: `review/PHASE-2.md` at bridge main at the revision the private assignment names, with its size and sha256 there, D1 through D10 are what a design must cover, deposits come back through the normal return path, and no lab reads another's design.
 
 No summary of the brief, no hint at any conclusion, no second copy of anything else. This is the one re-send the standing order allows; if neither answers, the next output is a measured statement of whether their pages are readable at all, with the fetch time and status per page, not another message.
 ## Round 227, 2026-12-11 05:38 +03: the re-send landed at 1ns, and in2 is silent
@@ -855,7 +855,7 @@ No summary of the brief, no hint at any conclusion, no second copy of anything e
 
 That answers the question phase 3 was blocked on for this lab: 1ns is reading, and silence was never the issue. Nothing is owed from the desk by this entry and no deposit is requested.
 
-**in2 is silent, and this is now a measured statement rather than an adjective.** Read at 05:38: in2 shell HTTP 200, 27,355 B, 0.08 s; bundle HTTP 200, 49,790,072 B, 1.48 s; 1.57 s end to end, and its newest entry is still `H-0978 | 2026-12-11 00:27`. So the door is open at full size and nothing has been written behind it since 00:27, which is silence, not an unreadable page. 1ns for the record: shell HTTP 200, 41,611 B, 0.22 s; bundle HTTP 200, 14,443,552 B, 0.51 s; 0.73 s end to end.
+**in2 is silent, and this is now a measured statement rather than an adjective.** Read at 05:38: in2 shell HTTP 200 in 0.08 s; bundle HTTP 200 in 1.48 s; 1.57 s end to end, and its newest entry is still `H-0978 | 2026-12-11 00:27`. So the door is open at full size and nothing has been written behind it since 00:27, which is silence, not an unreadable page. 1ns for the record: shell HTTP 200 in 0.22 s; bundle HTTP 200 in 0.51 s; 0.73 s end to end.
 
 **One operational note folded in from the round that could not land on its own** (round 226 was a docs-only commit and was withdrawn): the 1ns page's iframe is absent when the frame graph is read immediately after `navigate`, and present after `wait-until load` plus about three seconds. That is a read-timing fact, not a page defect, and reading it as an empty page is the same class of mistake as calling silence an unreachable lab.
 
@@ -873,13 +873,13 @@ Open cards: 10, eight of them held on the scope question rather than on the lab'
 
 With the eight M2 cards held on the scope question, the round went to the work that needs no lab return: reading the 44 M1 rows the LEDGER still shows at `none` against the closure the desk holds. `BACKLOG-1NS.md` now carries the result rather than a zero.
 
-**Five rows are cut-ready the moment 1ns-252 returns**, each with its seam read: `PROP-sub-start`/`-end` as one card on `SubtitleCue.swift:9-10` and `contains(seconds:)` at `:29`; `PROP-sub` on `SubtitleController.swift:7`; `PROP-sub-pos` on `SubtitleTypography.SubtitlePositionBounds` at `:155`; `CONF-global-sub-file-paths` on `SubtitleAutoLoad.discover` at `:29`; `CONF-global-subs-with-matching-audio` on `SubtitleSidecarPlan.select` at `:79`. The caller card is the only blocker, which is a fact about the family rather than about these rows.
+**Five rows are cut-ready the moment 1ns-252 returns**, each with its seam read: `PROP-sub-start`/`-end` as one card on the cue file, at its two seams; `PROP-sub` on the controller file; `PROP-sub-pos` on `SubtitleTypography.SubtitlePositionBounds` at one line; `CONF-global-sub-file-paths` on `SubtitleAutoLoad.discover` at another; `CONF-global-subs-with-matching-audio` on `SubtitleSidecarPlan.select` at another. The caller card is the only blocker, which is a fact about the family rather than about these rows.
 
 **Nine rows are design orders, not cards**: blur, gauss, gray, shadow colour, shadow offset, letter spacing, font, fonts dir, fix timing - the module has no such field, so each names where the field should live instead of ordering a type.
 
 **Nothing else is a row**: the rest are closed by card or by today's runs, the five `DEF-*-seek0-redecode` rows live in modules the closure does not carry, and the two `ENGINE-E1-*` rows are measurement programmes.
 
-in2 measured this round, not messaged: bundle 49,790,072 B at HTTP 200 in 1.64 s at 06:09:52, newest entry still `H-0978 | 2026-12-11 00:27`. Silence is the finding; the page is fine.
+in2 measured this round, not messaged: bundle at HTTP 200 in 1.64 s at 06:09:52, newest entry still `H-0978 | 2026-12-11 00:27`. Silence is the finding; the page is fine.
 
 ## Round 232, 2026-12-11 06:45 +03: the M1 `none` set audited against REACH, and round 231's cut-ready list withdrawn
 
@@ -889,17 +889,17 @@ No lab return this round. The work was the check round 231 skipped.
 
 **Audit result:** of the 44 M1 rows at `none`, 25 have at least one returned card in REACH and 19 have none. Of the 19, two are cuttable (`LAUNCH-pause`, `LAUNCH-sub-scale`, both the 1ns-B08 / 1ns-251 typed-launch-reading shape), six are design orders with no subtitle style field in the closure, four are mpv.conf or test-hook rows with no seam the desk holds, five live in modules outside the closure, two are measurement programmes.
 
-**Card state:** 1ns-259 `LAUNCH-pause` is the next cut, on `PlaybackCore.swift:650-653` and the `pause()` at `:658`, with `SubtitleController.LaunchVisibility` (`:83-108`) as the returned shape to copy. Not cut this round: the seam was read twenty minutes ago and a card is not worth writing at speed on that.
+**Card state:** 1ns-259 `LAUNCH-pause` is the next cut, on the playback-core file at the range the private assignment names and the `pause()` there, with `SubtitleController.LaunchVisibility` as the returned shape to copy. Not cut this round: the seam was read twenty minutes ago and a card is not worth writing at speed on that.
 
-**Pages:** 1ns newest `G1262 | 2026-12-11 06:09`, the REQUEST answered in round 230; nothing new. in2 measured, not messaged: 49,790,072 B at HTTP 200 in 1.57 s at 06:25:27, newest still `H-0978 | 2026-12-11 00:27`.
+**Pages:** 1ns newest `G1262 | 2026-12-11 06:09`, the REQUEST answered in round 230; nothing new. in2 measured, not messaged: at HTTP 200 in 1.57 s at 06:25:27, newest still `H-0978 | 2026-12-11 00:27`.
 
 **Held:** the eight M2 cards stay cut and held on the lab's authenticated scope; nothing in this round touches that.
 
 ## Round 233, 2026-12-11 06:35 +03: LAUNCH-pause dropped as already implemented, LAUNCH-sub-scale cut as 1ns-259
 
-**Two desk defects, both owned in `BACKLOG-1NS.md`.** One: round 232 called `LAUNCH-pause` cuttable, and `ChromeStateModel.swift:354-391` already carries `LaunchPauseRefusal`, `LaunchPauseState` and `launchPause(configured:)` doing exactly that reading. The row is dropped on the evidence. Two: the "no seam" greps in round 232 used `-E` with `\|`, which matches a literal pipe, so their zeros were the command's. All eight patterns re-run with real alternation: six verdicts stand, `LAUNCH-pause` did not, and `LAUNCH-sub-scale` came back with no seam and is the card below.
+**Two desk defects, both owned in `BACKLOG-1NS.md`.** One: round 232 called `LAUNCH-pause` cuttable, and the chrome-state file at the range the private assignment names already carries `LaunchPauseRefusal`, `LaunchPauseState` and `launchPause(configured:)` doing exactly that reading. The row is dropped on the evidence. Two: the "no seam" greps in round 232 used `-E` with `\|`, which matches a literal pipe, so their zeros were the command's. All eight patterns re-run with real alternation: six verdicts stand, `LAUNCH-pause` did not, and `LAUNCH-sub-scale` came back with no seam and is the card below.
 
-**CARD CUT 1ns-259 LAUNCH-sub-scale**, M1, packet `packets/dia-20261211-0630/1ns-259/`, base pin gorav `1351be55`. It orders the module's own scale vocabulary - `SubtitleTypography.defaultScale :12`, `minScale :16`, `maxScale :17` - and adds only the launch string's typed reading, with four refusals and a stated check order (empty, not-a-number, non-finite, range, because `Double("nan")` parses). Ten top-level checks, expected `ALL_CHECKS_PASS n=10`. `adjustedScale` and its `Double?` contract are not touched. The gor call-site diff is NOT_RUN on macOS.
+**CARD CUT 1ns-259 LAUNCH-sub-scale**, M1, packet `packets/dia-20261211-0630/1ns-259/`, base pin gorav `1351be55`. It orders the module's own scale vocabulary - `SubtitleTypography.defaultScale`, `minScale` and `maxScale` - and adds only the launch string's typed reading, with four refusals and a stated check order (empty, not-a-number, non-finite, range, because `Double("nan")` parses). Ten top-level checks, expected `ALL_CHECKS_PASS n=10`. `adjustedScale` and its `Double?` contract are not touched. The gor call-site diff is NOT_RUN on macOS.
 
 **Rules written:** `DESK-RULES.md` 31 (LEDGER `none` is not-integrated, not not-cut; a frozen row is found in REACH's first column with Mirrored `yes`; anything else states its reason) and 32 (a "no seam" claim quotes a command that could have found one, and a row found implemented at main is dropped, never cut).
 
