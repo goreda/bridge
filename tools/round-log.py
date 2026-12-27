@@ -39,6 +39,26 @@ def field(line, key):
     return m.group(1) if m else "?"
 
 
+def cut_undispatched():
+    """Cards that exist as packets and were never dispatched: a MANIFEST without a dispatched_at.
+
+    A cut card that was never sent leaves the same trace as no card at all - a packet and no dispatch time - and a
+    dispatched count of zero reads as an idle desk either way. This names that third state instead of folding it into
+    the dispatched count.
+    """
+    import csv
+    import glob
+    import os
+    cards = [os.path.basename(os.path.dirname(m)) for m in glob.glob("packets/dia-*/*/MANIFEST.tsv")]
+    dispatched = {}
+    with open("docs/DISPATCH.tsv", encoding="utf-8") as fh:
+        for row in csv.DictReader(fh, delimiter="\t"):
+            card = (row.get("card") or "").strip()
+            if card:
+                dispatched[card] = (row.get("dispatched_at") or "").strip()
+    return [c for c in cards if not dispatched.get(c)]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--base", required=True, help="the commit the round measured")
@@ -93,6 +113,9 @@ def main():
            field(acc, "unrecorded"), field(acc, "accepted-pending-landing"), field(acc, "landed"),
            field(acc, "derived-not-verified"), field(acc, "unjudgeable"), field(acc, "nothing-to-land"),
            field(acc, "no-ledger"), field(acc, "unmeasurable-here"), field(acc, "pending-measurement")))
+    undispatched = cut_undispatched()
+    numbers += (" cards_cut_undispatched %d (packet directories with a MANIFEST and no dispatch time on their row; "
+                "a card cut and never sent leaves the same trace as no card)" % len(undispatched))
     cut = field(queue, "pending")
     if cut == "0":
         numbers += " Cut carried zero cards: the queue holds no un-cut row."
