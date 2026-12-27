@@ -77,6 +77,24 @@ def changed_packets():
     return sorted(out)
 
 
+def dispatch_acceptance():
+    """card -> the acceptance cell of its newest DISPATCH row."""
+    out = {}
+    f = ROOT / "docs" / "DISPATCH.tsv"
+    if not f.is_file():
+        return out
+    head = None
+    for line in f.read_text(errors="replace").splitlines():
+        cells = line.split("\t")
+        if head is None:
+            head = cells
+            continue
+        if len(cells) >= len(head):
+            row = dict(zip(head, cells))
+            out[row.get("card", "").strip()] = (row.get("acceptance", "") or "").strip()
+    return out
+
+
 def main(argv):
     base = baseline()
     if "--all" in argv:
@@ -105,6 +123,16 @@ def main(argv):
             continue
         good, why = verdict(path)
         if good:
+            # A written criterion in the packet is half the record; the ledger's cell is the other half, and it was
+            # the empty one that made the count grow: two cards with an acceptance section were cut the same day and
+            # both left the column at `unrecorded`.
+            card = path.name
+            cell = dispatch_acceptance().get(card, "")
+            if "--changed" in argv and (not cell or cell == "unrecorded"):
+                bad += 1
+                print("CARD_ACCEPTANCE_MISSING %s: the packet carries an acceptance section and the dispatch row's "
+                      "acceptance cell is %r - the ledger is where a reader looks, so the cut writes it" % (rel, cell))
+                continue
             ok += 1
             continue
         if rel in base:
