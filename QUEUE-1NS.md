@@ -19,6 +19,11 @@
 > without being published:** a label appears beside a unique product type name and line numbers, so a reader holding
 > the product tree can resolve it. That is an argument from resolvability, not a byte measurement.
 >
+> **This sentence was reported false, then reported unresolved, and it stands either way.** The first report
+> counted non-Swift suffixes; a suffix count says nothing about whether a name is a product name, so the claim was
+> neither refuted nor confirmed by it. It is written to assert nothing, which is why no answer to that question
+> can falsify it.
+>
 > **This file does not claim to be free of product file names.** Names of other kinds remain in the rows, and the
 > count is measured by `tools/product-name-class.py` rather than stated here: a number typed into a note is a claim,
 > and the last three claims in this note were wrong.
