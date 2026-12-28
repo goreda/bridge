@@ -30,8 +30,7 @@ QUEUE-1NS.md	504	250
 QUEUE-IN2TINCT.md	220	96
 QUEUE.md	34	28
 REACH.md	688	527
-RETURNS-1NS.md	12	12
-RETURNS-IN2TINCT.md	47	33
+RETURNS-1NS.md	2	2
 STATE.md	4	4
 docs/CROUPIER.tsv	11104	3401
 docs/DISPATCH-NOTES.tsv	4	4
@@ -194,4 +193,4 @@ docs/review/LAB-COUNTS.tsv	1	1
 docs/review/PROMOTION-1ns-297.md	2	2
 docs/rig-typecheck-research.md	1	1
 docs/run5-seek-contract.md	1	1
-TOTAL	15312	5970
+TOTAL	15255	5927
