@@ -80,10 +80,14 @@ def main(argv):
             verdict = 'below-ceiling'
         print('ARTEFACT %s=%d ceiling=%d verdict=%s population=%s' % (cls, value, ceiling, verdict, population))
         verdicts.append(verdict)
+    # A GATE ALLOWED TO PASS SOMETHING MUST SAY WHAT IT PASSED (main, 2026-12-28 16:23): a rise with a named cause is
+    # allowed, and it printed a bare OK - so a reader could not tell a run at the ceiling from a run above it. The
+    # summary carries caused= for that reason, and the exit code on the line, so the line and the process cannot disagree.
+    caused = sum(1 for v in verdicts if v == 'above-ceiling-with-cause')
     if red:
-        print('ARTEFACT_CEILINGS_REFUSED a class rose without a named cause, or has no ceiling row')
+        print('ARTEFACT_CEILINGS_REFUSED a class rose without a named cause, or has no ceiling row exit=1')
         return 1
-    print('ARTEFACT_CEILINGS_OK classes=%d' % len(verdicts))
+    print('ARTEFACT_CEILINGS_OK classes=%d caused=%d exit=0' % (len(verdicts), caused))
     return 0
 
 
