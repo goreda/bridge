@@ -260,6 +260,9 @@ PRODUCT_LOCATION_SCOPE = ('rig/swift-check/',)
 # writes; counted and printed everywhere else. The vocabulary is structural - a `.swift` name this repository does
 # not itself carry - because holding the product's file names here would publish the list this class is about.
 PRODUCT_FILE_NAME = re.compile(r'\b[A-Za-z0-9_-]+\.swift\b')
+# The counting pattern for the root records: every product extension the desk writes, not only Swift. It counts
+# and never refuses (see PRODUCT_FILE_NAMES_ROOT below).
+PRODUCT_FILE_ANY = re.compile(r'\b[A-Za-z][\w-]*\.(?:swift|mjs|mts|kt|java|mm|cpp|cc|js|ts|py|rs|c|h|metal|json|sh)\b')
 def in_product_name_scope(path):
     """Where the bare form is judged: the rig's stubs, the markdown the desk writes, and the root records.
 
@@ -635,6 +638,32 @@ def main():
     # The scope label names what the gate enforces. It said "the stubs and docs markdown only" for an hour after the
     # class also judged the root records, which taught a reader less than the gate knew - the locator gate's
     # PUBLIC_LOCATORS_READS line is the shape to copy (main, 2026-12-28 11:07).
+    # 2026-12-28 (main, 11:33): the 802-line class. A product file name in a root record may be the backlog doing its
+    # job - it names the file the card was opened from - so this is COUNTED and never refused. What was missing is the
+    # count: it lived in one report and in no gate, so nobody could say whether it grew yesterday or would grow
+    # tomorrow. Permitted is not the same as unmeasured. The refusal rule stays where the owner's decision put it:
+    # RETURNS-*.md, with its date threshold. The line names its own scope, and says permitted, because a reader who
+    # sees a number without that word concludes the class is closed.
+    root_md = [q for q in sorted(os.listdir(a.root)) if q.endswith('.md') and os.path.isfile(os.path.join(a.root, q))]
+    occ = {}
+    dis = {}
+    for rel in root_md:
+        try:
+            text = open(os.path.join(a.root, rel), encoding='utf-8', errors='replace').read()
+        except OSError:
+            continue
+        found = PRODUCT_FILE_ANY.findall(text)
+        if found:
+            occ[rel] = len(found)
+            dis[rel] = len(set(found))
+    top = sorted(occ.items(), key=lambda kv: -kv[1])[:15]
+    print('PRODUCT_FILE_NAMES_ROOT occurrences=%d distinct=%d files=%d permitted=yes refused=no scope=root *.md '
+          'pattern=every product extension the desk writes (swift mjs js ts py rs c h metal json sh and the rest) '
+          'top=%s' % (sum(occ.values()), sum(dis.values()), len(occ), ' '.join('%s=%d' % kv for kv in top)))
+    print('PRODUCT_FILE_NAMES_ROOT_NOTE this class is permitted and counted, not refused: a root record may name the '
+          'product file its card was opened from. The refusal rule for product names covers RETURNS-*.md only, with a '
+          'date threshold. A number here that grows is a fact about the records, not a gate failure.')
+
     print('product-file-name: %d line%s in %d file%s, judged in the rig stubs, in docs markdown and in the root records '
           '(RETURNS-*.md); the pattern is *.swift and nothing else'
           % (sum(product_name_by_path.values()), '' if sum(product_name_by_path.values()) == 1 else 's',
