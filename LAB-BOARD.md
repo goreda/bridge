@@ -4,7 +4,7 @@ Outbound to in2 = new rows in QUEUE-IN2TINCT.md and entries in INBOX-IN2TINCT.md
 
 | lane | product item | owner | state | goreda seen | next |
 | --- | --- | --- | --- | --- | --- |
-| P1 | pip geometry (C2), target CameraPipLayout in PipLayer.swift@22aca7eb | in2tinct | open | 2026-12-06T14:28Z | packets/dia-20261206-1640/P1-pip-geometry/TASK-v2.md |
+| P1 | pip geometry (C2), target CameraPipLayout in ref-0300@22aca7eb | in2tinct | open | 2026-12-06T14:28Z | packets/dia-20261206-1640/P1-pip-geometry/TASK-v2.md |
 | P2 | mask edge (C3) | in2tinct | open | 2026-12-06T14:28Z | packets/dia-20261206-1640/P2-mask-edge/ |
 | P3 | main-thread poll diff | in2tinct | open | 2026-12-06T14:28Z | packets/dia-20261206-1640/P3-poll-diff/ |
 | in2-1 | gorav M1b seek and audio landing | in2tinct | returned H-0757 (claim, not accepted); r2 requested dia-20261206-1810 | 2026-12-06T14:55Z | QUEUE-IN2TINCT.md row in2-1 r2 |
