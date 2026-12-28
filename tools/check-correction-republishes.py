@@ -1,6 +1,12 @@
 #!/usr/bin/env python3
 """A correction that republishes what it corrects has not corrected anything.
 
+WHAT THIS GATE CLAIMS, and what it does not (main, 2026-12-28 12:06): it measures the WORKING TREE. The bridge
+is public and clonable - `git ls-remote` answers with no credentials - so the names a commit removes stay in that
+commit's history forever, one `git log -p` away. This is working-tree discipline: a reader of the documents does
+not see the names. It is not containment, and a gate named "public surface" would state a property it cannot
+establish, which is worse than no gate because everyone downstream assumes the property.
+
 The question this gate asks is not "does the file now say the right thing" but
 "does the file still contain the thing it was removing". A note that declares a
 class of names held elsewhere, in a file that still carries those names, has
@@ -48,15 +54,19 @@ def scan(path):
     return decl, hits
 
 
+CLAIM = ("claim=working-tree-only: the bridge is public and clonable, so the history of the commits that "
+         "remove a name still holds it. This gate measures what a reader of the working tree sees, not containment.")
+
+
 def brief_line(rows):
     """One loud line for prepush: while this reports instead of refusing, the
     counts have to be in front of whoever is pushing, not in a quiet log."""
     if not rows:
-        return "CORRECTION_REPUBLISHES_REPORT clean - no document both declares and carries"
+        return "CORRECTION_REPUBLISHES_REPORT clean - no document both declares and carries " + CLAIM
     body = " ".join(f"{os.path.basename(f)} {n}/{d}" for f, n, d in rows)
     return ("CORRECTION_REPUBLISHES_REPORT mode=report gate=refuses-after-body-pass "
             + body + " (occurrences/distinct names still carried by documents that "
-            "declare them held privately)")
+            "declare them held privately) " + CLAIM)
 
 
 def main(argv):
