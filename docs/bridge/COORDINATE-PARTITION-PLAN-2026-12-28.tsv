@@ -24,19 +24,6 @@
 #
 # live at this tip: hits=315 measurement=176 locators=139
 #
-file	hits	measurement	locators	file:line	Sources/	sha	order
-QUEUE-IN2TINCT.md	142	60	82	45	32	5	1
-LAB-BOARD.md	32	0	32	0	1	31	2
-INBOX-1NS.md	44	26	18	7	8	3	3
-QUEUE-1NS.md	72	68	4	0	0	4	4
-RETURNS-IN2TINCT.md	19	16	3	0	0	3	5
-docs/DISPATCH.tsv	2	2	0	0	0	0	-
-RETURNS-1NS.md	2	2	0	0	0	0	-
-INBOX-IN2TINCT.md	2	2	0	0	0	0	-
-INBOX-1NSTINCT.md	0	0	0	0	0	0	-
-INBOX-GOR.md	0	0	0	0	0	0	-
-INBOX-GORAV.md	0	0	0	0	0	0	-
-INBOX-MIDDOTS.md	0	0	0	0	0	0	-
 # The four files at 0 locators are finished: two are measurement only, four carry nothing.
 #
 # THE 131 AGAINST 2 RECONCILIATION (main, 2026-12-28 14:47). Both numbers are right and they count different
@@ -56,3 +43,22 @@ INBOX-MIDDOTS.md	0	0	0	0	0	0	-
 # resolution alone is this one; the class is the intersection, and the corpus is what showed it.
 # The tool that would implement it is not committed: it was unproven when this note was written, and an unproven tool in
 # the tree is worse than a note that says what is missing.
+# RE-MEASURED 2026-12-28 15:09, after the coordinate transform landed on four documents. The table above it was
+# measured at 14:35 and the 14:5x coordinate pass changed the files under it, so every number in it was stale - the
+# same defect this file was rebuilt to remove, in the other direction. This table is the live counter at the tip that
+# carries the transform, hits=226 measurement=176 locators=50, and locators is hits minus measurement inside one
+# counter. A token that resolved to one product path became a reference: the Sources/ and file:line classes fall, the
+# bytes and sha classes do not move, which is the rule working - a size and an identity are not locators.
+file	hits	measurement	locators	file:line	Sources/	sha	order
+QUEUE-IN2TINCT.md	66	60	6	0	1	5	1
+LAB-BOARD.md	31	0	31	0	0	31	2
+INBOX-1NS.md	32	26	6	1	2	3	3
+QUEUE-1NS.md	72	68	4	0	0	4	4
+RETURNS-IN2TINCT.md	19	16	3	0	0	3	5
+docs/DISPATCH.tsv	2	2	0	0	0	0	6
+RETURNS-1NS.md	2	2	0	0	0	0	7
+INBOX-IN2TINCT.md	2	2	0	0	0	0	8
+INBOX-1NSTINCT.md	0	0	0	0	0	0	9
+INBOX-GOR.md	0	0	0	0	0	0	10
+INBOX-GORAV.md	0	0	0	0	0	0	11
+INBOX-MIDDOTS.md	0	0	0	0	0	0	12
