@@ -33,6 +33,8 @@ about its own input, so the input is checked before it can reach the file.
 """
 import argparse
 import os
+import pathlib
+import subprocess
 import sys
 from datetime import datetime
 
