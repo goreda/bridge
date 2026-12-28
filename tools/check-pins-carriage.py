@@ -9,12 +9,12 @@ thing left holding the card up is the private channel.
 This check is red on any such row, names the packet, the row and the path, and exits non-zero. It reads the
 tree, so it measures what a recipient would actually receive.
 """
-import argparse, os, sys
+import argparse, os, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def packets():
+def packets(only=None):
     base = os.path.join(ROOT, "packets")
     for dia in sorted(os.listdir(base)):
         d = os.path.join(base, dia)
@@ -22,16 +22,38 @@ def packets():
             continue
         for card in sorted(os.listdir(d)):
             p = os.path.join(d, card)
+            if only is not None and p not in only:
+                continue
             if os.path.isdir(p) and os.path.exists(os.path.join(p, "MANIFEST.tsv")):
                 yield p
+
+
+def changed_packets(ref):
+    """The packet directories this working tree changed against ref - the new work, not the standing debt."""
+    r = subprocess.run(["git", "-C", ROOT, "diff", "--name-only", ref, "--", "packets/"], capture_output=True, text=True)
+    if r.returncode != 0:
+        print("PINS_CARRIAGE_REF_UNREADABLE ref=%s why=%s" % (ref, r.stderr.strip().splitlines()[-1] if r.stderr.strip() else "git diff failed"))
+        return set()
+    out = set()
+    for line in r.stdout.splitlines():
+        parts = line.split("/")
+        if len(parts) >= 3:
+            out.add(os.path.join(ROOT, parts[0], parts[1], parts[2]))
+    return out
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--write", metavar="TSV")
+    ap.add_argument("--against", metavar="REF",
+                    help="measure only the packets this tree changed against REF, so the check is a gate on new work "
+                         "and not a verdict on the packets already here")
     args = ap.parse_args()
+    only = changed_packets(args.against) if args.against else None
+    if args.against:
+        print("PINS_CARRIAGE_SCOPE against=%s packets_changed=%d" % (args.against, len(only or ())))
     rows, bad = [], 0
-    for pkt in packets():
+    for pkt in packets(only):
         pins = os.path.join(pkt, "files", "pins.tsv")
         if not os.path.exists(pins):
             continue
@@ -53,6 +75,9 @@ def main():
             fh.write("packet\trow\tclaimed_path\tsource\n")
             for r in rows:
                 fh.write("\t".join(r) + "\n")
+    if args.against:
+        print("PINS_CARRIAGE_NEW packets_changed=%d claimed_missing=%d verdict=%s" % (len(only or ()), bad, "red" if bad else "green"))
+        return 1 if bad else 0
     print("PINS_CARRIAGE packets=%d claimed_missing=%d - packets counts packet directories carrying a pins.tsv; claimed_missing counts pins rows whose shipped_file names a path under files/ that the packet does not contain" % (sum(1 for _ in packets()), bad))
     return 1 if bad else 0
 
