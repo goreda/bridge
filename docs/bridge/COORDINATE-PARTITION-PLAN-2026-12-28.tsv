@@ -1,14 +1,21 @@
 # The partition plan, rebuilt from the LIVE counter 2026-12-28 14:35 - the 11:12 inventory numbers are stale.
 #
 # Why it was rebuilt: the plan first ordered files by the inventory's per-file hits, which were measured at the 11:12
-# tip. The live counter says QUEUE-1NS.md has 72 hits, not 202, because today's earlier pass took the names out of it.
+# tip, and it carried a what_drops column subtracting that inventory total from the live counter - two populations, one
+# column, negative from the second row. It also claimed the counter prints no per-file split, which was false when it
+# was written: the counter prints a hits= line per file, and the file-by-file list in this desk's own report came from
+# it. Both are gone in this version. The live counter says QUEUE-1NS.md has 72 hits, not 202, because today's earlier pass took the names out of it.
 # Ordering work by a stale number would have sent the desk at the file with 4 locators first and left the one with 82.
 #
 # THE CLASS LIST COMES FROM THE COUNTER MINUS THE MEASUREMENT CLASS, not from a count of hits:
 #   hits         every coordinate-shaped token the counter counts, and it INCLUDES byte counts
 #   measurement  the bytes class: 17,808 bytes names nothing and resolves nowhere, so it is not a locator and is not
 #                migrated; it is printed on every run so that growth shows rather than disappearing
-#   locators     hits minus measurement - the real work, 139 at this tip
+#   locators     hits minus measurement - the real work, 139 at this tip. This subtraction is INSIDE one counter, not
+#                between two: `hits` is that counter's own total and `measurement` is one of its own classes, so what
+#                comes out is the same population split, not one number taken off another. TWO COUNTERS ARE NEVER
+#                SUBTRACTED FROM EACH OTHER - the inventory's 452 and the counter's 315 are two populations, and the
+#                first version of this file wrote `320 - cumulative inventory`, which went negative by the second row.
 #
 # live at this tip: hits=315 measurement=176 locators=139
 #
