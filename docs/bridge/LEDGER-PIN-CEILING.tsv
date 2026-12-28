@@ -6,4 +6,4 @@
 #
 # Regenerate with: python3 tools/check-ledger-pins.py --write-ceiling
 ledger	bare_unresolved	measured
-docs/CROUPIER.tsv	6463	2026-12-28
+docs/CROUPIER.tsv	6461	2026-12-28

@@ -21,6 +21,11 @@
 # 6463 do not. tools/check-ledger-pins.py enforces it with a date threshold - a row dated on or after 2026-12-28 must
 # carry its own dated marker and is refused without one - and with a shrink-only ceiling on the covered count, so a
 # back-dated row cannot slip in under this declaration.
+# TWO OF THE 6463 ARE NOT THAT CLASS (main, 2026-12-28 16:52): the pins in returns/1ns-320v2 and returns/1ns-321 name
+# goreda/instinct, and there the object is present in the desk clone while no ref on that remote reaches it - the
+# private history was rewritten the same way. Those two rows carry their own dated marker in the `placement` column
+# instead of riding this declaration, so the bulk marker below covers 6461 rows and 2 are named exceptions. The
+# class gets one declaration and a name; an exception gets its own line.
 # bulk-marker-from 2026-12-28
 #
 # And the number worth keeping an eye on, recorded so the next audit starts from it rather than rediscovering it:
@@ -8050,11 +8055,11 @@ packets/dia-20261213-0700/1ns-320/files/marginbox-tests-main.swift	goreda/bridge
 packets/dia-20261214-0020/1ns-320v2/TASK.md	goreda/bridge@4fc3e03c7dcd66d6d2f86eba6679bc5f4524811b	1ns-320	2026-12-14T00:16:51+03:00		2026-12-14T00:42:00+03:00			
 packets/dia-20261214-0020/1ns-320v2/files/base-SubtitleTypography.swift	goreda/bridge@4fc3e03c7dcd66d6d2f86eba6679bc5f4524811b	1ns-320	2026-12-14T00:16:51+03:00		2026-12-14T00:42:00+03:00			
 packets/dia-20261214-0020/1ns-320v2/files/marginbox-tests-main.swift	goreda/bridge@4fc3e03c7dcd66d6d2f86eba6679bc5f4524811b	1ns-320	2026-12-14T00:16:51+03:00		2026-12-14T00:42:00+03:00			
-returns/1ns-320v2/SubtitleMarginBox.swift	goreda/instinct@98d889df6b5138c5299da4d51e61a439c4564c7e	1ns-320	2026-12-14T00:20:00+03:00	2026-12-14T00:42:00+03:00				
+returns/1ns-320v2/SubtitleMarginBox.swift	goreda/instinct@98d889df6b5138c5299da4d51e61a439c4564c7e	1ns-320	2026-12-14T00:20:00+03:00	2026-12-14T00:42:00+03:00		unresolved-pin(2026-12-28: goreda/instinct object exists in the desk clone and no ref on that remote reaches it)		
 packets/dia-20261214-1825/1ns-321/TASK.md	goreda/bridge@5d20ec5636dd032f480d8e44af3030e5d0462215	1ns-321	2026-12-14T18:38:23+03:00	2026-12-14T19:18:00+03:00	2026-12-14T20:21:00+03:00			
 packets/dia-20261214-1825/1ns-321/files/base-AudioTrackPlan.swift	goreda/bridge@5d20ec5636dd032f480d8e44af3030e5d0462215	1ns-321	2026-12-14T18:38:23+03:00	2026-12-14T19:18:00+03:00	2026-12-14T20:21:00+03:00			
 packets/dia-20261214-1825/1ns-321/files/base-gorav-audio-track-fixture.sh	goreda/bridge@5d20ec5636dd032f480d8e44af3030e5d0462215	1ns-321	2026-12-14T18:38:23+03:00	2026-12-14T19:18:00+03:00	2026-12-14T20:21:00+03:00			
-returns/1ns-321/AudioTrackPlan.swift	goreda/instinct@3ee492eea2f8148979bf36299ffe259124483643	1ns-321	2026-12-14T18:42:00+03:00	2026-12-14T19:18:00+03:00				
+returns/1ns-321/AudioTrackPlan.swift	goreda/instinct@3ee492eea2f8148979bf36299ffe259124483643	1ns-321	2026-12-14T18:42:00+03:00	2026-12-14T19:18:00+03:00		unresolved-pin(2026-12-28: goreda/instinct object exists in the desk clone and no ref on that remote reaches it)		
 packets/dia-20261215-1845/in2-5-r2/TASK.md	goreda/bridge@b92abebc93a7601d9a0fca49f6d360d8019593ae	in2-5-r2	2026-12-15T18:56:41+03:00					
 packets/dia-20261215-1845/1ns-322/TASK.md	goreda/bridge@83e95b164f6c4553deb0c9f8ab365274b5d295ea	1ns-322	2026-12-15T18:51:26+03:00		2026-12-15T22:52:00+03:00			
 packets/dia-20261215-1845/in2-5-r2/LAYER-MAP.md	goreda/bridge@a7eb4d7027456f18f5121a51690435bb7563ecf7	in2-5-r2	2026-12-15T18:55:40+03:00					
