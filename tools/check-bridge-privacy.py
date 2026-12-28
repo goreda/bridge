@@ -263,10 +263,17 @@ PRODUCT_FILE_NAME = re.compile(r'\b[A-Za-z0-9_-]+\.swift\b')
 def in_product_name_scope(path):
     """Where the bare form is judged: the rig's stubs, the markdown the desk writes, and the root records.
 
-    2026-12-28 (main, 10:49): the root records were the hole. A RETURNS row names the product file a return touched,
-    and this class was scoped to docs/*.md and the rig, so `RETURNS-*.md` was never judged - 27 rows carried a product
-    file name while every gate reported green. A ledger row that records what happened is still a public sentence
-    naming a place in the product tree, so it is judged here like any other."""
+    2026-12-28 (main, 10:49): the root records were the hole. This class was scoped to docs/*.md and the rig, so
+    `RETURNS-*.md` was never judged, and a returns row that named a product file went unread while every gate said green.
+
+    WHAT THIS CLASS IS, because a count without its population is the defect this desk spent the day on: the pattern is
+    `*.swift` and nothing else. Measured on 2026-12-28 11:07 by the lab desk on the bytes at b5de56df: the redaction
+    batch 819b9967 rewrote 26 rows, and of those exactly ONE carried a name this class matches -
+    `report-hls-vod-refusals`, which named `LabHLSPlaylist.swift` and `HLSVODSource.swift`. The other 25 carried lab
+    script names, packet file names (`run.sh`, `MANIFEST.tsv`, `SPEC.md`, `TASK.md`, `LEDGER-NOTE.md`, `pins.tsv`,
+    `surfaces.tsv`, `scan.tsv`) and desk receipt names, which this class does not match and never did; they were removed
+    as a separate decision about product coordinates, not by this gate. Rows carrying any dotted file name at all: 71.
+    The batch's commit message said 27 rows named a product file; the class matched one of them."""
     return (path.startswith('rig/swift-check/') or (path.startswith('docs/') and path.endswith('.md'))
             or (path.count('/') == 0 and path.startswith('RETURNS-') and path.endswith('.md')))
 
@@ -625,7 +632,11 @@ def main():
           % (sum(product_location_by_path.values()), '' if sum(product_location_by_path.values()) == 1 else 's',
              len(product_location_by_path), '' if len(product_location_by_path) == 1 else 's', len(debt),
              location_grown, '/'.join(PRODUCT_LOCATION_SCOPE) + '**'))
-    print('product-file-name: %d line%s in %d file%s, judged in the stubs and in docs markdown only'
+    # The scope label names what the gate enforces. It said "the stubs and docs markdown only" for an hour after the
+    # class also judged the root records, which taught a reader less than the gate knew - the locator gate's
+    # PUBLIC_LOCATORS_READS line is the shape to copy (main, 2026-12-28 11:07).
+    print('product-file-name: %d line%s in %d file%s, judged in the rig stubs, in docs markdown and in the root records '
+          '(RETURNS-*.md); the pattern is *.swift and nothing else'
           % (sum(product_name_by_path.values()), '' if sum(product_name_by_path.values()) == 1 else 's',
              len(product_name_by_path), '' if len(product_name_by_path) == 1 else 's'))
     print('product-location out of scope: %d line%s in the rest of the tree, counted and not judged - the class is '
