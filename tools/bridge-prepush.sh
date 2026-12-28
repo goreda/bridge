@@ -128,6 +128,9 @@ run_gate python3 tools/test-push-record-path.py || { echo "PREPUSH_REFUSED the p
 # A row that names its own packet as the one it superseded says the packet replaced itself. The four rows that carry
 # it from before this check are listed as known-bad and kept; a new one is a named refusal.
 # Bookkeeping must not hold the bridge, but it must not be silent either: this prints and never stops a push.
+# NON-GATING PRINTER, NOT A GATE (main, 2026-12-28 16:23): it always exits 0 and this pipeline discards its status, so
+# it must not sit in a list of gates where a reader would take its output for a verdict. The label is here so the list
+# says which lines can refuse a push and which only print.
 python3 tools/name-acceptance-transitions.py --repo . --from "${GATE_BASE_SHA}" --to HEAD \
     --lost docs/bridge/ACCEPTANCE-LOST.md --named docs/bridge/ACCEPTANCE-TRANSITIONS-NAMED.tsv \
     | grep -E '^ACCEPTANCE_TRANSITIONS |^ACCEPTANCE_CONTRADICTION' || true

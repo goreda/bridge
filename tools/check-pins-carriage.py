@@ -92,9 +92,17 @@ def main():
             for r in rows:
                 fh.write("\t".join(r) + "\n")
     if args.against:
-        print("PINS_CARRIAGE_NEW packets_changed=%d claimed_missing=%d verdict=%s" % (len(only or ()), bad, "red" if bad else "green"))
+        print("PINS_CARRIAGE_NEW packets_changed=%d claimed_missing=%d verdict=%s exit=%d"
+              % (len(only or ()), bad, "red" if bad else "green", 1 if bad else 0))
         return 1 if bad else 0
-    print("PINS_CARRIAGE packets=%d claimed_missing=%d - packets counts packet directories carrying a pins.tsv; claimed_missing counts pins rows whose shipped_file names a path under files/ that the packet does not contain" % (sum(1 for _ in packets()), bad))
+    # TWO QUESTIONS, TWO WORDS (main, 2026-12-28 16:23): the same counter answers "how much standing debt is there"
+    # here and "does this push add any" under --against. One verdict name for both let a log reader take a debt reading
+    # for a judgement. This mode is the debt reading, it is named for it, and the line carries the code it returns.
+    print("PINS_CARRIAGE_DEBT packets=%d claimed_missing=%d exit=%d - packets counts packet directories carrying a "
+          "pins.tsv; claimed_missing counts pins rows whose shipped_file names a path under files/ that the packet does "
+          "not contain. This is the STANDING DEBT reading, not a verdict on a push; the verdict on a push is "
+          "PINS_CARRIAGE_NEW, which runs with --against"
+          % (sum(1 for _ in packets()), bad, 1 if bad else 0))
     return 1 if bad else 0
 
 
