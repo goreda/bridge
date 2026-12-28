@@ -1,4 +1,6 @@
 card	lab	dispatched_at	packet_commit	superseded_packet_commit	status	verdict_source	return_kind	integrator	target_tree	landing_commit	landing_verified	verified_at	arms_present	pin_update	cleared_by	cleared_at	clearance	file_owner	card_file	acceptance	not_run	baseline
+runner-stall-case	1ns	2026-12-28T07:53:00+03:00			unlanded	desk run 2026-12-28 07:53; cut at goreda/gorav main a1b15f6a3, two cards in one packet		1ns	gorav		no		no				not-asked			pending-measurement	0	
+runner-seek-case	in2	2026-12-28T07:53:00+03:00			unlanded	desk run 2026-12-28 07:53; cut at goreda/gorav main a1b15f6a3, two cards in one packet		in2	gorav		no		no				not-asked			pending-measurement	0	
 commentary-aware-default-audio-track	1ns	2026-12-28T07:42:00+03:00			unlanded	desk run 2026-12-28 07:45; cut for the 1ns seat at goreda/gorav main a1b15f6a3		1ns	gorav		no		no				not-asked			pending-measurement	0	
 199bx-standing-queues	in2	2026-11-22T23:32:48+03:00	99f0b1b3fc33ce2734e8fd125fb65c1694a049a2		not-a-card												not-asked	-		unrecorded	0	
 199by-standing-queues	in2	2026-11-22T23:36:37+03:00	06ea801bfd31c4ec8d9eaa981f7194fe701f2e94		not-a-card												not-asked	-		unrecorded	0	
