@@ -49,6 +49,18 @@ try:
     rc, out = run(d)
     check('clean tree passes', rc == 0 and 'findings=0' in out, out)
 
+    # The red path of the growth check: a document the desk writes that names a product file this repository does
+    # not carry has no debt row, so the class grew and the run must be refused by naming the file. A format string
+    # that has never been exercised here is how a gate came to print a traceback instead of the file name.
+    d = os.path.join(tmp, 'grown')
+    shutil.copytree(os.path.join(FIX, 'clean'), d)
+    with open(os.path.join(d, 'docs', 'grown.md'), 'w') as fh:
+        fh.write('The card names PresenterThing.swift and nothing else.\n')
+    repo(d)
+    rc, out = run(d)
+    check('a grown product-file-name class is refused and names the file',
+          rc != 0 and 'PRODUCT_FILE_NAME_GROWN' in out and 'docs/grown.md' in out and 'Traceback' not in out, out)
+
     d = os.path.join(tmp, 'warn')
     shutil.copytree(os.path.join(FIX, 'warn'), d)
     repo(d)

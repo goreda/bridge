@@ -615,10 +615,11 @@ def main():
             if n > was:
                 grown.append((kind, path, was, n))
     out_of_scope = by_kind.get('PRODUCT_LOCATION', 0) - sum(product_location_by_path.values())
+    location_grown = sum(1 for kind, _p, _w, _n in grown if kind == 'PRODUCT_LOCATION')
     print('product-location: %d line%s in %d file%s, debt_rows=%d grown=%d scope=%s'
           % (sum(product_location_by_path.values()), '' if sum(product_location_by_path.values()) == 1 else 's',
-             len(product_location_by_path), '' if len(product_location_by_path) == 1 else 's', len(debt), 0,
-             '/'.join(PRODUCT_LOCATION_SCOPE) + '**'))
+             len(product_location_by_path), '' if len(product_location_by_path) == 1 else 's', len(debt),
+             location_grown, '/'.join(PRODUCT_LOCATION_SCOPE) + '**'))
     print('product-file-name: %d line%s in %d file%s, judged in the stubs and in docs markdown only'
           % (sum(product_name_by_path.values()), '' if sum(product_name_by_path.values()) == 1 else 's',
              len(product_name_by_path), '' if len(product_name_by_path) == 1 else 's'))
@@ -627,7 +628,7 @@ def main():
           % (out_of_scope, '' if out_of_scope == 1 else 's'))
     for kind, path, was, n in grown[:20]:
         print('  %s_GROWN %s debt=%d found=%d - the class may only shrink; describe where the call '
-              'sits instead of naming the product file and line' % (path, was, n))
+              'sits instead of naming the product file and line' % (kind, path, was, n))
     if len(grown) > 20:
         print('  ... %d more grown paths not printed' % (len(grown) - 20))
     fails += len(grown)
