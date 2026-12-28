@@ -21,12 +21,13 @@ GorAVPlaybackCore, GorAVLab, GorAVFFmpegAdapter.
 
 ## Fixture
 
-`archive/fixtures/seekcheck-src.mp4` - 67,344 B, a real MP4 (`ftypisom`). There is no generator script for it at
-this base, so the bytes are in the packet rather than a recipe.
+No media bytes are in this packet. Each lab generates its own clip with ffmpeg - a synthetic pattern plus a sine tone,
+any length that covers its cases - so no capture bytes travel with the packet. The desk runs the real fixture at
+acceptance, where the provenance of that fixture is already established.
 
 ## What is in the packet, and what is named only
 
-In the packet: the whole runner directory, `Package.swift`, the fixture, and the two module directories the
+In the packet: the whole runner directory, `Package.swift`, and the two module directories the
 runner leans on for playback - `Sources/GorAVPlaybackCore/` and `Sources/GorAVFFmpegAdapter/`.
 
 Named only, because the runner imports them and they are not the card's subject: `Sources/BridgeDemux/`,
@@ -123,4 +124,3 @@ Named only, because the runner imports them and they are not the card's subject:
 | `Sources/e1-headless-tests/main.swift` | 46571 | `dd4d6c06a72abb5d46fb5da6755343be255552117cca5295154649cc60daa162` |
 | `Sources/e1-headless-tests/presenter-embed-mac.swift` | 4675 | `0ac6402a77acf5745fde6545e9550f31068aabf406e367d2950f37055ff04343` |
 | `Sources/e1-headless-tests/presenter-mac.swift` | 6705 | `246c73206e61b637a9c30d7e60fd11b17b2a6d717d7d3e1d5f11251c948409e4` |
-| `archive/fixtures/seekcheck-src.mp4` | 67344 | `8fdf584348b1b1e14c2da0760c60e28b3d7ec6ffe5da5ea25bcb9e6c7bbe0f52` |

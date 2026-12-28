@@ -1,5 +1,5 @@
 path	bytes	sha256	role	state	removed_by
-BATCH.md	13441	9964f3ebc10511f17868ba29f58f5feaf7a2f8e2492f81b7d90af7b9845bb799	card	present	
+BATCH.md	13556	abbb916f447205cad2f80b934b3a841e3a0b244f79443706bf83fcf8c5ffa019	card	present	
 LANDING.txt	98	fa3dc3487d9b9843f33a73029a52abff0ba8be29d1c2c903f2349c2fa65b3041	card	present	
 TASK.md	2001	31c5ba63c6809752cc20ac8300566d54bfd47908c9837d34924698388ceb705d	card	present	
 files/Package.swift	55674	fad638fa4a8bc3fb32df5a79e947bcae9c6116fb25a7dc9001c1c8128e7cf2a8	payload	present	
@@ -89,4 +89,3 @@ files/Sources/e1-headless-tests/decode-vt-mac.swift	12478	a49d24e1a67ac6f6541717
 files/Sources/e1-headless-tests/main.swift	46571	dd4d6c06a72abb5d46fb5da6755343be255552117cca5295154649cc60daa162	payload	present	
 files/Sources/e1-headless-tests/presenter-embed-mac.swift	4675	0ac6402a77acf5745fde6545e9550f31068aabf406e367d2950f37055ff04343	payload	present	
 files/Sources/e1-headless-tests/presenter-mac.swift	6705	246c73206e61b637a9c30d7e60fd11b17b2a6d717d7d3e1d5f11251c948409e4	payload	present	
-files/archive/fixtures/seekcheck-src.mp4	67344	8fdf584348b1b1e14c2da0760c60e28b3d7ec6ffe5da5ea25bcb9e6c7bbe0f52	payload	present	
