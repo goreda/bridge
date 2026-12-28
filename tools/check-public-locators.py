@@ -99,6 +99,13 @@ EXEMPT = {
 }
 
 GATE_INPUT_ENV = 'BRIDGE_GATE_INPUT'
+# 2026-12-28 (main, 11:39): the class was never "64 characters long" - length was a proxy for resolvability, and the
+# proxy is what went wrong. A short hex that resolves in a product tree is a product coordinate and leaves; one that
+# resolves only in this repository is provenance and stays. The oracle is the same set of product trees the counter
+# reads, so the two tools cannot drift apart on what "product" means.
+PRODUCT_REPOS = [q for q in os.environ.get('BRIDGE_PRODUCT_REPOS', '').split(':') if q] or [
+    '/home/sandbox/work/gorav', '/home/sandbox/work/middots', '/home/sandbox/work/middots-mailing',
+    '/home/sandbox/work/kni']
 IDENTITY_FILE = 'public-locator-tokens.tsv'
 
 
@@ -184,6 +191,38 @@ def resolvable(tokens):
         if i < len(ids) and ids[i].startswith(tok):
             ok.add(tok)
     return ok
+
+
+def in_product(tokens):
+    """Which of these tokens resolve as commits in a product tree - the same oracle the counter uses.
+
+    2026-12-28 (main, 11:47): the first version asked each product repository once per token through `git cat-file
+    --batch-check`, and measured 17 ms a token - 3485 tokens did not finish in a minute. That is not a slow query, it is
+    the wrong invocation. The commit ids a product tree can open are a SET, and it costs one `git rev-list --all` per
+    repository to have it: 4727 commits in 7 ms on gorav, 2560 in 6 ms on middots. A token then resolves by prefix
+    against a sorted list, in memory, with no process per token.
+
+    One pass, one process per repository, and the set is commits - not blobs and trees - because "resolves as a commit"
+    is what the rule says and what the counter measures.
+    """
+    found = set()
+    if not tokens:
+        return found
+    for repo in PRODUCT_REPOS:
+        if not os.path.isdir(repo):
+            continue
+        r = subprocess.run(['git', 'rev-list', '--all'], capture_output=True, text=True, cwd=repo)
+        if r.returncode != 0:
+            print('PUBLIC_LOCATORS_PRODUCT_UNREADABLE repo=%s why=%s - a tree that cannot be read cannot be searched, '
+                  'and its tokens are counted as unresolved rather than passed'
+                  % (repo, (r.stderr.strip().split('\n')[-1] if r.stderr.strip() else 'git rev-list failed')))
+            continue
+        ids = sorted({line.strip() for line in r.stdout.split('\n') if line.strip()})
+        for tok in tokens:
+            i = bisect.bisect_left(ids, tok)
+            if i < len(ids) and ids[i].startswith(tok):
+                found.add(tok)
+    return found
 
 
 def read_ceiling():
@@ -272,16 +311,29 @@ def measure(files):
             digests.add(hashlib.sha256((ROOT / path).read_bytes()).hexdigest())
         except OSError:
             pass
+    # The three numbers main asked for, and the label that follows from them.
+    short_unresolved = {tok for hits in per_surface.values() for (_, _, kind, tok) in hits
+                        if kind == 'hex' and tok not in reachable}
+    product_short = in_product(short_unresolved)
     findings = {}
     for rel, hits in per_surface.items():
         for n, col, kind, tok in hits:
             if kind == 'hex' and tok in reachable:
+                continue
+            if kind == 'hex' and tok in product_short:
+                # A product commit abbreviation: a product coordinate, not provenance. Labelled apart so a reader can
+                # tell which half of the class moved.
+                findings.setdefault(rel, []).append((n, col, 'product-hex', tok))
                 continue
             if kind == 'packet' and (ROOT / tok).exists():
                 continue
             if kind == 'sha256' and tok in digests:
                 continue
             findings.setdefault(rel, []).append((n, col, kind, tok))
+    bridge_short = {t for hits in per_surface.values() for (_, _, k, t) in hits if k == 'hex'} & reachable
+    print('PUBLIC_LOCATORS_HEX_CLASSES short_hex=%d product=%d bridge=%d neither=%d'
+          % (len(short_unresolved) + len(bridge_short), len(product_short), len(bridge_short),
+             len(short_unresolved) - len(product_short)))
     return findings, {'files': len(files), 'cells': cells, 'tokens': len(tokens), 'reachable': len(reachable),
                       'packets': len(packets), 'declared': declared}
 

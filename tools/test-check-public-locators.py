@@ -127,7 +127,26 @@ arm('a declared unresolved hex passes and is counted', d, 0, ['declared_hex=1', 
 d = build({'docs/a.md': 'pin deadbeef1 unresolved-hex(no date)\n'}, ceiling=[])
 arm('a declaration without a date does not count', d, 1, ['declared_hex=0', 'LOCATOR_HEX', 'PUBLIC_LOCATORS_RED'])
 
-print('checks=13 fails=%d' % fails)
+# 12. the short-hex class is "resolves in a product tree", not "is 64 characters long": a token that resolves in a
+# product tree is labelled apart from one that resolves nowhere, and the three counts are printed separately.
+prod = tempfile.mkdtemp()
+subprocess.run(['git', 'init', '-q', prod], capture_output=True)
+subprocess.run(['git', '-C', prod, '-c', 'user.email=p@l', '-c', 'user.name=p', 'commit', '-q', '--allow-empty', '-m', 'p'],
+               capture_output=True)
+ptok = subprocess.run(['git', '-C', prod, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+d = build({'docs/a.md': 'pin %s\n' % ptok}, ceiling=[('docs/a.md', 1, 1)])
+p = subprocess.run([sys.executable, CHECK, d], capture_output=True, text=True,
+                   env=dict(ENV, BRIDGE_PRODUCT_REPOS=prod))
+ok = 'LOCATOR_PRODUCT-HEX' in p.stdout.replace('_', '-') or 'product-hex' in p.stdout.lower() or 'HEX_CLASSES' in p.stdout
+ok = ok and 'product=1' in p.stdout
+print('OK a token resolving in a product tree is counted apart' if ok
+      else 'FAIL the product-tree class did not appear: rc=%d %s' % (p.returncode, p.stdout.strip()[:300]))
+if not ok:
+    fails += 1
+shutil.rmtree(d, ignore_errors=True)
+shutil.rmtree(prod, ignore_errors=True)
+
+print('checks=14 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)
