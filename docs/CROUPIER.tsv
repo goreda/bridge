@@ -1,3 +1,21 @@
+# DECLARATION, 2026-12-28, at the head of the ledger because it is a fact about the ledger and not about 6463 rows.
+#
+# 6463 of this file's 14852 data rows carry a pin in `source repo@sha` that resolves in no ref of a fresh clone of
+# origin. The cause is one: the history those pins name was rewritten and the pre-rewrite objects were never pushed.
+# Basis, measured 2026-12-28 10:40 in a fresh clone of origin, object by object: 341 distinct tokens in this column
+# resolve in no ref of that clone; 8374 rows resolve on this branch; the branches named backup/* do exist on origin
+# (5 of them, 37 branches in total) and none of them carries those objects.
+#
+# The number in this declaration is the reader's number. A smaller number - 17 - is what the same column shows when it
+# is measured in a desk clone that still holds the unpushed objects, and that number is not the record: a count measured
+# in one clone is a fact about that clone. The 17 are inside the 6463, not beside them.
+#
+# What follows from it, for the next row written here: a pin must resolve in a fresh clone of origin. A row whose pin
+# does not is written as a named non-resolving reference with its date and the reason, never as a bare pin. That rule is
+# a check in tools/ (next change), not a sentence: it computes the reader's reachable set and refuses a bare pin.
+#
+# And the number worth keeping an eye on, recorded so the next audit starts from it rather than rediscovering it:
+# origin carries 37 branches, 5 of them named backup/*.
 path	source repo@sha	card	placed_at	pulled_at	deleted_at	placement	repointed_at	source_files
 packets/191c-roll-fusion/PACKET.md	goreda/bridge@a499e83eaca517477d837fcb8b2bf70e7544c120	191c-roll-fusion	2026-11-21T18:55:02+03:00					
 packets/198w-1nstinct.md	goreda/bridge@0322ec3ac339db6a2b0ce1423130a2e145142ea1	198w-1nstinct	2026-11-17T22:23:34+03:00					
