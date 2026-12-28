@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The locator gate's own proof.
 
-Eight arms. The first two are the legitimate work the rule must not refuse (rule 52): a token that resolves in this
+Ten arms. The first two are the legitimate work the rule must not refuse (rule 52): a token that resolves in this
 repository is a place the reader can reach, and a packet path the tree carries is the same. The rest are the refusals:
 a new surface, a surface that grew, a packet path the tree does not carry, an absent ceiling, and - the one that makes
 the ceiling a ceiling and not a baseline - a surface that paid debt must be able to land while its slack is named.
@@ -35,8 +35,14 @@ def build(files, ceiling=None, commit=None):
     return d
 
 
-def run(d):
-    p = subprocess.run([sys.executable, CHECK, d], capture_output=True, text=True)
+# The gate reads its identity list from BRIDGE_GATE_INPUT. A prepush run exports it, so the fixture arms must run
+# WITHOUT it - otherwise every fixture token is 'never carried' and the arms measure the ambient environment instead of
+# the rule. Only the identity arm sets it, deliberately.
+ENV = {k: v for k, v in os.environ.items() if k != 'BRIDGE_GATE_INPUT'}
+
+
+def run(d, env=None):
+    p = subprocess.run([sys.executable, CHECK, d], capture_output=True, text=True, env=env or ENV)
     return p.returncode, p.stdout
 
 
@@ -90,7 +96,21 @@ arm('an absent ceiling is refused', d, 1, ['NO_CEILING', 'PUBLIC_LOCATORS_RED'])
 d = build({'docs/DISPATCH.tsv': 'card\tpacket_commit\nc1\tdeadbeef1\n'}, ceiling=[])
 arm('a dispatch pin column is skipped by name', d, 0, ['findings=0'])
 
-print('checks=9 fails=%d' % fails)
+# 10. the identity tier: a surface at exactly its ceiling that swapped one token for another is refused, because the
+# count cannot tell a swap from the truth and the identity list can.
+d = build({'docs/a.md': 'pin deadbeef1\n'}, ceiling=[('docs/a.md', 1, 1)])
+ident = os.path.join(tempfile.mkdtemp(), 'public-locator-tokens.tsv')
+open(ident, 'w').write('docs/a.md\tcafe1234\n')
+p = subprocess.run([sys.executable, CHECK, d], capture_output=True, text=True,
+                   env=dict(ENV, BRIDGE_GATE_INPUT=os.path.dirname(ident)))
+ok = p.returncode != 0 and 'IDENTITY_CHECKED' in p.stdout and 'never carried' in p.stdout
+print('OK a swapped token is refused by the identity tier' if ok
+      else 'FAIL the identity tier let a swapped token through: rc=%d %s' % (p.returncode, p.stdout.strip()[:300]))
+if not ok:
+    fails += 1
+shutil.rmtree(d, ignore_errors=True)
+
+print('checks=10 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)

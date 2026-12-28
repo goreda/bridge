@@ -85,6 +85,23 @@ if [ ! -r "$values" ]; then
     echo "  Set BRIDGE_PRIVACY_VALUES to a readable copy, or check out goreda/instinct, and run again."
     exit 1
 fi
+# The locator gate's identity tier reads a private list (surface<TAB>token): with it, a token a public surface never
+# carried is refused even when that surface's count matches its ceiling, so a swap cannot hide inside a reviewed number.
+# The list is a list of tokens, so it lives in the private clone and never in this tree (main, 2026-12-28 10:22). It is
+# derived from the private clone when the run did not name it, and its absence is not an error: the gate then says
+# PUBLIC_LOCATORS_IDENTITY_UNMEASURED on its own line and judges the counts alone, which is a smaller check, not a
+# silent one.
+if [ -z "${BRIDGE_GATE_INPUT:-}" ]; then
+    for _root in "${INSTINCT_CLONE:-}" "$(dirname "$(dirname "$values")")"; do
+        if [ -n "$_root" ] && [ -d "$_root/gate-input" ]; then
+            BRIDGE_GATE_INPUT="$_root/gate-input"
+            export BRIDGE_GATE_INPUT
+            echo "PREPUSH gate input from $_root/gate-input"
+            break
+        fi
+    done
+fi
+
 # Block 2536 item 6: the public bridge carries no product source. This gate refuses a whole source file, a
 # product diff and a code block over 20 lines before the push leaves the box.
 # 2026-12-25 (main): the pass line counts the gates that ran and the ones that had nothing to look at. A green over
@@ -122,7 +139,7 @@ run_gate python3 tools/check-bridge-no-source.py --changed || { echo "PREPUSH_RE
 # locator, and it counts only if this repository can open it. 64-hex digests and the two DISPATCH pin columns are exempt
 # by name, because a digest identifies content rather than resolving to a payload.
 run_gate python3 tools/test-check-pins-carriage.py || { echo "PREPUSH_REFUSED the pins-carriage gate's own proof fails - either a write to the private store stopped working, or the rows can be written back into the public tree"; exit 1; }
-run_gate python3 tools/test-check-public-locators.py || { echo "PREPUSH_REFUSED the locator gate's own proof fails - its nine arms are the difference between a ceiling and a baseline, and a gate whose proof is red cannot judge anything"; exit 1; }
+run_gate python3 tools/test-check-public-locators.py || { echo "PREPUSH_REFUSED the locator gate's own proof fails - its ten arms are the difference between a ceiling and a baseline, and a gate whose proof is red cannot judge anything"; exit 1; }
 run_gate python3 tools/check-public-locators.py || { echo "PREPUSH_REFUSED check-public-locators.py found a hex token in public text that does not resolve in this repository; replace it with a label that names where the record lives"; exit 1; }
 # Scoped to the paths this push changes: the full scan costs 39 s on every push and measures the same tree the
 # post-push verification reads in full anyway. The skip is printed on every run - a silent skip is the defect.

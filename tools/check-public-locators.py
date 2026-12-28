@@ -63,8 +63,12 @@ import subprocess
 import sys
 
 ARGV = sys.argv[1:]
-ROOT = pathlib.Path([a for a in ARGV if not a.startswith('-')][0] if [a for a in ARGV if not a.startswith('-')] else
-                    pathlib.Path(__file__).resolve().parent.parent).resolve()
+_POS = [a for a in ARGV if not a.startswith('-')]
+ROOT = pathlib.Path(_POS[0] if _POS else pathlib.Path(__file__).resolve().parent.parent).resolve()
+# --write-identity=PATH writes the identity list (surface<TAB>token) for the private gate input. It is written OUTSIDE
+# this repository by rule: a list of the tokens the gate allows is a map of what the tree carries, so publishing it would
+# publish the thing the gate exists to keep out (main, 2026-12-28 10:22).
+_IDENTITY_OUT = next((a.split('=', 1)[1] for a in ARGV if a.startswith('--write-identity=')), None)
 CEILING = pathlib.Path('docs/bridge/PUBLIC-LOCATOR-CEILING.tsv')
 # a token must carry at least one a-f letter: eight digits are a date (20261225), not a commit id
 HEX7_40 = re.compile(r'(?<![0-9a-zA-Z])(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}(?![0-9a-zA-Z])')
@@ -290,6 +294,19 @@ def main():
     findings, stats = measure(files)
     if '--write-ceiling' in ARGV:
         return write_ceiling(findings, stats)
+    if _IDENTITY_OUT:
+        pairs = sorted({(rel, tok) for rel, hits in findings.items() for (_, _, _, tok) in hits})
+        out = pathlib.Path(_IDENTITY_OUT)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text('# The locator identity list: surface<TAB>token, one row per locator a public surface was reviewed\n'
+                       '# to carry. Private gate input; read by tools/check-public-locators.py through BRIDGE_GATE_INPUT.\n'
+                       '# A token a surface has never carried is refused even when the count matches, so a swap cannot\n'
+                       '# hide inside a reviewed number. Regenerate with: python3 tools/check-public-locators.py\n'
+                       '# --write-identity=<path outside this repository>\n'
+                       + ''.join('%s\t%s\n' % pair for pair in pairs), encoding='utf-8')
+        print('PUBLIC_LOCATORS_IDENTITY_WRITTEN %s pairs=%d surfaces=%d'
+              % (_IDENTITY_OUT, len(pairs), len({p[0] for p in pairs})))
+        return 0
     ceiling = read_ceiling()
     identity = read_identity()
     total = sum(len(v) for v in findings.values())
@@ -337,6 +354,9 @@ def main():
     if identity is None:
         print('PUBLIC_LOCATORS_IDENTITY_UNMEASURED %s is not set, so a token that never appeared before is judged by the '
               'count alone' % GATE_INPUT_ENV)
+    else:
+        print('PUBLIC_LOCATORS_IDENTITY_CHECKED pairs=%d surfaces=%d unknown=%d'
+              % (sum(len(v) for v in identity.values()), len(identity), len(unknown)))
     print('PUBLIC_LOCATORS surfaces=%d cells=%d tokens=%d reachable=%d packets=%d findings=%d distinct=%d'
           % (stats['files'], stats['cells'], stats['tokens'], stats['reachable'], stats['packets'], total, total_distinct))
     if ceiling is None:
