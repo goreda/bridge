@@ -38,6 +38,12 @@ def build(root, dispatch_rows, croupier_rows=(), returns_rows=()):
     os.makedirs(os.path.join(root, "docs", "feed"))
     os.makedirs(os.path.join(root, "packets", "dia-1", "card-a"))
     shutil.copy(TOOL, os.path.join(root, "tools", "check-placed.py"))
+    # The gate imports the desk's shared modules from its own directory (gatebase, git_depth). A fixture that
+    # copies the gate and not its modules tests an ImportError, not the gate, so the module set travels with it.
+    src_tools = os.path.dirname(TOOL)
+    for m in sorted(os.listdir(src_tools)):
+        if m.endswith(".py") and not m.startswith("test-") and m != "check-placed.py":
+            shutil.copy(os.path.join(src_tools, m), os.path.join(root, "tools", m))
     open(os.path.join(root, "packets", "dia-1", "card-a", "TASK.md"), "w").write("# a\n")
     open(os.path.join(root, "docs", "feed", "placed.tsv"), "w").write(
         PLACED_HEAD
@@ -52,8 +58,10 @@ def build(root, dispatch_rows, croupier_rows=(), returns_rows=()):
 
 
 def run(root):
+    # The gate reads its ledger and resolves its ref from the repository it is run in, so the run happens in the
+    # fixture. Inheriting this checkout's directory made every case measure the desk's own tree instead.
     r = subprocess.run([sys.executable, os.path.join(root, "tools", "check-placed.py"), "--ref", "HEAD"],
-                       capture_output=True, text=True)
+                       capture_output=True, text=True, cwd=root)
     return r.returncode, r.stdout
 
 
