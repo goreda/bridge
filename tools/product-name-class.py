@@ -16,11 +16,29 @@ from collections import Counter
 CANDIDATE = re.compile(r'(?<![\w./-])([A-Za-z0-9_][A-Za-z0-9_.+-]*\.[A-Za-z0-9]{1,6})(?![\w-])')
 
 
-def tree_index(repo):
-    out = subprocess.run(['git', '-C', repo, 'ls-files'], capture_output=True, text=True).stdout
+# The product tree is the set of trees we ship. The gor application tree is vendored inside the private repo at
+# archive/gor and is the fifth one; without it photon.lua, mpv.conf and whisper.cpp resolve nowhere and a
+# resolution count reads zero over real product names (2026-12-28: that is exactly what happened).
+DEFAULT_TREES = [
+    ('gorav', '/home/sandbox/work/gorav', None),
+    ('middots', '/home/sandbox/work/middots', None),
+    ('middots-mailing', '/home/sandbox/work/middots-mailing', None),
+    ('kni', '/home/sandbox/work/kni', None),
+    ('gor-app', '/home/sandbox/work/instinct', 'archive/gor'),
+]
+# A bridge document also names its own artefacts. They are bridge-internal even when a product tree carries a file
+# of the same name, and counting them turns a name count into a path count.
+BRIDGE_INTERNAL = {'run.sh', 'SPEC.md', 'MANIFEST.tsv', 'TASK.md', 'README.md', 'FILES.tsv', 'pins.tsv',
+                   'EVIDENCE.md', 'STATE.md', 'RETURNS.md', 'INBOX.md'}
+
+
+def tree_index(trees):
     base = {}
-    for p in out.splitlines():
-        base.setdefault(os.path.basename(p), []).append(p)
+    for name, repo, sub in trees:
+        cmd = ['git', '-C', repo, 'ls-files'] + ([sub] if sub else [])
+        out = subprocess.run(cmd, capture_output=True, text=True).stdout
+        for p in out.splitlines():
+            base.setdefault(os.path.basename(p), []).append(p)
     return base
 
 
@@ -37,11 +55,14 @@ def scan(path, index):
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('files', nargs='*')
-    ap.add_argument('--repo', default='/home/sandbox/work/gorav')
+    ap.add_argument('--repo', default='')
     ap.add_argument('--by-ext', action='store_true')
     a = ap.parse_args(argv[1:])
-    index = tree_index(a.repo)
-    print(f"PRODUCT_NAME_CLASS repo={a.repo} basenames_in_tree={len(index)}")
+    trees = DEFAULT_TREES if not a.repo else [('explicit', a.repo, None)]
+    index = tree_index(trees)
+    print("PRODUCT_NAME_CLASS trees=" + ",".join(n for n, _, _ in trees) + f" basenames={len(index)}")
+    for name in sorted(BRIDGE_INTERNAL):
+        index.pop(name, None)
     for path in a.files:
         hits = scan(path, index)
         distinct = {t for t, _ in hits}
