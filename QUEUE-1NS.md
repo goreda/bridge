@@ -11,8 +11,8 @@
 > was removing, which is how a correction republishes what it corrects; it then carried the counts and the names
 > went to the private record. **The body pass ran on 2026-12-28 12:04:** every row that named a product file now
 > carries a stable label (`file-01` to `file-33`, and `source-path-01` for the one `Sources/` path), the numbers
-> and the verdicts in those rows are untouched, and the label-to-name map is in the private record beside the
-> names. This file carries no product file name.
+> and the verdicts in those rows are untouched. The mapping from a label to the name it replaced is not published
+> here, and no separate map file is kept for it. This file carries no product file name.
 >
 > Nothing else in a row was touched: the counts, the verdicts and the dates are as they were.
 
