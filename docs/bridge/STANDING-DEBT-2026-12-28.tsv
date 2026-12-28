@@ -7,6 +7,11 @@
 # remove a name still holds it. Working-tree discipline is worth having (a reader of the documents sees no names) and
 # it is all this gate can claim. A gate whose name states a property it cannot establish is worse than no gate: the
 # property gets assumed downstream. Same code, honest name.
+# The bridge is public and clonable. Labels in a row resolve to their files through unique type names printed
+# beside them, so no arrangement of the working tree makes product coordinates unavailable on this surface.
+# Containment is the private trees and the packets, which the lab desk measured: anonymous access to those
+# refuses, and every handoff it has seen was a packet - files/ plus a MANIFEST.tsv with a sha256 per file, no
+# history. Anything that must stay unreadable must not be on the bridge at all.
 # class=baseline     it cannot fall by itself; falling needs a decision to re-cut or amend specific packets
 # class=shrinking    ordinary work makes it fall, and the cut-time gate keeps it from growing
 # measured_by        the command that produces the number; the number is never quoted without it

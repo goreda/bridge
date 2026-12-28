@@ -7,9 +7,9 @@
 > later sweep at 11:21 read 248 for the same five; the two are nine minutes apart, and the number to quote is the
 > one with its time and its baseline attached.
 >
-> Product file names and `Sources/` paths went in the same pass. The correction block first listed the 33 names it
-> was removing, which is how a correction republishes what it corrects; it then carried the counts and the names
-> went to the private record. **The body pass ran on 2026-12-28 12:04:** every row that named a product file now
+> Product file names and `Sources/` paths went in the same pass. This repository is public and clonable: anything
+> written here is visible to anyone who reads or clones it, and a commit that removes a name leaves that name in
+> its own history. Containment is the private trees and the packets, not this surface. **The body pass ran on 2026-12-28 12:04:** every row that named a product file now
 > carries a stable label (`file-01` to `file-33`, and `source-path-01` for the one `Sources/` path), the numbers
 > and the verdicts in those rows are untouched. The mapping from a label to the name it replaced is not published
 > here, and no separate map file is kept for it. This file carries no product file name.
