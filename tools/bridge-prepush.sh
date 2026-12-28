@@ -147,6 +147,7 @@ if git remote 2>/dev/null | grep -qx origin; then
 else
     run_gate python3 tools/check-ledger-pins.py --offline || { echo "PREPUSH_REFUSED the ledger pin gate is red - a row carries a bare pin that resolves in no ref of the reader view; write it as unresolved-pin(<date>: <reason>) or fix the pin"; exit 1; }
 fi
+run_gate python3 tools/test-check-packet-product-source.py || { echo "PREPUSH_REFUSED the packet product-source gate's own proof fails - either a packet with one Swift file is not refused, or the refusal no longer names the packet and the path"; exit 1; }
 run_gate python3 tools/test-check-ledger-pins.py || { echo "PREPUSH_REFUSED the ledger pin gate's own proof fails - the dated named reference, the ceiling, or the bare-pin refusal is broken"; exit 1; }
 run_gate python3 tools/test-check-public-locators.py || { echo "PREPUSH_REFUSED the locator gate's own proof fails - its ten arms are the difference between a ceiling and a baseline, and a gate whose proof is red cannot judge anything"; exit 1; }
 run_gate python3 tools/check-public-locators.py || { echo "PREPUSH_REFUSED check-public-locators.py found a hex token in public text that does not resolve in this repository; replace it with a label that names where the record lives"; exit 1; }

@@ -769,7 +769,7 @@ def main(argv=None):
         # The pre-push mode never goes quiet about the tree: the full count rides along as one note, so a push that
         # passed still says how much product source the public tree carries.
         print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d list=%d list_carried=%d list_new=%d list_fixed=%d '
-              'full_tree=%d base=%s'
+              'full_tree_findings=%d base=%s'
               % (len(targets), findings, list_findings, list_carried, list_new, list_fixed,
                  full_tree_count(root, allow, allow_r4), _base))
         print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list" counts facts about this gate\'s own allow list, which no longer matches the tree. The two are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
@@ -790,6 +790,11 @@ def main(argv=None):
     if undated:
         print('NO_SOURCE_RECORD_PATH_UNDATED %d row(s) carry a product path and no readable date - unverifiable, not '
               'exempt: %s' % (len(undated), "; ".join(undated[:4])))
+    # 2026-12-28 (main, 11:31): two totals for one tree differed by 2046 because they count different things -
+    # files examined against path hits inside record files - and neither line said which. The units are printed here,
+    # once, so a reader comparing them cannot read the gap as a regression.
+    print('BRIDGE_NO_SOURCE_UNITS files= counts files examined; findings= counts refusals among them; full_tree= counts '
+          'path hits in record files and can exceed the file count, because one record may carry many paths')
     print('BRIDGE_NO_SOURCE files=%d findings=%d list=%d list_carried=%d list_new=%d list_fixed=%d allow=%d '
           'sha-allow=%d used=%d unused=%d cells=%d'
           % (len(targets), findings, list_findings, list_carried, list_new, list_fixed, len(allow),

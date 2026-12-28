@@ -146,6 +146,12 @@ def main(argv=None):
     # genuinely needs source is a different kind of packet and needs a decision, not a default (main, 2026-12-28).
     swift = sorted(str(p.relative_to(pathlib.Path("."))) for p in pathlib.Path("packets").rglob("*.swift"))
     if swift:
+        # 2026-12-28 (main, 11:28): name the PACKET as its own field, not only the path that happens to contain it.
+        # A reader scanning the refusal should not have to parse a path to learn which card is refused.
+        packets_hit = sorted({p.split("/")[1] for p in swift if p.count("/") > 1})
+        for pkt in packets_hit:
+            print("PACKET_PRODUCT_SOURCE_PACKET packet=%s swift_files=%d"
+                  % (pkt, len([p for p in swift if p.split("/")[1] == pkt])))
         for p in swift[:40]:
             print("PACKET_CARRIES_SWIFT %s: a packet may not carry a Swift source file" % p)
         if len(swift) > 40:
