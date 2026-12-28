@@ -9,9 +9,9 @@ behaviour.
 targeted that release directory, whose
 state was **superseded by `20261212-transcribe-client-r1`**. That cut already carries the same content:
 
-- `admin-probe.js` 3,668 B, sha256 `56a6d63d295ac8be...` (the patched file)
-- `app.js` 192,339 B, sha256 `2ad3e0a7...`, carrying all five note strings
-- the root `index.html` served live, sha256 `f8b90b10...`, byte-identical to the repository's
+- `[ref-0019]` 3,668 B, sha256 `56a6d63d295ac8be...` (the patched file)
+- `[ref-0007]` 192,339 B, sha256 `2ad3e0a7...`, carrying all five note strings
+- the root `[ref-0020]` served live, sha256 `f8b90b10...`, byte-identical to the repository's
 
 Applying the slice would bind the repository back to the previous cut. It is marked superseded and
 **not deleted**: the bytes are the record of what was cut and when.

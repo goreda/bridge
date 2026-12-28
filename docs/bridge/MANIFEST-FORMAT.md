@@ -1,6 +1,6 @@
 # The packet manifest: one row per file the packet carries
 
-`MANIFEST.tsv` sits at the packet directory and is tab separated. The header is one of:
+`ref-0004` sits at the packet directory and is tab separated. The header is one of:
 
 ```
 path	bytes	sha256	role

@@ -16,7 +16,7 @@ so. This file says what that assignment has to contain, so that "sent" means som
 3. What the artifact does today, in enough detail to make the change: the control flow the change sits in, the branches it
    has to keep, and the behaviour that must not move.
 4. The file and the lines the change touches.
-5. The public half's identity: the packet pin and the `MANIFEST.tsv` sha256 of the packet it belongs to, so the two halves
+5. The public half's identity: the packet pin and the `[ref-0004]` sha256 of the packet it belongs to, so the two halves
    are bound to each other and a re-cut of one is visible against the other.
 
 ## What the envelope must not be

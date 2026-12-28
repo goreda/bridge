@@ -15,7 +15,7 @@ After:  `RECEIPT_MANIFEST_OK mode=tree receipts=59 fail=0 packets_resolved=58 ba
 ## What a backfilled digest proves, and what it does not
 
 It proves which packet image the row is about, now: the digest is the sha256 of that packet's
-MANIFEST.tsv as this tree carries it on 2026-12-25.
+ref-0004 as this tree carries it on 2026-12-25.
 
 It does **not** prove that the original run measured those bytes. A digest written today says nothing
 about what the receipt's author verified on the day the row was written, and it must not be read as

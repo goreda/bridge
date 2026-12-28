@@ -20,7 +20,7 @@ An `implement-` card never contains the words review, read-only or "uygulama yok
 sentence. A read-only card never asks for a patch, and is dispatched on its own so a verdict cannot stand where a delivery
 was wanted.
 
-## 2. SPEC.md skeleton
+## 2. ref-0005 skeleton
 
 ```markdown
 # <the packet's directory name, exactly>
@@ -58,13 +58,13 @@ Acceptance is measurable in <n> parts: <part; part; part>.
 Implement cards:
 
 ```
-Executable acceptance: the desk runs `bash run.sh` and its output stands alone. The lab delivers a patch applicable to `<base>`, the acceptance tests named above, and one LEDGER row.
+Executable acceptance: the desk runs `bash [ref-0003]` and its output stands alone. The lab delivers a patch applicable to `<base>`, the acceptance tests named above, and one LEDGER row.
 ```
 
 Review and report cards:
 
 ```
-Executable acceptance: the desk runs `bash run.sh` and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
+Executable acceptance: the desk runs `bash [ref-0003]` and its output stands alone. Independent review by the lab, read-only; the lab does not run the package launchers.
 ```
 
 It begins `Executable acceptance:`, it names a command in backticks, it is the SPEC's last non-empty line, and the SPEC
@@ -100,7 +100,7 @@ new file: <no | yes - and then the neighbour whose naming and internal structure
 A card that names no file is not a card yet. A card that opens a new file without naming its neighbour is returned. A card
 whose change is a patch-shaped Swift file is returned rather than cut.
 
-The lines come from the gorav package's own structure document, `CODE-STRUCTURE.md`, which the desk read at the
+The lines come from the gorav package's own structure document, `ref-0006`, which the desk read at the
 package root and measured: one station per candidate, and a station is the module directory that the package's
 source layout names a target. They were written because nothing in the delivered batch carried them: over the 54
 delivered card texts measured at 2026-12-25 21:40 +03, `station` appears 0 times and
@@ -112,7 +112,7 @@ Three cards were re-cut under this rule on 2026-12-26: "the surface has no produ
 What a card can check, and what it cannot: the cut names its base snapshot, so `file:` is checkable as one path that exists
 in that snapshot, `station:` as the module the base puts that file in, and `new file:` for the `no` case and for a neighbour that exists
 there. Three parts stay outside any check a card carries - that a new file actually copies the neighbour it names, the
-station's 150-4,000 line band (which lives in `CODE-STRUCTURE.md`, not in these three lines), and what "patch-shaped"
+station's 150-4,000 line band (which lives in `ref-0006`, not in these three lines), and what "patch-shaped"
 means. From 2026-12-26 the cut gate reads the three lines: `tools/check-card-shape.py` refuses a card cut on or after that
 date that lacks any of them and names the missing line with what the base snapshot says, counts the cards cut before it
 that lack them instead of listing them, and is red rather than green when a card's base snapshot cannot be read.

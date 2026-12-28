@@ -7,6 +7,6 @@
 was sent, and neither carries a `SUPERSEDED.md` inside it: a marker was written for each, the pre-cut gate refused
 both, and the refusal is the reason this note exists instead. The gate printed `UNLISTED SUPERSEDED.md` and then
 `PACKET_MANIFEST_FAIL packets/dia-20261223-0557/... bad=1 rows=12` (and the same for 0602), because a packet's
-identity is its `MANIFEST.tsv` - a file added inside a packet directory is not a marker beside the packet, it is a
+identity is its `ref-0004` - a file added inside a packet directory is not a marker beside the packet, it is a
 change to the packet, and the manifest no longer names every file the directory carries. The gate was right and was
 not edited; the replacement is recorded here, once, for both.

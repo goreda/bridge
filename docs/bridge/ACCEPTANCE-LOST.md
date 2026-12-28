@@ -14,7 +14,7 @@ Counted 28, restored 0, listed 28.
 | `1ns-322` | retired | (none) |
 | `1ns-332` | absent-at-tip | (none) |
 | `1ns-harness-17` | retired | RETURNS-1NS.md, card 1ns-harness-17 |
-| `cap-the-unsent-store` | withdrawn | peer record 2026-12-23 03:20 (middots seat): unsent-keep.js has no cap or eviction, its... |
+| `cap-the-unsent-store` | withdrawn | peer record 2026-12-23 03:20 (middots seat): ref-0001 has no cap or eviction, its... |
 | `equal-sum-two-populations` | superseded | RETURNS-1NS.md, card equal-sum-two-populations |
 | `gorav-import-closure` | superseded | gorav architect return, returns/HISTORY.md commit [ref], measured against packet slice ... |
 | `gorav-import-edges` | retired | RETURNS-1NS.md, card gorav-import-edges |

@@ -58,11 +58,17 @@ def main(argv):
             if row and not row.startswith('#') and '\t' in row:
                 ref, name = row.split('\t')[:2]
                 known[name] = ref
-    out, added, hits = [], [], 0
+    # A name in PROSE becomes a reference. A name inside a command or a code span becomes a reference in the house
+    # form `[ref-NNNN]`, with its arguments, flags and numbers left exactly as they were (main, 2026-12-28 12:44):
+    # the command must still be the command, minus the name. `bash ref-0003 wrapper_checks=6` was wrong because a
+    # bare reference reads as an argument; `bash [ref-0003] wrapper_checks=6` still reads as the script that was run.
+    CMDLINE = re.compile(r'(^|\s)(bash|sh|python3?|\./|\$ )')
+    out, added, hits, in_fence = [], [], 0, False
     for l in lines:
         if l.lstrip().startswith('>'):      # the note is not content; it is the record of itself
             out.append(l)
             continue
+        cmd_ctx = bool(CMDLINE.search(l)) or in_fence or l.count('`') % 2 == 1
         def repl(m):
             nonlocal hits
             tok = m.group(1)
@@ -75,7 +81,7 @@ def main(argv):
                 kind = kinds.get(tok, a.kind)
                 target = idx[tok] if kind == 'reference' else 'collision:nothing-product-side'
                 added.append((ref, tok, kind, target))
-            return known[tok]
+            return ('[%s]' % known[tok]) if cmd_ctx else known[tok]
         out.append(CANDIDATE.sub(repl, l))
     text = '\n'.join(out)
     left = sum(1 for m in CANDIDATE.finditer(text) if m.group(1) in idx)

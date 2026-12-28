@@ -35,8 +35,8 @@ at every cut is cheaper than one mis-cut card.
 
 - 171 rows: 125 `candidate`, 15 `cut`, 19 `stale`, 12 `rejected`; 97 distinct files.
 - Refs: 150 rows name `snapshot:gorav-4b651d8d-modules@4b651d8d`, 20 name `vendored:gor`, 1 names `gorav 7a3532387`.
-- Valid today by digest: **15 rows over 3 files** - `Boundary.swift` (`6a206697`), `PhotonExportReadbackCore.swift`
-  (`336bfb99`), `SRTParser.swift` (`56613088`) - because those are the only pool files whose current bytes the desk holds
+- Valid today by digest: **15 rows over 3 files** - `ref-0014` (`6a206697`), `ref-0015`
+  (`336bfb99`), `ref-0016` (`56613088`) - because those are the only pool files whose current bytes the desk holds
   and re-hashed at this cut; each row's `base_sha256` equals the digest of today's bytes.
 - UNKNOWN today: **the other 156 rows**, whose files the desk does not hold. They are not valid and they are not stale;
   they are unread, and the sweep above is what turns each one into a measured answer.

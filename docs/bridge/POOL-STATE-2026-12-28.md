@@ -33,12 +33,12 @@ row in this repository. That difference is the one place this record rests on a 
 | `implement-an-issuer-names-why-it-refused` | in2 | its own text: `Base: private unreproducible` |
 | `implement-a-check-that-cannot-check-does-not-exit-clean` | in2 | its own text: `Base: gor unreproducible` |
 | `implement-a-gate-with-no-capture-is-not-clean` | in2 | no base commit named; `private payload, named not carried` |
-| `implement-a-backend-refusal-keeps-its-code` | in2 | base `gorav 4b651d8d8` named and resolvable, but its `pins.tsv` claims a product source file under `files/Sources/GorAVCore/` which the packet does not carry |
+| `implement-a-backend-refusal-keeps-its-code` | in2 | base `gorav 4b651d8d8` named and resolvable, but its `ref-0002` claims a product source file under `files/Sources/GorAVCore/` which the packet does not carry |
 | `implement-a-missing-transfer-is-not-an-out-of-route-value` | in2 | same shape: claims a product source file under `files/Sources/GorAVCore/`, absent from the packet |
 
 ## What makes the pool workable again
 
 Not a filler card. Bases named in the card text, verified against bytes, and the carriage check behind them:
-`tools/check-pins-carriage.py` refuses new work whose `pins.tsv` claims a path the packet does not contain, and
+`tools/check-pins-carriage.py` refuses new work whose `ref-0002` claims a path the packet does not contain, and
 the standing debt it measures - 246 rows over 80 packets on 2026-12-28 - is printed on the round line as a
 non-failing number so it can only fall.

@@ -123,8 +123,8 @@ three. It belongs in `FAILURE-PATTERNS` as the next R case.
 
 **(b) The 33 "evidence fails" rows in `docs/review/FLOW.tsv` are two different things, and are now split by
 measurement.** Each row's `returns/<id>/` was read: **3 are `template`** (in2-185, in2-186, in2-187 - a
-directory holding one empty `EVIDENCE.md` and nothing else) and **30 are `lab-fail`** (the lab's files are
-there - 2 to 17 files per card, REPORTs, logs, sources - but no `EVIDENCE.md` carrying the three lines). No
+directory holding one empty `ref-0018` and nothing else) and **30 are `lab-fail`** (the lab's files are
+there - 2 to 17 files per card, REPORTs, logs, sources - but no `ref-0018` carrying the three lines). No
 row was deleted and no column was added. For a `lab-fail` card the lab gets the checker's own three lines
 back verbatim (`toolchain:`, `result:`, `file:`) so it can fill them in retroactively.
 

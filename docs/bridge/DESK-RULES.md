@@ -299,7 +299,7 @@ naming its real minute and the fact that its name does not. Incident: 2026-12-25
 
 ## 27. A card that does not name its base is not a card
 
-A card's SPEC.md carries a `Base:` line naming the tree and the commit the work sits on, because a return that names no
+A card's ref-0005 carries a `Base:` line naming the tree and the commit the work sits on, because a return that names no
 tree cannot be routed: the reader has to guess where the work belongs, and a guess is what this desk exists not to do.
 The line is required at cut time, not at return time - a card cut without it is invalid and goes back to the cutter
 before it is sent, because the base is a fact about the cut that nobody can recover afterwards. Nine cards returned
@@ -383,7 +383,7 @@ named the way the product names it; and `no`, or `yes` with the neighbour whose 
 `// MARK:` order the new file copies. A card whose change is a patch-shaped Swift file is returned rather than cut, a new
 file without a named neighbour is returned, and a card that names no file is not a card yet. It is a shape requirement,
 not a quality one: a card can carry all three lines and still be wrong about the code, and that is a separate review. What this rule cannot check: that a new file copies the neighbour it names, the station's line
-band (which lives in `CODE-STRUCTURE.md`), and what "patch-shaped" means - so a card carrying all three lines is
+band (which lives in `ref-0006`), and what "patch-shaped" means - so a card carrying all three lines is
 shaped, not proven. From 2026-12-26 the cut gate reads the three lines: `tools/check-card-shape.py` refuses a card cut on
 or after that date that lacks any of them, names the line it lacks with what the card's own base snapshot says about the
 file and the module, counts the cards cut before that date that lack them rather than listing them (the count is printed,
