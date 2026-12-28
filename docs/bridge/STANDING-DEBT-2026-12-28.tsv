@@ -29,12 +29,23 @@
 #     occurrences, and the watcher's five examples - photon.lua, photon-hud.lua, mpv.conf, vr180-look.lua,
 #     whisper.cpp - resolve in none of those four trees, so either a fifth tree holds them or the suffix count is
 #     counting names the product trees do not carry. Until that is settled neither number is quoted alone.
-# CARD CLOSURE, 2026-12-28 12:18: the sentences are corrected, the body passes are cancelled by order, and the
-# NAME CLASS IS UNSETTLED. The fifth tree is found - the gor application tree is vendored inside the private repo
-# at archive/gor, and all five names the watcher cited resolve there - so the class resolves, but the two counts
-# still disagree (resolution 49 occurrences of 18 distinct in QUEUE-1NS, suffix 30 of 5) and the tie-break for
-# names that resolve in a product tree yet read as tool scripts is not decided. The counter excludes the note's
-# own words by structure before it is quoted. Nobody reads this closure as the measurement being finished.
+# CARD CLOSURE, 2026-12-28 12:20. THE CLASS IS SETTLED: a name counts if it resolves to a path in a product tree.
+# No exclusion on shape - "reads like a tool script" is a guess about importance, and importance was never part of
+# the class. The product trees are the five we ship: gorav, middots, middots-mailing, kni, and the gor application
+# tree vendored inside the private repo at archive/gor.
+#
+# TWO FIELDS, TWO QUESTIONS - not a disagreement:
+#   suffix class   (the watcher): how many names carry a product-looking extension. QUEUE-1NS 30 of 5.
+#   resolving class (tools/product-name-class.py, note lines excluded by structure): how many names resolve to a
+#     path in a product tree. QUEUE-1NS 329 occurrences of 24 distinct, INBOX-1NS 106 of 36, QUEUE-IN2TINCT 410 of
+#     78. Each answers its own question and neither is quoted alone.
+#
+# The counter excludes the note's own words - every blockquote line, by structure, not by a typed range - because a
+# document that cites a name inside itself inflates the number it cites.
+#
+# WHAT THIS CARD DID AND DID NOT DO: corrected the sentences a document used to describe itself, and stopped the
+# substitutions for a stated reason. It did not remove product names from this surface, and the class entering the
+# gate is tomorrow's work.
 # class=baseline     it cannot fall by itself; falling needs a decision to re-cut or amend specific packets
 # class=shrinking    ordinary work makes it fall, and the cut-time gate keeps it from growing
 # measured_by        the command that produces the number; the number is never quoted without it

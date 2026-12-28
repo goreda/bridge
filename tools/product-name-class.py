@@ -26,10 +26,9 @@ DEFAULT_TREES = [
     ('kni', '/home/sandbox/work/kni', None),
     ('gor-app', '/home/sandbox/work/instinct', 'archive/gor'),
 ]
-# A bridge document also names its own artefacts. They are bridge-internal even when a product tree carries a file
-# of the same name, and counting them turns a name count into a path count.
-BRIDGE_INTERNAL = {'run.sh', 'SPEC.md', 'MANIFEST.tsv', 'TASK.md', 'README.md', 'FILES.tsv', 'pins.tsv',
-                   'EVIDENCE.md', 'STATE.md', 'RETURNS.md', 'INBOX.md'}
+# NO EXCLUSION ON SHAPE (main, 2026-12-28 12:20): if a name resolves to a path in a product tree, it counts. "Reads
+# like a tool script" is a guess about a file's importance, and importance was never part of the class. A counter
+# that drops a name for looking like a script has put a stated definition back in place of a computed one.
 
 
 def tree_index(trees):
@@ -68,8 +67,7 @@ def main(argv):
     trees = DEFAULT_TREES if not a.repo else [('explicit', a.repo, None)]
     index = tree_index(trees)
     print("PRODUCT_NAME_CLASS trees=" + ",".join(n for n, _, _ in trees) + f" basenames={len(index)}")
-    for name in sorted(BRIDGE_INTERNAL):
-        index.pop(name, None)
+
     for path in a.files:
         hits, excluded = scan(path, index)
         distinct = {t for t, _ in hits}
