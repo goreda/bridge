@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The locator gate's own proof.
 
-Ten arms. The first two are the legitimate work the rule must not refuse (rule 52): a token that resolves in this
+Sixteen arms. The first two are the legitimate work the rule must not refuse (rule 52): a token that resolves in this
 repository is a place the reader can reach, and a packet path the tree carries is the same. The rest are the refusals:
 a new surface, a surface that grew, a packet path the tree does not carry, an absent ceiling, and - the one that makes
 the ceiling a ceiling and not a baseline - a surface that paid debt must be able to land while its slack is named.
@@ -146,7 +146,21 @@ if not ok:
 shutil.rmtree(d, ignore_errors=True)
 shutil.rmtree(prod, ignore_errors=True)
 
-print('checks=14 fails=%d' % fails)
+# 13. THE SEVEN CORRUPTED LOCATORS (2026-12-28 12:05). A substitution that replaced a name inside a packet path
+# produced seven locators naming files the tree does not carry - files/base-inbox-file-30 and the like. The gate
+# caught them as new tokens and refused the push twice; these fixtures are that failure, so the shape is checked
+# rather than remembered. Synthetic names only: a fixture that carries a real product name is a second copy of it.
+seven = '\n'.join('carries packets/dia-20260101-0000/1ns-1/files/base-fixture-%02d' % i for i in range(1, 8))
+d = build({'docs/a.md': seven + '\n'}, ceiling=[])
+out = arm('a locator naming a file the tree does not carry is refused, and the path is named', d, 1,
+          ['LOCATOR_PACKET', 'files/base-fixture-01', 'PUBLIC_LOCATORS_RED'])
+
+# 14. and the legitimate work beside it (rule 52): the same path, when the packet really carries the file, passes.
+d = build({'docs/a.md': 'carries packets/dia-20260101-0000/1ns-1/files/base-fixture-01\n',
+           'packets/dia-20260101-0000/1ns-1/files/base-fixture-01': 'bytes\n'}, ceiling=[])
+arm('the same locator passes when the packet carries the file', d, 0, ['PUBLIC_LOCATORS_OK'])
+
+print('checks=16 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)
