@@ -66,3 +66,10 @@ INBOX-1NSTINCT.md	0	0	0	0	0	0	9
 INBOX-GOR.md	0	0	0	0	0	0	10
 INBOX-GORAV.md	0	0	0	0	0	0	11
 INBOX-MIDDOTS.md	0	0	0	0	0	0	12
+# THE INSTRUMENT WAS THE DEFECT (main, 2026-12-28 15:15). The counter resolved a token with `git cat-file -e`, which asks
+# this repository's object store, and a worktree that has been worked in carries unreachable loose commits a reader
+# cannot see. It now resolves against the commits reachable from the remote refs and prints object_oracle= so the reader
+# knows which oracle produced the number; a repository with no remote refs falls back to local refs and SAYS SO.
+# The fix moved two classes and they are named here rather than absorbed: product-sha 265 -> 237 and unresolved-hex
+# 614 -> 642, because twenty-eight tokens were counted as product commits that only this box's unreachable objects
+# could open. pins40 17 -> 15 and pins-short 631 -> 581 for the same reason on the bridge side.

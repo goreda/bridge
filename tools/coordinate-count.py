@@ -57,8 +57,31 @@ def resolves(token, repo="."):
     the machines that already agree with it."""
     if not os.path.isdir(repo):
         return False
-    return subprocess.run(["git", "cat-file", "-e", "%s^{commit}" % token], cwd=repo,
-                          capture_output=True).returncode == 0
+    commits = reachable(repo)
+    if len(token) == 40:
+        return token in set(commits)
+    return any(c.startswith(token) for c in commits)
+
+
+# 2026-12-28 (main, 15:15): A PUBLISHED NUMBER MAY NOT DEPEND ON THE LOCAL OBJECT DATABASE. Resolving with
+# `git cat-file -e` asks this repository's object store, and a worktree that has been worked in carries unreachable
+# loose commits a reader cannot see. Measured on one commit, one pair: the worktree resolved two 40-hex tokens as pins
+# (pins40=17 against 15, pins-short=631 against 581, unresolved-hex=564 against 614, hits=226 against 228). A token now
+# resolves against what the READER can reach - the commits reachable from the remote refs - and where a repository has
+# no remote refs the oracle falls back to local refs and SAYS SO, because a silent fallback is the defect itself.
+_REACHABLE, _ORACLE = {}, set()
+
+
+def reachable(repo):
+    if repo not in _REACHABLE:
+        out = subprocess.run(["git", "-C", repo, "rev-list", "--remotes"],
+                             capture_output=True, text=True).stdout.split()
+        if not out:
+            out = subprocess.run(["git", "-C", repo, "rev-list", "--all"],
+                                 capture_output=True, text=True).stdout.split()
+            _ORACLE.add("local-all:%s" % repo)
+        _REACHABLE[repo] = out
+    return _REACHABLE[repo]
 
 
 def in_path(text, pos, token):
@@ -162,8 +185,9 @@ def main(argv):
         i += 1
     files = files or FILES
     # printed BEFORE the loop: a reader who sees a crash or an empty class must already know which tree was missing.
-    print("COORDINATES_ORACLE product_repos=%s bridge=. missing=%s"
-          % (':'.join(r for r in PRODUCT_REPOS if os.path.isdir(r)),
+    print("COORDINATES_ORACLE object_oracle=%s product_repos=%s bridge=. missing=%s"
+          % (('remote-refs' if not _ORACLE else ','.join(sorted(_ORACLE))),
+             ':'.join(r for r in PRODUCT_REPOS if os.path.isdir(r)),
              ':'.join(r for r in PRODUCT_REPOS if not os.path.isdir(r)) or 'none'))
     total_hits = total_pins = total_bare = total_prod = total_unknown = total_swift = 0
     # The bytes class is a MEASUREMENT, not a coordinate (main, 2026-12-28 14:32): 17,808 bytes names nothing, resolves
