@@ -10,8 +10,11 @@ DECL = ("> **Product names are held by the desk.** The per-name list is held in\
         "> the private record with the rows, not here.\n")
 
 ARMS = [
-    ("republication is red",
-     DECL + "\n| Row | state |\n| 1ns-1 | open, fixes Widget.swift |\n", 1),
+    # The arm the flip needs (main, 2026-12-28 11:53): a document that declares a
+    # class privately and still carries a token, refused, WITH THE TOKEN NAMED.
+    ("republication is red and the token is named",
+     DECL + "\n| Row | state |\n| 1ns-1 | open, fixes Widget.swift |\n", 1,
+     "Widget.swift"),
     ("correction with the tokens gone is green",
      DECL + "\n| Row | state |\n| 1ns-1 | open, 3 names in the private record |\n", 0),
     ("a file with no declaration is out of scope",
@@ -22,17 +25,21 @@ ARMS = [
 
 def main():
     ok = 0
-    for name, body, want in ARMS:
+    for arm in ARMS:
+        name, body, want = arm[0], arm[1], arm[2]
+        want_token = arm[3] if len(arm) > 3 else None
         d = tempfile.mkdtemp()
         p = os.path.join(d, "NOTE.md")
         with open(p, "w", encoding="utf-8") as fh:
             fh.write(body)
         r = subprocess.run([sys.executable, CHECK, p], capture_output=True, text=True)
         got = r.returncode
-        good = got == want
+        good = got == want and (want_token is None or want_token in r.stdout)
         ok += good
         print(("PASS " if good else "FAIL ") + f"{name} want={want} got={got}")
         if not good:
+            if want_token and want_token not in r.stdout:
+                print(f"  the refusal did not name the token {want_token}")
             print("  " + r.stdout.strip().replace("\n", "\n  "))
     print(f"CORRECTION_REPUBLISHES_TEST {ok}/{len(ARMS)}")
     return 0 if ok == len(ARMS) else 1

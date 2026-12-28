@@ -48,24 +48,44 @@ def scan(path):
     return decl, hits
 
 
+def brief_line(rows):
+    """One loud line for prepush: while this reports instead of refusing, the
+    counts have to be in front of whoever is pushing, not in a quiet log."""
+    if not rows:
+        return "CORRECTION_REPUBLISHES_REPORT clean - no document both declares and carries"
+    body = " ".join(f"{os.path.basename(f)} {n}/{d}" for f, n, d in rows)
+    return ("CORRECTION_REPUBLISHES_REPORT mode=report gate=refuses-after-body-pass "
+            + body + " (occurrences/distinct names still carried by documents that "
+            "declare them held privately)")
+
+
 def main(argv):
+    brief = "--brief" in argv
+    argv = [a for a in argv if a != "--brief"]
     files = argv[1:] or default_files()
     red = False
     missing = 0
+    rows = []
     for path in files:
         if not os.path.exists(path):
-            print(f"MISSING {path}")
+            if not brief:
+                print(f"MISSING {path}")
             missing += 1
             continue
         decl, hits = scan(path)
         if not decl:
-            print(f"GREEN {path} no-declaration (out of scope)")
+            if not brief:
+                print(f"GREEN {path} no-declaration (out of scope)")
             continue
         distinct = sorted({t for _, _, t in hits})
         if not hits:
-            print(f"GREEN {path} declared={len(decl)} tokens=0")
+            if not brief:
+                print(f"GREEN {path} declared={len(decl)} tokens=0")
             continue
         red = True
+        rows.append((path, len(hits), len(distinct)))
+        if brief:
+            continue
         print(f"RED {path} declared_at={decl[0][0]} "
               f"tokens={len(hits)} distinct={len(distinct)} "
               f"first_line={hits[0][0]}")
@@ -74,6 +94,9 @@ def main(argv):
             print(f"  still-present line {ln}: {tok}")
         if len(distinct) > 5:
             print(f"  ... and {len(distinct) - 5} more distinct")
+    if brief:
+        print(brief_line(rows))
+        return 1 if red else 0
     if missing:
         return 2
     print("CORRECTION_REPUBLISHES " + ("red" if red else "green"))

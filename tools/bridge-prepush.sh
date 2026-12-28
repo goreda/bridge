@@ -158,7 +158,8 @@ run_gate python3 tools/test-check-correction-republishes.py || { echo "PREPUSH_R
 # the body pass has not run on them yet. Its own proof refuses; its measurement does not,
 # until main says the body pass is done. A gate switched to refusing while known-red stops
 # every unrelated push, which is a stop I do not create by myself.
-python3 tools/check-correction-republishes.py || echo "CORRECTION_REPUBLISHES_NOTE the documents named above still carry names their own note says are held in the private record"
+python3 tools/check-correction-republishes.py --brief || true
+python3 tools/check-correction-republishes.py --brief | grep -q 'mode=report' && echo "CORRECTION_REPUBLISHES_LOUD the line above is a debt, not a pass: the flip to refusing is tracked and fires when the body pass lands"
 run_gate python3 tools/check-public-locators.py || { echo "PREPUSH_REFUSED check-public-locators.py found a hex token in public text that does not resolve in this repository; replace it with a label that names where the record lives"; exit 1; }
 # Scoped to the paths this push changes: the full scan costs 39 s on every push and measures the same tree the
 # post-push verification reads in full anyway. The skip is printed on every run - a silent skip is the defect.
