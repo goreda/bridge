@@ -27,6 +27,19 @@
 # The definition changed; the tree did not regress. A future rise does this same work in this same place, so a
 # reader can judge whether the explanation holds or whether someone moved the definition to quiet the gate.
 #
+# REBASING, 2026-12-28 18:39 (one cause: the retirement record for runner-stall-case, and nothing else):
+#   old total       15627
+#   +3              RETURNS-1NS.md  2 -> 5   row 184, the retirement row, names the two lost files by their name
+#                            fragments (dc39241a, 4d42828e), the sha256 receipt hash of the patch, and the packet
+#                            path the card's text survives at. Those are the evidence of what was lost, and a
+#                            retirement row that could not name them would not be a record.
+#   +11             docs/bridge/RETIRED-20261228-runner-stall-case.md  0 -> 11  the same evidence, in the entry
+#                            itself: the two lost files by name fragment, their receipt hash, the pre-recut and
+#                            surviving packet hashes, and the packet path the card text survives at. A row of its
+#                            own, measured, rather than an unmeasured new surface.
+#   new total       15641   and from here it only goes down
+# The tree did not regress; a record was added and it carries the four names it exists to carry.
+#
 # The identity list in the private gate input was regenerated to match: 6405 pairs over 179 surfaces (not the
 # 6515 that an earlier commit message said - that was the narrower oracle, before the 122 resolved).
 #
@@ -46,7 +59,7 @@ QUEUE-1NS.md	500	248
 QUEUE-IN2TINCT.md	273	177
 QUEUE.md	34	28
 REACH.md	701	540
-RETURNS-1NS.md	2	2
+RETURNS-1NS.md	5	5
 STATE.md	4	4
 W-0256-W-0257-ops-decision-receipt.md	7	6
 docs/CROUPIER.tsv	11104	3401
@@ -70,6 +83,7 @@ docs/bridge/POOL-STALENESS.md	5	4
 docs/bridge/POOL-STATE-2026-12-28.md	3	3
 docs/bridge/QUEUE-BASE.tsv	12	9
 docs/bridge/QUEUE-PIN-KNOWN.txt	2	2
+docs/bridge/RETIRED-20261228-runner-stall-case.md	11	11
 docs/bridge/RETURN-PATH.md	10	10
 docs/bridge/SECURITY.md	1	1
 docs/bridge/SOURCE-BASIS.tsv	19	19
@@ -211,4 +225,4 @@ docs/review/LAB-COUNTS.tsv	1	1
 docs/review/PROMOTION-1ns-297.md	3	3
 docs/rig-typecheck-research.md	1	1
 docs/run5-seek-contract.md	1	1
-TOTAL	15627	6293
+TOTAL	15641	6308
