@@ -1,0 +1,247 @@
+packet	row	claimed_path	source
+packets/dia-20261220-1633/fetch-without-deadline	2	files/slices/app.js	snapshots/middots-lane1-6db9794/app.js
+packets/dia-20261220-1633/fetch-without-deadline	3	files/slices/sync.js	snapshots/middots-lane1-6db9794/sync.js
+packets/dia-20261220-1633/mail-failure-has-no-outcome-line	2	files/slices/magic-link-routes.mjs	snapshots/middots-lane1-6db9794/service/src/magic-link-routes.mjs
+packets/dia-20261220-1633/prop-frame-drop-unread	2	files/slices/ObservationSurface.swift	snapshots/main-bytes/gorav-1351be55-modules/Sources/GorAVPlaybackCore/ObservationSurface.swift
+packets/dia-20261220-1633/prop-sub-scale-unreachable	2	files/slices/SubtitleTypography.swift	snapshots/main-bytes/gorav-1351be55-modules/Sources/GorAVSubtitles/SubtitleTypography.swift
+packets/dia-20261220-1633/prop-sub-scale-unreachable	3	files/slices/ObservationSurface.swift	snapshots/main-bytes/gorav-1351be55-modules/Sources/GorAVPlaybackCore/ObservationSurface.swift
+packets/dia-20261220-1638/admin-probe-deadline-armed	2	files/slices/admin-probe.js	middots export e64098d, admin-probe.js
+packets/dia-20261220-1638/one-import-token-differs	2	files/slices/app.js	middots export e64098d, app.js
+packets/dia-20261220-1638/one-import-token-differs	3	files/slices/conflict-banner.js	middots export e64098d, conflict-banner.js
+packets/dia-20261220-1638/prop-audio-cases-unpublished	2	files/slices/ObservationSurface.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/ObservationSurface.swift
+packets/dia-20261220-1638/prop-audio-cases-unpublished	3	files/slices/EmbeddedVolumeState.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/EmbeddedVolumeState.swift
+packets/dia-20261220-1638/prop-fps-pair-unread	2	files/slices/ObservationSurface.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/ObservationSurface.swift
+packets/dia-20261220-1638/prop-override-policy-no-caller	2	files/slices/SubtitleController.swift	snapshots/[product pin]/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleController.swift
+packets/dia-20261220-1638/prop-override-policy-no-caller	3	files/slices/SubtitleSidecarSession.swift	snapshots/[product pin]/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleSidecarSession.swift
+packets/dia-20261220-1638/prop-override-policy-no-caller	4	files/slices/SubtitlePlan.swift	snapshots/[product pin]/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitlePlan.swift
+packets/dia-20261220-1638/prop-video-params-unread	2	files/slices/ObservationSurface.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/ObservationSurface.swift
+packets/dia-20261220-1638/reserve-link-delivery-indeterminate	2	files/slices/magic-link-core.mjs	middots export e64098d, service/src/magic-link-core.mjs
+packets/dia-20261220-1638/reserve-link-delivery-indeterminate	3	files/slices/magic-link-routes.mjs	middots export e64098d, service/src/magic-link-routes.mjs
+packets/dia-20261220-1720/video-source-refusal-reasons	2	files/slices/PlaybackCore.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/PlaybackCore.swift
+packets/dia-20261220-1727/merge-records-every-divergence	2	files/slices/state-merge.js	middots export e64098d, state-merge.js
+packets/dia-20261220-1727/prop-metadata-unread	2	files/slices/ObservationSurface.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/ObservationSurface.swift
+packets/dia-20261220-1727/prop-playback-state-unread	2	files/slices/ObservationSurface.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/ObservationSurface.swift
+packets/dia-20261220-1727/recovery-store-bounded	2	files/slices/sync-recovery.js	middots export e64098d, sync-recovery.js
+packets/dia-20261220-1727/sub-ass-override-unwired	2	files/slices/mpv.conf	snapshots/[product pin]/archive/gor/Resources/vendor/mpv/mpv.conf
+packets/dia-20261220-1727/sub-ass-override-unwired	3	files/slices/SubtitleController.swift	snapshots/[product pin]/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleController.swift
+packets/dia-20261220-1727/sub-ass-override-unwired	4	files/slices/SubtitleSidecarSession.swift	snapshots/[product pin]/archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleSidecarSession.swift
+packets/dia-20261220-1727/unsent-store-has-no-cap	2	files/slices/unsent-keep.js	middots export e64098d, unsent-keep.js
+packets/dia-20261220-1814/drop-discards-a-rejected-font	2	files/slices/app.js	middots export e64098d, app.js
+packets/dia-20261220-1814/fence-refusal-aborts	2	files/slices/TimingLedger.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/TimingLedger.swift
+packets/dia-20261220-1814/hls-state-stays-failed	2	files/slices/LabHLSPlaylist.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/LabHLSPlaylist.swift
+packets/dia-20261220-1814/none-means-two-things	2	files/slices/ObservationSurface.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/ObservationSurface.swift
+packets/dia-20261220-1814/parent-message-path-cannot-run	2	files/slices/app.js	middots export e64098d, app.js
+packets/dia-20261220-1814/wipe-loop-aborts-on-throw	2	files/slices/app.js	middots export e64098d, app.js
+packets/dia-20261220-1824/custody-read-fails-as-nothing-held	2	files/slices/app.js	middots export e64098d, app.js
+packets/dia-20261220-1824/hls-vod-cleanup-swallowed	2	files/slices/HLSVODSource.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/HLSVODSource.swift
+packets/dia-20261220-1824/hls-vod-cleanup-swallowed	4	files/slices/NodeSourcePreparation.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/NodeSourcePreparation.swift
+packets/dia-20261220-1824/lease-close-ignores-cancellation	2	files/slices/DecodedFrameLeaseBridge.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/DecodedFrameLeaseBridge.swift
+packets/dia-20261220-1824/mail-action-loses-the-server-answer	2	files/slices/sync.js	middots export e64098d, sync.js
+packets/dia-20261220-1824/mailing-default-switches-on-storage-failure	2	files/slices/admin.js	middots export e64098d, admin.js
+packets/dia-20261220-1824/shader-bake-returns-its-input	2	files/slices/PhotonSharpShaderGenerator.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/PhotonSharpShaderGenerator.swift
+packets/dia-20261220-1859/align-the-conflict-banner-token	2	files/slices/app.js	middots export e64098d, app.js
+packets/dia-20261220-1859/cap-the-unsent-store	2	files/slices/unsent-keep.js	middots export e64098d, unsent-keep.js
+packets/dia-20261220-1859/pass-the-override-policy	2	files/slices/SubtitleController.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVSubtitles/SubtitleController.swift
+packets/dia-20261220-1859/pass-the-override-policy	4	files/slices/SubtitleSidecarSession.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVSubtitles/SubtitleSidecarSession.swift
+packets/dia-20261220-1859/publish-the-audio-state	2	files/slices/ObservationSurface.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/ObservationSurface.swift
+packets/dia-20261220-1859/publish-the-audio-state	4	files/slices/EmbeddedVolumeState.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/EmbeddedVolumeState.swift
+packets/dia-20261220-1920/count-unread-custody-entries	2	files/slices/app.js	middots export e64098d, app.js
+packets/dia-20261220-1920/keep-the-mail-status	2	files/slices/sync.js	middots export e64098d, sync.js
+packets/dia-20261220-1920/report-close-cancellation	2	files/slices/DecodedFrameLeaseBridge.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/DecodedFrameLeaseBridge.swift
+packets/dia-20261220-1920/report-what-cleanup-left	2	files/slices/HLSVODSource.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/HLSVODSource.swift
+packets/dia-20261220-1920/report-what-cleanup-left	4	files/slices/NodeSourcePreparation.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/NodeSourcePreparation.swift
+packets/dia-20261221-0059/implement-close-termination-reason	2	files/slices/DecodedFrameLeaseBridge.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/DecodedFrameLeaseBridge.swift
+packets/dia-20261221-0059/implement-mail-status-answer	2	files/slices/sync.js	middots export e64098d, sync.js
+packets/dia-20261221-0229/implement-custody-unread-report	2	files/slices/app.js	middots export e64098d, app.js
+packets/dia-20261221-0229/implement-override-policy-sites	2	files/slices/SubtitleController.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/GorAVSubtitles/SubtitleController.swift
+packets/dia-20261221-0229/implement-override-policy-sites	4	files/slices/SubtitleSidecarSession.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/GorAVSubtitles/SubtitleSidecarSession.swift
+packets/dia-20261221-0316/implement-none-publish-is-stored	2	files/slices/ObservationSurface.swift	snapshots/main-bytes/gorav-4b651d8d-modules/Sources/GorAVPlaybackCore/ObservationSurface.swift
+packets/dia-20261221-0331/implement-shader-bake-refusal	2	files/slices/PhotonSharpShaderGenerator.swift	goreda/gorav@c09103c4d2561d837dbcedad8a1796df16e8d23d Sources/GorAVPlaybackCore/PhotonSharpShaderGenerator.swift (repository API read, 03:31 +0300)
+packets/dia-20261221-0402/implement-command-refusal-truth	2	files/slices/PhotonSharpRuntime.swift	goreda/gorav@85b69cc63c5550d85c62dcb655502dba06eb6131 Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift (repository API read, 04:00 +0300)
+packets/dia-20261221-0417/implement-emitglsl-typed-refusal	2	files/slices/PhotonSharpShaderGenerator.swift	goreda/gorav@85b69cc63c5550d85c62dcb655502dba06eb6131 Sources/GorAVPlaybackCore/PhotonSharpShaderGenerator.swift (repository API read, 04:17 +0300)
+packets/dia-20261221-0417/implement-emitglsl-typed-refusal	4	files/slices/photon-sharp-tests-main.swift	goreda/gorav@85b69cc63c5550d85c62dcb655502dba06eb6131 Sources/photon-sharp-tests/main.swift (repository API read, 04:17 +0300)
+packets/dia-20261221-0445/implement-bake-reports-its-rewrite-count	2	files/slices/PhotonSharpShaderGenerator.swift	the 0331-applied file: gorav 85b69cc6 plus implement-shader-bake-refusal.patch, git apply clean, 29 insertions / 12 deletions; supplied by main 04:49 +0300
+packets/dia-20261221-0531/implement-multiplier-reports-why-it-is-one	2	files/slices/PhotonSharpRuntime.swift	goreda/gorav@85b69cc63c5550d85c62dcb655502dba06eb6131 Sources/GorAVPlaybackCore/PhotonSharpRuntime.swift (repository API read at that commit, 05:31 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	2	files/slices/Tests/CropAcceptPolicy/crop_accept_policy_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropAcceptPolicy/crop_accept_policy_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	3	files/slices/Tests/CropDetect/analysis_reader_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/analysis_reader_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	4	files/slices/Tests/CropDetect/analysis_threads_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/analysis_threads_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	5	files/slices/Tests/CropDetect/auto_rerect_widen_only_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/auto_rerect_widen_only_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	6	files/slices/Tests/CropDetect/bar_floor_step_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/bar_floor_step_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	7	files/slices/Tests/CropDetect/bounded_runner_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/bounded_runner_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	8	files/slices/Tests/CropDetect/crop_buffer_carryover_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/crop_buffer_carryover_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	9	files/slices/Tests/CropDetect/crop_invariant_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/crop_invariant_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	10	files/slices/Tests/CropDetect/crop_pause_rearm_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/crop_pause_rearm_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	11	files/slices/Tests/CropDetect/crop_persistent_search_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/crop_persistent_search_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	12	files/slices/Tests/CropDetect/crop_restart_guard_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/crop_restart_guard_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	13	files/slices/Tests/CropDetect/crop_runner_compile_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/crop_runner_compile_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	14	files/slices/Tests/CropDetect/crop_seek_reset_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/crop_seek_reset_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	15	files/slices/Tests/CropDetect/crop_track_switch_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/crop_track_switch_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	16	files/slices/Tests/CropDetect/early_apply_requires_agreement_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/early_apply_requires_agreement_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	17	files/slices/Tests/CropDetect/ipc_counter_initializer_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/ipc_counter_initializer_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	18	files/slices/Tests/CropDetect/live_retry_fencing_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/live_retry_fencing_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	19	files/slices/Tests/CropDetect/lua_crop_frame_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/lua_crop_frame_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	20	files/slices/Tests/CropDetect/native_crop_adapter_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/native_crop_adapter_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	21	files/slices/Tests/CropDetect/off_transition_redetect_static_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/off_transition_redetect_static_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	22	files/slices/Tests/CropDetect/run_all.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/run_all.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	23	files/slices/Tests/CropDetect/source_packing_viewport_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/source_packing_viewport_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	24	files/slices/Tests/CropDetect/synchronized_crop_motion_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/synchronized_crop_motion_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	25	files/slices/Tests/CropDetect/wt_budget_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/wt_budget_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	26	files/slices/Tests/CropDetect/wt_carry_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/wt_carry_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	27	files/slices/Tests/CropDetect/wt_partial_bounds_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/wt_partial_bounds_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	28	files/slices/Tests/CropDetect/wt_pipeline_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/wt_pipeline_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	29	files/slices/Tests/CropDetect/wt_positions_equiv_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/wt_positions_equiv_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	30	files/slices/Tests/CropDetect/wt_positions_property_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/wt_positions_property_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	31	files/slices/Tests/CropDetect/wt_retry_mutants_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/wt_retry_mutants_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	32	files/slices/Tests/CropDetect/wt_retry_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/wt_retry_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	33	files/slices/Tests/CropDetect/wt_stream_crop_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/CropDetect/wt_stream_crop_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	38	files/slices/Tests/Harness/AudioFont/test_audio.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/Harness/AudioFont/test_audio.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	39	files/slices/Tests/Harness/AudioFont/test_cache_fanout.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/Harness/AudioFont/test_cache_fanout.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	40	files/slices/Tests/Harness/AudioFont/test_hidden_title_work.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/Harness/AudioFont/test_hidden_title_work.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	41	files/slices/Tests/Harness/AudioFont/test_listeners.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/Harness/AudioFont/test_listeners.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	43	files/slices/Tests/PlaybackCost/capture.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/PlaybackCost/capture.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	44	files/slices/Tests/PlaybackCost/test_cache_feed.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/PlaybackCost/test_cache_feed.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	45	files/slices/Tests/PlaybackCost/test_diag_rotation.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/PlaybackCost/test_diag_rotation.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	46	files/slices/Tests/PlaybackCost/test_install_set.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/PlaybackCost/test_install_set.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	47	files/slices/Tests/PlaybackCost/test_telemetry.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/PlaybackCost/test_telemetry.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	48	files/slices/Tests/PlaybackCost/test_utp.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/PlaybackCost/test_utp.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	49	files/slices/Tests/PreparedShotPlaybackChecks.swift	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/PreparedShotPlaybackChecks.swift (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	50	files/slices/Tests/VDAWindow/vda_window_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/VDAWindow/vda_window_test.py (read 07:51 +0300)
+packets/dia-20261221-0752/report-dead-tests-in-the-audio-crop-timing-families	51	files/slices/Tests/VDAWindow/vda_windowed_source_test.py	goreda/instinct@a90add0ddd delivery tree, archive/gor/Tests/VDAWindow/vda_windowed_source_test.py (read 07:51 +0300)
+packets/dia-20261221-1157/implement-lease-acquire-refusal-names-its-reason	2	files/slices/LeaseTable.swift	gorav 052d96f6f Sources/GorAVNativeProbeKit/LeaseTable.swift (read 2026-12-21 11:57 +0300)
+packets/dia-20261221-1157/implement-lease-acquire-refusal-names-its-reason	3	files/fixture/fixed/LeaseTable.swift	desk fixture, not a repo file
+packets/dia-20261221-1157/implement-lease-acquire-refusal-names-its-reason	4	files/fixture/negative-bytes-only/LeaseTable.swift	desk fixture, not a repo file
+packets/dia-20261221-1157/implement-lease-acquire-refusal-names-its-reason	5	files/fixture/duplicate-handle-only/LeaseTable.swift	desk fixture, not a repo file
+packets/dia-20261221-1157/implement-lease-acquire-refusal-names-its-reason	6	files/fixture/overflow-only/LeaseTable.swift	desk fixture, not a repo file
+packets/dia-20261221-1157/implement-lease-acquire-refusal-names-its-reason	7	files/fixture/negative-bytes-payload-only/LeaseTable.swift	desk fixture, not a repo file
+packets/dia-20261221-1157/implement-lease-acquire-refusal-names-its-reason	8	files/fixture/duplicate-handle-payload-only/LeaseTable.swift	desk fixture, not a repo file
+packets/dia-20261221-1157/implement-scope-hash-failure-is-not-a-null-scope	2	files/slices/sync.js	middots lane snapshot 6db9794 sync.js (read 2026-12-21 11:57 +0300)
+packets/dia-20261221-1157/implement-scope-hash-failure-is-not-a-null-scope	3	files/fixture/fixed/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1157/implement-scope-hash-failure-is-not-a-null-scope	4	files/fixture/broken/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1157/implement-scope-hash-failure-is-not-a-null-scope	5	files/fixture/confirm-recovery-reads-the-failure/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1304/implement-late-handoff-is-a-recorded-violation	2	files/slices/NativeProbe.swift	gorav 052d96f6f Sources/GorAVNativeProbeKit/NativeProbe.swift (read 2026-12-21 13:04 +0300)
+packets/dia-20261221-1304/implement-late-handoff-is-a-recorded-violation	3	files/fixture/fixed/NativeProbe.swift	desk fixture, not a repo file
+packets/dia-20261221-1304/implement-late-handoff-is-a-recorded-violation	4	files/fixture/handoff-not-counted/NativeProbe.swift	desk fixture, not a repo file
+packets/dia-20261221-1304/implement-late-handoff-is-a-recorded-violation	5	files/fixture/handoff-wrong-value/NativeProbe.swift	desk fixture, not a repo file
+packets/dia-20261221-1318/implement-impossible-headroom-is-not-published	2	files/slices/HDRSurfaceState.swift	gorav 052d96f6f Sources/GorAVMetalPresenter/core/HDRSurfaceState.swift (read 2026-12-21 13:18 +0300)
+packets/dia-20261221-1318/implement-impossible-headroom-is-not-published	3	files/fixture/fixed/HDRSurfaceState.swift	desk fixture, not a repo file
+packets/dia-20261221-1318/implement-impossible-headroom-is-not-published	4	files/fixture/refusal-never-returned/HDRSurfaceState.swift	desk fixture, not a repo file
+packets/dia-20261221-1318/implement-impossible-headroom-is-not-published	5	files/fixture/refusal-wrong-value/HDRSurfaceState.swift	desk fixture, not a repo file
+packets/dia-20261221-1352/implement-cadence-window-is-one-clock	2	files/slices/FrameCadence.swift	gorav 052d96f6f Sources/GorAVMetalPresenter/core/FrameCadence.swift (read 2026-12-21 13:52 +0300)
+packets/dia-20261221-1352/implement-cadence-window-is-one-clock	3	files/fixture/fixed/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-1352/implement-cadence-window-is-one-clock	4	files/fixture/keeps-everything/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-1352/implement-cadence-window-is-one-clock	5	files/fixture/stamps-a-literal/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-1353/implement-work-line-counts-its-own-samples	2	files/slices/FrameCadence.swift	gorav 052d96f6f Sources/GorAVMetalPresenter/core/FrameCadence.swift (read 2026-12-21 13:53 +0300)
+packets/dia-20261221-1353/implement-work-line-counts-its-own-samples	3	files/fixture/fixed/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-1353/implement-work-line-counts-its-own-samples	4	files/fixture/both-lines-share-a-count/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-1353/implement-work-line-counts-its-own-samples	5	files/fixture/work-count-is-a-literal/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-1355/implement-interval-walk-starts-at-the-window-edge	2	files/slices/FrameCadence.swift	gorav 052d96f6f Sources/GorAVMetalPresenter/core/FrameCadence.swift (read 2026-12-21 13:56 +0300)
+packets/dia-20261221-1355/implement-interval-walk-starts-at-the-window-edge	3	files/fixture/budget-starts-at-zero/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-1355/implement-interval-walk-starts-at-the-window-edge	4	files/fixture/fixed/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-1355/implement-interval-walk-starts-at-the-window-edge	5	files/fixture/gap-guard-removed/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-1355/implement-interval-walk-starts-at-the-window-edge	6	files/fixture/walk-breaks-before-keeping/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-1355/implement-unreadable-status-is-not-nothing-held	2	files/slices/sync.js	middots 1157 merged base (lane 6db9794 + the scope-hash card) sync.js (read 2026-12-21 13:56 +0300)
+packets/dia-20261221-1355/implement-unreadable-status-is-not-nothing-held	3	files/fixture/fixed/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1355/implement-unreadable-status-is-not-nothing-held	4	files/fixture/logged-out-is-broken/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1355/implement-unreadable-status-is-not-nothing-held	5	files/fixture/scope-failure-is-ignored/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1355/implement-unreadable-status-is-not-nothing-held	7	files/check.mjs	desk file, not a repo file
+packets/dia-20261221-1356/implement-write-failure-reaches-its-reader	2	files/slices/sync.js	middots lane snapshot 6db9794 sync.js (read 2026-12-21 13:52 +0300)
+packets/dia-20261221-1356/implement-write-failure-reaches-its-reader	3	files/fixture/fixed/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1356/implement-write-failure-reaches-its-reader	4	files/fixture/numeric-codes-are-unavailable/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1356/implement-write-failure-reaches-its-reader	5	files/fixture/reason-never-published/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1356/implement-write-failure-reaches-its-reader	6	files/fixture/reason-wrong-value/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1356/implement-write-failure-reaches-its-reader	8	files/check.mjs	desk file, not a repo file
+packets/dia-20261221-1404/implement-read-boundary-reports-its-failure	7	files/check.mjs	desk file, not a repo file
+packets/dia-20261221-1412/implement-mail-failure-keeps-its-own-answer	2	files/slices/sync.js	middots lane snapshot 6db9794 sync.js (read 2026-12-21 14:12 +0300)
+packets/dia-20261221-1412/implement-mail-failure-keeps-its-own-answer	3	files/fixture/array-is-a-success/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1412/implement-mail-failure-keeps-its-own-answer	4	files/fixture/fixed/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1412/implement-mail-failure-keeps-its-own-answer	5	files/fixture/null-body-is-a-success/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1412/implement-mail-failure-keeps-its-own-answer	8	files/check.mjs	desk file, not a repo file
+packets/dia-20261221-1441/implement-geometry-refusal-names-its-reason	2	files/slices/MetalRenderer.swift	vendored gorav [product pin] MetalRenderer.swift (read 2026-12-21 14:41 +0300)
+packets/dia-20261221-1441/implement-geometry-refusal-names-its-reason	3	files/slices/StagePass.swift	vendored gorav [product pin] StagePass.swift (read 2026-12-21 14:41 +0300)
+packets/dia-20261221-1441/implement-geometry-refusal-names-its-reason	4	files/fixture/fixed/MetalRenderer.swift	desk fixture, not a repo file
+packets/dia-20261221-1441/implement-geometry-refusal-names-its-reason	5	files/fixture/refusal-not-counted/MetalRenderer.swift	desk fixture, not a repo file
+packets/dia-20261221-1441/implement-geometry-refusal-names-its-reason	6	files/fixture/field-not-in-counters/MetalRenderer.swift	desk fixture, not a repo file
+packets/dia-20261221-1441/implement-geometry-refusal-names-its-reason	7	files/fixture/present-counter-reused/MetalRenderer.swift	desk fixture, not a repo file
+packets/dia-20261221-1441/implement-geometry-refusal-names-its-reason	8	files/fixture/every-error-is-a-geometry-refusal/MetalRenderer.swift	desk fixture, not a repo file
+packets/dia-20261221-1441/implement-geometry-refusal-names-its-reason	11	files/check.mjs	desk file, not a repo file
+packets/dia-20261221-1447/implement-mail-family-guards-the-other-three-reads	2	files/slices/sync.js	middots lane snapshot 6db9794 sync.js (read 2026-12-21 14:47 +0300)
+packets/dia-20261221-1447/implement-mail-family-guards-the-other-three-reads	3	files/fixture/fixed/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1447/implement-mail-family-guards-the-other-three-reads	4	files/fixture/config-trusts-any-shape/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1447/implement-mail-family-guards-the-other-three-reads	5	files/fixture/consume-parse-is-unguarded/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1447/implement-mail-family-guards-the-other-three-reads	6	files/fixture/join-drops-the-status/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1447/implement-mail-family-guards-the-other-three-reads	7	files/fixture/join-collapses-the-config-refusal/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1447/implement-mail-family-guards-the-other-three-reads	10	files/check.mjs	desk file, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	2	files/slices/sync.js	middots lane snapshot 6db9794 sync.js (read 2026-12-21 14:59 +0300)
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	3	files/slices/account.js	middots lane snapshot 6db9794 account.js (read 2026-12-21 14:59 +0300)
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	4	files/fixture/button-leaves-twice/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	5	files/fixture/button-leaves-twice/account.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	6	files/fixture/fixed/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	7	files/fixture/fixed/account.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	8	files/fixture/landed-named-as-refused/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	9	files/fixture/landed-named-as-refused/account.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	10	files/fixture/lands-and-leaves-anyway/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	11	files/fixture/lands-and-leaves-anyway/account.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	12	files/fixture/not-ready-named-as-sign-in/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	13	files/fixture/not-ready-named-as-sign-in/account.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	14	files/fixture/note-ignores-the-status/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	15	files/fixture/note-ignores-the-status/account.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	16	files/fixture/parse-is-unguarded/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	17	files/fixture/parse-is-unguarded/account.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	18	files/fixture/refusal-drops-the-status/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	19	files/fixture/refusal-drops-the-status/account.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	20	files/fixture/silence-on-a-response/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	21	files/fixture/silence-on-a-response/account.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	22	files/fixture/status-read-as-ack/sync.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	23	files/fixture/status-read-as-ack/account.js	desk fixture, not a repo file
+packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land	26	files/check.mjs	desk file, not a repo file
+packets/dia-20261221-2008/implement-report-shader-rewrite-unavailable	2	files/slices/PhotonSharpShaderGenerator.swift	gor tree 18e767792 slice PhotonSharpShaderGenerator.swift
+packets/dia-20261221-2031/implement-media-title-reads-with-its-own-fallback	2	files/slices/ObservationSurface-for-media-title.swift	gor tree 938f29ea0 slice ObservationSurface.swift
+packets/dia-20261221-2049/implement-media-title-display-reads-the-property	2	files/slices/ObservationSurface.swift	gor tree 2ddfc14e slice ObservationSurface.swift
+packets/dia-20261221-2130/implement-interval-walk-starts-at-the-window-edge	2	files/base/FrameCadence.swift	gorav ed616158 Sources/GorAVMetalPresenter/core/FrameCadence.swift (read from gorav ed616158, confirmed byte-identical)
+packets/dia-20261221-2130/implement-interval-walk-starts-at-the-window-edge	3	files/candidate/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-2130/implement-interval-walk-starts-at-the-window-edge	7	files/arms/walk-reverted/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-2130/implement-interval-walk-starts-at-the-window-edge	8	files/arms/pts-filter-removed/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-2130/implement-interval-walk-starts-at-the-window-edge	9	files/arms/work-line-reverted/FrameCadence.swift	desk fixture, not a repo file
+packets/dia-20261221-2211/implement-termination-reason-snapshots-its-exit-decision	2	files/slices/DecodedFrameLeaseBridge.swift	gorav ed616158 Sources/GorAVPlaybackCore/DecodedFrameLeaseBridge.swift
+packets/dia-20261221-2211/implement-termination-reason-snapshots-its-exit-decision	3	files/candidate/DecodedFrameLeaseBridge.swift	desk reference candidate over that file, no product tree
+packets/dia-20261221-2211/implement-termination-reason-snapshots-its-exit-decision	4	files/fixture/arm1/DecodedFrameLeaseBridge.swift	fixture arm1, candidate minus the guard in the locked decision
+packets/dia-20261221-2211/implement-termination-reason-snapshots-its-exit-decision	5	files/fixture/arm2/DecodedFrameLeaseBridge.swift	fixture arm2, candidate with the counts sampled under a second lock
+packets/dia-20261221-2232/implement-srt-missing-end-is-not-a-bad-timestamp	2	files/slices/SRTParser.swift	gorav ed616158 Sources/GorAVSubtitles/SRTParser.swift
+packets/dia-20261221-2232/implement-srt-missing-end-is-not-a-bad-timestamp	3	files/candidate/SRTParser.swift	desk reference candidate over that file, no product tree
+packets/dia-20261221-2232/implement-srt-missing-end-is-not-a-bad-timestamp	4	files/fixture/arm1/SRTParser.swift	fixture arm1, candidate with the empty end refused as badTimestamp
+packets/dia-20261221-2232/implement-srt-missing-end-is-not-a-bad-timestamp	5	files/fixture/arm2/SRTParser.swift	fixture arm2, candidate with the silent default kept
+packets/dia-20261221-2232/implement-srt-missing-end-is-not-a-bad-timestamp	6	files/fixture/arm3/SRTParser.swift	fixture arm3, candidate refusing any coordinate tail
+packets/dia-20261221-2256/implement-present-record-refusal-names-its-reason	2	files/slices/PhotonExportReadbackCore.swift	gorav ed616158 Sources/GorAVCore/PhotonExportReadbackCore.swift
+packets/dia-20261221-2256/implement-present-record-refusal-names-its-reason	3	files/candidate/PhotonExportReadbackCore.swift	desk reference candidate over that file, no product tree
+packets/dia-20261221-2256/implement-present-record-refusal-names-its-reason	4	files/fixture/arm1/PhotonExportReadbackCore.swift	fixture over the desk candidate, no product tree
+packets/dia-20261221-2256/implement-present-record-refusal-names-its-reason	5	files/fixture/arm2/PhotonExportReadbackCore.swift	fixture over the desk candidate, no product tree
+packets/dia-20261221-2256/implement-present-record-refusal-names-its-reason	6	files/fixture/arm3/PhotonExportReadbackCore.swift	fixture over the desk candidate, no product tree
+packets/dia-20261221-2350/implement-export-line-failure-names-itself	2	files/slices/TimingLedger.swift	gorav d323efd5 Sources/GorAVPlaybackCore/TimingLedger.swift
+packets/dia-20261221-2350/implement-export-line-failure-names-itself	3	files/candidate/TimingLedger.swift	desk reference candidate over that file, no product tree
+packets/dia-20261221-2350/implement-export-line-failure-names-itself	4	files/fixture/arm1/TimingLedger.swift	fixture, candidate without the line-failure receipt
+packets/dia-20261221-2350/implement-export-line-failure-names-itself	5	files/fixture/arm2/TimingLedger.swift	fixture, candidate with the marker reservation dropped
+packets/dia-20261222-0018/implement-embedded-cue-refusals-name-their-cause	2	files/slices/EmbeddedCuePacket.swift	gorav 1351be55 Sources/GorAVSubtitles/EmbeddedCuePacket.swift
+packets/dia-20261222-0018/implement-embedded-cue-refusals-name-their-cause	3	files/candidate/EmbeddedCuePacket.swift	desk reference candidate over that file, no product tree
+packets/dia-20261222-0018/implement-embedded-cue-refusals-name-their-cause	4	files/fixture/arm1/EmbeddedCuePacket.swift	fixture, candidate with the two payload refusals collapsed into one
+packets/dia-20261222-0018/implement-embedded-cue-refusals-name-their-cause	5	files/fixture/arm2/EmbeddedCuePacket.swift	fixture, candidate whose caller stops answering [] on failure
+packets/dia-20261222-0037/implement-windowed-restore-clamps-to-the-visible-frame	2	files/slices/WindowModeController.swift	gor 1fc31c611e archive/gor/Packages/gorav/Sources/GorAVMacShell/WindowModeController.swift
+packets/dia-20261222-0037/implement-windowed-restore-clamps-to-the-visible-frame	3	files/candidate/WindowModeController.swift	desk reference candidate over that file, no product tree
+packets/dia-20261222-0037/implement-windowed-restore-clamps-to-the-visible-frame	4	files/fixture/arm1/WindowModeController.swift	fixture over the desk candidate, no product tree
+packets/dia-20261222-0037/implement-windowed-restore-clamps-to-the-visible-frame	5	files/fixture/arm2/WindowModeController.swift	fixture over the desk candidate, no product tree
+packets/dia-20261222-0037/implement-windowed-restore-clamps-to-the-visible-frame	6	files/fixture/arm3/WindowModeController.swift	fixture over the desk candidate, no product tree
+packets/dia-20261222-0039/report-zoomed-rail-origin-against-the-ceiling	2	files/slices/PPController-Crop-1466-1540.swift	gor 1fc31c611e archive/gor/Sources/gor/Controller/PPController-Crop.swift
+packets/dia-20261222-0213/implement-swift-typecheck-gate-says-clean-only-when-the-compiler-is	3	files/fixture/scope-error.swift	desk fixture over the real case
+packets/dia-20261222-0213/implement-swift-typecheck-gate-says-clean-only-when-the-compiler-is	4	files/fixture/clean.swift	desk fixture over the real case
+packets/dia-20261222-0540/implement-colour-refusal-names-its-cause	2	files/candidate/ASSParserColour.swift	gorav 4b651d8d Sources/GorAVSubtitles/ASSParser.swift:357-371
+packets/dia-20261222-0540/implement-colour-refusal-names-its-cause	3	files/witness/main.swift	desk witness over the real cases
+packets/dia-20261222-0540/implement-colour-refusal-names-its-cause	4	files/fixture/arm1/ASSParserColour.swift	desk arm over the candidate
+packets/dia-20261222-0540/implement-colour-refusal-names-its-cause	5	files/fixture/arm2/ASSParserColour.swift	desk arm over the candidate
+packets/dia-20261222-0540/implement-colour-refusal-names-its-cause	6	files/fixture/arm3/ASSParserColour.swift	desk arm over the candidate
+packets/dia-20261222-0554/implement-unreadable-directory-is-not-an-empty-folder	2	files/candidate/SubtitleAutoLoadDiscovery.swift	gorav 4b651d8d Sources/GorAVSubtitles/SubtitleAutoLoad.swift:31-96
+packets/dia-20261222-0554/implement-unreadable-directory-is-not-an-empty-folder	3	files/witness/main.swift	desk witness over real folders
+packets/dia-20261222-0554/implement-unreadable-directory-is-not-an-empty-folder	4	files/fixture/arm1/SubtitleAutoLoadDiscovery.swift	desk arm over the candidate
+packets/dia-20261222-0554/implement-unreadable-directory-is-not-an-empty-folder	5	files/fixture/arm2/SubtitleAutoLoadDiscovery.swift	desk arm over the candidate
+packets/dia-20261222-0554/implement-unreadable-directory-is-not-an-empty-folder	6	files/fixture/arm3/SubtitleAutoLoadDiscovery.swift	desk arm over the candidate
+packets/dia-20261222-1600/implement-a-backend-refusal-keeps-its-code	5	files/Sources/GorAVCore/LabSwrConverter.swift	gorav 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+packets/dia-20261222-1800/implement-a-fontsize-refusal-names-its-cause	2	files/Sources/GorAVSubtitles/ASSParser.swift	gorav 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce
+packets/dia-20261222-1805/implement-a-missing-transfer-is-not-an-out-of-route-value	2	files/Sources/GorAVCore/PhotonExportReadback.swift	gorav 4b651d8d8ff6ae24b576a7ca4522f1fafb867bce

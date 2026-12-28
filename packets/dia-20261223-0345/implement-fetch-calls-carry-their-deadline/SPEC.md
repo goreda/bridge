@@ -16,6 +16,14 @@ and the caller cannot cancel it when the view it belongs to goes away. The chang
 `AbortController` with its own timeout, so each call ends on its own after a bounded wait even when no view ever
 tears down, and passes the `signal` so a departing view cancels the same controller.
 
+## Two conditions on the return
+
+These are conditions, not requests. A return that misses either is answered as a draft.
+
+1. The return carries the build log and the output of its own tests, run from its own tree. A return without
+   them is a draft, not work that stands.
+2. The return names the same base this card names - `middots 9148d1f8deb3e85b0c8d4a7dd55007b285e8937b` - so a re-cut can be compared against it.
+
 ## The question this card answers
 
 do the counters call at `app.js:1389` and the `/state` call at `app.js:2452` end on their own after a bounded wait,

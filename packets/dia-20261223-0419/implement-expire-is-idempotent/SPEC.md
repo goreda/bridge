@@ -20,6 +20,14 @@ cutoff. At this base the pts path has no window filter at all: `ptsTimes` and th
 patch's addition, not the base's, so this card says only that it leaves those lines alone. The change
 makes the cut idempotent: the same `now` leaves the same samples, and a later `now` still drops what has aged out.
 
+## Two conditions on the return
+
+These are conditions, not requests. A return that misses either is answered as a draft.
+
+1. The return carries the build log and the output of its own tests, run from its own tree. A return without
+   them is a draft, not work that stands.
+2. The return names the same base this card names - `gorav 7a353238743367701e7d84fc97eee1791b5d6ffe` - so a re-cut can be compared against it.
+
 ## The question this card answers
 
 does calling `expire(now:)` twice with the same `now` leave the interval count unchanged, and does the patch leave the
