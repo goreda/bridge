@@ -20,6 +20,14 @@ span or a file that a tool executes is not a reference to be labelled, it is an 
 corrupts the record. That distinction is not in this tool yet, which is why its first sweep was reverted rather than
 kept: 64 occurrences are back on the surface and none of them is worth a corrupted command line.
 
+THE RULE, FINAL FORM (main, 2026-12-28 12:50, after 1ns found the third version of the same failure): A RECORD
+DESCRIBES A COMMAND THAT RAN; A GUIDE INSTRUCTS SOMEONE TO RUN ONE. In a record the parameters stay verbatim and the
+identity becomes a reference, so the reader can reconstruct what happened. In a guide the filename IS the instruction:
+a reader who cannot resolve it cannot execute the step, and a guide that cannot be executed is not a guide. So a
+record's name becomes a reference, a guide's executable step keeps its filename, and a guide that needs one is not
+public at all - it moves to the private i2i path, because a guide instructing someone to run a product file is in the
+class Block 2536 took off this surface.
+
 Usage: migrate-product-names.py --file DOC --key KEY.tsv [--kind collision|reference] [--dry-run]
        migrate-product-names.py --file DOC --key KEY.tsv --declare-kind NAME=kind,...
 """

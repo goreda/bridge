@@ -10,9 +10,9 @@ acceptance - is produced as private material and travels through the private cha
 card, the lab, the date and the state - and the packet's tooling, because a lab that cannot check itself is a lab we have to
 check.
 
-Public, because it is machinery and names nothing private: `ref-0003`, `files/check.py`, `files/mutate.py`, the fixtures,
+Public, because it is machinery and names nothing private: `run.sh`, `files/check.py`, `files/mutate.py`, the fixtures,
 `files/arms.tsv`, `files/claim-fields.txt`, `files/dependencies.txt`, `files/receipt.txt`, `files/SECRET-SCAN.txt`,
-`LANDING.txt`, `ref-0004`. The card name comes from the packet directory, so `ref-0003` names its own card without a description file.
+`LANDING.txt`, `MANIFEST.tsv`. The card name comes from the packet directory, so `run.sh` names its own card without a description file.
 
 Private, because it describes a private repository: the SPEC, the README, the pins, the base fingerprint, and the capture's
 site field. Those travel through the private channel with the card.

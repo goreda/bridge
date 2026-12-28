@@ -70,7 +70,7 @@ next rule rather than a pin question.
 
 ## A row may only point at a directory that carries a card
 
-`packets/<stamp>/<card>/` is a card directory only when it carries `ref-0005` or `TASK.md`. A row that points anywhere else
+`packets/<stamp>/<card>/` is a card directory only when it carries `SPEC.md` or `TASK.md`. A row that points anywhere else
 - a payload directory holding only `files/`, a bundle directory holding other directories, a stamp directory holding another
 card, a directory of test files, or a directory holding a document that is not a card - is misclassified, and its state
 describes something that was never a card.
@@ -78,7 +78,7 @@ describes something that was never a card.
 Measured on 2026-12-25: eleven rows pointed at directories with no card file. They are marked `not-a-card-directory
 (<reason>)` in the status cell and leave the dispatch queue; the rows are not deleted, because a row that was wrong once is
 still the record of what was believed. The reasons are a closed set: `payload-only`, `bundle-dir`, `stamp-dir`,
-`test-files`, `document-not-a-card`. A document under another name (`PROBLEM.md`, `ref-0011`, an assertion note) is not a
+`test-files`, `document-not-a-card`. A document under another name (`PROBLEM.md`, `README.md`, an assertion note) is not a
 card, and treating one as a card invents a card that was never cut.
 
 ## A card cannot be cut without an integrator and a target tree
