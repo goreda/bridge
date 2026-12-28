@@ -47,7 +47,16 @@ def is_commit(repo, sha):
 
 
 def ready_rows():
+    """Rows whose note says a card is ready for a lab, minus the ones a state word takes out.
+
+    2026-12-28: this returned zero and printed it as a plain zero. Every one of the 28 lines carrying the phrase also
+    carried a state word, so the ready set was empty by construction - and the record it is measured against said ten
+    ready. An instrument that cannot tell "nothing is ready" from "my pattern matches nothing" answers the question with
+    its own blindness. So it now reports both readings, and a pattern that matches nothing (or whose every match is
+    excluded) is loud rather than quiet.
+    """
     rows = []
+    matched = 0
     for qf in QUEUES:
         p = os.path.join(ROOT, qf)
         if not os.path.exists(p):
@@ -55,6 +64,7 @@ def ready_rows():
         for L in open(p, encoding="utf-8"):
             if not L.startswith("|") or "ready for" not in L.lower():
                 continue
+            matched += 1
             cells = [c.strip() for c in L.strip().strip("|").split("|")]
             if len(cells) < 3:
                 continue
@@ -68,7 +78,32 @@ def ready_rows():
                 "lab": (m.group(1).strip().lower() if m else "?"),
                 "state": st.group(1).lower() if st else "ready",
             })
+    ready_rows.matched = matched
     return rows
+
+
+def record_reading(path):
+    """What the per-card record itself says, so the pattern reading can be compared with it rather than stand alone."""
+    if not os.path.exists(path):
+        return None
+    rows = ready = yes = 0
+    with open(path, encoding="utf-8", errors="replace") as f:
+        head = f.readline().rstrip("\n").split("\t")
+        try:
+            si = head.index("state")
+            vi = head.index("verdict")
+        except ValueError:
+            return None
+        for line in f:
+            cells = line.rstrip("\n").split("\t")
+            if len(cells) <= max(si, vi):
+                continue
+            rows += 1
+            if cells[si].strip() == "ready":
+                ready += 1
+                if cells[vi].strip() == "yes":
+                    yes += 1
+    return {"rows": rows, "ready": ready, "reproducible": yes}
 
 
 def measure(row, gor_repo):
@@ -250,11 +285,28 @@ def main():
     for r in rows:
         print("BASE_ROW %-46s lab=%-4s state=%-11s verdict=%-3s base=%s" % (r["card"][:46], r["lab"], r["state"], r["verdict"], r["base_sha"][:30] or "-"))
     yes = sum(1 for r in ready if r["verdict"] == "yes")
+    ref = subprocess.run(["git", "-C", ROOT, "rev-parse", "--short", "HEAD"],
+                         capture_output=True, text=True).stdout.strip() or "unknown"
+    rec_path = os.path.join(ROOT, "docs", "bridge", "BASE-REPRODUCIBILITY.tsv")
+    rec = record_reading(rec_path)
+    matched = getattr(ready_rows, "matched", 0)
+    print("BASE_REPRODUCIBLE_READINGS pattern=%r matched=%d survived=%d record_rows=%s record_ready=%s "
+          "record_ready_reproducible=%s ref=%s"
+          % ("ready for <lab>", matched, len(ready),
+             rec["rows"] if rec else "absent", rec["ready"] if rec else "absent",
+             rec["reproducible"] if rec else "absent", ref))
+    if not ready:
+        print("BASE_REPRODUCIBLE_PATTERN_EMPTY matched=%d survived=0 record_ready=%s ref=%s - the ready set is empty by "
+              "the pattern, not by measurement: this instrument cannot tell 'nothing is ready' from 'my pattern matches "
+              "nothing' until the two readings above agree. Read the record's ready rows before reporting the pool empty."
+              % (matched, rec["ready"] if rec else "absent", ref))
     print("BASE_REPRODUCIBLE ready=%d ready_reproducible=%d ready_not=%d excluded=%d - ready counts rows whose note says 'ready for <lab>' and carries no state word (closed/landed/superseded/withdrawn/retired/parked/held); ready_reproducible counts those whose card text names a base commit that resolves in a clone the lab has and whose packet carries the base bytes; excluded counts rows that say 'ready for' but carry a state word, listed separately with that word" % (len(ready), yes, len(ready) - yes, len(rows) - len(ready)))
     for r in rows:
         if r["state"] != "ready":
             print("BASE_EXCLUDED %-46s state=%s" % (r["card"][:46], r["state"]))
+    if not ready:
+        return 2
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
