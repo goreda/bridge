@@ -20,13 +20,17 @@ import sys
 import tempfile
 
 CHECK = pathlib.Path(__file__).resolve().parent / "check-return-route.py"
+# The ledger's own header, all 23 columns: the gate reads the acceptance cell (column 21) as well as the status,
+# and a fixture that stops at 14 columns measures a KeyError, not the rule.
 HEAD = "\t".join(["card", "lab", "dispatched_at", "packet_commit", "superseded_packet_commit", "status",
                   "verdict_source", "return_kind", "integrator", "target_tree", "landing_commit",
-                  "verified_at", "arms_present", "pin_update"])
+                  "landing_verified", "verified_at", "arms_present", "pin_update", "cleared_by", "cleared_at",
+                  "clearance", "file_owner", "card_file", "acceptance", "not_run", "baseline"])
 
 
 def row(card, status, integrator="", target_tree="", when="2026-12-20T10:00:00+0300"):
-    cells = [card, "1ns", when, "", "", status, "", "", integrator, target_tree, "", "", "", ""]
+    cells = [card, "1ns", when, "", "", status, "", "", integrator, target_tree, "", "", "", "", "",
+             "", "", "", "", "", "", "", ""]
     return "\t".join(cells)
 
 
