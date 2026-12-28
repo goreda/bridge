@@ -201,7 +201,7 @@ construction: the check could not pass on any machine, and the neighbouring comp
 nil, which is why the pair looked green in review.
 
 `in2-324-r3` is cut at `packets/dia-20261219-1020/in2-324-r3`. One value, in two places: `now: 1.0` -> `now: 1.5` at
-`:35` and `:41`. `ref-0301` is byte-identical to r2 (`eb662d0d…`), every other check is untouched, and the
+`:35` and `:41`. `PresentSampler.swift` is byte-identical to r2 (`eb662d0d…`), every other check is untouched, and the
 expected count is unchanged: `sh run.sh` prints `ALL_CHECKS_PASS n=31`. Return path `returns/in2-324-r3/`.
 
 Your question about the intended window is answered by the rule itself, so nothing needs clarifying on your side: a
@@ -227,7 +227,7 @@ whether two lists agree asks for the rows of both as sets, with counts only alon
 
 ## 2026-12-19 15:22 +03 - H-1010 and H-1012: the card is cut this round
 
-The question is with the GorAV architect; the card is cut this round from `ref-0302` at sha `a056bae2`,
+The question is with the GorAV architect; the card is cut this round from `DemuxerPolicy.swift` at sha `a056bae2`,
 and no seat is left empty.
 
 2026-12-19 21:20 +03 · in2-export-plan-encoder-01 · packets/dia-20261219-2150/in2-export-plan-encoder-01 · commit 24a4930d · post_sha256 38cc11ba

@@ -67,7 +67,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-210 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1205/in2-210/TASK.md`; no `returns/in2-210` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - a Linux pass must never be reported for the sink file, so that row is **not accepted** | |
 | in2-211 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1210/in2-211/TASK.md`; no `returns/in2-211` | **`n=12`** desk run on the new file; **`NOT_RUN (macOS)`** for the call site - Metal and AppKit, so that row is **not accepted** | |
 | in2-212 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1213/in2-212/TASK.md`; no `returns/in2-212` | **`n=12`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the replay's call site needs `GorAVAtomics`, so that one row is **not accepted** | |
-| in2-213 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1219/in2-213/TASK.md`; no `returns/in2-213` | **`n=14`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the `avsync-golden-tests` entry point needs `GorAVPlaybackCore`, whose `ref-0100:11` needs `GorAVCore`, so that one row is **not accepted** | |
+| in2-213 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1219/in2-213/TASK.md`; no `returns/in2-213` | **`n=14`** desk run on the new file (claims 1 and 2); **`NOT_RUN (macOS)`** covers **claim 3 only** - the `avsync-golden-tests` entry point needs `GorAVPlaybackCore`, whose `PlaybackCore.swift:11` needs `GorAVCore`, so that one row is **not accepted** | |
 | in2-214 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1226/in2-214/TASK.md`; no `returns/in2-214` | **`n=14`** desk run on the three files that carry the binding (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**, so the full-module build stays the lab's measure; **`NOT_RUN (macOS)`** covers **claim 3 only** - the shell call site | `missing` |
 | in2-215 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1232/in2-215/TASK.md`; no `returns/in2-215` | **`n=14`** desk run on the new file (claims 1 and 2); refill's `desk_compilable` = **NO (needs GorAVAtomics)**; **`NOT_RUN (macOS)`** covers **claim 3 only** - the `hud-state-tests` call site | |
 | in2-216 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1237/in2-216/TASK.md`; no `returns/in2-216` | `files/rename-check.sh` **red on the base (exit 1), green after the rename (exit 0)** - claims 1 and 2 measured on the desk; **`NOT_RUN (desk)`** covers **claim 3 only** - the module build needs `GorAVAtomics`/`GorAVCore` | |
@@ -211,7 +211,7 @@ Policy census must include Sources executable targets. MenuCapability/cache pari
 
 Additional returned-test exclusions: ABLoopPolicy kit ABLoopPolicyTests and SubtitleSelectionPolicy kit SubtitleSelectionPolicyTests already exist from199v. Do not assign duplicate full suites. Current-code/Package/all-tests including Sources executable-target policy census is the next grounded intake step; exact uncovered branch deltas still require actual comparison. A possible Demuxer branch gap is under separate qualification, not an absent full suite.
 
-Demuxer dependency clarification: real Package target is ref-0101 with GorAVCore+GorAVNativeProbeKit+GorAVFFmpegAdapter. swift run admission-tests is full FFmpeg/network, not pure. Actual AdmissionTable/SourceDescriptor closure remains unavailable pending source-owner export; no fabricated stubs or broad fetch retries.
+Demuxer dependency clarification: real Package target is Sources/admission-tests with GorAVCore+GorAVNativeProbeKit+GorAVFFmpegAdapter. swift run admission-tests is full FFmpeg/network, not pure. Actual AdmissionTable/SourceDescriptor closure remains unavailable pending source-owner export; no fabricated stubs or broad fetch retries.
 
 ## SUPERSEDED BY199ca SNAPSHOT BACKLOG
 
@@ -335,7 +335,7 @@ Round 104 notes (2026-12-10 03:35, from main, ruling on in2-159 and in2-160): do
 
 Returned and decided 2026-12-10 04:00: in2-161, 162, 163 (returns/DESK-DECISIONS-20261210-0400.md). in2-156 closed: answered by the Linux host runs in H-0947 and H-0948.
 
-Closed 2026-12-10 04:12: in2-164 (fixed on gorav main by commit 8ff97f2, seven sites to loadUnaligned, behaviour unchanged; the gorav team reproduced the trap on real Swift at ref-0102:110:47 and ref-0103:160:65 and its test-first host is 27 PASS 0 FAIL on the fix). The in2-162/163 finding came out of the desk flow.
+Closed 2026-12-10 04:12: in2-164 (fixed on gorav main by commit 8ff97f2, seven sites to loadUnaligned, behaviour unchanged; the gorav team reproduced the trap on real Swift at LabPTSDuration.swift:110:47 and LabMarginOracle.swift:160:65 and its test-first host is 27 PASS 0 FAIL on the fix). The in2-162/163 finding came out of the desk flow.
 
 Returned and decided 2026-12-10 04:30: in2-165 (returns/DESK-DECISIONS-20261210-0430.md).
 
@@ -401,8 +401,8 @@ Three more are still owed to reach the floor of 9; they are cut next round from 
 
 | Card | What | File:line |
 | --- | --- | --- |
-| in2-186 | SSA v4: parse `[V4 Styles]` or refuse it with a named case; no silent style loss | ref-0104:15, :44 (accepts `.ssa`, reports "ass") + ref-0105:4 (only `[V4+ Styles]`) |
-| in2-187 | `SubtitleSchedule.activeCue(at:)` answered from a lookup index instead of a full scan per sample | ref-0106:128-134 |
+| in2-186 | SSA v4: parse `[V4 Styles]` or refuse it with a named case; no silent style loss | SubtitleTrack.swift:15, :44 (accepts `.ssa`, reports "ass") + ASSParser.swift:4 (only `[V4+ Styles]`) |
+| in2-187 | `SubtitleSchedule.activeCue(at:)` answered from a lookup index instead of a full scan per sample | SubtitleSchedule.swift:128-134 |
 
 in2-186 turns the backlog problem statement `packets/w-0265-ssa-v4-format/PROBLEM.md` into an executable decision; it was checked first so the card is not a second copy of that doc.
 
@@ -412,9 +412,9 @@ Open on this side: 170, 174, 182-revise, 183, 184, 185, 186, 187 = 8. One card o
 
 Candidates read this round and not cut, with the reason:
 
-- ASSParser `[Script Info]` fields other than PlayRes dropped (ref-0105:4): overlaps 221 (script-info scaling) and would put two cards on one parse path.
-- `SubtitleSchedule.issues` witness cap of 64 without a flag in the payload (ref-0107:103, :110): real but thin, one field, and it sits in the file 187 already owns.
-- `SubtitleSidecarSession.setController` returning false with no reason (ref-0108:115-118): same shape as 183's typed reporting, same file, so it would be a second card on one seam.
+- ASSParser `[Script Info]` fields other than PlayRes dropped (ASSParser.swift:4): overlaps 221 (script-info scaling) and would put two cards on one parse path.
+- `SubtitleSchedule.issues` witness cap of 64 without a flag in the payload (SubtitleSchedule.swift:103, :110): real but thin, one field, and it sits in the file 187 already owns.
+- `SubtitleSidecarSession.setController` returning false with no reason (SubtitleSidecarSession.swift:115-118): same shape as 183's typed reporting, same file, so it would be a second card on one seam.
 
 No record, verification or check-of-a-check card is used to fill the ninth. The remaining honest source is a wider gorav read (playback and render files not yet exported); asking ops for that read is cheaper than a thin card.
 
@@ -493,9 +493,9 @@ Five attempts across two loads and three reloads, 25 to 50 seconds apart: the fr
 
 **`in2-191 CONF-hdr-fix-tone-mapping` issued** at `packets/dia-20261211-1353/in2-191/TASK.md`, M1, `n=12` - rank 1 of `BACKLOG-IN2TINCT.md`. in2 has carried six open cards since 00:27 with nothing new on its page, and the ten cut-ready rows behind them had no packets; this is the first of them cut.
 
-**What the card orders, and the join it closes:** `ToneMapCurve` (`ref-0109:17`) and `RenderGraph.curveID(_:)` (`ref-0110:49`) both exist, and **`curveID` has no caller in the export** - the configured string and the curve were never joined. The card adds the selector with three named refusals: `.empty` (absent or blank, so the caller keeps `curveOverride` nil and the policy picks), `.policyDecides(reported:)` for `auto` (a real value the product's own table produces at `ref-0111:73`, not a typo), and `.unknownValue(reported:)` for every other mpv mode, carried as passed and never defaulted to `none` or `mobius`.
+**What the card orders, and the join it closes:** `ToneMapCurve` (`ColorStage.swift:17`) and `RenderGraph.curveID(_:)` (`RenderGraph.swift:49`) both exist, and **`curveID` has no caller in the export** - the configured string and the curve were never joined. The card adds the selector with three named refusals: `.empty` (absent or blank, so the caller keeps `curveOverride` nil and the policy picks), `.policyDecides(reported:)` for `auto` (a real value the product's own table produces at `StageGeometry.swift:73`, not a typo), and `.unknownValue(reported:)` for every other mpv mode, carried as passed and never defaulted to `none` or `mobius`.
 
-**Two naming facts the desk pinned at cut:** the selection type is `ToneMappingSelection`, not `ToneMapPlan` (taken at `ref-0112:57`), and the match uses `ToneMapCurve(rawValue:)` rather than a second table.
+**Two naming facts the desk pinned at cut:** the selection type is `ToneMappingSelection`, not `ToneMapPlan` (taken at `ColorStage.swift:57`), and the match uses `ToneMapCurve(rawValue:)` rather than a second table.
 
 **Card state:** in2 open are 185-190 plus **in2-191**; cut-ready rows **nine** (192-200). 1ns unchanged this round: open 1ns-263 v2 (ops run owed), 1ns-264 and 1ns-265 (both issued), plus the five held M2 cards; cut-ready six (B17-B22).
 
@@ -525,7 +525,7 @@ waiting on: in2, 185, 186 and 187 since 2026-12-10 14:25, 188 to 190 since 2026-
 
 **Intake attempt, recorded as unread.** The lab reports four returns ready (191, 192, 193, 194). The desk read the in2 page twice inside the service window and found **nothing new**: 49,790,072 B, sha256 prefix `b46166e0`, at 15:29:33 and again at 15:33:43, with the **same file revision** in both lease payloads (`filerevision-01M9GYA2951TNVK5DY3T8Y4GMY`), newest entry `H-0978 | 2026-12-11 00:27` (in2-184), and **zero mentions of in2-191, 192, 193 or 194** anywhere in the 49.8 MB bundle. The four returns are therefore not on the channel this desk reads. Recorded as `okunamadi` with the evidence, not as "nothing returned" and not as delivered.
 
-**The 191/192 test defect is the desk's, and it is corrected.** Both test files called the wire-ID table on the wrong type: `RenderGraph.curveID` and `RenderGraph.gamutID`. The table is a static member of **`FrameUniforms`** (`ref-0113:48` and `:59`, inside `struct FrameUniforms`); `RenderGraph` is a separate enum. The module compiled and the card's test did not. Corrected files issued at `packets/dia-20261211-1533/erratum-191-192/`, differing only in that spelling and in the two labels that repeated it, with the check counts unchanged at twelve and ten, plus `CARD-DEFECT.txt` in each of the two original card directories so the record travels with the card.
+**The 191/192 test defect is the desk's, and it is corrected.** Both test files called the wire-ID table on the wrong type: `RenderGraph.curveID` and `RenderGraph.gamutID`. The table is a static member of **`FrameUniforms`** (`RenderGraph.swift:48` and `:59`, inside `struct FrameUniforms`); `RenderGraph` is a separate enum. The module compiled and the card's test did not. Corrected files issued at `packets/dia-20261211-1533/erratum-191-192/`, differing only in that spelling and in the two labels that repeated it, with the check counts unchanged at twelve and ten, plus `CARD-DEFECT.txt` in each of the two original card directories so the record travels with the card.
 
 **Not weakened, not edited by the lab.** The erratum says so in as many words: no check removed, no check re-ordered, no expectation relaxed, and a corrected file that still fails to compile returns the compiler line as the finding. The required surface, the rules, the base and the definition of done are unchanged for both cards.
 
@@ -602,7 +602,7 @@ waiting on: nothing - the Mac runner being down delays landing, not cutting.
 
 **`in2-200` issued** at `packets/dia-20261212-1110/in2-200/TASK.md`, M1, `n=12`. It covers three rows in one function - `PROP-video-params-aspect`, `PROP-keepaspect`, `PROP-keepaspect-window` - because they are one rule: one plan, and an impossible fit refused at the module's own `1e-3` rounding, which `PipSize.fit` already applies.
 
-Base measured at the export: `ref-0114/WindowModePlan.swift`, 8,349 B, 173 lines, blob `2097cd5e`, sha256 `34ae95ec28c8e6d8...`; grep across the whole export finds no `keepaspect`, no `video-params/aspect` and no `aspectRatio`, so the three rows have nowhere to land.
+Base measured at the export: `Sources/GorAVPlaybackCore/WindowModePlan.swift`, 8,349 B, 173 lines, blob `2097cd5e`, sha256 `34ae95ec28c8e6d8...`; grep across the whole export finds no `keepaspect`, no `video-params/aspect` and no `aspectRatio`, so the three rows have nowhere to land.
 
 Desk check, measured: module build exit 0, runner build exit 0, run exit 0, `ALL_CHECKS_PASS n=12` - against a one-file module built from the card's own file, which proves the card's files and not the module; the lab runs the full recipe.
 
@@ -618,7 +618,7 @@ waiting on: nothing - the Mac runner being down delays landing, not cutting.
 
 **`in2-199` issued** at `packets/dia-20261212-1110/in2-199/TASK.md`, M1, `n=12`, for `LAUNCH-cache`, `LAUNCH-cache-secs` and `LAUNCH-cache-pause-initial`. It is the inverse direction the module was missing: the policy table is inbound only, so the launch array is an app-side literal today.
 
-Base measured at the export: `ref-0114/CacheParity/CacheTuningPolicy.swift`, 17,202 B, 294 lines, blob `4037abd0`, sha256 `798739d5...`, with the three fields at `:72`, `:74`, `:76` and the pinned launch baseline at `:128-138`. The outbound direction is absent: no `"--cache` literal, no `launchArguments`, no `CacheLaunchArguments` anywhere in the export. `PlayArguments.swift` (1,966 B, 43 lines, blob `c60c0aeb`) is the positional `gorav-play` grammar and carries no `cache` mention, so it is not the builder - checked rather than assumed, because a file with that name would have been the obvious place to look and the wrong thing to cite.
+Base measured at the export: `Sources/GorAVPlaybackCore/CacheParity/CacheTuningPolicy.swift`, 17,202 B, 294 lines, blob `4037abd0`, sha256 `798739d5...`, with the three fields at `:72`, `:74`, `:76` and the pinned launch baseline at `:128-138`. The outbound direction is absent: no `"--cache` literal, no `launchArguments`, no `CacheLaunchArguments` anywhere in the export. `PlayArguments.swift` (1,966 B, 43 lines, blob `c60c0aeb`) is the positional `gorav-play` grammar and carries no `cache` mention, so it is not the builder - checked rather than assumed, because a file with that name would have been the obvious place to look and the wrong thing to cite.
 
 Desk check, measured: the new file **and** `CacheTuningPolicy.swift` compiled together - module build exit 0, runner build exit 0, run exit 0, `ALL_CHECKS_PASS n=12`. The policy file is in the module on purpose, so the builder is proven against the real type rather than a stub.
 
@@ -635,7 +635,7 @@ waiting on: nothing - the Mac runner being down delays landing, not cutting.
 Base measured at the export: `HostTransform.swift`, 4,427 B, 80 lines, blob `c019ff4d`, sha256 `7d9e3f3f...` - `EffectiveVideoGeometry` `:56-64` carries the frame size as two `Int`s `:57` beside the drawable size `:58`, and the session publishes the whole geometry as one optional (`GorAVEmbeddedSession.swift` 152,393 B, 2,789 lines, blob `87337ae0`, `:174-175`) documented as "nil before the first presented frame". One nil covers three situations and only one is documented, which is the defect the two rows name.
 
 **Two vocabulary checks made before writing the surface**, both of which would have been wrong to skip:
-- `LabMusicEngineMode.audioOnly` already exists (`ref-0115:19-21`) but is a presentation mode derived from the track inventory, not the source fact "no video track at all" - so the absence is its own case and that enum is untouched.
+- `LabMusicEngineMode.audioOnly` already exists (`LabMusicMode.swift:19-21`) but is a presentation mode derived from the track inventory, not the source fact "no video track at all" - so the absence is its own case and that enum is untouched.
 - `VideoRect` has no public initialiser, so the card's two geometry checks build through the module's own `effectiveVideoRect(...)`; a test that fabricated a rect would not have compiled, and the note is in the card for the lab.
 
 Desk check, measured: the new file **and** `HostTransform.swift` compiled together - module build exit 0, runner build exit 0, run exit 0, `ALL_CHECKS_PASS n=12`.
@@ -668,7 +668,7 @@ waiting on: nothing.
 
 Base measured at the export: `StereoLookStageSource.swift`, 14,605 B, 276 lines, blob `92d3030f`, sha256 `20f3d9dc...`; the seven-way Bool is `:101-106`.
 
-**One measurement changed the card's shape, and it is worth recording.** I tried to build the reference file into the desk module so the verdict would be proven beside the real admission type. Its closure does not build on this box: `ref-0116:47` needs `RenderGraphStage` from `RenderGraph.swift`, which imports `GorAVCAtomics` - a module the export does not carry. Attempted, not assumed; four closure attempts, each naming the next missing symbol. So the verdict is expressed over a plain `StereoAdmissionSnapshot`, the equivalence with the shipped expression is pinned by a 128-case matrix in S11, and **the admission-to-snapshot wiring is written out in the card as a five-line extension the lab adds**, with the card saying plainly that no check covers it. A card that shipped unmeasured wiring and called it measured would be worse than one that names the gap.
+**One measurement changed the card's shape, and it is worth recording.** I tried to build the reference file into the desk module so the verdict would be proven beside the real admission type. Its closure does not build on this box: `LookParameters.swift:47` needs `RenderGraphStage` from `RenderGraph.swift`, which imports `GorAVCAtomics` - a module the export does not carry. Attempted, not assumed; four closure attempts, each naming the next missing symbol. So the verdict is expressed over a plain `StereoAdmissionSnapshot`, the equivalence with the shipped expression is pinned by a 128-case matrix in S11, and **the admission-to-snapshot wiring is written out in the card as a five-line extension the lab adds**, with the card saying plainly that no check covers it. A card that shipped unmeasured wiring and called it measured would be worse than one that names the gap.
 
 Desk check, measured: `StereoAdmissionVerdict.swift` alone - module build exit 0, runner build exit 0, run exit 0, `ALL_CHECKS_PASS n=12`.
 
@@ -748,7 +748,7 @@ waiting on: nothing.
 
 **`in2-208` issued** at `packets/dia-20261212-1145/in2-208/TASK.md` for `SEEK-FIXTURE` (rank 1 of `IN2-REFILL-r1-2026-12-12.tsv`, 12 rows, every cell filled). Base pin `7e9446b5`.
 
-Measured at the pin: `ref-0117/RealSeekTests.swift`, 7,801 B, 126 lines, git blob sha1 `88d18760`; `:21` resolves the kit root as `GORAV_KIT` or the current directory, `:22` builds `"\(KIT)/fixtures/seekcheck-src.mp4"`, `:23-26` prints `NOT_RUN missing_fixture=... qualification=unproven` and exits 2.
+Measured at the pin: `Sources/real-seek-tests/RealSeekTests.swift`, 7,801 B, 126 lines, git blob sha1 `88d18760`; `:21` resolves the kit root as `GORAV_KIT` or the current directory, `:22` builds `"\(KIT)/fixtures/seekcheck-src.mp4"`, `:23-26` prints `NOT_RUN missing_fixture=... qualification=unproven` and exits 2.
 
 **The card is honest about what it cannot do:** the fixture is a video file that nobody on the desk can create, so the card does not pretend to fix the missing artefact. It types the search - environment path first, kit candidate second, then a refusal that lists every path tried - so a clean checkout gets a reproducible verdict instead of an exit code with a string. The refill's absence proof is quoted as the refill's own measurement, not re-derived.
 
@@ -767,7 +767,7 @@ waiting on: nothing.
 
 **`in2-209` issued** at `packets/dia-20261212-1152/in2-209/TASK.md` for `SINK-DOC-COPY` (rank 2 of refill r1), pin `7e9446b5`.
 
-Both copies were read whole at the pin: the product sink `ref-0118/AudioUnitSink.swift` 94,024 B / 1,588 lines / blob `c99229f0`, the docs copy `docs/aul12/AudioUnitSink.swift` 94,689 B / 1,603 lines / blob `b88b34c8`. The product detaches at `:1317` and writes `disposeStatus=0 readersDrained=1` - no release. The copy mints `ProviderReleaseProof.proven(after:)` from four facts and reclaims only with that proof. **The copy is evidence, the product file is the fix site**, which is what the row's own note demands.
+Both copies were read whole at the pin: the product sink `Sources/GorAVMacShell/AudioUnitSink.swift` 94,024 B / 1,588 lines / blob `c99229f0`, the docs copy `docs/aul12/AudioUnitSink.swift` 94,689 B / 1,603 lines / blob `b88b34c8`. The product detaches at `:1317` and writes `disposeStatus=0 readersDrained=1` - no release. The copy mints `ProviderReleaseProof.proven(after:)` from four facts and reclaims only with that proof. **The copy is evidence, the product file is the fix site**, which is what the row's own note demands.
 
 The card types the conjunction and refuses a partial one by name, in a fixed order (dispose, readers, witness, receipt), with the proof bound to its registration and generation and no public initialiser. Over the 16-case matrix exactly one combination mints - pinned by S10, not asserted in prose.
 
@@ -779,7 +779,7 @@ waiting on: nothing.
 
 **`in2-210` issued** at `packets/dia-20261212-1205/in2-210/TASK.md` for `SINK-VACUOUS-LINUX` (rank 3 of refill r1), pin `7e9446b5`.
 
-Measured at the pin on `ref-0118/AudioUnitSink.swift` (94,024 B / 1,588 lines / blob `c99229f0`): line **1** is `#if canImport(AppKit) && canImport(CoreAudio)` (two `canImport` conditions on that one line - an earlier note said "exactly once", which was a line count read as an occurrence count and is withdrawn), and line **1587** is its `#endif`. The whole body is inside the guard, so a Linux build of that file compiles nothing - and the sweep's row 132 for `gorav-sink-check` is PASS with that body excluded.
+Measured at the pin on `Sources/GorAVMacShell/AudioUnitSink.swift` (94,024 B / 1,588 lines / blob `c99229f0`): line **1** is `#if canImport(AppKit) && canImport(CoreAudio)` (two `canImport` conditions on that one line - an earlier note said "exactly once", which was a line count read as an occurrence count and is withdrawn), and line **1587** is its `#endif`. The whole body is inside the guard, so a Linux build of that file compiles nothing - and the sweep's row 132 for `gorav-sink-check` is PASS with that body excluded.
 
 The card makes the distinction enforceable rather than a note in a table: `.pass` needs a compiled body **and** zero failures, an excluded body is `.notRun(.bodyExcluded(platform:guardText:))` naming both, and failures measured against uncompiled code are not reported as failures. Over the matrix exactly three cases are green, pinned by S4.
 
@@ -791,7 +791,7 @@ waiting on: nothing.
 
 **`in2-211` issued** at `packets/dia-20261212-1210/in2-211/TASK.md` for `OVERLAY-UNREACHED` (rank 4 of refill r1), pin `7e9446b5`.
 
-Measured at the pin on `ref-0119/core/MetalPresenter.swift` (87,602 B / 1,522 lines / blob `3477b7f5`): `showOverlay` at **`:1314`** (main's number, as the refill demands - the lane tip has it at `:1318`), `.sealed` at `:1315`, `.noDrawable` at `:1316`, and the doc at `:1310-1312` promising that a stale overlay is `.overlayRefused` rather than a bare frame. The only caller is the CLI check.
+Measured at the pin on `Sources/GorAVMetalPresenter/core/MetalPresenter.swift` (87,602 B / 1,522 lines / blob `3477b7f5`): `showOverlay` at **`:1314`** (main's number, as the refill demands - the lane tip has it at `:1318`), `.sealed` at `:1315`, `.noDrawable` at `:1316`, and the doc at `:1310-1312` promising that a stale overlay is `.overlayRefused` rather than a bare frame. The only caller is the CLI check.
 
 The card types both facts: the refusal order the presenter already has, and a reachability answer computed from declared call sites - **`[.cliCheck]` gives `false`**, which is the row's defect as a value instead of a paragraph, and one `.product` caller flips it.
 
@@ -803,7 +803,7 @@ waiting on: nothing.
 
 **`in2-212` issued** at `packets/dia-20261212-1213/in2-212/TASK.md` for `CLOCK-PATH-STALE` (rank 5 of refill r1), pin `7e9446b5`.
 
-Measured at the pin on `ref-0120/ClockScenarioReplay.swift` (2,930 B / 56 lines / blob `d264b537`): line **4** claims `kits/clock-scenarios/scenarios.json`; `kits/` has five directories and no `clock-scenarios`; the fixture is at `archive/kits/clock-scenarios/scenarios.json`.
+Measured at the pin on `Sources/seek-pacing-tests/ClockScenarioReplay.swift` (2,930 B / 56 lines / blob `d264b537`): line **4** claims `kits/clock-scenarios/scenarios.json`; `kits/` has five directories and no `clock-scenarios`; the fixture is at `archive/kits/clock-scenarios/scenarios.json`.
 
 **The card carries the split the owner asked for:** three claims, two proven on Linux (the path rule, and the stale-header predicate that answers `true` on the shipped tree), one not (the replay's call site, because that target needs `GorAVAtomics`). The `NOT_RUN (macOS)` row now says **which** claim it covers instead of standing as a general warning.
 
@@ -813,7 +813,7 @@ waiting on: nothing.
 
 **`in2-213` issued** at `packets/dia-20261212-1219/in2-213/TASK.md` for `AVSYNC-FIXTURE-ARG` (rank 6 of refill r1), pin `7e9446b5`.
 
-Measured at the pin on `ref-0121/AVSyncGoldenChecker.swift` (**3,446 B / 60 lines / blob `9c9805f0`**): the argument gate is `:51-54` and the path is a bare `CommandLine.arguments[1]` at `:55`; the only place the fixture is named is the usage comment at `:45-50`, which names the argument, not a path; and an unloadable path prints `FAIL cannot load` at `:25` and exits 1 - a missing fixture scored as a product FAIL row.
+Measured at the pin on `Sources/avsync-golden-tests/AVSyncGoldenChecker.swift` (**3,446 B / 60 lines / blob `9c9805f0`**): the argument gate is `:51-54` and the path is a bare `CommandLine.arguments[1]` at `:55`; the only place the fixture is named is the usage comment at `:45-50`, which names the argument, not a path; and an unloadable path prints `FAIL cannot load` at `:25` and exits 1 - a missing fixture scored as a product FAIL row.
 
 The documented home `kits/avsync-goldens/goldens.json` **returns 404 at the pin**; the fixture is `archive/kits/avsync-goldens/goldens.json`, **14,744 B / 667 lines / blob `e0c0f14a`**.
 
@@ -841,7 +841,7 @@ waiting on: nothing.
 
 **`in2-214` issued** at `packets/dia-20261212-1226/in2-214/TASK.md` for `MUSICMODE-NO-CONSUMER` (rank 7 of refill r1), pin `7e9446b5`.
 
-Measured at the pin: `ref-0114/LabMusicMode.swift` **4,299 B / 93 lines / blob `59550de2`**; `LabMusicModeSession` appears in exactly two files (its own and the archived parity harness), `LabMusicPresentation` in one. The consumer already exists in everything but name: `GorAVEmbeddedSession.swift` (**152,506 B / 2,790 lines / blob `33de451f`**) builds `TrackSurfaceContainerTrack` at `:525-528` and publishes `.trackSurfaceChanged` at `:138`, and `TrackSurfaceSnapshot` (**30,240 B / 580 lines / blob `6af1b638`**) carries the `type` and `isAlbumArt` facts the rule needs.
+Measured at the pin: `Sources/GorAVPlaybackCore/LabMusicMode.swift` **4,299 B / 93 lines / blob `59550de2`**; `LabMusicModeSession` appears in exactly two files (its own and the archived parity harness), `LabMusicPresentation` in one. The consumer already exists in everything but name: `GorAVEmbeddedSession.swift` (**152,506 B / 2,790 lines / blob `33de451f`**) builds `TrackSurfaceContainerTrack` at `:525-528` and publishes `.trackSurfaceChanged` at `:138`, and `TrackSurfaceSnapshot` (**30,240 B / 580 lines / blob `6af1b638`**) carries the `type` and `isAlbumArt` facts the rule needs.
 
 **Owner's decision, and the reversal behind it:** the desk first recommended a lab-instrument label (no consumer, so no card that invents one); the owner then chose the binding, on the distinction that connecting an already-published event is not the same as manufacturing a consumer. The card records that distinction, and it records the boundary: the call site **publishes** the presentation and no shipped reader reads it (`musicModePresentation` had zero references before this card, measured), so no product behaviour changes; wiring it into a background choice would be a behaviour change and needs its own decision.
 
@@ -855,7 +855,7 @@ waiting on: nothing.
 
 **`in2-215` issued** at `packets/dia-20261212-1232/in2-215/TASK.md` for `HUD-GOLDEN-SOURCE` (rank 8 of refill r1), pin `7e9446b5`.
 
-Measured at the pin: `ref-0122/hud-vectors.json` **1,230 lines / blob `f41fc0a4`** declares on **line 2** `photon-hud.lua SHA256 2752d3b0...6418 (905 lines)`, and **line 3** names the derivation (luajittex + `lua-harness.lua`). A filename search for `photon-hud.lua` returns **0 hits**, five probes 404, and the digest `2752d3b0` appears **once** in the tree - in that declaration. The harness, by contrast, **is** carried at `ref-0122/lua-harness.lua`: the runner is present and its input is not, which is why the witness cannot be regenerated from the tree.
+Measured at the pin: `Sources/hud-state-tests/hud-vectors.json` **1,230 lines / blob `f41fc0a4`** declares on **line 2** `photon-hud.lua SHA256 2752d3b0...6418 (905 lines)`, and **line 3** names the derivation (luajittex + `lua-harness.lua`). A filename search for `photon-hud.lua` returns **0 hits**, five probes 404, and the digest `2752d3b0` appears **once** in the tree - in that declaration. The harness, by contrast, **is** carried at `Sources/hud-state-tests/lua-harness.lua`: the runner is present and its input is not, which is why the witness cannot be regenerated from the tree.
 
 **This packet carries no whole-file copies.** From here on the base is named by `blob` + `path` + line range and read from the repo at the pin, per `docs/bridge/DESK-RULES.md:513` ("a whole-file copy **may** stay in the packet as a record, but what gets applied is the diff") and the owner's decision of 12:31. The measured cost of carrying them was 3,463 lines in in2-214 and the four whitespace warnings that came with them - a transport artefact that reads like a real warning in `git apply` output.
 
@@ -871,7 +871,7 @@ waiting on: nothing.
 
 **Why, in one line:** the row's own note says **card 10 owns the decision** and this row carries the systemic count; cutting a second card here would give one manifest decision two owners, which is how a fix ends up applied twice or not at all.
 
-**Measured at the pin for card 10 to use (`Package.swift`, 35,942 B / 251 lines / blob `2e3a9a98`):** `:215-216` declares `timing-ledger-tests` with `sources: ["TimingLedgerTests.swift", "SPSCTests.swift"]`; the directory holds **three** swift files; the unnamed one is **`ref-0123/ClockScenarioReplay.swift`**.
+**Measured at the pin for card 10 to use (`Package.swift`, 35,942 B / 251 lines / blob `2e3a9a98`):** `:215-216` declares `timing-ledger-tests` with `sources: ["TimingLedgerTests.swift", "SPSCTests.swift"]`; the directory holds **three** swift files; the unnamed one is **`Sources/timing-ledger-tests/ClockScenarioReplay.swift`**.
 
 **That last fact closes a loop from tonight.** `in2-212`'s `NOT_RUN (macOS)` row said the replay's call site cannot be measured because the target needs `GorAVAtomics`. It is worse and simpler than that: the file is named by **no target at all**, so nothing compiles it anywhere. The 212 row stands as written (it claimed only that the desk cannot measure it), but the reason has a second half, and card 10 is the card that owns it.
 
@@ -889,9 +889,9 @@ waiting on: nothing.
 
 **`in2-216` issued** at `packets/dia-20261212-1237/in2-216/TASK.md` for `IDLEREADING-NAME` (rank 12, the last row of refill r1), pin `7e9446b5`.
 
-Measured: `ref-0114/IdleReading.swift` **2,275 B / 58 lines / blob `811f41b0`** declares `IdleState` (`:11`), `IdleRefusal` (`:28`) and `readIdle` (`:48`); the string **`IdleReading` appears 0 times repo-wide**, including its own header. The type is consumed by `PlaybackStateReading.swift`, so the contents are fine and the file name is the only thing that lies.
+Measured: `Sources/GorAVPlaybackCore/IdleReading.swift` **2,275 B / 58 lines / blob `811f41b0`** declares `IdleState` (`:11`), `IdleRefusal` (`:28`) and `readIdle` (`:48`); the string **`IdleReading` appears 0 times repo-wide**, including its own header. The type is consumed by `PlaybackStateReading.swift`, so the contents are fine and the file name is the only thing that lies.
 
-**Build neutrality measured, not assumed:** `ref-0124:180` names only `path: "ref-0114"` with **no `sources:` list**, so the directory is the input and the rename needs no manifest edit. The card says so, and says which targets would have needed one.
+**Build neutrality measured, not assumed:** `Package.swift:180` names only `path: "Sources/GorAVPlaybackCore"` with **no `sources:` list**, so the directory is the input and the rename needs no manifest edit. The card says so, and says which targets would have needed one.
 
 **Red first, on the desk:** `files/rename-check.sh` exits **1** on the base copy (the old name is still there) and prints `RENAME_CHECK_PASS 1e8ee787...` with exit **0** after the rename; it also pins the content sha256, so a rename that edits the file fails the card. Claim 3 (the module build) is `NOT_RUN (desk)` - `GorAVAtomics` and `GorAVCore` are not on the desk box - and covers that claim only.
 
@@ -903,7 +903,7 @@ waiting on: nothing.
 
 **The backlog's two held rows are unheld.** Rank 13 was held on 2026-12-11 because the export did not carry `MediaInventory.swift`; the file is readable at the pin now (**12,090 B / 245 lines / blob `d5970f53`**), so the row is cuttable without a new export request. Rank 14 (`OBS-F05`) needs `FFmpegSoftwareDecoder.swift`, which is also readable at the pin, and is the next row.
 
-Measured: `ref-0125:230-233` carries the coded size and a **nullable** `pixelAspect` with its origin; `ref-0126:57` calls `frameWidth` "presented frame pixels (**display size as rendered**)" while `:77-79` fills it from the caller's number; a code search for `displaySize` returns **0 hits** and `pixelAspect` has no consumer that turns it into a size. An anamorphic source is therefore reported and framed at its coded width.
+Measured: `MediaInventory.swift:230-233` carries the coded size and a **nullable** `pixelAspect` with its origin; `HostTransform.swift:57` calls `frameWidth` "presented frame pixels (**display size as rendered**)" while `:77-79` fills it from the caller's number; a code search for `displaySize` returns **0 hits** and `pixelAspect` has no consumer that turns it into a size. An anamorphic source is therefore reported and framed at its coded width.
 
 **The consumer is in the module, which is why this card has no `NOT_RUN` row:** the additive `effectiveVideoGeometry` overload computes the display size and delegates to the existing builder, so all three claims are measured on Linux (`n=17`), including that an aspect of 1 reproduces today's geometry exactly (S17). The gor-side wiring stays a separate call-site decision, because passing the inventory's aspect changes what a presented frame reports.
 
@@ -958,9 +958,9 @@ The 00:52 rule read "no new card will be cut for this lab until it produces a re
 
 `in2-217` shipped the display-size rule and an additive geometry overload. The obvious next card is "pass the inventory's pixel aspect into the geometry call". Measured before cutting it, because the answer decides whether it is a card at all:
 
-- the geometry is built in **`ref-0119/core/MetalPresenter.swift`** at **`:513`** and **`:1482`**, both as `frameW: max(1,Int((Double(f.width)*crop.width).rounded()))` - the **frame's own** size, with no aspect term in the call;
+- the geometry is built in **`Sources/GorAVMetalPresenter/core/MetalPresenter.swift`** at **`:513`** and **`:1482`**, both as `frameW: max(1,Int((Double(f.width)*crop.width).rounded()))` - the **frame's own** size, with no aspect term in the call;
 - `GorAVEmbeddedSession.swift` does **not** build it; it only carries the result (`public var effectiveVideo: EffectiveVideoGeometry?` at `:175`), so the session cannot supply the aspect to that call;
-- the aspect lives in the **FFmpeg adapter's** inventory (`ref-0127:232`, `pixelAspect: Double?`), and the presenter's call site has no inventory in hand.
+- the aspect lives in the **FFmpeg adapter's** inventory (`MediaInventory.swift:232`, `pixelAspect: Double?`), and the presenter's call site has no inventory in hand.
 
 So "pass the aspect" is not a call-site edit: it is a **data-flow decision** - which module carries the aspect to the presenter, and whether the presenter's `frameWidth` changes meaning for every source. That is the owner's call, not a card the desk can cut on its own, and cutting it as if it were small would produce exactly the kind of card this queue has refused all night: one that looks like a fix and changes nothing, or changes behaviour with nobody having decided.
 
@@ -980,9 +980,9 @@ Owner decision at 12:58 was option (2), with a condition that decides whether it
 
 ## 2026-12-12 13:02 - the `video-params` call site cannot be a desk card, and the next measurable card is a witness in `hosttransform-tests`
 
-**The call site is not measurable here.** `video-params`' call site is an extension on `FrameObservation` inside `ref-0128/FFmpegSoftwareDecoder.swift`; that target needs `CFFmpeg` and the FFmpeg build, so every claim such a card makes would be `NOT_RUN (desk)` - a card whose test cannot run proves nothing, which is the placement rule this queue already applied when it put `in2-194`'s decision in core rather than beside the presenter. Cutting it here would produce a packet with zero measured claims, so it stays with whoever can build the adapter.
+**The call site is not measurable here.** `video-params`' call site is an extension on `FrameObservation` inside `Sources/GorAVFFmpegAdapter/FFmpegSoftwareDecoder.swift`; that target needs `CFFmpeg` and the FFmpeg build, so every claim such a card makes would be `NOT_RUN (desk)` - a card whose test cannot run proves nothing, which is the placement rule this queue already applied when it put `in2-194`'s decision in core rather than beside the presenter. Cutting it here would produce a packet with zero measured claims, so it stays with whoever can build the adapter.
 
-**What is measurable, and red first:** `ref-0129/main.swift` is a Linux target that already calls `effectiveVideoGeometry` and `effectiveVideoRect`. On `goreda/gorav` main, `DisplaySize.swift` **does not exist** (probed 12:59: 404), so checks there that call `displaySize` are **red on the base by construction** - the symbol is missing - and go green when `in2-217`'s file reaches the product. That is a witness in the tree instead of only in a packet, and it is the honest shape for the next card: it depends on the in-product leg, and it says so.
+**What is measurable, and red first:** `Sources/hosttransform-tests/main.swift` is a Linux target that already calls `effectiveVideoGeometry` and `effectiveVideoRect`. On `goreda/gorav` main, `DisplaySize.swift` **does not exist** (probed 12:59: 404), so checks there that call `displaySize` are **red on the base by construction** - the symbol is missing - and go green when `in2-217`'s file reaches the product. That is a witness in the tree instead of only in a packet, and it is the honest shape for the next card: it depends on the in-product leg, and it says so.
 
 **Not cut yet, because it names a dependency the product does not have today** (`in-product = 0`). The card is written down here so the next cut is a decision, not a search.
 
@@ -1012,11 +1012,11 @@ The owner reported it himself on 2026-12-08 22:10 - grain size pulled to odd val
 strength behaviour faulty - and it was open at the end of that day. The card does not re-describe the
 symptom. It names where the number he set stops being the number that runs:
 
-`ref-0130:40` starts `bases` at `GRAIN_SIZE 0.8` / `BASE_STRENGTH 6` and **nothing
+`PhotonGrainRuntime.swift:40` starts `bases` at `GRAIN_SIZE 0.8` / `BASE_STRENGTH 6` and **nothing
 outside writes it** (`init` takes two bounds and no value; every `bases` write is inside the runtime's own
-commands). `ref-0131:73` builds the runtime with no arguments and never calls
+commands). `PhotonPresenterProducer.swift:73` builds the runtime with no arguments and never calls
 `command(...)`, so the shader receives the runtime's own `p`. `:126` `seek()` sets
-`p["BASE_STRENGTH"] = 6`, a constant, unless `manualStrength`. And `ref-0132:141`/`:148`
+`p["BASE_STRENGTH"] = 6`, a constant, unless `manualStrength`. And `LookParameters.swift:141`/`:148`
 publish `"1.2"` / `"5.0"` on a second surface. His recorded baseline is `1.00` / `3.80`.
 
 **The fix direction is the pipe, not the number** (owner through main, 13:23): a stored value must reach
@@ -1036,7 +1036,7 @@ what the owner saw as gamma stuck at 0 on an archive.org stream (2026-12-08).
 
 Measured today: **both** fixtures already say `null` and neither says `0` - the Lua reference (`16,459 B`,
 `null` x13, `0` x0) and the model vectors (`24,339 B`, `null` x13, `0` x0). So the twin disagrees with its
-authoritative source on the four sites, and `close(nil, 0)` in `live-control-tests/ref-0133:56-63` is
+authoritative source on the four sites, and `close(nil, 0)` in `live-control-tests/main.swift:56-63` is
 `false`, so nothing there hides it. Whether the replay already fails on these sites is `NOT_RUN` on the
 desk (`GorAVAtomics`).
 
@@ -1048,16 +1048,16 @@ they already say `null`, and a fixture edited to say `0` is a test weakened to m
 **Tree:** `goreda/instinct`, ref **`mac-source-sync-20261103`**, prefix `archive/gor/`. The inventory is
 `archive/gor/architecture/delivery.tsv` (2,654 lines, `path sha256 mode`).
 
-**The read is verified, not assumed.** `archive/gor/ref-0134/Viewport/CropDetector.swift` (1,538 lines)
+**The read is verified, not assumed.** `archive/gor/Sources/gor/Viewport/CropDetector.swift` (1,538 lines)
 hashes to `797a4eb1f76f59cb4b12b17257a160dccc2cf2e0cc7e027f87c8e15cf026c3b4`, which is **exactly** the
-sha256 in the tsv row for `ref-0134/Viewport/CropDetector.swift`. So the file measured below is the file
+sha256 in the tsv row for `Sources/gor/Viewport/CropDetector.swift`. So the file measured below is the file
 the delivery tree declares.
 
 **The owner's three crop rules are in this tree, at these lines:**
 
 - **an early result cannot cut the frame** - `CropDetector.mayDecide` (`:1104-1107`) opens with
   `guard !interim`, and the interim callback at `:260` passes `interim: true, winningVotes: 0,
-  validSamples: 0`, so it can only ever return `false`. `ref-0135:1705` is the consumer side:
+  validSamples: 0`, so it can only ever return `false`. `PPController.swift:1705` is the consumer side:
   `guard decisive else { ... crop state unchanged ... }`.
 - **a decision needs a quorum of samples** - `minDecisionSamples = 12` (`:1102`), and `mayDecide` requires
   `validSamples >= 12` **and** `winningVotes / validSamples >= 2/3` (`:1106`). The WT window path uses its
@@ -1072,7 +1072,7 @@ base. What remains for cards 26/27 is acceptance on a delivered build, not a des
 
 **And the magnet root source is absent from the delivery tree itself:** `grep -i magnetbrowser
 architecture/delivery.tsv` returns **0 rows**. The panel exists only as delivery snapshots
-(`archive/gor/deliveries/*/extracted/gor/ref-0134/`), which is a structural finding, not a card target.
+(`archive/gor/deliveries/*/extracted/gor/Sources/gor/`), which is a structural finding, not a card target.
 
 ## 2026-12-12 13:52 - in2-223 issued: the Lua names a user default, the Swift twin has nowhere to put one
 
@@ -1132,8 +1132,8 @@ desk's job is to unblock cards. Nothing new was added to `DESK-RULES.md`; rules 
 they are.
 
 **`in2-209` withdrawn, and the lab was right.** It asked for a new file
-`ref-0114/ProviderReleaseProof.swift` declaring `public struct ProviderReleaseProof`. The
-product already declares that type: `ref-0114/ref-0136:48`
+`Sources/GorAVPlaybackCore/ProviderReleaseProof.swift` declaring `public struct ProviderReleaseProof`. The
+product already declares that type: `Sources/GorAVPlaybackCore/LifetimeRegistry.swift:48`
 `public struct ProviderReleaseProof: Sendable { internal init() {} }` (350 lines, git blob `f5776c49...`), with
 a live consumer at `:317` (`reclaim(_:proof:)`) and the file's own note at `:27` that *nothing can produce* it.
 A new file declaring the same public type in the same module is a redeclaration - the error the lab measured.
@@ -1157,7 +1157,7 @@ enter the bridge in any form.
 ## 2026-12-12 14:34 - "arama sifir dondu" yokluk kaniti degil, aramanin kapsaminin kaniti
 
 Bugun uc kez ayni hata yapildi. `kni ocr` bulunamadi cunku dizin adinda bosluk vardi; `magnetbrowser`
-olu bir dosyaydi ama canli panel `ref-0134/Media/Torrent.swift` icinde; `wt_server` hic aranmadi
+olu bir dosyaydi ama canli panel `Sources/gor/Media/Torrent.swift` icinde; `wt_server` hic aranmadi
 cunku arama yanlis agactaydi - teslim edilen agac `Resources/vendor/wt_server/wt_server.mjs` dosyasini
 tasiyor (5.431 satir, 273.974 B, sha256 `5ed005ac...`) ve bunu `architecture/delivery.tsv` soyluyor.
 
@@ -1264,7 +1264,7 @@ feed cannot write this file.
 
 | Card | State | Evidence | Acceptance | Product file |
 | --- | --- | --- | --- | --- |
-| in2-229 | `recorded` | `packets/dia-20261219-0411/in2-229/TASK.md`, `MANIFEST.tsv`; no `returns/in2-229` | `sh run.sh` (or `cd files && swift run run`) prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `ref-0137/ref-0138:91` - `mark(_:_:)` silently does nothing for an identity the inventory does not hold |
+| in2-229 | `recorded` | `packets/dia-20261219-0411/in2-229/TASK.md`, `MANIFEST.tsv`; no `returns/in2-229` | `sh run.sh` (or `cd files && swift run run`) prints `ALL_CHECKS_PASS n=<count>`, count > 0 | `Sources/GorAVCore/DecoderInventory.swift:91` - `mark(_:_:)` silently does nothing for an identity the inventory does not hold |
 
 Return path `returns/in2-229/`. The card's own line: "a lifecycle mark answers what it did instead of silently doing nothing".
 
@@ -1278,7 +1278,7 @@ Read off the live page this round (domsha `ee09c348…`, hmax 988, hids 11, hcou
 | in2-226-r4 | `run-proven`, lab host | `packets/dia-20261219-0430/in2-226-r4/TASK.md`; the lab's own record is private | the card's own checks; the seat's run is the number | - |
 | in2-227-r4 | `run-proven`, lab host | `packets/dia-20261219-0430/in2-227-r4/TASK.md`; the lab's own record is private | the card's own checks; the seat's run is the number | - |
 | in2-228-r4 | `cut` | re-cut 2026-12-25 07:39, `packets/dia-20261225-0739/in2-228-r4/TASK.md`, superseding `packets/dia-20261219-0430/in2-228-r4`; static hash verification only before the re-cut; no behaviour run was made on the lab host; integrator gorav-mimari; target tree gorav (the packet-feed machine in the GorAV probe kit, base gorav `935c5c1a`); landing check: the return names the landing commit and the desk reads `landing_verified` - empty today | - | - |
-| in2-229 | `returned` (evidence-only) | H-0986 04:15 for `c1fd4ed1`: patched package and issuer runner exit 0, nine typed in-memory lifecycle checks passed; base target build exit 1 before the runner started, so no base behaviour result | nine checks, count stated by the lab | `ref-0137/DecoderInventory.swift` |
+| in2-229 | `returned` (evidence-only) | H-0986 04:15 for `c1fd4ed1`: patched package and issuer runner exit 0, nine typed in-memory lifecycle checks passed; base target build exit 1 before the runner started, so no base behaviour result | nine checks, count stated by the lab | `Sources/GorAVCore/DecoderInventory.swift` |
 
 What the lab explicitly did **not** claim on any of these: product closure, production callers, decoder internals, native media,
 macOS or owner testing, source transfer, product merge, acceptance. The base arm on 226 and 227 is exit 1 before the runner, so
@@ -1339,9 +1339,9 @@ caller that stayed silent can say why. `due(line:now:lastEmit:)` is untouched.
 
 | Card | State | Evidence | Acceptance | Product file |
 | --- | --- | --- | --- | --- |
-| in2-323 | `run-proven`, in2 lab | H-0989 06:19: patched build exit 0, runner exit 0, `ALL_CHECKS_PASS n=12`; base build exit 1 (`AudioTrackInfo.checked` absent), so no base behaviour result | the card's own 12 checks | `ref-0114/AudioTrackPlan.swift` |
-| in2-324 | `build-blocked` | H-0989 06:19: patched build exit 1, no runner executed - `ref-0137/ref-0139:49:50: error: type 'PresentHeartbeatRefusal' does not conform to protocol 'Error'` | not measured | `ref-0137/PresentSampler.swift` |
-| in2-324-r2 | `cut`, ready to run | `packets/dia-20261219-0811/in2-324-r2`, patched `eb662d0d` | `sh run.sh` prints `ALL_CHECKS_PASS n=31` | `ref-0137/PresentSampler.swift` |
+| in2-323 | `run-proven`, in2 lab | H-0989 06:19: patched build exit 0, runner exit 0, `ALL_CHECKS_PASS n=12`; base build exit 1 (`AudioTrackInfo.checked` absent), so no base behaviour result | the card's own 12 checks | `Sources/GorAVPlaybackCore/AudioTrackPlan.swift` |
+| in2-324 | `build-blocked` | H-0989 06:19: patched build exit 1, no runner executed - `Sources/GorAVCore/PresentSampler.swift:49:50: error: type 'PresentHeartbeatRefusal' does not conform to protocol 'Error'` | not measured | `Sources/GorAVCore/PresentSampler.swift` |
+| in2-324-r2 | `cut`, ready to run | `packets/dia-20261219-0811/in2-324-r2`, patched `eb662d0d` | `sh run.sh` prints `ALL_CHECKS_PASS n=31` | `Sources/GorAVCore/PresentSampler.swift` |
 
 **324's blocker is the desk's, not the lab's.** `Result<String, PresentHeartbeatRefusal>` needs its failure type to conform to
 `Error`, and r1 declared `Equatable, Sendable, CustomStringConvertible` only. It is the same defect the 1ns lab found in
@@ -1359,19 +1359,19 @@ its inheritance clause. `result_failure_problems()` reads the packet's own bytes
 a re-cut, a hand-built packet - is covered.
 
 Checked against the three cases that matter: `in2-324` (r1, no conformance) is refused with "Result failure type without Error
-conformance: ref-0137/PresentSampler.swift uses Result with failure type PresentHeartbeatRefusal, declared at … without
+conformance: Sources/GorAVCore/PresentSampler.swift uses Result with failure type PresentHeartbeatRefusal, declared at … without
 Error conformance"; `in2-324-r2` builds; `1ns-414-r2` builds.
 
 ## 2026-12-19 10:21 +03 - in2-324-r3: the fixture-time fix, and the gate that catches the class
 
 H-0991 (08:23) returned r2 at build exit 0 and runner exit 1: `FAIL a live sample prints the line refused`. The lab was
-right and the defect was the desk's - the check at `ref-0140:34-35` noted a sample with
+right and the defect was the desk's - the check at `HEARTBEATSILENCE-tests.swift:34-35` noted a sample with
 `completed: 1.25` and queried the line at `now: 1.0`, and the window rule (`now - 10 < timestamp <= now`,
-`ref-0141:138`) excludes a sample that has not completed yet. That check could not pass on any machine.
+`GorAVLogLines.swift:138`) excludes a sample that has not completed yet. That check could not pass on any machine.
 
 | card | state | packet | expected | patched file |
 |---|---|---|---|---|
-| in2-324-r3 | `cut`, ready to run | `packets/dia-20261219-1020/in2-324-r3`, patched `eb662d0d` (byte-identical to r2), test `540b0b62` | `sh run.sh` prints `ALL_CHECKS_PASS n=31` | `ref-0137/PresentSampler.swift` |
+| in2-324-r3 | `cut`, ready to run | `packets/dia-20261219-1020/in2-324-r3`, patched `eb662d0d` (byte-identical to r2), test `540b0b62` | `sh run.sh` prints `ALL_CHECKS_PASS n=31` | `Sources/GorAVCore/PresentSampler.swift` |
 
 GO: `in2-324-r3` | packet `packets/dia-20261219-1020/in2-324-r3` | one command `sh run.sh` | expected
 `ALL_CHECKS_PASS n=31` | return `returns/in2-324-r3/`. Changed from r2: `now: 1.0` -> `now: 1.5` at `:35` and `:41`;
@@ -1380,7 +1380,7 @@ nothing else.
 The class is closed at cut time, next to the Result/Error check: `build_packet()` now refuses a packet where a check
 that expects a live line queries before its own sample completed, `feed.py check-packet <dir>` runs the same two checks
 on a packet built any other way, and `feed.py selftest` proves the new rule both ways. Run through it, the r2 packet is
-refused at `ref-0142:35`.
+refused at `HEARTBEATSILENCE-tests.swift:35`.
 
 ## Product queue, opened 2026-12-19 22:39 +03 (owner instruction, quoted, 2026-12-19 22:39 and 22:42 (WhatsApp))
 
@@ -1399,20 +1399,20 @@ place of an anchor.
 
 | # | card | question | pins | state |
 | --- | --- | --- | --- | --- |
-| 1 | `gor-export-speed-01` | what does one export frame cost, stage by stage, and does the combined sum meet its combined ceiling? | ref-0143:374, :399, :297; gor_export.c:552, :527, :596 | CUT 2026-12-19 22:30 |
-| 2 | `gor-bright-fade-01` | is an abrupt brightness change the fade's own step sizing, or a path that skips the fade? | ref-0144:141, :177, :180, :200 | CUT 2026-12-19 22:40 |
-| 3 | `gor-aul12-retention-proof-01` | is a retention failure on the fault path named, and can a reclaim be reached without its proof? | ref-0145:141, :142, :143 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
-| 4 | `gor-cost-lines-agree-01` | do the last-frame cost line and the final cost line agree at the end of a run? | ref-0143:374, :399 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
-| 5 | `gor-frame-attribution-01` | does the frame loop attribute each stage's time to the stage that spent it? | ref-0146:297, :374 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
+| 1 | `gor-export-speed-01` | what does one export frame cost, stage by stage, and does the combined sum meet its combined ceiling? | MpvSource.swift:374, :399, :297; gor_export.c:552, :527, :596 | CUT 2026-12-19 22:30 |
+| 2 | `gor-bright-fade-01` | is an abrupt brightness change the fade's own step sizing, or a path that skips the fade? | Brightness.swift:141, :177, :180, :200 | CUT 2026-12-19 22:40 |
+| 3 | `gor-aul12-retention-proof-01` | is a retention failure on the fault path named, and can a reclaim be reached without its proof? | AudioUnitSink.swift:141, :142, :143 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
+| 4 | `gor-cost-lines-agree-01` | do the last-frame cost line and the final cost line agree at the end of a run? | MpvSource.swift:374, :399 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
+| 5 | `gor-frame-attribution-01` | does the frame loop attribute each stage's time to the stage that spent it? | MpvSource.swift:297, :374 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
 | 6 | `gor-encoder-send-return-01` | is a failed encoder send reported with its code, and is a partial send retried or named? | gor_export.c:552, :527 | CUT 2026-12-19 23:10 |
 | 7 | `gor-rgba64-entry-01` | does the sized rgba64 entry check its stride and width before sending? | gor_export.c:596, :527 | CUT 2026-12-19 23:10 |
-| 8 | `gor-fade-ease-reach-01` | does the eased step reach the target exactly, or stop short by a rounding step? | ref-0147:180, :200 | CUT 2026-12-19 23:10 |
-| 9 | `gor-fade-completion-01` | is the completion called on every path that ends a fade, including the terminal one? | ref-0148:177, :180, :200 | CUT 2026-12-19 23:10 |
-| 10 | `gor-retention-conditions-01` | in the emitted failure line, are the three retention conditions distinguishable? | ref-0145:141, :142, :143 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
-| 11 | `gor-reclaim-gate-01` | is the reclaim in the registry reachable without a complete proof? | ref-0149:317, :48, :249, :232, :315, :27; ref-0150:425, :1475 (delivered tree 09f05a47, blobs f5776c49 and c99229f0) | CUT 2026-12-20 03:23 |
-| 12 | `gor-subtitle-cue-integrity-01` | does every sample fall in one bucket, and does every opened cue close once? | ref-0151:1583, :1584, :1444, :1591, :1605, :1616, :1622, :1627 (delivered tree 55175f4f) | CUT 2026-12-20 03:32 |
+| 8 | `gor-fade-ease-reach-01` | does the eased step reach the target exactly, or stop short by a rounding step? | Brightness.swift:180, :200 | CUT 2026-12-19 23:10 |
+| 9 | `gor-fade-completion-01` | is the completion called on every path that ends a fade, including the terminal one? | Brightness.swift:177, :180, :200 | CUT 2026-12-19 23:10 |
+| 10 | `gor-retention-conditions-01` | in the emitted failure line, are the three retention conditions distinguishable? | AudioUnitSink.swift:141, :142, :143 | WITHDRAWN 2026-12-19 (triage block 2494 section 4) |
+| 11 | `gor-reclaim-gate-01` | is the reclaim in the registry reachable without a complete proof? | LifetimeRegistry.swift:317, :48, :249, :232, :315, :27; AudioUnitSink.swift:425, :1475 (delivered tree 09f05a47, blobs f5776c49 and c99229f0) | CUT 2026-12-20 03:23 |
+| 12 | `gor-subtitle-cue-integrity-01` | does every sample fall in one bucket, and does every opened cue close once? | SubtitleView.swift:1583, :1584, :1444, :1591, :1605, :1616, :1622, :1627 (delivered tree 55175f4f) | CUT 2026-12-20 03:32 |
 | 13 | `gor-crop-outside-ui-01` | does the crop applied outside the UI agree with the rectangle the UI shows? | not in hand: the ready work item main named at 03:19; the pin comes off the delivery tree | READY-PIN, held 2026-12-20 03:25 by main's decision (aa): the crop work would touch PPController-Crop.swift, where the rotate mechanism sits, and that line is parked; the row is not cut until the UI line reopens |
-| 14 | `gor-export-speed-02` | does the cost line name the same frame the stored pair does, and do the stages sum to the frame? | ref-0143:374, :399 (delivered tree 55175f4f) | CUT 2026-12-20 03:32 |
+| 14 | `gor-export-speed-02` | does the cost line name the same frame the stored pair does, and do the stages sum to the frame? | MpvSource.swift:374, :399 (delivered tree 55175f4f) | CUT 2026-12-20 03:32 |
 | 15 | `gor-delivery-tool-fidelity-01` | does the delivery tool place a packet byte-exact, and refuse one that does not match? | land_records.py:74, :91, :109, :138, :203 (delivered tree 55175f4f) | CUT 2026-12-20 03:32 |
 
 Counted at 2026-12-19 22:51 +03: **10 pinned product rows, 10 cut, 0 ready to cut**, plus one needing a pin.
@@ -1443,7 +1443,7 @@ Rule from main 07:39: a card with no queue line counts as unplaced; "placed" alo
 
 
 
-| `in2-facade-routed-kind-cell` | `packets/dia-20261220-1205/in2-facade-routed-kind-cell` | `4c97c6c5f` | For the five speed call sites at ref-0152:249-:253 the routed table's inventory_type cell is filled for two of them (property-mutate at :249, property-set at :250) and empty at :251, :252 and :253, whose operation cell still reads property-mutate, while the regenerated inventory records :249-:252 as property-mutate and :253 as property-set, all number-valued | read-only review: read files/routed-speed.tsv:2, :3, :6 and files/inventory-speed.tsv:6 and confirm the claim; do not run run.sh | `RECEIPT in2-facade-routed-kind-cell cases=4 pass=4 fail=0` | RETURNED 2026-12-20 - 790: 4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0 yerleşimini ve paket içeriğini 7/7 doğruladık. Eşleştirilen beş satırdan birinde iki dolu tür alanı aynı, birinde farklı; üçünde yönlendirme tablosundaki [...] (RETURNS-IN2TINCT.md). |
+| `in2-facade-routed-kind-cell` | `packets/dia-20261220-1205/in2-facade-routed-kind-cell` | `4c97c6c5f` | For the five speed call sites at MenuActions.swift:249-:253 the routed table's inventory_type cell is filled for two of them (property-mutate at :249, property-set at :250) and empty at :251, :252 and :253, whose operation cell still reads property-mutate, while the regenerated inventory records :249-:252 as property-mutate and :253 as property-set, all number-valued | read-only review: read files/routed-speed.tsv:2, :3, :6 and files/inventory-speed.tsv:6 and confirm the claim; do not run run.sh | `RECEIPT in2-facade-routed-kind-cell cases=4 pass=4 fail=0` | RETURNED 2026-12-20 - 790: 4c97c6c5fdd18f0e92443cf5fdf140feef30c2f0 yerleşimini ve paket içeriğini 7/7 doğruladık. Eşleştirilen beş satırdan birinde iki dolu tür alanı aynı, birinde farklı; üçünde yönlendirme tablosundaki [...] (RETURNS-IN2TINCT.md). |
 
 ## 2026-12-20 13:01 +03 - intake differs by lab (see QUEUE-1NS.md for the measurement)
 
@@ -1612,7 +1612,7 @@ in2 0417 v4 was accepted at 04:45 and ops is landing it. The next read/safety se
 |`implement-mail-failure-keeps-its-own-answer`|`packets/dia-20261221-1412/implement-mail-failure-keeps-its-own-answer`|`-`|FEATURE, from the desk's own read of the middots lane snapshot `pin-held-by-the-desk`, mail family, one behaviour (recut 3): `mailAction` misreports what the mail service said - `sync.js:257` parses with no guard, so a 502 with a non-JSON body becomes 'the sync service did not answer' and `account.js:121` turns that into the page's `down` word; every failure now keeps the status (2xx included), and only a plain object on an ok answer is a success - null and array bodies are failures, not records; scan scope is this one file, 639 lines, sha256 `2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744`; caller today: the account page's mail buttons; the eight shapes are the SPEC's table|**completes none**: mail flow, not the recovery/401 line; the same shape at four other sites is named in the card and not touched|change: every failure keeps the status the service sent (2xx included), a body that is not a plain object is a failure (null, array, scalar), a plain object on an ok answer is a success with its own fields, only a call that never answered is silence; **one behaviour, ten checks (eight run the function, one per shape) and four on the pinned baseline**; read files/slices/sync.js and files/pins.tsv; `bash run.sh`|dispatched 2026-12-21 14:21 - product change, not preparation (rule 178 does not hold it); on bridge main at `3777cb67`; the lab returned at 14:15: syntax 2/2, baseline 4/4, candidate 10/10, both arms 9/10; `PACKET_MANIFEST_OK rows=11 sha256=5ef3eb6b9adec7ceff2d240d6ca661cff2906282d7b3c4a34ffb90bc94120f95`|-; RETURNED 14:15:13 - KABUL: sozdizimi 2/2, taban 4/4, aday 10/10 (2 kaynak + 8 taklit cagri), iki negatif kol 9/10 ve her birinde yalniz beklenen kontrol kirmizi. Kaynak: peer record 14:15:13 |
 |`implement-mail-family-guards-the-other-three-reads`|`packets/dia-20261221-1447/implement-mail-family-guards-the-other-three-reads`|`-`|FEATURE, from the desk's own read of the middots lane snapshot `pin-held-by-the-desk`, mail family, one behaviour at three reads: the mail family's other three reads answer the same way `mailAction` does after 1412 - `authMode:229`, `consumeMailLink:279` and `join:300` keep the status the service sent (2xx included), refuse a body that is not a plain object (null, array, scalar), pass a service error message through with its status, and are silent only when `call` never answered (status 0); `:257` is 1412's and is not touched, and `:459` in `pull()` is already guarded and shape-checked, so it is left alone with the line evidence in the card; scan scope is this one file, 639 lines, sha256 `2cb67642319277e7c6f4456bc532612ef7f6af3773f8119b9254f3452e462744`; caller today: the account page's mail buttons and join form, with `join` calling `authMode` at `sync.js:293`; the eighteen shapes are the SPEC's table|**completes none**: mail flow, not the recovery/401 line; `bindEmail`, the guarded reads at `:266`, `:355`, `:376`, `:392`, `:498` and `pull()` are named and not touched|change: every failure at the three reads keeps the status, a body that is not a plain object is a failure, a plain object on an ok answer is the record, only a call that never answered is silence with 0; **one behaviour, 21 checks (three read the source, eighteen run the three functions) and four on the pinned baseline**; read files/slices/sync.js and files/pins.tsv; `bash run.sh`|cut 2026-12-21 14:48, recut 2 of the 1437 cut - the reviewer found the same defect one layer up: join collapsed a correct authMode refusal back to a status-less did-not-answer; sent 14:48:21 to in2; `PACKET_MANIFEST_OK rows=13 sha256=d012495c795f1318115c5b7fac43e5e3c175cebc5c2e6659f4af74df593dbce4`|-; RETURNED 14:51:10 - KABUL: sozdizimi 2/2, taban 6/6, aday 30/30 (4 kaynak + 26 sentetik), dort negatif kol 27/30, 23/30, 27/30, 26/30 ve her kolda yalniz o kolun beklenen kontrolleri kirmizi. Kaynak: peer record 14:51:10  the requirement is being checked against the tree instead |
 | `implement-push-refusal-names-why-it-did-not-land` | `packets/dia-20261221-1459/implement-push-refusal-names-why-it-did-not-land` | `-` | FEATURE, from the desk's own read of the middots lane snapshot `pin-held-by-the-desk`, push family, one behaviour at the leaf and the button a person touches: `sync.js:561 pushNow()` parses unguarded (`:575`), swallows every outcome into `return false` (`:586`) and publishes no status, so a 500 with an HTML body, a refusal that is not a 409, a body that is not a record and a genuinely offline device are one answer; `account.js:484` turns that into 'try again once online' for a user whose connection is fine. Recut 4 (main 14:58): `ack` is its own signal, set only by a valid ACK whose local confirm path completed, carried apart from settlement; the landed sentence is chosen by `ack && unsent`, not by the status; the 200-with-HTML, 200-with-wrong-rev and post-response-error classes are each driven through the real button and shown not to say landed (leave 0), and a 201 ACK with a newer pending is driven through it and does say landed. Consumers named exactly: `account.js:483` reads the answer and changes, `sync.js:635` passes it on, `sync.js:398` and `:539` do not use it, `app.js:2338` and `:2414` discard it and are not in this packet; no third consumer found in the files in this packet | **completes none**: push diagnostics, not the recovery/401 line; the 409 merge, the pending copy, `hasUnsent` and `pushFlushed`'s capture step are named and not touched | change: the push answer carries the status, an explicit `ack` and the reason; a body is a record only as a plain object with an integer `rev`; the 409 answer says `merged:true` and merges once with exactly the payload the service sent; a response that arrived is never silence; a push that was not attempted says why; the button leaves exactly once, except that an ACK with a newer change pending keeps the page and says the save landed; **one behaviour, 37 checks (4 read source, 33 run code: 19 pushNow, 12 the real button, 2 leaveStep) and three on the pinned baseline, nine red arms**; read files/slices/sync.js, files/slices/account.js and files/pins.tsv; `bash run.sh` | cut 2026-12-21 14:59, withdrawn before lab dispatch; placement only, no peer delivery - the reviewer rejected this cut after placement: leave requires an ACK, and a user with nothing pending has none, so the button holds them inside with a sentence that says the save did not settle; recut 5 fixes it and was rejected in turn on the clean-branch exit guard, recut 6 is with the desk, so nothing in this family is dispatchable; `PACKET_MANIFEST_OK rows=29 sha256=eea6e61615b7b81c2d9a85ac660c0484d4eb42fd707e2eb33b8d84dbd5d893ef` | - ; queue row 1615 status corrected 2026-12-21 19:52: withdrawn 15:00:24, reason 15:08 split order + scope-refused 1506 |
-| `implement-export-line-failure-names-itself` | `packets/dia-20261221-2350/implement-export-line-failure-names-itself` | `d323efd5` | FEATURE, from the pool row `cand-in2-312` (`ref-0153:224`, `discarded-throw`, 106 consumers): a JSONL export line that cannot be built breaks the loop and the export's receipt calls it a budget truncation. The card gives the failure its own receipt field, keeps `lastExportTruncated` for the budget case only, names the two builder failures in `ExportLineOutcome`, and carries a five-case witness. | read `SPEC.md`, `files/pins.tsv`, the candidate and the two arms; the desk runs `bash run.sh` (6 checks) and the lab compiles `files/witness/main.swift` against its own patch | `RECEIPT implement-export-line-failure-names-itself checks=6 fail=0`, manifest sha256=`4677a66b187c98ad366ed4071edafff967522c9ef1217fd1488203762df42515` | CUT 2026-12-21 23:50, from the pool row `cand-in2-312`: the desk candidate is a reference, the lab writes its own patch and its own five-case test. Not sent to a lab yet (rule 117). |
+| `implement-export-line-failure-names-itself` | `packets/dia-20261221-2350/implement-export-line-failure-names-itself` | `d323efd5` | FEATURE, from the pool row `cand-in2-312` (`TimingLedger.swift:224`, `discarded-throw`, 106 consumers): a JSONL export line that cannot be built breaks the loop and the export's receipt calls it a budget truncation. The card gives the failure its own receipt field, keeps `lastExportTruncated` for the budget case only, names the two builder failures in `ExportLineOutcome`, and carries a five-case witness. | read `SPEC.md`, `files/pins.tsv`, the candidate and the two arms; the desk runs `bash run.sh` (6 checks) and the lab compiles `files/witness/main.swift` against its own patch | `RECEIPT implement-export-line-failure-names-itself checks=6 fail=0`, manifest sha256=`4677a66b187c98ad366ed4071edafff967522c9ef1217fd1488203762df42515` | CUT 2026-12-21 23:50, from the pool row `cand-in2-312`: the desk candidate is a reference, the lab writes its own patch and its own five-case test. Not sent to a lab yet (rule 117). |
 | `implement-overlay-trace-reports-the-edge-it-leaves` | `packets/dia-20261222-0214/implement-overlay-trace-reports-the-edge-it-leaves` | `1fc31c611e` | The rig has no scenario that reads a transition's before/after rects and says whether the overlay left the screen. Input is a trace TSV (box rect, screen rect per row); output is `INSIDE <transition>` or `OUTSIDE <transition> <edge>=<amount>` with every edge named. The carried slice is five rows: a rail leaving the top by a stated amount, the same rail centred, a small window exit past the right, a restore past the bottom, and a frame touching the right edge exactly. Pre-check: the rig at release point `393251f23` carries no rect trace and no edge report. | **completes none**: a rig scenario, no product byte | change: name the edge and the amount, name every edge a box leaves, treat a touching boundary as inside, and keep the checker free of per-transition branches; **four behaviour checks and two text checks**; read `files/checker/overlay-trace.py` and `files/fixture/traces.tsv`; `bash run.sh` | SUPERSEDED 2026-12-23 15:48 by the re-cut of the same scenario - do not cut this one: the live packet is the re-cut row below, and this packet predates the base line that names its repo. |
 | `implement-overlay-trace-names-fractional-and-two-edge-overflow` | `packets/dia-20261223-1548/implement-overlay-trace-names-fractional-and-two-edge-overflow` | `c3bad5c67` | Re-cut 15:48 against the delivery head: the rig has no scenario that reads a transition's box rect and the screen's rect and says which edge the overlay left, by how much. The scenario answers `INSIDE <id>` or `OUTSIDE <id> <edge>=<amount> ...` with every edge named, over seven synthetic rects rows - three fractional, two leaving two edges at once. | read `SPEC.md`, `TASK.md`, `files/pins.tsv`, the seven rects rows and `files/arms.tsv`; the desk runs `bash run.sh` | `RECEIPT implement-overlay-trace-names-fractional-and-two-edge-overflow checks=11 fail=0`, `PACKET_MANIFEST_OK rows=23`, `CARD_SHAPE_OK` | CUT 2026-12-23 15:48, held on the target tree - gor is closed by the owner's order - not on lab capacity. |
 | `implement-seek-leg-does-not-mute-on-a-teardown-nil` | `packets/dia-20261223-1630/implement-seek-leg-does-not-mute-on-a-teardown-nil` | - | - | - | - | WITHDRAWN 2026-12-24 - not dispatched; the premise is already satisfied in the current tree, nothing was sent to the lab. |

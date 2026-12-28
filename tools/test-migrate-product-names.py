@@ -14,7 +14,7 @@ Arms, both directions:
 
 Synthetic names only: a fixture carrying a real product name would be a second copy of it.
 """
-import os, shutil, subprocess, sys, tempfile
+import os, re, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 GATE = os.path.join(HERE, 'check-public-locators.py')
@@ -101,6 +101,23 @@ d = repo({'docs/a.md': BROKEN[0] + '\n', 'docs/bridge/PUBLIC-LOCATOR-CEILING.tsv
 rc, out = gate(d)
 arm('a path whose name was substituted is refused by the gate (rc=%d)' % rc, rc != 0)
 shutil.rmtree(d, ignore_errors=True)
+
+# 5. THE FOUR PARTIAL SHAPES (main, 2026-12-28 14:52). A substitution that changes part of a coordinate leaves text
+# that looks resolvable and resolves nowhere - a wrong coordinate, worse than a missing one. Each shape is a fixture:
+#   directory-shape   ref-0114/WindowModePlan.swift   the name stays beside the reference
+#   extension-shape   SubtitleAutoLoad.ref-0204       the extension became the reference
+#   module-shape      Module: ref-0202, one new file X.swift   the module went, the file stayed
+#   reverse-shape     cue-output-tests/ref-0210:384    the directory stayed, the file segment became the reference
+PARTIAL = {
+    'directory-shape': 'ref-0114/WindowModePlan.swift',
+    'extension-shape': 'SubtitleAutoLoad.ref-0204',
+    'module-shape': 'Module: ref-0202, one new file Widget.swift',
+    'reverse-shape': 'cue-output-tests/ref-0210:384-397',
+}
+for shape, line in PARTIAL.items():
+    hit = re.search(r'ref-\d{4}/[A-Za-z0-9_.+-]+\.swift|[A-Za-z0-9_]+\.ref-\d{4}|Module: ref-\d{4}[^\n]*\.swift|'
+                    r'[A-Za-z0-9_.+-]+/ref-\d{4}:\d+', line)
+    arm('the %s is recognised as a partial substitution' % shape, bool(hit))
 
 print('MIGRATE_NAMES_TEST fails=%d' % fails)
 sys.exit(1 if fails else 0)

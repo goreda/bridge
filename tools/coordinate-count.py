@@ -46,10 +46,17 @@ BARE_WORD = re.compile(r"\blines?\s+[0-9]{1,4}\b(?!/)")
 # A product file name with no path in front is still a product coordinate. A name that is part of a path or of a
 # file-and-line pair is counted by those fields already, so it is excluded here: the lookbehind refuses a name that
 # follows a slash or a word character, the lookahead refuses one that a line number follows.
-BARE_SWIFT = re.compile(r"(?<![A-Za-z0-9_/-])[A-Za-z][A-Za-z0-9_]*\.swift\b(?!:\d)")
+# Every source extension the product trees carry, not one of them (main, 2026-12-28 14:52: a C file in gorav is the same
+# class as a swift file, and a class narrowed to one extension under-counts by exactly the files it cannot see).
+BARE_SWIFT = re.compile(r"(?<![A-Za-z0-9_/-])[A-Za-z][A-Za-z0-9_]*\.(?:swift|c|h|m|mm)\b(?!:\d)")
 
 
 def resolves(token, repo="."):
+    """A tree that is not on this box is UNMEASURABLE HERE, not a crash (main, 2026-12-28 14:52): the machines without a
+    product tree are exactly the machines where an independent check runs, so a counter that dies there measures only
+    the machines that already agree with it."""
+    if not os.path.isdir(repo):
+        return False
     return subprocess.run(["git", "cat-file", "-e", "%s^{commit}" % token], cwd=repo,
                           capture_output=True).returncode == 0
 
@@ -154,6 +161,10 @@ def main(argv):
         files.append(argv[i])
         i += 1
     files = files or FILES
+    # printed BEFORE the loop: a reader who sees a crash or an empty class must already know which tree was missing.
+    print("COORDINATES_ORACLE product_repos=%s bridge=. missing=%s"
+          % (':'.join(r for r in PRODUCT_REPOS if os.path.isdir(r)),
+             ':'.join(r for r in PRODUCT_REPOS if not os.path.isdir(r)) or 'none'))
     total_hits = total_pins = total_bare = total_prod = total_unknown = total_swift = 0
     # The bytes class is a MEASUREMENT, not a coordinate (main, 2026-12-28 14:32): 17,808 bytes names nothing, resolves
     # nowhere, and writing a reference over it deletes a measurement to gain an identity that does not exist. It is
@@ -211,7 +222,7 @@ def main(argv):
             fh.write("pins-short=%d\n" % total_short_pins)
     # The oracle list is printed on every run: a constant nobody re-reads is how the middots hole opened, and a reader
     # who can see the list can see the gap (main, 2026-12-28 11:19).
-    print("COORDINATES_ORACLE product_repos=%s bridge=." % ':'.join(r for r in PRODUCT_REPOS if os.path.isdir(r)))
+
     print("COORDINATES measurement=%d identity=%d" % (total_measure, total_identity))
     # Every field names its own population on the same line (main, 2026-12-28 14:47). Four times today a reader quoted a
     # number with the wrong population beside it - 452 against 320, 315 against 293, 17 against 55, 131 against 2 - and
