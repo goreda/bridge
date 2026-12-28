@@ -416,6 +416,14 @@ def baseline():
     return {l.strip() for l in f.read_text(encoding='utf-8').split('\n') if l.strip() and not l.startswith('#')}
 
 
+# The scope sentence that travels with every count this gate prints. docs/bridge/precut.sh runs it with --changed
+# and refuses the cut on a non-zero exit; nothing runs it at push time, so a whole-tree number is information.
+SCOPE_SENTENCE = ('changed rows (cut-time: precut.sh refuses the cut on a non-zero exit); nothing runs this at push time'
+                  if '--changed' in sys.argv[1:] else
+                  'whole tree, shown for information - precut.sh runs the enforced set with --changed, and nothing '
+                  'runs this at push time')
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--changed', action='store_true', help='only the lines this tree adds or changes')
@@ -482,17 +490,17 @@ def main(argv):
             for pr in problems:
                 print('RECEIPT_MANIFEST_FAIL %s:%d %s: %s' % (f, n, card_of(f, t), pr))
     if fail:
-        print('RECEIPT_MANIFEST_RED mode=%s receipts=%d fail=%d packets_resolved=%d baselined=%d withheld=%d'
-              % (mode, len(receipts), fail, resolved, baselined, withheld))
+        print('RECEIPT_MANIFEST_RED mode=%s receipts=%d fail=%d packets_resolved=%d baselined=%d withheld=%d scope=%s'
+              % (mode, len(receipts), fail, resolved, baselined, withheld, SCOPE_SENTENCE))
         return 1
     # 2026-12-25 (main): OK over a count of zero is a green about nothing. The word is the one the other gates
     # already use for this case - NOTHING, as in PACKET_NO_BASE_BYTES_NOTHING and RETURNS_ROW_SHAPE_NOTHING - and the
     # exit stays 0: an empty scope is not a failure, it is a statement that there was nothing to look at.
     if not receipts:
-        print('RECEIPT_MANIFEST_NOTHING mode=%s receipts=0 (no receipt in scope)' % mode)
+        print('RECEIPT_MANIFEST_NOTHING mode=%s receipts=0 (no receipt in scope) scope=%s' % (mode, SCOPE_SENTENCE))
         return 0
-    print('RECEIPT_MANIFEST_OK mode=%s receipts=%d fail=0 packets_resolved=%d baselined=%d withheld=%d'
-          % (mode, len(receipts), resolved, baselined, withheld))
+    print('RECEIPT_MANIFEST_OK mode=%s receipts=%d fail=0 packets_resolved=%d baselined=%d withheld=%d scope=%s'
+          % (mode, len(receipts), resolved, baselined, withheld, SCOPE_SENTENCE))
     return 0
 
 

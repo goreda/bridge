@@ -213,8 +213,14 @@ def main(argv):
                 bad += 1
             else:
                 checked += 1
-    print('QUEUE_MANIFEST_COUNTS checked=%d bad=%d unchecked=%d digests=%d withdrawn=%d bytes_checked=%d bytes_bad=%d'
-          % (checked, bad, unchecked, digests, withdrawn, bytes_checked, bytes_bad))
+    # The scope is part of the number. docs/bridge/precut.sh runs this with --changed and refuses the cut on a
+    # non-zero exit; nothing runs it at push time, so a whole-tree count is information and the enforced set is the
+    # rows this tree adds or changes.
+    print('QUEUE_MANIFEST_COUNTS checked=%d bad=%d unchecked=%d digests=%d withdrawn=%d bytes_checked=%d bytes_bad=%d scope=%s'
+          % (checked, bad, unchecked, digests, withdrawn, bytes_checked, bytes_bad,
+             'changed rows (cut-time: precut.sh refuses the cut on a non-zero exit); nothing runs this at push time'
+             if a.changed else
+             'whole tree, shown for information - precut.sh runs the enforced set with --changed, and nothing runs this at push time'))
     sys.exit(1 if bad else 0)
 
 

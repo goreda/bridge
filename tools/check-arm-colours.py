@@ -126,7 +126,13 @@ def main():
         else:
             print('ARM_COLOURS_RED %s %s' % (rel, detail))
             bad += 1
-    print('ARM_COLOURS packets=%d red=%d%s' % (len(packets), bad, '' if a.changed else ' (report only: run with --changed to make a cut red)'))
+    # The scope belongs on the line, in the same breath as the count: a whole-tree number that does not say what it
+    # governs was read for weeks as an enforced red on 954 of 1133 packets. Nothing in the desk's chains runs this
+    # gate, so the tree-wide number is advisory and says so; --changed is the mode a cut would be refused in.
+    print('ARM_COLOURS packets=%d red=%d%s' % (len(packets), bad,
+          ' scope=cut (enforced: --changed is fatal for the packets this tree adds or changes)'
+          if a.changed else
+          ' scope=whole tree, advisory, not enforced - nothing in prepush or precut runs this gate; --changed is the mode that would refuse a cut'))
     return 1 if (bad and a.changed) else 0
 
 
