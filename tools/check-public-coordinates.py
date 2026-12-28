@@ -139,7 +139,14 @@ TSV_PROSE = {5, 6, 7}  # status, verdict_source, return_kind
 
 
 def masked(line):
-    """The line with every `packets/...` path and packet stamp blanked, so bridge pointers are not counted."""
+    """The line with every `packets/...` path and packet stamp blanked, so bridge pointers are not counted here.
+
+    2026-12-28 (main, 10:15): this mask is a scope for THIS gate's classes - a packet path is not a product coordinate -
+    and it was never a statement that any packet path is fine. The statement that was missing is now made, by the gate
+    that owns the class: tools/check-public-locators.py reads every `packets/` path in its surface and refuses one this
+    tree does not carry, because that path points at a place the reader cannot open. The row that leaked on 2026-12-28
+    went through exactly that gap, and the mask here was read as if it had closed it.
+    """
     line = BRIDGE_FILE.sub(lambda m: ' ' * len(m.group(0)), line)
     return PACKET_STAMP.sub(lambda m: ' ' * len(m.group(0)), PACKET.sub(lambda m: ' ' * len(m.group(0)), line))
 

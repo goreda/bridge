@@ -6,6 +6,20 @@ third field of the landed-no-landing-ref debt list - and both were found by 1ns 
 an off-repo landing reference: a commit id in the product repository, not a content digest and not a locator for a
 payload inside the bridge.
 
+2026-12-28 (main, 10:15): the surfaces were counted BY NAME - three tsvs and a glob over tools/*debt*.txt - so
+RETURNS-*.md sat outside the gate while it carried a product file name, a product pin and a packet path, and the
+newborn docs/bridge/PINS-CARRIAGE.tsv was outside it the day it was written. That is not a missing entry in a list,
+it is the direction of the rule: a gate that only reads what someone remembered to name is not a gate. The surface is
+now an ALLOWLIST of places - every tracked text file under docs/ and every record at the root, whatever its name - and
+a file added tomorrow is in it without an edit to this file. The exemption list below is the only subtraction, it is
+short, and every line carries its date and its reason.
+
+2026-12-28 (main, 10:15, item 2): a `packets/` path used to be masked out of the coordinate gate's counting, which is
+why the row that named a packet this tree does not carry was invisible. The rule is now the one he gave: a `packets/`
+path that the tree carries is a place the reader can reach and passes; one the tree does not carry is a finding, because
+it points at something the reader cannot open. This gate owns that class, since its whole subject is "a place the
+reader cannot reach".
+
 This is not "no hex anywhere". Two things are exempt and named here so the next pass does not delete useful digests:
   1. 64-hex tokens - sha256 content digests, which are meant to be published (card digests, manifest digests). A digest
      identifies content; it does not resolve to a payload without the corpus.
@@ -13,16 +27,93 @@ This is not "no hex anywhere". Two things are exempt and named here so the next 
      by design and resolve on this tree.
 Everything else: a 7-40 hex token in a public text field is a locator for something the reader cannot open, and it is a
 finding.
+
+The ceiling (main, 2026-12-28 10:13). The widened surface found a backlog that predates it, so the gate cannot be green
+by finding nothing. It is green by carrying a CEILING that may only go down:
+
+  docs/bridge/PUBLIC-LOCATOR-CEILING.tsv holds, per surface, how many locators that surface was reviewed to carry on a
+  date - occurrences and distinct tokens, no token, no prefix, no digest of one. A digest of a seven-character token
+  does not hide the token, it delays it; the same reason the coordinate baseline publishes counts and keeps values in
+  the private gate input.
+
+  A surface above its row is refused (it grew). A surface absent from the ceiling is refused (it is new, and a new file
+  has not been reviewed). A surface below its row prints CEILING_SLACK and asks for the row to be lowered; that is not a
+  failure, because a migration that pays debt must be able to land, but the slack is named on every run so the ceiling
+  cannot quietly become an allowance.
+
+  The ceiling starts at the number measured on the day the surface was widened. It is a measurement of an unclassified
+  backlog, not a judgement about it: nobody has yet said which of those locators is a public artefact digest that stays
+  and which is a private one that leaves. Until that classification is done the number is what the files carry, and the
+  line says so.
+
+  Identity tier: when BRIDGE_GATE_INPUT is set and holds public-locator-tokens.tsv (surface<TAB>token), a token that
+  surface has never carried is refused even when the count matches, so a swap cannot hide inside a reviewed number.
+  Without that input the gate says PUBLIC_LOCATORS_IDENTITY_UNMEASURED and still judges the counts; it does not claim a
+  check it did not run.
+
+Usage:
+  tools/check-public-locators.py [<root>]                 judge the tree (or a fixture) against its ceiling
+  tools/check-public-locators.py [<root>] --write-ceiling  measure and write the ceiling from what the tree carries
 """
+import os
 import pathlib
 import re
+import subprocess
 import sys
 
-ROOT = pathlib.Path(__file__).resolve().parent.parent
+ARGV = sys.argv[1:]
+ROOT = pathlib.Path([a for a in ARGV if not a.startswith('-')][0] if [a for a in ARGV if not a.startswith('-')] else
+                    pathlib.Path(__file__).resolve().parent.parent).resolve()
+CEILING = pathlib.Path('docs/bridge/PUBLIC-LOCATOR-CEILING.tsv')
 # a token must carry at least one a-f letter: eight digits are a date (20261225), not a commit id
 HEX7_40 = re.compile(r'(?<![0-9a-zA-Z])(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}(?![0-9a-zA-Z])')
 HEX64 = re.compile(r'(?<![0-9a-zA-Z])[0-9a-f]{64}(?![0-9a-zA-Z])')
+# A packet path as a reader would follow it. Ends on a word character or a slash so trailing punctuation is not part of
+# the path; a bare `packets/` is not a pointer to anything.
+PACKET_PATH = re.compile(r'(?<![\w./-])packets/[\w./-]*[\w/]')
 PIN_COLUMNS = {'packet_commit', 'superseded_packet_commit'}
+
+# The surface is a place, not a name. Every tracked text file under these directories is read, whatever it is called.
+SURFACE_DIRS = ('docs',)
+# The desk's records live at the root - RETURNS-*.md, QUEUE-*.tsv, INBOX*, LAB-BOARD* - and the leak of 2026-12-28 was
+# one of them, so the root is a surface in its own right.
+SURFACE_ROOT = True
+TEXT_EXT = ('.md', '.tsv', '.txt', '.json', '.sh', '.py', '.yml', '.yaml')
+
+# The only subtraction from the surface. Each line is a place, a date and a reason; nothing is exempt for being awkward.
+EXEMPT = {
+    # The ceiling publishes counts and the reason, and carries no locator by construction; reading it would make the
+    # gate fail on its own bookkeeping the day a count looked like a hex token.
+    'docs/bridge/PUBLIC-LOCATOR-CEILING.tsv': '2026-12-28 the ceiling itself: counts only, no token, no prefix, no digest',
+}
+
+GATE_INPUT_ENV = 'BRIDGE_GATE_INPUT'
+IDENTITY_FILE = 'public-locator-tokens.tsv'
+
+
+def git(*args, **kw):
+    return subprocess.run(['git'] + list(args), cwd=str(ROOT), capture_output=True, text=True, **kw)
+
+
+def surface_files():
+    """Every tracked text file in a surface place, minus the exemptions. A file added tomorrow is in it."""
+    r = git('ls-files')
+    if r.returncode != 0:
+        print('PUBLIC_LOCATORS_NOT_RUN git could not list the tracked files in %s, so nothing was read' % ROOT)
+        return None
+    out = []
+    for rel in r.stdout.split('\n'):
+        if not rel or rel in EXEMPT:
+            continue
+        p = pathlib.Path(rel)
+        if p.suffix.lower() not in TEXT_EXT:
+            continue
+        parts = p.parts
+        if SURFACE_ROOT and len(parts) == 1:
+            out.append(p)
+        elif parts and parts[0] in SURFACE_DIRS:
+            out.append(p)
+    return sorted(out)
 
 
 def cells_of(path):
@@ -38,51 +129,206 @@ def cells_of(path):
             yield n, (hdr[j] if j < len(hdr) else 'col%d' % j), cell
 
 
+def fields_of(path):
+    """(line number, column name, text) for every text field of a surface file. A tsv is read cell by cell so a pin
+    column can be skipped by name; anything else is read line by line."""
+    if path.suffix.lower() == '.tsv':
+        yield from cells_of(path)
+        return
+    try:
+        text = path.read_text(encoding='utf-8', errors='replace')
+    except OSError:
+        return
+    for n, line in enumerate(text.split('\n'), start=1):
+        yield n, '', line
+
+
 def resolvable(tokens):
     """Which of these tokens this repository can open. A token that resolves here is a place the reader CAN reach."""
-    import subprocess
     if not tokens:
         return set()
-    inp = "\n".join(sorted(tokens)) + "\n"
-    r = subprocess.run(['git', 'cat-file', '--batch-check=%(objectname)'], input=inp, capture_output=True, text=True,
-                       cwd=str(ROOT))
+    ordered = sorted(tokens)
+    r = git('cat-file', '--batch-check=%(objectname)', input="\n".join(ordered) + "\n")
     ok = set()
-    for tok, line in zip(sorted(tokens), r.stdout.split('\n')):
+    for tok, line in zip(ordered, r.stdout.split('\n')):
         if line.strip() and 'missing' not in line and 'ambiguous' not in line:
             ok.add(tok)
     return ok
 
 
-def main():
-    surfaces = [ROOT / 'docs/DISPATCH.tsv', ROOT / 'docs/DISPATCH-NOTES.tsv', ROOT / 'docs/bridge/CLEARANCE.tsv']
-    surfaces += sorted((ROOT / 'tools').glob('*debt*.txt'))
-    seen = []
-    tokens = set()
-    for path in surfaces:
-        if not path.exists():
+def read_ceiling():
+    """{surface: (occurrences, distinct)} from the ceiling file, or None when it is absent."""
+    path = ROOT / CEILING
+    if not path.exists():
+        return None
+    rows = {}
+    for line in path.read_text(encoding='utf-8').split('\n'):
+        if not line.strip() or line.startswith('#'):
             continue
-        for n, col, cell in cells_of(path):
+        cells = line.split('\t')
+        if len(cells) < 3 or cells[0] == 'surface':
+            continue
+        try:
+            rows[cells[0]] = (int(cells[1]), int(cells[2]))
+        except ValueError:
+            continue
+    return rows
+
+
+def read_identity():
+    """{surface: {token}} from the private gate input, or None when the input is not there."""
+    d = os.environ.get(GATE_INPUT_ENV)
+    if not d:
+        return None
+    path = pathlib.Path(d) / IDENTITY_FILE
+    if not path.is_file():
+        return None
+    seen = {}
+    for line in path.read_text(encoding='utf-8', errors='replace').split('\n'):
+        if not line.strip() or line.startswith('#'):
+            continue
+        cells = line.split('\t')
+        if len(cells) < 2:
+            continue
+        seen.setdefault(cells[0], set()).add(cells[1].strip())
+    return seen
+
+
+def measure(files):
+    """{surface: [(line, column, kind, token)]} - the locators this tree cannot open, per surface."""
+    per_surface = {}
+    tokens = set()
+    packets = set()
+    cells = 0
+    for path in files:
+        rel = str(path)
+        for n, col, cell in fields_of(ROOT / rel):
+            cells += 1
             if col in PIN_COLUMNS:
                 continue
-            found = HEX7_40.findall(HEX64.sub('', cell))
-            if found:
-                seen.append((path.relative_to(ROOT), n, col, found))
-                tokens |= set(found)
+            for tok in HEX7_40.findall(HEX64.sub('', cell)):
+                per_surface.setdefault(rel, []).append((n, col, 'hex', tok))
+                tokens.add(tok)
+            for p in PACKET_PATH.findall(cell):
+                per_surface.setdefault(rel, []).append((n, col, 'packet', p))
+                packets.add(p)
     reachable = resolvable(tokens)
-    findings = []
-    for path, n, col, found in seen:
-        for tok in found:
-            if tok in reachable:
+    findings = {}
+    for rel, hits in per_surface.items():
+        for n, col, kind, tok in hits:
+            if kind == 'hex' and tok in reachable:
                 continue
-            findings.append('%s:%d LOCATOR %s carries %r - a 7-40 hex token that does not resolve in this repository, '
-                            'so it points at a place the reader cannot open' % (path, n, col, tok))
-    for f in findings:
-        print(f)
-    cells = sum(1 for p in surfaces if p.exists() for _ in cells_of(p))
-    print('PUBLIC_LOCATORS surfaces=%d cells=%d tokens=%d reachable=%d findings=%d'
-          % (len([p for p in surfaces if p.exists()]), cells, len(tokens), len(reachable), len(findings)))
-    print('PUBLIC_LOCATORS_%s' % ('OK' if not findings else 'RED'))
-    return 0 if not findings else 1
+            if kind == 'packet' and (ROOT / tok).exists():
+                continue
+            findings.setdefault(rel, []).append((n, col, kind, tok))
+    return findings, {'files': len(files), 'cells': cells, 'tokens': len(tokens), 'reachable': len(reachable),
+                      'packets': len(packets)}
+
+
+def write_ceiling(findings, stats):
+    """Write the ceiling from what the tree carries now, and print every row as it is written."""
+    path = ROOT / CEILING
+    path.parent.mkdir(parents=True, exist_ok=True)
+    today = '2026-12-28'
+    body = ['# The locator ceiling: what each public surface was MEASURED to carry on %s, and it may only go down.' % today,
+            '#',
+            '# A row is a measurement, not an allowance. The surface was widened from three named tsvs to every tracked',
+            '# text file under docs/ and every record at the root on %s (main, 10:15), and the backlog that had been' % today,
+            '# accumulating outside the gate became visible in one run. The number below is that backlog as it stands:',
+            '# nobody has yet classified which of these locators is a public artefact digest that stays and which is a',
+            '# private one that leaves. Until that classification is done, this number is what the files carry.',
+            '#',
+            '# Read by tools/check-public-locators.py. A surface above its row is refused; a surface absent from this file',
+            '# is refused, so a file added tomorrow cannot carry a locator without a reviewed row; a surface below its row',
+            '# prints PUBLIC_LOCATORS_CEILING_SLACK so the row is lowered in the same change that paid the debt.',
+            '#',
+            '# No token, no prefix and no digest of one is written here: a digest of a seven-character token does not hide',
+            '# the token, it delays it. The identity tier lives in the private gate input (BRIDGE_GATE_INPUT,',
+            '# %s), the same place the coordinate baseline keeps its values.' % IDENTITY_FILE,
+            '#',
+            '# Regenerate with: python3 tools/check-public-locators.py --write-ceiling',
+            'surface\toccurrences\tdistinct']
+    total_occ = total_dis = 0
+    for rel in sorted(findings):
+        hits = findings[rel]
+        occ = len(hits)
+        dis = len({(k, t) for (_, _, k, t) in hits})
+        total_occ += occ
+        total_dis += dis
+        body.append('%s\t%d\t%d' % (rel, occ, dis))
+    body.append('TOTAL\t%d\t%d' % (total_occ, total_dis))
+    path.write_text('\n'.join(body) + '\n', encoding='utf-8')
+    print('PUBLIC_LOCATORS_CEILING_WRITTEN %s surfaces=%d occurrences=%d distinct=%d'
+          % (CEILING, len(findings), total_occ, total_dis))
+    return 0
+
+
+def main():
+    files = surface_files()
+    if files is None:
+        return 2
+    findings, stats = measure(files)
+    if '--write-ceiling' in ARGV:
+        return write_ceiling(findings, stats)
+    ceiling = read_ceiling()
+    identity = read_identity()
+    total = sum(len(v) for v in findings.values())
+    total_distinct = len({(k, t) for v in findings.values() for (_, _, k, t) in v})
+    grew, new, slack, unknown = [], [], [], []
+    for rel, hits in sorted(findings.items()):
+        occ = len(hits)
+        dis = len({(k, t) for (_, _, k, t) in hits})
+        if ceiling is None:
+            continue
+        row = ceiling.get(rel)
+        if row is None:
+            new.append((rel, occ, dis))
+            for n, col, kind, tok in hits:
+                print('%s:%d LOCATOR_%s %s carries %r - %s, and this surface is not in the ceiling'
+                      % (rel, n, kind.upper(), col, tok,
+                         'a 7-40 hex token that does not resolve in this repository' if kind == 'hex'
+                         else 'a packet path this tree does not carry'))
+            continue
+        if occ > row[0] or dis > row[1]:
+            grew.append((rel, occ, row[0], dis, row[1]))
+            for n, col, kind, tok in hits[:40]:
+                print('%s:%d LOCATOR_%s %s carries %r - this surface carries %d locators and its ceiling is %d'
+                      % (rel, n, kind.upper(), col, tok, occ, row[0]))
+        elif occ < row[0] or dis < row[1]:
+            slack.append((rel, occ, row[0], dis, row[1]))
+    if ceiling is not None:
+        for rel, (occ, dis) in sorted(ceiling.items()):
+            if rel == 'TOTAL':
+                continue
+            if rel not in findings and (occ or dis):
+                slack.append((rel, 0, occ, 0, dis))
+    if identity is not None:
+        for rel, hits in sorted(findings.items()):
+            known = identity.get(rel, set())
+            for n, col, kind, tok in hits:
+                if tok not in known:
+                    unknown.append((rel, n, col, tok))
+                    print('%s:%d LOCATOR_%s %s carries %r - this surface has never carried that token, and the ceiling is '
+                          'not a place to put a new one' % (rel, n, kind.upper(), col, tok))
+
+    for rel, occ, cocc, dis, cdis in slack:
+        print('PUBLIC_LOCATORS_CEILING_SLACK %s occurrences=%d ceiling=%d distinct=%d ceiling_distinct=%d - lower the '
+              'row to what the file carries now' % (rel, occ, cocc, dis, cdis))
+    if identity is None:
+        print('PUBLIC_LOCATORS_IDENTITY_UNMEASURED %s is not set, so a token that never appeared before is judged by the '
+              'count alone' % GATE_INPUT_ENV)
+    print('PUBLIC_LOCATORS surfaces=%d cells=%d tokens=%d reachable=%d packets=%d findings=%d distinct=%d'
+          % (stats['files'], stats['cells'], stats['tokens'], stats['reachable'], stats['packets'], total, total_distinct))
+    if ceiling is None:
+        print('PUBLIC_LOCATORS_NO_CEILING %s is absent, so there is nothing to judge the backlog against' % CEILING)
+        print('PUBLIC_LOCATORS_RED')
+        return 1
+    ceiling_total = sum(v[0] for k, v in ceiling.items() if k != 'TOTAL')
+    new_count = sum(o for (_, o, _) in new) + sum(o for (_, o, _, _, _) in grew) + len(unknown)
+    print('PUBLIC_LOCATORS_LEGACY findings=%d ceiling=%d new=%d surfaces_new=%d surfaces_grew=%d slack=%d'
+          % (total, ceiling_total, new_count, len(new), len(grew), len(slack)))
+    print('PUBLIC_LOCATORS_%s' % ('OK' if not new_count else 'RED'))
+    return 0 if not new_count else 1
 
 
 if __name__ == '__main__':
