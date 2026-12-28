@@ -198,6 +198,9 @@ def main(argv):
             fh.write("bare-file=%d\n" % total_swift)
             fh.write("pins40=%d\n" % total_pins)
             fh.write("pins-short=%d\n" % total_short_pins)
+    # The oracle list is printed on every run: a constant nobody re-reads is how the middots hole opened, and a reader
+    # who can see the list can see the gap (main, 2026-12-28 11:19).
+    print("COORDINATES_ORACLE product_repos=%s bridge=." % ':'.join(r for r in PRODUCT_REPOS if os.path.isdir(r)))
     print("COORDINATES hits=%d pins40=%d pins-short=%d bare-line=%d product-sha=%d unresolved-hex=%d bare-file=%d (six fields, six sets: pins are "
           "allowed by the rule and are not hits; a bare line number is a coordinate that lost its file name; a short "
           "revision that resolves in the product tree is a product coordinate; a short revision that resolves in "
