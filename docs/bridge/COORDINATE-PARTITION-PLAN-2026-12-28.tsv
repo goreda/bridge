@@ -1,23 +1,28 @@
-# The partition plan for the remaining product coordinates, 2026-12-28 14:27.
+# The partition plan, rebuilt from the LIVE counter 2026-12-28 14:35 - the 11:12 inventory numbers are stale.
 #
-# TWO COUNTERS, NAMED APART, because the plan must not merge them:
-#   inventory hits  the per-file column of docs/bridge/COORDINATE-INVENTORY-2026-12-28.tsv, measured at the 11:12 tip
-#                   (452 across 12 files). This is the only per-file breakdown that exists.
-#   counter hits    tools/coordinate-count.py at the live tip: 320. It prints a total and no per-file split, so the
-#                   plan's per-partition numbers are the inventory's and the total it must move is the counter's.
+# Why it was rebuilt: the plan first ordered files by the inventory's per-file hits, which were measured at the 11:12
+# tip. The live counter says QUEUE-1NS.md has 72 hits, not 202, because today's earlier pass took the names out of it.
+# Ordering work by a stale number would have sent the desk at the file with 4 locators first and left the one with 82.
 #
-# Order: largest first, because the first partition should move the number a reader can see. One file per
-# partition: a partial file is the half-migrated surface the desk has already had to revert once today.
-partition	file	hits_in_inventory	cumulative_after	what_drops
-1	QUEUE-1NS.md	202	202	inventory hits for this file fall to 0; the counter total moves toward 320-202
-2	QUEUE-IN2TINCT.md	144	346	inventory hits for this file fall to 0; the counter total moves toward 320-346
-3	INBOX-1NS.md	44	390	inventory hits for this file fall to 0; the counter total moves toward 320-390
-4	LAB-BOARD.md	32	422	inventory hits for this file fall to 0; the counter total moves toward 320-422
-5	RETURNS-IN2TINCT.md	19	441	inventory hits for this file fall to 0; the counter total moves toward 320-441
-6	INBOX-IN2TINCT.md	7	448	inventory hits for this file fall to 0; the counter total moves toward 320-448
-7	docs/DISPATCH.tsv	2	450	inventory hits for this file fall to 0; the counter total moves toward 320-450
-8	RETURNS-1NS.md	2	452	inventory hits for this file fall to 0; the counter total moves toward 320-452
-9	INBOX-1NSTINCT.md	0	452	inventory hits for this file fall to 0; the counter total moves toward 320-452
-10	INBOX-GOR.md	0	452	inventory hits for this file fall to 0; the counter total moves toward 320-452
-11	INBOX-GORAV.md	0	452	inventory hits for this file fall to 0; the counter total moves toward 320-452
-12	INBOX-MIDDOTS.md	0	452	inventory hits for this file fall to 0; the counter total moves toward 320-452
+# THE CLASS LIST COMES FROM THE COUNTER MINUS THE MEASUREMENT CLASS, not from a count of hits:
+#   hits         every coordinate-shaped token the counter counts, and it INCLUDES byte counts
+#   measurement  the bytes class: 17,808 bytes names nothing and resolves nowhere, so it is not a locator and is not
+#                migrated; it is printed on every run so that growth shows rather than disappearing
+#   locators     hits minus measurement - the real work, 139 at this tip
+#
+# live at this tip: hits=315 measurement=176 locators=139
+#
+file	hits	measurement	locators	file:line	Sources/	sha	order
+QUEUE-IN2TINCT.md	142	60	82	45	32	5	1
+LAB-BOARD.md	32	0	32	0	1	31	2
+INBOX-1NS.md	44	26	18	7	8	3	3
+QUEUE-1NS.md	72	68	4	0	0	4	4
+RETURNS-IN2TINCT.md	19	16	3	0	0	3	5
+docs/DISPATCH.tsv	2	2	0	0	0	0	-
+RETURNS-1NS.md	2	2	0	0	0	0	-
+INBOX-IN2TINCT.md	2	2	0	0	0	0	-
+INBOX-1NSTINCT.md	0	0	0	0	0	0	-
+INBOX-GOR.md	0	0	0	0	0	0	-
+INBOX-GORAV.md	0	0	0	0	0	0	-
+INBOX-MIDDOTS.md	0	0	0	0	0	0	-
+# The four files at 0 locators are finished: two are measurement only, four carry nothing.
