@@ -140,6 +140,19 @@ def main(argv=None):
     ap.add_argument("--no-default-trees", action="store_true",
                     help="measure the gorav tree alone; the four-tree default is the measurement of record")
     a = ap.parse_args(argv)
+    # The one rule that needs no product tree: a packet may not carry a Swift source file. It is checked before the
+    # tree is, because this is the rule that failed on 2026-12-28 - three packets cut by hand carried 181 .swift files
+    # and the push gate found them four steps later, at the last moment before they became public. A packet that
+    # genuinely needs source is a different kind of packet and needs a decision, not a default (main, 2026-12-28).
+    swift = sorted(str(p.relative_to(pathlib.Path("."))) for p in pathlib.Path("packets").rglob("*.swift"))
+    if swift:
+        for p in swift[:40]:
+            print("PACKET_CARRIES_SWIFT %s: a packet may not carry a Swift source file" % p)
+        if len(swift) > 40:
+            print("  ... %d more" % (len(swift) - 40))
+        print("PACKET_PRODUCT_SOURCE_REFUSED swift_files=%d - a packet that needs source is a different kind of packet "
+              "and needs a decision, not a default" % len(swift))
+        raise SystemExit(1)
     if not a.gor_repo:
         print("PRODUCT_SOURCE_NOT_RUN no product tree given (--gor-repo or GOR_REPO names the gorav tree), so no "
               "file name was measured against the product")
