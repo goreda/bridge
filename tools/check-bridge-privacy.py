@@ -485,9 +485,14 @@ def main():
     if a.changed:
         scope = changed_paths(a.root)
         if not scope:
-            # A silent skip is the defect this gate exists to prevent: the line is printed on every run.
-            print('gate skipped: no changed file in scope base=%s' % os.environ.get('GATE_BASE_SHA', ''))
-            return 0
+            # A silent skip is the defect this gate exists to prevent: the line is printed on every run. SKIPPED IS ITS
+            # OWN STATE (main, 2026-12-28 16:23): returning 0 read as a pass, so a reader could not tell "I looked and it
+            # is clean" from "I did not look". 77 says it did not look; a caller that wants to accept that says so.
+            print('BRIDGE_PRIVACY_SKIPPED no changed file in scope base=%s exit=77 - a caller that treats any non-zero '
+                  'as a refusal must accept 77 for THIS line and keep refusing 1, because 77 means this run did not '
+                  'look and 1 means it looked and found a hit'
+                  % os.environ.get('GATE_BASE_SHA', ''))
+            return 77
         print('BRIDGE_PRIVACY scope=diff base=%s files=%d' % (os.environ.get('GATE_BASE_SHA', ''), len(scope)))
     files = tracked(a.root) if scope is None else scope
     if not files:

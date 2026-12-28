@@ -170,6 +170,10 @@ run_gate python3 tools/check-public-locators.py || { echo "PREPUSH_REFUSED check
 # post-push verification reads in full anyway. The skip is printed on every run - a silent skip is the defect.
 # The privacy gate reads the whole tree on every push: it runs BEFORE the push, so a red tree never lands. The
 # post-push verification is a separate tool run by hand; it cannot undo a push, so it is not the gate.
+# NO CALL SITE HERE REACHES THE GATE'S SKIP BRANCH (measured 2026-12-28 16:31): that branch needs --changed, this
+# line does not pass it, and neither does verify-origin (--root .) or mirror-return (--incoming, --message). So the
+# gate's 77 for "no changed file in scope" cannot turn this call into a false block. A caller that does pass --changed
+# must accept 77 explicitly and keep refusing 1.
 BRIDGE_PRIVACY_VALUES="$values" run_gate python3 tools/check-bridge-privacy.py || { echo "PREPUSH_REFUSED check-bridge-privacy.py found a hit; a hit is a stop"; exit 1; }
 # A rule may not illustrate itself with a real coordinate (2026-12-23, three times in one day). The gate runs its own
 # proof first, so a gate that stopped being able to go red is caught here rather than trusted.

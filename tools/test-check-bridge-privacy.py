@@ -25,6 +25,12 @@ def run(root):
     return p.returncode, p.stdout
 
 
+def run_changed(root):
+    p = subprocess.run([sys.executable, CHECK, '--root', root, '--changed'], capture_output=True, text=True,
+                       env=dict(os.environ, GATE_BASE_SHA='HEAD'))
+    return p.returncode, p.stdout
+
+
 def repo(path, message='clean commit'):
     subprocess.run(['git', 'init', '-q', path], check=True)
     subprocess.run(['git', '-C', path, 'add', '-A'], check=True)
@@ -48,6 +54,13 @@ try:
     repo(d)
     rc, out = run(d)
     check('clean tree passes', rc == 0 and 'findings=0' in out, out)
+
+    # SKIPPED IS ITS OWN STATE (main, 2026-12-28 16:23): an empty diff means this run did not look, and a run that did
+    # not look may not exit 0 - that read as a pass. The line carries the code it returns, so the line and the process
+    # cannot disagree. The negative arm beside it is the red path further down: a changed file that carries a violation
+    # must still exit 1, so 77 is not a way to make the gate quiet.
+    rc, out = run_changed(d)
+    check('empty diff is skipped, not passed', rc == 77 and 'BRIDGE_PRIVACY_SKIPPED' in out and 'exit=77' in out, out)
 
     # The red path of the growth check: a document the desk writes that names a product file this repository does
     # not carry has no debt row, so the class grew and the run must be refused by naming the file. A format string
