@@ -739,7 +739,22 @@ Three things look alike in a row and are not the same thing:
 
 One row can hold two of the three. The test for each mention is the sentence itself: does this name a place in the source, or does it identify an artifact or a measurement. The first comes out, the second stays, and the third category carries its reason in the row, and that reason names the artifact's kind and the measurement it belongs to: a snapshot directory and the run it captured, a closure commit and the set it defines, a fixture blob and the measurement it feeds. A reason that says only that something is an artifact is an empty reason, and an empty reason reads green the way an empty gate does. The second category has a matching limit: a revision named together with a file is no longer a bare revision, it is a place in the source, and it comes out.
 
-## 55
+## 55. An accepted return names a writer and a landing seat, and the vocabulary says which kind of accepted it is
+
+An accepted return is not inventory until two seats are named on its row: the seat that writes the change and the seat
+that lands it. A lab returns a verdict, and a verdict is a finding, not bytes. So the acceptance vocabulary carries the
+difference in words - `accepted-patch-pending-landing` when the packet holds the patch and only the landing is missing,
+`accepted-verdict-no-writer` when the finding is accepted and no seat has been named to write it - and
+`accepted-pending-landing` is historical, because one word carried both facts and told a reader the work was waiting for
+a landing that did not exist. On 2026-12-28 thirty-two rows carried an accepted word in `status` or `acceptance` and not
+one packet held a patch: the intake chain - a lab returns, someone writes the change, someone lands it - did not exist
+past the first step, and the ledger read as a queue of work nobody had written. The gate is
+`tools/check-accepted-has-a-writer.py`, dated from that day: it refuses a new accepted row with a blank writer or a blank
+integrator, and it refuses the patch state when the packet holds no patch. A row it refuses is not accepted.
+
+Archive: none. The reason is the measurement in this rule.
+
+## 56. A count reconciles its denominator before comparing a definition
 
 A count names its denominator, and the denominator is reconciled against the file before any definition is compared
 against it. Count non-blank rows with the header excluded: a trailing blank line reads as a row and then as an empty

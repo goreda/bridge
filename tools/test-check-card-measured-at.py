@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""The proof for tools/check-card-measured-at.py, in five cases.
+
+A gate that refuses a missing label must also prove it stays quiet on the right card and on the old one: the whole
+failure mode this rule answers is a seat treating an old measurement as current, and a gate that fires on everything
+teaches a reader to skip it.
+"""
+import importlib.util
+import pathlib
+import shutil
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+spec = importlib.util.spec_from_file_location("gate", ROOT / "tools" / "check-card-measured-at.py")
+gate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gate)
+
+
+def card(root, stamp, spec_text, measured=None):
+    d = pathlib.Path(root) / "packets" / stamp / "a-card"
+    (d / "files").mkdir(parents=True, exist_ok=True)
+    (d / "SPEC.md").write_text(spec_text)
+    if measured is not None:
+        (d / "files" / "measured-at.txt").write_text(measured)
+    return str(d)
+
+
+def main():
+    ok = True
+    tmp = tempfile.mkdtemp()
+    try:
+        new = card(tmp, "dia-20261228-0900", "The read is unguarded at the file the private assignment names, :266.\n")
+        f, judged, older = gate.judge([new])
+        good = any(x.startswith("CARD_NO_MEASURED_AT") for x in f) and judged == 1
+        print(("OK  " if good else "FAIL") + " case 1: a new card citing a line with no measured-at -> %s" % (f[:1] or "nothing"))
+        ok &= good
+
+        same = card(tmp, "dia-20261228-0910", "Unguarded parse at :266.\n", measured="2026-12-28 09:10 +0300\n")
+        f, judged, _ = gate.judge([same])
+        good = f == [] and judged == 1
+        print(("OK  " if good else "FAIL") + " case 2: the same card with a stamp -> %s" % (f[:1] or "no findings"))
+        ok &= good
+
+        bad = card(tmp, "dia-20261228-0920", "Unguarded parse at :266.\n", measured="yesterday\n")
+        f, _, _ = gate.judge([bad])
+        good = any(x.startswith("CARD_BAD_MEASURED_AT") for x in f)
+        print(("OK  " if good else "FAIL") + " case 3: an unparseable stamp -> %s" % (f[:1] or "nothing"))
+        ok &= good
+
+        old = card(tmp, "dia-20261226-2053", "Unguarded parse at :266.\n")
+        f, judged, older = gate.judge([old])
+        good = f == [] and judged == 0 and older == 1
+        print(("OK  " if good else "FAIL") + " case 4: an older card is left alone and counted (judged=%d older=%d)" % (judged, older))
+        ok &= good
+
+        quiet = card(tmp, "dia-20261228-0930", "The cleanup hands back what it could not remove.\n")
+        f, judged, _ = gate.judge([quiet])
+        good = f == [] and judged == 0
+        print(("OK  " if good else "FAIL") + " case 5: a new card citing no line -> %s" % (f[:1] or "no findings"))
+        ok &= good
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print("TEST_CARD_MEASURED_AT_" + ("OK" if ok else "FAILED"))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

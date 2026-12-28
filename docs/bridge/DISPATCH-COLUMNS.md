@@ -119,6 +119,21 @@ either the desk can say where the change goes, or it has said, in the card, why 
 Measured on 2026-12-25: of 112 `returned-unlanded` cards, 35 carried "the card names no product path and no commit message
 names it". A card with nowhere to apply itself is a request to go looking, and the integrator pays for it.
 
+## Column 24, `writer`: the seat that writes the change
+
+`writer` names the seat that writes the change a card asks for - not the lab that reviewed it, and not the seat that
+lands it. The three roles are separate and an accepted row names all three: the lab returns a verdict, the writer turns
+it into bytes, the integrator lands them. The cell is required for a row whose `acceptance` or `status` is an accepted
+state and whose `dispatched_at` is on or after 2026-12-28. Rows written before carry no twenty-fourth cell; a short row
+answers nothing rather than answering `-`, and `tools/check-accepted-has-a-writer.py` pads it instead of crashing on it.
+
+The gate reads both cells that carry this vocabulary - `status` and `acceptance` - because a row is accepted if either of
+them says so, and reading one of the two is how a row goes unjudged.
+
+Why it exists: on 2026-12-28 thirty-two rows carried an accepted word in one of those two cells and not one of the packets
+measured held a patch. The role that writes the change had no name in the ledger, so nothing was ever written, and the
+rows read as a queue. A verdict with no writer is not inventory.
+
 ## Why the rule is here and not in the TSV
 
 A `#` comment line inside `docs/DISPATCH.tsv` breaks the desk card-pointer gate: its resolver reads line 0 as the header
@@ -152,7 +167,7 @@ design, and a sparse column is a different thing: it means the fact is recorded 
 
 <!-- BEGIN GENERATED: acceptance values (docs/bridge/ACCEPTANCE-VALUES.tsv) -->
 
-One of 14 values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed`, `unrecorded`, `accepted-pending-landing`, `landed`, `derived-not-verified`, `unjudgeable`, `witnessed`, `nothing-to-land`, `no-ledger`, `unmeasurable-here`, `pending-measurement` and `stale-pin`.
+One of 16 values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed`, `unrecorded`, `accepted-pending-landing`, `landed`, `derived-not-verified`, `unjudgeable`, `witnessed`, `nothing-to-land`, `no-ledger`, `unmeasurable-here`, `pending-measurement`, `stale-pin`, `accepted-patch-pending-landing` and `accepted-verdict-no-writer`.
 
 | value | written when | what it means |
 | --- | --- | --- |
@@ -160,7 +175,7 @@ One of 14 values, on every row, and no empty cell: `accepted`, `not-accepted`, `
 | `not-accepted` | a lab refuses the card, on the day it happens | written at refusal time and never derived retroactively; a refusal that is not written when it happens cannot be recovered afterwards |
 | `disputed` | our record and the lab's own word contradict each other | the row stays disputed until a source settles it, and the desk does not count it as accepted while it stands |
 | `unrecorded` | no written record names the card's acceptance | the permanent state of a card whose acceptance was never written; it is not a backlog and it does not mean the card was refused |
-| `accepted-pending-landing` | a written source names the card's acceptance and no landing commit is on the row | the card is accepted and still waiting to land; the state main split out of `accepted` on 2026-12-26, because one word was carrying two facts |
+| `accepted-pending-landing` | a written source names the card's acceptance and no landing commit is on the row | HISTORICAL since 2026-12-28: no longer written; rows carrying it are read as accepted-verdict-no-writer, because on that day 32 rows carried an accepted word in status or acceptance and not one of their packets held a patch. The labs had returned verdicts, not code, and this word said the work was waiting for a landing that never existed |
 | `landed` | a written source names the card's acceptance and the row names the landing commit | accepted and in the tree; a row may not say this while landing_commit is empty, and tools/check-landed-claims.py refuses it |
 | `derived-not-verified` | the acceptance cell was derived from a record that merely names the card, not from a landing statement | main, 2026-12-26: a commit subject that mentions a card id is a record, not an acceptance. Written where a derivation was found and the source does not say the work landed |
 | `unjudgeable` | the record that would say what the card asked was removed, so no judgement can be made | main, 2026-12-26: a card whose record was destroyed is not closed. unjudgeable enters no total - not accepted, not landed, not a percentage. Neither green nor red: unmeasurable |
@@ -170,6 +185,8 @@ One of 14 values, on every row, and no empty cell: `accepted`, `not-accepted`, `
 | `unmeasurable-here` | the measurement cannot be made from this desk and the row says why | b3dc4972b, 2026-12-27: the lab's own ledger uses this class. It is not a failure and not a backlog - it says where the measurement has to be made |
 | `pending-measurement` | nobody has measured the card yet and the measurement is still possible | unlike unmeasurable-here this one is ours to close; unlike unrecorded a measurement is expected |
 | `stale-pin` | the row's pin no longer names the packet bytes it points at, and the difference is not a real content change | the pin drifted; the work did not change |
+| `accepted-patch-pending-landing` | a written source names the card's acceptance and the packet holds the patch the landing will apply | the only accepted state that is inventory: the change exists as bytes, a writer is named, and the landing seat is named; tools/check-accepted-has-a-writer.py refuses this word when the packet holds no .patch or .diff |
+| `accepted-verdict-no-writer` | the card is accepted as a finding and no seat is named to write the change | a verdict with no writer is not inventory and not a backlog either: it needs a seat before it needs a landing. main, 2026-12-28: every accepted return names the seat that writes the change and the seat that lands it |
 
 <!-- END GENERATED -->
 
