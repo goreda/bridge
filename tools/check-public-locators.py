@@ -77,6 +77,12 @@ HEX64 = re.compile(r'(?<![0-9a-zA-Z])[0-9a-f]{64}(?![0-9a-zA-Z])')
 # the path; a bare `packets/` is not a pointer to anything.
 PACKET_PATH = re.compile(r'(?<![\w./-])packets/[\w./-]*[\w/]')
 PIN_COLUMNS = {'packet_commit', 'superseded_packet_commit'}
+# 2026-12-28 (main, 11:14): an unresolved hex is either a dead reference or a product commit from a tree the reader
+# cannot see, and until now nobody could tell which - so the count could be hiding any proportion of real leaks. A row
+# may now DECLARE one, with its date and its reason, the same shape as the ledger's unresolved-pin marker:
+#   unresolved-hex(2026-12-28: a product commit from a tree this repository cannot open)
+# The declared ones are counted on their own line and the ceiling applies to the undeclared ones, which may only fall.
+UNRESOLVED_HEX_MARK = re.compile(r'unresolved-hex\(\s*(\d{4}-\d{2}-\d{2})\s*:\s*([^)]+)\)')
 
 # The surface is a place, not a name. Every tracked text file under these directories is read, whatever it is called.
 SURFACE_DIRS = ('docs',)
@@ -225,13 +231,22 @@ def measure(files):
     sha_tokens = set()
     packets = set()
     cells = 0
+    declared = 0
     for path in files:
         rel = str(path)
+        try:
+            declared_lines = {n for n, line in enumerate((ROOT / rel).read_text(encoding='utf-8', errors='replace')
+                                                         .split('\n'), 1) if UNRESOLVED_HEX_MARK.search(line)}
+        except OSError:
+            declared_lines = set()
         for n, col, cell in fields_of(ROOT / rel):
             cells += 1
             if col in PIN_COLUMNS:
                 continue
             for tok in HEX7_40.findall(HEX64.sub('', cell)):
+                if n in declared_lines:
+                    declared += 1
+                    continue
                 per_surface.setdefault(rel, []).append((n, col, 'hex', tok))
                 tokens.add(tok)
             # 2026-12-28 (main, 10:49): a 64-hex digest used to be stripped as "a content digest, meant to be
@@ -268,7 +283,7 @@ def measure(files):
                 continue
             findings.setdefault(rel, []).append((n, col, kind, tok))
     return findings, {'files': len(files), 'cells': cells, 'tokens': len(tokens), 'reachable': len(reachable),
-                      'packets': len(packets)}
+                      'packets': len(packets), 'declared': declared}
 
 
 def write_ceiling(findings, stats):
@@ -398,6 +413,8 @@ def main():
               % (sum(len(v) for v in identity.values()), len(identity), len(unknown)))
     # The coverage line: which places were read, printed on every run and not only when the number is zero, so a
     # surface born outside the gate shows up as a place missing from this line rather than as silence.
+    print('PUBLIC_LOCATORS_DECLARED declared_hex=%d - tokens on a line that carries unresolved-hex(<date>: <reason>), '
+          'counted here and outside the ceiling' % stats['declared'])
     print('PUBLIC_LOCATORS_READS places=%s root_records=%s exempt=%d'
           % (','.join(SURFACE_DIRS), 'yes' if SURFACE_ROOT else 'no', len(EXEMPT)))
     print('PUBLIC_LOCATORS surfaces=%d cells=%d tokens=%d reachable=%d packets=%d findings=%d distinct=%d'

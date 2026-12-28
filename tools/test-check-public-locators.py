@@ -118,7 +118,16 @@ if not ok:
     fails += 1
 shutil.rmtree(d, ignore_errors=True)
 
-print('checks=11 fails=%d' % fails)
+# 11. the declaration marker: a row may declare an unresolved hex with its date and its reason, and the declared ones
+# sit outside the ceiling - the rule main set at 11:14 so the undeclared count can only fall.
+d = build({'docs/a.md': 'pin deadbeef1 unresolved-hex(2026-12-28: a product commit from a tree this repository cannot '
+                        'open)\n'}, ceiling=[])
+arm('a declared unresolved hex passes and is counted', d, 0, ['declared_hex=1', 'findings=0', 'PUBLIC_LOCATORS_OK'])
+
+d = build({'docs/a.md': 'pin deadbeef1 unresolved-hex(no date)\n'}, ceiling=[])
+arm('a declaration without a date does not count', d, 1, ['declared_hex=0', 'LOCATOR_HEX', 'PUBLIC_LOCATORS_RED'])
+
+print('checks=13 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)

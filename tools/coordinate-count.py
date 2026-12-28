@@ -11,6 +11,7 @@ rewrites a row; it measures.
 
 Usage: coordinate-count.py [--rev <rev>] [file ...]
 """
+import os
 import re
 import subprocess
 import sys
@@ -61,6 +62,20 @@ def in_path(text, pos, token):
     return "/" in word
 
 
+# 2026-12-28 (main, 11:14): the product side of this split was one tree, so a product commit from any other product
+# repository was classified "unknown" - and the unknown bucket is where a leak would hide. Measured at 11:15: of the 319
+# distinct unknown tokens in the twelve files, 10 resolve as commits in the middots tree and were therefore product
+# coordinates this counter could not see. The product side is now a LIST, and a token counts as a product sha when any
+# tree on it can open it.
+PRODUCT_REPOS = [p for p in os.environ.get('BRIDGE_PRODUCT_REPOS', '').split(':') if p] or [
+    '/home/sandbox/work/gorav', '/home/sandbox/work/middots', '/home/sandbox/work/middots-mailing',
+    '/home/sandbox/work/kni']
+
+
+def in_product(token):
+    return any(resolves(token, repo) for repo in PRODUCT_REPOS if os.path.isdir(repo))
+
+
 def short_split(text, product_repo):
     """Short revisions, counted once per occurrence and split by what each occurrence is.
 
@@ -75,7 +90,7 @@ def short_split(text, product_repo):
         if in_path(text, m.start(), token):
             continue
         if token not in seen:
-            if resolves(token, product_repo):
+            if in_product(token) or resolves(token, product_repo):
                 seen[token] = "product"
             elif resolves(token):
                 seen[token] = "pin"
