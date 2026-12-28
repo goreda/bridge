@@ -49,8 +49,14 @@ def main():
                     if name in names:
                         files.append(os.path.join(root, name))
                         break
-        else:
+        elif os.path.isfile(p):
             files.append(p)
+        else:
+            # A path that is not there is a bad argument, not a card with no text: the scan used to die in open() with
+            # a FileNotFoundError. The legitimate work this must not refuse: a directory that exists and holds no
+            # card text, which is still CARD_HEADERS_NO_INPUT and still exits 1.
+            print('CARD_HEADERS_PATH_NOT_FOUND %s - the path named is not in the tree, so nothing was read' % p)
+            return 1
     files.sort()
     if not files:
         # A gate that read no card text has not passed anything; zero files is a broken measurement (rule 129).
