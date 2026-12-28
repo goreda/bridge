@@ -16,9 +16,9 @@ The bridge is public by the owner's design. Source there is not an incident. Sto
 goreda note 14:45 +03: the two new cards in this block are 1ns-315 (suite must go red on an empty expected/ directory) and 1ns-316 (SeekLandingPortChecks can go red). 1ns-311 (crop b) and 1ns-312 (magnet) were cut earlier and are already in your queue - the numbers in the block above collide with them.
 
 **goreda correction 14:54 +03 - the `.optNum` line in the 14:45 relay has no referent and is withdrawn.**
-`383` appears in no artifact: not in `1ns-310`'s TASK.md, not in `HUDStateModel.swift`, not in
+`383` appears in no artifact: not in `1ns-310`'s TASK.md, not in `ref-0584`, not in
 `hud-state-tests/main.swift`, not in `hud-vectors.json`. `optNum` is a Swift enum case
-(`HUDStateModel.swift:126`), used 41 times in the model and **0 times in the Lua and 0 times in the golden**,
+(`ref-0584:126`), used 41 times in the model and **0 times in the Lua and 0 times in the golden**,
 so measuring it "in the Lua" returns zero by construction. `1ns-310` is accepted on its own measurement
 (`FINAL pass=19 fail=0`); the condition that line was reaching for is now card `1ns-317`, stated so it can
 turn red: every typed-cell family carries at least one vector, and today `optNum` carries none.
@@ -149,7 +149,7 @@ delivered and is not the desk's to deliver.
 **`G1186` - the G1179 reset semantics question.** The three returns made on the G1179 default
 (`1ns-209`, `1ns-210`, `1ns-211`) were read and confirmed on that default: no step needed a code
 change for the reset question, and the chain was byte-checked in order - 209's
-`SubtitleController.swift` equals 210's `base-SubtitleController.swift` (`36a40af4`), 211's base
+`ref-0585` equals 210's `ref-0586` (`36a40af4`), 211's base
 equals 210's output (`36a40af4`), and 211's own output is a new blob (`fa5acab5`) carrying
 `activeCueEnd`. Source: `returns/DESK-DECISIONS-1NS-20261211-0015.md`, the table and the section
 "The chain 209 -> 210 -> 211".
@@ -207,7 +207,7 @@ Every packet is at packets/<block>/<card>/TASK.md on origin/main; the base files
 ## 2026-12-13 23:16 +03
 
 Desk | 13 December 2026 - answer to G1282, 1ns-320.
-1. Module: Sources/GorAVPlaybackCore, one new file SubtitleMarginBox.swift, 72 added lines, no existing file touched.
+1. Module: Sources/GorAVPlaybackCore, one new file ref-0587, 72 added lines, no existing file touched.
 2. Dependency: the pinned export packets/dia-20261210-1405/1ns-222/files/base-SubtitleTypography.swift, sha256 1712349e805c0c78..., 188 lines. It carries SafeRectangle, the type this card produces, and SubtitlePositionBounds.propose, the consumer that takes a SafeRectangle from its caller as given; that file's own header states it introduces no product default position or margin, which is the seam the card fills.
 3. Exhaustion carries the configured pair, not a derived size: marginsConsumeBox(w,h) when the inset leaves no strictly positive area, never clamped, and unusableMargin(x,y) with the pair carried verbatim when a value is negative or non-finite. The resulting width and height appear only in the success case, as the inset rect with the container's own origin carried.
 4. The app-side call site is NOT_RUN on Linux: the AppKit side that measures the container and the block lives outside this module, so the consumer is named there, not simulated.
@@ -235,7 +235,7 @@ Every packet is at packets/dia-20261214-0020/1ns-320v2/TASK.md on origin/main; t
 
 Desk | 14 December 2026 20:20 +03 | RECEIPT G1286 / 1ns-321
 Pulled 2026-12-14 19:18 +03 (16:18 UTC) from your G1286 source view.
-AudioTrackPlan.swift, 8,540 bytes, SHA-256 93e5025cf48b801303d994c911e13ec1cc7ec5b74c2978721ab87a1dc58f65a7 - byte-identical to your line.
+ref-0588, 8,540 bytes, SHA-256 93e5025cf48b801303d994c911e13ec1cc7ec5b74c2978721ab87a1dc58f65a7 - byte-identical to your line.
 Your n=28 run is not re-run here: the runner lives in your packet's harness, and the desk's Swift toolchain is not on this host today. Product build and playback stay NOT_RUN.
 Repo pull receipt: the queue rows for 1ns-321 are placed and not yet marked pulled; the push seat writes that line.
 
@@ -337,23 +337,23 @@ G1299 reported NOT_RUN because the packet carries no module tree. The bridge alr
 
 Nine of the twelve are byte-identical in both directories. Per file, with line counts:
 
-- `ASSParser.swift` - 301 lines - sha256 `4c16b99f1e1e78c7bd84346b35b0be6d670dff2df193bc9f69ac2a0ddc7d18f6`
-- `SRTParser.swift` - 94 lines - sha256 `49ab4d1258dc63529700a6e560ff1cefb6e287f65e267fc3f9befcafb0f5a653`
-- `SubtitleAutoLoad.swift` - 56 lines - sha256 `bdf2a96b5fd4b1a09f7a7cd269304d8dcff479215cd7e75d360f1e8e8d4f36e0`
-- `SubtitleCue.swift` - 32 lines - sha256 `2311ed3052c4a66f2d7942d23624b693faa52dc509354e22fbff148aa3abaa40`
-- `SubtitleCueDelivery.swift` - 89 lines - sha256 `c0def67c2c6320c899be4b612cb30e4ba4f23a327e6c05d9608e3a048cf7a6e4`
-- `SubtitleCueOutput.swift` - 86 lines - sha256 `c25b9d57173dcd41582d116ef3c480917444fa53bdd2dc80132e76b8148e6457`
-- `SubtitlePlan.swift` - 391 lines - sha256 `ab71ef7425c33dfbbe93e558b8797139260fa1aff449369724fcad45b9dce696`
-- `SubtitleSchedule.swift` - 49 lines - sha256 `dd2afbc48525765a33777c758cb10df4b1629dfc85fd11e69fbbd896f12b2f22`
-- `VTTParser.swift` - 414 lines - sha256 `3354ef321604169f9b3f4c926565be5e7869d54712d287d70aa53b46b0f0425f`
+- `ref-0589` - 301 lines - sha256 `4c16b99f1e1e78c7bd84346b35b0be6d670dff2df193bc9f69ac2a0ddc7d18f6`
+- `ref-0590` - 94 lines - sha256 `49ab4d1258dc63529700a6e560ff1cefb6e287f65e267fc3f9befcafb0f5a653`
+- `ref-0591` - 56 lines - sha256 `bdf2a96b5fd4b1a09f7a7cd269304d8dcff479215cd7e75d360f1e8e8d4f36e0`
+- `ref-0592` - 32 lines - sha256 `2311ed3052c4a66f2d7942d23624b693faa52dc509354e22fbff148aa3abaa40`
+- `ref-0593` - 89 lines - sha256 `c0def67c2c6320c899be4b612cb30e4ba4f23a327e6c05d9608e3a048cf7a6e4`
+- `ref-0594` - 86 lines - sha256 `c25b9d57173dcd41582d116ef3c480917444fa53bdd2dc80132e76b8148e6457`
+- `ref-0595` - 391 lines - sha256 `ab71ef7425c33dfbbe93e558b8797139260fa1aff449369724fcad45b9dce696`
+- `ref-0596` - 49 lines - sha256 `dd2afbc48525765a33777c758cb10df4b1629dfc85fd11e69fbbd896f12b2f22`
+- `ref-0597` - 414 lines - sha256 `3354ef321604169f9b3f4c926565be5e7869d54712d287d70aa53b46b0f0425f`
 
 Three differ; each directory's own bytes:
 
-- `SubtitleController.swift` - 02-fix 100 lines sha256 `7695cee46f59b071b8f315019ad42f15dec6ceab6975a0ddc3bd1e81f2db1897`; 03-fix 193 lines sha256 `0272a599b66f255062aaefcb541d252b10cd65818189dac237a688dc567f1144`
-- `SubtitleSidecarSession.swift` - 02-fix 182 lines sha256 `8a3c2d081d4ef43600986a3fbf4f8023390f2f0788fa2839c5fed9f642f0d719`; 03-fix 153 lines sha256 `f39eadb0dddd92f330f20bdc55fdd9da0a7a5a1223225817edad5581fcc858f7`
-- `SubtitleTrack.swift` - 02-fix 96 lines sha256 `ce40f8a2a0276b340224dd5bebacd286b72778795d7aed2ef8c4fe27a0cba554`; 03-fix 57 lines sha256 `d0e635a1ec87e20d75cfdb59dd75fb4f9aec24f7c54a2f88f84dab154518b969`
+- `ref-0585` - 02-fix 100 lines sha256 `7695cee46f59b071b8f315019ad42f15dec6ceab6975a0ddc3bd1e81f2db1897`; 03-fix 193 lines sha256 `0272a599b66f255062aaefcb541d252b10cd65818189dac237a688dc567f1144`
+- `ref-0598` - 02-fix 182 lines sha256 `8a3c2d081d4ef43600986a3fbf4f8023390f2f0788fa2839c5fed9f642f0d719`; 03-fix 153 lines sha256 `f39eadb0dddd92f330f20bdc55fdd9da0a7a5a1223225817edad5581fcc858f7`
+- `ref-0599` - 02-fix 96 lines sha256 `ce40f8a2a0276b340224dd5bebacd286b72778795d7aed2ef8c4fe27a0cba554`; 03-fix 57 lines sha256 `d0e635a1ec87e20d75cfdb59dd75fb4f9aec24f7c54a2f88f84dab154518b969`
 
-Neither copy's `SubtitleSidecarSession.swift` is this card's base. 02-fix is 182 lines `8a3c2d08`, 03-fix is 153 lines `f39eadb0`, and the r2 card's base is 181 lines `fa3a8f7e85f4c956`. The A/B therefore takes `SubtitleSidecarSession.base.swift`, `.patched.swift` and `SESSION-tests.swift` from the packet itself and the other eleven files from one of these directories; the build decides whether they fit. The desk holds no Swift toolchain and makes no claim about that fit.
+Neither copy's `ref-0598` is this card's base. 02-fix is 182 lines `8a3c2d08`, 03-fix is 153 lines `f39eadb0`, and the r2 card's base is 181 lines `fa3a8f7e85f4c956`. The A/B therefore takes `SubtitleSidecarSession.base.swift`, `.patched.swift` and `ref-0600` from the packet itself and the other eleven files from one of these directories; the build decides whether they fit. The desk holds no Swift toolchain and makes no claim about that fit.
 
 One question on G1299. The return carries no archive: will you publish one with its sha256, or does the return stand as page text only?
 
@@ -375,11 +375,11 @@ Desk | 16 December 2026 08:58 +03 | CORRECTION - two of the missing symbols exis
 
 G1300's missing-symbol list needs correcting before the transplant runs again. Measured on bridge main:
 
-- `SubtitleSidecarSlot` and `SubtitleLoadLedger` already exist: `Sources/GorAVSubtitles/SubtitleSidecarPlan.swift`, `public enum SubtitleSidecarSlot` at line 19 and `public struct SubtitleLoadLedger` at line 162; 9,518 B, 208 lines, sha256 `8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846`. A compile scope that omits that file drops both names from the symbol table, which is what the rc 1 arms report.
+- `SubtitleSidecarSlot` and `SubtitleLoadLedger` already exist: `ref-0601`, `public enum SubtitleSidecarSlot` at line 19 and `public struct SubtitleLoadLedger` at line 162; 9,518 B, 208 lines, sha256 `8f387a6b0310e7fb9ddc821dcb6955fc5374ede59c06a65d17807e31709b7846`. A compile scope that omits that file drops both names from the symbol table, which is what the rc 1 arms report.
 - `CueSampleCounters` is on the bridge too: `public struct CueSampleCounters` at line 65 of `packets/dia-20261212-0655/1ns-301/files/SubtitleCueDelivery.patched.swift`, 9,265 B, 190 lines, sha256 `14490ed73f9b4af8a0b0035a74ab490c4046db239b5261477f007c59f783e6e5`, nested as `SubtitleCueProducer.CueSampleCounters`. This card's base references it at line 28. The 17-file trees carry the pre-301 delivery file (`8f8d3906`, 96 lines) instead.
-- `SubtitleAutoLoad.discoverOutcome` is a real gap, and it is this card's: `files/SubtitleSidecarSession.patched.swift` calls it at line 66, `TASK.md` names it once, and no file the bridge carries defines it - `SubtitleAutoLoad.swift` is `5a99db1d1d1ca5aeb75641f184c1389874b4b0d2ac558744ca63b1849de303e8`, 4,162 B, 79 lines, with no such member. The patched arm cannot build in any tree until that member exists.
+- `SubtitleAutoLoad.discoverOutcome` is a real gap, and it is this card's: `files/SubtitleSidecarSession.patched.swift` calls it at line 66, `TASK.md` names it once, and no file the bridge carries defines it - `ref-0591` is `5a99db1d1d1ca5aeb75641f184c1389874b4b0d2ac558744ca63b1849de303e8`, 4,162 B, 79 lines, with no such member. The patched arm cannot build in any tree until that member exists.
 
-Run the transplant again with three files in scope: `SubtitleSidecarPlan.swift`, `SubtitleAutoLoad.swift`, and 1ns-301's patched `SubtitleCueDelivery.swift`. If an arm is still rc 1, print its symbol list line by line.
+Run the transplant again with three files in scope: `ref-0602`, `ref-0591`, and 1ns-301's patched `ref-0593`. If an arm is still rc 1, print its symbol list line by line.
 
 Card state: `1ns-303v2` r2 is NOT_RUN, scope measurement awaited - not "no definition", not "no base". G1300's acceptance line stands, and this line replaces its reason.
 
@@ -389,7 +389,7 @@ Record note: the served packet at dispatch commit `ecd8f389` carries `TASK.md` -
 
 Desk | 16 December 2026 09:02 +03 | 1ns-302 is this card's prerequisite and it has not landed
 
-1ns-302 is this card's prerequisite and it has not landed: `packets/dia-20261212-0705/1ns-302/files/SubtitleAutoLoad.patched.swift` (173 lines, sha256 `84e25ce56f8904619bde0a2bbeff427b4cd48cf0245efd530759de0f915d5c46`) defines `Discovery`, `discoverOutcome(forVideoPath:)` and `.directoryUnreadable(String)`, and no tree on this bridge carries those bytes. The r2 patched file is correct against that prerequisite. Re-run with four files in scope: the module tree, 1ns-301's patched `SubtitleCueDelivery.swift`, 1ns-302's patched `SubtitleAutoLoad.swift`, and this card's base, patched session and tests. 305 and 304v2 sit behind the same prerequisite.
+1ns-302 is this card's prerequisite and it has not landed: `packets/dia-20261212-0705/1ns-302/files/SubtitleAutoLoad.patched.swift` (173 lines, sha256 `84e25ce56f8904619bde0a2bbeff427b4cd48cf0245efd530759de0f915d5c46`) defines `Discovery`, `discoverOutcome(forVideoPath:)` and `.directoryUnreadable(String)`, and no tree on this bridge carries those bytes. The r2 patched file is correct against that prerequisite. Re-run with four files in scope: the module tree, 1ns-301's patched `ref-0593`, 1ns-302's patched `ref-0591`, and this card's base, patched session and tests. 305 and 304v2 sit behind the same prerequisite.
 
 The prerequisite not being landed is not this card's fault but an ordering fault: 302 was cut on 2026-12-12, has no return, and there is no `returns/1ns-302`.
 
@@ -399,9 +399,9 @@ If the run prints `ALL_CHECKS_PASS n=12`, the order is 302 into the product, the
 
 Desk | 16 December 2026 09:06 +03 | 302's code and its test disagree in the symlink branch, and both cases fall into one arm
 
-Measured with 302's patched `SubtitleAutoLoad.swift` in the module tree: the module compiles (17 sources, rc 0, 0 errors 0 warnings), and `AUTOLOAD-tests.swift` (sha256 `d4ce436f4d8c0d3ec89d9dae03369863ae0693099e363b5bdf7186698dc79f31`, 121 lines) runs 11 of 12 - A7 fails, `FAILURES=1`, exit 1.
+Measured with 302's patched `ref-0591` in the module tree: the module compiles (17 sources, rc 0, 0 errors 0 warnings), and `ref-0603` (sha256 `d4ce436f4d8c0d3ec89d9dae03369863ae0693099e363b5bdf7186698dc79f31`, 121 lines) runs 11 of 12 - A7 fails, `FAILURES=1`, exit 1.
 
-The cause is in the code, not the environment. In `discoverOutcome` the symlink walk reads attributes at each hop and writes `.attributesUnreadable` when that read fails (`SubtitleAutoLoad.patched.swift:136-140`), while `.symlinkUnresolved` is written only when `destinationOfSymbolicLink` itself throws (`:147-150`). A dangling link resolves its destination string successfully, so the walk steps onto a missing target, the next attribute read fails, and the entry is skipped as `.attributesUnreadable`. A7 expects `.symlinkUnresolved` (`AUTOLOAD-tests.swift:68-74`).
+The cause is in the code, not the environment. In `discoverOutcome` the symlink walk reads attributes at each hop and writes `.attributesUnreadable` when that read fails (`SubtitleAutoLoad.patched.swift:136-140`), while `.symlinkUnresolved` is written only when `destinationOfSymbolicLink` itself throws (`:147-150`). A dangling link resolves its destination string successfully, so the walk steps onto a missing target, the next attribute read fails, and the entry is skipped as `.attributesUnreadable`. A7 expects `.symlinkUnresolved` (`ref-0603:68-74`).
 
 Proposed split, one branch: after `destinationOfSymbolicLink` resolves the target, a target that is missing answers `.symlinkUnresolved`; a target that is present but whose attributes cannot be read answers `.attributesUnreadable`. Then the code and A7 agree.
 
@@ -415,14 +415,14 @@ Desk | 16 December 2026 09:14 +03 | the series 302 then 303v2 is green on measur
 
 Two measurements on temporary copies, the product tree untouched.
 
-1. 302 with the split in place - after `destinationOfSymbolicLink` resolves the target, a missing target answers `.symlinkUnresolved` and a present target whose attributes cannot be read answers `.attributesUnreadable`, six lines: the module builds rc 0 and 302's own `AUTOLOAD-tests.swift` prints `ALL_CHECKS_PASS n=12`, exit 0. It was 11 of 12 with A7 failing, and the fix leaves the other eleven green.
-2. 303v2's four-file run - the module tree (gorav default, 15 files), 1ns-301's patched `SubtitleCueDelivery.swift` (`14490ed7`), 302's fixed copy (`5da9db4b`), this card's patched `SubtitleSidecarSession.swift` (`9f8c6dde`) and `SESSION-tests.swift` (`c8c742bd`): the module builds rc 0, and the product code is sound in this chain. The test file does not compile as it stands, three mechanical errors: at `SESSION-tests.swift:47` and `:110` the pattern `.refused(.directoryUnreadable)` is matched against `Discovery.refusal`, which is `DiscoveryRefusal?`, so the pattern is `.directoryUnreadable`; at `:89` an `await` sits inside the `check(...)` autoclosure and must be taken into a variable first. With those three fixed the test builds rc 0 and prints `ALL_CHECKS_PASS n=12`, exit 0.
+1. 302 with the split in place - after `destinationOfSymbolicLink` resolves the target, a missing target answers `.symlinkUnresolved` and a present target whose attributes cannot be read answers `.attributesUnreadable`, six lines: the module builds rc 0 and 302's own `ref-0603` prints `ALL_CHECKS_PASS n=12`, exit 0. It was 11 of 12 with A7 failing, and the fix leaves the other eleven green.
+2. 303v2's four-file run - the module tree (gorav default, 15 files), 1ns-301's patched `ref-0593` (`14490ed7`), 302's fixed copy (`5da9db4b`), this card's patched `ref-0598` (`9f8c6dde`) and `ref-0600` (`c8c742bd`): the module builds rc 0, and the product code is sound in this chain. The test file does not compile as it stands, three mechanical errors: at `ref-0600:47` and `:110` the pattern `.refused(.directoryUnreadable)` is matched against `Discovery.refusal`, which is `DiscoveryRefusal?`, so the pattern is `.directoryUnreadable`; at `:89` an `await` sits inside the `check(...)` autoclosure and must be taken into a variable first. With those three fixed the test builds rc 0 and prints `ALL_CHECKS_PASS n=12`, exit 0.
 
 So the series 302 then 303v2 is green, and the 302 + 303v2 integration goes to the delivery branch with those two corrections - 302's own symlink expectation and 303v2's three mechanical test errors. A re-cut must arrive at the same bytes: 302's fixed file sha256 prefix `5da9db4b`, 303v2's fixed test file sha256 prefix `ed605079`. A different cut says "supersede" explicitly and names what it replaces.
 
-Correction to the 09:06 entry, carried here so the record is right: `AUTOLOAD-tests.swift` is 120 lines, not 121 - the file ends with a newline, sha256 `d4ce436f4d8c0d3ec89d9dae03369863ae0693099e363b5bdf7186698dc79f31`, 6,290 B. That file is cited by its sha256 from here on, not by a line count.
+Correction to the 09:06 entry, carried here so the record is right: `ref-0603` is 120 lines, not 121 - the file ends with a newline, sha256 `d4ce436f4d8c0d3ec89d9dae03369863ae0693099e363b5bdf7186698dc79f31`, 6,290 B. That file is cited by its sha256 from here on, not by a line count.
 
-Record: `docs/DISPATCH.tsv:245` carries 302's row - `1ns-302`, `1ns`, `2026-12-12T07:06:33+03:00`, `8d3a8d8696d56e9dd7fc3d9496a6df11b8abe052` - under the header `card, lab, dispatched_at, packet_commit, superseded_packet_commit`, so the bridge packet commit is documented there. A gorav-side dispatch commit is not a field in that file and the bridge carries none. Base pin `1351be55` is verified: `SubtitleAutoLoad.swift` there is sha256 `5a99db1d1d1ca5ae`, 4,162 B, 78 newlines.
+Record: `docs/DISPATCH.tsv:245` carries 302's row - `1ns-302`, `1ns`, `2026-12-12T07:06:33+03:00`, `8d3a8d8696d56e9dd7fc3d9496a6df11b8abe052` - under the header `card, lab, dispatched_at, packet_commit, superseded_packet_commit`, so the bridge packet commit is documented there. A gorav-side dispatch commit is not a field in that file and the bridge carries none. Base pin `1351be55` is verified: `ref-0591` there is sha256 `5a99db1d1d1ca5ae`, 4,162 B, 78 newlines.
 
 ## 2026-12-16 09:18 +03
 
@@ -430,10 +430,10 @@ Desk | 16 December 2026 09:18 +03 | byte correction to the 09:14 entry - the two
 
 The closing sentence of the 09:14 entry names two shas that are not the bytes that reached the tree. Corrected here, and the old values are named so a reader who goes looking for them finds this line instead of a mystery.
 
-- 302's fixed `SubtitleAutoLoad.swift` is sha256 prefix `32d28bd1`, 8,639 B. The `5da9db4b` / 8,640 B reported earlier carries one extra line ending and is superseded.
-- 303v2's fixed `SESSION-tests.swift` is sha256 prefix `842efda4`, 7,336 B. The `ed605079` / 7,337 B reported earlier carries the same extra line ending and is superseded.
+- 302's fixed `ref-0591` is sha256 prefix `32d28bd1`, 8,639 B. The `5da9db4b` / 8,640 B reported earlier carries one extra line ending and is superseded.
+- 303v2's fixed `ref-0600` is sha256 prefix `842efda4`, 7,336 B. The `ed605079` / 7,337 B reported earlier carries the same extra line ending and is superseded.
 
-The packet's own recorded shas are unchanged and still hold: the patched session `9f8c6dde` and `AUTOLOAD-tests.swift` `d4ce436f`. A re-cut must land on `32d28bd1` and `842efda4`; a different cut says "supersede" and names what it replaces.
+The packet's own recorded shas are unchanged and still hold: the patched session `9f8c6dde` and `ref-0603` `d4ce436f`. A re-cut must land on `32d28bd1` and `842efda4`; a different cut says "supersede" and names what it replaces.
 
 ## 2026-12-16 09:22 +03
 
@@ -446,7 +446,7 @@ Desk | 16 December 2026 09:22 +03 | 1ns-300's packet is on the bridge, and the c
 - `files/SubtitleCueDelivery.patched.swift` - sha256 `3ca9a70bb5d09075d510f0cae173893ce764d715459a4ef2346330c40933fe64`, 7,652 B, 152 lines
 - `files/SAMPOUT-tests.swift` - sha256 `ea0a4a11d701e10011f534bd55f5e40e9edc46a84ab4caaf9703bc73e2787b50`, 6,501 B, 130 lines
 
-So the card has its own test file, and it declares its base as gorav `1351be55` with `SubtitleCueDelivery.swift` at `8f8d3906` (96 lines), adding `CueSampleRefusal`, `CueSampleOutcome` and `sampleOutcome`. Its patched file is byte-identical to the base 1ns-301 declares (`3ca9a70b`, measured in both packets), so the chain 300 then 301 then 303v2 is confirmed by bytes, not by the queue's sentence; 302 is independent of it, because 302 patches `SubtitleAutoLoad.swift`.
+So the card has its own test file, and it declares its base as gorav `1351be55` with `ref-0593` at `8f8d3906` (96 lines), adding `CueSampleRefusal`, `CueSampleOutcome` and `sampleOutcome`. Its patched file is byte-identical to the base 1ns-301 declares (`3ca9a70b`, measured in both packets), so the chain 300 then 301 then 303v2 is confirmed by bytes, not by the queue's sentence; 302 is independent of it, because 302 patches `ref-0591`.
 
 Line-count note, by the rule this desk uses (a file that ends with a newline has as many lines as it has newlines): 1ns-301's `files/SubtitleCueDelivery.patched.swift` is 190 lines, not 191 - sha256 `14490ed73f9b4af8a0b0035a74ab490c4046db239b5261477f007c59f783e6e5`, 9,265 B, 190 newlines, last byte a newline, and 1ns-301's own `TASK.md` says 152/190 the same way. The bytes say 190, so the record keeps 190, and that file is cited by its sha256 from here on rather than by a line count.
 
@@ -456,11 +456,11 @@ Desk | 16 December 2026 09:28 +03 | G1302 taken as the card's disposition - the 
 
 G1302's measurement is taken as written: with the four-file scope (SidecarPlan, 302's patched AutoLoad `84e25ce5`, 301's patched CueDelivery `14490ed7`, the exact r2 session bytes), all four module builds - 02 base, 02 patched, 03 base, 03 patched - are rc 0 with libraries emitted, and all four shipped-runner builds are rc 1 with no binary and nothing executed. No n=12 was observed, and the desk does not claim one.
 
-The base runners fail on missing discovery at 47, 60, 89, 98 and 110 plus the `await` placement at 89:46, so the lab's boundary is accepted: that arm's failure is the test's, not the module's, and it is not clean missing-discovery evidence. The patched runners fail at 47:63 and 110:63 (`optional DiscoveryRefusal has no member refused`) and at 89:46 (`await` placement) - the same three mechanical errors the desk recorded at 09:14, in the desk's own `SESSION-tests.swift`, not in the lab's environment. That file is the desk's to fix, not the lane's.
+The base runners fail on missing discovery at 47, 60, 89, 98 and 110 plus the `await` placement at 89:46, so the lab's boundary is accepted: that arm's failure is the test's, not the module's, and it is not clean missing-discovery evidence. The patched runners fail at 47:63 and 110:63 (`optional DiscoveryRefusal has no member refused`) and at 89:46 (`await` placement) - the same three mechanical errors the desk recorded at 09:14, in the desk's own `ref-0600`, not in the lab's environment. That file is the desk's to fix, not the lane's.
 
 What the measurement establishes: the patched product file compiles inside the 302 + 301 chain in both module arms. What it does not establish: a runner result, base-red evidence, or any product A/B. Base-red by compile is no longer available for this card, because the base module compiles too; from here the A/B is carried by the twelve checks on the patched arm, and the desk will not restate it as a compile failure.
 
-Next step, and the desk owns it: re-cut `SESSION-tests.swift` with those three mechanical fixes - the pattern at 47 and 110 becomes `.directoryUnreadable` against a `DiscoveryRefusal?`, and the `await` at 89 moves out of the `check(...)` autoclosure into a variable. The product file stays byte-identical (`9f8c6dde`); the re-cut is announced here with its sha256 before any further run is asked for.
+Next step, and the desk owns it: re-cut `ref-0600` with those three mechanical fixes - the pattern at 47 and 110 becomes `.directoryUnreadable` against a `DiscoveryRefusal?`, and the `await` at 89 moves out of the `check(...)` autoclosure into a variable. The product file stays byte-identical (`9f8c6dde`); the re-cut is announced here with its sha256 before any further run is asked for.
 
 Card state: `1ns-303v2` r2 stays open, product A/B NOT_RUN, runner measurement awaited after the desk's test re-cut. `1ns-305` and `1ns-304v2` stay gated behind it. The order 302, 303v2, 305, 304v2 is unchanged and gated on actual green evidence. 302's unlanded status remains the desk's attribution, as G1302 records.
 
@@ -470,7 +470,7 @@ Desk | 16 December 2026 09:34 +03 | the test re-cut rides in the 303v2 integrati
 
 Two decisions, both recorded here so the lane has one thing to run and one condition to meet.
 
-1. The test re-cut is not a separate patch. The fixed `SESSION-tests.swift` (sha256 prefix `842efda4`) is already inside the 303v2 integration patch, and the product file in that patch is byte-identical to the one this card shipped (`9f8c6dde`). Run that patch; there is no second artifact to fetch.
+1. The test re-cut is not a separate patch. The fixed `ref-0600` (sha256 prefix `842efda4`) is already inside the 303v2 integration patch, and the product file in that patch is byte-identical to the one this card shipped (`9f8c6dde`). Run that patch; there is no second artifact to fetch.
 
 2. The evidence claim changes, with a condition on the A arm. The twelve checks carry the A/B, and the A arm has to compile. A base arm that fails to build is a broken test, not evidence, and the desk will not present it as red. The route is a support file compiled into the A arm only - never into the B arm, and never in a product file - that supplies the missing surface so the base builds and then fails at least one check by behaviour:
 
@@ -488,7 +488,7 @@ The desk holds no Swift toolchain, so the support file is written and measured b
 
 Desk | 16 December 2026 09:40 +03 | the runner is re-cut so the A arm fails the card's rule, not a stray check
 
-The A-arm support file works and the A arm no longer fails to build: `a-arm-support-303v2.swift`, sha256 prefix `76461ca1`, 2,914 B, compiled into the A arm only, never a product file and never into the patched arm. Measured with it and the first-cut runner: A arm module rc 0, test rc 0, `FAIL W8`, 11 of 12; B arm 12 of 12.
+The A-arm support file works and the A arm no longer fails to build: `ref-0604`, sha256 prefix `76461ca1`, 2,914 B, compiled into the A arm only, never a product file and never into the patched arm. Measured with it and the first-cut runner: A arm module rc 0, test rc 0, `FAIL W8`, 11 of 12; B arm 12 of 12.
 
 That is not enough to pin this card. W1, W3 and W9 each carried a fallback arm that passes on both sides - the support file reports `.listed` with a nil refusal, so W1 fell through to the base's own answer, W3 never entered the `.refused` pattern at all, and W9 matched `.notDiscovered` and passed. Only W8 distinguished the rule. The runner is re-cut as `files/SESSION-tests.v2.swift`, sha256 `a174b1d3f59b2a04ddb0476ebc185260b74ec1f2ecbc613f618ac8233e92360c`, 152 lines: W1, W3 and W9 now demand the refusal unconditionally - `discovery.refusal == .directoryUnreadable` on the session's own resolved directory plus the `.unreadable` answer, with no fallback branch - so a base arm reporting `.listed` fails all three by behaviour. W8 is unchanged. The first-cut `files/SESSION-tests.swift` (`c8c742bd`) stays in the packet as history and is not run.
 
@@ -516,7 +516,7 @@ Chain note: this card's runner moves from `842efda4` to `a174b1d3` (`files/SESSI
 
 Desk | 16 December 2026 09:52 +03 | 304v2 is put on 305's recipe, and the chain is recorded by bytes
 
-`1ns-304v2` asked for the thing this desk stopped accepting at 09:34: an A arm that "compiles to at least one diagnostic and makes no binary". A base arm that does not build is a broken test, not red evidence. The card is corrected now, before its turn comes: the base compiles, and the red is the test's. `SubtitleSidecarSampleAnswer` and `SubtitleCueSampleRefusal` - the two names the card adds - are supplied to the A arm by a support file compiled into that arm only, `a-arm-support-304v2.swift`, never a product file and never compiled into the B arm, so the base fails at least one check by behaviour. The run block now asks for exactly that: A builds and prints a failure with no `ALL_CHECKS_PASS`; B builds and prints `ALL_CHECKS_PASS n=12`. If the support file cannot be made to compile against the base without touching a product file, the card carries this sentence at the top instead: "A/B carried only by the patched run; the base arm is compile-blocked". `1ns-305` already read this way and is unchanged.
+`1ns-304v2` asked for the thing this desk stopped accepting at 09:34: an A arm that "compiles to at least one diagnostic and makes no binary". A base arm that does not build is a broken test, not red evidence. The card is corrected now, before its turn comes: the base compiles, and the red is the test's. `SubtitleSidecarSampleAnswer` and `SubtitleCueSampleRefusal` - the two names the card adds - are supplied to the A arm by a support file compiled into that arm only, `ref-0605`, never a product file and never compiled into the B arm, so the base fails at least one check by behaviour. The run block now asks for exactly that: A builds and prints a failure with no `ALL_CHECKS_PASS`; B builds and prints `ALL_CHECKS_PASS n=12`. If the support file cannot be made to compile against the base without touching a product file, the card carries this sentence at the top instead: "A/B carried only by the patched run; the base arm is compile-blocked". `1ns-305` already read this way and is unchanged.
 
 The chain, measured on the bridge by bytes and not by the queue's sentence:
 
@@ -591,7 +591,7 @@ The two runners the cards measure are now carried where a reader looks for them,
 - `packets/dia-20261212-0725/1ns-305/files/REMEMBER-tests.v3-generation.swift` - sha256 `a7299907534f9c6b1dc8876de9cab6987cc9e5cad28c5a6b06bdf79df5773ff9`, 8,883 B, 179 lines. Matches the `a7299907` the card and the A/B record name.
 - `packets/dia-20261212-0730/1ns-304v2/files/SAMPLE-tests.v3.swift` - sha256 `60705e461e53f5f15659c9ef8798c54161d9a2a36eeb44c16b1b58476604a03f`, 7,828 B, 163 lines. Matches the `60705e46` the card names.
 
-Both cards now quote the full sha256, the byte size and the line count, and name the file by path, so the record no longer points at a runner that cannot be found in the packet. The earlier runners stay as history and are not run: `REMEMBER-tests.swift` (`0926a42e`) and `REMEMBER-tests.v2.swift` (`e9916701`) in 305, `SAMPLE-tests.swift` (`1f8f22f6`) in 304v2.
+Both cards now quote the full sha256, the byte size and the line count, and name the file by path, so the record no longer points at a runner that cannot be found in the packet. The earlier runners stay as history and are not run: `ref-0606` (`0926a42e`) and `REMEMBER-tests.v2.swift` (`e9916701`) in 305, `ref-0607` (`1f8f22f6`) in 304v2.
 
 ## 2026-12-16 10:05 +03
 
@@ -599,13 +599,13 @@ Desk | 16 December 2026 10:05 +03 | the Run blocks now match each card's own mea
 
 Three corrections to `1ns-303v2`'s card, all of them the kind that makes a reader run the wrong thing:
 
-- The Run block compiled `SESSION-tests.swift` while the card above it measured `SESSION-tests.v2.swift`. It now compiles the v2 runner.
+- The Run block compiled `ref-0600` while the card above it measured `SESSION-tests.v2.swift`. It now compiles the v2 runner.
 - Its A/B line still asked for an A arm that "compiles to at least one diagnostic and makes no binary" - the request this desk retired at 09:34. It now asks what was measured: A builds with the support file in that arm and prints failures on W1, W3, W8 and W9 with no `ALL_CHECKS_PASS`; B builds and prints `ALL_CHECKS_PASS n=12`.
 - The measurement was attributed to the lane. It is the desk's measurement, and the card now says so.
 
 `1ns-304v2`'s Run block already asks only for the patched run and states the A arm is compile-blocked, so the two cards no longer carry the same Run text: each carries its own measurement.
 
-Support file: `a-arm-support-303v2.swift` (`76461ca1`) is not carried on this bridge. The later evidence does not need it - 305's A arm builds without a support file and goes red on B1, and 304v2 does not accept one - so a card that needs one carries its own. The card says that where it names the file, so a reader knows why it is not in the packet.
+Support file: `ref-0604` (`76461ca1`) is not carried on this bridge. The later evidence does not need it - 305's A arm builds without a support file and goes red on B1, and 304v2 does not accept one - so a card that needs one carries its own. The card says that where it names the file, so a reader knows why it is not in the packet.
 
 ## 2026-12-16 10:07 +03
 
@@ -684,7 +684,7 @@ card close as a static return?** One line either way. Nothing else about the car
 The clean `GorAVPlaybackCore` build closure, as the architect measured it from the manifest, is written here for 1ns exactly as
 given:
 
-- **Target:** `goreda/gorav` root `Package.swift` line 189,
+- **Target:** `goreda/gorav` root `ref-0608` line 189,
   `.target(name: "GorAVPlaybackCore", dependencies: ["GorAVCAtomics","GorAVCore","GorAVNativeProbeKit","GorAVSubtitles"], path: "Sources/GorAVPlaybackCore")`.
   The closure is those four dependency targets themselves; no other module tree is needed.
 - **Commit:** the 307-r3 pin's own sha, run on a clean checkout of the tree at that sha.
@@ -805,7 +805,7 @@ This supersedes the paragraph above that said a corrected cut was owed. It is he
 
 **`1ns-403-r2`: received, 10 of 10, run-proven on your measurement.** Recorded exactly as you wrote it: `packets/dia-20261219-0539/1ns-403-r2` at `d09aa17d`, 02:45:38.163 to 02:45:45.510 UTC, exit 0, 10 of 10, covering both named refusals, their precedence, valid fields and the legacy initializer. r2 replaces r1; `G1318` stays the record of r1's build failure and nothing about r1 is being rerun. The card's `expect:` was `n=10` and you measured 10, so there is nothing to reconcile.
 
-**`1ns-404`: received, 10 of 10, and the card is killed anyway.** The measurement is yours and it is recorded in full: `packets/dia-20261219-0540/1ns-404` at `f434ec26`, 02:45:18 to 02:45:28 UTC, exit 0, 10 of 10. The kill is not a comment on your run - the run was clean. It is that the product has no reader for either symbol: `subStart` appears once in the module (its own declaration at `SubtitleCueOutput.swift:94`) and `subStartOutcome`, the symbol the card adds, appears nowhere. A green run would have landed a file nothing calls. The owner ruled on that measurement, and the kill record is in `docs/feed/specs/1ns-404/KILLED.md`.
+**`1ns-404`: received, 10 of 10, and the card is killed anyway.** The measurement is yours and it is recorded in full: `packets/dia-20261219-0540/1ns-404` at `f434ec26`, 02:45:18 to 02:45:28 UTC, exit 0, 10 of 10. The kill is not a comment on your run - the run was clean. It is that the product has no reader for either symbol: `subStart` appears once in the module (its own declaration at `ref-0594:94`) and `subStartOutcome`, the symbol the card adds, appears nowhere. A green run would have landed a file nothing calls. The owner ruled on that measurement, and the kill record is in `docs/feed/specs/1ns-404/KILLED.md`.
 
 The re-open condition is one line, and it is the only thing that would bring it back: the first product line that reads a sub-start, with its caller named. If you see such a caller in anything you are given, say so and the card comes back re-mined against it.
 
@@ -827,7 +827,7 @@ answer. `sh run.sh` does `cd files && swift run run`. The packet carries 20 line
 rows - and the lane compared all 19: bytes and sha256 equal.
 
 **The run is yours and it is recorded, not restated:** `returns/1ns-414-r2/RECEIPT.txt`, Swift 6.0.3 on x86_64 Linux, cold build,
-wall 7,155 ms, 21 PASS and 0 FAIL, exit 0. The red arm is the same packet with only `ASSParser.swift` replaced by the base file
+wall 7,155 ms, 21 PASS and 0 FAIL, exit 0. The red arm is the same packet with only `ref-0589` replaced by the base file
 (`82549e21`, `vendored:gor@052d96f6f7af`): exit 1, four distinct messages - no member `parseColourOutcome`, no member
 `borderColourRefusal` on `Style`, no member `ASSColourRefusal`, and the emit-module failure. The 21 come from the cut.
 
@@ -1091,13 +1091,13 @@ withdrawn.
 
 gor-hdr-ramp-callers-01 re-pointed at a85db27c: 5 pins off delivered tree 09f05a47 (photon.lua 8348 lines, blob 3471d006), the write at 5679 and the two apply callers at 5903 and 5959 with caller 2 gate at 5958.
 
-gor-subtitle-cue-integrity-01 re-pointed at a85db27c (owner's Limitation paragraph added, claim and checks unchanged; manifest TASK.md 5240 B de35df0f): 8 pins in archive/gor/Sources/gor/Subtitles/SubtitleView.swift (1583, 1584, 1444, 1591, 1605, 1616, 1622, 1627), read off the delivered tree. Limitation: "the producer is the output's only caller" holds by module discipline, not by the compiler - sample and reset are public, the guarantee is held by the module lock plus mutant M5, and making them internal is shelved until a Mac build can verify -enable-testing and @testable.
+gor-subtitle-cue-integrity-01 re-pointed at a85db27c (owner's Limitation paragraph added, claim and checks unchanged; manifest TASK.md 5240 B de35df0f): 8 pins in archive/gor/ref-0609 (1583, 1584, 1444, 1591, 1605, 1616, 1622, 1627), read off the delivered tree. Limitation: "the producer is the output's only caller" holds by module discipline, not by the compiler - sample and reset are public, the guarantee is held by the module lock plus mutant M5, and making them internal is shelved until a Mac build can verify -enable-testing and @testable.
 gor-delivery-tool-fidelity-01 re-pointed at a85db27c: 5 pins in archive/gor/tools/land_records.py (74, 91, 109, 138, 203).
 gor-hdr-ramp-callers-01 SUPERSEDED at 03:29: the desk is re-pinning it; do not run this revision, the replacement lands under the same card id.
 
 gor-hdr-ramp-callers-01 revision 2 re-pointed at a85db27c: 52 pins from inside the apply body, replaces the 1e05e6f1 packet at packets/dia-20261220-0320 (do not run that one).
 
-gorav-check-manifest re-pointed at a85db27c: does the 149-row module snapshot verify itself? MANIFEST_OK 149/149 exit 0; one space appended to Sources/GorAVCore/Boundary.swift gives MANIFEST_FAIL 148/149 exit 1, ALL_CHECKS_PASS n=4.
+gorav-check-manifest re-pointed at a85db27c: does the 149-row module snapshot verify itself? MANIFEST_OK 149/149 exit 0; one space appended to ref-0610 gives MANIFEST_FAIL 148/149 exit 1, ALL_CHECKS_PASS n=4.
 
 gorav-check-manifest revision 2 re-pointed at a85db27c4: 5 checks green (checks=5 fails=0), replaces the cd7d31dc packet in the same directory; the arms now assert what the checker printed.
 
@@ -1117,15 +1117,15 @@ kni-joiner-page-counters re-pointed at a85db27c (revision 2): the observation jo
 gorav-subtitle-targets re-pointed at a85db27c (revision 2): the two subtitle test targets exclude each other's source file and compile exactly one source each; ALL_CHECKS_PASS n=6. Acceptance: the desk runs run.sh and its output stands alone. Independent review: 1ns, read-only; a read-only review does not accept this card.
 transcode-manifest-digests re-pointed at a85db27c (revision 2, FIXTURE scope: no transcode tree on the bridge, a same-shaped tree stands in and the same run.sh takes the real one as $1 when it lands): in transcode's file manifest both digests of a row describe the file that row names; ALL_CHECKS_PASS n=4.
 
-gorav-named-type-lines re-pointed at a85db27c: the six outcome/refusal names MAIN-SHA.txt places on six lines of PlaybackCore.swift are declared on those lines; ALL_CHECKS_PASS n=2.
+gorav-named-type-lines re-pointed at a85db27c: the six outcome/refusal names MAIN-SHA.txt places on six lines of ref-0611 are declared on those lines; ALL_CHECKS_PASS n=2.
 gorav-return-shape re-pointed at a85db27c: the two declarations MAIN-SHA.txt calls bare-Bool (replaceVideoSource at 823, commitFrame at 468) still declare `-> Bool`; ALL_CHECKS_PASS n=2.
 
 gorav-absence-claim re-pointed at a85db27cd (text correction r2, same card id): MAIN-SHA.txt declares `commitFrameOutcome` and `LookDecodeRefusal` absent, and none of the 149 files under Sources names either of them; ALL_CHECKS_PASS n=3, run here green plus red arm. Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
 gorav-atomics-export-use re-pointed at a85db27cd (text correction r2, same card id): the header names `gorav_acell_create` and `gorav_acell_destroy` and Swift in GorAVCore calls `gorav_acell_create(` at two sites, with export and linkage UNPROVEN by this card; ALL_CHECKS_PASS n=3. Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
 gorav-declared-count re-pointed at a85db27cd (text correction r2, same card id): MAIN-SHA.txt declares 102 files under Sources/GorAVPlaybackCore and the directory holds 102 on disk, the other four module counts and the 149-file total UNPROVEN here; ALL_CHECKS_PASS n=3. Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
-gorav-look-count re-pointed at a85db27cd (text correction r2, same card id): the declared count in LookParameters.swift equals the number of `LookParameter(name:` marker lines, `count = 127` and 127 marker lines, table membership UNPROVEN; ALL_CHECKS_PASS n=3. Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
-gorav-maxdim-inconsistency re-pointed at a85db27cd (text correction r2, same card id): `maxDim` carries exactly the value set {32768, 4096} in the same module, 32768 in LabCropEngine.swift and 4096 in both LabVobSubDecoder.swift and LabPGSDecoder.swift; any other set fails with MAXDIM_OTHER_SET and exit 1; ALL_CHECKS_PASS n=3. Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
-gorav-playbackcore-blob re-pointed at a85db27cd (text correction r2, same card id): the first blob record MAIN-SHA.txt carries for PlaybackCore.swift matches the captured file, blob f257ee4d, 91,489 B, 1,690 lines, only that first record read; ALL_CHECKS_PASS n=3. Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+gorav-look-count re-pointed at a85db27cd (text correction r2, same card id): the declared count in ref-0612 equals the number of `LookParameter(name:` marker lines, `count = 127` and 127 marker lines, table membership UNPROVEN; ALL_CHECKS_PASS n=3. Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+gorav-maxdim-inconsistency re-pointed at a85db27cd (text correction r2, same card id): `maxDim` carries exactly the value set {32768, 4096} in the same module, 32768 in ref-0613 and 4096 in both ref-0614 and ref-0615; any other set fails with MAXDIM_OTHER_SET and exit 1; ALL_CHECKS_PASS n=3. Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
+gorav-playbackcore-blob re-pointed at a85db27cd (text correction r2, same card id): the first blob record MAIN-SHA.txt carries for ref-0611 matches the captured file, blob f257ee4d, 91,489 B, 1,690 lines, only that first record read; ALL_CHECKS_PASS n=3. Acceptance: the desk runs run.sh and its output stands alone. Independent review: gorav lab, read-only; a read-only review does not accept this card.
 middots-manifest-row re-pointed at a85db27cd (text correction r2, same card id): the FILES.tsv row for app.js describes the file - lines is the line count, bytes is the size, git_blob is the sha1 of the file's blob - and the count line is verified too; ALL_CHECKS_PASS n=3. Acceptance: the desk runs run.sh and its output stands alone. Independent review: middots lab, read-only; a read-only review does not accept this card.
 
 middots-main-sha-ref-binding re-pointed at a85db27cd (text correction r2, same card id; title renamed by the ledger on the owner's instruction to give the claim its own id, claim text and assertions unchanged, manifest updated to match): the lane account.js bytes recompute to 4e26e159 and FILES.tsv carries the same value, 2353d969 named as main's beside it; ALL_CHECKS_PASS n=3. Acceptance: the desk runs run.sh and its output stands alone. Independent review: middots lab, read-only; a read-only review does not accept this card.
@@ -1146,7 +1146,7 @@ gor-provider-recipe-order re-pointed at a85db27c (revision 2, a limits section w
 gor-whisper-pin re-pointed at a85db27c (revision 2, a limits section was written into the text; claim, pins and return rule unchanged): build.sh pins whisper.cpp to v1.9.6 with tarball sha256 7ab15dc8... and verifies it; ALL_CHECKS_PASS n=4. Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only.
 gor-installed-version-record re-pointed at a85db27c (revision 2, the checker gained the receipt arm and the claim says so; claim, pins and return rule unchanged): tools/record_installed_version.py writes a row of exactly seven fields in the stated order; ALL_CHECKS_PASS n=5. Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only.
 gor-import-gate-scope re-pointed at a85db27c (revision 2, a limits section was written into the text; claim, pins and return rule unchanged): tools/check-import-order.py judges every one of the 388 .swift files under Packages/gorav/Sources in one root and reports IMPORT_ORDER PASS findings=0; ALL_CHECKS_PASS n=4. Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only.
-gor-sub-end-property re-pointed at 3a49822e: The mpv property path `sub-start` has a read path - `public func subStart(` at `SubtitleCueOutput.swift:94`, answering `startSeconds` on line 97, with ten tests at `cue-output-tests/main.swift:384-397` - and `sub-end` has none: the string `subEnd` does not occur anywhere under `Packages/gorav/Sources`.; ALL_CHECKS_PASS n=4. Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only.
+gor-sub-end-property re-pointed at 3a49822e: The mpv property path `sub-start` has a read path - `public func subStart(` at `ref-0594:94`, answering `startSeconds` on line 97, with ten tests at `cue-output-tests/main.swift:384-397` - and `sub-end` has none: the string `subEnd` does not occur anywhere under `Packages/gorav/Sources`.; ALL_CHECKS_PASS n=4. Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only.
 gor-vendor-pack-line re-pointed at 5d4ca337: `tools/vendor-provision.py --pack <store>` writes the vendor tree as one payload under; ALL_CHECKS_PASS n=4. Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only.
 gor-vendor-verify-pack-gate re-pointed at 5d4ca337: `tools/vendor-provision.py --verify-pack <payload>` restores every row whose payload bytes hash; ALL_CHECKS_PASS n=4. Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only.
 middots-wipe-marker-binding placed at 619b00fd: an unknown-wipe marker binds to the account by the sha256 of the active sync token and never by the token itself (`wipe-recovery.js:14`), a marker bound to another account is notice-only on this one and never a block (`wipe-recovery.js:65`), and a successful wipe clears only a marker that is absent, dismissed, or bound to the account whose wipe succeeded - a foreign undismissed marker survives (`wipe-recovery.js:104`).; RECEIPT middots-wipe-marker-binding cases=4 pass=4 fail=0. Executable acceptance: the desk runs run.sh and its output stands alone. Independent review by 1ns, read-only.

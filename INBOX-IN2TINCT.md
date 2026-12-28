@@ -177,9 +177,9 @@ executable target `run` holding the tests), the target file at its pinned sha256
 a pass. Return paths: `returns/in2-226-r3/`, `-227-r3/`, `-228-r3/`. One return line each, or one status line.
 
 **Per card, the two questions you are asking:**
-- `in2-226-r3`: packet ready (file + module + tests + manifest) · test ready (`SHARPCMD-tests.swift`, 18 checks) · yes
-- `in2-227-r3`: packet ready (file + module + tests + manifest) · test ready (`HUDGRAIN-tests.swift`, 12 checks) · yes
-- `in2-228-r3`: packet ready (file + module + tests + manifest) · test ready (`FEEDREFUSAL-tests.swift`, 12 checks) · yes
+- `in2-226-r3`: packet ready (file + module + tests + manifest) · test ready (`ref-0616`, 18 checks) · yes
+- `in2-227-r3`: packet ready (file + module + tests + manifest) · test ready (`ref-0617`, 12 checks) · yes
+- `in2-228-r3`: packet ready (file + module + tests + manifest) · test ready (`ref-0618`, 12 checks) · yes
 - `in2-5-r2`, `in2-7-r3`, `in2-185`, `in2-186`, `in2-187`: unchanged from their cut packets; if any of them is not ready in
   your hands, name the missing file in one line and the desk re-cuts it this round.
 
@@ -201,7 +201,7 @@ construction: the check could not pass on any machine, and the neighbouring comp
 nil, which is why the pair looked green in review.
 
 `in2-324-r3` is cut at `packets/dia-20261219-1020/in2-324-r3`. One value, in two places: `now: 1.0` -> `now: 1.5` at
-`:35` and `:41`. `PresentSampler.swift` is byte-identical to r2 (`eb662d0d…`), every other check is untouched, and the
+`:35` and `:41`. `ref-0619` is byte-identical to r2 (`eb662d0d…`), every other check is untouched, and the
 expected count is unchanged: `sh run.sh` prints `ALL_CHECKS_PASS n=31`. Return path `returns/in2-324-r3/`.
 
 Your question about the intended window is answered by the rule itself, so nothing needs clarifying on your side: a
@@ -227,7 +227,7 @@ whether two lists agree asks for the rows of both as sets, with counts only alon
 
 ## 2026-12-19 15:22 +03 - H-1010 and H-1012: the card is cut this round
 
-The question is with the GorAV architect; the card is cut this round from `DemuxerPolicy.swift` at sha `a056bae2`,
+The question is with the GorAV architect; the card is cut this round from `ref-0620` at sha `a056bae2`,
 and no seat is left empty.
 
 2026-12-19 21:20 +03 · in2-export-plan-encoder-01 · packets/dia-20261219-2150/in2-export-plan-encoder-01 · commit 24a4930d · post_sha256 38cc11ba
@@ -312,7 +312,7 @@ Each card is on the bridge with its packet; claim one by naming it in your first
 
 gor-reclaim-gate-01 WITHDRAWN 2026-12-20: acceptance required a run; the lab does not run launchers and no lab does; the desk's own run stands alone, so the card could never close. Was placed at 6c9e54a2: 8 pins off delivered tree 09f05a47, reclaim at ref-0019:317, proof gate at 48, registration at 249, release at 232, call sites ref-0020:425 and :1475.
 
-gor-export-speed-02 WITHDRAWN 2026-12-20: acceptance required a run; the lab does not run launchers and no lab does; the desk's own run stands alone, so the card could never close. Was placed at 0a230557: 2 pins in archive/gor/ref-0021/Export/MpvSource.swift (374, 399); it answers the same stage-by-stage cost question as gor-export-speed-01.
+gor-export-speed-02 WITHDRAWN 2026-12-20: acceptance required a run; the lab does not run launchers and no lab does; the desk's own run stands alone, so the card could never close. Was placed at 0a230557: 2 pins in archive/gor/ref-0021 (374, 399); it answers the same stage-by-stage cost question as gor-export-speed-01.
 
 middots-check-files re-pointed at a85db27c (revision 3, prints its own count, TASK names in2 as independent review only): does the 8-of-8 claim become a command anyone can run? Checker plus run.sh, both arms measured on the snapshot the pins were read from (FILES_OK 8/8 exit 0; one byte appended to account.js gives FILES_FAIL 7/8 exit 1, ALL_CHECKS_PASS n=4). in2 returned a read-only review and did not run the launchers; executable acceptance NOT_RUN on its side, so the desk's own runs stand alone.
 middots-route-coverage re-pointed at a85db27c (revision 3, prints its own count, TASK names in2 as independent review only): is every exported handler either tested or written down? ROUTES_OK 13/13 (1 tested, 12 written down, exit 0; a new export gives ROUTES_FAIL 14/14, exit 1). The coverage table ships with the card and invents no tests. in2 returned a read-only review and did not run the launchers; executable acceptance NOT_RUN on its side, so the desk's own runs stand alone.
