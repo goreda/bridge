@@ -18,6 +18,10 @@
 #
 # The one finding that matters for the next batch: the b bucket is almost entirely backup/* - the branches from before
 # the rewrite. That is the history-rewrite story in numbers, per file.
+#
+# CORRECTION 2026-12-28 10:38: the b bucket is measured in THIS clone. A fresh clone of origin resolves 0 of the 337
+# distinct pre-rewrite tokens those branches hold, because every local backup branch differs from its origin namesake.
+# For a reader those tokens are c2. See docs/bridge/CROUPIER-PIN-CLASSES-2026-12-28.tsv for the reader's-eye split.
 file	occurrences	distinct	a_this_branch	b_other_ref	c1_artefact_digest	c2_nowhere	b_branch_families
 docs/CROUPIER.tsv	16584	1259	8382	6446	1	1755	backup/canon-state-pre-rebase;backup/in2-219-pre-rebase
 docs/DISPATCH.tsv	1218	569	599	564	0	55	backup/canon-state-pre-rebase;backup/in2-219-pre-rebase

@@ -39,3 +39,24 @@
 # a packet was cut into (a date stamp and a slice id in the directory name). 1558 of those paths do not exist in this
 # tree and 178 do, so the part that is a real locator question here is the packets-path class the locator gate already
 # counts, not a digest class.
+
+# CORRECTION, 2026-12-28 10:38, measured after main asked the next question: is the branch public?
+#
+# The b bucket above is a property of THIS CLONE, not of this repository, and the difference is the whole finding.
+# Five backup refs are published on origin - backup/canon-state-pre-rebase, backup/canon-state2-pre-pick,
+# backup/canon-state3-pre-rebase, backup/in2-205-anchor-fix-pre-rebase, backup/in2-219-pre-rebase - and a reader can
+# clone them. None of them carries the objects these pins name: each differs from this clone's branch of the same name,
+# and a fresh clone of origin resolves 0 of the 337 distinct pre-rewrite tokens (measured object by object, 10:38).
+#
+# Reader's-eye split for this ledger, fresh clone of origin, same method:
+#   all columns      a 8382   b 0   c1 1   c2 8201
+#   source column    a 8374   b 0            c2 6463
+#
+# So the pre-rewrite pins are not public: for a reader they are in the same class as the 17 that nothing opens, and the
+# question "is that backup branch public" has the answer "the branch is, the objects are not". What this clone holds is
+# unpushed history, which is where it belongs.
+#
+# The mistake worth keeping: the inventory was measured in one clone and read as a fact about the repository. The
+# locator gate's oracle was changed for exactly this reason an hour earlier - a verdict that depends on which clone runs
+# it is not a verdict - and this record made the same mistake one level up. Any bucket letter printed anywhere must name
+# the clone it was measured in.
