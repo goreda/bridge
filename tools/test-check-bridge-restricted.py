@@ -19,6 +19,10 @@ Arms:
   6. the private value list, when a value is present -> red, and the value is not printed
   7. the list absent                                -> the UNAVAILABLE line, structural half still runs
   8. the pre-push script on a ledger change with no list -> refused, and the message names the path it wanted
+  9. a row that names a restriction class AND prints a count pair on the same line -> red, RESTRICTED_ROW
+     (this arm is a real failure, not a constructed one: on 2026-12-28 the debt file's own correction row was
+     refused for exactly this shape, at fail=1, and nothing was pushed while it was red)
+ 10. the same row with one number and no pair -> green, so the rule refuses the pair rather than the count
 """
 import os
 import re
@@ -177,9 +181,26 @@ def main():
                   % (p.returncode, p.stdout[-400:]))
             fail = 1
 
+        pair_row = '| 1ns-1 | restricted return | 75/33 |\n'
+        root = make_repo(tmp, 'countpair', {'docs/DISPATCH.tsv': pair_row})
+        r = run_checker(root)
+        if r.returncode == 0 or 'RESTRICTED_ROW' not in r.stdout:
+            print('FAIL a restriction mark with a count pair on one line was not refused: rc=%d %r'
+                  % (r.returncode, r.stdout.splitlines()[-1:]))
+            fail = 1
+
+        single_row = '| 1ns-1 | restricted return | 75 names in the private record |\n'
+        root = make_repo(tmp, 'countsingle', {'docs/DISPATCH.tsv': single_row})
+        r = run_checker(root)
+        if r.returncode != 0:
+            print('FAIL one number and no pair was refused, so the rule refuses the count rather than the pair: %r'
+                  % (r.stdout.splitlines()[-1:],))
+            fail = 1
+
     if not fail:
-        print('RESTRICTED_CLASS_OK 8 arms: leaked row red, corrected row green, locator red, filing red, '
-              'allowed row green, value red without printing it, no list says so, ledger push refused')
+        print('RESTRICTED_CLASS_OK 10 arms: leaked row red, corrected row green, locator red, filing red, '
+              'allowed row green, value red without printing it, no list says so, ledger push refused, '
+              'count pair refused, single count allowed')
     return fail
 
 
