@@ -53,6 +53,18 @@
 # goreda/instinct returns/GATE-MUTANT-READINGS-2026-12-28.tsv, branch desk/gate-mutant-readings-20261228. A mutant
 # is identified by the path it mutates, so a table of readings without paths records that something was measured
 # and nothing else: the paths are the content, which is why this moved rather than being redacted.
+# THE CORRECTION-REPUBLISHES GATE IS UNPROVEN AGAINST ITS OWN SUBJECT (main, 2026-12-28 12:39). It refuses as of
+# dc01e3265, and its population is zero. A refusal with nothing to refuse proves the arms work and proves nothing
+# about whether the class is closed. The first real evidence is the first row that arrives wrong and is refused;
+# if that does not happen naturally in the first dozen rows of the log migration, write one deliberately and check
+# that it is refused.
+#
+# THE LOG MIGRATION KEYS UNIFORMLY IN PUBLIC AND DISTINGUISHES IN PRIVATE. A reference resolves to a product path,
+# so the private record keys it to that path. A collision - a bridge-internal name that happens to share a
+# product file's name - resolves to that file for any reader of a public surface and does not mean it, so the
+# private record keys it as a collision resolving to nothing product-side. Keying a collision to a coordinate
+# would write a false mapping into the record that exists to make mappings true. The public form is the same
+# reference-and-count for both: the public surface's job is to stop resolving, not to explain.
 # class=baseline     it cannot fall by itself; falling needs a decision to re-cut or amend specific packets
 # class=shrinking    ordinary work makes it fall, and the cut-time gate keeps it from growing
 # measured_by        the command that produces the number; the number is never quoted without it
