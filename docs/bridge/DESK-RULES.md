@@ -779,6 +779,22 @@ passing them.
 
 Archive: none. The reason is the two incidents in this rule.
 
+## 58. A tool that writes and then fails is worse than one that fails before writing
+
+A tool that writes and then fails is more dangerous than one that fails before writing, because its exit code is a
+lie about the world rather than about itself: a caller that trusts it retries and duplicates the row, or stops a
+batch halfway and believes it stopped before writing.
+
+The only thing that caught it was a gate with its own fixture. Not a review, not a count, not a person reading.
+
+The incident: tools/place-row.py carried a git helper that used `subprocess` from 2026-12-25 and never imported it.
+Every place wrote its row and then died with NameError, for three days, reporting failure over a ledger that had
+gained the row. Nothing was lost - no duplicate path exists in 15,047 rows and every commit in the window added
+exactly the rows its message names - and that is luck, because nobody retried. Its own test, which builds a ledger
+in a throwaway directory and reads the row back, was the only instrument that failed.
+
+Archive: none. The reason is the measurement in this rule.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
