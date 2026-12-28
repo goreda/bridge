@@ -773,7 +773,8 @@ def main(argv=None):
         # list= (a different count) and neither list_bad nor two of its components, so a reader could not tell which
         # number had refused the push. All of it is here now, and the code the process returns is on the line.
         print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d list_stale=%d list_bad=%d list_carried=%d list_new=%d '
-              'list_fixed=%d debt_errors=%d list_rose=%d full_tree_findings=%d base=%s exit=%d'
+              'list_fixed=%d debt_errors=%d list_rose=%d full_tree=%d base=%s exit=%d '
+              'units=full_tree counts path hits in record files, not files; changed= counts the paths this push touched'
               % (len(targets), findings, list_findings, list_bad, list_carried, list_new, list_fixed,
                  len(debt_errors), list_rose, full_tree_count(root, allow, allow_r4), _base,
                  1 if (findings or list_bad) else 0))
@@ -799,7 +800,9 @@ def main(argv=None):
     # files examined against path hits inside record files - and neither line said which. The units are printed here,
     # once, so a reader comparing them cannot read the gap as a regression.
     print('BRIDGE_NO_SOURCE_UNITS files= counts files examined; findings= counts refusals among them; full_tree= counts '
-          'path hits in record files and can exceed the file count, because one record may carry many paths')
+          'path hits in record files and can exceed the file count, because one record may carry many paths '
+          '(measured 2026-12-28 17:34: 10025 record files carry 20050 product-path occurrences before the allow list '
+          'subtracts any) - so files= and full_tree= are two populations, not two readings of one')
     print('BRIDGE_NO_SOURCE files=%d findings=%d list_stale=%d list_bad=%d list_carried=%d list_new=%d list_fixed=%d '
           'debt_errors=%d list_rose=%d allow=%d sha-allow=%d used=%d unused=%d cells=%d exit=%d'
           % (len(targets), findings, list_findings, list_bad, list_carried, list_new, list_fixed, len(debt_errors),
