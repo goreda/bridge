@@ -13,7 +13,7 @@
 #   L1_TREE_UNNAMED        LANDING.txt carries no assert line, so the tree cannot be named
 #   L1_TREE_NOT_BRIDGE     the assert names product source, so this is the gor lane's packet
 #   L2_CLONE_SHALLOW       the clone is shallow: every pin reads unresolved, so the proof would lie
-#   L3_ALREADY_LANDED      the tree already carries every post-image (recorded, not re-applied)
+#   L3_NO_POSTIMAGE        the patch carries no index lines, so a post-image cannot be compared
 #   L4_NO_AUTHORITY        no write-authority row for this packet
 #   L5_TREE_DIRTY          uncommitted work or a stale index lock in the clone
 #   L6_ASKS_FOR_COMPILE    the packet asks for a compiler or a product test target
@@ -25,6 +25,12 @@
 # (an exit code can be swallowed by a pipe, a wrapper or `|| true`; the line cannot).
 #
 # Verdicts: landed | landed-red | landed-unverified | already-landed | refused:<code> | would-land
+#
+# `already-landed` is the third outcome, not a refusal: the tree already carries every post-image, so the runner
+# records that and re-applies nothing. It exits 0 and says so in the verdict line. There is no `L3_ALREADY_LANDED`
+# refusal code and there never was one in the code: a promise in a header that no branch keeps is the defect this
+# desk keeps finding, and the four outcomes are the whole vocabulary - landed, landed-red, landed-unverified,
+# already-landed - with `refused:<code>` and `would-land` for the queue.
 set -uo pipefail
 
 REPO=""; PACKET=""; PATCH=""; MSG=""; AUTHORITY=""; DRY=0; URL="https://github.com/goreda/bridge"
