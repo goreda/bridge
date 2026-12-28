@@ -765,6 +765,20 @@ the phantom row then read as one empty acceptance cell. That produced a "missing
 cells as unrecorded, and a figure of 839 against 838 real rows. The counter was right the whole time; the denominator
 was never checked. A wrong denominator does not look like a wrong number - it looks like a finding.
 
+## 57. A line number is a measurement at a moment, and the card carries the moment
+
+A packet's line numbers are true of the bytes they were read from and of no later bytes, so a card that cites a line
+carries the moment it read it: `files/measured-at.txt`, one line, date, time and zone. A seat that opens the card
+tomorrow re-anchors before cutting, because the card itself says how old its coordinate is. On 2026-12-28 the same
+mistake arrived twice in one day: a card reached a seat with lines read eight days earlier and the file had moved - the
+defect was real, already fixed, and described at a line the card could not know about. The card was not wrong at its cut
+and it was wrong by the time it was read, and nothing on it said which of the two it was. The gate is
+`tools/check-card-measured-at.py`: it refuses a card cut on or after 2026-12-28 that cites a line and carries no stamp,
+it stays quiet on a card whose words carry no coordinate, and it counts the older packets it leaves alone rather than
+passing them.
+
+Archive: none. The reason is the two incidents in this rule.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.

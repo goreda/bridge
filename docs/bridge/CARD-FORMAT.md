@@ -34,6 +34,18 @@ exists in the desk's private directory and names the same card; a bundle that de
 private directory and it names the same card - so the row passes because the target is real, not because the check was told
 to look away.
 
+## A line number carries the moment it was read
+
+A card that cites a line number carries `files/measured-at.txt`: one line, `YYYY-MM-DD HH:MM +HHMM`, the moment its
+lines were read. The number is a measurement at a moment and the moment passes: on 2026-12-28 a card reached a seat
+carrying lines read on 2026-12-20, and the file had moved - the defect was real and already fixed at a line the card did
+not know about. Nobody was wrong when it was cut; the packet simply did not say that its coordinate had an age. A reader
+re-anchors before cutting, and the file is the thing that tells them to.
+
+`tools/check-card-measured-at.py` holds it for cards cut on or after 2026-12-28, in prepush, with a five-case proof. It
+fires only on a card that cites a line - a card whose words carry no coordinate owes no stamp - and it leaves older
+packets alone and counts them.
+
 ## Exit codes a gate may return
 
 A gate's status is a word, and the word is fixed (main, 2026-12-25 10:20):
