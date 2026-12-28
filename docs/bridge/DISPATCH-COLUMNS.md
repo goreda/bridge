@@ -62,7 +62,7 @@ exists records the card's state as of an older moment. A retired row is the exce
 records the cut it actually dispatched; that is history, not staleness.
 
 How to tell them apart, mechanically: list the card's directories under `packets/`, take the newest, and ask whether the
-row's pin carries that directory (`git cat-file -e <pin>:<packet>/SPEC.md`, or `TASK.md` for a packet cut before
+row's pin carries that directory (`git cat-file -e <pin>:<packet>/<the packet's spec>`, or its task file for a packet cut before
 2026-12-18). Measured on 2026-12-25 over 1,050 rows: 980 pins carry the card's newest cut, 22 do not, and 48 have no pin
 or no directory. Of the 22, every current row was already correct once the supersession rows were retired - the stale pins
 sat on the retired rows, where they belong - and 11 pointed at a directory that carries no card file at all, which is the
@@ -70,7 +70,7 @@ next rule rather than a pin question.
 
 ## A row may only point at a directory that carries a card
 
-`packets/<stamp>/<card>/` is a card directory only when it carries `SPEC.md` or `TASK.md`. A row that points anywhere else
+`packets/<stamp>/<card>/` is a card directory only when it carries its spec or its task file. A row that points anywhere else
 - a payload directory holding only `files/`, a bundle directory holding other directories, a stamp directory holding another
 card, a directory of test files, or a directory holding a document that is not a card - is misclassified, and its state
 describes something that was never a card.
@@ -78,7 +78,7 @@ describes something that was never a card.
 Measured on 2026-12-25: eleven rows pointed at directories with no card file. They are marked `not-a-card-directory
 (<reason>)` in the status cell and leave the dispatch queue; the rows are not deleted, because a row that was wrong once is
 still the record of what was believed. The reasons are a closed set: `payload-only`, `bundle-dir`, `stamp-dir`,
-`test-files`, `document-not-a-card`. A document under another name (`PROBLEM.md`, `README.md`, an assertion note) is not a
+`test-files`, `document-not-a-card`. A document under another name (a problem note, a readme, an assertion note) is not a
 card, and treating one as a card invents a card that was never cut.
 
 ## A card cannot be cut without an integrator and a target tree
@@ -99,7 +99,7 @@ anywhere, and those are recorded as `no integrator was ever recorded` rather tha
 `integrator` and `target_tree` are not free text. `target_tree` reads `gorav`, `middots`, `gor`, `bridge` or `instinct`, and
 `integrator` names the seat that lands in that tree (`gorav-mimari`, `the middots seat`, `gor-lane`, `desk`). `kni` joins both
 lists on 2026-12-25: `goreda/kni` is a project of its own and the card `kni-joiner-page-counters` says "Accountable: the kni
-lane lead" in its own TASK.md, so its row now reads `kni` / `kni-lane` and its grandfather entry is gone. Before this the value
+lane lead" in its own task file, so its row now reads `kni` / `kni-lane` and its grandfather entry is gone. Before this the value
 existed only in the paragraph above, which named the tree in prose and left the row unfilled.
 
 Adding a value to a vocabulary re-reads every row that uses the column, because a value that was unrecognised becomes a
