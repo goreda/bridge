@@ -14,11 +14,11 @@ ready_not=5` at bridge `60e46c872`.
 
 | card | lab | base, named in the card text | what proves the bytes |
 |---|---|---|---|
-| `runner-seek-case` | in2 | `gorav a1b15f6a3f5b35316a14e3441c43974c7c75171d` | 87 carried files compared byte for byte at that commit |
-| `commentary-aware-default-audio-track` | 1ns | `gorav a1b15f6a3f5b35316a14e3441c43974c7c75171d` | 8 carried files compared byte for byte |
-| `runner-stall-case` | 1ns | `gorav a1b15f6a3f5b35316a14e3441c43974c7c75171d` | 87 carried files compared byte for byte |
-| `implement-expire-is-idempotent` | 1ns | `gorav 7a353238743367701e7d84fc97eee1791b5d6ffe` | base blob sha256 named in the card and verified at that commit |
-| `implement-fetch-calls-carry-their-deadline` | in2 | `middots 9148d1f8deb3e85b0c8d4a7dd55007b285e8937b` | the base blob sha256 `288fbaa1...` named and verified at that commit |
+| `runner-seek-case` | in2 | the gorav base commit the card names | 87 carried files compared byte for byte at that commit |
+| `commentary-aware-default-audio-track` | 1ns | the gorav base commit the card names | 8 carried files compared byte for byte |
+| `runner-stall-case` | 1ns | the gorav base commit the card names | 87 carried files compared byte for byte |
+| `implement-expire-is-idempotent` | 1ns | the gorav base commit the card names | base blob sha256 named in the card and verified at that commit |
+| `implement-fetch-calls-carry-their-deadline` | in2 | the middots base commit the card names | the base blob sha256 `288fbaa1...` named and verified at that commit |
 
 Two of these carry a return in this repository: `implement-expire-is-idempotent` came back on 2026-12-23 and is
 recorded `held-privately` (`RETURNS-1NS.md:172`); `implement-fetch-calls-carry-their-deadline` came back on
