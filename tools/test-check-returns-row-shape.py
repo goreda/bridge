@@ -23,8 +23,10 @@ def run(body, all_mode):
 
 
 def main():
-    clean = HEADER + "\n| `a` | 1ns | d | fine | `p` | `c` | push | reply | state |\n"
-    bad = HEADER + "\n| `a` | 1ns | d | quoted `x | y` | `p` | `c` | push | reply | state |\n"
+    # The last cell is a state, not the column name: the first version of this fixture wrote "state" there, and the
+    # gate refused it correctly (ROW_STATE_UNRECOGNISED). The clean row has to be a row the gate should accept.
+    clean = HEADER + "\n| `a` | 1ns | d | fine | `p` | `c` | push | reply | returned-unlanded |\n"
+    bad = HEADER + "\n| `a` | 1ns | d | quoted `x | y` | `p` | `c` | push | reply | returned-unlanded |\n"
     ok = 0
     rc, out = run(clean, True)
     if rc != 0:
