@@ -26,8 +26,8 @@
 # THE TWO MEASUREMENTS OF THE NAME CLASS DISAGREE, and both are printed rather than reconciled:
 #   suffix class (the 1ns watcher): 93 distinct non-Swift names, 531 occurrences, in QUEUE-1NS.md
 #   resolution class (tools/product-name-class.py over gorav, middots, middots-mailing, kni): 10 distinct, 286
-#     occurrences, and the watcher's five examples - photon.lua, photon-hud.lua, mpv.conf, vr180-look.lua,
-#     whisper.cpp - resolve in none of those four trees, so either a fifth tree holds them or the suffix count is
+#     occurrences, and the watcher's five examples - three plugin scripts and two configs - resolve in none of those
+#     four trees, so either a fifth tree holds them or the suffix count is
 #     counting names the product trees do not carry. Until that is settled neither number is quoted alone.
 # CARD CLOSURE, 2026-12-28 12:20. THE CLASS IS SETTLED: a name counts if it resolves to a path in a product tree.
 # No exclusion on shape - "reads like a tool script" is a guess about importance, and importance was never part of
@@ -46,6 +46,13 @@
 # WHAT THIS CARD DID AND DID NOT DO: corrected the sentences a document used to describe itself, and stopped the
 # substitutions for a stated reason. It did not remove product names from this surface, and the class entering the
 # gate is tomorrow's work.
+# GATE MUTANT READINGS, 2026-12-28 12:28, RELOCATED 12:35. Four gates measured, one per row, clean exit code
+# measured before the mutant every time: one GATE FIXED (the mutant printed and not refused), two red before any
+# mutation (one of them 149 holes deep), one CRASHED (a KeyError, which is not a verdict about a rule). The rows -
+# which carry the path each mutant mutates - are in the private record at
+# goreda/instinct returns/GATE-MUTANT-READINGS-2026-12-28.tsv, branch desk/gate-mutant-readings-20261228. A mutant
+# is identified by the path it mutates, so a table of readings without paths records that something was measured
+# and nothing else: the paths are the content, which is why this moved rather than being redacted.
 # class=baseline     it cannot fall by itself; falling needs a decision to re-cut or amend specific packets
 # class=shrinking    ordinary work makes it fall, and the cut-time gate keeps it from growing
 # measured_by        the command that produces the number; the number is never quoted without it
