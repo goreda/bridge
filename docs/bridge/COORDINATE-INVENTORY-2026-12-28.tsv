@@ -1,0 +1,50 @@
+# The nine documents' product coordinates, counted at the live tip, 2026-12-28 11:12.
+#
+# DEFINITION, first, because the number this inventory is about arrived without one:
+#   31 = the "remaining real coordinates" counter after party 17 landed four rows, measured at bridge fbb1d8ec4 on
+#   2026-12-27 15:23 by tools/coordinate-count.py out of the population that tool names: the public rows of the files
+#   in its FILES list. It is not a count of every coordinate-shaped string in the tree, and it is not a count of the
+#   31 files at the repository root - that coincidence is what made the number look unsourced when it was quoted at
+#   11:04 without its counter and its commit.
+#
+# WHAT MAKES A COORDINATE "REAL", in the counter's own terms (tools/coordinate-count.py, its docstring and its
+# patterns - not the card's words and not mine):
+#   a hit is one of four shapes:
+#     file:line   a product file name with a line number after it      (X.swift:123)
+#     Sources/    a path into the product source tree                  (Sources/GorAV...)
+#     bytes       a byte count                                          (11,718 B / 5984 bytes)
+#     sha         a 40-hex token that does NOT resolve as a commit in this repository
+#   and four things are NAMED AND NOT COUNTED AS HITS, each in its own field because one number that means two things
+#   is the defect the counter exists to stop:
+#     pins40      a 40-hex token that resolves here: a packet pin, which a row is allowed to carry
+#     pins-short  a short revision in a pin position
+#     bare-line   a line number that lost its file name (:92, :317)
+#     product-sha a short revision that resolves as a commit in the product tree
+#     bare-file   a product file name with no path in front (app.js, ObservationSurface.swift)
+#     unresolved-hex  a short hex token that resolves in neither tree: unmeasurable here, and named as such
+#
+# SCOPE, decided by main at 11:12: the card's subject is the nine documents, not every root record. The counter names
+# twelve files today (four of them read zero) and this inventory reports all twelve rather than re-cutting the list;
+# the other twenty-two root records carry the same shapes - 3 866 occurrences, measured separately at 11:11 - and that
+# is a second card and a named finding, not part of this migration.
+#
+# THE THREE NUMBERS main asked for, one line each:
+#   1. what the documents hold today at the live tip: 452 hits
+#   2. what the counter calls real: the same 452 - file:line 159, Sources/ 69, bytes 176, product sha 48
+#   3. in the classes nobody has defined yet: unresolved-hex 631, and pins 648 (17 long + 631 short)
+#
+file	hits	file:line	Sources/	bytes	sha	pins40	pins-short	bare-line	product-sha	unresolved-hex	bare-file
+
+QUEUE-1NS.md	202	103	27	68	4	9	230	350	133	294	72
+QUEUE-IN2TINCT.md	144	45	32	60	7	1	80	429	54	184	71
+docs/DISPATCH.tsv	2	0	0	2	0	0	2	1	0	0	0
+RETURNS-1NS.md	2	0	0	2	0	2	176	0	0	0	0
+RETURNS-IN2TINCT.md	19	0	0	16	3	3	82	11	0	3	0
+LAB-BOARD.md	32	0	1	0	31	0	0	0	29	19	1
+INBOX-1NS.md	44	7	8	26	3	2	42	18	23	123	57
+INBOX-IN2TINCT.md	7	4	1	2	0	0	19	8	25	8	2
+INBOX-1NSTINCT.md	0	0	0	0	0	0	0	0	0	0	0
+INBOX-GOR.md	0	0	0	0	0	0	0	0	0	0	0
+INBOX-GORAV.md	0	0	0	0	0	0	0	0	0	0	0
+INBOX-MIDDOTS.md	0	0	0	0	0	0	0	0	0	0	0
+TOTAL	452	159	69	176	48	17	631	817	264	631	203
