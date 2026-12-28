@@ -43,13 +43,20 @@ def tree_index(trees):
 
 
 def scan(path, index):
-    text = open(path, encoding='utf-8', errors='replace').read()
+    """The note's own words sit inside the file it measures: a counter that scans the whole document counts the
+    record of the measurement as content, and the note then inflates the number it cites (main, 2026-12-28 12:18).
+    The exclusion is structural - every blockquote line, wherever it sits - not a line range, because a range goes
+    wrong the next time the note changes length, which is the same defect as a stated label range."""
+    lines = open(path, encoding='utf-8', errors='replace').read().split('\n')
+    body = [(i + 1, l) for i, l in enumerate(lines) if not l.lstrip().startswith('>')]
+    excluded = len(lines) - len(body)
     hits = []
-    for m in CANDIDATE.finditer(text):
-        tok = m.group(1)
-        if tok in index:
-            hits.append((tok, index[tok][0]))
-    return hits
+    for _, l in body:
+        for m in CANDIDATE.finditer(l):
+            tok = m.group(1)
+            if tok in index:
+                hits.append((tok, index[tok][0]))
+    return hits, excluded
 
 
 def main(argv):
@@ -64,10 +71,11 @@ def main(argv):
     for name in sorted(BRIDGE_INTERNAL):
         index.pop(name, None)
     for path in a.files:
-        hits = scan(path, index)
+        hits, excluded = scan(path, index)
         distinct = {t for t, _ in hits}
         ext = Counter(t.rsplit('.', 1)[-1].lower() for t in distinct)
-        print(f"PRODUCT_NAME_CLASS_FILE {os.path.basename(path)} occurrences={len(hits)} distinct={len(distinct)} "
+        print(f"PRODUCT_NAME_CLASS_FILE {os.path.basename(path)} note_lines_excluded={excluded} "
+              f"occurrences={len(hits)} distinct={len(distinct)} "
               f"by_extension=" + " ".join(f"{e}={n}" for e, n in ext.most_common()))
         if a.by_ext:
             for t, p in sorted({t: p for t, p in hits}.items()):
