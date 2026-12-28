@@ -152,6 +152,13 @@ run_gate python3 tools/test-check-baseline-shrinks.py || { echo "PREPUSH_REFUSED
 run_gate python3 tools/test-check-packet-product-source.py || { echo "PREPUSH_REFUSED the packet product-source gate's own proof fails - either a packet with one Swift file is not refused, or the refusal no longer names the packet and the path"; exit 1; }
 run_gate python3 tools/test-check-ledger-pins.py || { echo "PREPUSH_REFUSED the ledger pin gate's own proof fails - the dated named reference, the ceiling, or the bare-pin refusal is broken"; exit 1; }
 run_gate python3 tools/test-check-public-locators.py || { echo "PREPUSH_REFUSED the locator gate's own proof fails - its ten arms are the difference between a ceiling and a baseline, and a gate whose proof is red cannot judge anything"; exit 1; }
+run_gate python3 tools/test-check-correction-republishes.py || { echo "PREPUSH_REFUSED the correction-republication gate's own proof fails - either a note that lists the names it says are held privately is not refused, or removal stopped being green"; exit 1; }
+# Report mode on purpose, 2026-12-28: the three documents this measures are red today
+# (QUEUE-1NS 75 occurrences / 33 names, QUEUE-IN2TINCT 186 / 91, INBOX-1NS 124 / 44) because
+# the body pass has not run on them yet. Its own proof refuses; its measurement does not,
+# until main says the body pass is done. A gate switched to refusing while known-red stops
+# every unrelated push, which is a stop I do not create by myself.
+python3 tools/check-correction-republishes.py || echo "CORRECTION_REPUBLISHES_NOTE the documents named above still carry names their own note says are held in the private record"
 run_gate python3 tools/check-public-locators.py || { echo "PREPUSH_REFUSED check-public-locators.py found a hex token in public text that does not resolve in this repository; replace it with a label that names where the record lives"; exit 1; }
 # Scoped to the paths this push changes: the full scan costs 39 s on every push and measures the same tree the
 # post-push verification reads in full anyway. The skip is printed on every run - a silent skip is the defect.
