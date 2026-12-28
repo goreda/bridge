@@ -10,9 +10,18 @@
 > Product file names and `Sources/` paths went in the same pass. This repository is public and clonable: anything
 > written here is visible to anyone who reads or clones it, and a commit that removes a name leaves that name in
 > its own history. Containment is the private trees and the packets, not this surface. **The body pass ran on 2026-12-28 12:04:** every row that named a product file now
-> carries a stable label (`file-01` to `file-33`, and `source-path-01` for the one `Sources/` path), the numbers
-> and the verdicts in those rows are untouched. The mapping from a label to the name it replaced is not published
-> here, and no separate map file is kept for it. This file carries no product file name.
+> carries a stable label, the numbers and the verdicts in those rows are untouched. The labels in use are `file-01` to `file-34`, with `file-25` unused (33 labels),
+> printed from the file rather than typed: a range written by hand goes wrong the next time a label is added.
+> `source-path-01` labels one `Sources/` path, and another `Sources/` path still prints raw further down this file,
+> which the sentence here records rather than contradicts.
+>
+> **The mapping from a label to the name it replaced is not published here, and it is recoverable from the rows
+> without being published:** a label appears beside a unique product type name and line numbers, so a reader holding
+> the product tree can resolve it. That is an argument from resolvability, not a byte measurement.
+>
+> **This file does not claim to be free of product file names.** Names of other kinds remain in the rows, and the
+> count is measured by `tools/product-name-class.py` rather than stated here: a number typed into a note is a claim,
+> and the last three claims in this note were wrong.
 >
 > Nothing else in a row was touched: the counts, the verdicts and the dates are as they were.
 

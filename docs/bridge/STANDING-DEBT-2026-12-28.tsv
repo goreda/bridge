@@ -17,6 +17,18 @@
 # carried is as visible on this surface as it was the day before, and correcting a claim changes the honesty of
 # a document, not what the surface carries. A silent gate here is a statement about the documents, not about
 # the coordinates, and anyone who reads it as the second thing has read it wrongly.
+# WHY THE SUBSTITUTIONS STOPPED (main, 2026-12-28 12:13). We stopped substituting because the surface is public and
+# a substitution cannot change that; we kept correcting the sentences because a document that misdescribes itself
+# is the only part of this we could actually fix. Cost against benefit, measured: a computed class gives thousands
+# of substitutions in one file on a public surface whose history already holds every name, and seven locators were
+# corrupted doing a fraction of that work.
+#
+# THE TWO MEASUREMENTS OF THE NAME CLASS DISAGREE, and both are printed rather than reconciled:
+#   suffix class (the 1ns watcher): 93 distinct non-Swift names, 531 occurrences, in QUEUE-1NS.md
+#   resolution class (tools/product-name-class.py over gorav, middots, middots-mailing, kni): 10 distinct, 286
+#     occurrences, and the watcher's five examples - photon.lua, photon-hud.lua, mpv.conf, vr180-look.lua,
+#     whisper.cpp - resolve in none of those four trees, so either a fifth tree holds them or the suffix count is
+#     counting names the product trees do not carry. Until that is settled neither number is quoted alone.
 # class=baseline     it cannot fall by itself; falling needs a decision to re-cut or amend specific packets
 # class=shrinking    ordinary work makes it fall, and the cut-time gate keeps it from growing
 # measured_by        the command that produces the number; the number is never quoted without it
