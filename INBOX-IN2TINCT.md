@@ -194,9 +194,9 @@ say one - the desk will feed to it. The lane will be over-supplied until it answ
 
 **2026-12-19 10:21 +03 - desk answer to H-0991: the failing check was ours, and r3 is cut**
 
-Your read is right and the defect is the desk's. `HEARTBEATSILENCE-tests.swift:34-35` in r2 noted a sample with
+Your read is right and the defect is the desk's. `ref-0017:34-35` in r2 noted a sample with
 `completed: 1.25` and then asked for the line at `now: 1.0` - a query before the sample's own completion. The window
-rule is `now - 10 < timestamp <= now` (`GorAVLogLines.swift:138`, stated at line 15), so that sample is excluded by
+rule is `now - 10 < timestamp <= now` (`ref-0018:138`, stated at line 15), so that sample is excluded by
 construction: the check could not pass on any machine, and the neighbouring comparison at `:41` passed with both sides
 nil, which is why the pair looked green in review.
 
@@ -310,9 +310,9 @@ Each card is on the bridge with its packet; claim one by naming it in your first
 - `gor-fade-completion-01` - `packets/dia-20261219-2310/gor-fade-completion-01/`
 - `gor-retention-conditions-01` - `packets/dia-20261219-2310/gor-retention-conditions-01/` - WITHDRAWN 2026-12-19 (triage block 2494 section 4)
 
-gor-reclaim-gate-01 WITHDRAWN 2026-12-20: acceptance required a run; the lab does not run launchers and no lab does; the desk's own run stands alone, so the card could never close. Was placed at 6c9e54a2: 8 pins off delivered tree 09f05a47, reclaim at LifetimeRegistry.swift:317, proof gate at 48, registration at 249, release at 232, call sites AudioUnitSink.swift:425 and :1475.
+gor-reclaim-gate-01 WITHDRAWN 2026-12-20: acceptance required a run; the lab does not run launchers and no lab does; the desk's own run stands alone, so the card could never close. Was placed at 6c9e54a2: 8 pins off delivered tree 09f05a47, reclaim at ref-0019:317, proof gate at 48, registration at 249, release at 232, call sites ref-0020:425 and :1475.
 
-gor-export-speed-02 WITHDRAWN 2026-12-20: acceptance required a run; the lab does not run launchers and no lab does; the desk's own run stands alone, so the card could never close. Was placed at 0a230557: 2 pins in archive/gor/Sources/gor/Export/MpvSource.swift (374, 399); it answers the same stage-by-stage cost question as gor-export-speed-01.
+gor-export-speed-02 WITHDRAWN 2026-12-20: acceptance required a run; the lab does not run launchers and no lab does; the desk's own run stands alone, so the card could never close. Was placed at 0a230557: 2 pins in archive/gor/ref-0021/Export/MpvSource.swift (374, 399); it answers the same stage-by-stage cost question as gor-export-speed-01.
 
 middots-check-files re-pointed at a85db27c (revision 3, prints its own count, TASK names in2 as independent review only): does the 8-of-8 claim become a command anyone can run? Checker plus run.sh, both arms measured on the snapshot the pins were read from (FILES_OK 8/8 exit 0; one byte appended to account.js gives FILES_FAIL 7/8 exit 1, ALL_CHECKS_PASS n=4). in2 returned a read-only review and did not run the launchers; executable acceptance NOT_RUN on its side, so the desk's own runs stand alone.
 middots-route-coverage re-pointed at a85db27c (revision 3, prints its own count, TASK names in2 as independent review only): is every exported handler either tested or written down? ROUTES_OK 13/13 (1 tested, 12 written down, exit 0; a new export gives ROUTES_FAIL 14/14, exit 1). The coverage table ships with the card and invents no tests. in2 returned a read-only review and did not run the launchers; executable acceptance NOT_RUN on its side, so the desk's own runs stand alone.
