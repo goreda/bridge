@@ -81,14 +81,14 @@ BULK_H = ['# bulk-marker-from 2026-12-28']
 d, head = fixture(['packets/a.md\tgoreda/bridge@deadbeef1\ta\t2026-11-21T18:55:02+03:00'],
                   ceiling=[(LEDGER, 2)], header=DATED_H, head_decl=BULK_H)
 arm('standing debt below its ceiling passes and names its slack', d, 0,
-    ['LEDGER_PINS_CEILING_SLACK', 'covered_by_head=1', 'LEDGER_PINS_OK'])
+    ['LEDGER_PINS_CEILING_SLACK', 'declared_bulk=1', 'LEDGER_PINS_DECLARED'])
 d, head = fixture(['packets/a.md\tgoreda/bridge@deadbeef1\ta\t2026-11-21T18:55:02+03:00'],
                   ceiling=[(LEDGER, 1)], header=DATED_H, head_decl=BULK_H)
-arm('standing debt exactly at its ceiling passes silently', d, 0, ['covered_by_head=1', 'LEDGER_PINS_OK'])
+arm('standing debt exactly at its ceiling is declared, not green', d, 0, ['declared_bulk=1', 'LEDGER_PINS_DECLARED'])
 d, head = fixture(['packets/a.md\tgoreda/bridge@deadbeef1\ta\t2026-11-21T18:55:02+03:00',
                    'packets/b.md\tgoreda/bridge@deadbeef2\tb\t2026-11-20T10:00:00+03:00'],
                   ceiling=[(LEDGER, 1)], header=DATED_H, head_decl=BULK_H)
-arm('a ledger above its ceiling is refused', d, 1, ['covered_by_head=2', 'LEDGER_PINS_GREW', 'LEDGER_PINS_RED'])
+arm('a ledger above its ceiling is refused', d, 1, ['declared_bulk=2', 'LEDGER_PINS_GREW', 'LEDGER_PINS_RED'])
 
 # 7. a ledger with no ceiling row cannot pass unreviewed.
 d, head = fixture(['packets/a.md\tgoreda/bridge@{HEAD}\ta'], ceiling=[])
@@ -100,8 +100,8 @@ DATED = 'path\tsource repo@sha\tcard\tplaced_at\n'
 BULK = ['# bulk-marker-from 2026-12-28']
 d, head = fixture(['packets/old.md\tgoreda/bridge@deadbeef1\ta\t2026-11-21T18:55:02+03:00'],
                   ceiling=[(LEDGER, 1)], header=DATED, head_decl=BULK)
-arm('a row dated before the bulk marker is covered by the head', d, 0,
-    ['covered_by_head=1', 'bare_unresolved=0', 'LEDGER_PINS_OK'])
+arm('a row dated before the bulk marker is DECLARED, and the verdict says so', d, 0,
+    ['declared_bulk=1', 'bare_unresolved=0', 'LEDGER_PINS_DECLARED'])
 
 d, head = fixture(['packets/new.md\tgoreda/bridge@deadbeef1\ta\t2026-12-28T09:00:00+03:00'],
                   ceiling=[(LEDGER, 0)], header=DATED, head_decl=BULK)
@@ -112,7 +112,7 @@ d, head = fixture(['packets/old.md\tgoreda/bridge@deadbeef1\ta\t2026-11-21T18:55
                    'packets/older.md\tgoreda/bridge@deadbeef2\tb\t2026-11-20T10:00:00+03:00'],
                   ceiling=[(LEDGER, 1)], header=DATED, head_decl=BULK)
 arm('a back-dated row cannot grow the covered count past its ceiling', d, 1,
-    ['covered_by_head=2', 'LEDGER_PINS_COVERED_GREW', 'LEDGER_PINS_RED'])
+    ['declared_bulk=2', 'LEDGER_PINS_COVERED_GREW', 'LEDGER_PINS_RED'])
 
 # 9. the online path: the gate fetches the tips it names, and its two new failure modes are separate sentences.
 # 2026-12-28: before this, the gate took tips from `git ls-remote` and objects from whichever clone ran it, so in a
@@ -181,7 +181,29 @@ try:
 finally:
     sys.argv, sys.stdout = saved_argv, saved_out
 out = buf.getvalue()
-ok = rc == 1 and 'LEDGER_PINS_INCOMPLETE_OBJECTS' in out and 'LEDGER_PINS_RED' in out and 'LEDGER_PINS_NOT_RUN' not in out
+# A PIN THAT NAMES ANOTHER REPOSITORY IS RESOLVED AGAINST THAT REPOSITORY (main, 2026-12-28 16:48): a bridge oracle
+# cannot resolve a `goreda/instinct@` pin by construction. When the named repository is not cloned here the pin is
+# UNMEASURABLE - counted and named, not red - because a pin is not broken by the machine it is read on. The negative
+# side of the same arm is the uncloned repo NOT being silently counted as resolved.
+_d = tempfile.mkdtemp()
+os.makedirs(os.path.join(_d, 'docs'), exist_ok=True)
+_led = os.path.join(_d, 'docs', 'CROUPIER.tsv')
+_hdr = 'card\tsource repo@sha\tdispatched_at\tstatus\n'
+_row = 'a-card\tgoreda/not-on-this-box@' + 'a' * 40 + '\t2026-12-28T10:00:00+0300\tunlanded\n'
+open(_led, 'w').write('# bulk-marker-from 2026-12-01\n' + _hdr + _row)
+os.makedirs(os.path.join(_d, 'docs', 'bridge'), exist_ok=True)
+_rel = os.path.relpath(os.path.join(_d, 'docs', 'CROUPIER.tsv'), os.path.dirname(HERE))
+open(os.path.join(_d, 'docs', 'bridge', 'LEDGER-PIN-CEILING.tsv'), 'w').write(
+    'ledger\tbare_unresolved\tmeasured\n%s\t0\t2026-12-28\n' % _rel)
+_p = subprocess.run([sys.executable, CHECK, os.path.join(_d, 'docs', 'CROUPIER.tsv'), '--offline',
+                     '--ceiling', os.path.join(_d, 'docs', 'bridge', 'LEDGER-PIN-CEILING.tsv')],
+                    capture_output=True, text=True)
+_out = _p.stdout
+_good = _p.returncode == 0 and 'unmeasurable=1' in _out and 'LEDGER_PINS_UNMEASURABLE' in _out and 'resolved=1' not in _out
+print(('OK  ' if _good else 'FAIL') + ' a pin naming an uncloned repository is unmeasurable, not resolved and not red -> rc=%d' % _p.returncode)
+_arm_ok = _good
+
+ok = _arm_ok and rc == 1 and 'LEDGER_PINS_INCOMPLETE_OBJECTS' in out and 'LEDGER_PINS_RED' in out and 'LEDGER_PINS_NOT_RUN' not in out
 print(('OK ' if ok else 'FAIL ') + 'a fetched tip this clone cannot open is a finding, not a NOT_RUN'
       + ('' if ok else ': rc=%d out=%s' % (rc, out.strip()[:400])))
 if not ok:

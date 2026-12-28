@@ -36,6 +36,13 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PIN = re.compile(r'@([0-9a-f]{7,40})\b')
+# THE PIN NAMES ITS OWN REPOSITORY (main, 2026-12-28 16:48, on a measurement): the column is `source repo@sha` and it
+# carries a repo on every row - `goreda/bridge@`, `bridge@`, `goreda/instinct@`. Resolving all of them against the
+# bridge meant a pin that names another repository could not resolve by construction, and the gate used an oracle that
+# did not cover the population it judged. The repo is read per row now; the two spellings of one repo are one repo.
+PIN_PAIR = re.compile(r'([A-Za-z0-9_.\-]+(?:/[A-Za-z0-9_.\-]+)?)@([0-9a-f]{7,40})\b')
+OWN_REPOS = {'bridge': 'goreda/bridge'}          # spellings that mean this repository
+OTHER_CLONES = {'goreda/instinct': '/home/sandbox/work/instinct'}
 MARKER = re.compile(r'unresolved-pin\(\s*(\d{4}-\d{2}-\d{2})\s*:\s*([^)]+)\)')
 SOURCE_COLUMN = 'source repo@sha'
 
@@ -109,6 +116,41 @@ def resolves(ids, tok):
     return i < len(ids) and ids[i].startswith(tok)
 
 
+def repo_of(cell):
+    """(repository, sha) for the pin this cell carries, or (None, sha) when the cell names no repository."""
+    m = PIN_PAIR.search(cell)
+    if m:
+        return m.group(1), m.group(2)
+    m = PIN.search(cell)
+    return None, (m.group(1) if m else None)
+
+
+def resolves_in_named(repo, tok, cache={}):
+    """Resolve a pin against the repository its own row names. Returns 'resolved', 'unreachable' or 'unmeasurable'.
+
+    'unmeasurable' is its own word on purpose: a repository that is not cloned here is not a resolved pin and not a
+    broken one, and folding it into either would be the same defect this gate exists to catch.
+    """
+    if repo is None:
+        return 'unmeasurable'
+    norm = OWN_REPOS.get(repo, repo)
+    if norm == OWN_REPOS['bridge']:
+        return 'bridge'
+    path = OTHER_CLONES.get(norm)
+    if not path or not os.path.isdir(path):
+        return 'unmeasurable'
+    key = (norm, tok)
+    if key in cache:
+        return cache[key]
+    have = subprocess.run(['git', '-C', path, 'cat-file', '-e', '%s^{commit}' % tok], capture_output=True).returncode == 0
+    if not have:
+        cache[key] = 'unreachable'
+        return 'unreachable'
+    reach = subprocess.run(['git', '-C', path, 'branch', '-r', '--contains', tok], capture_output=True, text=True).stdout.strip()
+    cache[key] = 'resolved' if reach else 'unreachable'
+    return cache[key]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('ledger', nargs='?', default=os.path.join('docs', 'CROUPIER.tsv'))
@@ -175,7 +217,8 @@ def main():
     if ids is None:
         print('LEDGER_PINS_RED')
         return 1
-    rows = pins = resolved = marked = covered = 0
+    rows = pins = resolved = marked = covered = malformed = unmeasurable = 0
+    unmeasurable_repos = set()
     findings = []
     for n, line in enumerate(lines[start:], start=start + 1):
         if not line.strip() or line.startswith('#'):
@@ -184,13 +227,28 @@ def main():
         cells = line.split('\t')
         if col >= len(cells):
             continue
-        m = PIN.search(cells[col])
-        if not m:
+        repo, tok = repo_of(cells[col])
+        if not tok:
             continue
         pins += 1
-        tok = m.group(1)
-        if resolves(ids, tok):
+        # MALFORMED is a pin that cannot be an object name at all; a SHORT sha is not malformed - it is an abbreviation
+        # that resolves by prefix, which is how the 1315 short pins in this ledger resolved before this change. Reading
+        # short as malformed turned 1315 resolvable pins into a defect class, which is a worse error than the one I was
+        # fixing. The counter stays, at zero, so a genuinely unparseable pin has a name to arrive under.
+        named = resolves_in_named(repo, tok)
+        if named == 'bridge':
+            if resolves(ids, tok):
+                resolved += 1
+                continue
+        elif named == 'resolved':
             resolved += 1
+            continue
+        elif named == 'unmeasurable':
+            # THE ROW NAMES A REPOSITORY THIS BOX DOES NOT CARRY: neither resolved nor refused. It is counted and named,
+            # not turned red - a pin is not broken because a machine lacks the clone, and calling that a finding would
+            # make the gate's colour depend on which machine ran it.
+            unmeasurable += 1
+            unmeasurable_repos.add(repo or '(no repo named)')
             continue
         if MARKER.search(line):
             marked += 1
@@ -237,29 +295,49 @@ def main():
     gitdir = git('rev-parse', '--absolute-git-dir').stdout.strip() or 'unknown'
     print('LEDGER_PINS_READS ledger=%s oracle=%s tips=%d objects=%d ceiling=%s objects_from=clone:%s'
           % (key, where, len(tips), len(ids), row if row is not None else 'absent', gitdir))
-    print('LEDGER_PINS rows=%d pins=%d resolved=%d marked=%d covered_by_head=%d bare_unresolved=%d bulk_marker_from=%s'
-          % (rows, pins, resolved, marked, covered, bare, bulk_from or 'none'))
+    # FOUR STATUSES, NOT TWO (main, 2026-12-28 16:48): a declared row is not a resolved row, and the counter is named
+    # for what it does - it counts rows dated before the bulk declaration, and it never opens the pin.
+    print('LEDGER_PINS rows=%d pins=%d resolved=%d declared_bulk=%d marked=%d malformed=%d unmeasurable=%d '
+          'bare_unresolved=%d bulk_marker_from=%s'
+          % (rows, pins, resolved, covered, marked, malformed, unmeasurable, bare, bulk_from or 'none'))
     if row is None:
         print('LEDGER_PINS_NO_CEILING %s has no row in docs/bridge/LEDGER-PIN-CEILING.tsv, so a new ledger cannot pass '
               'unreviewed' % args.ledger)
         print('LEDGER_PINS_RED')
         return 1
     if covered > row:
-        print('LEDGER_PINS_COVERED_GREW covered_by_head=%d ceiling=%d - a row dated before the bulk marker is covered '
+        print('LEDGER_PINS_COVERED_GREW declared_bulk=%d ceiling=%d - a row dated before the bulk marker is declared '
               'only up to the ceiling, so a back-dated row cannot slip under the head declaration' % (covered, row))
     if bare:
-        for n, tok in findings[:40]:
-            print('%s:%d LEDGER_PIN_UNRESOLVED carries %r - the pin resolves in no ref of %s, and the row does not say '
-                  'so. Write it as unresolved-pin(<date>: <reason>), or fix the pin.' % (key, n, tok, where))
+        for finding in findings[:40]:
+            n, tok = finding[0], finding[1]
+            why = finding[2] if len(finding) > 2 else None
+            if why:
+                print('%s:%d LEDGER_PIN_UNMEASURABLE carries %r - the row names %s, which this box does not carry, so '
+                      'the pin was neither resolved nor refused' % (key, n, tok, why.split(':', 1)[1]))
+            else:
+                print('%s:%d LEDGER_PIN_UNRESOLVED carries %r - the pin resolves in no ref of %s, and the row does not '
+                      'say so. Write it as unresolved-pin(<date>: <reason>), or fix the pin.' % (key, n, tok, where))
     if bare or covered > row:
-        print('LEDGER_PINS_GREW bare_unresolved=%d covered_by_head=%d ceiling=%d - the ceiling may only go down'
+        print('LEDGER_PINS_GREW bare_unresolved=%d declared_bulk=%d ceiling=%d - the ceiling may only go down'
               % (bare, covered, row))
         print('LEDGER_PINS_RED')
         return 1
     if covered < row:
-        print('LEDGER_PINS_CEILING_SLACK covered_by_head=%d ceiling=%d - lower the row to what the ledger carries now'
+        print('LEDGER_PINS_CEILING_SLACK declared_bulk=%d ceiling=%d - lower the row to what the ledger carries now'
               % (covered, row))
-    print('LEDGER_PINS_%s' % ('OK' if not bare else 'RED'))
+    # A GREEN THAT HIDES 6463 DECLARED ROWS IS NOT A GREEN (main, 2026-12-28 16:48): the verdict word names the state.
+    # OK means every pin resolved; DECLARED means the ledger declares rows it cannot resolve, and says how many. Both
+    # exit 0 - a declared row is an honest record - but a reader can tell which run they are looking at.
+    if unmeasurable:
+        print('LEDGER_PINS_UNMEASURABLE count=%d repos=%s - the rows name these repositories and this box carries no '
+              'clone of them, so those pins were neither resolved nor refused' % (unmeasurable, ','.join(sorted(unmeasurable_repos))))
+    if declared_or_malformed := (covered or malformed or unmeasurable):
+        print('LEDGER_PINS_DECLARED declared_bulk=%d malformed=%d unmeasurable=%d resolved=%d exit=0 - the ledger '
+              'declares the rows it cannot resolve and the reason is in its header; this is not a green, and the '
+              'ceiling may only go down' % (covered, malformed, unmeasurable, resolved))
+        return 0
+    print('LEDGER_PINS_OK resolved=%d pins=%d exit=0 - every pin resolved in the repository its own row names' % (resolved, pins))
     return 0
 
 
