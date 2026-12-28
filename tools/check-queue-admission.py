@@ -236,8 +236,14 @@ def main(argv):
           % (len(dirs), ok + red, ok, red, legacy, by_patch, by_report))
     write_log(root, ok + red, ok, red, legacy, by_patch, by_report)
     findings, oldest_h = record_and_judge(refusals, full_run)
-    print("verdict=%s queue_admission packets=%d judged=%d ok=%d red=%d legacy=%d findings=%d oldest_h=%.1f base=%s"
-          % ("OK" if red == 0 else "RED", len(dirs), ok + red, ok, red, legacy, findings, oldest_h, tree_id(root)))
+    # THE VERDICT LINE CARRIES THE VERDICT (main, 2026-12-28 16:23): the exit reads `red`, and this line also printed
+    # findings= and oldest_h= - a count and an age that cannot move it. They are the refusal record this run wrote, so
+    # they get their own line and their own name, and the verdict line carries the code the process returns.
+    print("QUEUE_ADMISSION_RECORD findings=%d oldest_h=%.1f - the refusal record this run wrote; bookkeeping, and it "
+          "does not move the verdict, which reads red" % (findings, oldest_h))
+    print("verdict=%s queue_admission packets=%d judged=%d ok=%d red=%d legacy=%d base=%s exit=%d"
+          % ("OK" if red == 0 else "RED", len(dirs), ok + red, ok, red, legacy, tree_id(root),
+             0 if red == 0 else 1))
     return 0 if red == 0 else 1
 
 
