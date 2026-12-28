@@ -160,7 +160,7 @@ def case_coordinate_refused():
     """b - a debt row carrying a product path is refused."""
     root = tempfile.mkdtemp()
     make_repo(root)
-    write_debt(root, [("Sources/gor/Viewport/CropDetector.swift:12", "absent_from_examined_refs", 1)])
+    write_debt(root, [("modules/example/SomeFile.swift:12", "absent_from_examined_refs", 1)])
     commit(root, "B: a debt row that carries a coordinate")
     out = gate(root)
     return ("b-coordinate-refused", "DEBT_CARRIES_COORDINATE" in out.stdout or "DEBT_ROW_SHAPE" in out.stdout,

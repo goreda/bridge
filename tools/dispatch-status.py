@@ -170,8 +170,13 @@ def main():
         if not os.path.exists(vpath):
             print('ACCEPTANCE_VALUES_MISSING no vocabulary at docs/bridge/ACCEPTANCE-VALUES.tsv')
             return 2
-        words = [r['value'].strip() for r in _csv.DictReader(open(vpath, encoding='utf-8'), delimiter='\t')
-                 if (r.get('value') or '').strip()]
+        # A value the vocabulary marks HISTORICAL is no longer written, so it is printed with that label instead of
+        # beside a live counter: `accepted=0` read as "nobody accepted anything" while the two states that replaced it
+        # sat on the same line (main, 2026-12-27 20:33).
+        vocab = list(_csv.DictReader(open(vpath, encoding='utf-8'), delimiter='\t'))
+        words = [r['value'].strip() for r in vocab if (r.get('value') or '').strip()]
+        historical = {r['value'].strip() for r in vocab
+                      if 'HISTORICAL' in ' '.join(str(v) for v in r.values()).upper()}
         if not words:
             print('ACCEPTANCE_VALUES_EMPTY docs/bridge/ACCEPTANCE-VALUES.tsv names no value')
             return 2
@@ -185,8 +190,10 @@ def main():
                 bad += 1
                 print('ACCEPTANCE_UNRECOGNISED %s %r (one of %s)'
                       % (r[idx['card']] if len(r) > idx['card'] else '?', v[:40], ' / '.join(words)))
+        def render(w):
+            return '%s=%d%s' % (w, tally[w], ' (historical)' if w in historical else '')
         print('ACCEPTANCE rows=%d %s unrecognised=%d'
-              % (len(rows), ' '.join('%s=%d' % (w, tally[w]) for w in words), bad))
+              % (len(rows), ' '.join(render(w) for w in words), bad))
         return 0 if bad == 0 else 1
     pdirs, rdirs, rnv = packet_dirs(), return_dirs(), rnv_cards()
     detail = {k: [] for k in counts}
