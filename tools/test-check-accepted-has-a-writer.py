@@ -9,8 +9,11 @@ and a fourth that is not a case but a guard: an old row (dispatched before the d
 passed.
 """
 import importlib.util
+import os
 import pathlib
+import subprocess
 import sys
+import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("gate", ROOT / "tools" / "check-accepted-has-a-writer.py")
@@ -60,6 +63,27 @@ def main():
     f, judged, _ = gate.judge(old_cell, old_cell[0], packets_root="/nonexistent")
     good = any(x.startswith("ACCEPTED_NO_WRITER status-only") for x in f) and judged == 1
     print(("OK  " if good else "FAIL") + " case 5: the word in the older cell alone is still accepted -> %s" % (f[:1] or "nothing"))
+    ok &= good
+
+    # case 6, the exit-state arm (main, 2026-12-28 16:23): an empty ledger is NOT-JUDGED, and it must say so with 77
+    # rather than 1, because 1 read as "the rule was broken" when nothing had been judged. Case 7 is the negative arm
+    # beside it: a ledger that carries a violating row must still exit 1, so 77 cannot become a quiet way out.
+    tmp = tempfile.mkdtemp()
+    os.makedirs(os.path.join(tmp, 'docs'), exist_ok=True)
+    ledger = os.path.join(tmp, 'docs', 'DISPATCH.tsv')
+    open(ledger, 'w').close()
+    p = subprocess.run([sys.executable, str(ROOT / 'tools' / 'check-accepted-has-a-writer.py')],
+                       capture_output=True, text=True, cwd=tmp)
+    good = p.returncode == 77 and 'judged=0' in p.stdout and 'exit=77' in p.stdout
+    print(("OK  " if good else "FAIL") + " case 6: an empty ledger is not-judged, exit=77 -> rc=%d %s"
+          % (p.returncode, (p.stdout.strip().splitlines() or [''])[-1][:90]))
+    ok &= good
+    with open(ledger, 'w') as fh:
+        fh.write('\t'.join(HEADER) + '\n' + '\t'.join(row('no-writer', 'accepted-verdict-no-writer', 'the middots seat', '-')) + '\n')
+    p = subprocess.run([sys.executable, str(ROOT / 'tools' / 'check-accepted-has-a-writer.py')],
+                       capture_output=True, text=True, cwd=tmp)
+    good = p.returncode == 1 and 'ACCEPTED_NO_WRITER' in p.stdout
+    print(("OK  " if good else "FAIL") + " case 7: a violating row still exits 1 -> rc=%d" % p.returncode)
     ok &= good
 
     print("TEST_ACCEPTED_WRITER_" + ("OK" if ok else "FAILED"))

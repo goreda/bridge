@@ -97,8 +97,11 @@ def main(argv):
     with open("docs/DISPATCH.tsv", encoding="utf-8", newline="") as f:
         rows = list(csv.reader(f, delimiter="\t"))
     if not rows:
-        print("ACCEPTED_WRITER_NO_LEDGER docs/DISPATCH.tsv is empty, so this gate judged nothing")
-        return 1
+        # NOT-JUDGED IS ITS OWN STATE (main, 2026-12-28 16:23): this returned 1, so a ledger that could not be read
+        # looked like a ledger that failed the rule. 77 says nothing was judged; the line carries the code it returns,
+        # and a reader can tell "I looked and it is broken" from "I did not look".
+        print("ACCEPTED_WRITER_NO_LEDGER docs/DISPATCH.tsv is empty, so this gate judged nothing judged=0 exit=77")
+        return 77
     findings, judged, older = judge(rows, rows[0], only)
     for f in findings:
         print(f)
