@@ -768,11 +768,16 @@ def main(argv=None):
     if a.changed:
         # The pre-push mode never goes quiet about the tree: the full count rides along as one note, so a push that
         # passed still says how much product source the public tree carries.
-        print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d list=%d list_carried=%d list_new=%d list_fixed=%d '
-              'full_tree_findings=%d base=%s'
-              % (len(targets), findings, list_findings, list_carried, list_new, list_fixed,
-                 full_tree_count(root, allow, allow_r4), _base))
-        print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list" counts facts about this gate\'s own allow list, which no longer matches the tree. The two are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
+        # THE LINE PRINTS THE VARIABLE THE EXIT READS (main, 2026-12-28 16:23): the exit is
+        # `findings or list_bad`, and list_bad is list_new + list_fixed + debt_errors + list_rose. The line printed
+        # list= (a different count) and neither list_bad nor two of its components, so a reader could not tell which
+        # number had refused the push. All of it is here now, and the code the process returns is on the line.
+        print('BRIDGE_NO_SOURCE_PREPUSH changed=%d findings=%d list_stale=%d list_bad=%d list_carried=%d list_new=%d '
+              'list_fixed=%d debt_errors=%d list_rose=%d full_tree_findings=%d base=%s exit=%d'
+              % (len(targets), findings, list_findings, list_bad, list_carried, list_new, list_fixed,
+                 len(debt_errors), list_rose, full_tree_count(root, allow, allow_r4), _base,
+                 1 if (findings or list_bad) else 0))
+        print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list_stale" counts facts about this gate\'s own allow list, which no longer matches the tree. The exit reads findings and list_bad, and list_bad is list_new + list_fixed + debt_errors + list_rose: the two classes are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
         return 1 if (findings or list_bad) else 0
     if residue_rows:
         # Two numbers, two sets, said out loud (main, 2026-12-27): the count this gate refuses on is not the total,
@@ -795,11 +800,12 @@ def main(argv=None):
     # once, so a reader comparing them cannot read the gap as a regression.
     print('BRIDGE_NO_SOURCE_UNITS files= counts files examined; findings= counts refusals among them; full_tree= counts '
           'path hits in record files and can exceed the file count, because one record may carry many paths')
-    print('BRIDGE_NO_SOURCE files=%d findings=%d list=%d list_carried=%d list_new=%d list_fixed=%d allow=%d '
-          'sha-allow=%d used=%d unused=%d cells=%d'
-          % (len(targets), findings, list_findings, list_carried, list_new, list_fixed, len(allow),
-             len(sha_allow), len(sha_used), sha_unused, sha_cells + len(sha_covered)))
-    print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list" counts facts about this gate\'s own allow list, which no longer matches the tree. The two are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
+    print('BRIDGE_NO_SOURCE files=%d findings=%d list_stale=%d list_bad=%d list_carried=%d list_new=%d list_fixed=%d '
+          'debt_errors=%d list_rose=%d allow=%d sha-allow=%d used=%d unused=%d cells=%d exit=%d'
+          % (len(targets), findings, list_findings, list_bad, list_carried, list_new, list_fixed, len(debt_errors),
+             list_rose, len(allow), len(sha_allow), len(sha_used), sha_unused, sha_cells + len(sha_covered),
+             1 if (findings or list_bad) else 0))
+    print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list_stale" counts facts about this gate\'s own allow list, which no longer matches the tree. The exit reads findings and list_bad, and list_bad is list_new + list_fixed + debt_errors + list_rose: the two classes are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
     return 1 if (findings or list_bad) else 0
 
 
