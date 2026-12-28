@@ -7,10 +7,28 @@ import sys
 import tempfile
 
 
+def git_fixture(root):
+    """The gate refuses a base it cannot resolve, and reads the cut as the files this tree adds.
+
+    So the fixture is a checkout with a base commit, origin/main pinned to it, and the packet written afterwards -
+    the packet files are then the cut. A bare directory answered BASE_UNRESOLVED_RED (correctly) and measured that
+    refusal instead of the rule; a fixture committed after the packet files answered NOTHING_TO_MEASURE, because
+    nothing was new.
+    """
+    (root / "README.md").write_text("fixture\n", encoding="utf-8")
+    subprocess.run(["git", "init", "-q"], cwd=str(root), capture_output=True)
+    subprocess.run(["git", "add", "-A"], cwd=str(root), capture_output=True)
+    subprocess.run(["git", "-c", "user.email=d@e", "-c", "user.name=d", "commit", "-qm", "fixture"],
+                   cwd=str(root), capture_output=True)
+    head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+    subprocess.run(["git", "-C", str(root), "update-ref", "refs/remotes/origin/main", head], capture_output=True)
+
+
 def case(files):
     with tempfile.TemporaryDirectory() as d:
         root = pathlib.Path(d)
         pkt = root / "packets" / "dia-20261223-0345" / "a-card"
+        git_fixture(root)
         for rel in files:
             f = pkt / rel
             f.parent.mkdir(parents=True, exist_ok=True)
@@ -35,6 +53,8 @@ def marker_case(queue_line):
         subprocess.run(["git", "init", "-q"], cwd=str(root), capture_output=True)
         subprocess.run(["git", "add", "-A"], cwd=str(root), capture_output=True)
         subprocess.run(["git", "-c", "user.email=d@e", "-c", "user.name=d", "commit", "-qm", "base"], cwd=str(root), capture_output=True)
+        head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        subprocess.run(["git", "-C", str(root), "update-ref", "refs/remotes/origin/main", head], capture_output=True)
         (pkt / "SUPERSEDED.md").write_text("superseded\n", encoding="utf-8")
         (pkt / "MANIFEST.tsv").write_text("path\tbytes\tsha256\trole\n", encoding="utf-8")
         env = dict(os.environ, CUT_ROOT=str(root))
