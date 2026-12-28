@@ -59,7 +59,23 @@ if not ok:
     fails += 1
 shutil.rmtree(d, ignore_errors=True)
 
-print('checks=2 fails=%d' % fails)
+# 3. the branch that was removed: a packet carrying a Swift file AND a DISPATCH row naming a basis is still RED.
+# This is the exact allowance deleted on 2026-12-28 (BLOCK 2536 supersedes the 2026-12-22 rule), and a deletion
+# without a probe is how a branch comes back.
+d = fixture({'packets/dia-20261228-9997/probe-basis/TASK.md': '# card\n',
+             'packets/dia-20261228-9997/probe-basis/files/BasisProbe.swift': 'let y = 2\n',
+             'docs/bridge/SOURCE-BASIS.tsv': 'packet\tclass\tlab\tdecision\n'
+                                             'packets/dia-20261228-9997/probe-basis\tpre-decision\t1ns\t2026-12-22\n',
+             'docs/DISPATCH.tsv': 'card\tlab\tpacket_commit\nprobe-basis\t1ns\tabc1234\n'})
+rc, out = run(d)
+ok = rc != 0 and 'PACKET_PRODUCT_SOURCE_REFUSED' in out and 'dia-20261228-9997' in out
+print('OK a packet with a Swift file and a named basis is still refused' if ok
+      else 'FAIL the removed basis branch still saves a packet: rc=%d %s' % (rc, out.strip()[:400]))
+if not ok:
+    fails += 1
+shutil.rmtree(d, ignore_errors=True)
+
+print('checks=3 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)

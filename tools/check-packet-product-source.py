@@ -2,9 +2,11 @@
 """A packet that carries product source must say, in public, what basis it travels under.
 
 The bridge is public (measured 2026-12-24: api.github.com/repos/goreda/bridge returns private=false) and the
-product tree is not. So a packet carrying product source publishes it. The owner's 2026-12-22 decision is that
-source may travel with a lab card; what nobody wrote down is which decision a given packet travels under. This
-gate makes each new packet say it: the DISPATCH row for the card must name the lab and the basis.
+product tree is not. So a packet carrying product source publishes it, and as of the owner's BLOCK 2536 of 2026-12-25
+01:25 the answer is not "name a basis" but "it does not travel this way": product source leaves the public bridge and
+travels over i2i, and the labs work from whole trees. The 2026-12-22 rule this gate was built around covered excerpts,
+and a whole file is not an excerpt - so the basis branch is removed, and a packet carrying product source is refused
+unconditionally.
 
 Scope and shape:
   - every packet directory under packets/ at HEAD is measured, one classification per carried file;
@@ -203,12 +205,19 @@ def main(argv=None):
         total_files += len(carried_files)
         total_bytes += sum(s for _, s, _t in carried_files)
         card = p.split("/")[-1]
-        # 2026-12-24 (main): the basis is a value in SOURCE-BASIS.tsv, never prose in a row. A gate that read the
-        # words "2026-12-22" out of a DISPATCH row went green because a sentence was there and red when the
-        # sentence changed, and the sentence was never the fact. No gate may decide anything from free prose.
-        basis = "named" if p in basis_by_packet else ""
-        if not basis:
-            findings.append((p, len(carried_files), sum(s for _, s, _t in carried_files), card in rows))
+        # 2026-12-28 (main, 11:39): THE BASIS BRANCH IS GONE, and this comment says which decision superseded which
+        # so a later reader does not find the old rule in the history and wonder whether it was dropped by accident.
+        #
+        # The branch came from 2026-12-22: source may travel with a lab card when the packet's DISPATCH row names the
+        # basis. On 2026-12-25 01:25 the owner superseded it in BLOCK 2536 - "bridge visibility is decided: product
+        # source leaves the public bridge and travels over i2i, and the labs work from whole trees" - and the reason is
+        # a distinction he drew himself: the earlier rule was written about EXCERPTS, and 67 whole Swift bodies and 7
+        # source diffs are not excerpts. A row naming a basis cannot convert a whole file into an excerpt.
+        #
+        # So a packet that carries product source is a finding, and there is no branch a row can satisfy. What was
+        # already in the tree before today is carried by the gate's baseline, which may only shrink; that is inherited
+        # debt and not an allowance, and a NEW packet cannot reach it by writing a sentence.
+        findings.append((p, len(carried_files), sum(s for _, s, _t in carried_files), card in rows))
     # 2026-12-24 (main): a packet that carries source and names no basis is not one thing. Two classes are
     # registered in the bridge, and each is checked in both directions so neither can absorb a new packet
     # quietly:
