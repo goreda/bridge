@@ -1,9 +1,10 @@
-# Packets that carried product source on the public bridge when the gate went in (2026-12-24), plus the packets
-# that the basis branch was excusing when that branch was removed on 2026-12-28 (BLOCK 2536 of 2026-12-25
-# 01:25 supersedes the 2026-12-22 rule: product source leaves the public bridge and travels over i2i, and a
-# row naming a basis cannot convert a whole file into an excerpt). The population did not change when the
-# rule did - these packets always carried source. The list may only shrink, and no new packet can reach it by
-# naming a basis, because there is no longer a branch that reads one.
+#
+# CHECKED AGAINST THE OLD RULE, 2026-12-28 (main, 11:41). When the basis branch was removed, 134 packets that had been
+# reaching the gate without a finding were examined: 74 carried a SOURCE-BASIS row naming their basis, and those are
+# the residue of the rule change and are listed here. The other 60 carried no such row - the old branch would never
+# have admitted them - so they are NOT residue, they are findings, and they are not in this list. A baseline that
+# absorbs a packet the old rule never admitted is a silent amnesty, which is why the split is written down rather
+# than the total.
 packets/198y/returns
 packets/198z/fix-starters
 packets/199bv-in2tinct-stations/metadata-cd4
@@ -583,13 +584,6 @@ packets/w-0265-ssa-v4-format/source
 packets/w-0266-srt-inline-tag-policy/source
 packets/w-0267-ass-text-escapes/source
 packets/w-0268-bidi-display-order/source
-packets/199by-standing-queues/191c-r4-source-input
-packets/199h/d5-r2
-packets/199h/d5-r3
-packets/199h/d5-r3b
-packets/W-gdb-ops-198h-smoke-example/photon-v4
-packets/W-gdb-ops-p23-001-inputs/harness
-packets/dia-20261220-0523/pins-eight
 packets/dia-20261220-1920/report-what-cleanup-left
 packets/dia-20261220-2330/implement-hls-state-recovery
 packets/dia-20261220-2330/implement-recoverable-fence-refusal
@@ -664,56 +658,3 @@ packets/dia-20261223-0759/report-returns-rows-read-back-into-their-columns
 packets/dia-20261224-0315/implement-a-missing-transfer-is-not-an-out-of-route-value
 packets/dia-20261224-1020/implement-a-failed-mail-link-can-be-retried
 packets/dia-20261224-1109/implement-a-check-your-mail-must-be-true
-packets/dia-20261225-0355/implement-subtitle-cue-delivery-names-its-nil
-packets/dia-20261225-0755/implement-a-ledger-pin-that-does-not-resolve-is-red
-packets/dia-20261225-0801/implement-the-landing-helper-can-land-a-move
-packets/dia-20261225-1615/implement-the-manifest-test-can-reach-its-own-case
-packets/dia-20261226-2035/implement-middots-admin-titles-sessionstorage
-packets/dia-20261226-2053/implement-middots-fetch-calls-carry-their-deadline
-packets/w-0147-ca-overlap-relaxer-property-tests/lib
-packets/w-0147-ca-overlap-relaxer-property-tests/test
-packets/w-0148-ca-boundary-step-invariant-suite/lib
-packets/w-0148-ca-boundary-step-invariant-suite/test
-packets/w-0149-ca-drift-stutter-metrics-extension/lib
-packets/w-0149-ca-drift-stutter-metrics-extension/test
-packets/w-0159-ca-spatial-hash-property-suite/lib
-packets/w-0159-ca-spatial-hash-property-suite/test
-packets/w-0160-ca-soa-pack-tolerant-evolution/lib
-packets/w-0160-ca-soa-pack-tolerant-evolution/test
-packets/w-0161-ca-ease-sequencer-continuity/lib
-packets/w-0161-ca-ease-sequencer-continuity/test
-packets/w-0162-ca-seeded-rng-statistical-battery/lib
-packets/w-0162-ca-seeded-rng-statistical-battery/test
-packets/w-0218-photon-source-noise/BUILD-MEDIA.sh
-packets/w-0218-photon-source-noise/reviewer-cases-v4
-packets/w-0221-gorav-l4-parity/reviewer-cases
-packets/w-0222-middots-115-storeset-acceptremote-boundary/qualification-inputs-131
-packets/w-0223-fallback-absorption-regression-review/merge_stage.py
-packets/w-0223-fallback-absorption-regression-review/test_synthetic.py
-packets/w-0225-line-context-case-resolver/case_resolver.py
-packets/w-0225-line-context-case-resolver/test_case_resolver.py
-packets/w-0226-qualification-policy-gate/qualification_gate.py
-packets/w-0226-qualification-policy-gate/test_qualification_gate.py
-packets/w-0227-negative-aware-evaluation-reducer/evaluation_reducer.py
-packets/w-0227-negative-aware-evaluation-reducer/test_evaluation_reducer.py
-packets/w-0228-cyclic-node-grammar/cyclic_nodes.py
-packets/w-0229-qualified-axis-quantization/qualified_axis.py
-packets/w-0230-metric-frame-extrema/metric_frame.py
-packets/w-0231-authored-smooth-binder/authored_smooth.py
-packets/w-0232-bearing-offsets/bearing_offsets.py
-packets/w-0233-contour-property-generator/contour_properties.py
-packets/w-0234-role-constraint-registry/role_constraints.py
-packets/w-0235-bezier-subdivide/bezier_subdivide.py
-packets/w-0236-shape-ownership-audit/shape_ownership.py
-packets/w-0237-node-roundtrip-validator/node_roundtrip.py
-packets/w-0238-diagnostic-receipt-assembler/diagnostic_receipt.py
-packets/w-0239-artifact-delta-planner/artifact_delta.py
-packets/w-0240-undo-state-machine/undo_plan.py
-packets/w-0241-bounded-process-runner/bounded_process.py
-packets/w-0242-prompt-state-machine/prompt_state.py
-packets/w-0243-split-ledger/split_ledger.py
-packets/w-0244-entrypoint-matrix/entrypoint_matrix.py
-packets/w-0245-metric-records-validator/metric_records.py
-packets/w-0248-install-verify/synthetic-fixture-v1
-packets/w-0248-install-verify/synthetic-fixture-v2
-packets/w-0249-settings-execution/execution-fixture-v1

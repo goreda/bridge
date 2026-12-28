@@ -1,12 +1,20 @@
 # QUEUE-1NS (rewritten under block dia-20261210-0045 B3, 2026-12-10 00:45; formerly QUEUE-1NSTINCT)
 
-> **Digests and product names are held by the desk, 2026-12-28.** This file's 64-hex digests are no longer published
-> here: the private record holds them, and a row that measured something still carries the numbers it measured. The
-> population, measured the same day across the five root surfaces: 252 distinct 64-hex values, of which 2 resolve to a
-> file this tree carries and 250 do not. In this file: 98 distinct digests, 0 resolvable here. Product file names and
-> `Sources/` paths went the same way in the same pass: 87 distinct names and 19 distinct paths before, none after, and
-> the rows now say "the file the card is about" and "the path in the product source tree". Nothing else in the row was
-> touched - the counts, the verdicts and the dates are as they were.
+> **Digests and product names are held by the desk, 2026-12-28, corrected the same day.** This file's 64-hex
+> digests are no longer published here: the private record holds them, and a row that measured something still
+> carries the numbers it measured. Population, swept 2026-12-28 11:12 across the five root surfaces: 252 distinct
+> 64-hex values, of which 2 resolve to a file this tree carries and 250 do not. In this file: 98 distinct digests,
+> 0 resolvable here. A later sweep by the 1ns watcher at 11:21 read 248 for the same five; the two differ by four
+> and the sweeps are nine minutes apart, so the number to quote is the one with its time attached.
+>
+> Product file names and `Sources/` paths went in the same pass, and **this note said "none after" - that was
+> wrong and the measured state is below, because a note a reader cannot check is worse than no note.** Before: 87
+> distinct names, 19 distinct paths. After: **33 distinct `.swift` names in 75 occurrences** and **one `Sources/`
+> path**. The names that remain, largest first: ObservationSurface.swift (13), SubtitleController.swift (6), FrameCadence.swift (5), SubtitleSidecarSession.swift (4), PhotonSharpShaderGenerator.swift (4), PlaybackCore.swift (3), EmbeddedVolumeState.swift (3), NodeSourcePreparation.swift (3), DecodedFrameLeaseBridge.swift (3), HUDStateModel.swift (2), SubtitleView.swift (2), LiveCaption.swift (2), HLSVODSource.swift (2), PPController.swift (2), PhotonSharpRuntime.swift (2), MetalPresenterTelemetry.swift (2), PhotonAdmission.swift (1), StereoLookProducer.swift (1), Input.swift (1), Crop.swift (1), MpvSource.swift (1), Unit.swift (1), SubtitleTypography.swift (1), SubtitlePlan.swift (1), TimingLedger.swift (1), LabHLSPlaylist.swift (1), main.swift (1), LeaseTable.swift (1), NativeProbe.swift (1), HDRSurfaceState.swift (1), AspectFit.swift (1), MetalRenderer.swift (1), EngineObservation.swift (1). The path that remains: `Sources/GorAVCAtomics`. They are the
+> next pass on this file, not a leftover of the last one: a name inside a path or inside a file-and-line pair was
+> out of that pass's scope, and the count above is what a reader should use until the next pass lands.
+>
+> Nothing else in a row was touched: the counts, the verdicts and the dates are as they were.
 
 
 > **Coordinate sweep state, set by hand on 2026-12-24 12:24:** the file's opening section is clean of product coordinates (the counter reports no hits there); below that boundary the rows still carry them. Each sitting re-runs the counter before it edits. This line used to say a tool generated it; no tool writes it, which is why its numbers had gone stale.
