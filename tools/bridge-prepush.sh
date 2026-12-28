@@ -154,6 +154,7 @@ run_gate python3 tools/test-check-ledger-pins.py || { echo "PREPUSH_REFUSED the 
 run_gate python3 tools/test-migrate-product-names.py || { echo "PREPUSH_REFUSED the migration rule's own proof fails - either a name inside a path is being substituted, or the seven broken locators from 2026-12-28 are no longer refused"; exit 1; }
 run_gate python3 tools/test-check-public-locators.py || { echo "PREPUSH_REFUSED the locator gate's own proof fails - its ten arms are the difference between a ceiling and a baseline, and a gate whose proof is red cannot judge anything"; exit 1; }
 run_gate python3 tools/test-check-bridge-restricted.py || { echo "PREPUSH_REFUSED the restricted-return class's own proof fails - the row that leaked, the count pair, or the pre-push refusal no longer behaves as measured"; exit 1; }
+run_gate python3 tools/check-artefact-ceilings.py || { echo "PREPUSH_REFUSED an artefact class of the coordinate migration rose above its ceiling without a named cause - a class nobody counts grows quietly"; exit 1; }
 run_gate python3 tools/test-check-correction-republishes.py || { echo "PREPUSH_REFUSED the correction-republication gate's own proof fails - either a note that lists the names it says are held privately is not refused, or removal stopped being green"; exit 1; }
 # Report mode on purpose, 2026-12-28: the three documents this measures are red today
 # (QUEUE-1NS 75 occurrences / 33 names, QUEUE-IN2TINCT 186 / 91, INBOX-1NS 124 / 44) because
