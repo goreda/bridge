@@ -19,6 +19,10 @@ ARMS = [
      DECL + "\n| Row | state |\n| 1ns-1 | open, 3 names in the private record |\n", 0),
     ("a file with no declaration is out of scope",
      "| Row | state |\n| 1ns-1 | open, fixes Widget.swift |\n", 0),
+    # The detector must not read a plain denial of presence as a privacy claim (2026-12-28: it did, on a
+    # sentence saying one answer "is not here" because its substance was never delivered).
+    ("prose saying a thing is not here is not a declaration",
+     "`G1188` is not here: its substance was never delivered.\n\n| 1ns-1 | open, fixes Widget.swift |\n", 0),
     ("a Sources/ path is a token too",
      DECL + "\nrow: Sources/GorAVCAtomics/Core.swift\n", 1),
 ]

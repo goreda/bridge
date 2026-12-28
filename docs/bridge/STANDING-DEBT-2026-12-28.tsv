@@ -12,6 +12,11 @@
 # Containment is the private trees and the packets, which the lab desk measured: anonymous access to those
 # refuses, and every handoff it has seen was a packet - files/ plus a MANIFEST.tsv with a sha256 per file, no
 # history. Anything that must stay unreadable must not be on the bridge at all.
+# THE QUIET GATE (main, 2026-12-28 12:10). The correction-republishes count reaching zero means the documents
+# stopped claiming something untrue. It does NOT mean the coordinates are gone: every token those documents
+# carried is as visible on this surface as it was the day before, and correcting a claim changes the honesty of
+# a document, not what the surface carries. A silent gate here is a statement about the documents, not about
+# the coordinates, and anyone who reads it as the second thing has read it wrongly.
 # class=baseline     it cannot fall by itself; falling needs a decision to re-cut or amend specific packets
 # class=shrinking    ordinary work makes it fall, and the cut-time gate keeps it from growing
 # measured_by        the command that produces the number; the number is never quoted without it

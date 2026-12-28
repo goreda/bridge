@@ -26,9 +26,14 @@ Exit 0 green, 1 red, 2 a file that could not be read.
 """
 import re, sys, os
 
+# A declaration is a statement about where a class of NAMES lives, not any sentence containing "not here".
+# 2026-12-28: the loose form matched ordinary prose - "G1188 ... is not here: its substance was never delivered" -
+# and reported INBOX-1NS.md as declaring when it claims nothing. A detector that reads a denial of presence as a
+# privacy claim makes the gate's population a fact about its regex, not about the documents.
 DECLARATION = re.compile(
-    r"(held (?:in|by) the private record|not here|names? (?:are|is) (?:the )?private|"
-    r"private record (?:holds|with the rows)|names? went in the same pass)", re.I)
+    r"(held (?:in|by) the private record|names? (?:are|is) (?:the )?private|"
+    r"private record (?:holds|with the rows)|names? went in the same pass|"
+    r"not published here|does not publish)", re.I)
 
 TOKENS = [
     ("swift_name", re.compile(r"\b[A-Za-z][A-Za-z0-9_+]*\.swift\b")),
