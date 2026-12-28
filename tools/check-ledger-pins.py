@@ -109,6 +109,17 @@ def main():
         print('LEDGER_PINS_NO_COLUMN %s has no %r column, so there is no pin to judge' % (args.ledger, SOURCE_COLUMN))
         return 2
     col = header.index(SOURCE_COLUMN)
+    date_col = header.index('placed_at') if 'placed_at' in header else None
+    # The bulk marker: rows dated before this day are covered by the declaration at the head of the ledger, because
+    # 6463 identical row markers would be a column readers learn to skip (main, 2026-12-28 11:04). A row dated on or
+    # after it must carry its own dated marker, so the class cannot grow by adding an undated row.
+    bulk_from = None
+    for line in lines:
+        if not line.startswith('#'):
+            continue
+        m = re.search(r'bulk-marker-from\s+(\d{4}-\d{2}-\d{2})', line)
+        if m:
+            bulk_from = m.group(1)
     tips, where = reader_tips(args.remote, args.offline)
     if not tips:
         print('LEDGER_PINS_NO_ORACLE no tips under %s, so the reader view cannot be built and every pin would read as '
@@ -117,7 +128,7 @@ def main():
     ids = reachable(tips)
     if ids is None:
         return 2
-    rows = pins = resolved = marked = 0
+    rows = pins = resolved = marked = covered = 0
     findings = []
     for n, line in enumerate(lines[start:], start=start + 1):
         if not line.strip() or line.startswith('#'):
@@ -137,6 +148,13 @@ def main():
         if MARKER.search(line):
             marked += 1
             continue
+        row_date = None
+        if date_col is not None and date_col < len(cells):
+            dm = re.match(r'(\d{4}-\d{2}-\d{2})', cells[date_col])
+            row_date = dm.group(1) if dm else None
+        if bulk_from and row_date and row_date < bulk_from:
+            covered += 1
+            continue
         findings.append((n, tok))
     if args.write_ceiling:
         path_c = args.ceiling or os.path.join(REPO, 'docs', 'bridge', 'LEDGER-PIN-CEILING.tsv')
@@ -148,7 +166,7 @@ def main():
                 '#',
                 '# Regenerate with: python3 tools/check-ledger-pins.py --write-ceiling',
                 'ledger\tbare_unresolved\tmeasured']
-        body.append('%s\t%d\t2026-12-28' % (os.path.relpath(path, REPO), len(findings)))
+        body.append('%s\t%d\t2026-12-28' % (os.path.relpath(path, REPO), covered))
         open(path_c, 'w', encoding='utf-8').write('\n'.join(body) + '\n')
         print('LEDGER_PINS_CEILING_WRITTEN %s bare_unresolved=%d' % ('docs/bridge/LEDGER-PIN-CEILING.tsv', len(findings)))
         return 0
@@ -169,24 +187,29 @@ def main():
     row = ceiling.get(key)
     print('LEDGER_PINS_READS ledger=%s oracle=%s tips=%d objects=%d ceiling=%s'
           % (key, where, len(tips), len(ids), row if row is not None else 'absent'))
-    print('LEDGER_PINS rows=%d pins=%d resolved=%d marked=%d bare_unresolved=%d'
-          % (rows, pins, resolved, marked, bare))
+    print('LEDGER_PINS rows=%d pins=%d resolved=%d marked=%d covered_by_head=%d bare_unresolved=%d bulk_marker_from=%s'
+          % (rows, pins, resolved, marked, covered, bare, bulk_from or 'none'))
     if row is None:
         print('LEDGER_PINS_NO_CEILING %s has no row in docs/bridge/LEDGER-PIN-CEILING.tsv, so a new ledger cannot pass '
               'unreviewed' % args.ledger)
         print('LEDGER_PINS_RED')
         return 1
-    if bare > row:
+    if covered > row:
+        print('LEDGER_PINS_COVERED_GREW covered_by_head=%d ceiling=%d - a row dated before the bulk marker is covered '
+              'only up to the ceiling, so a back-dated row cannot slip under the head declaration' % (covered, row))
+    if bare:
         for n, tok in findings[:40]:
             print('%s:%d LEDGER_PIN_UNRESOLVED carries %r - the pin resolves in no ref of %s, and the row does not say '
                   'so. Write it as unresolved-pin(<date>: <reason>), or fix the pin.' % (key, n, tok, where))
-        print('LEDGER_PINS_GREW bare_unresolved=%d ceiling=%d - the ceiling may only go down' % (bare, row))
+    if bare or covered > row:
+        print('LEDGER_PINS_GREW bare_unresolved=%d covered_by_head=%d ceiling=%d - the ceiling may only go down'
+              % (bare, covered, row))
         print('LEDGER_PINS_RED')
         return 1
-    if bare < row:
-        print('LEDGER_PINS_CEILING_SLACK bare_unresolved=%d ceiling=%d - lower the row to what the ledger carries now'
-              % (bare, row))
-    print('LEDGER_PINS_%s' % ('OK' if not findings or bare <= row else 'RED'))
+    if covered < row:
+        print('LEDGER_PINS_CEILING_SLACK covered_by_head=%d ceiling=%d - lower the row to what the ledger carries now'
+              % (covered, row))
+    print('LEDGER_PINS_%s' % ('OK' if not bare else 'RED'))
     return 0
 
 

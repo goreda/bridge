@@ -14,6 +14,15 @@
 # does not is written as a named non-resolving reference with its date and the reason, never as a bare pin. That rule is
 # a check in tools/ (next change), not a sentence: it computes the reader's reachable set and refuses a bare pin.
 #
+# BULK MARKER, applying to every row above it that is dated before the day of this declaration:
+#   unresolved-pin(2026-12-28: the history was rewritten and the pre-rewrite objects were never pushed)
+# The rows it covers are not edited one by one: 6463 identical row markers would be a column readers learn to skip, and
+# the class is one fact, not 6463. Measured 2026-12-28 11:01 at the tips of 38 remote branches: 8374 pins resolve,
+# 6463 do not. tools/check-ledger-pins.py enforces it with a date threshold - a row dated on or after 2026-12-28 must
+# carry its own dated marker and is refused without one - and with a shrink-only ceiling on the covered count, so a
+# back-dated row cannot slip in under this declaration.
+# bulk-marker-from 2026-12-28
+#
 # And the number worth keeping an eye on, recorded so the next audit starts from it rather than rediscovering it:
 # origin carries 37 branches, 5 of them named backup/*.
 path	source repo@sha	card	placed_at	pulled_at	deleted_at	placement	repointed_at	source_files

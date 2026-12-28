@@ -17,7 +17,7 @@ fails = 0
 HEADER = 'path\tsource repo@sha\tcard\n'
 
 
-def fixture(rows, ceiling=None, header=HEADER):
+def fixture(rows, ceiling=None, header=HEADER, head_decl=()):
     """A repository with one commit, a remote-tracking ref that points at it, a ledger, and an optional ceiling."""
     d = tempfile.mkdtemp()
     subprocess.run(['git', 'init', '-q', d], capture_output=True)
@@ -27,7 +27,8 @@ def fixture(rows, ceiling=None, header=HEADER):
     subprocess.run(['git', '-C', d, 'update-ref', 'refs/remotes/origin/main', head], capture_output=True)
     os.makedirs(os.path.join(d, 'docs', 'bridge'), exist_ok=True)
     rows = [r.replace('{HEAD}', head) for r in rows]
-    open(os.path.join(d, 'docs', 'CROUPIER.tsv'), 'w').write(header + '\n'.join(rows) + '\n')
+    head_lines = ''.join(line + '\n' for line in head_decl)
+    open(os.path.join(d, 'docs', 'CROUPIER.tsv'), 'w').write(head_lines + header + '\n'.join(rows) + '\n')
     if ceiling is not None:
         body = ['# fixture ceiling', 'ledger\tbare_unresolved\tmeasured']
         body += ['%s\t%d\t2026-12-28' % row for row in ceiling]
@@ -75,19 +76,45 @@ d, head = fixture(['packets/a.md\tgoreda/bridge\ta'], ceiling=[(LEDGER, 0)], hea
 arm('a ledger with no pin column is refused', d, 2, ['LEDGER_PINS_NO_COLUMN'])
 
 # 6. the ceiling: standing debt does not block, and it may not grow.
-d, head = fixture(['packets/a.md\tgoreda/bridge@deadbeef1\ta'], ceiling=[(LEDGER, 2)])
-arm('standing debt below its ceiling passes and names its slack', d, 0, ['LEDGER_PINS_CEILING_SLACK', 'LEDGER_PINS_OK'])
-d, head = fixture(['packets/a.md\tgoreda/bridge@deadbeef1\ta'], ceiling=[(LEDGER, 1)])
-arm('standing debt exactly at its ceiling passes silently', d, 0, ['bare_unresolved=1', 'LEDGER_PINS_OK'])
-d, head = fixture(['packets/a.md\tgoreda/bridge@deadbeef1\ta', 'packets/b.md\tgoreda/bridge@deadbeef2\tb'],
-                  ceiling=[(LEDGER, 1)])
-arm('a ledger above its ceiling is refused', d, 1, ['bare_unresolved=2', 'LEDGER_PINS_GREW', 'LEDGER_PINS_RED'])
+DATED_H = 'path\tsource repo@sha\tcard\tplaced_at\n'
+BULK_H = ['# bulk-marker-from 2026-12-28']
+d, head = fixture(['packets/a.md\tgoreda/bridge@deadbeef1\ta\t2026-11-21T18:55:02+03:00'],
+                  ceiling=[(LEDGER, 2)], header=DATED_H, head_decl=BULK_H)
+arm('standing debt below its ceiling passes and names its slack', d, 0,
+    ['LEDGER_PINS_CEILING_SLACK', 'covered_by_head=1', 'LEDGER_PINS_OK'])
+d, head = fixture(['packets/a.md\tgoreda/bridge@deadbeef1\ta\t2026-11-21T18:55:02+03:00'],
+                  ceiling=[(LEDGER, 1)], header=DATED_H, head_decl=BULK_H)
+arm('standing debt exactly at its ceiling passes silently', d, 0, ['covered_by_head=1', 'LEDGER_PINS_OK'])
+d, head = fixture(['packets/a.md\tgoreda/bridge@deadbeef1\ta\t2026-11-21T18:55:02+03:00',
+                   'packets/b.md\tgoreda/bridge@deadbeef2\tb\t2026-11-20T10:00:00+03:00'],
+                  ceiling=[(LEDGER, 1)], header=DATED_H, head_decl=BULK_H)
+arm('a ledger above its ceiling is refused', d, 1, ['covered_by_head=2', 'LEDGER_PINS_GREW', 'LEDGER_PINS_RED'])
 
 # 7. a ledger with no ceiling row cannot pass unreviewed.
 d, head = fixture(['packets/a.md\tgoreda/bridge@{HEAD}\ta'], ceiling=[])
 arm('a ledger absent from the ceiling is refused', d, 1, ['LEDGER_PINS_NO_CEILING'])
 
-print('checks=9 fails=%d' % fails)
+# 8. the bulk marker and its date threshold: a row dated before the declaration is covered by the head, a row dated on
+# or after it must carry its own marker, and a back-dated row cannot grow the covered count past its ceiling.
+DATED = 'path\tsource repo@sha\tcard\tplaced_at\n'
+BULK = ['# bulk-marker-from 2026-12-28']
+d, head = fixture(['packets/old.md\tgoreda/bridge@deadbeef1\ta\t2026-11-21T18:55:02+03:00'],
+                  ceiling=[(LEDGER, 1)], header=DATED, head_decl=BULK)
+arm('a row dated before the bulk marker is covered by the head', d, 0,
+    ['covered_by_head=1', 'bare_unresolved=0', 'LEDGER_PINS_OK'])
+
+d, head = fixture(['packets/new.md\tgoreda/bridge@deadbeef1\ta\t2026-12-28T09:00:00+03:00'],
+                  ceiling=[(LEDGER, 0)], header=DATED, head_decl=BULK)
+arm('a row dated on the marker day must carry its own marker', d, 1,
+    ['bare_unresolved=1', 'LEDGER_PIN_UNRESOLVED', 'LEDGER_PINS_RED'])
+
+d, head = fixture(['packets/old.md\tgoreda/bridge@deadbeef1\ta\t2026-11-21T18:55:02+03:00',
+                   'packets/older.md\tgoreda/bridge@deadbeef2\tb\t2026-11-20T10:00:00+03:00'],
+                  ceiling=[(LEDGER, 1)], header=DATED, head_decl=BULK)
+arm('a back-dated row cannot grow the covered count past its ceiling', d, 1,
+    ['covered_by_head=2', 'LEDGER_PINS_COVERED_GREW', 'LEDGER_PINS_RED'])
+
+print('checks=12 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)
