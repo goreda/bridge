@@ -160,6 +160,10 @@ def main(argv):
     # counted and printed as its own field on every run - a class that stops being counted is a class that becomes
     # invisible, and this one must stay visible so that growth shows.
     total_measure = 0
+    # A sha in a hit position is an IDENTITY, not a locator (main, 2026-12-28 14:43): it names no file, resolves nowhere
+    # in the bridge, rebuilds no bytes, and it is the only check that a landing's bytes are the bytes claimed. Turning it
+    # into a reference would destroy the one verifiable thing in the row. Counted and printed every run as identity=.
+    total_identity = 0
     total_short_pins = 0
     print("scope: the text of the named files - paths, .swift names, line numbers, byte counts and short revisions. "
           "The contents of archives (.tar, .zip, .gz) are NOT opened and are outside this count; a clean result here "
@@ -190,6 +194,7 @@ def main(argv):
         total_prod += prod_short
         total_unknown += unknown_short
         total_measure += counts["bytes"]
+        total_identity += len(hits)
         print("%-24s hits=%-5d (file:line %-4d Sources/ %-4d bytes %-4d sha %-3d) pins=%-3d bare-line=%-4d "
               "product-sha=%-4d unresolved-hex=%-5d bare-file=%-4d pins-short=%d"
               % (f, total, counts["file:line"], counts["Sources/"], counts["bytes"], len(hits), len(pins), bare,
@@ -207,7 +212,7 @@ def main(argv):
     # The oracle list is printed on every run: a constant nobody re-reads is how the middots hole opened, and a reader
     # who can see the list can see the gap (main, 2026-12-28 11:19).
     print("COORDINATES_ORACLE product_repos=%s bridge=." % ':'.join(r for r in PRODUCT_REPOS if os.path.isdir(r)))
-    print("COORDINATES measurement=%d" % total_measure)
+    print("COORDINATES measurement=%d identity=%d" % (total_measure, total_identity))
     print("COORDINATES hits=%d pins40=%d pins-short=%d bare-line=%d product-sha=%d unresolved-hex=%d bare-file=%d (six fields, six sets: pins are "
           "allowed by the rule and are not hits; a bare line number is a coordinate that lost its file name; a short "
           "revision that resolves in the product tree is a product coordinate; a short revision that resolves in "

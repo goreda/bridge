@@ -11,6 +11,11 @@
 #   hits         every coordinate-shaped token the counter counts, and it INCLUDES byte counts
 #   measurement  the bytes class: 17,808 bytes names nothing and resolves nowhere, so it is not a locator and is not
 #                migrated; it is printed on every run so that growth shows rather than disappearing
+#   identity     the sha class (main, 2026-12-28 14:43): a sha names no file, resolves nowhere in the bridge, rebuilds no
+#                bytes, and it is the only check that a landing's bytes are the bytes claimed - turning it into a reference
+#                destroys the one verifiable thing in the row. NOT migrated, counted every run as identity= so growth shows.
+#                Where a path and a sha share a cell, the path becomes a reference and the sha stays verbatim; the private
+#                key carries ref -> path -> sha so the chain survives the path's removal.
 #   locators     hits minus measurement - the real work, 139 at this tip. This subtraction is INSIDE one counter, not
 #                between two: `hits` is that counter's own total and `measurement` is one of its own classes, so what
 #                comes out is the same population split, not one number taken off another. TWO COUNTERS ARE NEVER
