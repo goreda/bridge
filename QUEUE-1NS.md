@@ -1,18 +1,16 @@
 # QUEUE-1NS (rewritten under block dia-20261210-0045 B3, 2026-12-10 00:45; formerly QUEUE-1NSTINCT)
 
-> **Digests and product names are held by the desk, 2026-12-28, corrected the same day.** This file's 64-hex
-> digests are no longer published here: the private record holds them, and a row that measured something still
-> carries the numbers it measured. Population, swept 2026-12-28 11:12 across the five root surfaces: 252 distinct
-> 64-hex values, of which 2 resolve to a file this tree carries and 250 do not. In this file: 98 distinct digests,
-> 0 resolvable here. A later sweep by the 1ns watcher at 11:21 read 248 for the same five; the two differ by four
-> and the sweeps are nine minutes apart, so the number to quote is the one with its time attached.
+> **Digests and product names are held by the desk, 2026-12-28.** This file's 64-hex digests are no longer
+> published here: the private record holds them, and a row that measured something still carries the numbers it
+> measured. Population, swept 2026-12-28 11:12 against the five root surfaces: 252 distinct 64-hex values, of which
+> 2 resolve to a file this tree carries and 250 do not. In this file: 98 distinct digests, 0 resolvable here. A
+> later sweep at 11:21 read 248 for the same five; the two are nine minutes apart, and the number to quote is the
+> one with its time and its baseline attached.
 >
-> Product file names and `Sources/` paths went in the same pass, and **this note said "none after" - that was
-> wrong and the measured state is below, because a note a reader cannot check is worse than no note.** Before: 87
-> distinct names, 19 distinct paths. After: **33 distinct `.swift` names in 75 occurrences** and **one `Sources/`
-> path**. The names that remain, largest first: ObservationSurface.swift (13), SubtitleController.swift (6), FrameCadence.swift (5), SubtitleSidecarSession.swift (4), PhotonSharpShaderGenerator.swift (4), PlaybackCore.swift (3), EmbeddedVolumeState.swift (3), NodeSourcePreparation.swift (3), DecodedFrameLeaseBridge.swift (3), HUDStateModel.swift (2), SubtitleView.swift (2), LiveCaption.swift (2), HLSVODSource.swift (2), PPController.swift (2), PhotonSharpRuntime.swift (2), MetalPresenterTelemetry.swift (2), PhotonAdmission.swift (1), StereoLookProducer.swift (1), Input.swift (1), Crop.swift (1), MpvSource.swift (1), Unit.swift (1), SubtitleTypography.swift (1), SubtitlePlan.swift (1), TimingLedger.swift (1), LabHLSPlaylist.swift (1), main.swift (1), LeaseTable.swift (1), NativeProbe.swift (1), HDRSurfaceState.swift (1), AspectFit.swift (1), MetalRenderer.swift (1), EngineObservation.swift (1). The path that remains: `Sources/GorAVCAtomics`. They are the
-> next pass on this file, not a leftover of the last one: a name inside a path or inside a file-and-line pair was
-> out of that pass's scope, and the count above is what a reader should use until the next pass lands.
+> Product file names and `Sources/` paths went in the same pass. **What remains is 33 distinct `.swift` names in 75
+> occurrences and one `Sources/` path**, and the per-name list is held in the private record with the rows, not
+> here: a correction that republishes what it corrects has not corrected anything, and the first version of this
+> note did exactly that. The counts are the public record; the names are the private one.
 >
 > Nothing else in a row was touched: the counts, the verdicts and the dates are as they were.
 
