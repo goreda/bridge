@@ -52,8 +52,8 @@ def arm(name, d, want_rc, want_in_out):
 
 
 # 1. a token that resolves here is a place the reader CAN reach: the rule must not refuse it.
-d = build({'docs/a.md': 'placeholder\n'}, ceiling=[])
-blob = subprocess.run(['git', '-C', d, 'hash-object', '-w', '--stdin'], input='x\n', capture_output=True, text=True).stdout.strip()
+d = build({'docs/a.md': 'placeholder\n', 'docs/b.md': 'the token source\n'}, ceiling=[])
+blob = subprocess.run(['git', '-C', d, 'ls-files', '-s', 'docs/b.md'], capture_output=True, text=True).stdout.split()[1]
 open(os.path.join(d, 'docs/a.md'), 'w').write('see %s for the file\n' % blob)
 subprocess.run(['git', '-C', d, 'add', '-A'], capture_output=True)
 arm('a token that resolves in this repository passes', d, 0, ['findings=0', 'PUBLIC_LOCATORS_OK'])

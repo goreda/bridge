@@ -55,6 +55,7 @@ Usage:
   tools/check-public-locators.py [<root>]                 judge the tree (or a fixture) against its ceiling
   tools/check-public-locators.py [<root>] --write-ceiling  measure and write the ceiling from what the tree carries
 """
+import bisect
 import os
 import pathlib
 import re
@@ -144,14 +145,33 @@ def fields_of(path):
 
 
 def resolvable(tokens):
-    """Which of these tokens this repository can open. A token that resolves here is a place the reader CAN reach."""
+    """Which of these tokens this repository can open. A token that resolves here is a place the reader CAN reach.
+
+    2026-12-28, caught by cloning the tip: the oracle used to be `git cat-file --batch-check`, which answers from the
+    clone's own object database. A fresh clone of the same tip resolved 1081 of 3435 tokens where the working clone
+    resolved 1567, so the same tree measured 8556 findings in one place and 15307 in another, and the ceiling that had
+    just been written refused every push from the second. A gate whose verdict depends on which clone runs it is not a
+    gate. The oracle is now the set of objects reachable from this repository's refs - what any reader who clones the
+    pushed history can open - so the same tree measures the same number anywhere.
+    """
     if not tokens:
         return set()
-    ordered = sorted(tokens)
-    r = git('cat-file', '--batch-check=%(objectname)', input="\n".join(ordered) + "\n")
+    # The reachable set is this branch at this commit, plus the blobs its index carries. Not `--all`: a clone that has
+    # ever fetched a lab branch resolves tokens a reader of this branch cannot open, and the same tree then measures two
+    # different numbers in two clones - which is what the first version of this oracle did (8556 in the working clone,
+    # 15307 in a fresh one, on the same commit).
+    ids = set()
+    r = git('rev-list', '--objects', 'HEAD')
+    if r.returncode == 0:
+        ids |= {line.split(' ')[0] for line in r.stdout.split('\n') if line}
+    r = git('ls-files', '-s')
+    if r.returncode == 0:
+        ids |= {line.split(' ')[1] for line in r.stdout.split('\n') if line.count(' ') >= 1}
+    ids = sorted(ids)
     ok = set()
-    for tok, line in zip(ordered, r.stdout.split('\n')):
-        if line.strip() and 'missing' not in line and 'ambiguous' not in line:
+    for tok in tokens:
+        i = bisect.bisect_left(ids, tok)
+        if i < len(ids) and ids[i].startswith(tok):
             ok.add(tok)
     return ok
 
@@ -324,7 +344,8 @@ def main():
         print('PUBLIC_LOCATORS_RED')
         return 1
     ceiling_total = sum(v[0] for k, v in ceiling.items() if k != 'TOTAL')
-    new_count = sum(o for (_, o, _) in new) + sum(o for (_, o, _, _, _) in grew) + len(unknown)
+    # A new surface is new in full; a surface that grew is new by the excess, not by every locator it carries.
+    new_count = sum(o for (_, o, _) in new) + sum(max(0, o - c) for (_, o, c, _, _) in grew) + len(unknown)
     print('PUBLIC_LOCATORS_LEGACY findings=%d ceiling=%d new=%d surfaces_new=%d surfaces_grew=%d slack=%d'
           % (total, ceiling_total, new_count, len(new), len(grew), len(slack)))
     print('PUBLIC_LOCATORS_%s' % ('OK' if not new_count else 'RED'))
