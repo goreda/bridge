@@ -329,6 +329,13 @@ def main():
     # A GREEN THAT HIDES 6463 DECLARED ROWS IS NOT A GREEN (main, 2026-12-28 16:48): the verdict word names the state.
     # OK means every pin resolved; DECLARED means the ledger declares rows it cannot resolve, and says how many. Both
     # exit 0 - a declared row is an honest record - but a reader can tell which run they are looking at.
+    # A NUMBER THAT NEVER MOVES GETS READ AS A CONSTANT (main, 2026-12-28 16:52): declared_bulk will sit at 6463 in
+    # every run until someone changes the RECORD, so the output says which record and says that no code change moves it.
+    if covered:
+        print('LEDGER_PINS_WHAT_MOVES declared_bulk=%d moves only when the RECORDS change, never when this gate changes: '
+              'a row moves out of it when its pin resolves in the repository the row names, or when the header '
+              'declaration is retired and its rows are migrated one by one. Until then this number is a measurement of '
+              'the ledger, not a constant of the repository' % covered)
     if unmeasurable:
         print('LEDGER_PINS_UNMEASURABLE count=%d repos=%s - the rows name these repositories and this box carries no '
               'clone of them, so those pins were neither resolved nor refused' % (unmeasurable, ','.join(sorted(unmeasurable_repos))))
