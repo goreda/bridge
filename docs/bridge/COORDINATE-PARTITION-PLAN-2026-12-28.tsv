@@ -47,3 +47,12 @@ INBOX-MIDDOTS.md	0	0	0	0	0	0	-
 # real work is 131, not 2, and "the card is finished" would have been false by 129 rows.
 # The counter now prints COORDINATES_POPULATION on every run, naming each field's population in the same output as
 # its numbers, because four times today a number was quoted with the wrong population beside it.
+#
+# WHAT THE CORPUS FOUND BEFORE IT COULD PASS (2026-12-28 15:00): a transform that substitutes any token RESOLVING in a
+# product tree substitutes English words. The product trees carry directories named plan, tests, evidence, source,
+# tools, service, delivery and out, so "resolution alone" turned ordinary prose into references - twenty cases of it,
+# caught by the corpus on its first run and by nothing else. So the class needs BOTH: a coordinate SHAPE (a path with a
+# source extension, or a Sources/ path) AND resolution against the tree. Shape alone was the day's first mistake;
+# resolution alone is this one; the class is the intersection, and the corpus is what showed it.
+# The tool that would implement it is not committed: it was unproven when this note was written, and an unproven tool in
+# the tree is worse than a note that says what is missing.
