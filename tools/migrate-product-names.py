@@ -49,6 +49,11 @@ def index():
     return base
 
 
+def _index_one(repo):
+    out = subprocess.run(['git', '-C', repo, 'ls-files'], capture_output=True, text=True).stdout
+    return {os.path.basename(p): p for p in out.splitlines()}
+
+
 def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--file', required=True)
@@ -56,8 +61,9 @@ def main(argv):
     ap.add_argument('--kind', default='reference', choices=['reference', 'collision'])
     ap.add_argument('--declare-kind', default='')
     ap.add_argument('--dry-run', action='store_true')
+    ap.add_argument('--product-repo', default='', help='fixture product tree for the tests; default is the five we ship')
     a = ap.parse_args(argv[1:])
-    idx = index()
+    idx = index() if not a.product_repo else _index_one(a.product_repo)
     kinds = dict(kv.split('=') for kv in a.declare_kind.split(',') if kv)
     lines = open(a.file, encoding='utf-8').read().split('\n')
     known = {}
