@@ -46,14 +46,22 @@ def is_commit(repo, sha):
     return r.returncode == 0 and r.stdout.strip() == "commit"
 
 
+STATE_COLS = ("state", "status")
+
+
 def ready_rows():
-    """Rows whose note says a card is ready for a lab, minus the ones a state word takes out.
+    """Rows whose note says a card is ready for a lab, minus the ones the row's STATE CELL takes out.
 
     2026-12-28: this returned zero and printed it as a plain zero. Every one of the 28 lines carrying the phrase also
     carried a state word, so the ready set was empty by construction - and the record it is measured against said ten
     ready. An instrument that cannot tell "nothing is ready" from "my pattern matches nothing" answers the question with
-    its own blindness. So it now reports both readings, and a pattern that matches nothing (or whose every match is
-    excluded) is loud rather than quiet.
+    its own blindness. So it reports both readings, and a pattern that matches nothing is loud rather than quiet.
+
+    Second pass, same day: the exclusion was decided by scanning the whole row for a state word, which dropped
+    `implement-expire-is-idempotent` because the word "held" appears once in its prose while the row says "ready for 1ns".
+    A filter that takes every occurrence of a word is classifying by subject line. So the exclusion is decided by the
+    table's own state column when the table has one, and every exclusion carries the reason that produced it - which cell,
+    which word - so a vanished row can be explained on the run instead of by reading the file by hand.
     """
     rows = []
     matched = 0
@@ -61,7 +69,13 @@ def ready_rows():
         p = os.path.join(ROOT, qf)
         if not os.path.exists(p):
             continue
+        header = None
         for L in open(p, encoding="utf-8"):
+            if L.startswith("|"):
+                cells = [c.strip().strip("`").lower() for c in L.strip().strip("|").split("|")]
+                if cells and cells[0] == "card":
+                    header = cells
+                    continue
             if not L.startswith("|") or "ready for" not in L.lower():
                 continue
             matched += 1
@@ -70,13 +84,40 @@ def ready_rows():
                 continue
             note = " | ".join(cells[2:])
             m = READY.search(note)
-            st = NOT_READY.search(note)
+            state, why = "ready", "no state word"
+            col = None
+            if header:
+                for name in STATE_COLS:
+                    if name in header and header.index(name) < len(cells):
+                        col = header.index(name)
+                        break
+            if col is not None:
+                val = cells[col].strip()
+                st = NOT_READY.search(val)
+                if st:
+                    state, why = st.group(1).lower(), "state column %r says %r" % (header[col], val)
+                else:
+                    why = "state column %r says %r" % (header[col], val)
+            else:
+                # No state column in this table: fall back to the words, but say which word in which cell, so the
+                # exclusion is a named decision rather than a silent one.
+                want = max(header.index(n) for n in STATE_COLS if n in header) if header and any(
+                    n in header for n in STATE_COLS) else None
+                for i, c in enumerate(cells):
+                    st = NOT_READY.search(c)
+                    if st:
+                        where = ("the row has %d cells and the table's state column is at %d, so the state is not "
+                                 "stated on the row" % (len(cells), want)) if want is not None and want >= len(cells) \
+                            else "this table has no state column"
+                        state, why = st.group(1).lower(), "%s; excluded on word %r in cell %d" % (where, st.group(1), i)
+                        break
             rows.append({
                 "queue": qf,
                 "card": cells[0].strip("` "),
                 "packet": cells[1].strip("` "),
                 "lab": (m.group(1).strip().lower() if m else "?"),
-                "state": st.group(1).lower() if st else "ready",
+                "state": state,
+                "why": why,
             })
     ready_rows.matched = matched
     return rows
@@ -303,7 +344,7 @@ def main():
     print("BASE_REPRODUCIBLE ready=%d ready_reproducible=%d ready_not=%d excluded=%d - ready counts rows whose note says 'ready for <lab>' and carries no state word (closed/landed/superseded/withdrawn/retired/parked/held); ready_reproducible counts those whose card text names a base commit that resolves in a clone the lab has and whose packet carries the base bytes; excluded counts rows that say 'ready for' but carry a state word, listed separately with that word" % (len(ready), yes, len(ready) - yes, len(rows) - len(ready)))
     for r in rows:
         if r["state"] != "ready":
-            print("BASE_EXCLUDED %-46s state=%s" % (r["card"][:46], r["state"]))
+            print("BASE_EXCLUDED %-46s state=%-11s why=%s" % (r["card"][:46], r["state"], r.get("why", "-")))
     if not ready:
         return 2
 
