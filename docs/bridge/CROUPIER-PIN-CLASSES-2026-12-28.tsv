@@ -1,0 +1,41 @@
+# CROUPIER's hex tokens, classified, 2026-12-28 (main, 10:36: buckets before any redaction).
+#
+# DEFINITION, because two numbers in this tree answer different questions and the next reader will read the gap as a
+# regression: this record and DEAD-PIN-INVENTORY-2026-12-28.tsv count OCCURRENCES of 7-40 hex tokens in every tracked
+# text file under docs/ and every record at the root, and they do NOT skip the two pin columns of docs/DISPATCH.tsv.
+# tools/check-public-locators.py counts occurrences as well but DOES skip those two columns by name, which is why the
+# gate reports 15255 findings where the inventory reports 22690 occurrences. Same tree, different question. Any record
+# that prints either number names which one it is.
+#
+# The buckets, asked in this order:
+#   a  = this branch at this commit can open it (not a finding: the gate passes it)
+#   b  = this branch cannot, but another ref in this clone can
+#   c1 = no ref holds it, but it is a prefix of the sha256 of a file this tree carries: a public artefact digest
+#   c2 = nothing in this clone holds it and no artefact in the tree hashes to it
+#
+# No token, prefix or digest is written here. Counts, column names and file names only.
+#
+# docs/CROUPIER.tsv: 14853 data rows, 9 columns, 16584 hex occurrences in total.
+#
+# TOTALS
+#   occurrences  a 8382   b 6446   c1 1   c2 1755
+#
+# BY COLUMN (which column carries which bucket)
+#   source repo@sha   a 8374   b 6446   c2 17      <- this column is the pins: 14837 of the 14853 rows name one
+#   path              c2 1736  c1 1                <- hex inside a path name, not a pin (see below)
+#   card              c2 2
+#   placement         a 8
+#
+# THE b BUCKET, by the ref that still holds the object
+#   backup/canon-state-pre-rebase      6366
+#   backup/in2-219-pre-rebase            44
+#   backup/in2-205-anchor-fix-pre-rebase 36
+#   -> every b token in this file is a bridge commit that a pre-rewrite backup branch still carries. That is the
+#      history-rewrite story, and it is 98.7% one branch.
+#
+# THE c2 BUCKET IN THE source COLUMN: 17 occurrences - the only pins in this file that nothing can open.
+#
+# THE c2 BUCKET IN THE path COLUMN: 1736 occurrences, and they are not pins. They are hex runs inside directory names
+# a packet was cut into (a date stamp and a slice id in the directory name). 1558 of those paths do not exist in this
+# tree and 178 do, so the part that is a real locator question here is the packets-path class the locator gate already
+# counts, not a digest class.
