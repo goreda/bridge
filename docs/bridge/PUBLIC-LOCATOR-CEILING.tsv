@@ -14,6 +14,22 @@
 # the token, it delays it. The identity tier lives in the private gate input (BRIDGE_GATE_INPUT,
 # public-locator-tokens.tsv), the same place the coordinate baseline keeps its values.
 #
+#
+# REBASING, 2026-12-28 (main, 10:58: a ceiling that can rise on a stated reason is a ceiling that can rise on
+# a stated reason, so every rise is recorded as a rebasing with its arithmetic and not as a new number).
+#   old definition  15255   the hex class and the packet-path class
+#   +700            15955   the 64-hex class measured for the first time: a digest passes only when a tracked
+#                            file hashes to it, which is the rule that would have caught the returns row that
+#                            published a patch checksum
+#   -122            15833   the digest oracle widened from the surfaces to every tracked file, because the
+#                            artefact a digest names is usually a packet payload and not a surface
+#   new definition  15833   and from here it only goes down
+# The definition changed; the tree did not regress. A future rise does this same work in this same place, so a
+# reader can judge whether the explanation holds or whether someone moved the definition to quiet the gate.
+#
+# The identity list in the private gate input was regenerated to match: 6405 pairs over 179 surfaces (not the
+# 6515 that an earlier commit message said - that was the narrower oracle, before the 122 resolved).
+#
 # Regenerate with: python3 tools/check-public-locators.py --write-ceiling
 surface	occurrences	distinct
 BACKLOG-1NS.md	110	60

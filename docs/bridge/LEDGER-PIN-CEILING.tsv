@@ -1,0 +1,9 @@
+# The ledger pin ceiling: how many bare non-resolving pins each ledger was measured to carry on a date.
+#
+# Shrink-only, the same discipline as the locator ceiling: a ledger above its row is refused, a ledger
+# absent from this file is refused, and a ledger below its row prints LEDGER_PINS_CEILING_SLACK so the row
+# is lowered in the change that paid the debt. A row is a measurement, not an allowance.
+#
+# Regenerate with: python3 tools/check-ledger-pins.py --write-ceiling
+ledger	bare_unresolved	measured
+docs/CROUPIER.tsv	6463	2026-12-28
