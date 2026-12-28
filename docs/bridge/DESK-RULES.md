@@ -739,6 +739,17 @@ Three things look alike in a row and are not the same thing:
 
 One row can hold two of the three. The test for each mention is the sentence itself: does this name a place in the source, or does it identify an artifact or a measurement. The first comes out, the second stays, and the third category carries its reason in the row, and that reason names the artifact's kind and the measurement it belongs to: a snapshot directory and the run it captured, a closure commit and the set it defines, a fixture blob and the measurement it feeds. A reason that says only that something is an artifact is an empty reason, and an empty reason reads green the way an empty gate does. The second category has a matching limit: a revision named together with a file is no longer a bare revision, it is a place in the source, and it comes out.
 
+## 55
+
+A count names its denominator, and the denominator is reconciled against the file before any definition is compared
+against it. Count non-blank rows with the header excluded: a trailing blank line reads as a row and then as an empty
+value, which is how a phantom cell is born.
+
+The incident: on 2026-12-28 a count of 1,061 data rows came out as 1,062 because the file ends with a blank line, and
+the phantom row then read as one empty acceptance cell. That produced a "missing" row, a proposed rule to count empty
+cells as unrecorded, and a figure of 839 against 838 real rows. The counter was right the whole time; the denominator
+was never checked. A wrong denominator does not look like a wrong number - it looks like a finding.
+
 ## Archive-only sections, and why
 
 Two sections carry no doctrine rule above, and both are in the archive with their number, their text and their incident. The test is not whether a section is about the product. It is whether it tells a reader what to do next time, or tells them what was true once.
