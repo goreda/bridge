@@ -8,6 +8,13 @@ thing left holding the card up is the private channel.
 
 This check is red on any such row, names the packet, the row and the path, and exits non-zero. It reads the
 tree, so it measures what a recipient would actually receive.
+
+2026-12-28 (main, 10:15): the rows this check measures are a transition index - a packet's claimed path next to the
+product tree its bytes came from - and 246 of them were being published at docs/bridge/PINS-CARRIAGE.tsv, where they
+indexed 183 product paths, 94 product file names and 16 product pins in one discoverable place. The rows now go to the
+private store and the public file carries the counts. The check still reads the tree, so it measures what a recipient
+receives; only the WRITE is refused inside the repository, and that refusal is a stop rather than a warning, because a
+tool that writes and then fails is worse than one that fails before writing (rule 58).
 """
 import argparse, os, subprocess, sys
 
@@ -49,6 +56,15 @@ def main():
                     help="measure only the packets this tree changed against REF, so the check is a gate on new work "
                          "and not a verdict on the packets already here")
     args = ap.parse_args()
+    if args.write:
+        target = os.path.abspath(args.write)
+        root = os.path.abspath(ROOT)
+        if target == root or target.startswith(root + os.sep):
+            print("PINS_CARRIAGE_WRITE_REFUSED target=%s - a row of this measurement is a transition index from a packet's "
+                  "claimed path to the product tree the bytes came from, so the rows are written outside this public "
+                  "repository (main, 2026-12-28 10:15). Write them to the private store; the public record carries the "
+                  "counts." % args.write)
+            return 2
     only = changed_packets(args.against) if args.against else None
     if args.against:
         print("PINS_CARRIAGE_SCOPE against=%s packets_changed=%d" % (args.against, len(only or ())))
