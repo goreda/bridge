@@ -47,9 +47,39 @@ def git(*args, **kw):
     return subprocess.run(['git'] + list(args), cwd=kw.pop('cwd', REPO), capture_output=True, text=True, **kw)
 
 
+def fetch_tips(remote):
+    """The gate fetches the tips it names.
+
+    2026-12-28: this gate took its tips from `git ls-remote` and its objects from whichever clone ran it, so in a
+    repository taking a push a minute its normal output was NOT_RUN - and the NOT_RUN blamed the tips ("the tips could
+    not be walked: bad object <sha>") for a gap in its own inputs, while that sha was the remote's main at that second.
+    A sentence about a state the gate did not have is the same defect as a pin that resolves nowhere: it named
+    something it had not fetched. So the gate fetches, and a failed fetch is reported as a failed fetch.
+    """
+    r = git('fetch', '--quiet', remote, '+refs/heads/*:refs/remotes/%s/*' % remote)
+    if r.returncode != 0:
+        # git's failure is a paragraph whose last line is "and the repository exists."; the line that says what broke
+        # is the fatal: one, and a NOT_RUN that names the wrong sentence is the defect this change is about.
+        lines = [ln for ln in (r.stderr or '').strip().split('\n') if ln.strip()]
+        why = next((ln for ln in lines if ln.startswith(('fatal:', 'error:'))),
+                   lines[-1] if lines else 'git fetch failed')
+        return False, why
+    return True, ''
+
+
+def object_present(sha):
+    return git('cat-file', '-e', sha).returncode == 0
+
+
 def reader_tips(remote, offline):
     """The tips of the branches that exist on the remote - the branches a reader gets when they clone."""
     if not offline:
+        ok, why = fetch_tips(remote)
+        if not ok:
+            print('LEDGER_PINS_NOT_RUN could not fetch %s: %s - the reader view is built from the remote branches, so '
+                  'the tips this gate would judge are the ones it could not fetch. Fix the fetch, not the ledger.'
+                  % (remote, why))
+            return None, 'remote:%s' % remote
         r = git('ls-remote', '--heads', remote)
         if r.returncode == 0 and r.stdout.strip():
             return [line.split('\t')[0] for line in r.stdout.strip().split('\n')], 'remote:%s' % remote
@@ -65,7 +95,10 @@ def reachable(tips):
         return []
     r = git('rev-list', '--objects', *tips)
     if r.returncode != 0:
-        print('LEDGER_PINS_NOT_RUN the tips could not be walked: %s' % (r.stderr.strip().split('\n')[-1] if r.stderr.strip() else 'git rev-list failed'))
+        print('LEDGER_PINS_INCOMPLETE_OBJECTS the tips resolve and their history does not: %s - the object database '
+              'this gate walked cannot open what the remote names, which is the shape of a shallow or partially '
+              'fetched clone. That is a finding about the clone and not a NOT_RUN: the pins were not judged.'
+              % (r.stderr.strip().split('\n')[-1] if r.stderr.strip() else 'git rev-list failed'))
         return None
     return sorted({line.split(' ')[0] for line in r.stdout.split('\n') if line})
 
@@ -121,13 +154,27 @@ def main():
         if m:
             bulk_from = m.group(1)
     tips, where = reader_tips(args.remote, args.offline)
+    if tips is None:
+        # The fetch itself failed and the NOT_RUN above named it. There is no tip to judge, so there is no verdict.
+        return 2
     if not tips:
         print('LEDGER_PINS_NO_ORACLE no tips under %s, so the reader view cannot be built and every pin would read as '
               'unresolved. Fetch the remote, or run with --offline in a clone that has remote-tracking refs.' % where)
         return 2
+    absent = [t for t in tips if not object_present(t)]
+    if absent:
+        # A tip the gate fetched and still cannot open is an incomplete object database - the shape of a shallow or
+        # partially fetched clone, which the 619 unresolved-pin card already records. It is a finding, not a NOT_RUN:
+        # letting real incompleteness wear the NOT_RUN costume is how a gate becomes a colour readers skim past.
+        print('LEDGER_PINS_INCOMPLETE_OBJECTS tip=%s does not open in this clone after the gate fetched it: the object '
+              'database is incomplete, so the reader view cannot be built and the pins were not judged. This is a '
+              'finding about the clone, not a NOT_RUN.' % absent[0])
+        print('LEDGER_PINS_RED')
+        return 1
     ids = reachable(tips)
     if ids is None:
-        return 2
+        print('LEDGER_PINS_RED')
+        return 1
     rows = pins = resolved = marked = covered = 0
     findings = []
     for n, line in enumerate(lines[start:], start=start + 1):
@@ -185,8 +232,11 @@ def main():
     bare = len(findings)
     key = os.path.relpath(path, REPO)
     row = ceiling.get(key)
-    print('LEDGER_PINS_READS ledger=%s oracle=%s tips=%d objects=%d ceiling=%s'
-          % (key, where, len(tips), len(ids), row if row is not None else 'absent'))
+    # Which object database was walked, in the same breath as the oracle: the two are different claims, and on
+    # 2026-12-28 they disagreed without saying so. --offline says its own oracle; this clause names the clone either way.
+    gitdir = git('rev-parse', '--absolute-git-dir').stdout.strip() or 'unknown'
+    print('LEDGER_PINS_READS ledger=%s oracle=%s tips=%d objects=%d ceiling=%s objects_from=clone:%s'
+          % (key, where, len(tips), len(ids), row if row is not None else 'absent', gitdir))
     print('LEDGER_PINS rows=%d pins=%d resolved=%d marked=%d covered_by_head=%d bare_unresolved=%d bulk_marker_from=%s'
           % (rows, pins, resolved, marked, covered, bare, bulk_from or 'none'))
     if row is None:

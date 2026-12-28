@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The ledger-pin gate's own proof.
 
-Seven arms. The third is the legitimate work the refusal must not take away (rule 52): a row that records a pin the
+Eighteen arms, twelve of them the offline ledger rules and three the online fetch path. The third is the legitimate work the refusal must not take away (rule 52): a row that records a pin the
 reader cannot open, and says so with its date and its reason, passes. Without that arm the rule would demand that a
 ledger about unpushed history either lie or be deleted.
 """
@@ -114,7 +114,81 @@ d, head = fixture(['packets/old.md\tgoreda/bridge@deadbeef1\ta\t2026-11-21T18:55
 arm('a back-dated row cannot grow the covered count past its ceiling', d, 1,
     ['covered_by_head=2', 'LEDGER_PINS_COVERED_GREW', 'LEDGER_PINS_RED'])
 
-print('checks=12 fails=%d' % fails)
+# 9. the online path: the gate fetches the tips it names, and its two new failure modes are separate sentences.
+# 2026-12-28: before this, the gate took tips from `git ls-remote` and objects from whichever clone ran it, so in a
+# repository taking a push a minute its normal output was NOT_RUN - and the NOT_RUN blamed the tips ("bad object <sha>")
+# for a gap in its own inputs. These three arms are the fix's own proof.
+EXTRA = []
+
+
+def online_fixture(rows, ceiling=None, header=HEADER, head_decl=(), mode='ok'):
+    """The same fixture, with a real remote (a bare clone of it) so the gate's fetch has something to fetch."""
+    d, head = fixture(rows, ceiling=ceiling, header=header, head_decl=head_decl)
+    if mode == 'no-remote':
+        subprocess.run(['git', '-C', d, 'remote', 'add', 'origin', os.path.join(d, 'no-such-remote')],
+                       capture_output=True)
+        return d, head
+    bare = d + '-bare'
+    subprocess.run(['git', 'clone', '-q', '--bare', d, bare], capture_output=True)
+    # The bare's branch must have the name the fixture's tracking ref already carries, so the fetch has nothing to
+    # update - otherwise the fetch re-sends the very object this arm deleted and the arm proves nothing.
+    subprocess.run(['git', '-C', bare, 'branch', '-m', 'main'], capture_output=True)
+    EXTRA.append(bare)
+    subprocess.run(['git', '-C', d, 'remote', 'add', 'origin', bare], capture_output=True)
+    return d, head
+
+
+def arm_online(name, d, want_rc, want):
+    global fails
+    p = subprocess.run([sys.executable, CHECK, os.path.join(d, 'docs', 'CROUPIER.tsv'), '--remote', 'origin'],
+                       capture_output=True, text=True)
+    ok = p.returncode == want_rc and all(w in p.stdout for w in want)
+    print(('OK ' if ok else 'FAIL ') + name + ('' if ok else ': rc=%d out=%s' % (p.returncode, p.stdout.strip()[:400])))
+    if not ok:
+        fails += 1
+    shutil.rmtree(d, ignore_errors=True)
+    while EXTRA:
+        shutil.rmtree(EXTRA.pop(), ignore_errors=True)
+
+
+d, head = online_fixture(['packets/a.md	goreda/bridge@{HEAD}	a'], ceiling=[(LEDGER, 0)])
+arm_online('the online path fetches its tips and judges them', d, 0,
+           ['oracle=remote:origin', 'resolved=1', 'objects_from=clone:', 'LEDGER_PINS_OK'])
+
+d, head = online_fixture(['packets/a.md	goreda/bridge@{HEAD}	a'], ceiling=[(LEDGER, 0)], mode='no-remote')
+arm_online('a failed fetch is reported as a failed fetch, not as bad tips', d, 2,
+           ['LEDGER_PINS_NOT_RUN', 'could not fetch origin'])
+
+# 9c. The tip-absence branch itself. No healthy remote can produce "the tip was fetched and cannot be opened": a fetch
+# heals a ref whose object is missing (measured 2026-12-28 - delete the tip's loose object, fetch, and it comes back),
+# so this arm drives the branch directly instead of pretending to build that state. What it proves is the sentence and
+# the exit code: an incomplete object database is a FINDING, not a NOT_RUN.
+import importlib.util
+import io
+
+spec = importlib.util.spec_from_file_location('ledgerpins', CHECK)
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+d, head = fixture(['packets/a.md	goreda/bridge@{HEAD}	a'], ceiling=[(LEDGER, 0)])
+mod.REPO = d
+mod.object_present = lambda sha: False
+mod.reader_tips = lambda remote, offline: ([head], 'remote:origin')
+buf = io.StringIO()
+saved_argv, saved_out = sys.argv, sys.stdout
+sys.argv, sys.stdout = [CHECK, os.path.join(d, 'docs', 'CROUPIER.tsv')], buf
+try:
+    rc = mod.main()
+finally:
+    sys.argv, sys.stdout = saved_argv, saved_out
+out = buf.getvalue()
+ok = rc == 1 and 'LEDGER_PINS_INCOMPLETE_OBJECTS' in out and 'LEDGER_PINS_RED' in out and 'LEDGER_PINS_NOT_RUN' not in out
+print(('OK ' if ok else 'FAIL ') + 'a fetched tip this clone cannot open is a finding, not a NOT_RUN'
+      + ('' if ok else ': rc=%d out=%s' % (rc, out.strip()[:400])))
+if not ok:
+    fails += 1
+shutil.rmtree(d, ignore_errors=True)
+
+print('checks=%d fails=%d' % (15, fails))
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)
