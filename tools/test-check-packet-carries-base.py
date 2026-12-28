@@ -55,9 +55,22 @@ def main():
             clean = run(root2, "packets/dia-20261223-0345")
             ok &= clean.returncode == 0 and "PACKET_BASE_OK" in clean.stdout
 
-            # bare run: no cut directory added by this tree, and no git here to say otherwise
+            # bare run: no cut directory added by this tree. The fixture has to be a git checkout with a resolvable
+            # origin/main, because the gate refuses a base it cannot resolve (BASE_UNRESOLVED_RED) rather than
+            # reading "no cut" out of a tree it cannot see - the fixture used to be a bare directory and measured
+            # that refusal as a failure of the case it was meant to test.
+            subprocess.run(["git", "init", "-q"], cwd=str(root2), check=True)
+            subprocess.run(["git", "-C", str(root2), "add", "-A"], check=True)
+            subprocess.run(["git", "-C", str(root2), "-c", "user.name=t", "-c", "user.email=t@t",
+                            "commit", "-qm", "fixture"], check=True)
+            head = subprocess.run(["git", "-C", str(root2), "rev-parse", "HEAD"],
+                                  capture_output=True, text=True, check=True).stdout.strip()
+            subprocess.run(["git", "-C", str(root2), "update-ref", "refs/remotes/origin/main", head], check=True)
             bare = run(root2)
-            ok &= bare.returncode == 0 and "PACKET_BASE_NO_CUT" in bare.stdout
+            # The gate's word for "no cut in this tree" is the shared NOTHING_TO_MEASURE token now; PACKET_BASE_NO_CUT
+            # is the older spelling of the same fact and either is a pass here.
+            ok &= bare.returncode == 0 and ("PACKET_BASE_NOTHING_TO_MEASURE" in bare.stdout
+                                            or "PACKET_BASE_NO_CUT" in bare.stdout)
 
             # --all with the one packet baselined is green
             (root2 / "tools").mkdir()
