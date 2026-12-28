@@ -261,9 +261,14 @@ PRODUCT_LOCATION_SCOPE = ('rig/swift-check/',)
 # not itself carry - because holding the product's file names here would publish the list this class is about.
 PRODUCT_FILE_NAME = re.compile(r'\b[A-Za-z0-9_-]+\.swift\b')
 def in_product_name_scope(path):
-    """Where the bare form is judged: the rig's stubs, and the markdown the desk writes. A ledger row or a log
-    line is a record of what happened, not a description of the product, so it is counted and not judged."""
-    return path.startswith('rig/swift-check/') or (path.startswith('docs/') and path.endswith('.md'))
+    """Where the bare form is judged: the rig's stubs, the markdown the desk writes, and the root records.
+
+    2026-12-28 (main, 10:49): the root records were the hole. A RETURNS row names the product file a return touched,
+    and this class was scoped to docs/*.md and the rig, so `RETURNS-*.md` was never judged - 27 rows carried a product
+    file name while every gate reported green. A ledger row that records what happened is still a public sentence
+    naming a place in the product tree, so it is judged here like any other."""
+    return (path.startswith('rig/swift-check/') or (path.startswith('docs/') and path.endswith('.md'))
+            or (path.count('/') == 0 and path.startswith('RETURNS-') and path.endswith('.md')))
 
 
 def product_location_debt():

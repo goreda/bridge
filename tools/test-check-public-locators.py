@@ -84,9 +84,17 @@ arm('a surface below its ceiling lands and names its slack', d, 0, ['CEILING_SLA
 d = build({'docs/a.md': 'see packets/dia-9/nowhere/files/x.swift\n'}, ceiling=[])
 arm('a packet path the tree does not carry is refused', d, 1, ['LOCATOR_PACKET', 'PUBLIC_LOCATORS_RED'])
 
-# 7. a 64-hex content digest is published on purpose and is not a locator.
+# 7a. a 64-hex digest of a file this tree carries is a public artefact digest and passes.
+import hashlib
+body = 'the artefact the digest names\n'
+dg = hashlib.sha256(body.encode()).hexdigest()
+d = build({'docs/a.md': 'digest %s\n' % dg, 'packets/p/card/MANIFEST.tsv': body}, ceiling=[])
+arm('a 64-hex digest of a file this tree carries passes', d, 0, ['findings=0'])
+
+# 7b. a 64-hex digest of something the reader cannot reach is a locator, and this is the arm that would have caught
+# the returns row that published a patch checksum while every gate said green.
 d = build({'docs/a.md': 'digest ' + 'a' * 64 + '\n'}, ceiling=[])
-arm('a 64-hex content digest passes', d, 0, ['findings=0'])
+arm('a 64-hex digest of nothing in this tree is refused', d, 1, ['LOCATOR_SHA256', 'PUBLIC_LOCATORS_RED'])
 
 # 8. the ceiling absent is not a green over nothing.
 d = build({'docs/a.md': 'pin deadbeef1\n'}, ceiling=None)
@@ -110,7 +118,7 @@ if not ok:
     fails += 1
 shutil.rmtree(d, ignore_errors=True)
 
-print('checks=10 fails=%d' % fails)
+print('checks=11 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)

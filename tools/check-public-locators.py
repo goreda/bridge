@@ -222,6 +222,7 @@ def measure(files):
     """{surface: [(line, column, kind, token)]} - the locators this tree cannot open, per surface."""
     per_surface = {}
     tokens = set()
+    sha_tokens = set()
     packets = set()
     cells = 0
     for path in files:
@@ -233,16 +234,37 @@ def measure(files):
             for tok in HEX7_40.findall(HEX64.sub('', cell)):
                 per_surface.setdefault(rel, []).append((n, col, 'hex', tok))
                 tokens.add(tok)
+            # 2026-12-28 (main, 10:49): a 64-hex digest used to be stripped as "a content digest, meant to be
+            # published", which is true only when the artefact it digests is in this tree. A checksum of something the
+            # reader cannot reach is a locator like any other, and stripping it is what kept RETURNS-IN2TINCT.md:101
+            # invisible: the row published a full sha256 of a patch that lives nowhere public.
+            for tok in HEX64.findall(cell):
+                per_surface.setdefault(rel, []).append((n, col, 'sha256', tok))
+                sha_tokens.add(tok)
             for p in PACKET_PATH.findall(cell):
                 per_surface.setdefault(rel, []).append((n, col, 'packet', p))
                 packets.add(p)
     reachable = resolvable(tokens)
+    # A digest resolves when a file this tree carries hashes to it.
+    import hashlib
+    digests = set()
+    # Every tracked file, not only the surfaces: the artefact a digest names is usually a packet payload, which is not
+    # itself a surface. A digest resolves when the tree carries the file it digests, wherever that file sits.
+    for path in (git('ls-files').stdout.split('\n') if git('ls-files').returncode == 0 else []):
+        if not path:
+            continue
+        try:
+            digests.add(hashlib.sha256((ROOT / path).read_bytes()).hexdigest())
+        except OSError:
+            pass
     findings = {}
     for rel, hits in per_surface.items():
         for n, col, kind, tok in hits:
             if kind == 'hex' and tok in reachable:
                 continue
             if kind == 'packet' and (ROOT / tok).exists():
+                continue
+            if kind == 'sha256' and tok in digests:
                 continue
             findings.setdefault(rel, []).append((n, col, kind, tok))
     return findings, {'files': len(files), 'cells': cells, 'tokens': len(tokens), 'reachable': len(reachable),
@@ -323,8 +345,9 @@ def main():
             for n, col, kind, tok in hits:
                 print('%s:%d LOCATOR_%s %s carries %r - %s, and this surface is not in the ceiling'
                       % (rel, n, kind.upper(), col, tok,
-                         'a 7-40 hex token that does not resolve in this repository' if kind == 'hex'
-                         else 'a packet path this tree does not carry'))
+                         {'hex': 'a 7-40 hex token that does not resolve in this repository',
+                          'packet': 'a packet path this tree does not carry',
+                          'sha256': 'a 64-hex digest of something this tree does not carry'}[kind]))
             continue
         if occ > row[0] or dis > row[1]:
             grew.append((rel, occ, row[0], dis, row[1]))
@@ -357,6 +380,10 @@ def main():
     else:
         print('PUBLIC_LOCATORS_IDENTITY_CHECKED pairs=%d surfaces=%d unknown=%d'
               % (sum(len(v) for v in identity.values()), len(identity), len(unknown)))
+    # The coverage line: which places were read, printed on every run and not only when the number is zero, so a
+    # surface born outside the gate shows up as a place missing from this line rather than as silence.
+    print('PUBLIC_LOCATORS_READS places=%s root_records=%s exempt=%d'
+          % (','.join(SURFACE_DIRS), 'yes' if SURFACE_ROOT else 'no', len(EXEMPT)))
     print('PUBLIC_LOCATORS surfaces=%d cells=%d tokens=%d reachable=%d packets=%d findings=%d distinct=%d'
           % (stats['files'], stats['cells'], stats['tokens'], stats['reachable'], stats['packets'], total, total_distinct))
     if ceiling is None:
