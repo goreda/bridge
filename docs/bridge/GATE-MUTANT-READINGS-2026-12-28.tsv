@@ -1,0 +1,15 @@
+# One row per gate the card implement-a-gate-proves-it-can-fail names, measured 2026-12-28 on the gor tree copy
+# at instinct-delivery/archive/gor f720480850. The clean exit code is measured BEFORE the mutant, every time: a
+# mutant measured against a background is a measurement of the background, and that was the first mistake made today.
+#
+# outcome vocabulary:
+#   KILLED          the mutant is described and the gate goes red on it, from a green clean run
+#   GATE FIXED      the mutant does not go red; the gate is what gets fixed
+#   VACUOUS         the gate's subject does not exist at this ref
+#   BACKGROUND_RED  the gate is red before any mutation, so its green would prove nothing and its red proves nothing
+#   CRASHED         the gate dies instead of deciding; a gate that dies from a crash has not been tested
+gate	clean_rc	mutant	clean_evidence	outcome	note
+test_gate_manifest.py	0	one test file no suite names (Tests/zz_mutant_suite/test_unnamed_mutant.py, a valid test_*.py at depth 2)	test gate: 264 suites, 776 test files, 30 verdicts, 100 findings, 0 not named	GATE FIXED	the mutant is printed below the headline as installed-not-compared and rc stays 0; and the headline count excludes the rows the gate itself prints, so "0 not named" is true of the compared set and reads as a statement about the tree
+policy_regen.py	1 (149 HOLE lines on the unmutated tree)	one authored row in architecture/policy-master.tsv naming a file that does not exist	--root . --check exits 1 with 149 HOLE lines before any mutation	BACKGROUND_RED	the mutant fired (HOLE named the mutant path, exit 1) but is indistinguishable from the background; whole-file split of the 149: Sources/ 75, Packages/ 63, Tests/ 8, Resources/ 2, docs/ 1
+architecture.py --check-record	1	not run - background measured first	RECORD FAIL: 3228 row(s) implied by the tree, 4 difference(s); one named at policy-master.tsv:2786 STALE (record sha and tree sha differ)	BACKGROUND_RED (small)	four differences is small enough to be a real defect rather than a background; not mutated
+land_records.py	1 (crash)	not run	KeyError: 'no file or MARK section named PlayerViewStub.swift'	CRASHED	not a verdict about any rule; the gate has never been tested
