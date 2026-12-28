@@ -53,7 +53,7 @@ try:
     shutil.copytree(os.path.join(FIX, 'clean'), d)
     repo(d)
     rc, out = run(d)
-    check('clean tree passes', rc == 0 and 'findings=0' in out, out)
+    check('clean tree passes', rc == 0 and 'hits=0' in out, out)
 
     # SKIPPED IS ITS OWN STATE (main, 2026-12-28 16:23): an empty diff means this run did not look, and a run that did
     # not look may not exit 0 - that read as a pass. The line carries the code it returns, so the line and the process
@@ -78,8 +78,16 @@ try:
     shutil.copytree(os.path.join(FIX, 'warn'), d)
     repo(d)
     rc, out = run(d)
-    check('resolution, fixture name and bare stamp warn only',
-          rc == 0 and 'fail=0' in out and 'RESOLUTION=' in out and 'MEDIA_FILE=' in out, out)
+    # THE LINE AGREES WITH THE PROCESS (main, 2026-12-28 16:35): this fixture warns and does not fail, so the verdict
+    # line carries a non-zero hit count beside fail=0 and the process exits 0. Before the rename the line printed
+    # findings= with no code on it, so a reader took a non-zero number for a failure. The arm asserts the three facts
+    # together, on the line: hits>0, fail=0, exit=0.
+    _line = [l for l in out.splitlines() if l.startswith('BRIDGE_PRIVACY ')]
+    _line = _line[-1] if _line else ''
+    _hits = int((_line.split('hits=') + ['0'])[1].split()[0]) if 'hits=' in _line else -1
+    check('resolution, fixture name and bare stamp warn only, and the line says hits>0 fail=0 exit=0',
+          rc == 0 and 'fail=0' in out and 'RESOLUTION=' in out and 'MEDIA_FILE=' in out
+          and _hits > 0 and 'exit=0' in _line, out)
 
     d = os.path.join(tmp, 'dirty')
     shutil.copytree(os.path.join(FIX, 'dirty'), d)
@@ -166,7 +174,7 @@ try:
     repo(d)
     rc, out = run(d)
     check('the one exempt fixture passes where it lives',
-          rc == 0 and 'findings=0' in out and 'exempt: 1 file' in out, out)
+          rc == 0 and 'hits=0' in out and 'exempt: 1 file' in out, out)
 
     d = os.path.join(tmp, 'exempt-elsewhere')
     os.makedirs(os.path.join(d, os.path.dirname(exempt_rel)))

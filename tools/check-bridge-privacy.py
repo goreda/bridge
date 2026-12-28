@@ -458,7 +458,8 @@ def incoming_mode(a):
                 print('commit message: %s %s: %s' % (sev, kind, line.strip()[:110]))
                 printed += 1
     parts = ' '.join('%s=%d' % (k, v) for k, v in sorted(by_kind.items()))
-    print(('BRIDGE_PRIVACY_INCOMING findings=%d fail=%d %s' % (total, fails, parts)).rstrip())
+    print(('BRIDGE_PRIVACY_INCOMING hits=%d fail=%d %s exit=%d - hits counts every class hit INCLUDING the warnings; '
+           'the exit reads fail' % (total, fails, parts, 1 if fails else 0)).rstrip())
     return 1 if fails else 0
 
 
@@ -683,8 +684,14 @@ def main():
         print('  ... %d more grown paths not printed' % (len(grown) - 20))
     fails += len(grown)
     parts = ' '.join('%s=%d' % (k, v) for k, v in sorted(by_kind.items()))
-    line = ('BRIDGE_PRIVACY files=%d findings=%d fail=%d untracked=%s %s'
-            % (len(files), total, fails, 'unmeasured' if others is None else len(others), parts)).rstrip()
+    # THE NUMBER THAT CANNOT MOVE THE EXIT IS NAMED FOR WHAT IT IS (main, 2026-12-28 16:35): `findings` counted every
+    # class hit including the ones this gate only warns about, so a clean run printed findings=516 beside fail=0 and
+    # exit 0, and a reader took the first number for the verdict. It is `hits`, it says it includes the warnings, the
+    # line says which number the exit reads, and the code the process returns is on the line.
+    line = ('BRIDGE_PRIVACY files=%d hits=%d fail=%d untracked=%s %s exit=%d - hits counts every class hit INCLUDING the '
+            'warnings; the exit reads fail, so hits>0 with fail=0 is a clean run that saw warnings'
+            % (len(files), total, fails, 'unmeasured' if others is None else len(others), parts,
+               1 if fails else 0)).rstrip()
     print(line)
     return 1 if fails else 0
 
