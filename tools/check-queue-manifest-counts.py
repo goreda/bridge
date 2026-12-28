@@ -132,6 +132,12 @@ def main(argv):
         print('QUEUE_MANIFEST_BYTES_SCOPE packets=%d %s' % (len(only), ' '.join(sorted(only)) or '-'))
     bad = checked = unchecked = digests = withdrawn = 0
     bytes_checked = bytes_bad = 0
+    missing_files = [n for n in a.files if not (ROOT / n).is_file()]
+    if missing_files:
+        # A queue file that is not there is a bad argument, not an empty scope; the tree-wide run names no files.
+        for n in missing_files:
+            print('QUEUE_MANIFEST_COUNTS_PATH_NOT_FOUND %s - the queue file named is not in the tree, so nothing was read' % n)
+        sys.exit(1)
     for name in a.files:
         lines = queue_lines(a.ref, name)
         if lines is None:

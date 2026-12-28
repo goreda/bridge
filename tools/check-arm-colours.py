@@ -106,7 +106,15 @@ def main():
     else:
         packets = sorted(str(p.relative_to(root)) for p in (root / 'packets').glob('*/*') if p.is_dir())
         if a.paths:
+            before = list(packets)
             packets = [p for p in packets if any(p.startswith(x) or p.endswith(x) for x in a.paths)]
+            # A named path that matches no packet is a bad argument, not a cut with nothing in it. The legitimate
+            # work this must not refuse: no path at all, and a path that names a packet this tree carries.
+            unmatched = [x for x in a.paths if not any(p.startswith(x) or p.endswith(x) for p in before)]
+            if unmatched:
+                for x in unmatched:
+                    print('ARM_COLOURS_PATH_NOT_FOUND %s - the path named matches no packet in the tree, so nothing was measured' % x)
+                return 1
     bad = 0
     for rel in packets:
         packet = root / rel

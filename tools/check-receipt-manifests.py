@@ -425,6 +425,13 @@ def main(argv):
     a = ap.parse_args(argv[1:])
     if a.changed and a.paths:
         ap.error('give paths or --changed, not both')
+    missing_paths = [x for x in a.paths if not (ROOT / x).is_file()]
+    if missing_paths:
+        # A surface that is not there is a bad argument, not a tree with no receipts. The legitimate work this must
+        # not refuse: no path at all (the default surfaces) and a surface that exists and carries no receipt.
+        for x in missing_paths:
+            print('RECEIPT_MANIFEST_PATH_NOT_FOUND %s - the file named is not in the tree, so nothing was read' % x)
+        return 1
     paths = a.paths or SURFACES
     base = baseline()
     if a.changed:

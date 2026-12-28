@@ -111,6 +111,14 @@ def main(argv):
     if a.changed and not paths:
         print('SPEC_ABSOLUTES_NO_CUT_PENDING no SPEC in this cut, so no absolute to read')
         return 0
+    # A named path that is not there is not an empty scope: it is a bad argument, and passing it green is how a
+    # reader learns the gate ran when it never read anything. The legitimate work it must not refuse: no path at
+    # all, which is the --changed or tree-wide run, and a path that exists and carries no SPEC.md.
+    missing = [p for p in paths if not (ROOT / p).exists()]
+    if missing:
+        for p in missing:
+            print('SPEC_ABSOLUTES_PATH_NOT_FOUND %s - the path named is not in the tree, so nothing was read' % p)
+        return 1
     specs = []
     for p in paths:
         f = ROOT / p

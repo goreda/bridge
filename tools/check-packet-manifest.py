@@ -298,6 +298,11 @@ root = pathlib.Path(argv[argv.index("--root") + 1]) if "--root" in argv else pat
 if "--root" in argv and argv.index("--root") + 1 >= len(argv):
     print("BAD_ARG check-packet-manifest.py: --root needs a directory, so it did not run")
     sys.exit(2)
+if "--root" in argv and not root.is_dir():
+    # A root that is not there is a bad argument, not a tree with no packets. It used to die in the git listing with
+    # a FileNotFoundError; the legitimate work this must not refuse is a root that exists and holds no packet.
+    print("PACKET_MANIFEST_ROOT_NOT_FOUND %s - the root named is not a directory, so nothing was read" % root)
+    sys.exit(1)
 dirs = [a for i, a in enumerate(argv)
         if not a.startswith("--") and not (i and argv[i - 1] == "--root")]
 rc = 0
@@ -429,5 +434,13 @@ if not dirs and not sweep:
     # 2026-12-25 (main): with no argument this gate printed nothing and exited 0, so "no packet in scope" and
     # "every packet clean" were the same output. The empty scope is named with its count and its own token, the way
     # PACKET_BASE_NO_CUT and PACKET_NO_BASE_BYTES_NOTHING already are.
+    # A named directory that is not there is a bad argument, not an empty scope. The legitimate work this must not
+    # refuse: no directory named at all with --all, which sweeps the tree, and a directory that exists and holds no
+    # packet - that one is still NOTHING and still exits 0, because it measured and the scope was empty.
+    named_missing = [d for d in dirs if not pathlib.Path(d).is_dir()]
+    if named_missing:
+        for d in named_missing:
+            print("PACKET_MANIFEST_PATH_NOT_FOUND %s - the packet directory named is not in the tree, so nothing was read" % d)
+        sys.exit(1)
     print("PACKET_MANIFEST_NOTHING scope=none packets=0 rows=0 (no packet in scope: name packet directories, or --all for the tree)")
 sys.exit(rc)
