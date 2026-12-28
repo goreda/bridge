@@ -1,0 +1,10 @@
+# Standing debts the round prints without failing. One row per debt, with the date it was measured, its class,
+# and what would make it fall. A non-failing count that is not written here becomes invisible, which is how a
+# debt turns into a baseline nobody decided on (main, 2026-12-28 11:56).
+#
+# class=baseline     it cannot fall by itself; falling needs a decision to re-cut or amend specific packets
+# class=shrinking    ordinary work makes it fall, and the cut-time gate keeps it from growing
+# measured_by        the command that produces the number; the number is never quoted without it
+debt	measured	value	unit	class	what_would_make_it_fall	measured_by
+pins_claimed_missing	2026-12-28	246	rows in 80 of 419 packets carrying pins.tsv	baseline	re-cutting or amending one of those 80 packets: none of the 80 belongs to a card in the open queue today (open queue cards: 2, neither among them), so no scheduled work moves this number. The cut-time gate stops it growing; only a decision to touch those packets makes it fall.	tools/check-pins-carriage.py (printed non-failing on every round)
+correction_republishes_report_mode	2026-12-28	3	documents	class=shrinking	the body pass on those three documents, which is the next item of work; the counts print on every push and the prepush line flips from a report to a refusal when it lands, armed on a wake dated 2026-12-28	tools/check-correction-republishes.py --brief (printed on every push)
