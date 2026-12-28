@@ -348,7 +348,11 @@ def main():
                 return 2
         kids = [d for d in unpacked.iterdir() if d.is_dir()]
         tree = kids[0] if len(kids) == 1 else unpacked
-    apps = [Path(a).resolve() for a in args.app] or ([] if args.stubs_only else [tree / "Sources" / "gor"])
+    # --app is the app directory INSIDE the tree, spelled as the docstring spells it; an absolute path is
+    # honoured as given. Resolving against the cwd instead made a caller who followed the documentation get
+    # "no app target at <cwd>/..." while the tree was fine (measured 2026-12-28, the same defect perfile had).
+    apps = [(Path(a) if Path(a).is_absolute() else (tree / a)).resolve() for a in args.app] or \
+           ([] if args.stubs_only else [tree / "Sources" / "gor"])
     app = apps[0] if apps else Path(".")
     if not args.stubs_only and not app.is_dir():
         print("apptarget: no app target at %s" % app, file=sys.stderr)
@@ -757,6 +761,10 @@ def main():
             line += " product-errors=%d stub-gaps=%d objc=%d platform=%d cascade=%d" % (
                 len(product), len(gaps), len(objc), len(plat), len(casc))
         print(line)
+        # Which accounting this verdict uses: the same sentence the other instrument prints, from its own side
+        # (main, 2026-12-28). A person who never reads a message can no longer pair the two numbers by accident.
+        print("apptarget: accounting=per-module - each diagnostic counted once per module build; perfile counts "
+              "per file with the module context repeated. Not comparable, neither is a total.")
         for e in product[:12]:
             print("apptarget: product-error " + e)
         for e in casc[:12]:

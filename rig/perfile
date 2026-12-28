@@ -307,8 +307,19 @@ def main():
         return 2
     print("perfile: stub modules %s" % _why)
 
-    app = Path(args.app).resolve()
+    # --app is the app directory INSIDE the tree, spelled as the manifest spells it; an absolute path is
+    # honoured as given. Resolving it against the cwd instead made a caller who followed this docstring
+    # measure nothing and be told it succeeded (measured 2026-12-28).
+    _app = Path(args.app)
+    app = (_app if _app.is_absolute() else (Path(args.tree) / _app)).resolve()
     every = sorted(str(f) for f in app.rglob("*.swift"))
+    if not every:
+        # The same contract the manifest branch below enforces: 76 is this project's one word for
+        # "I did not measure". Without this guard an --app that names nothing printed files=0
+        # population=0 clean=0 red=0 and exited 0 - a gate passing having measured no file.
+        print("perfile: NOT_RUN app=%s reason=no-files - the app directory holds no .swift file: "
+              "nothing measured" % app)
+        return 76
     files = every[args.start:args.start + args.count] if args.count else every[args.start:]
     if args.only:
         files = [f for f in files if args.only in f]
@@ -974,6 +985,10 @@ def main():
           "+ unresolved=%d = %d = diagnostics=%d" % (
               real_billed, platform, len(objc_sites), cascade, stubgap, context, unresolved,
               real_billed + carve, total))
+    # Which accounting this summary uses, printed by the tool and not left to a message (main, 2026-12-28): the two
+    # instruments count different things, and read side by side without this line they look like a contradiction.
+    print("perfile: accounting=per-file - module-level diagnostics repeat once per importing file; apptarget's "
+          "module pass counts each once. Not comparable, neither is a total.")
     # The check the printer owes the number: a class whose count is printed must have that many lines with
     # its name on them. "Sayi var ad yok" and "ad var sayi yok" are the same defect seen from two sides, and
     # this line refuses both (main, 2026-12-25).

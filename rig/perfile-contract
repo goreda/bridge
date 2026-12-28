@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""perfile-contract - the CLI contract, asserted rather than assumed.
+
+Three cases, each one a way this instrument has already lied or nearly lied:
+
+  absent-app   --app names a directory that does not exist. Must exit 76 and say "nothing measured".
+               Before 2026-12-28 it printed files=0 population=0 clean=0 red=0 and exited 0 - a gate
+               passing having measured no file.
+  empty-app    --app names a directory that exists and holds no .swift file. Same requirement, same
+               word: an empty directory is not a clean tree.
+  inside-tree  --app is spelled the way the docstring spells it (a path inside --tree) while the cwd
+               is somewhere else. Must find the file. The code used to resolve --app against the cwd,
+               so a caller who followed the documentation measured nothing and was told it succeeded.
+
+  rig/perfile-contract [--perfile PATH] [--swift-home DIR] [--stubs DIR] [--stub-modules DIR]
+
+Exit 0 only when all three cases hold; 1 when one fails; 2 when the rig cannot look (no toolchain, no
+stub modules) - a contract test that cannot run is not a pass either.
+"""
+from __future__ import annotations
+
+import argparse, os, subprocess, sys, tempfile
+from pathlib import Path
+
+HEX = "0" * 40  # a fixture identity: this test judges the CLI contract, never a tree
+
+
+def run(perfile, tree, app, cwd, extra):
+    cmd = [sys.executable, str(perfile), "--tree", str(tree), "--app", app,
+           "--stubs", str(extra["stubs"]), "--stub-modules", str(extra["stubmod"]),
+           "--tree-sha", HEX]
+    env = dict(os.environ)
+    env["SWIFT_HOME"] = str(extra["swift_home"])
+    env["PATH"] = str(Path(extra["swift_home"]) / "usr" / "bin") + os.pathsep + env.get("PATH", "")
+    p = subprocess.run(cmd, cwd=str(cwd), capture_output=True, text=True, timeout=300, env=env)
+    return p.returncode, p.stdout + p.stderr
+
+
+def main():
+    here = Path(__file__).resolve().parent
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--perfile", default=str(here / "perfile"))
+    ap.add_argument("--swift-home", default=os.environ.get("SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
+    ap.add_argument("--stubs", default=str(here / "swift-check" / "stubs-e"))
+    ap.add_argument("--stub-modules", default=str(here / "swift-check" / ".stubmod"))
+    a = ap.parse_args()
+    extra = {"swift_home": Path(a.swift_home), "stubs": Path(a.stubs), "stubmod": Path(a.stub_modules)}
+
+    if not (extra["swift_home"] / "usr" / "bin" / "swiftc").is_file():
+        print("perfile-contract: CANNOT_LOOK no toolchain at %s" % extra["swift_home"])
+        return 2
+    if not extra["stubmod"].is_dir() or not (extra["stubmod"] / "BUILD-STAMP").is_file():
+        # The refusal teaches the caller what to do instead of leaving the runbook in somebody's message. A test
+        # whose runbook lives in a chat message is skipped by the second person who runs it.
+        print("perfile-contract: CANNOT_LOOK no stub modules (no BUILD-STAMP in %s)" % extra["stubmod"])
+        print("run these first:")
+        print("  bash rig/swift-check/stubset.sh %s" % extra["stubmod"])
+        # Relative to the repo root, like every other line of this block: a runbook that prints this checkout's
+        # absolute path works on the machine that printed it and nowhere else.
+        print("  python3 rig/apptarget --stubs-only --stubs rig/swift-check/stubs-e --stub-modules %s"
+              % extra["stubmod"])
+        print("  ./rig/perfile-contract --stub-modules %s" % extra["stubmod"])
+        return 2
+
+    results = []
+    with tempfile.TemporaryDirectory() as td:
+        td = Path(td)
+        tree = td / "tree"
+        (tree / "Sources" / "app").mkdir(parents=True)
+        (tree / "Sources" / "app" / "One.swift").write_text("")
+        (tree / "Sources" / "empty").mkdir(parents=True)
+
+        rc, out = run(a.perfile, tree, "Sources/absent", tree, extra)
+        results.append(("absent-app", rc == 76 and "nothing measured" in out, rc, out))
+
+        rc, out = run(a.perfile, tree, "Sources/empty", tree, extra)
+        results.append(("empty-app", rc == 76 and "nothing measured" in out, rc, out))
+
+        rc, out = run(a.perfile, tree, "Sources/app", td, extra)
+        results.append(("inside-tree", rc == 0 and "files=1" in out, rc, out))
+
+    caught = 0
+    for name, ok, rc, out in results:
+        line = [l for l in out.splitlines() if "NOT_RUN" in l or l.startswith("perfile: files=")]
+        why = line[0][:150] if line else (out.strip().splitlines() or ["(no output)"])[0][:150]
+        print("perfile-contract %s %s rc=%d %s" % (name, "PASS" if ok else "FAIL", rc, why))
+        caught += 1 if ok else 0
+    print("perfile-contract caught %d/%d" % (caught, len(results)))
+    return 0 if caught == len(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
