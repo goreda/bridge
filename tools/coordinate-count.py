@@ -213,6 +213,14 @@ def main(argv):
     # who can see the list can see the gap (main, 2026-12-28 11:19).
     print("COORDINATES_ORACLE product_repos=%s bridge=." % ':'.join(r for r in PRODUCT_REPOS if os.path.isdir(r)))
     print("COORDINATES measurement=%d identity=%d" % (total_measure, total_identity))
+    # Every field names its own population on the same line (main, 2026-12-28 14:47). Four times today a reader quoted a
+    # number with the wrong population beside it - 452 against 320, 315 against 293, 17 against 55, 131 against 2 - and
+    # each time the cause was the same: the line printed a number and not what it counted.
+    print("COORDINATES_POPULATION files=%d scope=the named files' text, archive contents not opened; "
+          "hits=every coordinate-shaped token in those files INCLUDING the bytes and identity classes; "
+          "measurement=byte counts, a size names nothing and resolves nowhere; identity=sha tokens, an identity and "
+          "not a locator; bare-file=a product file name with no path in front; pins-short=short revisions in pin "
+          "positions; bare-line=a line number that lost its file name" % len(files))
     print("COORDINATES hits=%d pins40=%d pins-short=%d bare-line=%d product-sha=%d unresolved-hex=%d bare-file=%d (six fields, six sets: pins are "
           "allowed by the rule and are not hits; a bare line number is a coordinate that lost its file name; a short "
           "revision that resolves in the product tree is a product coordinate; a short revision that resolves in "

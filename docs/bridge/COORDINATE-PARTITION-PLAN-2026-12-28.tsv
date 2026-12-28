@@ -38,3 +38,12 @@ INBOX-GOR.md	0	0	0	0	0	0	-
 INBOX-GORAV.md	0	0	0	0	0	0	-
 INBOX-MIDDOTS.md	0	0	0	0	0	0	-
 # The four files at 0 locators are finished: two are measurement only, four carry nothing.
+#
+# THE 131 AGAINST 2 RECONCILIATION (main, 2026-12-28 14:47). Both numbers are right and they count different
+# populations; the "2" was one file's share quoted as if it were the total.
+#   bare-file=131   every product-file name with no path in front, across all twelve files the counter reads
+#   bare-file=2     the same class inside INBOX-IN2TINCT.md alone
+# The split of the 131: QUEUE-IN2TINCT.md 71, INBOX-1NS.md 57, INBOX-IN2TINCT.md 2, LAB-BOARD.md 1. So the remaining
+# real work is 131, not 2, and "the card is finished" would have been false by 129 rows.
+# The counter now prints COORDINATES_POPULATION on every run, naming each field's population in the same output as
+# its numbers, because four times today a number was quoted with the wrong population beside it.
