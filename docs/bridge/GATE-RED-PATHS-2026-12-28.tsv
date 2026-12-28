@@ -1,0 +1,76 @@
+# One measurement, 2026-12-28, of the desk's gates on the two properties a reader depends on: given input it
+# must refuse, does it exit non-zero, and does its output name the reason without a traceback. The trip is the one
+# input every gate already handles - a path or a root that does not exist - so a gate with no such argument is
+# reported as not exercised rather than passed. The last cell is the gate's own self-test where one exists.
+gate	verdict	trip	returncode	traceback	first_named_line
+check-accepted-has-a-writer.py	not exercised	no path or root argument to trip with			self-test rc=0 traceback=no
+check-arm-colours.py	silent	path that does not exist	0	no	ARM_COLOURS packets=0 red=0 (report only: run with --changed to make a cut red) | no self-test
+check-bridge-no-source.py	named	root that does not exist	2	no	NO_SOURCE_NOT_RUN the tree at /tmp/gate-red-path-does-not-exist is not a git checkout, so nothing was read | no self-test
+check-bridge-privacy.py	named	root that does not exist	1	no	BRIDGE_PRIVACY_NO_INPUT git could not list /tmp/gate-red-path-does-not-exist: fatal: cannot change to '/tmp/gate-red-path-does-not-exist': No such file or directory | self-test rc=0 traceback=no
+check-card-acceptance.py	not exercised	no path or root argument to trip with			self-test rc=0 traceback=no
+check-card-headers.py	crashed	path that does not exist	1	yes	 | self-test rc=0 traceback=no
+check-card-measured-at.py	not exercised	no path or root argument to trip with			self-test rc=0 traceback=no
+check-card-privacy.py	crashed	path that does not exist	1	yes	 | self-test rc=0 traceback=no
+check-card-product-path.py	not exercised	no path or root argument to trip with			no self-test
+check-card-routing.py	not exercised	no path or root argument to trip with			no self-test
+check-card-shape.py	not exercised	no path or root argument to trip with			no self-test
+check-claim-fields.py	not exercised	no path or root argument to trip with			no self-test
+check-cleanup-open-cards.py	not exercised	no path or root argument to trip with			no self-test
+check-clearance-regrant.py	not exercised	no path or root argument to trip with			no self-test
+check-commit-coordinates.py	not exercised	no path or root argument to trip with			no self-test
+check-cut-handover.py	not exercised	no path or root argument to trip with			no self-test
+check-cut-integrator.py	not exercised	no path or root argument to trip with			no self-test
+check-cut-is-queued.py	not exercised	no path or root argument to trip with			self-test rc=0 traceback=no
+check-cut-packet-runnable.py	not exercised	no path or root argument to trip with			self-test rc=0 traceback=no
+check-dangling-landing-label.py	not exercised	no path or root argument to trip with			no self-test
+check-decls.py	not exercised	root that does not exist (the argument was rejected by the parser, which is not a red path)	2	no	
+check-dispatch-clearance.py	not exercised	no path or root argument to trip with			no self-test
+check-dispatch-pins.py	not exercised	no path or root argument to trip with			no self-test
+check-dispatch-verdict.py	not exercised	no path or root argument to trip with			no self-test
+check-enum-switches.py	not exercised	no path or root argument to trip with			no self-test
+check-feed-coordinates.py	not exercised	no path or root argument to trip with			no self-test
+check-field-comparisons.py	not exercised	no path or root argument to trip with			no self-test
+check-gate-artefacts.py	not exercised	no path or root argument to trip with			self-test rc=1 traceback=no
+check-land-authority.py	not exercised	no path or root argument to trip with			no self-test
+check-landed-claims.py	not exercised	no path or root argument to trip with			no self-test
+check-landed-schema.py	not exercised	no path or root argument to trip with			no self-test
+check-landing-claim.py	not exercised	no path or root argument to trip with			no self-test
+check-landing-evidence.py	not exercised	no path or root argument to trip with			no self-test
+check-landing-scope-declaration.py	not exercised	no path or root argument to trip with			no self-test
+check-landing-target.py	not exercised	no path or root argument to trip with			self-test rc=1 traceback=no
+check-no-desk-locators.py	not exercised	no path or root argument to trip with			no self-test
+check-no-product-source.py	not exercised	no path or root argument to trip with			self-test rc=0 traceback=no
+check-packet-carries-base.py	not exercised	no path or root argument to trip with			self-test rc=1 traceback=no
+check-packet-landing.py	not exercised	no path or root argument to trip with			no self-test
+check-packet-manifest.py	silent	root that does not exist	0	no	PACKET_MANIFEST_NOTHING scope=none packets=0 rows=0 (no packet in scope: name packet directories, or --all for the tree) | self-test rc=0 traceback=no
+check-packet-no-base-bytes.py	not exercised	no path or root argument to trip with			self-test rc=1 traceback=no
+check-packet-paths.py	not exercised	no path or root argument to trip with			no self-test
+check-packet-product-source.py	not exercised	no path or root argument to trip with			no self-test
+check-packet-public-language.py	not exercised	no path or root argument to trip with			no self-test
+check-patch-overlap.py	named	path that does not exist	2	no	PATCH_OVERLAP_UNMEASURED /tmp/gate-red-path-does-not-exist no --base file named, so the overlap ratio cannot be measured | no self-test
+check-patch-queue-hunks.py	not exercised	no path or root argument to trip with			self-test rc=0 traceback=no
+check-pin-follows.py	not exercised	no path or root argument to trip with			no self-test
+check-pins-carriage.py	not exercised	no path or root argument to trip with			no self-test
+check-placed.py	not exercised	no path or root argument to trip with			self-test rc=1 traceback=no
+check-public-coordinates.py	not exercised	no path or root argument to trip with			no self-test
+check-public-locators.py	not exercised	no path or root argument to trip with			no self-test
+check-public-surface.py	not exercised	no path or root argument to trip with			no self-test
+check-queue-admission.py	not exercised	no path or root argument to trip with			no self-test
+check-queue-manifest-counts.py	silent	path that does not exist	0	no	QUEUE_MANIFEST_COUNTS checked=0 bad=0 unchecked=0 digests=0 withdrawn=0 bytes_checked=0 bytes_bad=0 | self-test rc=0 traceback=no
+check-receipt-manifests.py	silent	path that does not exist	0	no	RECEIPT_MANIFEST_NOTHING mode=tree receipts=0 (no receipt in scope) | self-test rc=0 traceback=no
+check-recipe-conformance.py	not exercised	no path or root argument to trip with			no self-test
+check-refused-age.py	not exercised	no path or root argument to trip with			no self-test
+check-return-evidence.py	not exercised	no path or root argument to trip with			no self-test
+check-return-route.py	not exercised	no path or root argument to trip with			self-test rc=1 traceback=no
+check-returned-landing.py	not exercised	no path or root argument to trip with			self-test rc=0 traceback=no
+check-returns-row-shape.py	not exercised	no path or root argument to trip with			self-test rc=1 traceback=no
+check-rule-examples.py	not exercised	no path or root argument to trip with			self-test rc=0 traceback=no
+check-rule-numbers.py	not exercised	no path or root argument to trip with			no self-test
+check-shared-resolver.py	not exercised	no path or root argument to trip with			no self-test
+check-signature-labels.py	not exercised	no path or root argument to trip with			no self-test
+check-spec-absolutes.py	silent	path that does not exist	0	no	SPEC_ABSOLUTES_NO_SPEC nothing to read | no self-test
+check-spec-location.py	not exercised	no path or root argument to trip with			no self-test
+check-stamps.py	not exercised	no path or root argument to trip with			self-test rc=1 traceback=no
+check-supersede-self.py	not exercised	no path or root argument to trip with			no self-test
+check-verdict-source.py	not exercised	path that does not exist (the argument was rejected by the parser, which is not a red path)	2	no	
+check-verdict-targets.py	not exercised	no path or root argument to trip with			self-test rc=0 traceback=no
