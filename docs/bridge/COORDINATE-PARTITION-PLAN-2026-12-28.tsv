@@ -47,7 +47,9 @@
 # measured at 14:35 and the 14:5x coordinate pass changed the files under it, so every number in it was stale - the
 # same defect this file was rebuilt to remove, in the other direction. This table is the live counter at the tip that
 # carries the transform, hits=226 measurement=176 locators=50, and locators is hits minus measurement inside one
-# counter. A token that resolved to one product path became a reference: the Sources/ and file:line classes fall, the
+# counter. A FRESH CLONE OF THE SAME COMMIT PRINTS 228, two apart from this worktree, and the difference is not
+# explained here: a count measured in one clone is a fact about that clone, so the reader-view number is named rather
+# than smoothed into this one. A token that resolved to one product path became a reference: the Sources/ and file:line classes fall, the
 # bytes and sha classes do not move, which is the rule working - a size and an identity are not locators.
 file	hits	measurement	locators	file:line	Sources/	sha	order
 QUEUE-IN2TINCT.md	66	60	6	0	1	5	1
