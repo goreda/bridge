@@ -17,8 +17,12 @@ CANDIDATE = re.compile(r'(?<![\w./-])([A-Za-z0-9_][A-Za-z0-9_.+-]*\.[A-Za-z0-9]{
 
 
 # The product tree is the set of trees we ship. The gor application tree is vendored inside the private repo at
-# archive/gor and is the fifth one; without it photon.lua, mpv.conf and whisper.cpp resolve nowhere and a
-# resolution count reads zero over real product names (2026-12-28: that is exactly what happened).
+# archive/gor and is the fifth one; without it three plugin and config names resolve nowhere and a resolution count
+# reads zero over real product names (2026-12-28: that is exactly what happened).
+#
+# THIS FILE NAMES NO REAL PRODUCT FILE, and the examples above are described rather than quoted. A tool that counts a
+# class should not carry members of that class in its own documentation: the note's words were inside the file it
+# measured, and a counter's words are inside the file it publishes. If you add an example here, make it synthetic.
 DEFAULT_TREES = [
     ('gorav', '/home/sandbox/work/gorav', None),
     ('middots', '/home/sandbox/work/middots', None),
