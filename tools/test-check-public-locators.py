@@ -62,11 +62,11 @@ d = build({'docs/a.md': 'placeholder\n', 'docs/b.md': 'the token source\n'}, cei
 blob = subprocess.run(['git', '-C', d, 'ls-files', '-s', 'docs/b.md'], capture_output=True, text=True).stdout.split()[1]
 open(os.path.join(d, 'docs/a.md'), 'w').write('see %s for the file\n' % blob)
 subprocess.run(['git', '-C', d, 'add', '-A'], capture_output=True)
-arm('a token that resolves in this repository passes', d, 0, ['findings=0', 'PUBLIC_LOCATORS_OK'])
+arm('a token that resolves in this repository passes', d, 0, ['legacy_residue=0', 'PUBLIC_LOCATORS_OK'])
 
 # 2. a packet path the tree carries is a place the reader can reach.
 d = build({'docs/a.md': 'see packets/dia-1/card/TASK.md\n', 'packets/dia-1/card/TASK.md': 'x\n'}, ceiling=[])
-arm('a packet path the tree carries passes', d, 0, ['findings=0'])
+arm('a packet path the tree carries passes', d, 0, ['legacy_residue=0'])
 
 # 3. a surface that is not in the ceiling is new work nobody reviewed.
 d = build({'docs/new.md': 'pin deadbeef1 here\n'}, ceiling=[])
@@ -89,7 +89,7 @@ import hashlib
 body = 'the artefact the digest names\n'
 dg = hashlib.sha256(body.encode()).hexdigest()
 d = build({'docs/a.md': 'digest %s\n' % dg, 'packets/p/card/MANIFEST.tsv': body}, ceiling=[])
-arm('a 64-hex digest of a file this tree carries passes', d, 0, ['findings=0'])
+arm('a 64-hex digest of a file this tree carries passes', d, 0, ['legacy_residue=0'])
 
 # 7b. a 64-hex digest of something the reader cannot reach is a locator, and this is the arm that would have caught
 # the returns row that published a patch checksum while every gate said green.
@@ -102,7 +102,7 @@ arm('an absent ceiling is refused', d, 1, ['NO_CEILING', 'PUBLIC_LOCATORS_RED'])
 
 # 9. the dispatch pin columns are bridge commits by design and are skipped by name.
 d = build({'docs/DISPATCH.tsv': 'card\tpacket_commit\nc1\tdeadbeef1\n'}, ceiling=[])
-arm('a dispatch pin column is skipped by name', d, 0, ['findings=0'])
+arm('a dispatch pin column is skipped by name', d, 0, ['legacy_residue=0'])
 
 # 10. the identity tier: a surface at exactly its ceiling that swapped one token for another is refused, because the
 # count cannot tell a swap from the truth and the identity list can.
@@ -122,7 +122,7 @@ shutil.rmtree(d, ignore_errors=True)
 # sit outside the ceiling - the rule main set at 11:14 so the undeclared count can only fall.
 d = build({'docs/a.md': 'pin deadbeef1 unresolved-hex(2026-12-28: a product commit from a tree this repository cannot '
                         'open)\n'}, ceiling=[])
-arm('a declared unresolved hex passes and is counted', d, 0, ['declared_hex=1', 'findings=0', 'PUBLIC_LOCATORS_OK'])
+arm('a declared unresolved hex passes and is counted', d, 0, ['declared_hex=1', 'legacy_residue=0', 'PUBLIC_LOCATORS_OK'])
 
 d = build({'docs/a.md': 'pin deadbeef1 unresolved-hex(no date)\n'}, ceiling=[])
 arm('a declaration without a date does not count', d, 1, ['declared_hex=0', 'LOCATOR_HEX', 'PUBLIC_LOCATORS_RED'])

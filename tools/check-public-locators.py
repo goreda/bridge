@@ -469,7 +469,13 @@ def main():
           'counted here and outside the ceiling' % stats['declared'])
     print('PUBLIC_LOCATORS_READS places=%s root_records=%s exempt=%d'
           % (','.join(SURFACE_DIRS), 'yes' if SURFACE_ROOT else 'no', len(EXEMPT)))
-    print('PUBLIC_LOCATORS surfaces=%d cells=%d tokens=%d reachable=%d packets=%d findings=%d distinct=%d'
+    # THE WORD WAS WRONG, NOT THE NUMBER (main, 2026-12-28 16:23): this count cannot move the exit - the ceiling does -
+    # so calling it `findings` put a decoration next to a verdict and a reader took it for the verdict. It is the legacy
+    # residue the ceiling already allows, and it says so, with the coverage it was measured over in the same breath.
+    print('PUBLIC_LOCATORS surfaces=%d cells=%d tokens=%d reachable=%d packets=%d legacy_residue=%d '
+          'legacy_residue_distinct=%d - legacy_residue counts locator occurrences this ceiling already allows, measured '
+          'over the surfaces, cells and tokens printed on this line; it is NOT the verdict, and the verdict is new= on '
+          'the PUBLIC_LOCATORS_LEGACY line'
           % (stats['files'], stats['cells'], stats['tokens'], stats['reachable'], stats['packets'], total, total_distinct))
     if ceiling is None:
         print('PUBLIC_LOCATORS_NO_CEILING %s is absent, so there is nothing to judge the backlog against' % CEILING)
@@ -478,7 +484,7 @@ def main():
     ceiling_total = sum(v[0] for k, v in ceiling.items() if k != 'TOTAL')
     # A new surface is new in full; a surface that grew is new by the excess, not by every locator it carries.
     new_count = sum(o for (_, o, _) in new) + sum(max(0, o - c) for (_, o, c, _, _) in grew) + len(unknown)
-    print('PUBLIC_LOCATORS_LEGACY findings=%d ceiling=%d new=%d surfaces_new=%d surfaces_grew=%d slack=%d'
+    print('PUBLIC_LOCATORS_LEGACY residue=%d ceiling=%d new=%d surfaces_new=%d surfaces_grew=%d slack=%d'
           % (total, ceiling_total, new_count, len(new), len(grew), len(slack)))
     print('PUBLIC_LOCATORS_%s' % ('OK' if not new_count else 'RED'))
     return 0 if not new_count else 1
