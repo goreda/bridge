@@ -58,7 +58,10 @@ def main():
     # not to this test: on a tree whose ledger was re-dated the run is red for a scope it cannot compute, and the count still
     # has to move. So compare the two verdicts to each other rather than to a word.
     def verdict(out):
-        for w in ("LANDING_TARGET_OK", "LANDING_TARGET_SCOPE_REDATED", "LANDING_TARGET_RED"):
+        # NOTHING_TO_MEASURE is a verdict too: the gate measured and the push scope held no landing row, which is
+        # what tools/gate_line.py prints for every gate that shares it. The list is the gate's own vocabulary.
+        for w in ("LANDING_TARGET_OK", "LANDING_TARGET_SCOPE_REDATED", "LANDING_TARGET_RED",
+                  "LANDING_TARGET_NOTHING_TO_MEASURE"):
             if w in out:
                 return w
         return None
