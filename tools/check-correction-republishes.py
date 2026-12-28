@@ -54,8 +54,9 @@ def scan(path):
     return decl, hits
 
 
-CLAIM = ("claim=working-tree-only: the bridge is public and clonable, so the history of the commits that "
-         "remove a name still holds it. This gate measures what a reader of the working tree sees, not containment.")
+CLAIM = ("claim=declaration-matches-body: this gate measures whether a document's statement about itself "
+         "matches its own body. It does not measure containment (the bridge is public and clonable) and it does "
+         "not measure anonymisation (a label beside a unique type name still resolves to its file).")
 
 
 def brief_line(rows):
