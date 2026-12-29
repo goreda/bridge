@@ -17,6 +17,12 @@ Four refusals, named:
 
 Exit 0 when every packet is admitted, 1 when any is refused, 2 when there is nothing to read.
 
+A refusal on a card whose DISPATCH status is closed (declined-at-base, withdrawn, superseded, retired, void, refused)
+prints QUEUE_CLOSED_RED, is counted in `closed_red` with its status named beside the number, and does not enter the
+verdict or the refusal ledger: a declined card carries no patch because that is what declining means, and an age on a
+state that can never change is not a measure of anything. A refusal on any other card - including a card with no
+DISPATCH row - enters the verdict.
+
 A refusal is a state, not an event: it is aged. `check-refused-age.py` beside this gate keeps the first time each packet
 was refused and prints a finding once that age passes the limit main set (12 hours, 2026-12-27 18:46):
 
@@ -219,6 +225,39 @@ def record_and_judge(refusals, full_run):
     return (int(found.group(1)) if found else 0), (float(age.group(1)) if age else 0.0)
 
 
+# A card that can never be judged again keeps its refusal visible but out of the verdict, on the same reasoning the
+# reproduces gate uses (main, 2026-12-29 09:45 and 09:47): a declined card carries no patch because that is what
+# declining means, so refusing it forever would turn this gate back into one that reds at everything. Its record is its
+# DISPATCH row and its line in RETURNS-1NS.md. Only a status read here can excuse a refusal - no file, nothing excused.
+CLOSED = ("declined-at-base", "withdrawn", "superseded", "retired", "void", "refused")
+
+
+def dispatch_status(root):
+    """card -> status from docs/DISPATCH.tsv under root, or None when that file cannot be read."""
+    path = os.path.join(root, "docs", "DISPATCH.tsv")
+    try:
+        text = open(path, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return None
+    lines = text.splitlines()
+    if not lines:
+        return None
+    head = lines[0].split("\t")
+    try:
+        ci, si = head.index("card"), head.index("status")
+    except ValueError:
+        return None
+    out = {}
+    for line in lines[1:]:
+        parts = line.split("\t")
+        if len(parts) <= max(ci, si):
+            continue
+        card, status = parts[ci].strip(), parts[si].strip()
+        if card:
+            out[card] = status
+    return out
+
+
 STAMP_DIR = re.compile(r"^dia-\d{8}-\d{4}$")
 
 
@@ -261,6 +300,11 @@ def main(argv):
     by_patch = by_report = 0
     refusals = []
     unknown = []
+    closed = {}
+    statuses = dispatch_status(root)
+    if statuses is None:
+        print("QUEUE_CLOSED_UNKNOWN docs/DISPATCH.tsv is not readable from %s, so no card can be shown closed and every "
+              "refusal counts in the verdict" % root)
     for d in dirs:
         name = os.path.basename(d.rstrip("/"))
         when = cut_date(d)
@@ -277,6 +321,12 @@ def main(argv):
             continue
         codes, carried = check(d)
         if codes:
+            status = (statuses or {}).get(name, "")
+            if status in CLOSED:
+                closed[status] = closed.get(status, 0) + 1
+                print("QUEUE_CLOSED_RED %-57s status=%s, counted for the record, not in rc: %s"
+                      % (name, status, ",".join(codes)))
+                continue
             red += 1
             print("QUEUE_REFUSED %-58s %s" % (name, ",".join(codes)))
             for code in codes:
@@ -287,20 +337,27 @@ def main(argv):
             by_patch += carried == "patch"
             by_report += carried == "report"
             print("QUEUE_ADMITTED %-57s %s" % (name, carried))
-    print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d unknown=%d by_patch=%d by_report=%d"
-          % (len(dirs), ok + red, ok, red, legacy, len(unknown), by_patch, by_report))
+    n_closed = sum(closed.values())
+    scope = ", ".join("%s=%d" % (k, closed[k]) for k in sorted(closed))
+    closed_part = (" closed_red=%d (%s; counted for the record, not in rc)" % (n_closed, scope)) if n_closed else ""
+    print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d unknown=%d%s by_patch=%d by_report=%d"
+          % (len(dirs), ok + red + n_closed, ok, red, legacy, len(unknown), closed_part, by_patch, by_report))
+    if ok + red + n_closed != len(dirs) - legacy - len(unknown):
+        print("QUEUE_ADMISSION_GAP packets=%d legacy=%d unknown=%d ok=%d red=%d closed_red=%d do not add up, so this "
+              "run cannot be read" % (len(dirs), legacy, len(unknown), ok, red, n_closed))
+        return 2
     if unknown:
         print("QUEUE_UNKNOWN_PACKETS %d of %d carry no readable cut date, so they enter no verdict: %s"
               % (len(unknown), len(dirs), ", ".join(sorted(unknown)[:8]) + (" ..." if len(unknown) > 8 else "")))
-    write_log(root, ok + red, ok, red, legacy, by_patch, by_report)
+    write_log(root, ok + red + n_closed, ok, red, legacy, by_patch, by_report)
     findings, oldest_h = record_and_judge(refusals, full_run)
     # THE VERDICT LINE CARRIES THE VERDICT (main, 2026-12-28 16:23): the exit reads `red`, and this line also printed
     # findings= and oldest_h= - a count and an age that cannot move it. They are the refusal record this run wrote, so
     # they get their own line and their own name, and the verdict line carries the code the process returns.
     print("QUEUE_ADMISSION_RECORD findings=%d oldest_h=%.1f - the refusal record this run wrote; bookkeeping, and it "
           "does not move the verdict, which reads red" % (findings, oldest_h))
-    print("verdict=%s queue_admission packets=%d judged=%d ok=%d red=%d legacy=%d base=%s exit=%d"
-          % ("OK" if red == 0 else "RED", len(dirs), ok + red, ok, red, legacy, tree_id(root),
+    print("verdict=%s queue_admission packets=%d judged=%d ok=%d red=%d%s legacy=%d base=%s exit=%d"
+          % ("OK" if red == 0 else "RED", len(dirs), ok + red + n_closed, ok, red, closed_part, legacy, tree_id(root),
              0 if red == 0 else 1))
     return 0 if red == 0 else 1
 

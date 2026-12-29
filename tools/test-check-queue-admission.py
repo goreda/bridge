@@ -135,6 +135,36 @@ arm('a stamp directory named on the command line is judged as the card inside it
     'rc=%d lines=%s' % (r.returncode, named))
 shutil.rmtree(root, ignore_errors=True)
 
-print('checks=5 fails=%d' % fails)
+# 6. A CLOSED CARD (main, 2026-12-29 09:47). A declined card carries no patch because that is what declining means, so
+#    refusing it forever makes the gate red at everything again. Closed: counted, named with its status, out of the
+#    verdict. Open: still red. Both arms on the same fixture, because an excuse that also excuses an open card is worse
+#    than no excuse.
+def closed_arm(status):
+    root = tempfile.mkdtemp()
+    card = os.path.join(root, 'packets', 'dia-20261229-0900', 'probe-declined')
+    os.makedirs(card)
+    open(os.path.join(card, 'LANDING.txt'), 'w').write('assert something\n')
+    open(os.path.join(card, 'SPEC.json'), 'w').write('{"integrator": "desk", "target_tree": "gorav"}\n')
+    os.makedirs(os.path.join(root, 'docs'))
+    open(os.path.join(root, 'docs', 'DISPATCH.tsv'), 'w').write('card\tlab\tstatus\nprobe-declined\t1ns\t%s\n' % status)
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'check-queue-admission.py'), '--ref', card],
+                       capture_output=True, text=True, cwd=root)
+    out = r.stdout + r.stderr
+    shutil.rmtree(root, ignore_errors=True)
+    return r.returncode, out
+
+
+rc, out = closed_arm('declined-at-base')
+arm('a declined card is counted, names its status, and stays out of the verdict',
+    rc == 0 and 'QUEUE_CLOSED_RED' in out and 'status=declined-at-base' in out
+    and 'closed_red=1 (declined-at-base=1; counted for the record, not in rc)' in out and 'verdict=OK' in out,
+    'rc=%d %s' % (rc, out.strip()[-400:]))
+
+rc, out = closed_arm('returned')
+arm('the same card with an open status is still refused',
+    rc == 1 and 'QUEUE_REFUSED' in out and 'closed_red' not in out and 'verdict=RED' in out,
+    'rc=%d %s' % (rc, out.strip()[-400:]))
+
+print('checks=7 fails=%d' % fails)
 print('SELFTEST_OK' if fails == 0 else 'SELFTEST_FAILED')
 sys.exit(1 if fails else 0)
