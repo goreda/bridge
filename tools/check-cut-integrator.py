@@ -18,6 +18,8 @@ import csv
 import subprocess
 import sys
 
+import gatebase
+
 TERMINAL = ("withdrawn", "dropped", "closed", "superseded", "retired", "not-a-card", "invalid-packet")
 
 
@@ -26,17 +28,33 @@ def blank(v):
 
 
 def changed_cards():
+    """(cards to ask, pairs excused by their cut date). A touched card is not a new cut.
+
+    `--changed` answered "which cards does this diff touch" and called the answer "new cuts", so adding a MANIFEST.tsv
+    today to a card cut on 10 December demanded an integrator for a card nobody had just cut (main, 2026-12-29). The cut
+    date is the packet directory's own batch date, read in one place: gatebase.cut_date.
+    """
     out = subprocess.run(["git", "diff", "--name-only", "HEAD"], capture_output=True, text=True).stdout
     cards = set()
+    excused = []
     for p in out.split("\n"):
         parts = p.split("/")
         if len(parts) >= 3 and parts[0] == "packets":
-            cards.add(parts[2])
-    return cards
+            if gatebase.is_new_cut(parts[1]):
+                cards.add(parts[2])
+            elif (parts[1], parts[2]) not in excused:
+                excused.append((parts[1], parts[2]))
+    return cards, excused
 
 
 def main(argv):
-    only = changed_cards() if "--changed" in argv else None
+    only = None
+    if "--changed" in argv:
+        only, excused = changed_cards()
+        # Excused BY NAME, never silently: a card this gate did not ask is a fact a reader has to be able to see.
+        for d, card in excused:
+            print("CUT_INTEGRATOR_BASELINED_BY_DATE %s: cut %s, before %s when the rule came in, so this gate did not "
+                  "ask it for an integrator" % (card, gatebase.cut_date(d), gatebase.CUT_RULE_FROM))
     if "--card" in argv:
         only = {argv[argv.index("--card") + 1]}
     rows = list(csv.reader(open("docs/DISPATCH.tsv", encoding="utf-8"), delimiter="\t"))
