@@ -1,0 +1,46 @@
+# status: applied to goreda/bridge as 173d645f6 (1ns-218 withdrawn; the shrink verdict names its owner)
+bu bir dizi, 1 parca, sirayla uygulanir - taban: croupier'in yayinladigi tip, 20:07:55 = e4e61f982fc4f36120b8f71a13bcc9745fa64289
+base-blob   docs/DISPATCH.tsv git-blob baba6209f52f0cf6027fa44f92c32536931014fc  sha256 ffe6cf8dc7ae4a94c59472a93d45d026381eb1bb8efc50e3b913bf332e425884  1066 satir  197912 B
+base-blob   tools/check-packet-manifest.py git-blob 767ee246bb8250ddb1cf6ad1890be09a9f3e8f41  sha256 6c549e6428ada6b1664f88e42cb9d18f6cf2ead90b116429478eaf5c12e5d0bd  737 satir  48703 B
+result-blob docs/DISPATCH.tsv git-blob 605a6f296d6b031fd21daf04b87dd30e66944d87  sha256 d9787cde33d07ba1858809a65f0f073cf6921a65b129c4b9aa795571e67def31  1066 satir  198308 B
+result-blob tools/check-packet-manifest.py git-blob a159fc9458242cbe480a376335c2f14efef0ab5b  sha256 fefd7056dc6ce9cb88d6728a315d31681ca0400da44e9a8512b104313262ad58  746 satir  49687 B
+status      pending
+ne yapiyor: (1) 1ns-218'in kapatmasi artik okundugu yerde duruyor: `docs/DISPATCH.tsv` satir 153 `unrecorded` -> `withdrawn`, gerekce verdict_source hucresinde (7b892564d'de olculdu, paket `files/` tasimiyor, taban ihraci ve zinciri ozel kayitta; ayrinti QUEUE-1NS.md 2026-12-29 20:07 bolumunde). Yeni bir prose paragrafi EKLENMEDI. (2) `PACKET_MANIFEST_BASELINE_SHRUNK` satiri artik "debt paid" diye bir verdict iddia etmiyor: yonu soyluyor ve verdict'i hangi kuralin sahibi oldugunu adiyla yaziyor - satir silinip dizin hala paket-sekilli kaldiysa kosum `PACKET_MANIFEST_SHAPED_NEW` yuzunden KIRMIZI kalir; silme ancak dizin de paket-sekilli olmaktan cikinca veya silinince yesildir. (3) 218 satirinin gerekcesinde hex yok: `check-dispatch-verdict.py` `CELL_HEX` veriyordu, olcum tarihi yazildi.
+body-sha256 bb3307a537d969d4b571ae063598d8a696799578a9edcf62d9d66cbe4630b79d
+diff --git a/docs/DISPATCH.tsv b/docs/DISPATCH.tsv
+index baba6209f52f0cf6027fa44f92c32536931014fc..605a6f296d6b031fd21daf04b87dd30e66944d87 100644
+--- a/docs/DISPATCH.tsv
++++ b/docs/DISPATCH.tsv
+@@ -150,7 +150,7 @@ commentary-aware-default-audio-track	1ns	2026-12-28T07:42:00+03:00			unlanded	de
+ 1ns-215	1ns	2026-12-10T12:55:25+03:00	7ced77ff06e307f1f6caafd91493205fe5064fd6		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
+ 1ns-216	1ns	2026-12-10T12:57:01+03:00	3604ee8d4af9eda7f8d0557d0b4d9f365a351789		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
+ 1ns-217	1ns	2026-12-10T13:17:19+03:00	a696756268e1e1800c7034632a90c83df0cce304		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
+-1ns-218	1ns	2026-12-11T00:02:55+03:00	263ef79827d06e41d3ca99986e8615c1436ec906		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
++1ns-218	1ns	2026-12-11T00:02:55+03:00	263ef79827d06e41d3ca99986e8615c1436ec906		withdrawn	closed 2026-12-29, dead on arrival rather than abandoned: measured 2026-12-29, the packet carries no files/ at all, so the base it names by digest cannot be reproduced by any lab; the base export and the file it chains to are named in the private record. QUEUE-1NS.md, the 2026-12-29 20:07 section, carries the measurement. A re-cut is owed and its base is the gor delivery tree at a named commit.							no				not-asked	-		unrecorded	0		goreda/bridge
+ 1ns-219	1ns	2026-12-11T00:02:55+03:00	263ef79827d06e41d3ca99986e8615c1436ec906		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
+ 1ns-22	1ns	2026-12-07T16:15:34+03:00	0797157ec03a1be189a9eeb90d2cff87a8413332		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
+ 1ns-220	1ns	2026-12-11T00:02:55+03:00	263ef79827d06e41d3ca99986e8615c1436ec906		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
+diff --git a/tools/check-packet-manifest.py b/tools/check-packet-manifest.py
+index 767ee246bb8250ddb1cf6ad1890be09a9f3e8f41..a159fc9458242cbe480a376335c2f14efef0ab5b 100755
+--- a/tools/check-packet-manifest.py
++++ b/tools/check-packet-manifest.py
+@@ -384,8 +384,17 @@ def _baseline_shrink(root, base_arg=None):
+             print('  baseline_added ... and %d more' % (len(added) - 20))
+         return 1
+     if removed:
+-        print('PACKET_MANIFEST_BASELINE_SHRUNK rows_base=%d rows_pushed=%d removed=%d - debt paid, and %d is the count '
+-              'this push leaves behind' % (len(before), len(after), len(removed), len(after)))
++        # 2026-12-29 (main, measured on the real tree): a lone row removal is NOT a green path, and this line used to
++        # say "debt paid" as though it were. The sweep's PACKET_MANIFEST_SHAPED_NEW rule fires while the directory is
++        # still packet-shaped with no MANIFEST.tsv, so the run exits red although the baseline moved the right way. This
++        # line reports the DIRECTION and names the rule that owns the verdict, so nobody has to derive which is which;
++        # my green arm was a directory that was deleted, which is why the two rules never disagreed in it.
++        print('PACKET_MANIFEST_BASELINE_SHRUNK rows_base=%d rows_pushed=%d removed=%d - the baseline moved in the only '
++              'direction it may move, and %d is the count this push leaves behind. This line is the direction, not the '
++              'verdict: a row removed while its directory is still packet-shaped with no MANIFEST.tsv leaves the run red '
++              'on PACKET_MANIFEST_SHAPED_NEW, which owns that outcome, and the removal is green only when the directory '
++              'also stops being packet-shaped or is deleted'
++              % (len(before), len(after), len(removed), len(after)))
+         return 0
+     print('PACKET_MANIFEST_BASELINE_SHRINK_OK rows_base=%d rows_pushed=%d unchanged' % (len(before), len(after)))
+     return 0

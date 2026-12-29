@@ -150,7 +150,7 @@ commentary-aware-default-audio-track	1ns	2026-12-28T07:42:00+03:00			unlanded	de
 1ns-215	1ns	2026-12-10T12:55:25+03:00	7ced77ff06e307f1f6caafd91493205fe5064fd6		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
 1ns-216	1ns	2026-12-10T12:57:01+03:00	3604ee8d4af9eda7f8d0557d0b4d9f365a351789		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
 1ns-217	1ns	2026-12-10T13:17:19+03:00	a696756268e1e1800c7034632a90c83df0cce304		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
-1ns-218	1ns	2026-12-11T00:02:55+03:00	263ef79827d06e41d3ca99986e8615c1436ec906		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
+1ns-218	1ns	2026-12-11T00:02:55+03:00	263ef79827d06e41d3ca99986e8615c1436ec906		withdrawn	closed 2026-12-29, dead on arrival rather than abandoned: measured 2026-12-29, the packet carries no files/ at all, so the base it names by digest cannot be reproduced by any lab; the base export and the file it chains to are named in the private record. QUEUE-1NS.md, the 2026-12-29 20:07 section, carries the measurement. A re-cut is owed and its base is the gor delivery tree at a named commit.							no				not-asked	-		unrecorded	0		goreda/bridge
 1ns-219	1ns	2026-12-11T00:02:55+03:00	263ef79827d06e41d3ca99986e8615c1436ec906		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
 1ns-22	1ns	2026-12-07T16:15:34+03:00	0797157ec03a1be189a9eeb90d2cff87a8413332		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge
 1ns-220	1ns	2026-12-11T00:02:55+03:00	263ef79827d06e41d3ca99986e8615c1436ec906		unrecorded								no				not-asked	-		unrecorded	0		goreda/bridge

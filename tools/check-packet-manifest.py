@@ -384,8 +384,17 @@ def _baseline_shrink(root, base_arg=None):
             print('  baseline_added ... and %d more' % (len(added) - 20))
         return 1
     if removed:
-        print('PACKET_MANIFEST_BASELINE_SHRUNK rows_base=%d rows_pushed=%d removed=%d - debt paid, and %d is the count '
-              'this push leaves behind' % (len(before), len(after), len(removed), len(after)))
+        # 2026-12-29 (main, measured on the real tree): a lone row removal is NOT a green path, and this line used to
+        # say "debt paid" as though it were. The sweep's PACKET_MANIFEST_SHAPED_NEW rule fires while the directory is
+        # still packet-shaped with no MANIFEST.tsv, so the run exits red although the baseline moved the right way. This
+        # line reports the DIRECTION and names the rule that owns the verdict, so nobody has to derive which is which;
+        # my green arm was a directory that was deleted, which is why the two rules never disagreed in it.
+        print('PACKET_MANIFEST_BASELINE_SHRUNK rows_base=%d rows_pushed=%d removed=%d - the baseline moved in the only '
+              'direction it may move, and %d is the count this push leaves behind. This line is the direction, not the '
+              'verdict: a row removed while its directory is still packet-shaped with no MANIFEST.tsv leaves the run red '
+              'on PACKET_MANIFEST_SHAPED_NEW, which owns that outcome, and the removal is green only when the directory '
+              'also stops being packet-shaped or is deleted'
+              % (len(before), len(after), len(removed), len(after)))
         return 0
     print('PACKET_MANIFEST_BASELINE_SHRINK_OK rows_base=%d rows_pushed=%d unchanged' % (len(before), len(after)))
     return 0
