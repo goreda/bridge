@@ -87,8 +87,10 @@ if ! python3 tools/check-dispatch-pins.py --write-debt "$debt_work" >/tmp/bridge
   rm -f "$debt_work"
   exit 1
 fi
-view_pins=$(awk -F'\t' 'NR>1{n++} END{print n+0}' "$debt_work")
-file_pins=$(awk -F'\t' 'NR>1{n++} END{print n+0}' "$DEBT_REL" 2>/dev/null || echo 0)
+# 2026-12-29: these two counted every line but the first, so once the file carried `#` lines the header and the
+# comments were printed as pins ("file=253 pins" over 248 rows). A count names the rows it counted.
+view_pins=$(awk -F'\t' '!/^#/ && $1 != "pin"{n++} END{print n+0}' "$debt_work")
+file_pins=$(awk -F'\t' '!/^#/ && $1 != "pin"{n++} END{print n+0}' "$DEBT_REL" 2>/dev/null || echo 0)
 missing=$(comm -23 <(awk -F'\t' 'NR>1{print $1}' "$DEBT_REL" 2>/dev/null | sort -u) <(awk -F'\t' 'NR>1{print $1}' "$debt_work" | sort -u) | wc -l | tr -d ' ')
 if [ "$missing" -gt 0 ]; then
   # A view that is narrower than the record does not delete rows. This clone resolves 218 pins the desk's clone could
@@ -99,15 +101,23 @@ if [ "$missing" -gt 0 ]; then
   # measured, and this clone relabelling it would change the meaning of the count (measured here: relabelling the 30
   # overlapping rows moved `recorded` from 614 to 561 without a pin moving). The view only ADDS pins the file does not
   # carry, and the result is sorted by pin so the file's order does not depend on who wrote it last.
+  # 2026-12-29 (main 15:02): this block assumed line 1 was the header and every other line a row. Once the file
+  # carries `# measured_in=` and `# baseline`, that assumption drops the file's own account of itself: the first
+  # comment was taken as the header, the rest were sorted in among the rows, and the header line was lost. The union
+  # now carries every `#` line of the record in the record's own order (the view's comments only when the record has
+  # none), writes the header itself, and sorts only the data rows.
   {
-    head -1 "$debt_work"
-    awk -F'\t' 'NR>1{print $1}' "$DEBT_REL" 2>/dev/null | sort -u > /tmp/bridge-debt-file.pins
-    awk -F'\t' 'NR>1' "$DEBT_REL" 2>/dev/null
-    awk -F'\t' 'NR>1 && !($1 in seen)' "$debt_work" | while IFS= read -r line; do
-      pin=$(printf '%s' "$line" | cut -f1)
-      grep -qxF "$pin" /tmp/bridge-debt-file.pins || printf '%s\n' "$line"
-    done
-  } | { IFS= read -r header; printf '%s\n' "$header"; sort -u -t"$(printf '\t')" -k1,1; } > "$debt_work.union" && mv "$debt_work.union" "$debt_work"
+    grep '^#' "$DEBT_REL" 2>/dev/null || grep '^#' "$debt_work"
+    printf 'pin\tclass\tcount\n'
+    {
+      awk -F'\t' '!/^#/ && $1 != "pin"' "$DEBT_REL" 2>/dev/null
+      awk -F'\t' 'NR>1{print $1}' "$DEBT_REL" 2>/dev/null | sort -u > /tmp/bridge-debt-file.pins
+      awk -F'\t' 'NR>1 && !($1 in seen)' "$debt_work" | while IFS= read -r line; do
+        pin=$(printf '%s' "$line" | cut -f1)
+        grep -qxF "$pin" /tmp/bridge-debt-file.pins || printf '%s\n' "$line"
+      done
+    } | sort -u -t"$(printf '\t')" -k1,1
+  } > "$debt_work.union" && mv "$debt_work.union" "$debt_work"
   echo "DEBT_VIEW_NARROWER view=$view_pins pins, file=$file_pins pins, $missing of the file's pins resolve in this object set; the file is written as the union so no row is dropped by a narrower view"
 fi
 if ! cmp -s "$debt_work" "$DEBT_REL"; then
