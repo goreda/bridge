@@ -246,6 +246,10 @@ run_gate python3 tools/check-queue-admission.py --ref || { echo "PREPUSH_REFUSED
 # finding is unexplained and a blocking form would refuse every push until the first landing writes that file. The ref
 # is named once, as the card names it, with the local ref it must resolve to.
 run_gate python3 tools/test-check-dispatch-pins-debt.py || { echo "PREPUSH_REFUSED the debt gate's own proof fails - DEBT_TESTS_OK cases=9 is the card's acceptance, and a gate whose proof is red cannot judge anything"; exit 1; }
+# The SHAPE half blocks; the resolution half still only reports (see the note above). A pin cell that is not forty hex
+# is a write that never consulted the column's convention, and the push path is where it is cheap to stop: the next
+# reader of the ledger reads a pin that resolves to nothing and cannot tell a typo from a deleted object.
+run_gate python3 tools/check-dispatch-pins.py --shape-only || { echo "PREPUSH_REFUSED check-dispatch-pins.py --shape-only found a pin cell that is not forty hex, or a value that is not a commit - the ledger's pin columns carry commits, and a prefix is not a commit"; exit 1; }
 python3 tools/check-dispatch-pins.py --trusted-ref refs/remotes/origin/main --trusted-ref-name refs/remotes/origin/main --trusted-ref-label goreda/bridge@main 2>&1 | grep -E '^(DEBT_|DISPATCH_PINS_DEBT|BAD_ARG)' || true
 
 # Landing is part of the push (main, 2026-12-27). Before this block, landing was a hand step: a queued packet waited

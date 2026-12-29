@@ -51,7 +51,7 @@ BASELINE_MARK = "baseline_established"
 RESOLUTION_FIELDS = ("pin", "resolution_commit", "resolution_ref")
 
 
-KNOWN_ARGS = ("--repo", "--dispatch", "--clearance", "--debt", "--trusted-ref", "--trusted-ref-name",
+KNOWN_ARGS = ("--shape-only", "--repo", "--dispatch", "--clearance", "--debt", "--trusted-ref", "--trusted-ref-name",
               "--trusted-ref-label", "--landing-card", "--previous-card", "--resolutions", "--examined-ref",
               "--rows-out", "--audit-ref")
 
@@ -472,6 +472,20 @@ def main():
                 findings.append(("PIN_NOT_A_COMMIT", f, card, value))
             else:
                 resolved += 1
+
+    # --shape-only exists so the push path can refuse a pin's SHAPE without refusing every unresolved pin. The two are
+    # different questions and they were one flag: on 2026-12-29 a push wrote `862628b48` into `packet_commit` - nine
+    # characters where the ledger's other 1036 rows all carry forty - and prepush ran this gate only as a non-gating
+    # printer, because with no debt file every unresolved pin is unexplained and a blocking form would refuse every
+    # push. A shape that is wrong is wrong now; a resolution that is missing is debt. Only the first one blocks here.
+    if "--shape-only" in sys.argv:
+        shape = [x for x in findings if x[0] in ("PIN_MALFORMED", "PIN_NOT_A_COMMIT")]
+        for kind, f, card, value in shape:
+            print("%s %s %s %s" % (kind, f, card, value))
+        print("DISPATCH_PINS_SHAPE malformed=%d not_a_commit=%d rows=%d - the shape of a pin, not its resolution"
+              % (sum(1 for x in shape if x[0] == "PIN_MALFORMED"),
+                 sum(1 for x in shape if x[0] == "PIN_NOT_A_COMMIT"), rows))
+        return 1 if shape else 0
 
     for kind, f, card, value in findings:
         print("%s %s %s %s" % (kind, f, card, value))
