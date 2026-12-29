@@ -38,6 +38,10 @@ DUE = re.compile(r"^\s*acceptance due:\s*\S", re.I)
 # The cut date is a property of the CARD, not of the diff: it is the date in its packet directory's own name
 # (`packets/dia-20261210-1425/in2-185`). A card cut before this date is history and is excused BY NAME; a card cut on
 # or after it is asked. The ledger's `dispatched_at` cannot be the only source: 17 rows carry it empty today.
+# NOTE ON THE THRESHOLD'S SOURCE (main, 2026-12-29): this is the BATCH date, not the card's own cut date - a batch
+# directory is cut once and the cards in it are dispatched over the following days. It is still the right source for a
+# threshold, because the 27 December line does not move by a day or two; it is not the right source for a claim about
+# when one card was cut, and nothing here makes that claim.
 CUT_RULE_FROM = "2026-12-27"
 CUT_DATE = re.compile(r"^dia-(\d{4})(\d{2})(\d{2})-")
 
@@ -158,9 +162,11 @@ def main(argv):
             _row = rows.get(path.name, {})
             _at = (_row.get("dispatched_at", "") or "").strip()[:10]
             if _at and _at != cut:
+                # COUNTED, not printed row by row (main, 2026-12-29): measured 292 of 999 cards disagree, almost all by
+                # a day or two, because a batch directory is cut once and its cards are dispatched over the days after.
+                # That is the normal shape of a batch, not an anomaly - 292 lines nobody acts on would bury the ones
+                # somebody must. The name says what is compared: the batch's date, not the card's own cut date.
                 divergence += 1
-                print("CARD_ACCEPTANCE_DATE_DIVERGENCE %s: the packet directory says cut %s and the dispatch row says "
-                      "dispatched_at %s - two dates in two places, and only one of them was read here" % (rel, cut, _at))
         good, why = verdict(path)
         if good:
             # A written criterion in the packet is half the record; the ledger's cell is the other half, and it was
@@ -202,9 +208,9 @@ def main(argv):
         print("CARD_ACCEPTANCE_NOTHING_TO_MEASURE scope=packets/ checked=0 not-this-column: "
               "no packet in scope; the ledger's acceptance column is judged by dispatch-status.py --acceptance")
         return 0
-    print("card_acceptance checked=%d ok=%d baselined=%d missing=%d date_divergence=%d"
+    print("card_acceptance checked=%d ok=%d baselined=%d missing=%d batch_vs_dispatch=%d"
           % (checked, ok, exempt, bad, divergence))
-    print("CARD_ACCEPTANCE_%s checked=%d ok=%d baselined=%d missing=%d date_divergence=%d"
+    print("CARD_ACCEPTANCE_%s checked=%d ok=%d baselined=%d missing=%d batch_vs_dispatch=%d"
           % ("OK" if not bad else "RED", checked, ok, exempt, bad, divergence))
     return 0 if not bad else 1
 
