@@ -114,6 +114,19 @@ PARTIAL = {
     'module-shape': 'Module: ref-0202, one new file Widget.swift',
     'reverse-shape': 'cue-output-tests/ref-0210:384-397',
 }
+# 6. THE WORK THE RULE MUST NOT REFUSE (2026-12-29). `INBOX-IN2TINCT.md:315` was collapsed from
+# `archive/gor/ref-0021/Export/MpvSource.swift` to `archive/gor/ref-0021` to satisfy the rule above, which deleted the
+# file name from a sentence that counts two pins in that file. The path resolves at gor 7be56b6bb3 (blob 2b545c82,
+# 75,523 B, 986 lines), so a whole resolved coordinate is legitimate text and no partial-shape rule may flag it.
+WHOLE = {
+    'archive-path': 'archive/gor/Sources/gor/Export/MpvSource.swift',
+    'product-path': 'Sources/GorAVMacShell/AudioUnitSink.swift:1086',
+}
+for shape, line in WHOLE.items():
+    hit = re.search(r'ref-\d{4}/[A-Za-z0-9_.+-]+\.swift|[A-Za-z0-9_]+\.ref-\d{4}|Module: ref-\d{4}[^\n]*\.swift|'
+                    r'[A-Za-z0-9_.+-]+/ref-\d{4}:\d+', line)
+    arm('a whole coordinate is not a partial shape (%s)' % shape, not hit)
+
 for shape, line in PARTIAL.items():
     hit = re.search(r'ref-\d{4}/[A-Za-z0-9_.+-]+\.swift|[A-Za-z0-9_]+\.ref-\d{4}|Module: ref-\d{4}[^\n]*\.swift|'
                     r'[A-Za-z0-9_.+-]+/ref-\d{4}:\d+', line)
