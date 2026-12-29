@@ -2849,3 +2849,15 @@ bytes from the gor delivery tree at a named commit, with the commit, the sha256 
 ## 2026-12-29 21:16 - 1ns-218v2 CUT, byte-free
 
 The re-cut of 1ns-218 is cut at `packets/dia-20261229-2045/implement-1ns-218v2-sub-auto-modes`. It names its base (the gor delivery tree at a named commit, product root `archive/gor/Packages/gorav`, the file by path, its digest and its line and byte count) and it carries no product source: this repository is public. The bytes reach the lab on the private channel and `files/measured-at.txt` is what the lab checks its copy against. Dispatch row added to `docs/DISPATCH.tsv`.
+
+## 2026-12-29 22:00 - withdrawing a packet and replacing it takes two pushes, not one
+
+Measured tonight, on the card that was withdrawn for an exposure and re-cut under a new name. Done as one commit - old packet deleted, new packet added - `check-cut-is-queued.py` refused it, and the refusal named a line of the new card:
+
+    CUT_QUEUED_CORRECTION_REFUSED an added line is not the removed line with locators substituted, and no declaration carries this line verbatim
+
+The reason is in the gate, not in the card. It builds its line pairs from `git diff -U0 <base> -- packets/`, and git's rename detection pairs the old packet's file with the new packet's file by CONTENT. So a replacement packet whose files look like the old ones with edits reads as a correction of the old packet, and a correction may only replace a line or carry a declaration. The declarations route is closed too: a declaration must carry the removed line verbatim, and for a withdrawn packet that line carries the retired path, which `check-public-locators.py` then counts as a new dead locator.
+
+What works, and it is honest rather than a trick: push the withdrawal first, alone. A diff that only removes paths is not a cut, so a deletion-only commit lands without a card behind it. Then push the replacement on its own; against a base where the old packet is already gone there is nothing to pair, the new files are additions, and the cut path is the right path. Two commits, two pushes, and each one says what it is.
+
+Rule for the next withdrawal: withdraw first, replace second. Do not try to make one commit carry both, and do not write declarations for a packet that is being replaced rather than corrected.
