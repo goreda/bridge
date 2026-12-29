@@ -8,14 +8,26 @@ no labels - and that is why nobody asked for 26 hours why six ready cards had no
 This prints the queue's own state, and it separates the two kinds of waiting:
   full_packet  the packet carries what a landing needs (files/ or run.sh, and usually SPEC.md)
   not_built    the packet carries a task and no build (MANIFEST.tsv + TASK.md only) - there is nothing to land yet
+  awaiting_delivery  the packet declares where its landing input will come from (`delivers:` in TASK.md or SPEC.md)
+                     and carries no patch - a promise, named, not a state that reads as ready (main, 2026-12-29)
 A row counts as pending while its state says cut and not landed.
 """
+import importlib.util
 import pathlib
 import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUEUE = ROOT / 'QUEUE-DESK.md'
+
+
+def _admission():
+    """The gate's own reader of `delivers:` and of what a packet carries. One definition of the rule, loaded here the
+    way the gate's own test loads it: two definitions of one rule is how a word comes to mean two things."""
+    spec = importlib.util.spec_from_file_location('qa', str(pathlib.Path(__file__).resolve().parent / 'check-queue-admission.py'))
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
 
 
 def rows():
@@ -49,9 +61,21 @@ def main():
         land = (d / 'LANDING.txt').exists()
         print('QUEUE_ROW %-62s cut=%s class=%s landing_assertion=%s' % (
             r.get('card', '?'), r.get('cut', '?'), 'full_packet' if built else 'not_built', 'yes' if land else 'no'))
-    print('QUEUE_STATE pending=%d full_packet=%d not_built=%d landing_assertion=%d - pending is every row whose state says '
-          'cut and not landed; full_packet is a packet with files/ or run.sh, not_built is a packet with a task and no build'
-          % (len(pending), len(full), len(stub), sum(1 for r in full if (ROOT / r.get('packet', '') / 'LANDING.txt').exists())))
+    qa = _admission()
+    awaiting = []
+    for r in pending:
+        d = ROOT / r.get('packet', '')
+        if not d.is_dir() or qa.carried_patches(str(d)):
+            continue
+        if qa.declared_delivery(str(d)):
+            awaiting.append(r)
+    for r in awaiting:
+        print('QUEUE_AWAITING_DELIVERY %-50s cut=%s delivers=%s' % (
+            r.get('card', '?'), r.get('cut', '?'), qa.declared_delivery(str(ROOT / r.get('packet', '')))[:70]))
+    print('QUEUE_STATE pending=%d full_packet=%d not_built=%d landing_assertion=%d awaiting_delivery=%d - pending is every row whose state says '
+          'cut and not landed; full_packet is a packet with files/ or run.sh, not_built is a packet with a task and no build; '
+          'awaiting_delivery is a pending packet that names where its landing input will come from and carries no patch yet'
+          % (len(pending), len(full), len(stub), sum(1 for r in full if (ROOT / r.get('packet', '') / 'LANDING.txt').exists()), len(awaiting)))
     return 0
 
 

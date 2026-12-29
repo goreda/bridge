@@ -100,6 +100,35 @@ def declared_report(pdir):
     return False
 
 
+DELIVERS = re.compile(r"^[ \t]*delivers:[ \t]*(\S[^\n]*)$", re.I | re.M)
+
+
+def declared_delivery(pdir):
+    """A task card cut before the lab writes anything says where its landing input will come from, by name.
+
+    Measured 2026-12-29: this gate had never admitted a task card. Since the rule's date (2026-12-27) the two packets
+    in the tree that carry no patch both left the judgement by another door - one as `not_runnable`, one as
+    `closed_red` - so `ok=1` had only ever come from a packet that shipped its own patch. A rule that refuses the
+    legitimate work it was written beside is not a rule, it is a wall: the desk cuts a card, the lab writes the patch,
+    and at cut time there is nothing to carry but the name of what will come.
+
+    So the packet may say `delivers: <what the landing will receive, and from where>` in TASK.md or SPEC.md. It is not
+    a claim that a patch exists; it is the statement of where the landing's input comes from, and it is checked like
+    any other sentence: an empty `delivers:` says nothing and is refused.
+
+    A card that says this and never receives its delivery does not become runnable by saying it. queue-state.py prints
+    it as `awaiting-delivery`, by name, so a promise that is not kept is a number on the round line and not a silence.
+    """
+    for name in ("TASK.md", "SPEC.md", "SPEC.json"):
+        text = read(os.path.join(pdir, name))
+        if not text:
+            continue
+        m = DELIVERS.search(text)
+        if m and m.group(1).strip():
+            return m.group(1).strip()
+    return ""
+
+
 def has_integrator_and_tree(pdir):
     spec = read(os.path.join(pdir, "SPEC.json"))
     if spec:
@@ -148,7 +177,8 @@ def check(pdir):
     if not any(line.strip().startswith("assert ") for line in landing.splitlines()):
         codes.append("NO_ASSERT")
     patches = carried_patches(pdir)
-    carried = "patch" if patches else ("report" if declared_report(pdir) else "")
+    delivered = "" if patches else declared_delivery(pdir)
+    carried = "patch" if patches else ("report" if declared_report(pdir) else ("delivery" if delivered else ""))
     if not patches and not carried:
         codes.append("NO_PATCH_OR_KIND")
     if not has_integrator_and_tree(pdir):
@@ -192,7 +222,7 @@ def added_packets(root):
     return sorted(dirs)
 
 
-def write_log(root, judged, ok, red, legacy, by_patch, by_report):
+def write_log(root, judged, ok, red, legacy, by_patch, by_report, by_delivery):
     """One line per run, outside the repository: a measurement record must not make the tree dirty during a push."""
     log = os.environ.get("QUEUE_ADMISSION_LOG", os.path.expanduser("~/.cache/bridge-queue-admission.tsv"))
     try:
@@ -200,10 +230,10 @@ def write_log(root, judged, ok, red, legacy, by_patch, by_report):
         new = not os.path.exists(log)
         with open(log, "a", encoding="utf-8") as fh:
             if new:
-                fh.write("at\tbase\tjudged\tok\tred\tlegacy\tby_patch\tby_report\n")
-            fh.write("%s\t%s\t%d\t%d\t%d\t%d\t%d\t%d\n"
+                fh.write("at\tbase\tjudged\tok\tred\tlegacy\tby_patch\tby_report\tby_delivery\n")
+            fh.write("%s\t%s\t%d\t%d\t%d\t%d\t%d\t%d\t%d\n"
                      % (__import__("datetime").datetime.now().isoformat(timespec="seconds"),
-                        tree_id(root), judged, ok, red, legacy, by_patch, by_report))
+                        tree_id(root), judged, ok, red, legacy, by_patch, by_report, by_delivery))
     except OSError as exc:
         print("QUEUE_ADMISSION_LOG_NOT_WRITTEN %s" % exc)
 
@@ -349,7 +379,7 @@ def main(argv):
         argv = [a for a in argv if a != "--ref"]
         dirs = argv[1:] or added_packets(root)
         if not dirs:
-            print("QUEUE_ADMISSION packets=0 judged=0 ok=0 red=0 legacy=0 by_patch=0 by_report=0")
+            print("QUEUE_ADMISSION packets=0 judged=0 ok=0 red=0 legacy=0 by_patch=0 by_report=0 by_delivery=0")
             write_log(root, 0, 0, 0, 0, 0, 0)
             print("verdict=OK queue_admission packets=0 judged=0 ok=0 red=0 legacy=0 base=%s" % tree_id(root))
             return 0
@@ -361,7 +391,7 @@ def main(argv):
         print("verdict=GAP queue_admission packets=0 no packet directory to read base=%s" % tree_id(root))
         return 2
     ok = red = legacy = 0
-    by_patch = by_report = 0
+    by_patch = by_report = by_delivery = 0
     refusals = []
     unknown = []
     closed = {}
@@ -414,14 +444,15 @@ def main(argv):
             ok += 1
             by_patch += carried == "patch"
             by_report += carried == "report"
+            by_delivery += carried == "delivery"
             print("QUEUE_ADMITTED %-57s %s" % (name, carried))
     n_closed = sum(closed.values())
     scope = ", ".join("%s=%d" % (k, closed[k]) for k in sorted(closed))
     closed_part = (" closed_red=%d (%s; counted for the record, not in rc)" % (n_closed, scope)) if n_closed else ""
     print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d unknown=%d not_runnable=%d%s by_patch=%d "
-          "by_report=%d"
+          "by_report=%d by_delivery=%d"
           % (len(dirs), ok + red + n_closed, ok, red, legacy, len(unknown), not_runnable, closed_part, by_patch,
-             by_report))
+             by_report, by_delivery))
     if ok + red + n_closed != len(dirs) - legacy - len(unknown):
         print("QUEUE_ADMISSION_GAP packets=%d legacy=%d unknown=%d ok=%d red=%d closed_red=%d do not add up, so this "
               "run cannot be read" % (len(dirs), legacy, len(unknown), ok, red, n_closed))
@@ -429,7 +460,7 @@ def main(argv):
     if unknown:
         print("QUEUE_UNKNOWN_PACKETS %d of %d carry no readable cut date, so they enter no verdict: %s"
               % (len(unknown), len(dirs), ", ".join(sorted(unknown)[:8]) + (" ..." if len(unknown) > 8 else "")))
-    write_log(root, ok + red + n_closed, ok, red, legacy, by_patch, by_report)
+    write_log(root, ok + red + n_closed, ok, red, legacy, by_patch, by_report, by_delivery)
     findings, oldest_h = record_and_judge(refusals, full_run)
     # THE VERDICT LINE CARRIES THE VERDICT (main, 2026-12-28 16:23): the exit reads `red`, and this line also printed
     # findings= and oldest_h= - a count and an age that cannot move it. They are the refusal record this run wrote, so

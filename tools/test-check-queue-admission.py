@@ -74,6 +74,36 @@ arm('a packet with no patch and no report declaration is still refused',
     carried == '' and 'NO_PATCH_OR_KIND' in codes, 'carried=%r codes=%s' % (carried, codes))
 shutil.rmtree(d, ignore_errors=True)
 
+# 3. THE TASK CARD THE RULE MUST NOT REFUSE (main, 2026-12-29). A card is cut before the lab writes anything, so at
+#    cut time there is no patch to carry - only the name of what will come. Measured the same hour: this gate had never
+#    admitted a task card; the two packets in the tree that carry no patch both left the judgement by another door.
+d = packet({
+    'LANDING.txt': 'assert test python3 tools/test-the-thing.py\n',
+    'MANIFEST.tsv': 'path\tbytes\tsha256\trole\tstate\tremoved_by\nLANDING.txt\t40\t00\tcard\tpresent\t\n',
+    'SPEC.md': 'Base: bridge 0a230557\n\nIntegrator: the desk. Target tree: goreda/bridge main.\n',
+    'TASK.md': ('# probe-task\n\ndelivers: patch from the lab - the change and its proof file\n\n'
+                'Read SPEC.md first.\n'),
+    'files/pins.tsv': 'source\tshipped_file\tlines\tbytes\tsha256\twhat\nbridge 0a230557\t-\t-\t10\t00\tthe base\n',
+})
+codes, carried = m.check(d)
+arm('a task card that names where its landing input will come from is not NO_PATCH_OR_KIND',
+    carried == 'delivery' and 'NO_PATCH_OR_KIND' not in codes, 'carried=%r codes=%s' % (carried, codes))
+shutil.rmtree(d, ignore_errors=True)
+
+# 4. THE DECLARATION THAT SAYS NOTHING. `delivers:` with an empty value is not a statement about where the input comes
+#    from; it is the word alone, and the word alone is the silence this rule exists to refuse.
+d = packet({
+    'LANDING.txt': 'assert something\n',
+    'MANIFEST.tsv': 'path\tbytes\tsha256\trole\tstate\tremoved_by\nLANDING.txt\t20\t00\tpayload\tpresent\t\n',
+    'SPEC.json': '{"integrator": "desk", "target_tree": "gav"}\n',
+    'TASK.md': '# probe-empty\n\ndelivers:\n\nread on\n',
+    'files/pins.tsv': 'source\tshipped_file\tlines\tbytes\tsha256\twhat\nbase\t-\t-\t10\t00\tx\n',
+})
+codes, carried = m.check(d)
+arm('an empty `delivers:` line is not a delivery and is still refused',
+    carried == '' and 'NO_PATCH_OR_KIND' in codes, 'carried=%r codes=%s' % (carried, codes))
+shutil.rmtree(d, ignore_errors=True)
+
 # 3. THE POSITIVE CONTROL (main, 2026-12-29). The gate had never said yes: every card in the tree predates
 #    ADMIT_SINCE, so `ok` had only ever been 0 and "the gate admits nothing" and "nothing eligible has arrived" were
 #    the same reading. A rule-era packet that meets every rule must produce QUEUE_ADMITTED and verdict=OK, or the
