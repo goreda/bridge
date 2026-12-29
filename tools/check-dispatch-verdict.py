@@ -8,6 +8,14 @@ vocabulary with a gate does.
 
 Rules:
   - status must be one of CLOSED, or empty (read as `unrecorded`)
+  - `superseded` is a closure and has to carry one: the reason cell quotes the commit's SUBJECT LINE (the identity:
+    `git log --grep` resolves it, so no id and no side record is needed) and names a lever path - something that
+    measures the card's acceptance. Missing either is SUPERSEDED_WITHOUT_LEVER. `superseded-unlevered` is the word for
+    code in the tree with no lever: it passes and it is counted, because an open item must not wear a closure's word
+  - a hex token in a published cell is a finding, with one narrow exemption: the rule exists to stop COMMIT IDS, and a
+    token of eight digits is a date - `packets/dia-20261225-0801/x` is a path, not an id. The regex already requires a
+    letter a-f, which is what separates `20261225` from `6d35bfefb`; the selftest pins both arms so a later edit
+    cannot widen or narrow it by accident
   - `landed` requires a filled landing_commit; a landed verdict with an empty column is a finding, because the
     verdict is read from the column and the sentence is only a claim
   - the rows written before this contract are listed in tools/dispatch-verdict-baseline.txt; the list may only
@@ -20,8 +28,15 @@ import argparse, hashlib, os, pathlib, re, subprocess, sys
 import verdict_source as vresolve  # noqa: E402  (tools/ is the script directory)
 import gate_line
 
+# The day `superseded` started having to prove itself. A row closed before this is a population with a date on it.
+SUPERSEDED_CUTOFF = '2026-12-29T11:14:00+03:00'
+
 CLOSED = {'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'blocked', 'parked', 'cleared',
           'unrecorded', 'withdrawn', 'superseded', 'not-a-card', 'retired', 'void',
+          # 2026-12-29 (main 11:14): `superseded` may only be used when the reason names the commit by its subject line
+          # AND a lever - something that measures the card's acceptance. Code in the tree with no lever is not a
+          # closure, it is an open item wearing a closure's word, so it gets its own word and its own count.
+          'superseded-unlevered',
           # 2026-12-26 (main, 21:23): these are STATES, not findings. The acceptance column gained
           # accepted-pending-landing and derived-not-verified today, and a gate that reads a new state as an open
           # verdict turns today's correction into twenty false reds tomorrow - and a gate nobody reads.
@@ -65,6 +80,7 @@ def main():
         print('DISPATCH_VERDICT_NOTHING %s is empty' % a.dispatch)
         return 2
     hdr = lines[0].split('\t')
+    superseded_seen = {'superseded': 0, 'superseded-unlevered': 0, 'grandfathered': 0}
     try:
         ci, li = hdr.index('status'), hdr.index('landing_commit')
         vi = hdr.index('landing_verified') if 'landing_verified' in hdr else None
@@ -230,6 +246,25 @@ def main():
             # sees how many rows carry it, and flooding the findings with one line per row would make the gate red
             # about the majority of the table instead of about the claim that lies (2026-12-26).
             unverified += 1
+        if status in ('superseded', 'superseded-unlevered'):
+            superseded_seen[status] += 1
+            cleared = cells[hdr.index('cleared_at')].strip() if 'cleared_at' in hdr else ''
+            # The rule starts now (main, 2026-12-29 11:14). A row closed before it is counted and printed, not failed:
+            # punishing rows written under the old contract is how a gate teaches people to ignore it.
+            if status == 'superseded' and (not cleared or cleared < SUPERSEDED_CUTOFF):
+                superseded_seen['grandfathered'] += 1
+            elif status == 'superseded':
+                reason = cells[hdr.index('verdict_source')].strip() if 'verdict_source' in hdr else ''
+                subject = re.search(r"['\"]([^'\"]{12,})['\"]", reason)
+                lever = re.search(r"[\w./-]+\.(py|sh|md|tsv|txt)\b", reason)
+                if not (subject and lever):
+                    findings.append('%s:%d SUPERSEDED_WITHOUT_LEVER %s status=superseded and its reason names %s: '
+                                    'superseded says the code is in the tree AND something measures the card, so the '
+                                    'reason carries the commit SUBJECT LINE in quotes and a lever path. The subject is '
+                                    'the identity - git log --grep finds it - so no id and no side record is needed. '
+                                    'Without a lever say superseded-unlevered and leave the row open'
+                                    % (a.dispatch, n, card,
+                                       'no quoted subject' if not subject else 'no lever path'))
         if status not in CLOSED:
             need.add(card)
             digest = hashlib.sha256(cells[ci].encode()).hexdigest()
@@ -296,8 +331,9 @@ def main():
         print(m)
     for f in findings:
         print(f)
-    print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d witnessed=%d object_set=%s'
+    print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d witnessed=%d superseded=%d superseded_unlevered=%d superseded_grandfathered=%d object_set=%s'
           % (len([l for l in lines[1:] if l.strip()]), closed, empty, len(need), len(need & set(baseline)), len(baseline), len(findings), witnessed,
+             superseded_seen['superseded'], superseded_seen['superseded-unlevered'], superseded_seen['grandfathered'],
              ','.join(os.path.basename(os.path.abspath(d)) or d for d in trees) or 'NONE'))
     # 2026-12-25 (main): bare pass token; the row count and the finding count go on the verdict line.
     # 2026-12-27: one verdict token per run. A run that could not measure may not also print OK - the two would be
