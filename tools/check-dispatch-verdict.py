@@ -148,7 +148,7 @@ def main():
                                  timeout=20).stdout.strip() == 'true'
     except Exception:
         shallow = False
-    findings, need, closed, empty = [], set(), 0, 0
+    findings, need, closed, unrecorded = [], set(), 0, 0
     unmeasured = []
     witnessed = 0
     unverified = 0
@@ -189,8 +189,13 @@ def main():
             # the unpublished record; the published cell carries only whether an authorized check backed it.
             findings.append('%s:%d LANDING_SHA_PUBLISHED %s landing_commit carries %r' % (a.dispatch, n, card, landing[:12]))
         if status == '':
-            empty += 1
             status = 'unrecorded'
+        if status == 'unrecorded':
+            # 2026-12-29 (main 14:02): count the WORD as well as the empty cell. Counting only empty cells made
+            # this line print unrecorded=0 while 730 rows carried the word: `unrecorded` is in CLOSED, so such a
+            # row falls through to `closed += 1` below and never reached the empty-cell counter. `unrecorded` is
+            # a SUBSET of `closed`; rows = closed + open still holds.
+            unrecorded += 1
         # 2026-12-26 (main, second pass): the check asks the CLAIM, not the status vocabulary. Keying it on which
         # status words are closed opens a new hole with every word added to the vocabulary - in2-222 was 'landed',
         # closed, and its verified-but-trace-less landing walked through green.
@@ -332,7 +337,7 @@ def main():
     for f in findings:
         print(f)
     print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d witnessed=%d superseded=%d superseded_unlevered=%d superseded_grandfathered=%d object_set=%s'
-          % (len([l for l in lines[1:] if l.strip()]), closed, empty, len(need), len(need & set(baseline)), len(baseline), len(findings), witnessed,
+          % (len([l for l in lines[1:] if l.strip()]), closed, unrecorded, len(need), len(need & set(baseline)), len(baseline), len(findings), witnessed,
              superseded_seen['superseded'], superseded_seen['superseded-unlevered'], superseded_seen['grandfathered'],
              ','.join(os.path.basename(os.path.abspath(d)) or d for d in trees) or 'NONE'))
     # 2026-12-25 (main): bare pass token; the row count and the finding count go on the verdict line.
