@@ -1119,6 +1119,11 @@ beside it:
 landed-on-main=25 mislabelled=5 not-on-main=0 recorded=20 taken=0 recorded-but-unrun=20 stale=7
 ```
 
+**`stale=7` above is the RETIRED table's historical count, not a live state.** Those seven rows (`in2-188`..
+`in2-194`) were closed by name on 2026-12-29 with `NOT_RUN` / `re-cut required` - the rows are in the closure section
+above - and no live row in this file carries `stale` any more. The table this count came from was declared retired at
+its own line 37; it is kept as history and is not maintained.
+
 **And the 15-card gap does not exist.** Measured row by row: **25 rows** carry a state word (`20 recorded` +
 `5 cut`), and **all 25 packets are on `origin/main`** - `not-on-main=0`. So none of the "missing" cards is a
 real backlog: the 20 are recorded-and-landed-in-the-bridge with **no `returns/` directory** (`recorded-but-
@@ -1723,3 +1728,21 @@ The ten, with what the tree says about each:
 - `1ns-219`, `1ns-220`, `1ns-221`, `1ns-222`, `1ns-223` - returned (16, 7, 8, 8 and 18 files under `returns/<id>`);
   card closed, stale sentence recorded, no edit.
 - `in2-183`, `in2-184` - returned and closed on their own logs; stale sentence recorded, no edit.
+
+## The seven closures, row by row (2026-12-29), and the retired counter that still shows them
+
+The closure section above states the seven in a paragraph; this is the same seven as rows, so a reader does not have
+to take a paragraph's word for a state:
+
+| Row | state 2026-12-29 | cut | return artifact |
+| --- | --- | --- | --- |
+| in2-188 | `closed` `NOT_RUN` `re-cut required` | round 278 | none - `returns/in2-188` holds 0 files |
+| in2-189 | `closed` `NOT_RUN` `re-cut required` | round 278 | none - `returns/in2-189` holds 0 files |
+| in2-190 | `closed` `NOT_RUN` `re-cut required` | round 278 | none - `returns/in2-190` holds 0 files |
+| in2-191 | `closed` `NOT_RUN` `re-cut required` | round 279 | none - `returns/in2-191` holds 0 files |
+| in2-192 | `closed` `NOT_RUN` `re-cut required` | round 291 | none - `returns/in2-192` holds 0 files |
+| in2-193 | `closed` `NOT_RUN` `re-cut required` | round 291 | none - `returns/in2-193` holds 0 files |
+| in2-194 | `closed` `NOT_RUN` `re-cut required` | round 291 | none - `returns/in2-194` holds 0 files |
+
+The retired table's seven `stale` cells (around line 48) are NOT a live state and are not rewritten: that table was
+declared retired at its own line 37 and is kept as history. No live row in this file carries `stale` any more.
