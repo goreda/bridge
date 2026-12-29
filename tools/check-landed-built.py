@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""A row that says `landed` says where the work IS; this gate asks whether anything built it.
+
+Why: the ledger's definition of `landed` is "the work is in the target tree and an authorized check backs it", and
+the authorized check has always been a check of the LANDING - the file is there, the mechanism is there, a lane read
+it. None of the three landing_verified values is a compiler. On 2026-12-28 the delivery branch failed to compile and
+that was the first real compiler verdict in three days; every `landed` row written before it had never been asked
+whether its bytes compile. So the build state becomes a cell of its own, and this gate reads it.
+
+The build verdict lives in docs/LANDED-UNBUILT-<date>.tsv, one line per row that says `landed`:
+
+    built       a compiler ran on the landed bytes at the named tree and returned 0; for a gate row, its own suite
+    membership  WHY the module's verdict covers THIS file. Required for `built` and `recorded`:
+                  whole-target  the target compiles every file in its directory (no `exclude:`, no `sources:`)
+                  named-file    the file is listed in the target's `sources:`
+                  gate-suite    the row is a gate and the verdict is its own suite; no membership question
+    built-red   it ran and failed
+    recorded    a build verdict exists elsewhere and is named (the same shape as landing_verified=recorded)
+    not-asked   no build verdict exists for these bytes. That is an ANSWER, not a blank, and it is counted.
+
+What the gate enforces:
+
+  - a row whose status is `landed` and whose build is `built-red` is a finding, at any date: a row in the tree whose
+    build failed must not read as landed;
+  - a row that says `landed` with no line in docs/LANDED-MARKERS-<date>.tsv is a finding, and a line whose
+    availability is neither `named` nor `private-record` is a finding. A landing whose coordinate cannot be turned
+    back into a path and a marker is not a witness, it is a note that something was checked;
+  - a `built` or `recorded` cell with no membership, or with `excluded`/`filtered`, is a finding. A green module says
+    nothing about a file the target does not compile, so the sentence that makes a `built` right has to be in the
+    cell, not in the reply that announced it;
+  - a row written at or after the cutoff with status `landed` or `pushed-unbuilt` and build `not-asked` is a finding.
+    From the cutoff a row may only say `landed` when something built it; a row in the tree with no build verdict is
+    `pushed-unbuilt`, which is a word of its own so nobody reads `landed` as "it works";
+  - a row written BEFORE the cutoff with `not-asked` is counted and printed, never failed. The past is a population
+    with a date on it, not a silent pass and not a red that would punish rows written under the old contract.
+
+Exit: 0 = no finding, 1 = at least one finding, 3 = the build file is missing (nothing measured, never OK).
+
+  tools/check-landed-built.py [--dispatch docs/DISPATCH.tsv] [--built docs/LANDED-UNBUILT-20261228.tsv]
+                             [--cutoff 2026-12-28T19:00:00+03:00] [--selftest]
+"""
+import argparse
+import io
+import os
+import subprocess
+import sys
+import tempfile
+
+VERDICTS = ('built', 'built-red', 'recorded', 'not-asked')
+MEMBERSHIP = ('whole-target', 'named-file', 'gate-suite')
+CLAIMING = ('landed', 'pushed-unbuilt')
+
+
+def read_tsv(path):
+    rows, header = [], None
+    for raw in io.open(path, encoding='utf-8').read().split('\n'):
+        if not raw.strip() or raw.startswith('#'):
+            continue
+        cells = raw.split('\t')
+        if header is None:
+            header = cells
+            continue
+        rows.append(dict(zip(header, cells)))
+    return header, rows
+
+
+def read_dispatch(path):
+    header, rows = read_tsv(path)
+    return rows
+
+
+def stamp(row):
+    for key in ('dispatched_at', 'verified_at'):
+        v = (row.get(key) or '').strip()
+        if v:
+            return v
+    return ''
+
+
+def norm(ts):
+    # the ledger carries both +03:00 and +0300; compare the wall clock only, which is the same zone throughout
+    return ts.replace('+0300', '+03:00').strip()
+
+
+def judge(dispatch_rows, built_rows, cutoff, label, markers=None):
+    marker_state = None
+    if markers is not None:
+        marker_state = {}
+        for m in markers:
+            card = (m.get('card') or '').strip()
+            if not card:
+                continue
+            marker_state[card] = (m.get('availability') or '').strip()
+    build = {}
+    for r in built_rows:
+        card = (r.get('card') or '').strip()
+        v = (r.get('build') or '').strip()
+        if not card:
+            continue
+        if v not in VERDICTS:
+            return None, ['%s BUILD_WORD %s build=%r is not one of %s' % (label, card, v, '|'.join(VERDICTS))]
+        if v in ('built', 'recorded'):
+            m = (r.get('membership') or '').strip()
+            if m not in MEMBERSHIP:
+                return None, ['%s BUILT_WITHOUT_MEMBERSHIP %s build=%s membership=%r: the module compiling says nothing '
+                              'about a file the target does not compile - say whole-target (no exclude:, no sources:), '
+                              'named-file, or gate-suite' % (label, card, v, m)]
+        build[card] = r
+    findings, counted = [], {'built': 0, 'built-red': 0, 'recorded': 0, 'not-asked': 0}
+    before = after = 0
+    for r in dispatch_rows:
+        card = (r.get('card') or '').strip()
+        status = (r.get('status') or '').strip()
+        if status not in CLAIMING:
+            continue
+        if marker_state is not None:
+            av = marker_state.get(card)
+            if av is None:
+                findings.append('%s MARKER_MISSING %s says landed and no marker line exists: the claim cannot be '
+                                're-measured from here and nobody is told where it can be' % (label, card))
+            elif av not in ('named', 'private-record'):
+                findings.append('%s MARKER_UNKNOWN %s marker availability=%r: say `named` (the coordinate is here) '
+                                'or `private-record` (and name it), not a blank' % (label, card, av))
+        b = build.get(card)
+        verdict = (b.get('build') or '').strip() if b else 'not-asked'
+        ts = norm(stamp(r))
+        at_or_after = bool(ts) and ts >= norm(cutoff)
+        if at_or_after:
+            after += 1
+        else:
+            before += 1
+        if verdict == 'built-red':
+            findings.append('%s LANDED_BUILT_RED %s status=%s and its build failed at %s: a row whose bytes do not '
+                            'compile may not read as landed' % (label, card, status, (b.get('tree') or '?')))
+            counted['built-red'] += 1
+            continue
+        if verdict in ('built', 'recorded'):
+            counted[verdict] += 1
+            continue
+        counted['not-asked'] += 1
+        if at_or_after:
+            findings.append('%s LANDED_NOT_BUILT %s status=%s written %s and no build verdict exists: from the '
+                            'cutoff that row is `pushed-unbuilt`, not `landed`' % (label, card, status, ts))
+        else:
+            print('%s LANDED_NOT_BUILT_BEFORE_CUTOFF %s status=%s written %s: counted, not failed - the row was '
+                  'written under the old contract and the count is the finding' % (label, card, status, ts or 'undated'))
+    return counted, findings
+
+
+def selftest():
+    cases = []
+    d = ('card\tdispatched_at\tstatus\n'
+         'a\t2026-12-28T20:00:00+03:00\tlanded\n')
+    b = 'card\ttree\tbuild\tmembership\na\tgorav\tbuilt\twhole-target\n'
+    cases.append(('a landed row that was built passes', d, b, 0, 0))
+    b2 = 'card\ttree\tbuild\tmembership\na\tgorav\tbuilt-red\t-\n'
+    cases.append(('a landed row whose build failed is red', d, b2, 1, 0))
+    b3 = 'card\ttree\tbuild\tmembership\na\tgorav\tnot-asked\t-\n'
+    cases.append(('a landed row written after the cutoff with no build verdict is red', d, b3, 1, 1))
+    d_old = 'card\tdispatched_at\tstatus\na\t2026-12-20T18:00:00+03:00\tlanded\n'
+    cases.append(('a landed row written before the cutoff with no build verdict is counted, not failed', d_old, b3, 0, 1))
+    b4 = 'card\ttree\tbuild\tmembership\na\tgorav\tbuilt\t-\n'
+    cases.append(('a built cell with no membership is red, whatever the module did', d, b4, 1, -1))
+    b5 = 'card\ttree\tbuild\tmembership\na\tgorav\tbuilt\texcluded\n'
+    cases.append(('a built cell for a file the target excludes is red', d, b5, 1, -1))
+    ok = True
+    for name, dispatch, built, want_rc, want_counted in cases:
+        dd = tempfile.mkdtemp()
+        dp, bp = os.path.join(dd, 'd.tsv'), os.path.join(dd, 'b.tsv')
+        io.open(dp, 'w', encoding='utf-8').write(dispatch)
+        io.open(bp, 'w', encoding='utf-8').write(built)
+        out = subprocess.run([sys.executable, __file__, '--dispatch', dp, '--built', bp,
+                              '--cutoff', '2026-12-28T19:00:00+03:00', '--no-markers'], capture_output=True, text=True)
+        counted, findings = judge(read_dispatch(dp), read_tsv(bp)[1], '2026-12-28T19:00:00+03:00', 'T')
+        got_counted = counted['not-asked'] if counted else -1
+        good = (out.returncode == want_rc and got_counted == want_counted)
+        print('%s %s (rc=%d want %d, not_asked=%d want %d)'
+              % ('OK  ' if good else 'FAIL', name, out.returncode, want_rc, got_counted, want_counted))
+        ok = ok and good
+    print('SELFTEST_OK cases=%d' % len(cases) if ok else 'SELFTEST_RED')
+    return 0 if ok else 1
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--dispatch', default='docs/DISPATCH.tsv')
+    ap.add_argument('--built', default=None)
+    ap.add_argument('--cutoff', default='2026-12-28T19:00:00+03:00')
+    ap.add_argument('--markers', default=None)
+    ap.add_argument('--no-markers', action='store_true', help='skip the marker check (self-tests only)')
+    ap.add_argument('--selftest', action='store_true')
+    a = ap.parse_args()
+    if a.selftest:
+        return selftest()
+    built_path = a.built
+    if not built_path:
+        cands = sorted(f for f in os.listdir('docs') if f.startswith('LANDED-UNBUILT-') and f.endswith('.tsv'))
+        if not cands:
+            print('LANDED_BUILT_NOT_MEASURED no build file in docs/: the landed rows were never asked the question')
+            return 3
+        built_path = os.path.join('docs', cands[-1])
+    if not os.path.exists(built_path):
+        print('LANDED_BUILT_NOT_MEASURED %s does not exist' % built_path)
+        return 3
+    markers = None
+    markers_path = None if a.no_markers else a.markers
+    if not markers_path:
+        cands = sorted(f for f in os.listdir('docs') if f.startswith('LANDED-MARKERS-') and f.endswith('.tsv'))
+        markers_path = os.path.join('docs', cands[-1]) if cands else None
+    if not a.no_markers:
+        if markers_path and os.path.exists(markers_path):
+            markers = read_tsv(markers_path)[1]
+        else:
+            print('LANDED_MARKERS_NOT_MEASURED no marker file: the landed claims were not asked whether they can be '
+                  're-measured')
+    dispatch_rows = read_dispatch(a.dispatch)
+    built_rows = read_tsv(built_path)[1]
+    counted, findings = judge(dispatch_rows, built_rows, a.cutoff, 'DISPATCH.tsv', markers)
+    if counted is None:
+        for f in findings:
+            print(f)
+        print('LANDED_BUILT_RED findings=%d' % len(findings))
+        return 1
+    total = sum(counted.values())
+    if markers is not None:
+        named = sum(1 for m in markers if (m.get('availability') or '').strip() == 'named')
+        private = sum(1 for m in markers if (m.get('availability') or '').strip() == 'private-record')
+        print('LANDED_MARKERS named=%d private_record=%d rows=%d' % (named, private, len(markers)))
+    print('LANDED_BUILT landed_rows=%d built=%d built_red=%d recorded=%d not_asked=%d cutoff=%s built_file=%s - '
+          'not_asked is a count, not a pass: those rows are in the tree and no compiler has seen them'
+          % (total, counted['built'], counted['built-red'], counted['recorded'], counted['not-asked'], a.cutoff,
+             os.path.basename(built_path)))
+    for f in findings:
+        print(f)
+    if findings:
+        print('LANDED_BUILT_RED landed_rows=%d findings=%d' % (total, len(findings)))
+        return 1
+    print('LANDED_BUILT_OK landed_rows=%d findings=0 not_asked=%d' % (total, counted['not-asked']))
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

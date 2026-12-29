@@ -31,7 +31,19 @@ CLOSED = {'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'bl
           # file:line) and landing_verified stays unmeasured. Without this word such a row had to choose
           # between `landed`, which claims a landing nobody can name, and `not-landed`, which says work is
           # outstanding when nothing is.
-          'absent-at-tip'}
+          'absent-at-tip',
+          # 2026-12-28 (the desk): a lab took the card and DECLINED it on the pinned base, with a measurement. Not
+          # `refused` (a gate or reviewer), not `not-landed` (work outstanding when the work was shown not to be
+          # needed), not `withdrawn` (nobody withdrew it). The desk counts this state every night.
+          'declined-at-base',
+          # 2026-12-28 (main's proposal, the desk's decision): the work is in the target tree and its landing is
+          # witnessed, and NO build verdict exists for its bytes. Not `landed` (which must not read as "it works"),
+          # not `unlanded` (the work is there). It owes a build, so dispatch-status.py must not treat it as terminal.
+          'pushed-unbuilt',
+          # 2026-12-28 (pushed by the croupier in 8d115226): a return arrived, was verified, and its bytes survive
+          # nowhere. It is a state of the RETURN, not a reason attached to a retirement: the card is not retired for
+          # being obsolete, it is unverifiable because the evidence is gone.
+          'returned-bytes-lost-after-delivery'}
 
 def main():
     ap = argparse.ArgumentParser()

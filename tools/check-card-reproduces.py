@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Does a card show its claimed defect at the base it pins?
+
+WHY THIS GATE EXISTS (2026-12-28, after `implement-expire-is-idempotent` was declined at its base):
+That card passed every gate the desk had - shape, measured-at, headers, privacy, and its own five arms red on their
+own checks - and the behaviour it claimed did not exist at the base it pinned. The lab measured `expire(now:)` twice at
+the same instant and got 61 samples after each call, where the card's claim came from a revision that gave 61 -> 22.
+Every gate asked whether the CARD was well formed. None asked whether the DEFECT was there. The card had inherited a
+claim along with a line number from an older base, and the numbers were caught drifting while the bug was not.
+
+WHAT THIS GATE CAN AND CANNOT DO. It has no compiler and it will not build a product tree, so it does not run the
+reproduction. It does what a gate can do without becoming a lie: it refuses a card that claims a behaviour and names
+neither a reproduction at its own base nor the base where the behaviour was actually observed, and it refuses a
+reproduction that names a different commit than the card's base pin. When a reproduction is present and bound to the
+base, the gate prints NOT_RUN with the steps and the base, so nobody reads "the gate passed" as "the defect is real".
+
+WHAT A CARD MUST CARRY, either form:
+
+  (a) files/reproduces.txt, whose first non-comment lines are
+          base: <product> <sha>
+          step: <one command or observation per line>
+      (a `Reproduces:` block in the card text with the same two field names is read the same way), or
+
+  (b) two labelled sentences in the card text, when the behaviour was observed at another base:
+          observed-at: <product> <sha>
+          persists-because: <one sentence saying why the same behaviour is believed to hold at the pinned base>
+
+A card that names its base as unreproducible is not judged here: it cannot bind a reproduction to a base it does not
+name, and its own text already says so.
+
+Usage: check-card-reproduces.py [PACKET_DIR ...]
+       with no arguments, every packet under packets/ whose stamp is on or after CUT_SINCE is judged.
+"""
+import os
+import re
+import subprocess
+import sys
+
+CUT_SINCE = (2026, 12, 28)
+BASE = re.compile(r"^\s*Base:\s*`?(?:goreda/)?([A-Za-z0-9_.-]+)?`?\s*(?:main at |main )?`?([0-9a-f]{7,40})`?", re.M)
+BASE_UNREPRO = re.compile(r"^\s*Base:.*unreproducible", re.M | re.I)
+REPRO_BASE = re.compile(r"^\s*base:\s*`?(?:goreda/)?([A-Za-z0-9_.-]+)?`?\s*(?:main at |main )?`?([0-9a-f]{7,40})`?\s*$", re.M)
+STEP = re.compile(r"^\s*step:\s*(\S.*)$", re.M)
+OBSERVED_AT = re.compile(r"^\s*observed-at:\s*`?(?:goreda/)?([A-Za-z0-9_.-]+)?`?\s*(?:main at |main )?`?([0-9a-f]{7,40})`?", re.M)
+PERSISTS = re.compile(r"^\s*persists-because:\s*(\S.*)$", re.M)
+
+
+def card_text(packet):
+    out = []
+    for name in sorted(os.listdir(packet)):
+        p = os.path.join(packet, name)
+        if os.path.isfile(p) and name.lower().endswith((".md", ".txt")):
+            out.append(open(p, encoding="utf-8", errors="replace").read())
+    return "\n".join(out)
+
+
+def cut_date(packet):
+    for part in packet.rstrip("/").split(os.sep):
+        m = re.match(r"^dia-(\d{4})(\d{2})(\d{2})-", part)
+        if m:
+            return tuple(int(x) for x in m.groups())
+    return None
+
+
+def same_base(a, b):
+    a, b = a.lower(), b.lower()
+    n = min(len(a), len(b))
+    return n >= 7 and a[:n] == b[:n]
+
+
+def judge(packet):
+    """(state, reason) for one packet: ok, red or not_run, with the sentence a reader needs."""
+    text = card_text(packet)
+    m = BASE.search(text)
+    if not m:
+        if BASE_UNREPRO.search(text):
+            return "not_run", "the card names its base as unreproducible, so a reproduction cannot be bound to it"
+        return "red", "the card names no base commit, so there is nothing to bind a reproduction to"
+    product = (m.group(1) or "gorav").lower()
+    base = m.group(2)
+    pin = "%s %s" % (product, base)
+
+    repro_path = os.path.join(packet, "files", "reproduces.txt")
+    repro = open(repro_path, encoding="utf-8", errors="replace").read() if os.path.exists(repro_path) else text
+    rb = REPRO_BASE.search(repro)
+    steps = STEP.findall(repro)
+    if rb:
+        repro_base = "%s %s" % ((rb.group(1) or product).lower(), rb.group(2))
+        if not same_base(rb.group(2), base):
+            return "red", ("the reproduction is bound to %s and the card pins %s: a reproduction at another base is the "
+                           "defect this gate exists for, not a formality" % (repro_base, pin))
+        if not steps:
+            return "red", "the reproduction names the base and carries no step: there is nothing to run"
+        return "not_run", ("%d step(s) bound to %s, not executed here (this gate has no compiler): %s"
+                           % (len(steps), pin, steps[0][:120]))
+
+    ob = OBSERVED_AT.search(text)
+    pe = PERSISTS.search(text)
+    if ob and pe:
+        return "not_run", ("observed at %s %s and the card says why it holds at %s: %s"
+                           % ((ob.group(1) or product).lower(), ob.group(2), pin, pe.group(1)[:140]))
+    if ob and not pe:
+        return "red", ("the card names %s %s as where the behaviour was observed and says nothing about why it holds "
+                       "at %s" % ((ob.group(1) or product).lower(), ob.group(2), pin))
+    return "red", ("the card claims a behaviour, carries no reproduction bound to %s, and does not say at which base it "
+                   "was observed (files/reproduces.txt, or observed-at: plus persists-because:)" % pin)
+
+
+def discover():
+    out = []
+    root = "packets"
+    if not os.path.isdir(root):
+        return out
+    for stamp in sorted(os.listdir(root)):
+        d = os.path.join(root, stamp)
+        if not os.path.isdir(d):
+            continue
+        cd = cut_date(d)
+        if cd is None or cd < CUT_SINCE:
+            continue
+        for card in sorted(os.listdir(d)):
+            if os.path.isdir(os.path.join(d, card)):
+                out.append(os.path.join(d, card))
+    return out
+
+
+def main():
+    bad = [a for a in sys.argv[1:] if a.startswith("--")]
+    if bad:
+        print("BAD_ARG check-card-reproduces.py: takes no flags, does not understand %s, so it did not run"
+              % ", ".join(bad))
+        return 2
+    packets = sys.argv[1:] or discover()
+    if not packets:
+        print("CARD_REPRODUCES_NOTHING no packet in scope: no packet under packets/ carries a stamp on or after "
+              "%04d-%02d-%02d" % CUT_SINCE)
+        return 0
+    reds = not_runs = 0
+    for p in packets:
+        card = os.path.basename(p.rstrip("/"))
+        state, reason = judge(p)
+        if state == "red":
+            reds += 1
+            print("CARD_REPRODUCES_RED %s: %s" % (card, reason))
+        elif state == "not_run":
+            not_runs += 1
+            print("CARD_REPRODUCES_NOT_RUN %s: %s" % (card, reason))
+        else:
+            print("CARD_REPRODUCES_OK %s: %s" % (card, reason))
+    if reds:
+        print("CARD_REPRODUCES_RED cards=%d red=%d not_run=%d" % (len(packets), reds, not_runs))
+        return 1
+    print("CARD_REPRODUCES_OK cards=%d red=0 not_run=%d - not_run means the reproduction was named and bound to the "
+          "base but NOT executed here: this gate never certifies that a claimed defect exists" % (len(packets), not_runs))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

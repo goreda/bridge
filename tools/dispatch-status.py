@@ -41,7 +41,7 @@ import re
 import subprocess
 import sys
 
-TERMINAL = ('returned', 'closed', 'landed', 'superseded', 'retired', 'not-a-card-directory', 'withdrawn',
+TERMINAL = ('returned', 'closed', 'landed', 'superseded', 'retired', 'declined', 'not-a-card-directory', 'withdrawn',
             'invalid-packet', 'unresolved-historical')
 PACKET = re.compile(r'packets/[A-Za-z0-9._/-]+')
 SHA = re.compile(r'^[0-9a-f]{7,40}$')

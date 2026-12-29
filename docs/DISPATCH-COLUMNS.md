@@ -6,7 +6,7 @@ return note, a seat's internal detail, an application quote, a shortened digest,
 
 ## `status` is a closed vocabulary
 
-The `status` cell takes exactly one of these fifteen words. Each is a distinct state and none substitutes for
+The `status` cell takes exactly one of the words below. Each is a distinct state and none substitutes for
 another: `unlanded` and `returned` are not the same thing - one says the work is not in the tree, the other says it
 came back - and both can be true at once, which is why `unlanded` is not folded into `returned`.
 
@@ -30,6 +30,17 @@ came back - and both can be true at once, which is why `unlanded` is not folded 
     superseded    another row carries this card now, and this row says which
     not-a-card    it never was a card (`not-a-card-directory ...` maps here)
     retired       retired (`retired: ...` maps here)
+    declined-at-base
+                  a lab took the card and declined it on the pinned base, with a measurement: the claimed defect is
+                  not there. Not `refused` (a gate or reviewer), not `not-landed` (work outstanding when the work was
+                  shown not to be needed), not `withdrawn` (nobody withdrew it)
+    pushed-unbuilt
+                  the work is in the target tree and its landing is witnessed, and no build verdict exists for its
+                  bytes. Not `landed`, because `landed` must not be readable as "it works"; not `unlanded`, because
+                  the work is there. It owes a build, so it is open work
+    returned-bytes-lost-after-delivery
+                  a return arrived, was verified, and its bytes survive nowhere: the return is unverifiable rather
+                  than open. A state of the return, not a reason attached to a retirement
 
 Mapping applied on 2026-12-25, in one pass, with the counts it touched:
 
@@ -133,3 +144,37 @@ assignment" and nothing a reader could resolve against the private side. (Desk r
 This is the boundary the verdict cells are written to: a witness names the lane, the time and the numbers, and the path
 and line live on the private record. The rule applies to rows written from 2026-12-27 on; the rows before it keep the
 text they were written with, because the past is not rewritten.
+
+## `landed` says where the work is, not that it compiles (2026-12-28)
+
+Three days of pushes carried `nothing was typechecked`. On 2026-12-28 the delivery branch failed to compile, and that
+was the first real compiler verdict in three days: every row written before it that says `landed` had never been asked
+whether its bytes compile. The word was not a lie - it says where the work ended up - but it was a gap, and a gap a
+reader fills with "it works".
+
+From **2026-12-28T19:00:00+03:00** a row may be written `landed` only when a build verdict exists for its bytes at the
+named tree:
+
+    built       a compiler ran on the landed bytes and returned 0; for a gate row, its own test suite returned 0
+    recorded    a build verdict was measured on another lane and is named (the same shape as landing_verified=recorded)
+    built-red   it ran and failed. A row whose bytes do not compile may not say `landed`, at any date.
+
+A row whose work is in the tree with its landing witnessed and no build verdict is `pushed-unbuilt`: a state of its
+own, so nobody reads `landed` as "it works", and open work, because it owes a build.
+
+The eleven rows that already said `landed` keep their word. A status is a claim about where the work ended up, written
+when it was written; rewriting eleven rows across five gates in one pass would change counts nobody has re-measured.
+Instead every row that says `landed` has a line in `docs/LANDED-UNBUILT-<date>.tsv` carrying its build state -
+`not-asked` where no compiler has seen it - and `docs/LANDED-MARKERS-<date>.tsv` carrying the file and the marker that
+would not be there if the landing had not happened. `tools/check-landed-built.py` prints the split and refuses a row
+with neither:
+
+    LANDED_MARKERS named=11 private_record=0 rows=11
+    LANDED_BUILT landed_rows=11 built=2 built_red=0 recorded=0 not_asked=9
+
+`not-asked` is a count, not a pass, and `built` without a `membership` cell is refused: a target compiling is a compile
+verdict for every file in it only when the target has no `exclude:` and no `sources:` filter.
+
+A word joins this vocabulary when the desk needs to COUNT it, not when it needs to DESCRIBE it. `declined-at-base` and
+`pushed-unbuilt` are counted every night and join. A one-off event keeps its own sentence in the row and does not
+become a word unless the desk will total it.

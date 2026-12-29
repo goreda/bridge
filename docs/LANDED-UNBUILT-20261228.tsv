@@ -1,0 +1,30 @@
+# The build state of every row that says `landed`, 2026-12-28 19:00 +03.
+# Why this file exists: three days of pushes carried `nothing was typechecked`, and the ledger's own definition of
+# `landed` says where the work IS, not that it compiles. On 2026-12-28 the delivery branch failed to compile
+# (main's measurement), which is the first real compiler verdict in three days. Every `landed` row written before
+# that had never been asked the question. This file asks it, one row each, and answers with four words:
+#   built       a compiler ran on the landed bytes at the named tree and returned 0; for a gate row, its own suite
+#   built-red   it ran and failed
+#   recorded    a build verdict exists elsewhere and is named (same shape as landing_verified=recorded)
+#   not-asked   no build verdict exists for these bytes. This is an answer, not a blank.
+# `membership` says why the module's verdict covers THIS file, and it is required for `built` and `recorded`:
+#   whole-target  the target compiles every file in its directory: Package.swift declares it with no `exclude:` and
+#                 no `sources:` filter, so a green target is a green for every file in it
+#   named-file    the file is listed in the target's `sources:`
+#   gate-suite    the row is a gate, and the verdict is its own test suite; no module membership question applies
+#   -             not asked (only ever with `not-asked`)
+# A `built` cell whose membership is empty, `excluded` or `filtered` is wrong even when the module built: the module
+# building says nothing about a file the target does not compile. tools/check-landed-built.py refuses that cell.
+# A row here is not a claim about the card. It is the second half of `landed` that the ledger never had.
+card	tree	build	membership	what_ran	when	where_the_verdict_lives
+in2-220	gorav	not-asked	-	nothing: the landing witness is file presence in the product tree, not a compiler	-	private record (landing lane)
+in2-221	gorav	not-asked	-	nothing: the landing witness is file presence in the product tree, not a compiler	-	private record (landing lane)
+in2-222	gor	built	whole-target	main, 2026-12-28 19:00, on the exported delivery tree at 5e669c4e00: rig enumeration, 218 targets one per invocation, Swift 6.0.3 RELEASE, GorAVPlaybackCore OK; and membership from Packages/gorav/Package.swift:298 - .target(name: "GorAVPlaybackCore", path: "Sources/GorAVPlaybackCore") with no exclude: and no sources: filter, 66 .swift files in the directory including LiveControlActuator.swift. The behaviour was measured separately and is NOT what makes this cell built: eleven hold paths (149 invalid-profile, 155 document, 163 repeated-profile, 173 unqualified, 177 observation-gap, 215 invalid-target, 228 invalid-clock, 234 unqualified, 240 callback-gap, 244 stale, 256 invalid-actuator) each return finish(returned: nil) and grep "returned: 0" over the file returns nothing	2026-12-28T19:00:00+03:00	main, rig enumeration at 5e669c4e00 + Package.swift:298
+1ns-400	gorav	not-asked	-	nothing: the witness is the gorav lane's read of the refusal type and its five cases	-	private record (gorav lane)
+gorav-check-manifest	gorav	not-asked	-	a check reported green in the tree (declarations=218 unique_targets=218 products=116 missing_paths=0 unknown_dependencies=0) and the record carries the check's numbers, not a build verdict on the landed bytes	2026-12-27T05:11:00+03:00	private record (gorav lane)
+gorav-named-absences	gorav	not-asked	-	the named-absences check reported green with 3 ABSENCES rows; the record carries the numbers, not a build verdict	2026-12-27T05:11:00+03:00	private record (gorav lane)
+gorav-absence-claim	gorav	not-asked	-	the named-absences check reported green with rows_hit=0; the record carries the number, not a build verdict	2026-12-27T05:11:00+03:00	private record (gorav lane)
+gorav-atomics-export-use	gorav	not-asked	-	nothing: the witness is that the atomics module is imported where the boundary and the queue live	2026-12-27T05:11:00+03:00	private record (gorav lane)
+gorav-look-count	gorav	not-asked	-	nothing: the witness is 127 marker lines against a declared count of 127	2026-12-27T05:33:00+03:00	private record (gorav lane)
+implement-colour-refusal-names-its-cause	gorav	not-asked	-	nothing: the witness is the gorav lane's tree map v2 with WITNESS CLEAN 7	2026-12-23T03:18:00+03:00	private record (gorav lane)
+implement-a-ledger-pin-that-does-not-resolve-is-red	goreda/bridge	built	gate-suite	python3 tools/test-check-ledger-pins.py -> SELFTEST_OK checks=15 fails=0 rc=0, and the live gate runs exit=0 while saying of itself "this is not a green"	2026-12-28T18:53:00+03:00	this desk, measured at bridge 49b56798; reproducible by the command in this cell
