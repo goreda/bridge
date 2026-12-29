@@ -1,0 +1,12 @@
+# The pool's order, written down 2026-12-29 so it is asked once.
+# THIS TABLE DOES NOT SAY "RUN". It says: when the pool becomes runnable, run in this order.
+# Read the `state` and `activation` columns before treating any row as startable: four of the five are
+# `BACKLOG - not active` in their own PROBLEM.md, and the owner's order is that the W-0265..0268 batch starts
+# only after the W-0261..264 batch completes. A packet not listed here has no rank and must not be started
+# before the five below.
+rank	packet	state	activation	why this rank
+1	packets/w-0266-srt-inline-tag-policy	backlog-not-active	after W-0261..264	the owner's open subtitle bug: a music symbol between two lines
+2	packets/w-0267-ass-text-escapes	backlog-not-active	after W-0261..264	the same bug, the ASS half
+3	packets/w-0265-ssa-v4-format	backlog-not-active	after W-0261..264	after the two above
+4	packets/w-0264-overlay-wrap-policy	backlog-not-active	after W-0261..264	after SSA; sits in the earlier batch, so it is not a slot in this one
+5	packets/w-0268-bidi-display-order	backlog-not-active	after W-0261..264	last of the five

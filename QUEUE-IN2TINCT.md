@@ -1692,3 +1692,17 @@ in2-228, so retiring them is a message to the lab, not a quiet deletion.
 | `implement-a-check-your-mail-must-be-true` | `packets/dia-20261224-1109/implement-a-check-your-mail-must-be-true` | `private` | a person is told to check their mail and no mail is sent: the page answers success, asks them to look for a message that will never arrive, and gives them no way to tell. The card makes the page say the mail did not go out and gives the person a way forward that does not need it. | read `SPEC.md`, `files/pins.tsv`, `files/arms.tsv`; the desk runs `bash run.sh` | `RECEIPT implement-a-check-your-mail-must-be-true wrapper_checks=6 capture_expected=5 fail=0`, `CARD_SHAPE_OK` | CUT 2026-12-24 11:09, held for clearance at this pin. |
 | `implement-middots-admin-titles-sessionstorage` | `packets/dia-20261226-2035/implement-middots-admin-titles-sessionstorage` | `private` | the titles initialiser reads its stored selection off the storage object as an argument, on first render, with no guard: a throwing access leaves the surface with no fallback and no note, 3 of 4 on the base. Closure is 4 of 4 with the red assertion closing. The public half carries the class and the measurement shape, never the coordinates; rule 35 is NOT_RUN for it by the card's own declaration. |
 | `implement-middots-fetch-calls-carry-their-deadline` | `packets/dia-20261226-2053/implement-middots-fetch-calls-carry-their-deadline` | `private` | two request paths in the target file carry no deadline of their own: a request that never answers never rejects, so the rejection handler never runs and the mount chain waits; the loop's pre-check waits at its own await and its retry budget never gets to run. The count was corrected by the measurement - three call sites, two in scope, the third already bounded by its caller. Closure per path: the deadline, what happens when it is exceeded, what the caller sees, and the request shown actually interrupted. |
+
+## 2026-12-29 18:00 - the seven `stale` rows are closed by name, and no row may carry `stale` without a filed return
+
+The lab's round 459 reports these seven returned. The tree carries no such return: `returns/in2-188` through
+`returns/in2-194` hold 0 files each (`git ls-tree -r <tip>:returns/<id>` -> 0 lines), and the phrase "round 459"
+occurs in this file and nowhere else in the tree. A claim with no artifact is not a return, so there was nothing to
+hand in and nothing to send back.
+
+CLOSED 2026-12-29 by the desk, which owns these rows: `in2-188`, `in2-189`, `in2-190`, `in2-191`, `in2-192`,
+`in2-193`, `in2-194`. Reason, once for all seven: cut at rounds 278/279/291, reported returned at round 459, and no
+return artifact exists anywhere in the tree.
+
+RULE, from 2026-12-29: a row may not carry `stale`. Either its return is filed under `returns/<id>/` or the row is
+closed here, by name, with its reason. A state that is neither is how seven cards sat unowned for seventeen days.
