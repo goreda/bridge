@@ -101,6 +101,24 @@ check('a whole source file under a product component is refused, and the file an
       'rc=%d %s' % (rc, out.strip()[-400:]))
 shutil.rmtree(d, ignore_errors=True)
 
-print('checks=3 fails=%d' % fails)
+# 4. RED, the incoming path (2026-12-29). A file about to be added that carries a product path and no row this
+#    gate can parse used to print findings=0, which a reader hears as "clean" when nothing was judged. Measured
+#    that day: a tab-separated line inside a .md parses as no row, while the same content as a markdown table row
+#    or in a .tsv is judged and refused. The arm asserts the new line and the file name, not just the exit code.
+d = fixture({'probe/row.md': 'probe-card\tcut\t2026-12-29 the sink is Sources/GorAVPlaybackCore/AudioUnitSink.swift\n'})
+inc = tempfile.mkdtemp()
+os.makedirs(os.path.join(inc, 'probe'), exist_ok=True)
+open(os.path.join(inc, 'probe', 'row.md'), 'w').write(
+    'probe-card\tcut\t2026-12-29 the sink is Sources/GorAVPlaybackCore/AudioUnitSink.swift\n')
+p2 = subprocess.run([sys.executable, os.path.join(d, 'tools', GATE), '--root', d, '--incoming', inc],
+                    capture_output=True, text=True)
+out2 = p2.stdout + p2.stderr
+check('an incoming file with product paths and no parseable row is refused by name, not reported clean',
+      p2.returncode != 0 and 'NO_SOURCE_NOT_JUDGED' in out2 and 'row.md' in out2,
+      'rc=%d %s' % (p2.returncode, out2.strip()[-400:]))
+shutil.rmtree(d, ignore_errors=True)
+shutil.rmtree(inc, ignore_errors=True)
+
+print('checks=4 fails=%d' % fails)
 print('SELFTEST_OK' if fails == 0 else 'SELFTEST_FAILED')
 sys.exit(1 if fails else 0)

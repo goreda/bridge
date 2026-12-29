@@ -650,7 +650,9 @@ def main(argv=None):
         # effect on rows written from 2026-12-27, and block 2536 item 3 says the past is not rewritten - so a row
         # dated before that is residue, counted and printed, never refused, and a row with a path and no readable
         # date is not exempt: it is unverifiable, and it is named.
+        _parsed_rows = 0
         for cells in record_rows(rel, text):
+            _parsed_rows += 1
             row = "\t".join(cells)
             toks, patterns = record_paths(row)
             if not toks:
@@ -678,6 +680,15 @@ def main(argv=None):
                       'a public row may name the packet pin, the lab, the target tree and the state; a product path '
                       'belongs to the private assignment' % (rel, tok))
         toks_all, patterns_all = record_paths(text)
+        if a.incoming and toks_all and _parsed_rows == 0:
+            # An incoming file that carries product paths and no row this gate can parse is the silent zero: the
+            # run says findings=0 and a reader hears "clean", when what happened is that nothing was judged. A
+            # file about to be added is refused here rather than after it lands, because after it lands the same
+            # silence reads as a pass. (Measured 2026-12-29: a tab-separated line inside a .md parses as no row; the
+            # same content as a markdown table row or in a .tsv is judged.)
+            findings += 1
+            print('NO_SOURCE_NOT_JUDGED %s: %d product path(s) in the file, 0 row(s) this gate can parse - '
+                  'findings=0 here would not be a clean result' % (rel, len(toks_all)))
         if patterns_all:
             print('NO_SOURCE_RECORD_PATTERNS %s: %d pattern(s) allowed (a wildcard names a class, not a file): %s'
                   % (rel, len(patterns_all), " ".join(patterns_all[:6])))
