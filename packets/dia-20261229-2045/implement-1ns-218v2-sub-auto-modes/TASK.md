@@ -10,8 +10,8 @@ the lab can verify what it was handed against what this card names.
 shipped no bytes, and the commit it named as its source was the decoder-only candidate tree, not gorav main. This
 version names the gor delivery tree, and the bytes it is a change against are in the packet.
 
-Base: goreda/gorav 5b343a3e8
-base: goreda/gorav 5b343a3e8
+Base: goreda/instinct 5b343a3e8
+base: goreda/instinct 5b343a3e8
 step: read Sources/GorAVSubtitles/SubtitleAutoLoad.swift at that base - it carries no `SubtitleAutoLoadMode` and no
       `discover(forVideoPath:searchPaths:mode:)` overload, so every call behaves as exact
 step: a reader holding the base tree can confirm the absence with `grep -n "mode" <that file>`; the digest in
@@ -20,6 +20,12 @@ step: the quoted mpv v0.41.0 text in MPV-QUOTE.txt names four modes; the file na
 file: Sources/GorAVSubtitles/SubtitleAutoLoad.swift
 station: GorAVSubtitles
 new file: none - this card changes an existing file
+
+**Two different facts, two different names.** The commit resolves in `goreda/instinct`, where the gor delivery
+tree is vendored at `archive/gor`; the tree the return lands in is `goreda/gorav`. The `Base:` line names the
+repository the commit actually resolves in, and the `target tree:` field below names the landing tree. Corrected
+2026-12-29 after the 1ns seat read this card five times past a base line that attributed the commit to the
+landing tree.
 
 **The full identity of that revision is not in this packet and is not lost:** it is on the private channel, in `BASE.txt` inside the base archive the lab received and confirmed at 21:11:56. This packet names the revision by seven characters and proves the bytes by sha256, which is what a public surface carries.
 
