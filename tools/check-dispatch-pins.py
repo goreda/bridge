@@ -539,19 +539,29 @@ def main():
         occ[pair] = occ.get(pair, 0) + 1
     shortfall = {p: c - current.get(p, 0) for p, c in occ.items() if c > current.get(p, 0)}
     unaccounted = sorted(shortfall)
-    unexplained = sum(shortfall.values()) + len(bad)
+    # A number that does not say what it counts is read as one number and asked about again next turn (main,
+    # 2026-12-29 13:27): `unexplained=615` was 614 findings plus 1 for a debt baseline that does not exist, and the
+    # 615 read as "615 broken pins". The parts are carried on the line and they must add up to the whole.
+    parts = []
+    if sum(shortfall.values()):
+        parts.append(("findings", sum(shortfall.values())))
+    if bad:
+        parts.append(("malformed", len(bad)))
     if unaccounted:
         print("DEBT_UNEXPLAINED_FINDINGS n=%d pairs=%d - the debt file records fewer occurrences than the findings "
               "carry" % (sum(shortfall.values()), len(shortfall)))
     if previous is None:
-        unexplained += 1
+        parts.append(("baseline_missing", 1))
         print("DEBT_BASELINE_MISSING - shrink-only cannot be judged without a verified previous row")
     elif mode != "first":
         n, clines = compare_debt(current, previous, resolutions, tname)
-        unexplained += n
+        if n:
+            parts.append(("debt_drift", n))
         for line in clines:
             print(line)
-    print("DISPATCH_PINS_DEBT unexplained=%d recorded=%d" % (unexplained, sum(current.values())))
+    unexplained = sum(n for _k, n in parts)
+    print("DISPATCH_PINS_DEBT unexplained=%d recorded=%d (%s)"
+          % (unexplained, sum(current.values()), " + ".join("%s=%d" % kv for kv in parts) or "none"))
     if findings:
         print("DISPATCH_PINS_RED rows=%d findings=%d resolved=%d" % (rows, len(findings), resolved))
     if findings or unexplained:
