@@ -167,7 +167,7 @@ design, and a sparse column is a different thing: it means the fact is recorded 
 
 <!-- BEGIN GENERATED: acceptance values (docs/bridge/ACCEPTANCE-VALUES.tsv) -->
 
-One of 16 values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed`, `unrecorded`, `accepted-pending-landing`, `landed`, `derived-not-verified`, `unjudgeable`, `witnessed`, `nothing-to-land`, `no-ledger`, `unmeasurable-here`, `pending-measurement`, `stale-pin`, `accepted-patch-pending-landing` and `accepted-verdict-no-writer`.
+One of 18 values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed`, `unrecorded`, `accepted-pending-landing`, `landed`, `derived-not-verified`, `unjudgeable`, `witnessed`, `nothing-to-land`, `no-ledger`, `unmeasurable-here`, `pending-measurement`, `stale-pin`, `accepted-patch-pending-landing`, `accepted-verdict-no-writer`, `declined` and `cannot-land-here`.
 
 | value | written when | what it means |
 | --- | --- | --- |
@@ -187,6 +187,8 @@ One of 16 values, on every row, and no empty cell: `accepted`, `not-accepted`, `
 | `stale-pin` | the row's pin no longer names the packet bytes it points at, and the difference is not a real content change | the pin drifted; the work did not change |
 | `accepted-patch-pending-landing` | a written source names the card's acceptance and the packet holds the patch the landing will apply | the only accepted state that is inventory: the change exists as bytes, a writer is named, and the landing seat is named; tools/check-accepted-has-a-writer.py refuses this word when the packet holds no .patch or .diff |
 | `accepted-verdict-no-writer` | the card is accepted as a finding and no seat is named to write the change | a verdict with no writer is not inventory and not a backlog either: it needs a seat before it needs a landing. main, 2026-12-28: every accepted return names the seat that writes the change and the seat that lands it |
+| `declined` | the lab matched the pinned file exactly on the pinned base and measured the claimed behaviour to be absent | the card is declined where it stands, not carried: the desk keeps the packet as the single byte record of that decision and the card does not return to the queue |
+| `cannot-land-here` | the card is accepted as a finding and there is no tree in which its change can land | accepted is not the same as landed: the row says where the change would go and why that place cannot take it, so nobody reads the acceptance as a landing |
 
 <!-- END GENERATED -->
 

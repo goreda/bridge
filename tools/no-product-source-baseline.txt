@@ -229,7 +229,6 @@ d789ff1f350e39da586a495ee09489637549b8742904ea7fa569f9040e467e9b	packets/dia-202
 d789ff1f350e39da586a495ee09489637549b8742904ea7fa569f9040e467e9b	packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/files/check-pins.py	packet harness: a packet's own checker
 8247736145abdebf2f57d44458d07ca99eccbc1417e12797fc22141fc142d2cd	packets/dia-20261220-0523/cards/middots-manifest-row/files/check-middots-manifest-row.py	packet harness: a packet's own checker
 d789ff1f350e39da586a495ee09489637549b8742904ea7fa569f9040e467e9b	packets/dia-20261220-0523/cards/middots-manifest-row/files/check-pins.py	packet harness: a packet's own checker
-8a67de4a997569cf7bb3c67298acae856442158e331f2115a6137509d98e5989	packets/dia-20261220-0523/pins-eight/check-pins.py	packet harness: a packet's own checker
 a5b62f7a44b27bc66b52b7e449b184ad4d9cca34c0dab151550c1486e09de8b2	packets/dia-20261220-0525/gorav-atomics-triplet/files/check-gorav-atomics-triplet.py	packet harness: a packet's own checker
 d789ff1f350e39da586a495ee09489637549b8742904ea7fa569f9040e467e9b	packets/dia-20261220-0525/gorav-atomics-triplet/files/check-pins.py	packet harness: a packet's own checker
 9a4e02047fe30b4aae2508fea5ca610c14f16a446bdba44c407645c228a9e705	packets/dia-20261220-0525/gorav-import-order/files/check-gorav-import-order.py	packet harness: a packet's own checker

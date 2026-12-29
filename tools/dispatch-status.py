@@ -186,6 +186,12 @@ def main():
             v = (r[i].strip() if len(r) > i else '')
             if v in tally:
                 tally[v] += 1
+            elif ':' in v and v.split(':', 1)[0].strip() in tally:
+                # 2026-12-29: a cell that carries the value and then the sentence that explains it - `declined: the
+                # claimed behaviour is absent on the pinned base` - was counted as a word nobody knew, so a correct
+                # row produced an UNRECOGNISED red. The vocabulary must carry the words the queue uses; the sentence
+                # after the value is the row's reason, not a second word.
+                tally[v.split(':', 1)[0].strip()] += 1
             else:
                 bad += 1
                 print('ACCEPTANCE_UNRECOGNISED %s %r (one of %s)'

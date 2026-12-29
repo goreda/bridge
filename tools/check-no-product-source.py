@@ -62,6 +62,20 @@ def binary_source_named(path):
         return False
 GUARDED = {".swift", ".py"}
 HARNESS = re.compile(r"^(check\.py|mutate\.py|arm-gate\.py|check_[a-z0-9_]+\.py|mutate_[a-z0-9_]+\.py|witness-[a-z0-9_-]+\.swift)$")
+# 2026-12-29: the desk names its packet checkers with hyphens (`check-card-shape.py`, the evidence file for rules
+# 160-164), and the pattern above named only the underscore form, so a packet was refused on its own evidence file.
+# The widening is bounded by ADDRESS, not by name: a hyphenated checker counts only directly inside a packet
+# directory - packets/<dia>/<card>/<name>.py - where the packet's own MANIFEST has already declared its role. A
+# hyphenated name under files/ is still product source. Measured with the wider name-only form: excused fell 471 ->
+# 339 and unseen rose 0 -> 132, because it excused files the exemption table was still excusing by path.
+HARNESS_TOPLEVEL = re.compile(r"^(check|mutate)-[a-z0-9_-]+\.py$")
+
+
+def is_harness(rel, name):
+    if HARNESS.match(name):
+        return True
+    parts = rel.split("/")
+    return len(parts) == 4 and parts[0] == "packets" and bool(HARNESS_TOPLEVEL.match(parts[3]))
 BASELINE = "tools/no-product-source-baseline.txt"
 SHA = re.compile(r"^[0-9a-f]{64}$")
 # 126 of the 436 rows do not rest on a path name at all: their reason is that the blob appears in none of the five
@@ -286,7 +300,7 @@ def is_product_source(rel, name, root):
     ext = pathlib.Path(name).suffix.lower()
     if ext in SOURCE_EXT:
         return not binary_source_named(pathlib.Path(root) / rel)
-    return ext in GUARDED and not HARNESS.match(name)
+    return ext in GUARDED and not is_harness(rel, name)
 
 
 def scan(dirs, root):
