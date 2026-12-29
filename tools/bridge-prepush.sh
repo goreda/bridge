@@ -322,7 +322,7 @@ run_gate python3 tools/check-no-product-source.py || { echo "PREPUSH_REFUSED che
 # measured here over the packets this push carries. Its NOTHING_TO_MEASURE line names the scope and is not the OK line.
 run_gate python3 tools/check-packet-landing.py || { echo "PREPUSH_REFUSED check-packet-landing.py found a packet with no landing assertion and no reasoned none; a packet whose landing nobody can check is a packet nobody can close"; exit 1; }
 
-run_gate python3 tools/check-card-measured-at.py --changed || { echo "PREPUSH_REFUSED check-card-measured-at.py found a new card citing a line number with no files/measured-at.txt: a coordinate without its moment reads as current"; exit 1; }
+run_gate python3 tools/check-card-measured-at.py --changed || { echo "PREPUSH_REFUSED check-card-measured-at.py found a card this push carries that cites a line number and either ships no files/measured-at.txt or ships one whose first five non-empty lines carry no moment: a coordinate without its moment reads as current"; exit 1; }
 run_gate python3 tools/check-accepted-has-a-writer.py || { echo "PREPUSH_REFUSED check-accepted-has-a-writer.py found an accepted row with no writer or a patch state whose packet holds no patch"; exit 1; }
 # Rule 35 (main, 2026-12-29): the shape rule had a bridge branch written into it and no proof behind it, and a
 # branch nobody runs is the same class as a gate nobody wired in. Its four arms run here: a bridge card with a

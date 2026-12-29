@@ -6,8 +6,10 @@ failure mode this rule answers is a seat treating an old measurement as current,
 teaches a reader to skip it.
 """
 import importlib.util
+import os
 import pathlib
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -92,6 +94,55 @@ def main():
         good = f == [] and judged == 0
         print(("OK  " if good else "FAIL") + " case 5: a new card citing no line -> %s" % (f[:1] or "no findings"))
         ok &= good
+        # Case 8 is the hole measured on 2026-12-29: --changed read the working tree, prepush runs after the commit, so
+        # a committed card was never in scope. The proof needs a real repository with two commits, because the defect
+        # is a property of git and not of this file.
+        repo = tempfile.mkdtemp()
+
+        def run(*a):
+            return subprocess.run(["git", "-C", repo, "-c", "user.email=desk@example.invalid",
+                                   "-c", "user.name=desk"] + list(a), capture_output=True, text=True)
+
+        run("init", "-q")
+        pathlib.Path(repo, "README.md").write_text("base\n")
+        run("add", "-A")
+        run("commit", "-qm", "base")
+        base_sha = run("rev-parse", "HEAD").stdout.strip()
+        card(repo, "dia-20261228-0950", "Unguarded parse at :266.\n")
+        run("add", "-A")
+        run("commit", "-qm", "a card, committed")
+        clean = run("status", "--porcelain").stdout.strip() == ""
+        here, had = os.getcwd(), os.environ.get("GATE_BASE_SHA")
+        os.environ["GATE_BASE_SHA"] = base_sha
+        os.chdir(repo)
+        try:
+            found = gate.changed_packets()
+        finally:
+            os.chdir(here)
+        good = clean and any("dia-20261228-0950" in d for d in found)
+        print(("OK  " if good else "FAIL")
+              + " case 8: a card already committed is in the scope of --changed (clean tree=%s, found=%d)"
+              % (clean, len(found)))
+        ok &= good
+
+        # Case 9: a base that does not resolve is refused, not read as an empty scope - the old read printed the same
+        # line for an empty diff and for one it never made.
+        os.environ["GATE_BASE_SHA"] = "0" * 40
+        os.chdir(repo)
+        try:
+            gate.changed_packets()
+            refused = False
+        except gate.gatebase.BaseUnresolved:
+            refused = True
+        finally:
+            os.chdir(here)
+            if had is None:
+                os.environ.pop("GATE_BASE_SHA", None)
+            else:
+                os.environ["GATE_BASE_SHA"] = had
+            shutil.rmtree(repo, ignore_errors=True)
+        print(("OK  " if refused else "FAIL") + " case 9: an unresolvable base refuses instead of measuring nothing")
+        ok &= refused
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print("TEST_CARD_MEASURED_AT_" + ("OK" if ok else "FAILED"))
