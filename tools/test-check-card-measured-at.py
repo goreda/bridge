@@ -54,6 +54,25 @@ def main():
         print(("OK  " if good else "FAIL") + " case 4: an older card is left alone and counted (judged=%d older=%d)" % (judged, older))
         ok &= good
 
+        prose = card(tmp, "dia-20261228-0940", "Unguarded parse at :266.\n",
+                     measured="Measured 2026-12-29T13:00+03:00, in the desk's clone.\n")
+        f, judged, _ = gate.judge([prose])
+        good = f == [] and judged == 1
+        print(("OK  " if good else "FAIL") + " case 6: a leading word before the moment is allowed -> %s" % (f[:1] or "no findings"))
+        ok &= good
+
+        short_zone = card(tmp, "dia-20261228-0945", "Unguarded parse at :266.\n", measured="2026-12-29 13:13 +03\n")
+        f, judged, _ = gate.judge([short_zone])
+        good = f == [] and judged == 1
+        print(("OK  " if good else "FAIL") + " case 6b: an hours-only offset is a zone -> %s" % (f[:1] or "no findings"))
+        ok &= good
+
+        nozone = card(tmp, "dia-20261228-0950", "Unguarded parse at :266.\n", measured="2026-12-29 13:00\n")
+        f, _, _ = gate.judge([nozone])
+        good = any(x.startswith("CARD_BAD_MEASURED_AT") for x in f)
+        print(("OK  " if good else "FAIL") + " case 7: a moment with no zone is still red -> %s" % (f[:1] or "nothing"))
+        ok &= good
+
         quiet = card(tmp, "dia-20261228-0930", "The cleanup hands back what it could not remove.\n")
         f, judged, _ = gate.judge([quiet])
         good = f == [] and judged == 0

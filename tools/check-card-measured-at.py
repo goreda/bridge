@@ -7,6 +7,10 @@ was a measurement at a moment, and nothing on it said the moment had passed. A s
 current. So a card that cites a line number carries `files/measured-at.txt`: one line, the moment its lines were read,
 and a reader re-anchors before cutting rather than trusting a coordinate that has had time to move.
 
+The moment is looked for on the first line rather than at its start, because a card that opens "Measured
+2026-12-29T13:00+03:00" has said the same thing as one that opens with the digits - the fact is the moment, not the
+first character. The zone is required, though: a stamp without one is a number a reader in another place cannot place.
+
 A card cites a line number when its SPEC or README carries a `:123` shape, or when it ships a pins, anchors or scan table
 whose columns name a line. Cards cut before 2026-12-28 are left alone and counted: the rule is born today, and a card
 cannot answer a field that did not exist when it was written.
@@ -23,7 +27,7 @@ import sys
 
 BORN = "20261228"
 LINE_CITE = re.compile(r"(?<![0-9]):\d{1,5}(?![0-9])")
-STAMP = re.compile(r"^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}")
+STAMP = re.compile(r"\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}(?::\d{2})?(?:\s?(?:Z|UTC|[+-]\d{2}(?::?\d{2})?))")
 TABLES = ("pins.tsv", "anchors.tsv", "scan.tsv")
 
 
@@ -75,9 +79,10 @@ def judge(card_dirs):
                             "without the moment it was read is a coordinate a reader will take for current" % (d, why))
             continue
         first = open(f, errors="replace").read().strip().split("\n")[0].strip()
-        if not STAMP.match(first):
-            findings.append("CARD_BAD_MEASURED_AT %s files/measured-at.txt reads %r: it must start with "
-                            "YYYY-MM-DD HH:MM and a zone" % (d, first[:60]))
+        if not STAMP.search(first):
+            findings.append("CARD_BAD_MEASURED_AT %s files/measured-at.txt reads %r: its first line must carry the "
+                            "moment as a date, a time and a zone (Z, UTC or +HH[:MM]). A leading word is allowed; the "
+                            "zone is not optional" % (d, first[:60]))
     return findings, judged, older
 
 
