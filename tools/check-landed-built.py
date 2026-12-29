@@ -25,6 +25,13 @@ What the gate enforces:
   - a row that says `landed` with no line in docs/LANDED-MARKERS-<date>.tsv is a finding, and a line whose
     availability is not one of AVAILABILITY is a finding. A landing whose coordinate cannot be turned
     back into a path and a marker is not a witness, it is a note that something was checked;
+A second column, `marker`, answers a different question (2026-12-29): did anyone look for the thing the landing claims
+in the tree it claims? present / absent / not-measured / not-needed / not-asked, with `marker_tool` naming the
+instrument and its
+index. An `absent` is a measurement only when the same instrument found something else in the same tree in the same
+run; a blind instrument's zero is not an absence. A marker says the coordinate is there, never that the bytes build or
+behave, so this gate prints the marker tally and never lets it stand in for `build`.
+
   - a `built` or `recorded` cell with no membership, or with `excluded`/`filtered`, is a finding. A green module says
     nothing about a file the target does not compile, so the sentence that makes a `built` right has to be in the
     cell, not in the reply that announced it;
@@ -58,6 +65,11 @@ CLAIMING = ('landed', 'pushed-unbuilt')
 # file can be measured here and the tree cannot; `private-record` - the coordinate lives in a named private record.
 # A fourth value in the data and not here is how the same word came to mean two things in two files.
 AVAILABILITY = ('named', 'named-in-private-key', 'private-record')
+
+# The marker question (2026-12-29): `build` asks whether a compiler saw the bytes; `marker` asks whether anyone looked
+# for the thing the landing claims in the tree it claims. Different questions, different cells: a rewritten `build`
+# cell would delete a past measurement.
+MARKER_STATES = ('present', 'absent', 'not-measured', 'not-needed', 'not-asked')
 
 def read_tsv(path):
     rows, header = [], None
@@ -112,9 +124,10 @@ def judge(dispatch_rows, built_rows, cutoff, label, markers=None):
             if m not in MEMBERSHIP:
                 return None, ['%s BUILT_WITHOUT_MEMBERSHIP %s build=%s membership=%r: the module compiling says nothing '
                               'about a file the target does not compile - say whole-target (no exclude:, no sources:), '
-                              'named-file, or gate-suite' % (label, card, v, m)]
+                              'named-file, or gate-suite' % (label, card, v, m)], dict((k, 0) for k in MARKER_STATES)
         build[card] = r
     findings, counted = [], {'built': 0, 'built-red': 0, 'recorded': 0, 'not-asked': 0}
+    markers_counted = dict((k, 0) for k in MARKER_STATES)
     before = after = 0
     for r in dispatch_rows:
         card = (r.get('card') or '').strip()
@@ -133,6 +146,19 @@ def judge(dispatch_rows, built_rows, cutoff, label, markers=None):
                                 % (label, card, av))
         b = build.get(card)
         verdict = (b.get('build') or '').strip() if b else 'not-asked'
+        mv = (b.get('marker') or '').strip() if b else ''
+        if mv:
+            if mv == 'not-needed' and verdict not in ('built', 'recorded'):
+                findings.append('%s MARKER_NOT_NEEDED_WITHOUT_BUILD %s marker=not-needed and its build is %r: '
+                                'not-needed is a scope decision taken because a compiler already answered, not a way '
+                                'to leave the question unasked' % (label, card, verdict))
+            if mv in MARKER_STATES:
+                markers_counted[mv] += 1
+            else:
+                findings.append('%s MARKER_STATE_UNKNOWN %s marker=%r: say present, absent, not-measured, '
+                                'not-needed (a scope decision: the row already carries a build verdict) or not-asked '
+                                '(a gap: nobody asked) - a state outside the vocabulary is how one word came to mean '
+                                'two things' % (label, card, mv))
         ts = norm(stamp(r))
         at_or_after = bool(ts) and ts >= norm(cutoff)
         if at_or_after:
@@ -154,7 +180,7 @@ def judge(dispatch_rows, built_rows, cutoff, label, markers=None):
         else:
             print('%s LANDED_NOT_BUILT_BEFORE_CUTOFF %s status=%s written %s: counted, not failed - the row was '
                   'written under the old contract and the count is the finding' % (label, card, status, ts or 'undated'))
-    return counted, findings
+    return counted, findings, markers_counted
 
 
 def selftest():
@@ -173,6 +199,16 @@ def selftest():
     cases.append(('a built cell with no membership is red, whatever the module did', d, b4, 1, -1))
     b5 = 'card\ttree\tbuild\tmembership\na\tgorav\tbuilt\texcluded\n'
     cases.append(('a built cell for a file the target excludes is red', d, b5, 1, -1))
+    # The marker vocabulary (main, 2026-12-29 11:06): `not-needed` is a scope decision taken because a compiler already
+    # answered, so it may only stand beside a build verdict. Beside `not-asked` it is the same gap wearing a decision's
+    # word, and this arm is what keeps the two words from becoming one again.
+    b6 = 'card\ttree\tbuild\tmembership\tmarker\na\tgorav\tnot-asked\t-\tnot-needed\n'
+    cases.append(('not-needed beside no build verdict is red: it is a scope word, not a way to skip the question',
+                  d_old, b6, 1, 1))
+    b7 = 'card\ttree\tbuild\tmembership\tmarker\na\tgorav\tbuilt\twhole-target\tnot-needed\n'
+    cases.append(('not-needed beside a build verdict passes', d, b7, 0, 0))
+    b8 = 'card\ttree\tbuild\tmembership\tmarker\na\tgorav\tbuilt\twhole-target\tnot-asked-please\n'
+    cases.append(('a marker value outside the vocabulary is red', d, b8, 1, 0))
     ok = True
     for name, dispatch, built, want_rc, want_counted in cases:
         dd = tempfile.mkdtemp()
@@ -181,7 +217,7 @@ def selftest():
         io.open(bp, 'w', encoding='utf-8').write(built)
         out = subprocess.run([sys.executable, __file__, '--dispatch', dp, '--built', bp,
                               '--cutoff', '2026-12-28T19:00:00+03:00', '--no-markers'], capture_output=True, text=True)
-        counted, findings = judge(read_dispatch(dp), read_tsv(bp)[1], '2026-12-28T19:00:00+03:00', 'T')
+        counted, findings, _m = judge(read_dispatch(dp), read_tsv(bp)[1], '2026-12-28T19:00:00+03:00', 'T')
         got_counted = counted['not-asked'] if counted else -1
         good = (out.returncode == want_rc and got_counted == want_counted)
         print('%s %s (rc=%d want %d, not_asked=%d want %d)'
@@ -225,7 +261,7 @@ def main():
                   're-measured')
     dispatch_rows = read_dispatch(a.dispatch)
     built_rows = read_tsv(built_path)[1]
-    counted, findings = judge(dispatch_rows, built_rows, a.cutoff, 'DISPATCH.tsv', markers)
+    counted, findings, markers_counted = judge(dispatch_rows, built_rows, a.cutoff, 'DISPATCH.tsv', markers)
     if counted is None:
         for f in findings:
             print(f)
@@ -251,6 +287,11 @@ def main():
           'not_asked is a count, not a pass: those rows are in the tree and no compiler has seen them'
           % (total, counted['built'], counted['built-red'], counted['recorded'], counted['not-asked'], a.cutoff,
              os.path.basename(built_path)))
+    print('LANDED_MARKER_QUESTION %s - present/absent are measurements of the coordinate the landing names; '
+          'not-measured says no instrument here could look and names the one that could; not-needed is a scope '
+          'decision (a build verdict already answers the row) and not-asked is a GAP - nobody asked. They are counted '
+          'apart on purpose: one word for both is how a gap reads as a decision'
+          % ' '.join('%s=%d' % (v.replace('-', '_'), markers_counted[v]) for v in MARKER_STATES))
     for f in findings:
         print(f)
     if findings:
