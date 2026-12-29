@@ -10,9 +10,11 @@
 # is refused, so a file added tomorrow cannot carry a locator without a reviewed row; a surface below its row
 # prints PUBLIC_LOCATORS_CEILING_SLACK so the row is lowered in the same change that paid the debt.
 #
-# No token, no prefix and no digest of one is written here: a digest of a seven-character token does not hide
-# the token, it delays it. The identity tier lives in the private gate input (BRIDGE_GATE_INPUT,
-# public-locator-tokens.tsv), the same place the coordinate baseline keeps its values.
+# No identity-tier token is written here, and no prefix or digest of one: a digest of a seven-character token does
+# not hide the token, it delays it. The identity tier lives in the private gate input (BRIDGE_GATE_INPUT,
+# public-locator-tokens.tsv), the same place the coordinate baseline keeps its values. A seven-character COMMIT
+# prefix elsewhere in this file - the rebasing blocks name the commits they are correcting against - is not an
+# identity token: it names a commit a reader can look up, which is the opposite of what the identity tier hides.
 #
 #
 # REBASING, 2026-12-28 (main, 10:58: a ceiling that can rise on a stated reason is a ceiling that can rise on
@@ -246,3 +248,12 @@ TOTAL	15648	6308
 #   new total       15647   and from here it only goes down
 # growth: QUEUE-IN2TINCT.md old=275/178 new=279/178 reason=the three declared corrections quote the TASK.md line they replace, and that line names the gorav commit 5cb5d9a, once per card
 # growth: QUEUE-IN2TINCT.md old=279/178 new=280/178 reason=the 19:20 declaration for in2-185 must quote the line it corrects byte for byte, and that line carries the base file's sha256; the packet loses a full 40-hex commit id in the same patch, so the public text is shorter on locators, not longer - the one occurrence here is the digest the packet already publishes in BASE-SHA256.txt
+
+# REBASING, 2026-12-29 19:20 (one cause: the desk's re-cut of the three in2 cards' commit prefix, and nothing else):
+#   old total       15647
+#   +1 / +0 distinct  QUEUE-IN2TINCT.md  279/178 -> 280/178   the 19:20 declaration for in2-185 must quote the line it
+#                            corrects byte for byte, and that line carries the base file's sha256. The same patch takes
+#                            a full 40-hex commit id out of three public cards, so the public text is shorter on
+#                            locators, not longer; this one occurrence is the digest the packet already publishes in
+#                            BASE-SHA256.txt.
+#   new total       15648   and from here it only goes down
