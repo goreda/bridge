@@ -1,0 +1,12 @@
+# The measurement of four markers that stayed `not-measured` because the tree they resolve in is not readable from
+# the desk's box. One row per card: the question the marker asks, the answer, the evidence, and HOW it was answered.
+# `how` is `read` or `run` and nothing else: a reading and a run are two different claims, and a table that does not
+# say which one it carries makes them look alike. All four here are `read` - no build and no run, per the owner's
+# 2026-12-24 04:04 order. Measured against the gorav tarball at ff1cbaacfa; the tree is not readable from this box.
+# `in2-221`'s `file` cell in the marker table deliberately carries the path the CARD wrote, and the move is recorded
+# in its parenthesis. This file does not correct that cell; it only writes the answer of the measurement.
+card	question	answer	evidence	how
+in2-221	isaretin gosterdigi dosya bugunku ucta var mi	var, yeni modulde	Sources/GorAVPlaybackCorePhoton/PhotonGrainRuntime.swift, 15969 B / 217 satir, satir 5 `public struct PhotonGrainRuntime:Sendable`; ad Package.swift:110 yorumunda, hedef Tests/GrainPipeTests	read
+gorav-atomics-export-use	gorav_acell_create tanimi teslim agacinda duruyor mu	duruyor	GorAVCAtomics/gorav_atomics.h:33 `static inline void *gorav_acell_create(uint64_t)`, :40 destroy; kullanim SPSC.swift:27, Boundary.swift:30/46	read
+gorav-look-count	LookParameters sayisi pini tutuyor mu	tutuyor	GorAVPlaybackCore/LookParameters.swift:52 `count = 127`; `LookParameter(name:` tam 127, `LookParameter(` toplam 127; kartin kendi pins.tsv'i tarball'da yok, check KOSULMADI	read
+implement-colour-refusal-names-its-cause	SHIPPED okuma okunamayan renk icin 0 donuyor mu	DONMUYOR, isaret yanlis	parseColour :414 `Result<UInt32, MpvColourRefusal>`, red yollari :416/:417/:421/:422, cozulemeyen stil styles'e girmiyor skippedStyles'a tipli sebeple dusuyor, primaryColourARGB yalniz basarili stilden :384, tek tuketici SubtitlePlan.swift:177; modulde tek `return 0` SubtitleSchedule.swift:75 NaN zaman damgasi	read
