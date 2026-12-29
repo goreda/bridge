@@ -455,6 +455,7 @@ if sweep:
         # carry a real disagreement between live bytes and their own manifest.
         _nested_bad = 0
         _nested_named = []
+        _nested_evidence = []
         for _d in nested:
             _buf = io.StringIO()
             _out = sys.stdout
@@ -465,9 +466,16 @@ if sweep:
                 sys.stdout = _out
             if _rc:
                 _nested_bad += 1
+                # A directory counted `bad` must not be silent: the lines that made it bad are printed under the
+                # summary, indented, so the word `bad` is never a verdict without its evidence (main, 2026-12-29).
+                _nested_evidence.append((_d.relative_to(root), _buf.getvalue()))
             _nested_named.append("%s=%s" % (_d.relative_to(root), "bad" if _rc else "ok"))
         print("PACKET_MANIFEST_NOT_A_PACKET dirs=%d bad=%d - these carry a MANIFEST.tsv deeper than a packet path and "
               "are NOT counted as packets: %s" % (len(nested), _nested_bad, ", ".join(_nested_named)))
+        for _rel, _txt in _nested_evidence:
+            for _line in _txt.splitlines():
+                if _line.strip():
+                    print("  not_a_packet %s: %s" % (_rel, _line.strip()))
     # 2026-12-25 (main): a sweep run while a write is in progress reports a tree that was changing underneath it, and
     # the desk read one such total as a state (4587 rows for a tree that held 4588). Every sweep now stamps the
     # revision it read and how many paths under packets/ were uncommitted when it read them.
