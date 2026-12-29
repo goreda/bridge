@@ -103,6 +103,15 @@ def main(argv=None):
         if not ok:
             print('VERDICT_SOURCE_SHAPE %s %r: %s' % (card, src[:120], why))
             bad += 1
+    # 2026-12-29 (main): zero is its own outcome, and it says where this gate looks. It judged no row at 3b31606ae
+    # because the push changed a `landed` row and this gate's scope is the rows whose status says `returned`; it
+    # printed `OK` over that, and `checked=0 OK` reads as a pass over the column rather than a pass over an empty
+    # slice of it. Same line shape as check-card-acceptance.py and check-cut-is-queued.py: NOTHING_TO_MEASURE, the
+    # scope named, rc=0 - a gate that is always red is as invisible as one that never fires.
+    if checked == 0:
+        print('VERDICT_SOURCE_NOTHING_TO_MEASURE scope=status:returned rows=%d checked=0 '
+              'not-this-row: no row in scope carries a status starting `returned`' % len(rows))
+        return 0
     print('VERDICT_SOURCE %s rows=%d checked=%d bad=%d'
           % ('OK' if not bad else 'REFUSED', len(rows), checked, bad))
     return 0 if not bad else 1
