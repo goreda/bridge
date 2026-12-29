@@ -16,13 +16,17 @@ says how many older rows it left alone rather than counting them as passes.
 
 Usage:
   python3 tools/check-accepted-has-a-writer.py              # the whole ledger
-  python3 tools/check-accepted-has-a-writer.py --changed     # only cards this diff touches
+  python3 tools/check-accepted-has-a-writer.py --changed     # only the cards this push carries
 """
 import csv
 import glob
 import os
+import pathlib
 import subprocess
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import gatebase  # noqa: E402
 
 ACCEPTED = ("accepted", "accepted-pending-landing", "accepted-patch-pending-landing", "accepted-verdict-no-writer")
 PATCH_STATE = "accepted-patch-pending-landing"
@@ -43,12 +47,27 @@ def cell(row, header, name):
 
 
 def changed_cards():
-    out = subprocess.run(["git", "diff", "--name-only", "HEAD"], capture_output=True, text=True).stdout
+    """The cards this push carries: since the resolved base, in the working tree, and untracked.
+
+    2026-12-29 (desk): this read `git diff --name-only HEAD` alone - the working tree against HEAD, which is empty on a
+    clean tree, and prepush runs after the commit. The same read in check-card-measured-at.py let a card reach the tip
+    with no moment on it, and the prepush line that exists to refuse that printed NOTHING over it. This gate is not
+    wired into prepush with --changed yet, so the defect is dead today and live the first time somebody wires it: the
+    scope is fixed here with the sibling, not after. A base that does not resolve is refused, because an unreadable
+    scope is not an empty one.
+    """
     cards = set()
-    for p in out.split("\n"):
-        parts = p.split("/")
-        if len(parts) >= 3 and parts[0] == "packets":
-            cards.add(parts[2])
+    for args in (["diff", "--name-only", gatebase.range_args(gatebase.resolve())],
+                 ["diff", "--name-only", "HEAD"],
+                 ["ls-files", "--others", "--exclude-standard"]):
+        p = subprocess.run(["git"] + args, capture_output=True, text=True)
+        if p.returncode != 0:
+            raise gatebase.BaseUnresolved("git %s failed, so the cards this push carries were not read: %s"
+                                          % (" ".join(args), p.stderr.strip()[:120]))
+        for path in p.stdout.split("\n"):
+            parts = path.strip().split("/")
+            if len(parts) >= 3 and parts[0] == "packets":
+                cards.add(parts[2])
     return cards
 
 
@@ -93,7 +112,13 @@ def judge(rows, header, only=None, packets_root="packets"):
 
 
 def main(argv):
-    only = changed_cards() if "--changed" in argv else None
+    if "--changed" in argv:
+        try:
+            only = changed_cards()
+        except gatebase.BaseUnresolved as exc:
+            return gatebase.refuse("check-accepted-has-a-writer.py", exc)
+    else:
+        only = None
     with open("docs/DISPATCH.tsv", encoding="utf-8", newline="") as f:
         rows = list(csv.reader(f, delimiter="\t"))
     if not rows:

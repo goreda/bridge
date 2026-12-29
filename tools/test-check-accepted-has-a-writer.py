@@ -11,6 +11,7 @@ passed.
 import importlib.util
 import os
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -85,6 +86,56 @@ def main():
     good = p.returncode == 1 and 'ACCEPTED_NO_WRITER' in p.stdout
     print(("OK  " if good else "FAIL") + " case 7: a violating row still exits 1 -> rc=%d" % p.returncode)
     ok &= good
+
+    # Case 8: --changed is the push, not the working tree. Measured on 2026-12-29 in the sibling gate: a scope read
+    # from `git diff HEAD` is empty exactly when prepush needs it, because prepush runs after the commit.
+    repo = tempfile.mkdtemp()
+
+    def run(*a):
+        return subprocess.run(["git", "-C", repo, "-c", "user.email=desk@example.invalid",
+                               "-c", "user.name=desk"] + list(a), capture_output=True, text=True)
+
+    run("init", "-q")
+    pathlib.Path(repo, "README.md").write_text("base\n")
+    run("add", "-A")
+    run("commit", "-qm", "base")
+    base_sha = run("rev-parse", "HEAD").stdout.strip()
+    card_dir = pathlib.Path(repo, "packets", "dia-20261228-1000", "a-card")
+    card_dir.mkdir(parents=True)
+    (card_dir / "TASK.md").write_text("a card\n")
+    run("add", "-A")
+    run("commit", "-qm", "a card, committed")
+    clean = run("status", "--porcelain").stdout.strip() == ""
+    here, had = os.getcwd(), os.environ.get("GATE_BASE_SHA")
+    os.environ["GATE_BASE_SHA"] = base_sha
+    os.chdir(repo)
+    try:
+        found = gate.changed_cards()
+    finally:
+        os.chdir(here)
+    good = clean and "a-card" in found
+    print(("OK  " if good else "FAIL")
+          + " case 8: a card already committed is in the scope of --changed (clean tree=%s, found=%d)"
+          % (clean, len(found)))
+    ok &= good
+
+    # Case 9: a base that does not resolve is refused, not read as an empty scope.
+    os.environ["GATE_BASE_SHA"] = "0" * 40
+    os.chdir(repo)
+    try:
+        gate.changed_cards()
+        refused = False
+    except gate.gatebase.BaseUnresolved:
+        refused = True
+    finally:
+        os.chdir(here)
+        if had is None:
+            os.environ.pop("GATE_BASE_SHA", None)
+        else:
+            os.environ["GATE_BASE_SHA"] = had
+        shutil.rmtree(repo, ignore_errors=True)
+    print(("OK  " if refused else "FAIL") + " case 9: an unresolvable base refuses instead of measuring nothing")
+    ok &= refused
 
     print("TEST_ACCEPTED_WRITER_" + ("OK" if ok else "FAILED"))
     return 0 if ok else 1
