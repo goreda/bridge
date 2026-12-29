@@ -110,6 +110,15 @@ def absent_pin():
     return "0" * 40
 
 
+def unrefed_pins(root, n, tag="unrefed"):
+    """n real commits no ref carries: present in this object set, unreachable from every examined ref. That is what
+    `present_at_origin_unrefed` MEANS - the object is served and no ref carries it. A fixture that writes forty hex no
+    object backs is not in that class at all, and since 2026-12-29 15:20 the gate says so (NOT_RUN) instead of
+    classifying a pin that is not there."""
+    tree = git(root, "write-tree").stdout.strip()
+    return [git(root, "commit-tree", tree, "-m", "%s %d" % (tag, i)).stdout.strip() for i in range(n)]
+
+
 def two_landings(root, first_rows, second_rows, first_baseline="", second_card="card-b",
                  previous_card="card-a"):
     """A repo with a previous witnessed landing (A) and a current one (B), row carried by a later commit (C)."""
@@ -322,6 +331,8 @@ def case_pin_tree_routes():
 
 def _debt_repo(tmp, rows, measured_in=None, card="card-a", baseline="auto"):
     make_repo(tmp)
+    if callable(rows):
+        rows = rows(tmp)
     write_debt(tmp, rows, measured_in=measured_in, baseline=baseline)
     b = commit(tmp, "B: a debt file")
     write_dispatch(tmp, [dispatch_row(card, b)])
@@ -355,14 +366,13 @@ def case_unrefed_shrank():
     """13 - risk may not shrink: a baseline of three unrefed pins and a current file of one is a refusal."""
     root = tempfile.mkdtemp()
     make_repo(root)
-    write_debt(root, [("a" * 40, "present_at_origin_unrefed", 1),
-                      ("b" * 40, "present_at_origin_unrefed", 1),
-                      ("c" * 40, "present_at_origin_unrefed", 1)], measured_in="test-clone @ 1")
+    three = unrefed_pins(root, 3)
+    write_debt(root, [(pin, "present_at_origin_unrefed", 1) for pin in three], measured_in="test-clone @ 1")
     b = commit(root, "B: three unrefed pins")
     write_dispatch(root, [dispatch_row("card-a", b)])
     c = commit(root, "C: the record")
     git(root, "branch", "trusted", c)
-    write_debt(root, [("a" * 40, "present_at_origin_unrefed", 1)], measured_in="test-clone @ 2", baseline=(0, 3))
+    write_debt(root, [(three[0], "present_at_origin_unrefed", 1)], measured_in="test-clone @ 2", baseline=(0, 3))
     out = gate(root)
     line = [l for l in out.stdout.splitlines() if l.startswith("DEBT_UNREFED_SHRANK")]
     ok = bool(line) and out.returncode == 1
@@ -372,9 +382,9 @@ def case_unrefed_shrank():
 def case_debt_counts_by_class():
     """14 - the two classes are counted apart: absent=2, unrefed=3."""
     root = tempfile.mkdtemp()
-    _debt_repo(root, [("a" * 40, "absent_from_origin", 1), ("b" * 40, "absent_from_origin", 1),
-                      ("c" * 40, "present_at_origin_unrefed", 1), ("d" * 40, "present_at_origin_unrefed", 1),
-                      ("e" * 40, "present_at_origin_unrefed", 1)], measured_in="test-clone @ 3")
+    _debt_repo(root, lambda tmp: [("a" * 40, "absent_from_origin", 1), ("b" * 40, "absent_from_origin", 1)]
+               + [(pin, "present_at_origin_unrefed", 1) for pin in unrefed_pins(tmp, 3)],
+               measured_in="test-clone @ 3")
     out = gate(root)
     line = [l for l in out.stdout.splitlines() if l.startswith("DEBT absent=")]
     ok = bool(line) and "absent=2" in line[0] and "unrefed=3" in line[0]
@@ -437,12 +447,13 @@ def case_total_disagrees_with_stated():
     A phantom row makes the file disagree with its own sentence: two unrefed rows against a sentence that accounts
     for two, plus a third row, reds. The same sentence over a file that matches it passes."""
     stated = "test-clone @ 18 (pins 3 = 1 reachable + 2 present_at_origin_unrefed + 0 absent_from_origin)"
-    rows = [("a" * 40, "present_at_origin_unrefed", 1), ("b" * 40, "present_at_origin_unrefed", 1)]
+    def rows(tmp, extra=0):
+        return [(pin, "present_at_origin_unrefed", 1) for pin in unrefed_pins(tmp, 2 + extra)]
     root = tempfile.mkdtemp()
     _debt_repo(root, rows, measured_in=stated)
     clean = gate(root)
     root2 = tempfile.mkdtemp()
-    _debt_repo(root2, rows + [("c" * 40, "present_at_origin_unrefed", 1)], measured_in=stated)
+    _debt_repo(root2, lambda tmp: rows(tmp, extra=1), measured_in=stated)
     ghost = gate(root2)
     line = [l for l in ghost.stdout.splitlines() if l.startswith("DEBT_TOTAL_DISAGREES_WITH_STATED")]
     ok = clean.returncode == 0 and bool(line) and ghost.returncode == 1
@@ -483,11 +494,62 @@ def case_resolved_names_its_scope():
             + (line_two[0] if line_two else out_two.stdout[-160:]))
 
 
+def case_pins_not_in_object_set():
+    """20 - a debt file that claims pins this object set does not hold is NOT_RUN, not red: the number a red would
+    carry is a missing object, not a ledger debt, and `findings=` is not printed."""
+    root = tempfile.mkdtemp()
+    _debt_repo(root, [("a" * 40, "present_at_origin_unrefed", 1), ("b" * 40, "present_at_origin_unrefed", 1)],
+               measured_in="test-clone @ 20 (pins 2 = 0 reachable + 2 present_at_origin_unrefed + 0 absent_from_origin)")
+    out = gate(root)
+    line = [l for l in out.stdout.splitlines()
+            if l.startswith("DISPATCH_PINS_NOT_RUN reason=pins_not_in_object_set")]
+    ok = (bool(line) and out.returncode == 2 and "findings=" not in out.stdout
+          and "missing=2 of 2" in line[0])
+    return ("20-pins-not-in-object-set", ok,
+            "rc=%d %s" % (out.returncode, line[0] if line else out.stdout[-200:]))
+
+
+def case_writer_refuses_missing_pins():
+    """21 - the writer does not delete what it cannot reproduce: a file that claims a pin this object set does not
+    hold is refused (rc=2) and stays byte for byte as it was."""
+    root = tempfile.mkdtemp()
+    _debt_repo(root, [("a" * 40, "present_at_origin_unrefed", 1)],
+               measured_in="test-clone @ 21 (pins 1 = 0 reachable + 1 present_at_origin_unrefed + 0 absent_from_origin)")
+    path = os.path.join(root, "tools", "dispatch-pins-unresolved-debt.tsv")
+    with open(path, encoding="utf-8") as fh:
+        before = fh.read()
+    out = gate(root, "--write-debt", path)
+    with open(path, encoding="utf-8") as fh:
+        after = fh.read()
+    ok = out.returncode == 2 and before == after and "DEBT_WRITE_REFUSED" in out.stdout
+    return ("21-writer-refuses-missing-pins", ok,
+            "rc=%d unchanged=%s %s" % (out.returncode, before == after, out.stdout[-200:]))
+
+
+def case_writer_refuses_to_drop():
+    """22 - the other half: an object set that HOLDS the pins still may not delete the rows its own pass does not
+    carry. Measured on 2026-12-29: a prepared clone wrote pins 248 -> 4 and sha b81e6917 -> c3f3dd6c."""
+    root = tempfile.mkdtemp()
+    _debt_repo(root, lambda tmp: [(pin, "present_at_origin_unrefed", 1) for pin in unrefed_pins(tmp, 2)],
+               measured_in="test-clone @ 22 (pins 2 = 0 reachable + 2 present_at_origin_unrefed + 0 absent_from_origin)")
+    path = os.path.join(root, "tools", "dispatch-pins-unresolved-debt.tsv")
+    with open(path, encoding="utf-8") as fh:
+        before = fh.read()
+    out = gate(root, "--write-debt", path)
+    with open(path, encoding="utf-8") as fh:
+        after = fh.read()
+    ok = (out.returncode == 2 and before == after and "DEBT_WRITE_WOULD_DROP" in out.stdout
+          and "DEBT_WRITE_REFUSED" in out.stdout)
+    return ("22-writer-refuses-to-drop", ok,
+            "rc=%d unchanged=%s %s" % (out.returncode, before == after, out.stdout[-200:]))
+
+
 CASES = [case_summary_line, case_unmeasured_class, case_fixture_pin_unresolved, case_coordinate_refused,
          case_total_grew, case_swapped_pair, case_pair_slid, case_first_landing, case_resolution_record,
          case_pin_tree_routes, case_measured_in_stated, case_measured_in_unstated,
          case_unrefed_shrank, case_debt_counts_by_class, case_baseline_drift, case_baseline_unstated,
-         case_writer_keeps_comments, case_total_disagrees_with_stated, case_resolved_names_its_scope]
+         case_writer_keeps_comments, case_total_disagrees_with_stated, case_resolved_names_its_scope,
+         case_pins_not_in_object_set, case_writer_refuses_missing_pins, case_writer_refuses_to_drop]
 
 
 def main():
