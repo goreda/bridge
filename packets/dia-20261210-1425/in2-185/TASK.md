@@ -3,7 +3,7 @@
 Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 Issued under block dia-20261210-1425.
 
-Target tree: goreda/gorav. Source: `Sources/GorAVSubtitles/SubtitleTrack.swift` at gorav main tip 5cb5d9a, sha256 `85a87a25baa705963b664a6ccba24b0a90cadb8f452ed0bfa29c72247b944d4c` in BASE-SHA256.txt. The base is NAMED here, not shipped in the packet: that is the pin+sha form, and 17 packets in this tree carry the same form and ran.
+Target tree: goreda/gorav. Source: `Sources/GorAVSubtitles/SubtitleTrack.swift` at gorav main tip 5cb5d9a, sha256 `85a87a25baa705963b664a6ccba24b0a90cadb8f452ed0bfa29c72247b944d4c` in BASE-SHA256.txt. The base is NAMED here, not shipped in the packet: that is the pin+sha form, and 22 of the 26 packets in this tree that carry it hold a real return under `returns/<id>` (three hold the unfilled template, one holds nothing).
 
 ## Why this card exists
 
@@ -27,4 +27,4 @@ Destination: goreda integrates onto the delivery branch, except returns for file
 
 Secret scan: run `grep -rniE '(api[_-]?key|secret|password|token|private key)' <returned files>` and paste the command with its exit code. No credentials, no user data, no licensed fonts, no private source, no private tree paths in any file of the return.
 
-Return the whole changed file, the whole test file, the base export you started from, and a README that names the run command and its output. Nothing else.
+Return the whole changed file, the whole test file, the base you started from, and a README that names the run command and its output. Nothing else.

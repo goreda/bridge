@@ -1757,3 +1757,19 @@ to take a paragraph's word for a state:
 
 The retired table's seven `stale` cells (around line 48) are NOT a live state and are not rewritten: that table was
 declared retired at its own line 37 and is kept as history. No live row in this file carries `stale` any more.
+
+## 2026-12-29 19:07 - declared corrections: in2-185's "17 packets" count and its export promise
+
+Measured on the tree at `09f1afdef`: of the 26 packet-shaped directories that carry `BASE-SHA256.txt` and no `files/`
+directory, 22 hold a real return under `returns/<id>`, three hold the unfilled template (`in2-185`, `in2-186`,
+`in2-187`) and one (`1ns-218`) holds nothing. Two lines of `in2-185/TASK.md` carried the old, unmeasured shape:
+
+- line 6 said "17 packets in this tree carry the same form and ran" - the number this file corrected at 19:05, and
+  the 17 are the packets that mention `files/` as a directory, not the packets that ran.
+- line 30 asked the lab to return "the base export you started from" - the packet ships no export, so that return is
+  impossible and the line contradicts the corrected line 6.
+
+Both are carried below verbatim as the declaration `check-cut-is-queued.py` reads. Nothing else in the packet changes.
+
+CORRECTION packets/dia-20261210-1425/in2-185 line="Target tree: goreda/gorav. Source: `Sources/GorAVSubtitles/SubtitleTrack.swift` at gorav main tip 5cb5d9a, sha256 `85a87a25baa705963b664a6ccba24b0a90cadb8f452ed0bfa29c72247b944d4c` in BASE-SHA256.txt. The base is NAMED here, not shipped in the packet: that is the pin+sha form, and 17 packets in this tree carry the same form and ran." :: the count in the removed line was never measured and named the wrong population - the 17 are the packets that mention `files/` as a directory, not the packets that ran; the corrected line carries the measured 22 of 26, names no path and no digest the removed line did not already carry, and asks for no work.
+CORRECTION packets/dia-20261210-1425/in2-185 line="Return the whole changed file, the whole test file, the base export you started from, and a README that names the run command and its output. Nothing else." :: the packet ships no base export, so a return cannot carry one; the corrected line asks for the base by the same name the instruction line already uses, adds no path and no digest, and asks for no work.
