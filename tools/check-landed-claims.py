@@ -62,6 +62,8 @@ def main(argv):
     quiet = '--quiet' in argv
     now = datetime.datetime.now(datetime.timezone.utc)
     bad, pending, stale, landed, unmarked = [], 0, [], 0, []
+    unstated = []  # a cannot-land-here row whose reason is not in the cell; counted apart from `bad`, because
+                  # `bad` means landed-without-commit and a label that covers two populations stops describing either.
     witnessed = 0  # 2026-12-27: a landing a named lane measured, with no record to point at. Counted
                   # apart from `landed` so the number of landings that rest on a witness stays visible.
     no_ledger = 0  # 2026-12-27: acceptance=no-ledger - the record the card rests on is in no tree.
@@ -71,6 +73,11 @@ def main(argv):
     nothing_to_land = 0  # 2026-12-27: acceptance=nothing-to-land - an accepted measurement card. It can never land,
                          # so it is counted and printed apart from the queue; and it may not carry a landing record,
                          # because a row that landed something is not a row with nothing to land.
+    cannot_land_here = 0  # 2026-12-29: acceptance=cannot-land-here - the change cannot be landed from any tree this
+                          # desk can reach (the patch does not apply to a buildable tree, or the leg cannot be built
+                          # off the owner's machine). Not `pending-measurement` (a lane will measure it) and not
+                          # `unmeasurable-here` (one file:line): it waits on a DECISION about an unreachable tree, so
+                          # it is counted every run and its reason must be in the row.
     unmeasurable = 0  # 2026-12-27: acceptance=unmeasurable-here - the question cannot be answered from
                       # this desk and needs one file:line from the product tree. Counted and printed, never
                       # folded into 'pending': a queue nobody can chase reads as work and is a gap.
@@ -111,6 +118,12 @@ def main(argv):
                       % (n, r.get('card', ''), verified))
         if acc == 'unmeasurable-here':
             unmeasurable += 1
+        if acc == 'cannot-land-here':
+            cannot_land_here += 1
+            if 'cannot land from here' not in r.get('verdict_source', ''):
+                unstated.append((n, r))
+                print('CANNOT_LAND_UNSTATED line=%d %s: acceptance says it cannot land from here and the row does not '
+                      'say why - the reason is the whole content of this state' % (n, r.get('card', '')))
         if acc in ('accepted', 'accepted-pending-landing') and verified not in ('yes', 'recorded'):
             pending += 1
             when = r.get('dispatched_at', '')
@@ -138,11 +151,14 @@ def main(argv):
             print('STALE_ACCEPTED line=%d %s: accepted %d days ago, no landing commit, no named blocker'
                   % (n, card, age))
     oldest = max((a for a, _n, _c in stale), default=0)
-    print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_commit=%d accepted_pending_landing=%d pending_measurement=%d stale_pin=%d no_ledger=%d nothing_to_land=%d unmeasurable_here=%d '
+    print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_commit=%d accepted_pending_landing=%d pending_measurement=%d stale_pin=%d no_ledger=%d nothing_to_land=%d unmeasurable_here=%d cannot_land_here=%d '
           'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d'
-          % (landed, witnessed, len(bad), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, len(stale), days, oldest, len(unj)))
-    print('LANDED_CLAIMS_RED landed_without_commit=%d' % len(bad) if bad else 'LANDED_CLAIMS_OK landed_without_commit=0')
-    return 1 if bad else 0
+          % (landed, witnessed, len(bad), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, cannot_land_here, len(stale), days, oldest, len(unj)))
+    if bad or unstated:
+        print('LANDED_CLAIMS_RED landed_without_commit=%d cannot_land_unstated=%d' % (len(bad), len(unstated)))
+    else:
+        print('LANDED_CLAIMS_OK landed_without_commit=0 cannot_land_unstated=0')
+    return 1 if (bad or unstated) else 0
 
 
 if __name__ == '__main__':

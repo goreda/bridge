@@ -115,7 +115,13 @@ a measurement gap.
     stale-pin             the card's claim was true when it was cut and the byte it pinned has changed since: it is
                           measurable, but what is measured is no longer what the card says. Not a defect and not a
                           landing debt - a pin that has to be re-cut against today or retired
-    pending-measurement   the claim is countable, but not from this desk: the lane that holds the tree measures it. The
+    pending-measurement   the claim is countable, but not from this desk: the lane that holds the tree measures it.
+    cannot-land-here      the change cannot be landed from any tree this desk can reach, and the row says why in its
+                          own cell: the returned patch does not apply to a buildable tree, or the leg it touches
+                          cannot be built off the owner's machine. Not `pending-measurement` (which says a lane will
+                          measure it) and not `unmeasurable-here` (which is about one file:line): it waits on a
+                          DECISION about a tree that is out of this desk's reach. Counted every run, so it cannot age
+                          into a queue by nobody mentioning it The
                           row names the target file and line. Not a landing debt and not `unmeasurable-here` - that one
                           is for a claim nothing anywhere can answer
 
