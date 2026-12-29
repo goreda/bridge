@@ -63,7 +63,7 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | --- | --- | --- |
 | 1ns-278 | `open` | cut round 318, `packets/dia-20261211-2124/1ns-278/TASK.md`; no `returns/1ns-278` |
 | 1ns-279 | `open` | cut round 319, `packets/dia-20261211-2140/1ns-279/TASK.md`; no `returns/1ns-279` |
-| 1ns-218v2 | `cut` | cut 2026-12-29 21:16 +03, `packets/dia-20261229-2045/1ns-218v2` - the byte-free re-cut of 1ns-218: base named (gor delivery tree, product root `archive/gor/Packages/gorav`), no product source in the packet; the cut record is the 2026-12-29 21:16 section at the end of this file |
+| implement-1ns-218v2-sub-auto-modes | `cut` | cut 2026-12-29 21:55 +03 as a NEW packet, not a correction: the packet the packet it replaces is WITHDRAWN in the same commit, because it was cut with a full 40-character private identity in its text and a packet withdrawn for an exposure is replaced rather than edited. Nothing from it is quoted here; its base, its sha256 pins and its work are carried by the new packet, which also states what `fuzzy` and `all` mean |
 
 Every path in the `evidence` column was checked with `git cat-file -e` at 2026-12-12 10:55 +03: 12 of 12 present, and the five absence claims (`returns/1ns-278`, `returns/1ns-279`, `returns/in2-188`, `returns/in2-191`, `returns/in2-194`) confirmed absent. A path that is not in the tree would make this column worse than prose.
 
@@ -2848,4 +2848,4 @@ bytes from the gor delivery tree at a named commit, with the commit, the sha256 
 
 ## 2026-12-29 21:16 - 1ns-218v2 CUT, byte-free
 
-The re-cut of 1ns-218 is cut at `packets/dia-20261229-2045/1ns-218v2`. It names its base (the gor delivery tree at a named commit, product root `archive/gor/Packages/gorav`, the file by path, its digest and its line and byte count) and it carries no product source: this repository is public. The bytes reach the lab on the private channel and `files/measured-at.txt` is what the lab checks its copy against. Dispatch row added to `docs/DISPATCH.tsv`.
+The re-cut of 1ns-218 is cut at `packets/dia-20261229-2045/implement-1ns-218v2-sub-auto-modes`. It names its base (the gor delivery tree at a named commit, product root `archive/gor/Packages/gorav`, the file by path, its digest and its line and byte count) and it carries no product source: this repository is public. The bytes reach the lab on the private channel and `files/measured-at.txt` is what the lab checks its copy against. Dispatch row added to `docs/DISPATCH.tsv`.
