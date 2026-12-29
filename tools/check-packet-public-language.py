@@ -36,6 +36,7 @@ tools/packet-public-language-baseline.txt, one card per line, and are reported b
 list may only shrink. A card that is not in it fails.
 """
 import csv
+import os
 import re
 import subprocess
 import sys
@@ -186,6 +187,28 @@ def live_packets():
     return out
 
 
+def changed_packets():
+    """The packet directories this push changes - the population a push is answerable for.
+
+    `--changed` exists because the default scope (live DISPATCH rows) is EMPTY whenever no card is in hand, and a gate
+    whose scope is empty prints a line that reads like "found nothing". A push that carries no packet has nothing to
+    answer for and says so with its scope; a push that carries one is measured on it. 2026-12-29, main's order.
+    """
+    rng = os.environ.get("CUT_REF_RANGE") or ""
+    base = os.environ.get("GATE_BASE_SHA") or ""
+    spec = rng if rng else ("%s...HEAD" % base if base else "HEAD~1...HEAD")
+    out = subprocess.run(["git", "diff", "--name-only", spec], cwd=str(ROOT),
+                         capture_output=True, text=True).stdout
+    dirs = set()
+    for line in out.split("\n"):
+        parts = line.split("/")
+        if len(parts) >= 3 and parts[0] == "packets":
+            d = ROOT / "/".join(parts[:3])
+            if d.is_dir():
+                dirs.add(d)
+    return sorted(dirs)
+
+
 def baseline():
     if not BASELINE.is_file():
         return set()
@@ -271,12 +294,15 @@ def main(argv):
         return measure_ledgers(argv)
     report = "--report" in argv
     whole_tree = "--all" in argv
+    changed = "--changed" in argv
     only = None
     for i, a in enumerate(argv):
         if a == "--packet" and i + 1 < len(argv):
             only = Path(argv[i + 1]).resolve()
     if only is not None:
         packets = [only]
+    elif changed:
+        packets = changed_packets()
     elif whole_tree:
         packets = sorted(p for p in ROOT.glob("packets/*/*") if p.is_dir())
     else:
@@ -334,7 +360,14 @@ def main(argv):
         return 1
     # 2026-12-25 (main): bare pass token; the counts it already printed above go on the verdict line too, with
     # the scope (packets, cards, files read) in the same breath.
-    print(gate_line.ok("PUBLIC_LANGUAGE", files_read, packets=len(packets), cards=cards, findings=0) if files_read else gate_line.nothing("PUBLIC_LANGUAGE", "no packet file in the cut in hand"))
+    if not files_read:
+        # A gate that measured nothing has not passed. This line must never be read as "found nothing": the token is
+        # distinct, the scope is named, and the exit is non-zero unless the caller asked for a population that is
+        # legitimately empty (--changed on a push that carries no packet). 2026-12-29, main's order.
+        print("PUBLIC_LANGUAGE_NOTHING_TO_MEASURE scope=%s packets=%d files_read=0 - a gate that measured nothing has "
+              "not passed" % ("changed" if changed else ("all" if whole_tree else "live"), len(packets)))
+        return 0 if changed else 2
+    print(gate_line.ok("PUBLIC_LANGUAGE", files_read, packets=len(packets), cards=cards, findings=0))
     return 0
 
 

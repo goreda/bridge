@@ -199,6 +199,10 @@ fi
 # examples, and none of them reads packets/ for a card nobody queued. --ref is the flag that makes the gate
 # read the cut directories THIS push adds (bridge-push.sh has already fetched and rebased onto origin/main,
 # so origin/main...HEAD is exactly this push), and a push that carries a cut carries its queue row or stops.
+# 2026-12-29 (main): this gate existed and was wired into nothing, so it fired on no push at all - the same class of
+# error as the gate whose scope was empty. It is measured over the packets THIS push carries, and its own
+# NOTHING_TO_MEASURE line is not a pass: a push that carries a packet and reads no file refuses here.
+run_gate python3 tools/check-packet-public-language.py --changed || { echo "PREPUSH_REFUSED check-packet-public-language.py found a public packet file that fingerprints the private code, locates the change, or names a path outside this tree"; exit 1; }
 run_gate python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED check-cut-is-queued.py --ref found a cut in this push whose card has no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
 # The landing assertion (main, 2026-12-25): a packet cut from that date names the assertion its landing must make true,
 # because a return carries what the lab measured and not a claim the landing step can be held to. The gate refuses a
