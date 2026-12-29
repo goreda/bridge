@@ -18,7 +18,9 @@ import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CLOSED = {'landed', 'retired', 'withdrawn', 'superseded', 'not-a-card', 'void', 'not-landed'}
+CLOSED = {'landed', 'retired', 'withdrawn', 'superseded', 'not-a-card', 'void', 'not-landed',
+          # 2026-12-29: a packet that never became runnable is not open work waiting on a cleanup.
+          'invalid-packet'}
 
 
 def dispatch():

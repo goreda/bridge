@@ -33,6 +33,8 @@ SUPERSEDED_CUTOFF = '2026-12-29T11:14:00+03:00'
 
 CLOSED = {'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'blocked', 'parked', 'cleared',
           'unrecorded', 'withdrawn', 'superseded', 'not-a-card', 'retired', 'void',
+          # 2026-12-29 (main): a dispatched packet that never became runnable is a state, not silence.
+          'invalid-packet',
           # 2026-12-29 (main 11:14): `superseded` may only be used when the reason names the commit by its subject line
           # AND a lever - something that measures the card's acceptance. Code in the tree with no lever is not a
           # closure, it is an open item wearing a closure's word, so it gets its own word and its own count.

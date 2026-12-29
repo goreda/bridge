@@ -38,6 +38,12 @@ came back - and both can be true at once, which is why `unlanded` is not folded 
                   the work is in the target tree and its landing is witnessed, and no build verdict exists for its
                   bytes. Not `landed`, because `landed` must not be readable as "it works"; not `unlanded`, because
                   the work is there. It owes a build, so it is open work
+    invalid-packet
+                  the packet was dispatched and never became runnable: it names no landing target, no return record
+                  and no landing record exist, and its own arms verdict is red for want of a `run.sh`. Not `refused`
+                  (no gate or reviewer refused it - its own test is red) and not `not-a-card` (a packet existed and
+                  did not pass). Restored 2026-12-29 (main) after the 2026-12-25 mapping below folded it into
+                  `unrecorded`, which said nothing had been measured about a row where something had
     returned-bytes-lost-after-delivery
                   a return arrived, was verified, and its bytes survive nowhere: the return is unverifiable rather
                   than open. A state of the return, not a reason attached to a retirement
@@ -48,7 +54,9 @@ Mapping applied on 2026-12-25, in one pass, with the counts it touched:
     superseded by the row ... -> superseded
     not-a-card[-directory]    -> not-a-card
     retired: ...              -> retired
-    invalid-packet: ...       -> unrecorded
+    invalid-packet: ...       -> unrecorded   (reversed 2026-12-29: 46 rows carried a measured state and the
+                                                mapping made them read as rows nobody had looked at; they carry
+                                                `invalid-packet` again, and the word is in the list above)
     returned-unlanded ...     -> returned, with landing_verified=no carrying the `unlanded` half
     dropped ...               -> withdrawn
     closed                    -> withdrawn   (34 cells; `closed` was this desk's own word, never in the list)
