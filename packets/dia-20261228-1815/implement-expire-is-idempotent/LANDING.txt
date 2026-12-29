@@ -1,0 +1,1 @@
+none - declined at the base: the lab matched the pinned file exactly and measured the claimed behaviour absent, so this packet records that decision and lands no change

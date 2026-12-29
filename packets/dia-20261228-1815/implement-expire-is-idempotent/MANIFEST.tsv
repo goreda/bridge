@@ -14,3 +14,4 @@ files/mutate.py	943	33b98b1f1ac0f63c98b047d7658c23f1646c12bb4588443928b7afca5d2b
 files/pins.tsv	638	b0d12092b21396289e0443d65d3048cd3f03779b7cf815547f9934ed746dddb8	evidence	present	
 files/receipt.txt	192	4c9a3cf85e8783f4fdffcf5d834d97f93e2c28f85b737b2cd065a49e7f18b2cf	evidence	present	
 run.sh	2978	0817d0b85eea0321ef866f7dd8599a03805cafc1fc070063c13a39047de62282	evidence	present	
+LANDING.txt	169	0f6ae323cc068d981baeef6abc2dce0d884fbff114a998462bb0abd74bee34f2	card	present	
