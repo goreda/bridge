@@ -2848,7 +2848,7 @@ bytes from the gor delivery tree at a named commit, with the commit, the sha256 
 
 ## 2026-12-29 21:16 - 1ns-218v2 CUT, byte-free
 
-The re-cut of 1ns-218 is withdrawn once more and no packet for it is in this tree until the replacement lands. The landing assertion verified seven checks while the card asks ten, and the second assert in C3 named a file that could not match its video under the card's own case rule.
+The re-cut of 1ns-218 is withdrawn once more and no packet for it is in this tree until the replacement lands. The landing assertion named an inability the card did not: the refused-directory arm cannot run under root.
 
 ## 2026-12-29 22:00 - withdrawing a packet and replacing it takes two pushes, not one
 
