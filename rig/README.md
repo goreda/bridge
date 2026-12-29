@@ -44,8 +44,8 @@ line, asked on the same measurements:
 What each clause is answered by:
 
 - **zero real product errors** - `typecheck`'s own `owners[real]` count, the number that separates a stub,
-  platform, objc or cascade error from a product one. `real=0` satisfies it; `real>0` blocks; a line with no
-  `real=` count blocks too, because a count that is absent has not established zero.
+  platform, objc or cascade error from a product one. `UNRESOLVED_AGAINST_STUBS=0` satisfies it; `real>0` blocks; a line with no
+  `UNRESOLVED_AGAINST_STUBS=` count blocks too, because a count that is absent has not established zero.
 - **architecture integrity clean** - the `architecture` stage must PASS. It is the tree's own record check and a
   gap cannot make it pass.
 - **every other arm PASS or NOT_RUN with a named reason** - `syntax` must PASS, because a file that does not
