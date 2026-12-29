@@ -1,0 +1,6 @@
+# The base this card pins, and the bytes it pins there.
+base: goreda/gorav 5b343a3e8
+base-tree: the gor delivery tree, archive/gor/Packages/gorav
+pin: Sources/GorAVSubtitles/SubtitleAutoLoad.swift sha256 916511c7a6386df47030b9840481986bd523365294ac0c37bdc20c99d410c924 8300 B 171 lines
+what-is-absent-at-this-base: SubtitleAutoLoadMode and the discover(forVideoPath:searchPaths:mode:) overload - the
+  card is cut before the work, so its claim is an absence at its base, measured by reading the file this packet carries.
