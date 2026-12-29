@@ -38,6 +38,32 @@ def run(cmd):
     return p.returncode, p.stdout + p.stderr
 
 
+# The lines this gate reads out of a perfile run. A pure function, because a selection rule that can only
+# be exercised by running the whole rig is a rule nobody tests: the two directions below (a line that must
+# be selected, a line that must not) are run against this function directly.
+#
+# NOT_MEASURABLE is a separate word from NOT_RUN on purpose. NOT_RUN says this run did not measure; the
+# question it leaves open is whether another run could. NOT_MEASURABLE answers that question: the surface
+# this file needs is beyond what the stub set models (AppKit types the tree declares, which a Linux
+# typecheck cannot see at all), so a 92-file scan of the same kind will not turn it into a measurement.
+# A gate that folds the second word into the first invites more of the work that cannot help.
+NOT_MEASURABLE_PREFIX = "perfile: NOT_MEASURABLE "
+NOT_RUN_PREFIX = "perfile: NOT_RUN "
+
+
+def select_lines(out):
+    """Pull the verdict fields out of a perfile run by explicit prefix, never by position."""
+    lines = out.splitlines()
+    return {
+        "summary": next((l for l in lines if l.startswith("perfile: files=")), ""),
+        "baseline": next((l for l in lines if l.startswith("perfile: baseline ")), ""),
+        "provenance": next((l for l in lines if l.startswith("perfile: provenance ")), ""),
+        "stub_set": next((l for l in lines if l.startswith("perfile: stub-set ")), ""),
+        "not_measurable": [l for l in lines if l.startswith(NOT_MEASURABLE_PREFIX)],
+        "not_run": [l for l in lines if l.startswith(NOT_RUN_PREFIX)],
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True)
@@ -83,10 +109,8 @@ def main():
     if "INVALID RUN" in out:
         print("rig gate: RED - INVALID RUN (the witness fixture compiled clean); nothing measured")
         return 2
-    summary = next((l for l in out.splitlines() if l.startswith("perfile: files=")), "")
-    base = next((l for l in out.splitlines() if l.startswith("perfile: baseline ")), "")
-    prov = next((l for l in out.splitlines() if l.startswith("perfile: provenance ")), "")
-    stubset = next((l for l in out.splitlines() if l.startswith("perfile: stub-set ")), "")
+    picked = select_lines(out)
+    summary, base, prov, stubset = picked["summary"], picked["baseline"], picked["provenance"], picked["stub_set"]
     witness = "red" if "witness=red" in prov else "unknown"
     # The instrument's own blind spot (measured 2026-12-29): perfile refuses to run on a tree without a
     # 40-hex identity - `NOT_RUN ... identity-unrecorded`, rc=3 - and gate still printed a full RED line
@@ -100,7 +124,7 @@ def main():
                   else "perfile exited %d" % rc)
         # Prefer the instrument's own NOT_RUN line: it is the line that says WHY, and taking the first
         # non-empty line instead quotes a setup message as if it were the reason (measured 2026-12-29).
-        first = next((l for l in out.splitlines() if l.strip().startswith("perfile: NOT_RUN")),
+        first = next((l for l in picked["not_run"] if l.strip().startswith("perfile: NOT_RUN")),
                      next((l for l in out.splitlines() if l.strip()), ""))
         print("rig gate: NO VERDICT - the instrument did not run (%s)" % reason)
         if first:
@@ -136,6 +160,13 @@ def main():
                   "set's declaration, not a finding of this run" % (", ".join(_declared_sets), _measured))
     except Exception as _e:  # a missing holes file must not pass silently
         print("rig gate: holes: UNKNOWN (%s)" % _e)
+    if picked["not_measurable"]:
+        # Named, counted and printed on every run. These files were not measured and no run of this kind
+        # will measure them; the count is what tells a reader the population the verdict rests on.
+        print("rig gate: NOT_MEASURABLE reason=appkit-surface-beyond-stubs files=%d" % len(picked["not_measurable"]))
+        for l in picked["not_measurable"][:5]:
+            print("rig gate: not-measurable %s" % l)
+        green = False
     if not green:
         for l in out.splitlines():
             if l.startswith("perfile: FAIL") or l.startswith("prove-red: MISS") or \

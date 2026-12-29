@@ -48,6 +48,13 @@ What each clause is answered by:
   `UNRESOLVED_AGAINST_STUBS=` count blocks too, because a count that is absent has not established zero.
 - **architecture integrity clean** - the `architecture` stage must PASS. It is the tree's own record check and a
   gap cannot make it pass.
+- **`NOT_MEASURABLE reason=appkit-surface-beyond-stubs`** is not `NOT_RUN`. `NOT_RUN` says this run did not
+  measure the file; the next question is whether another run could. `NOT_MEASURABLE` answers it: every
+  diagnostic in the file is a stub gap and the file imports AppKit, so the surface it needs is the Mac's and a
+  wider scan of the same kind does not reach it. It is printed by `rig/perfile` (per file), `rig/verdict`
+  (count of files declared against AppKit) and `rig/apptarget` (module and files lost to that surface), and
+  `rig/gate` counts it separately and never lets it read as green. The name was added 2026-12-29: it existed in
+  a plan and in no commit, which is why a 92-file scan was still being proposed as the fix for it.
 - **every other arm PASS or NOT_RUN with a named reason** - `syntax` must PASS, because a file that does not
   parse is a product defect. A `testtarget` red counts as NOT_RUN only when its diagnostic is `no such module
   'X'` and no module `X` was built; any other red is a test defect and blocks. A `replay` with no coverage is

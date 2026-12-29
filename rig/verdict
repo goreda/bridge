@@ -936,6 +936,11 @@ def write_unmeasured_sources(tree, sha=""):
     header = "path\twanted-by\tclassification\tevidence"
     if rows or out.is_file():
         tree_write(root, out, "\n".join([header] + ["\t".join(r) for r in rows]) + "\n")
+    if n_macos:
+        # The same word perfile prints, from this instrument's own side: a file the tree declares against
+        # AppKit cannot be measured on this host, and more work of this kind does not reach it.
+        out.append("verdict: NOT_MEASURABLE reason=appkit-surface-beyond-stubs files=%d "
+                   "- declared against AppKit; a Linux typecheck cannot see that surface" % n_macos)
     return (str(out), len(rows), n_path, n_mark, n_macos, n_none, macos_suites)
 
 

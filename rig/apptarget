@@ -774,6 +774,22 @@ def main():
         print("apptarget: darwin-branch shimmed (rig, not product): %s" % ", ".join(sorted(shimmed)))
     for m, names in sorted(excluded.items()):
         print("apptarget: platform-excluded %s: %s" % (m, ", ".join(names)))
+        # A module that lost files to AppKit's surface is NOT_MEASURABLE, not merely incomplete: the files
+        # cannot be measured on this host by any further pass of this kind. The word is the same one
+        # perfile and verdict print, so a reader who greps for it gets the whole population.
+        _appkit = []
+        for _n in names:
+            for _f in mods.get(m, []):
+                if Path(_f).name != _n:
+                    continue
+                try:
+                    if "import AppKit" in Path(_f).read_text(errors="ignore"):
+                        _appkit.append(_n)
+                except OSError:
+                    pass
+        if _appkit:
+            print("apptarget: NOT_MEASURABLE reason=appkit-surface-beyond-stubs module=%s files=%d (%s)"
+                  % (m, len(_appkit), ", ".join(sorted(_appkit))))
     if failed:
         for k, v in sorted(failed.items()):
             print("apptarget: module-failure %s: %s" % (k, v[0].split("/")[-1][:180]))

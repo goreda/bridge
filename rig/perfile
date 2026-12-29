@@ -897,7 +897,7 @@ def main():
     def _relname(p):
         return p[len(_app):] if p.startswith(_app) else p
 
-    _p = _f = _n = 0
+    _p = _f = _n = _nm = 0
     for _path, _real, _own, _cl in verdicts:
         if _real:
             _f += 1
@@ -908,9 +908,27 @@ def main():
         else:
             _n += 1
             _why = ",".join("%s=%d" % (k, v) for k, v in sorted(_cl.items()) if v)
-            print("perfile: NOT_RUN sha=%s file=%s reason=%s" % (_measured, _relname(_path), _why or "unclassified"))
-    print("perfile: coverage sha=%s decidable=%d/%d pass=%d fail=%d not_run=%d"
-          % (_measured, _p + _f, _p + _f + _n, _p, _f, _n))
+            # NOT_MEASURABLE is a different word from NOT_RUN, and the difference is the question a reader
+            # asks next. NOT_RUN says this run did not measure the file. NOT_MEASURABLE says no run of this
+            # kind will: every diagnostic here is a stub gap and the file imports AppKit, so the surface it
+            # needs is the Mac's, and a 92-file scan of the same kind cannot turn it into a measurement.
+            # Measured 2026-12-29: the name was in no commit at all, so the class existed only in a plan.
+            _appkit = False
+            try:
+                _appkit = "import AppKit" in Path(_path).read_text(errors="ignore")
+            except OSError:
+                _appkit = False
+            _only_gaps = bool(_cl) and all(k == "stub-gap" for k, v in _cl.items() if v)
+            if _only_gaps and _appkit:
+                _nm += 1
+                print("perfile: NOT_MEASURABLE reason=appkit-surface-beyond-stubs sha=%s file=%s stub_gaps=%d "
+                      "- every diagnostic is a stub gap in a file that imports AppKit; the surface it needs is "
+                      "the Mac's and no further scan of this kind reaches it"
+                      % (_measured, _relname(_path), _cl.get("stub-gap", 0)))
+            else:
+                print("perfile: NOT_RUN sha=%s file=%s reason=%s" % (_measured, _relname(_path), _why or "unclassified"))
+    print("perfile: coverage sha=%s decidable=%d/%d pass=%d fail=%d not_run=%d not_measurable=%d"
+          % (_measured, _p + _f, _p + _f + _n, _p, _f, _n - _nm, _nm))
 
     for (nf, nd, sg, pl, ca, cx, un, ob) in notreal_files:
         print("perfile: NOT-REAL %s diagnostics=%d UNRESOLVED_AGAINST_STUBS=0 (stub-gaps=%d platform=%d cascade=%d context=%d "
