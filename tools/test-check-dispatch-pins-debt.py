@@ -73,9 +73,19 @@ def dispatch_row(card, landing_commit, verified="witnessed", baseline="", tree="
     return row
 
 
-def write_debt(root, rows):
+def write_debt(root, rows, measured_in=None, baseline="auto"):
+    """`baseline="auto"` writes the accepted baseline the rows themselves imply, so a fixture that does not mean to
+    test drift is not refused for it; pass a (absent, unrefed) tuple to test the thresholds, or None to omit."""
     path = os.path.join(root, "tools", "dispatch-pins-unresolved-debt.tsv")
+    if baseline == "auto":
+        absent = len({pin for pin, cls, _n in rows if cls == "absent_from_origin"})
+        unrefed = len({pin for pin, cls, _n in rows if cls == "present_at_origin_unrefed"})
+        baseline = (absent, unrefed)
     with open(path, "w", encoding="utf-8") as f:
+        if measured_in:
+            f.write("# measured_in=%s\n" % measured_in)
+        if baseline is not None:
+            f.write("# baseline absent=%d unrefed=%d\n" % baseline)
         f.write(DEBT_HEADER + "\n")
         for pin, cls, count in rows:
             f.write("%s\t%s\t%s\n" % (pin, cls, count))
@@ -310,9 +320,94 @@ def case_pin_tree_routes():
             + " | " + (blank[0] if blank else "no PIN_TREE_BLANK"))
 
 
+def _debt_repo(tmp, rows, measured_in=None, card="card-a", baseline="auto"):
+    make_repo(tmp)
+    write_debt(tmp, rows, measured_in=measured_in, baseline=baseline)
+    b = commit(tmp, "B: a debt file")
+    write_dispatch(tmp, [dispatch_row(card, b)])
+    c = commit(tmp, "C: the record")
+    git(tmp, "branch", "trusted", c)
+    return b
+
+
+def case_measured_in_stated():
+    """11 - a debt file that names its clone prints DEBT_MEASURED_IN and is not refused for that reason."""
+    root = tempfile.mkdtemp()
+    _debt_repo(root, [], measured_in="test-clone @ deadbee (pins 0)")
+    out = gate(root)
+    line = [l for l in out.stdout.splitlines() if l.startswith("DEBT_MEASURED_IN")]
+    unstated = [l for l in out.stdout.splitlines() if l.startswith("DEBT_MEASURED_IN_UNSTATED")]
+    ok = bool(line) and not unstated and out.returncode == 0
+    return ("11-measured-in-stated", ok, "rc=%d %s" % (out.returncode, line[0] if line else out.stdout[-200:]))
+
+
+def case_measured_in_unstated():
+    """12 - no measured_in line: DEBT_MEASURED_IN_UNSTATED and rc=1. The rc is the point."""
+    root = tempfile.mkdtemp()
+    _debt_repo(root, [])
+    out = gate(root)
+    line = [l for l in out.stdout.splitlines() if l.startswith("DEBT_MEASURED_IN_UNSTATED")]
+    ok = bool(line) and out.returncode == 1
+    return ("12-measured-in-unstated", ok, "rc=%d %s" % (out.returncode, line[0] if line else out.stdout[-200:]))
+
+
+def case_unrefed_shrank():
+    """13 - risk may not shrink: a baseline of three unrefed pins and a current file of one is a refusal."""
+    root = tempfile.mkdtemp()
+    make_repo(root)
+    write_debt(root, [("a" * 40, "present_at_origin_unrefed", 1),
+                      ("b" * 40, "present_at_origin_unrefed", 1),
+                      ("c" * 40, "present_at_origin_unrefed", 1)], measured_in="test-clone @ 1")
+    b = commit(root, "B: three unrefed pins")
+    write_dispatch(root, [dispatch_row("card-a", b)])
+    c = commit(root, "C: the record")
+    git(root, "branch", "trusted", c)
+    write_debt(root, [("a" * 40, "present_at_origin_unrefed", 1)], measured_in="test-clone @ 2", baseline=(0, 3))
+    out = gate(root)
+    line = [l for l in out.stdout.splitlines() if l.startswith("DEBT_UNREFED_SHRANK")]
+    ok = bool(line) and out.returncode == 1
+    return ("13-unrefed-shrank", ok, "rc=%d %s" % (out.returncode, line[0] if line else out.stdout[-200:]))
+
+
+def case_debt_counts_by_class():
+    """14 - the two classes are counted apart: absent=2, unrefed=3."""
+    root = tempfile.mkdtemp()
+    _debt_repo(root, [("a" * 40, "absent_from_origin", 1), ("b" * 40, "absent_from_origin", 1),
+                      ("c" * 40, "present_at_origin_unrefed", 1), ("d" * 40, "present_at_origin_unrefed", 1),
+                      ("e" * 40, "present_at_origin_unrefed", 1)], measured_in="test-clone @ 3")
+    out = gate(root)
+    line = [l for l in out.stdout.splitlines() if l.startswith("DEBT absent=")]
+    ok = bool(line) and "absent=2" in line[0] and "unrefed=3" in line[0]
+    return ("14-debt-counts-by-class", ok, line[0] if line else out.stdout[-200:])
+
+
+def case_baseline_drift():
+    """15 - a debt file that grew past its written baseline is refused: five absent pins against a baseline of four."""
+    root = tempfile.mkdtemp()
+    rows = [("a" * 40, "absent_from_origin", 1), ("b" * 40, "absent_from_origin", 1),
+            ("c" * 40, "absent_from_origin", 1), ("d" * 40, "absent_from_origin", 1),
+            ("e" * 40, "absent_from_origin", 1)]
+    _debt_repo(root, rows, measured_in="test-clone @ 15", baseline=(4, 0))
+    out = gate(root)
+    grew = [l for l in out.stdout.splitlines() if l.startswith("DEBT_ABSENT_GREW")]
+    ok = bool(grew) and out.returncode == 1
+    return ("15-baseline-drift", ok, "rc=%d %s" % (out.returncode, grew[0] if grew else out.stdout[-200:]))
+
+
+def case_baseline_unstated():
+    """16 - no baseline line: DEBT_BASELINE_UNSTATED and rc=1, because an unwritten baseline cannot be compared."""
+    root = tempfile.mkdtemp()
+    _debt_repo(root, [], measured_in="test-clone @ 16", baseline=None)
+    out = gate(root)
+    line = [l for l in out.stdout.splitlines() if l.startswith("DEBT_BASELINE_UNSTATED")]
+    ok = bool(line) and out.returncode == 1
+    return ("16-baseline-unstated", ok, "rc=%d %s" % (out.returncode, line[0] if line else out.stdout[-200:]))
+
+
 CASES = [case_summary_line, case_unmeasured_class, case_fixture_pin_unresolved, case_coordinate_refused,
          case_total_grew, case_swapped_pair, case_pair_slid, case_first_landing, case_resolution_record,
-         case_pin_tree_routes]
+         case_pin_tree_routes, case_measured_in_stated, case_measured_in_unstated,
+         case_unrefed_shrank, case_debt_counts_by_class, case_baseline_drift, case_baseline_unstated]
 
 
 def main():

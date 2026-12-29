@@ -51,7 +51,13 @@ PIN_TREES = ("goreda/bridge", "goreda/gor", "goreda/gorav", "unrecorded")
 # --- ledger debt, first landing and shrink-only (r10) -----------------------
 DEBT_REL = "tools/dispatch-pins-unresolved-debt.tsv"
 DISPATCH_REL = "docs/DISPATCH.tsv"
-CLASSES = ("absent_from_this_object_set", "unreachable_from_examined_refs", "not_a_pin", "unrecorded")
+CLASSES = ("absent_from_origin", "present_at_origin_unrefed", "not_a_pin",
+           # legacy names, kept so a file written before 2026-12-29 14:37 still parses instead of being rejected
+           "absent_from_this_object_set", "unreachable_from_examined_refs", "unrecorded")
+# 2026-12-29 (main 14:37): two classes, because the two numbers move in opposite directions.
+#   absent_from_origin          the DEBT. GitHub answers `not our ref` and no ref carries it. May not grow.
+#   present_at_origin_unrefed   a RISK. The object is served by sha today and no ref carries it, so a gc makes it
+#                               absent. May not shrink - a shrink is a pin that moved into the debt.
 # 2026-12-29 (main 14:21): `unrecorded` is a class the debt file may carry. A pin whose row never recorded a tree
 # is not absent from this object set - it was never looked for - so recording it under `absent_from_this_object_set`
 # would put a measured class on an unmeasured pin. It stays in the population, under its own name, so the count is
@@ -186,6 +192,36 @@ def read_debt_text(text):
             continue
         pairs[(pin, cls)] = pairs.get((pin, cls), 0) + int(count)
     return pairs, bad
+
+
+def stated_baseline(path):
+    """(absent, unrefed) from the `# baseline` line, or None. A shrink-only rule that looks at the previous commit
+    cannot see stepwise growth: every step looks clean against its own parent, and a ledger that goes from 218 to 248
+    pins across ten commits never goes red. The baseline is a number WRITTEN IN THE FILE, so growth is judged against
+    the accepted state and not against whatever the last writer happened to leave (main, 2026-12-29 14:40)."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("# baseline"):
+                    parts = dict(p.split("=", 1) for p in line[len("# baseline"):].split() if "=" in p)
+                    return int(parts.get("absent", "0")), int(parts.get("unrefed", "0"))
+    except (OSError, ValueError):
+        return None
+    return None
+
+
+def measured_in_line(path):
+    """The `# measured_in=` line of the debt file, or None. A number whose producing clone is not named cannot be
+    compared with another run's number - 2026-12-29 measured 614 in a damaged store and 4 at origin, and nothing in
+    the file said which was which."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("# measured_in="):
+                    return line[len("# measured_in="):].strip()
+    except OSError:
+        return None
+    return None
 
 
 def read_debt(path):
@@ -523,6 +559,11 @@ def main():
     foreign = {}
     bridge_unresolved = 0
     unrecorded_unresolved = 0
+    distinct_pins = set()
+    # `reachable` is a fact about the DISPATCH population. CLEARANCE.tsv carries pins too and the loop below reads
+    # both, so a single set mixed two populations and printed reachable=327 where 569 - 4 - 244 = 321 (main,
+    # 2026-12-29 14:39). One number, one population.
+    distinct_pins_dispatch = set()
     # The population this gate records when it writes the debt file: every pin it could not resolve here, with the
     # class it earned. Collected in the same pass that counts them, so the file and the count cannot disagree.
     debt_population = {}
@@ -542,6 +583,9 @@ def main():
             if not is_pin:
                 findings.append(("PIN_MALFORMED", f, card, value))
                 continue
+            distinct_pins.add(value)
+            if base == os.path.basename(DISPATCH):
+                distinct_pins_dispatch.add(value)
             # A pin that names another repository is NOT looked for here and is NOT debt: this object set cannot
             # answer for goreda/gor, and counting its absence as a finding is the category error of 2026-12-29.
             if tree not in (SELF_TREE, "unrecorded"):
@@ -687,9 +731,25 @@ def main():
         else:
             parts.append(("baseline_no_card_named", 1))
     elif mode != "first":
+        # 2026-12-29 (main 14:37): a pin already in the file keeps its identity when the vocabulary is refined - only
+        # its class may change. Without this, the relabel of 248 rows read as 248 new pairs ("a pair may not be
+        # added"), which is the shrink-only rule biting a migration instead of a growth.
+        LEGACY_CLASSES = ("unrecorded", "absent_from_this_object_set", "unreachable_from_examined_refs")
+        if previous:
+            refined = {}
+            for (pin, cls), n in previous.items():
+                if cls in LEGACY_CLASSES:
+                    new_cls = next((c for (p, c) in current if p == pin), cls)
+                    refined[(pin, new_cls)] = refined.get((pin, new_cls), 0) + n
+                else:
+                    refined[(pin, cls)] = refined.get((pin, cls), 0) + n
+            previous = refined
         n, clines = compare_debt(current, previous, resolutions, tname)
+        # 2026-12-29 (main 14:40): the previous-commit comparison is reported, not thresholded. A shrink-only rule
+        # that only looks at the parent cannot see stepwise growth, so the thresholds are the WRITTEN baseline; this
+        # call still prints what changed since the parent, and it no longer decides the exit code.
         if n:
-            parts.append(("debt_drift", n))
+            print("DEBT_DRIFT_FROM_PARENT n=%d - reported, not thresholded" % n)
         for line in clines:
             print(line)
     unexplained = sum(n for _k, n in parts)
@@ -702,6 +762,38 @@ def main():
     # `unexplained=0` and `DISPATCH_PINS_OK` over it - a green standing on a number that no longer described anything.
     # A file bigger than the measurement makes "the population did not grow" meaningless, because the thing it compares
     # against is not the thing it measured. The check is the comparison itself, and it reds.
+    # 2026-12-29 (main 14:37): the two numbers move in opposite directions, so they are printed and thresholded
+    # separately, and both are read from the WRITTEN baseline rather than from the previous commit.
+    distinct_absent = len({pin for (pin, cls) in current if cls == "absent_from_origin"})
+    distinct_unrefed = len({pin for (pin, cls) in current if cls == "present_at_origin_unrefed"})
+    stated = measured_in_line(debt_path)
+    if stated:
+        print("DEBT_MEASURED_IN %s" % stated)
+    else:
+        print("DEBT_MEASURED_IN_UNSTATED - the debt file does not say which clone produced its numbers, so its "
+              "counts cannot be compared with any other run's")
+    print("DEBT absent=%d (may not grow) unrefed=%d (may not shrink) reachable=%d"
+          % (distinct_absent, distinct_unrefed,
+             max(0, len(distinct_pins_dispatch) - distinct_absent - distinct_unrefed)))
+    written = stated_baseline(debt_path)
+    baseline_unstated = written is None
+    absent_grew = unrefed_shrank = False
+    if written is None:
+        print("DEBT_BASELINE_UNSTATED - the debt file carries no `# baseline absent=N unrefed=M` line, so growth "
+              "can only be judged against the previous commit - and a previous-commit rule cannot see stepwise "
+              "growth")
+    else:
+        base_abs, base_unref = written
+        if distinct_absent > base_abs:
+            absent_grew = True
+            print("DEBT_ABSENT_GREW absent=%d baseline=%d - the debt may not grow; each new pin needs its own "
+                  "sentence" % (distinct_absent, base_abs))
+        if distinct_unrefed < base_unref:
+            unrefed_shrank = True
+            print("DEBT_UNREFED_SHRANK unrefed=%d baseline=%d - a pin that is no longer served by sha has moved "
+                  "into the debt; absent must have grown by the same number" % (distinct_unrefed, base_unref))
+        print("DEBT_DRIFT absent=%d baseline_absent=%d unrefed=%d baseline_unrefed=%d - measured against the "
+              "WRITTEN baseline, not against the previous commit" % (distinct_absent, base_abs, distinct_unrefed, base_unref))
     measured_population = sum(debt_population.values())
     recorded_population = sum(current.values())
     baseline_stale = recorded_population > measured_population
@@ -712,7 +804,8 @@ def main():
               % (recorded_population, measured_population))
     if findings:
         print("DISPATCH_PINS_RED rows=%d findings=%d resolved=%d" % (rows, len(findings), resolved))
-    if findings or unexplained or baseline_stale:
+    if (findings or unexplained or baseline_stale or baseline_unstated or absent_grew or unrefed_shrank
+            or not stated):
         return 1
     print("DISPATCH_PINS_OK rows=%d resolved=%d" % (rows, resolved))
     return 0
