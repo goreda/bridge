@@ -56,7 +56,7 @@ INBOX-IN2TINCT.md	33	13
 LAB-BOARD.md	284	144
 OUTAGE-2026-11-20.md	9	9
 QUEUE-1NS.md	500	248
-QUEUE-IN2TINCT.md	273	177
+QUEUE-IN2TINCT.md	275	178
 QUEUE.md	34	28
 REACH.md	701	540
 RETURNS-1NS.md	5	5
@@ -225,4 +225,13 @@ docs/review/LAB-COUNTS.tsv	1	1
 docs/review/PROMOTION-1ns-297.md	3	3
 docs/rig-typecheck-research.md	1	1
 docs/run5-seek-contract.md	1	1
-TOTAL	15641	6308
+TOTAL	15643	6308
+
+# REBASING, 2026-12-29 19:07 (one cause: the desk's re-cut of in2-185's two declared corrections, and nothing else):
+#   old total       15641
+#   +2 / +1 distinct  QUEUE-IN2TINCT.md  273/177 -> 275/178   the correction record for in2-185's two lines names the gorav
+#                            commits it is correcting against (bf5e709b, and 5d90e4a7/7e9446b5 on the return
+#                            sentence) - a correction that could not name what it corrects would not be a record.
+#                            They are locators a bridge reader cannot open, which is why they are counted here and
+#                            not waved through.
+#   new total       15643   and from here it only goes down
