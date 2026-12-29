@@ -184,6 +184,47 @@ def redaction_case(kind):
                       capture_output=True, text=True, env=e, cwd=str(root))
 
 
+CORRECTION_OLD = "the base is the file at the pin 5cb5d9a"
+CORRECTION_NEW = "the base is the file at the pin 5cb5d9a, and the packet does not ship it"
+
+
+def correction_case(kind):
+    """The declared-correction branch, four ways (main, 2026-12-29).
+
+    The desk corrected `in2-185`'s base sentence - a fact about what the packet holds, not a new task - and the gate
+    refused it as a cut. The exemption is one declared line, so the negative arms are what keep it from becoming a
+    hole: a sentence nobody declared is still a cut, and a declaration that does not name this exact removed line is
+    still a cut. The locator arm proves the rule that already existed still passes untouched.
+    """
+    with tempfile.TemporaryDirectory() as d:
+        root = pathlib.Path(d)
+        (root / "docs").mkdir()
+        (root / "docs" / "DISPATCH.tsv").write_text(HEAD + "a-card\t1ns\t2026-12-29\tx\t\tdispatched\t\t\t\t\t\t\n", encoding="utf-8")
+        stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M")
+        card = root / "packets" / ("dia-" + stamp) / "a-card"
+        card.mkdir(parents=True)
+        if kind == "locator":
+            old, new = "the blob 1a2b3c4 sits at the path", "the blob [product blob] sits at the path"
+        else:
+            old, new = CORRECTION_OLD, CORRECTION_NEW
+        (card / "TASK.md").write_text("# a-card\n%s\n" % old, encoding="utf-8")
+        (root / "QUEUE-1NS.md").write_text("# QUEUE-1NS\n\n| `a-card` | `packets/dia-%s/a-card` | `private` | ready |\n" % stamp, encoding="utf-8")
+        env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t")
+        for cmd in (["git", "init", "-q", "-b", "main"], ["git", "add", "-A"], ["git", "commit", "-qm", "base"]):
+            sp.run(cmd, cwd=str(root), env=env, check=True, capture_output=True)
+        if kind in ("declared", "mismatch"):
+            target = old if kind == "declared" else "a line this packet never carried"
+            (root / "QUEUE-DESK.md").write_text(
+                "# QUEUE-DESK\n\nCORRECTION packets/dia-%s/a-card line=\"%s\" :: the packet does not ship the export "
+                "and the base is named by its pin\n" % (stamp, target), encoding="utf-8")
+        (card / "TASK.md").write_text("# a-card\n%s\n" % new, encoding="utf-8")
+        sp.run(["git", "add", "-A"], cwd=str(root), env=env, check=True, capture_output=True)
+        sp.run(["git", "commit", "-qm", "correct"], cwd=str(root), env=env, check=True, capture_output=True)
+        e = dict(env, CUT_ROOT=str(root), CUT_REF_RANGE="HEAD~1...HEAD")
+        return sp.run([sys.executable, str(pathlib.Path(__file__).resolve().parent / "check-cut-is-queued.py"), "--ref"],
+                      capture_output=True, text=True, env=e, cwd=str(root))
+
+
 def main():
     red, green = case(False), case(True)
     c_red, c_green = committed_case(False), committed_case(True)
@@ -223,6 +264,19 @@ def main():
     proper_ok = proper.returncode == 0 and "CUT_QUEUED_REDACTION blocks=1" in proper.stdout
     print(("PASS" if proper_ok else "FAIL") + f" proper-redaction-passes={proper.returncode}")
     ok = ok and near_ok and clean_ok and proper_ok
+    loc = correction_case("locator")
+    loc_ok = loc.returncode == 0 and "CUT_QUEUED_CORRECTION" in loc.stdout
+    print(("PASS" if loc_ok else "FAIL") + f" correction-locator-substitution={loc.returncode}")
+    und = correction_case("undeclared")
+    und_ok = und.returncode != 0 and "CUT_QUEUED_CORRECTION_REFUSED" in und.stdout
+    print(("PASS" if und_ok else "FAIL") + f" correction-undeclared-sentence-is-red={und.returncode}")
+    dec = correction_case("declared")
+    dec_ok = dec.returncode == 0 and "CUT_QUEUED_CORRECTION_DECLARED" in dec.stdout
+    print(("PASS" if dec_ok else "FAIL") + f" correction-declared-sentence-passes={dec.returncode}")
+    mis = correction_case("mismatch")
+    mis_ok = mis.returncode != 0 and "CUT_QUEUED_CORRECTION_REFUSED" in mis.stdout
+    print(("PASS" if mis_ok else "FAIL") + f" correction-declaration-that-names-another-line-is-red={mis.returncode}")
+    ok = ok and loc_ok and und_ok and dec_ok and mis_ok
     print("TEST_CUT_QUEUED_" + ("OK" if ok else "FAILED"))
     return 0 if ok else 1
 

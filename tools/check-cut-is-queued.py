@@ -25,6 +25,7 @@ flags a fresh cut that nobody queued, not the history of every cut that has sinc
 Exit 0 green, 1 red.
 """
 import datetime
+import hashlib
 import os
 import pathlib
 import re
@@ -301,8 +302,81 @@ def redaction(base):
 
 PLACEHOLDERS = ("[product blob]", "[product path]", "[product pin]")
 
+# 2026-12-29 (main): a card line may also be corrected when the push carries a DECLARATION for that exact line -
+# a queue file names the packet, the removed line VERBATIM, and the reason - and the added line carries no new work.
+# Narrow on purpose: the locator substitution below is unchanged, and a sentence nobody declared is still a cut.
+# Why it exists: the desk corrected `in2-185`'s base sentence from "Base export: files/..." to "the base is named by
+# sha256", which is a fact about what the packet holds, and the gate refused it as a cut. The line is carried verbatim
+# rather than by digest because a published sha256 of text this tree does not carry is itself a locator the
+# public-locator gate refuses.
+DECLARED = re.compile(r'^CORRECTION (\S+) line="(.*)" :: (\S.*)$')
+DECLARED_USED = []
+PATH_TOKEN = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_./-]*\.(?:md|txt|py|sh|swift|json|tsv|csv|yml|yaml)")
+DIGEST = re.compile(r"\b[0-9a-f]{64}\b")
 
-def correction_lines(pairs):
+
+def line_sha(line):
+    """The identity of a line, printed on a declaration line so a reader can find it without counting characters."""
+    return hashlib.sha256(line.encode("utf-8")).hexdigest()[:12]
+
+
+def declarations():
+    """{(packet dir, the removed line verbatim): reason} read from the queue files at this tree's root.
+
+    The declaration is evidence in the tree, never a word in a commit message: the same rule the redaction marker
+    follows. The removed line is carried verbatim rather than by digest - a published sha256 of text this tree does
+    not carry is itself a locator the public-locator gate refuses - and it must match byte for byte.
+    """
+    out = {}
+    for q in sorted(ROOT.glob("QUEUE-*.md")):
+        try:
+            text = q.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        for line in text.split("\n"):
+            m = DECLARED.match(line.strip())
+            if m:
+                out[(m.group(1), m.group(2))] = m.group(3)
+    return out
+
+
+def packet_holds(packet, token):
+    """Whether a file this packet carries contains this token."""
+    for f in sorted((ROOT / packet).rglob("*")):
+        if not f.is_file() or f.name == "MANIFEST.tsv":
+            continue
+        try:
+            if token in f.read_text(encoding="utf-8", errors="replace"):
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def declared(path, old, new, decls):
+    """(ok, reason) for one changed line: declared verbatim, and the added line asks for no new work.
+
+    "No new work" is measured, not judged: the added line may name no path the removed line did not already name,
+    and may carry no digest the packet does not already hold. A promise to produce a file, or a fresh identity,
+    fails both and stays a cut.
+    """
+    packet = path.rsplit("/", 1)[0] if "/" in path else path
+    reason = decls.get((packet, old)) if decls else None
+    if reason is None:
+        return False, "no declaration carries this line verbatim"
+    if not reason.strip():
+        return False, "the declaration carries no reason"
+    invented = sorted(set(PATH_TOKEN.findall(new)) - set(PATH_TOKEN.findall(old)))
+    if invented:
+        return False, "the added line names a path the removed line did not: %s" % ", ".join(invented[:3])
+    for d in sorted(set(DIGEST.findall(new)) - set(DIGEST.findall(old))):
+        if not packet_holds(packet, d):
+            return False, "the added line carries a digest the packet does not hold: %s" % d
+    DECLARED_USED.append((packet, old[:60]))
+    return True, "ok"
+
+
+def correction_lines(pairs, decls=None):
     """(ok, reason). A substitution of locators is a correction, not a cut. Per LINE, three conditions.
 
     2026-12-26 (main): the gate read any modified card as a re-cut, which was right until the desk had to take product
@@ -323,17 +397,21 @@ def correction_lines(pairs):
     """
     if not pairs:
         return False, "no changed line pair"
-    for _path, old, new in pairs:
+    for path, old, new in pairs:
         if old is None:
             return False, "a line is added with no line removed beside it: %r" % new[:70]
         rx = re.escape(new)
         for ph in PLACEHOLDERS:
             rx = rx.replace(re.escape(ph), r"(.+?)")
         m = re.fullmatch(rx, old)
-        if not m:
-            return False, "an added line is not the removed line with locators substituted: %r" % new[:70]
-        if any(g is None or g == "" for g in m.groups()):
-            return False, "a placeholder covers nothing in the removed line: %r" % new[:70]
+        if m:
+            if any(g is None or g == "" for g in m.groups()):
+                return False, "a placeholder covers nothing in the removed line: %r" % new[:70]
+            continue
+        dok, why = declared(path, old, new, decls)
+        if not dok:
+            return False, ("an added line is not the removed line with locators substituted, and %s: %r"
+                           % (why, new[:70]))
     return True, "ok"
 
 
@@ -364,7 +442,7 @@ def correction(base):
         # Every added line stands alone: nothing was removed, so no correction was attempted and the word refused
         # would again be printed on a run that refused nothing (measured 2026-12-27 on the newest real cut).
         return False, set(), 0, 0, "nothing removed"
-    ok, reason = correction_lines(pairs)
+    ok, reason = correction_lines(pairs, declarations())
     if not ok:
         return False, set(), 0, 0, reason
     packets = {"/".join(p.split("/")[:2]) for p, _o, _n in pairs if p.count("/") >= 1}
@@ -439,8 +517,12 @@ def ref_dirs():
     if cor_ok:
         # A correction is not a cut. Named on the line with its counts, so the exemption is visible in every run
         # rather than remembered by whoever wrote it.
-        print("CUT_QUEUED_CORRECTION files=%d lines=%d packets=%d (a diff that only replaces a locator with a "
-              "placeholder is a correction, not a cut)" % (cor_files, cor_lines, len(cor_packets)))
+        print("CUT_QUEUED_CORRECTION files=%d lines=%d packets=%d declared=%d (a diff that only replaces a locator "
+              "with a placeholder, or rewrites a line a queue file declares by sha256, is a correction, not a cut)"
+              % (cor_files, cor_lines, len(cor_packets), len(DECLARED_USED)))
+        for packet, head in sorted(DECLARED_USED):
+            # Named per line in every run, so the exemption is visible rather than remembered.
+            print("CUT_QUEUED_CORRECTION_DECLARED packet=%s line=%r" % (packet, head))
         kept = [p for p in kept if "/".join(p.split("/")[:2]) not in cor_packets]
     elif kept and not NEAR_MISS_REFUSED and cor_reason not in ("no diff", "no changed line pair", "nothing removed"):
         NEAR_MISS_REFUSED.append("correction: %s" % cor_reason)
