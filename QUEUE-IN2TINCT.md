@@ -1706,3 +1706,20 @@ return artifact exists anywhere in the tree.
 
 RULE, from 2026-12-29: a row may not carry `stale`. Either its return is filed under `returns/<id>/` or the row is
 closed here, by name, with its reason. A state that is neither is how seven cards sat unowned for seventeen days.
+
+## 2026-12-29 18:10 - ten packets name a base export they do not carry; the one that is open is corrected here
+
+Measured on this tree at `8d8ad4e63`, over the packets that carry `BASE-SHA256.txt` and no `files/` directory (26 of
+759 packet-shaped directories): 17 never mention `files/` at all - the pin+sha form - and **10 name a
+`files/base-<X>.swift` export the packet does not hold**. The tree's practice is pin+sha, and 17 packets that ran
+carry it, so the sentence is stale rather than the packet being incomplete. "An export ships with the packet" is NOT
+declared as a rule: it would mark ten cards incomplete and stop work that has already run.
+
+The ten, with what the tree says about each:
+- `packets/dia-20261210-1425/in2-185` - **open** (its `returns/in2-185` holds the 11-line template only). CORRECTED
+  here: the line now names the base through `BASE-SHA256.txt` and no longer promises an export.
+- `packets/dia-20261210-1405/1ns-218` - 0 files under `returns/1ns-218` and no state cell found; **undetermined**,
+  left untouched until its state is read from the queue that owns it.
+- `1ns-219`, `1ns-220`, `1ns-221`, `1ns-222`, `1ns-223` - returned (16, 7, 8, 8 and 18 files under `returns/<id>`);
+  card closed, stale sentence recorded, no edit.
+- `in2-183`, `in2-184` - returned and closed on their own logs; stale sentence recorded, no edit.
