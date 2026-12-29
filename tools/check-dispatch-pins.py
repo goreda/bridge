@@ -224,6 +224,22 @@ def measured_in_line(path):
     return None
 
 
+def stated_pins(path):
+    """(total, reachable, unrefed, absent) from the `# measured_in=` line, or None when it states no breakdown.
+
+    The file's own account of its own population, and nothing outside it: the total it writes must be the sum of the
+    components it writes, and the rows it carries must be exactly the unrefed and absent it writes. A file that grew a
+    row nobody measured disagrees with its own sentence, and the disagreement is what the check reads."""
+    line = measured_in_line(path)
+    if not line:
+        return None
+    m = re.search(r"pins\s+(\d+)\s*=\s*(\d+)\s+reachable\s*\+\s*(\d+)\s+present_at_origin_unrefed"
+                  r"\s*\+\s*(\d+)\s+absent_from_origin", line)
+    if not m:
+        return None
+    return tuple(int(x) for x in m.groups())
+
+
 def read_debt(path):
     if not path or not os.path.isfile(path):
         return {}, []
@@ -623,7 +639,19 @@ def main():
             return 2
         rows_out = sorted(debt_population.items(), key=lambda kv: (kv[0][1], kv[0][0]))
         total = sum(n for (_, _), n in rows_out)
-        text = "pin\tclass\tcount\n" + "".join("%s\t%s\t%d\n" % (pin, cls, n) for (pin, cls), n in rows_out)
+        # 2026-12-29 (main 15:02): the writer carried its own header and dropped every comment line it did not
+        # recognise. Its first prepush run after 11e landed (8d4772a37) took `# measured_in=` out of the file, and the
+        # gate then read the file as unstated - the writer destroyed the line that says which clone produced the
+        # numbers it was merging. The comments are the file's own account of itself: carry every `#` line through, in
+        # the order it was found, and merge only the data rows.
+        carried = []
+        try:
+            with open(target, encoding="utf-8") as fh:
+                carried = [line for line in fh.read().splitlines() if line.startswith("#")]
+        except OSError:
+            carried = []
+        text = ("".join(line + "\n" for line in carried) + "pin\tclass\tcount\n"
+                + "".join("%s\t%s\t%d\n" % (pin, cls, n) for (pin, cls), n in rows_out))
         try:
             with open(target, "w", encoding="utf-8") as fh:
                 fh.write(text)
@@ -797,17 +825,30 @@ def main():
                   "into the debt; absent must have grown by the same number" % (distinct_unrefed, base_unref))
         print("DEBT_DRIFT absent=%d baseline_absent=%d unrefed=%d baseline_unrefed=%d - measured against the "
               "WRITTEN baseline, not against the previous commit" % (distinct_absent, base_abs, distinct_unrefed, base_unref))
-    measured_population = sum(debt_population.values())
-    recorded_population = sum(current.values())
-    baseline_stale = recorded_population > measured_population
-    if baseline_stale:
-        print("DEBT_BASELINE_STALE baseline=%d measured=%d - the debt file records more unresolved pins than this run "
-              "measured, so the comparison it feeds is against a population that no longer exists; the file is the "
-              "record and this run cannot shrink it, so a run that can show the pins resolved has to rewrite it"
-              % (recorded_population, measured_population))
+    # 2026-12-29 (main 15:02): `DEBT_BASELINE_STALE` is gone from the code and stays in the record with its reason.
+    # It compared two populations: the debt file's whole ledger (248 pins / 614 occurrences, measured at bm6 across
+    # every tree) against this run's routing-scoped subset (`pin_tree=goreda/bridge` plus the rows that never recorded
+    # a tree). Once the ledger recorded its trees, those two numbers could never agree again, so the check redded
+    # forever on a comparison that had stopped meaning anything - a number read without its scope, again.
+    # Its job narrows to the file's own account of itself: the pin total written in `# measured_in=` must be the sum of
+    # the components that same line states, and the rows the file carries must be exactly the unrefed and absent it
+    # states. One population, one file, nothing outside it. A phantom row makes the file disagree with its own
+    # sentence (253 + 321 = 574 != 569) and this reds on it. Growth and shrink are DEBT_ABSENT_GREW and
+    # DEBT_UNREFED_SHRANK, which read the written baseline.
+    total_disagrees = False
+    stated_pins_line = stated_pins(debt_path)
+    if stated_pins_line is not None:
+        stated_total, stated_reach, stated_unref, stated_abs = stated_pins_line
+        if (stated_total != stated_reach + stated_unref + stated_abs
+                or distinct_unrefed != stated_unref or distinct_absent != stated_abs):
+            total_disagrees = True
+            print("DEBT_TOTAL_DISAGREES_WITH_STATED stated_pins=%d stated_components=%d+%d+%d file_unrefed=%d "
+                  "file_absent=%d - the file's own sentence and the file's own rows disagree, so one of the two was "
+                  "written by a run that measured something else"
+                  % (stated_total, stated_reach, stated_unref, stated_abs, distinct_unrefed, distinct_absent))
     if findings:
         print("DISPATCH_PINS_RED rows=%d findings=%d resolved=%d" % (rows, len(findings), resolved))
-    if (findings or unexplained or baseline_stale or baseline_unstated or absent_grew or unrefed_shrank
+    if (findings or unexplained or total_disagrees or baseline_unstated or absent_grew or unrefed_shrank
             or not stated):
         return 1
     print("DISPATCH_PINS_OK rows=%d resolved=%d" % (rows, resolved))

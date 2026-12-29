@@ -404,10 +404,58 @@ def case_baseline_unstated():
     return ("16-baseline-unstated", ok, "rc=%d %s" % (out.returncode, line[0] if line else out.stdout[-200:]))
 
 
+def case_writer_keeps_comments():
+    """17 - the writer merges data rows and carries the file's own `#` lines through, byte for byte.
+
+    The failing arm is the old writer's output: header first, comments gone. That file is refused as unstated, which
+    is what happened at 8d4772a37 when the first prepush run after 11e landed dropped `# measured_in=`."""
+    root = tempfile.mkdtemp()
+    make_repo(root)
+    pin = absent_pin()
+    # the ledger holds the pin the file accounts for, so the pass that writes the file measures exactly one pin
+    write_dispatch(root, [dispatch_row("card-a", pin)])
+    path = write_debt(root, [(pin, "absent_from_this_object_set", 1)],
+                      measured_in="test-clone @ 17 (pins 1)", baseline=(0, 0))
+    with open(path, encoding="utf-8") as fh:
+        before = fh.read()
+    commit(root, "B: a debt file that carries its own account")
+    gate(root, "--write-debt", path)
+    with open(path, encoding="utf-8") as fh:
+        after = fh.read()
+    roundtrip = before == after
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(DEBT_HEADER + "\n" + "%s\tabsent_from_this_object_set\t1\n" % pin)
+    stripped = gate(root)
+    ok = roundtrip and stripped.returncode == 1 and "DEBT_MEASURED_IN_UNSTATED" in stripped.stdout
+    return ("17-writer-keeps-comments", ok,
+            "roundtrip=%s rc_after_strip=%d" % (roundtrip, stripped.returncode))
+
+
+def case_total_disagrees_with_stated():
+    """18 - the file's stated total must be the sum of its stated components and its own rows.
+
+    A phantom row makes the file disagree with its own sentence: two unrefed rows against a sentence that accounts
+    for two, plus a third row, reds. The same sentence over a file that matches it passes."""
+    stated = "test-clone @ 18 (pins 3 = 1 reachable + 2 present_at_origin_unrefed + 0 absent_from_origin)"
+    rows = [("a" * 40, "present_at_origin_unrefed", 1), ("b" * 40, "present_at_origin_unrefed", 1)]
+    root = tempfile.mkdtemp()
+    _debt_repo(root, rows, measured_in=stated)
+    clean = gate(root)
+    root2 = tempfile.mkdtemp()
+    _debt_repo(root2, rows + [("c" * 40, "present_at_origin_unrefed", 1)], measured_in=stated)
+    ghost = gate(root2)
+    line = [l for l in ghost.stdout.splitlines() if l.startswith("DEBT_TOTAL_DISAGREES_WITH_STATED")]
+    ok = clean.returncode == 0 and bool(line) and ghost.returncode == 1
+    return ("18-total-disagrees-with-stated", ok,
+            "clean_rc=%d ghost_rc=%d %s" % (clean.returncode, ghost.returncode,
+                                            line[0] if line else ghost.stdout[-200:]))
+
+
 CASES = [case_summary_line, case_unmeasured_class, case_fixture_pin_unresolved, case_coordinate_refused,
          case_total_grew, case_swapped_pair, case_pair_slid, case_first_landing, case_resolution_record,
          case_pin_tree_routes, case_measured_in_stated, case_measured_in_unstated,
-         case_unrefed_shrank, case_debt_counts_by_class, case_baseline_drift, case_baseline_unstated]
+         case_unrefed_shrank, case_debt_counts_by_class, case_baseline_drift, case_baseline_unstated,
+         case_writer_keeps_comments, case_total_disagrees_with_stated]
 
 
 def main():

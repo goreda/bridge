@@ -1,8 +1,9 @@
-pin	class	count
-# `not our ref` and no ref carries it.
+# measured_in=bm6 @ 56ae0130 (URL clone; pins 569 = 321 reachable + 244 present_at_origin_unrefed + 4 absent_from_origin)
 # baseline absent=4 unrefed=244
-# by sha today and no ref carries it, so a gc makes it absent. absent_from_origin is the DEBT: GitHub answers
 # reachable pins are not debt and are not in this file. present_at_origin_unrefed is a RISK: the object is served
+# by sha today and no ref carries it, so a gc makes it absent. absent_from_origin is the DEBT: GitHub answers
+# `not our ref` and no ref carries it.
+pin	class	count
 029ae9b836062b424f4db2bcfb684b5bcfac6205	present_at_origin_unrefed	1
 02a3b76d558fda551630aac617974f4033cf4281	present_at_origin_unrefed	1
 033f56c1ca4d3afd93e5960296e9d6731aa7a274	present_at_origin_unrefed	1
@@ -251,4 +252,3 @@ fc6c85e3532a51f0783ef20ed8c40afab4a273c7	present_at_origin_unrefed	1
 fd7094b73c7732bf9d6d6b1a2dc6831193d42d83	present_at_origin_unrefed	4
 fe96882c9263c896e7b3917bb4f4f008b22d8118	present_at_origin_unrefed	2
 fe9da1f82b0d3f69df8a54a1ef7ba96bf0b43e1f	present_at_origin_unrefed	1
-pin	class	count
