@@ -772,9 +772,12 @@ def main():
     else:
         print("DEBT_MEASURED_IN_UNSTATED - the debt file does not say which clone produced its numbers, so its "
               "counts cannot be compared with any other run's")
+    # 2026-12-29 (main 14:58): `reachable` is the ledger's pins MINUS the pins the file names, not the ledger count
+    # minus two file counts. The two differ the moment the file carries a pin the ledger does not: five phantom rows
+    # printed `unrefed=249 reachable=316` over a 569-pin ledger, i.e. a file defect silently moved a measurement.
+    file_pins = {pin for (pin, _cls) in current}
     print("DEBT absent=%d (may not grow) unrefed=%d (may not shrink) reachable=%d"
-          % (distinct_absent, distinct_unrefed,
-             max(0, len(distinct_pins_dispatch) - distinct_absent - distinct_unrefed)))
+          % (distinct_absent, distinct_unrefed, len(distinct_pins_dispatch - file_pins)))
     written = stated_baseline(debt_path)
     baseline_unstated = written is None
     absent_grew = unrefed_shrank = False
