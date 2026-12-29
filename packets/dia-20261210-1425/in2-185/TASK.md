@@ -3,7 +3,7 @@
 Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 Issued under block dia-20261210-1425.
 
-Target tree: goreda/gorav. Source: `Sources/GorAVSubtitles/SubtitleTrack.swift` at gorav main tip 5cb5d9a, sha256 `85a87a25baa705963b664a6ccba24b0a90cadb8f452ed0bfa29c72247b944d4c` in BASE-SHA256.txt. The base is NAMED here, not shipped in the packet: that is the pin+sha form, and 22 of the 26 packets in this tree that carry it hold a real return under `returns/<id>` (three hold the unfilled template, one holds nothing).
+Target tree: goreda/gorav. Source: `Sources/GorAVSubtitles/SubtitleTrack.swift` at gorav commit `5cb5d9a27a095a4215bed7be640254c5dc655c81` - the decoder-only candidate tree, NOT main: its package is `GorAVDecoderOnlyCandidate` and its own subject line says it is not a production replacement, sha256 `85a87a25baa705963b664a6ccba24b0a90cadb8f452ed0bfa29c72247b944d4c` in BASE-SHA256.txt. The base is NAMED here, not shipped in the packet: that is the pin+sha form, and 22 of the 26 packets in this tree that carry it hold a real return under `returns/<id>` (three hold the unfilled template, one holds nothing).
 
 ## Why this card exists
 
