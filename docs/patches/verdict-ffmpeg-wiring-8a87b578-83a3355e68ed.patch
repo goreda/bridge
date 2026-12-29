@@ -1,0 +1,71 @@
+# status: applied to goreda/bridge on top of 7fe5d05a2 (the ffmpeg tree is resolved or the typecheck arm fails explicitly)
+--- a/rig/verdict
++++ b/rig/verdict
+@@ -1486,6 +1486,36 @@
+     return True
+ 
+ 
++def ensure_ffmpeg(tree, work, requested):
++    """The ffmpeg include tree this run measures the C shim against.
++
++    Returns (path, refusal). `refusal` is "" when a tree is available. A run that has no tree cannot
++    typecheck the C shim at all, and it used to print `ffmpeg=unrecorded` and let the arm read NOT_RUN -
++    a run that could not measure reading as a run that found nothing. So the tree is staged here, once,
++    from the tree's own pin, and a failure to stage it is a FAIL whose message carries the command
++    (main, 2026-12-29).
++    """
++    if requested:
++        return requested, ""
++    out = Path(work) / "ffmpeg-include"
++    if (out / "MANIFEST.txt").is_file():
++        print("verdict: ffmpeg include tree reused from %s (MANIFEST.txt present)" % out)
++        return str(out), ""
++    stager = HERE / "swift-check" / "ffmpeg-include.sh"
++    if not stager.is_file():
++        return "", ("no ffmpeg include tree and no stager at %s, so the C shim was not measured. "
++                    "Stage one with `sh rig/swift-check/ffmpeg-include.sh --pin <gor-tree> <out-dir>` and pass "
++                    "--ffmpeg <out-dir>. This is a FAIL, not a NOT_RUN." % stager)
++    rc, out_s = run(["sh", str(stager), "--pin", str(tree), str(out)], timeout=3600)
++    if rc != 0 or not (out / "MANIFEST.txt").is_file():
++        tail = (out_s.strip().splitlines() or [""])[-1]
++        return "", ("the ffmpeg include tree could not be staged, so the C shim was not measured: "
++                    "`sh %s --pin %s %s` exited %d (%s). This is a FAIL, not a NOT_RUN." % (
++                        stager, tree, out, rc, tail[:300]))
++    print("verdict: ffmpeg include tree staged at %s from the tree's own pin" % out)
++    return str(out), ""
++
++
+ def main():
+     # Installed before the first tree write, not on it: a run killed before any stage wrote anything still has
+     # to say so and still has to leave the tree alone (main, 2026-12-25).
+@@ -1612,13 +1642,20 @@
+     tree_before = tree_state(tree)
+     if "syntax" in stages:
+         results["syntax"] = stage_syntax(tree, manifest, a.swift_home, a.jobs)
++    # The include tree is resolved before the arm runs, so the arm can never start without one and read
++    # NOT_RUN for a missing dependency (main, 2026-12-29).
++    ffmpeg_eff, ffmpeg_refusal = ensure_ffmpeg(tree, work, a.ffmpeg) if "typecheck" in stages else (a.ffmpeg, "")
+     if "typecheck" in stages:
+         if set_defect:
+             results["typecheck"] = ("NOTRUN", set_defect)
+             stubbed_modules, provenance, typecheck_stubmod = [], "", ""
++        elif ffmpeg_refusal:
++            results["typecheck"] = ("FAIL", ffmpeg_refusal)
++            print("verdict: REFUSED typecheck - " + ffmpeg_refusal)
++            stubbed_modules, provenance, typecheck_stubmod = [], "", ""
+         else:
+             status, detail, extra = stage_typecheck(tree, manifest, stubset, work, a.stub_set, a.jobs,
+-                                                    a.ffmpeg, a.swift_home, set_sha1, set_files)
++                                                    ffmpeg_eff, a.swift_home, set_sha1, set_files)
+             results["typecheck"] = (status, detail)
+             stubbed_modules = extra.get("stub-modules", [])
+             provenance = extra.get("provenance", "")
+@@ -1668,7 +1705,7 @@
+         "host %s %s swift=%s" % (socket.gethostname(), platform.machine(), swift_version(a.swift_home)),
+         "when %s" % time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+         "files-manifest %d" % len(files),
+-    ] + measure_test_dirs(tree) + [measure_ffmpeg(a.ffmpeg), measure_structure_gate(tree)] + [
++    ] + measure_test_dirs(tree) + [measure_ffmpeg(ffmpeg_eff), measure_structure_gate(tree)] + [
+     ]
+     for s in stages:
+         st, det = results.get(s, ("NOTRUN", "stage not run"))
