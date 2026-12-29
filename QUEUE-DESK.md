@@ -14,3 +14,13 @@ noticed, and it leaves this file only when its landing is recorded in `docs/DISP
 |implement-a-bare-component-word-is-not-a-product-path|desk|2026-12-25 15:00 +03|packets/dia-20261225-1500/implement-a-bare-component-word-is-not-a-product-path|none yet - cut before the landing rule, the packet carries no LANDING.txt|superseded by 06474539c - rule 4 counts and prints a path instead of refusing it, so a card whose acceptance is "every path shape stays refused" now asks for what block 2536 forbids; the packet stays where it is|
 | implement-a-ledger-pin-that-does-not-resolve-is-red | desk | 2026-12-25 07:55 +03 | packets/dia-20261225-0755/implement-a-ledger-pin-that-does-not-resolve-is-red | none yet - cut before the landing rule, the packet carries no LANDING.txt | base updated 2026-12-27 04:30 +03: `tools/check-pin-follows.py` exists and prints PIN_UNRESOLVED (cat-file -e), but it is wired into no run and its scope is live rows only. The work is to wire it into tools/bridge-prepush.sh and widen it to the pin cells of rows that are not live. |
 | implement-the-landing-helper-can-land-a-move | desk | 2026-12-25 08:01 +03 | packets/dia-20261225-0801/implement-the-landing-helper-can-land-a-move | none yet - cut before the landing rule, the packet carries no LANDING.txt | retired 2026-12-27 04:30 +03 - its own witness says the pure move FAILs; the `cannot` card carries the work |
+
+## 2026-12-29 18:50 +03 - declared correction: in2-185's base sentence
+
+The desk's patch corrects `in2-185`'s instruction line, which promised a `files/base-SubtitleTrack.swift` export the
+packet does not ship. The correction replaces it with the sha256 that `BASE-SHA256.txt` already carries. The line below
+is the declaration `check-cut-is-queued.py` reads: it names the packet, the removed line by its sha256 and its first
+characters, and the reason. The gate exempts that one line and nothing else; the added text asks for no work - no path
+the removed line did not already name, no digest the packet does not hold.
+
+CORRECTION packets/dia-20261210-1425/in2-185 line="Target tree: goreda/gorav. Source: `Sources/GorAVSubtitles/SubtitleTrack.swift` at gorav main tip 5cb5d9a. Base export: `files/base-SubtitleTrack.swift`, sha256 in BASE-SHA256.txt." :: the packet ships no `files/base-SubtitleTrack.swift` export; the base is named by its sha256 in BASE-SHA256.txt, the pin+sha form 17 packets in this tree carry, so the corrected line says that and adds no work. unresolved-hex(2026-12-29: the gorav pin 5cb5d9a names a commit in the gorav tree, which this repository cannot open)
