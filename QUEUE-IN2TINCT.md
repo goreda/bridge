@@ -1780,7 +1780,7 @@ The in2 watchdog measured the pinned commit against gorav and reported it: the p
 one the sha in `BASE-SHA256.txt` describes, byte for byte - but the commit is NOT gorav main. Its package is
 `GorAVDecoderOnlyCandidate`, its own subject line calls it a source-only proposal and not a production replacement, and
 main's package is a different size today. This tree's own `docs/gorav/EXPORT-REQUEST-20261210.md` records the same
-34.011-byte package at that commit, so the size is corroborated in the tree and not only in a message.
+34,011-byte package at that commit, so the size is corroborated in the tree and not only in a message.
 
 The three cards were therefore testing a candidate tree's base and calling it "main tip". The pins stay; the NAME is
 corrected to the full commit id plus what the commit is. The packets still ship no base bytes - the lab cannot read
