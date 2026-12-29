@@ -1712,15 +1712,26 @@ return artifact exists anywhere in the tree.
 RULE, from 2026-12-29: a row may not carry `stale`. Either its return is filed under `returns/<id>/` or the row is
 closed here, by name, with its reason. A state that is neither is how seven cards sat unowned for seventeen days.
 
-## 2026-12-29 18:10 - ten packets name a base export they do not carry; the one that is open is corrected here
+## 2026-12-29 18:10 - nine packets name a base export they do not carry; the one that is open is corrected here
 
-Measured on this tree at `8d8ad4e63`, over the packets that carry `BASE-SHA256.txt` and no `files/` directory (26 of
-759 packet-shaped directories): 17 never mention `files/` at all - the pin+sha form - and **10 name a
-`files/base-<X>.swift` export the packet does not hold**. The tree's practice is pin+sha, and 17 packets that ran
-carry it, so the sentence is stale rather than the packet being incomplete. "An export ships with the packet" is NOT
-declared as a rule: it would mark ten cards incomplete and stop work that has already run.
+Measured on this tree at `89a381a79`, over the packets that carry `BASE-SHA256.txt` and no `files/` directory (26 of
+1134 packet-shaped directories): **8 name a `files/base-<X>.swift` export the packet does not hold**, 17 refer to a
+`files/` directory the packet does not hold without naming a single base file, and 1 (`in2-185`) named an export
+until this correction and names neither now. Nine packets in all name, or named, an export they do not carry: the 8
+named below plus `in2-185`. The tree's practice is pin+sha, and 22 of the 26 carry a real return under `returns/<id>`
+(three hold the unfilled template, `1ns-218` holds nothing), so the sentence is stale rather than the packet being
+incomplete. "An export ships with the packet" is NOT declared as a rule: it would mark nine cards incomplete and stop
+work that has already run.
 
-The ten, with what the tree says about each:
+CORRECTION 2026-12-29 19:05, by the desk that measured it. This paragraph said "10 name a `files/base-<X>.swift`
+export" and "17 never mention `files/` at all", and the numbers contradicted each other: 17 + 10 is 27, not 26, and
+the two classes were meant to be disjoint. Re-measured on the tree above: the export-naming class is NINE (`in2-185`
+plus the eight below - `1ns-218`, `1ns-219`, `1ns-220`, `1ns-221`, `1ns-222`, `1ns-223`, `in2-183`, `in2-184`), and
+the 17 are a different population - the packets that mention `files/` as a directory, not as a base export. The
+second 17 ("packets that ran carry it") was a third number with no population named; it is replaced by the measured
+22 of 26 above.
+
+The nine, with what the tree says about each:
 - `packets/dia-20261210-1425/in2-185` - **open** (its `returns/in2-185` holds the 11-line template only). CORRECTED
   here: the line now names the base through `BASE-SHA256.txt` and no longer promises an export.
 - `packets/dia-20261210-1405/1ns-218` - 0 files under `returns/1ns-218` and no state cell found; **undetermined**,
