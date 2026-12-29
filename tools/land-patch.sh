@@ -35,6 +35,29 @@ if ! git apply --check "$PATCH"; then echo "land-patch: git apply --check refuse
 # Reading only index lines refused every pure rename as "the patch carries no index lines" - measured on
 # packets/dia-20261225-0801, check `a-pure-move-lands`, rc=2. So renames are read too, and their post-image is the
 # destination existing while the source is gone, with the blob unchanged when the similarity is 100%.
+# WHY THE MESSAGE NAMES THE KIND (main, 2026-12-29 10:07). One code, one exit: the script does not need to tell these
+# apart, a person does. This check caught a real class today - a read surface that appends a trailing newline to the
+# text it returns - and every firing cost a fresh investigation, because the refusal said only that two digests differ.
+# So the refusal now says which of three it was. The code stays PATCH-NOT-APPLIED and the exit stays 3.
+#
+#   trailing-space     the file and the promised post-image are equal once trailing whitespace is stripped from every
+#                      line. A carrier that appends a newline at end of file produces exactly this.
+#   replacement-char   the file carries U+FFFD (EF BF BD): the character a decoder writes over bytes that are not valid
+#                      UTF-8. For a binary that is the file dying; for text it is the carrier editing the bytes.
+#   other              neither. The digests are all this message can honestly say.
+diff_kind() {
+  _path="$1"; _post="$2"
+  if LC_ALL=C grep -qaU $'\xef\xbf\xbd' "$_path" 2>/dev/null; then
+    echo "replacement-char"; return
+  fi
+  if git cat-file -e "$_post" 2>/dev/null; then
+    if [ "$(git cat-file blob "$_post" | sed -e 's/[[:space:]]*$//')" = "$(sed -e 's/[[:space:]]*$//' "$_path")" ]; then
+      echo "trailing-space"; return
+    fi
+  fi
+  echo "other"
+}
+
 targets="$(awk '
   /^diff --git / { path = $4; sub(/^b\//, "", path); kind = "existing"; newfile = 0; deleted = 0; renamed = 0 }
   /^new file mode/ { newfile = 1 }
@@ -102,7 +125,7 @@ while IFS="$(printf '\t')" read -r path post kind from sim; do
   fi
   got="$(git hash-object "$path")"
   if [ "${got:0:${#post}}" != "$post" ]; then
-    echo "PATCH-NOT-APPLIED $path expected post-image $post got $got"
+    echo "PATCH-NOT-APPLIED $path expected post-image $post got $got kind=$(diff_kind "$path" "$post")"
     echo "land-patch: git apply exited zero but the file is not the post-image the patch names. Nothing is committed."
     exit 3
   fi
