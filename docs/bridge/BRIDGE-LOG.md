@@ -884,3 +884,15 @@ Base `90effce12`. placed 0 (product files in HEAD that no ledger row covers; HEA
 round 396 | 2026-12-28 08:06 +03 | desk seat (croupier) | **queue holds 2 card(s) cut and not landed; no new arrival**
 
 Base `7ad005bcb`. placed 0 (product files in HEAD that no ledger row covers; HEAD_REMAINDER files=0), pulled 0 (return directories with no pulled mark; returns 496 unmarked 0), deliveries 22 unrowed 0, wrong sha 0/0/0, queue pending 2 full_packet 0 not_built 2 landing_assertion 0, pin_packets_2h 2 cards_dispatched_2h 3 returns_received_2h 0, pins unbound missing 0 wrong 0, acceptance unrecorded 838 accepted-pending-landing 14 landed 10 derived-not-verified 42 unjudgeable 85 nothing-to-land 2 no-ledger 3 unmeasurable-here 65 pending-measurement 5 (these are rows=, not cards=; the ledger holds one row per dispatch, so a card that went out twice counts twice). cards_with_no_dispatch_time 9 ledger=bridge (packet directories whose card carries no dispatch time on any row of docs/DISPATCH.tsv. It reads the dispatch column, not the tree: a card sent and landed through some other path still reads as unsent here, and this count was wrong that way once today. The lab keeps its own list of unsent cards and the two are not added)
+
+CORRECTION | 2026-12-29 11:13 +03 | desk seat (croupier) | **a claim in a commit message, corrected where a reader will look for it**
+
+The claim, in commit `6d35bfefb`: that two cuts of the same rename "were not byte-identical", so only one could stand. Read as written, that says two instruments produced different bytes for the same change, and a later reader would take it as a determinism finding. It is not one.
+
+Measured in a clean worktree at `5615e7ae`, one patch at a time, naming both inputs:
+- `5615e7ae-classnames-v2` alone -> `rig/perfile` changes
+- `5615e7ae-classnames-v2` plus `5615e7ae-perfile-notrun-stdout-v1` -> `rig/perfile` changes, to a different file than the first run
+
+Two different patch sets, not two results of one patch set. The difference is the notrun patch, which also edits perfile. The file digests are on the desk's record rather than here, because a digest of a file is not a git object and this page may not carry an id that does not resolve in this repository.
+
+History is not rewritten; the record is completed. The reverts of the desk's own cut still stand, on the reason that survives: one seat cuts and another verifies, and two independent cuts of one change leave which one landed ambiguous. The lesson, recorded because it recurred five times today in one form or another: a comparison is a comparison only when both inputs are named - "A alone -> X; A+B -> Y" - or the difference reads as a property of the instrument instead of a property of the inputs.
