@@ -109,6 +109,15 @@ while : ; do
     exit 1
   fi
 
+  # prepush may commit (the unresolved-pin population, main 2026-12-29 14:25). If it did, the commit it made is part of
+  # what this push carries - otherwise the record would sit in the clone and the next reader would push it by accident.
+  moved="$(git rev-parse HEAD)"
+  if [ "$moved" != "$want" ]; then
+    echo "bridge-push: prepush committed $(git rev-parse --short "$moved"); the push carries HEAD, not the sha it started from."
+    rev="$moved"
+    want="$moved"
+  fi
+
   if git push "$target" "$rev:$ref"; then
     [ "$attempt" -gt 1 ] && echo "bridge-push: pushed on attempt $attempt of $max_attempts after the remote moved."
     record_push

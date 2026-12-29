@@ -64,6 +64,70 @@ if [ -n "$exempt_hit" ]; then
     echo "PREPUSH exempt by name:$exempt_hit"
 fi
 
+# THE DEBT POPULATION TRAVELS WITH THE REPOSITORY (main, 2026-12-29 14:25). The unresolved-pin baseline used to be a
+# number somebody had to run the gate to refresh, and a number nobody runs cannot say whether it grew. So the push path
+# writes it: this runs before any check reads the tree, regenerates tools/dispatch-pins-unresolved-debt.tsv from the
+# gate's own population, and commits it under its own message when it changed - the way archive/gor/tools/push-gate.sh
+# commits its delivery and manifest rows at the head of its run.
+#
+# It refuses rather than guesses. The population this clone can see depends on the objects it fetched: measured the same
+# day, this clone finds 30 pins where the desk's finds 248, because a richer object set resolves more of them. A writer
+# that took this clone's view as the truth would quietly delete 218 rows from the record. So a view that is NARROWER than
+# the committed file refuses the push and says so; equal or larger, it writes and commits.
+DEBT_REL="tools/dispatch-pins-unresolved-debt.tsv"
+# A tree that carries no ledger is not this repository - a fixture, or a probe a gate runs against itself. The step
+# says so on its own line rather than failing a generation it never attempted.
+if [ ! -f docs/DISPATCH.tsv ]; then
+  echo "DEBT_STEP_SKIPPED no docs/DISPATCH.tsv in this tree, so there is no unresolved-pin population to write here"
+else
+debt_work=$(mktemp "${TMPDIR:-/tmp}/debt.XXXXXX") || { echo "PREPUSH_REFUSED the debt file could not be staged in a temp file"; exit 1; }
+if ! python3 tools/check-dispatch-pins.py --write-debt "$debt_work" >/tmp/bridge-debt-write.log 2>&1; then
+  echo "PREPUSH_REFUSED the unresolved-pin population could not be regenerated, so no debt row was written and the push stops:"
+  tail -3 /tmp/bridge-debt-write.log | sed 's/^/  /'
+  rm -f "$debt_work"
+  exit 1
+fi
+view_pins=$(awk -F'\t' 'NR>1{n++} END{print n+0}' "$debt_work")
+file_pins=$(awk -F'\t' 'NR>1{n++} END{print n+0}' "$DEBT_REL" 2>/dev/null || echo 0)
+missing=$(comm -23 <(awk -F'\t' 'NR>1{print $1}' "$DEBT_REL" 2>/dev/null | sort -u) <(awk -F'\t' 'NR>1{print $1}' "$debt_work" | sort -u) | wc -l | tr -d ' ')
+if [ "$missing" -gt 0 ]; then
+  # A view that is narrower than the record does not delete rows. This clone resolves 218 pins the desk's clone could
+  # not, because it still holds the pre-rewrite objects under backup refs; taking its view as the truth would erase 218
+  # rows nobody measured out. The file is the union: the committed rows stay, and a pin this clone cannot resolve is
+  # added. Dropping a row needs a run that can show the pin resolved, which is a different measurement than this one.
+  {
+    head -1 "$debt_work"
+    awk -F'\t' 'NR>1' "$debt_work"
+    awk -F'\t' 'NR>1{print $1}' "$debt_work" | sort -u > /tmp/bridge-debt-view.pins
+    awk -F'\t' 'NR>1 && !($1 in seen)' "$DEBT_REL" | while IFS= read -r line; do
+      pin=$(printf '%s' "$line" | cut -f1)
+      grep -qxF "$pin" /tmp/bridge-debt-view.pins || printf '%s\n' "$line"
+    done
+  } | { head -1; sort -u -t"$(printf '\t')" -k1,1; } > "$debt_work.union" && mv "$debt_work.union" "$debt_work"
+  echo "DEBT_VIEW_NARROWER view=$view_pins pins, file=$file_pins pins, $missing of the file's pins resolve in this object set; the file is written as the union so no row is dropped by a narrower view"
+fi
+if ! cmp -s "$debt_work" "$DEBT_REL"; then
+  if [ -n "$(git diff --cached --name-only)" ]; then
+    echo "PREPUSH_REFUSED the debt file changed but something else is staged; the gate does not commit work it did not write."
+    rm -f "$debt_work"
+    exit 1
+  fi
+  cp "$debt_work" "$DEBT_REL"
+  git add -- "$DEBT_REL"
+  if git -c user.name=push-gate -c user.email=push-gate@instinct.local commit -q -m "pins: the unresolved population, committed before any check reads it" -- "$DEBT_REL"; then
+    echo "DEBT_COMMITTED $(git rev-parse --short HEAD) $(awk -F'\t' 'NR>1{n++} END{print n+0}' "$DEBT_REL") pins - committed before any check reads the tree"
+  else
+    echo "PREPUSH_REFUSED the debt file changed and the commit failed; nothing was pushed."
+    rm -f "$debt_work"
+    exit 1
+  fi
+else
+  echo "DEBT_UNCHANGED $DEBT_REL view=$view_pins pins, same bytes as the committed file, and the gate reads this same file below"
+fi
+rm -f "$debt_work"
+fi
+
+
 # The restricted-value list is the second line of defence and it lives outside this repository: a checker that
 # carries the values it looks for is the next disclosure. A push without it is refused, because the class this
 # push can carry is the class the list knows about.

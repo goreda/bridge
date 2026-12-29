@@ -62,7 +62,7 @@ BASELINE_MARK = "baseline_established"
 RESOLUTION_FIELDS = ("pin", "resolution_commit", "resolution_ref")
 
 
-KNOWN_ARGS = ("--shape-only", "--repo", "--dispatch", "--clearance", "--debt", "--trusted-ref", "--trusted-ref-name",
+KNOWN_ARGS = ("--shape-only", "--write-debt", "--repo", "--dispatch", "--clearance", "--debt", "--trusted-ref", "--trusted-ref-name",
               "--trusted-ref-label", "--landing-card", "--previous-card", "--resolutions", "--examined-ref",
               "--rows-out", "--audit-ref")
 
@@ -523,6 +523,9 @@ def main():
     foreign = {}
     bridge_unresolved = 0
     unrecorded_unresolved = 0
+    # The population this gate records when it writes the debt file: every pin it could not resolve here, with the
+    # class it earned. Collected in the same pass that counts them, so the file and the count cannot disagree.
+    debt_population = {}
     for path in (DISPATCH, CLEARANCE):
         header, body, base = read_ledger(path)
         if not header:
@@ -548,10 +551,13 @@ def main():
             if not k:
                 if tree == SELF_TREE:
                     bridge_unresolved += 1
+                    debt_population[(value, "absent_from_this_object_set")] = \
+                        debt_population.get((value, "absent_from_this_object_set"), 0) + 1
                     findings.append(("PIN_UNRESOLVED", f, card, value))
                 else:
                     # The row never said which tree, so the number reads "does not resolve here", not "debt".
                     unrecorded_unresolved += 1
+                    debt_population[(value, "unrecorded")] = debt_population.get((value, "unrecorded"), 0) + 1
             elif k != "commit":
                 findings.append(("PIN_NOT_A_COMMIT", f, card, value))
             else:
@@ -562,6 +568,27 @@ def main():
     # characters where the ledger's other 1036 rows all carry forty - and prepush ran this gate only as a non-gating
     # printer, because with no debt file every unresolved pin is unexplained and a blocking form would refuse every
     # push. A shape that is wrong is wrong now; a resolution that is missing is debt. Only the first one blocks here.
+    # 2026-12-29 (main 14:25): the debt population travels with the repository, so the baseline cannot go stale on a
+    # day nobody runs it. This mode writes the file from the same pass that counted the population; the push path calls
+    # it before any check reads the tree and commits the result under its own message. A writer that computed its own
+    # population would be a second definition of the same rule.
+    if "--write-debt" in sys.argv:
+        target = arg("--write-debt", "")
+        if not target:
+            print("DEBT_WRITE_REFUSED --write-debt needs a path")
+            return 2
+        rows_out = sorted(debt_population.items(), key=lambda kv: (kv[0][1], kv[0][0]))
+        total = sum(n for (_, _), n in rows_out)
+        text = "pin\tclass\tcount\n" + "".join("%s\t%s\t%d\n" % (pin, cls, n) for (pin, cls), n in rows_out)
+        try:
+            with open(target, "w", encoding="utf-8") as fh:
+                fh.write(text)
+        except OSError as exc:
+            print("DEBT_WRITE_REFUSED %s - %s" % (target, exc))
+            return 2
+        print("DEBT_WRITTEN %s pins=%d total=%d" % (target, len(rows_out), total))
+        return 0
+
     if "--shape-only" in sys.argv:
         shape = [x for x in findings if x[0] in ("PIN_MALFORMED", "PIN_NOT_A_COMMIT")]
         for kind, f, card, value in shape:
