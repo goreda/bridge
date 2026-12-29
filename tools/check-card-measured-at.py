@@ -7,9 +7,11 @@ was a measurement at a moment, and nothing on it said the moment had passed. A s
 current. So a card that cites a line number carries `files/measured-at.txt`: one line, the moment its lines were read,
 and a reader re-anchors before cutting rather than trusting a coordinate that has had time to move.
 
-The moment is looked for on the first line rather than at its start, because a card that opens "Measured
-2026-12-29T13:00+03:00" has said the same thing as one that opens with the digits - the fact is the moment, not the
-first character. The zone is required, though: a stamp without one is a number a reader in another place cannot place.
+The moment is looked for on the first five non-empty lines, headings skipped, rather than at the first character,
+because cards say it in more than one shape: one opens with the digits, one opens "Measured 2026-12-29T13:00+03:00", one
+carries a `# measured-at` heading and the moment on the line under it. All three have said the same thing, and a gate
+that refuses two of them refuses legitimate work. The zone is required, though, and a file whose moment is absent or
+zone-less is still red: a stamp without a zone is a number a reader in another place cannot place.
 
 A card cites a line number when its SPEC or README carries a `:123` shape, or when it ships a pins, anchors or scan table
 whose columns name a line. Cards cut before 2026-12-28 are left alone and counted: the rule is born today, and a card
@@ -78,11 +80,15 @@ def judge(card_dirs):
             findings.append("CARD_NO_MEASURED_AT %s cites %s and carries no files/measured-at.txt: a line number "
                             "without the moment it was read is a coordinate a reader will take for current" % (d, why))
             continue
-        first = open(f, errors="replace").read().strip().split("\n")[0].strip()
-        if not STAMP.search(first):
-            findings.append("CARD_BAD_MEASURED_AT %s files/measured-at.txt reads %r: its first line must carry the "
-                            "moment as a date, a time and a zone (Z, UTC or +HH[:MM]). A leading word is allowed; the "
-                            "zone is not optional" % (d, first[:60]))
+        lines = [l.strip() for l in open(f, errors="replace").read().split("\n")]
+        lines = [l for l in lines if l and not l.startswith("#")]
+        first = lines[0] if lines else ""
+        stamp_line = next((l for l in lines[:5] if STAMP.search(l)), None)
+        if stamp_line is None:
+            findings.append("CARD_BAD_MEASURED_AT %s files/measured-at.txt reads %r: none of its first five "
+                            "non-empty lines (headings skipped) carries the moment as a date, a time and a zone "
+                            "(Z, UTC or +HH[:MM]); a leading word is allowed, the zone is not optional"
+                            % (d, first[:60]))
     return findings, judged, older
 
 

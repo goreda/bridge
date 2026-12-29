@@ -67,6 +67,20 @@ def main():
         print(("OK  " if good else "FAIL") + " case 6b: an hours-only offset is a zone -> %s" % (f[:1] or "no findings"))
         ok &= good
 
+        heading = card(tmp, "dia-20261228-0946", "Unguarded parse at :266.\n",
+                       measured="# measured-at\n\nThis packet was cut 2026-12-29 18:45 +03.\n")
+        f, judged, _ = gate.judge([heading])
+        good = f == [] and judged == 1
+        print(("OK  " if good else "FAIL") + " case 6c: a heading over the moment is allowed -> %s" % (f[:1] or "no findings"))
+        ok &= good
+
+        buried = card(tmp, "dia-20261228-0947", "Unguarded parse at :266.\n",
+                      measured="one\ntwo\nthree\nfour\nfive\n2026-12-29 18:45 +03\n")
+        f, _, _ = gate.judge([buried])
+        good = any(x.startswith("CARD_BAD_MEASURED_AT") for x in f)
+        print(("OK  " if good else "FAIL") + " case 6d: a moment past the fifth line is still red -> %s" % (f[:1] or "nothing"))
+        ok &= good
+
         nozone = card(tmp, "dia-20261228-0950", "Unguarded parse at :266.\n", measured="2026-12-29 13:00\n")
         f, _, _ = gate.judge([nozone])
         good = any(x.startswith("CARD_BAD_MEASURED_AT") for x in f)
