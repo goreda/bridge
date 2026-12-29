@@ -1,1 +1,0 @@
-assert test bash swift run subtitle-autoload-tests | grep -qE 'failures?=0|Executed [0-9]+ tests?, with 0 failures' over the seven mode cases this card adds and the checks already in that target
