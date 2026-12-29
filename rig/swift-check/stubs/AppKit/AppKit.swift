@@ -117,7 +117,10 @@ open class NSView: NSResponder {
     open var enclosingScrollView: NSScrollView?
     open var visibleRect: NSRect { bounds }
     open var canBecomeKeyView: Bool { false }
-    open var acceptsFirstMouse: Bool { false }
+    // Established by: NSView.acceptsFirstMouse(for:) - AppKit documents it as a METHOD,
+    // `func acceptsFirstMouse(for event: NSEvent?) -> Bool`, not a property. Declared as a property it
+    // cannot be overridden by an `override func`, so a correct override reads as a compile error.
+    open func acceptsFirstMouse(for event: NSEvent?) -> Bool { false }
     open var safeAreaInsets: NSEdgeInsets { NSEdgeInsets() }
     open var effectiveAppearance: NSAppearance { NSAppearance() }
     open var trackingAreas: [NSTrackingArea] { [] }
