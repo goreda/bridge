@@ -140,9 +140,18 @@ def main(argv):
             continue
         bad += 1
         print("CARD_ACCEPTANCE_MISSING %s: %s" % (rel, why))
-    print("card_acceptance checked=%d ok=%d baselined=%d missing=%d" % (ok + exempt + bad, ok, exempt, bad))
+    checked = ok + exempt + bad
+    # 2026-12-29 (main): this gate reads packets/, and a push that changes only the ledger hands it an empty scope.
+    # It used to answer `checked=0 ... OK`, and a zero printed on the OK line reads as a pass over a question nobody
+    # asked. Zero is its own outcome, and it names where this gate looks: a reader can then see that the DISPATCH
+    # acceptance column is judged by tools/dispatch-status.py --acceptance, not here.
+    if checked == 0:
+        print("CARD_ACCEPTANCE_NOTHING_TO_MEASURE scope=packets/ checked=0 not-this-column: "
+              "no packet in scope; the ledger's acceptance column is judged by dispatch-status.py --acceptance")
+        return 0
+    print("card_acceptance checked=%d ok=%d baselined=%d missing=%d" % (checked, ok, exempt, bad))
     print("CARD_ACCEPTANCE_%s checked=%d ok=%d baselined=%d missing=%d"
-          % ("OK" if not bad else "RED", ok + exempt + bad, ok, exempt, bad))
+          % ("OK" if not bad else "RED", checked, ok, exempt, bad))
     return 0 if not bad else 1
 
 

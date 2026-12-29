@@ -223,6 +223,12 @@ run_gate python3 tools/check-packet-landing.py || { echo "PREPUSH_REFUSED check-
 run_gate python3 tools/check-card-measured-at.py --changed || { echo "PREPUSH_REFUSED check-card-measured-at.py found a new card citing a line number with no files/measured-at.txt: a coordinate without its moment reads as current"; exit 1; }
 run_gate python3 tools/check-accepted-has-a-writer.py || { echo "PREPUSH_REFUSED check-accepted-has-a-writer.py found an accepted row with no writer or a patch state whose packet holds no patch"; exit 1; }
 run_gate python3 tools/check-card-acceptance.py --changed || { echo "PREPUSH_REFUSED check-card-acceptance.py found a newly cut card with no acceptance and no acceptance due line - the record is born at the start of the work, not at its end"; exit 1; }
+# The acceptance column (main, 2026-12-29): `docs/DISPATCH.tsv` carries one of the words in
+# docs/bridge/ACCEPTANCE-VALUES.tsv, and until today the only thing that read that column was a status command
+# somebody typed. A value outside the vocabulary landed green at 3b31606ae - the cell carried a sentence where a
+# class belongs - and dispatch-status.py --acceptance was the one reader that saw it. A gate outside the set is
+# not a gate, so it is here: it refuses a row whose acceptance cell carries a word the vocabulary does not know.
+run_gate python3 tools/dispatch-status.py --acceptance || { echo "PREPUSH_REFUSED dispatch-status.py --acceptance found a row whose acceptance cell is not one of the values in docs/bridge/ACCEPTANCE-VALUES.tsv - the cell carries a class, the sentence that explains it goes in verdict_source"; exit 1; }
 run_gate python3 tools/check-cut-packet-runnable.py || { echo "PREPUSH_REFUSED check-cut-packet-runnable.py found a newly cut packet with no run.sh - a packet that cannot be run measures nothing"; exit 1; }
 # Queue admission (main, 2026-12-27). A packet may not enter the queue unless its landing has an input: an assert line,
 # a patch or a declared `kind: report`, an integrator and a target tree, and a pin. Measured before it was enforced:
