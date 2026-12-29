@@ -103,7 +103,14 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
     """(rc, rows) for one packet. The scope label rides on every line so a reader knows what was measured."""
     man = packet / 'MANIFEST.tsv'
     if not man.is_file():
-        print('PACKET_MANIFEST_FAIL scope=%s dir=%s no MANIFEST.tsv' % (scope, packet))
+        # A failure a reader cannot act on costs more than the failure. Measured 2026-12-29: this line read only
+        # "no MANIFEST.tsv", and the push that carried three such directories stopped with nothing saying which
+        # file was missing or what to do about it.
+        print('PACKET_MANIFEST_FAIL scope=%s dir=%s missing=MANIFEST.tsv' % (scope, packet))
+        print('  remedy 1: derive it from the bytes in this directory (one row per file: path, bytes, sha256, role, '
+              'state) and commit it with the packet.')
+        print('  remedy 2: if this directory is not a packet, move it out of packets/ or drop its TASK.md - a '
+              'directory under packets/ that carries a TASK.md is read as a packet by this gate.')
         return 1, 0
     rows = [l.rstrip('\n').split('\t') for l in man.read_text(encoding='utf-8').splitlines() if l.strip()]
     if not rows or rows[0] not in (['path', 'bytes', 'sha256', 'role'],
@@ -286,7 +293,7 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
              prefix_duplicate, bytes_elsewhere, readback_compared, readback_mismatch))
     return 0, len(rows) - 1
 
-FLAGS = {"--all", "--root", "--changed"}
+FLAGS = {"--all", "--root", "--changed", "--write-baseline"}
 argv = sys.argv[1:]
 # An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09).
 _bad = [a for a in argv if a.startswith("--") and a not in FLAGS]
@@ -296,6 +303,7 @@ if _bad:
     sys.exit(2)
 sweep = "--all" in argv
 changed = "--changed" in argv
+write_baseline = "--write-baseline" in argv
 root = pathlib.Path(argv[argv.index("--root") + 1]) if "--root" in argv else pathlib.Path(__file__).resolve().parent.parent
 if "--root" in argv and argv.index("--root") + 1 >= len(argv):
     print("BAD_ARG check-packet-manifest.py: --root needs a directory, so it did not run")
@@ -345,9 +353,30 @@ if sweep:
     # against their own inner manifests - a MISSING and an UNLISTED that belong to the fixture's shape, not to a
     # broken record. The population is the same two-level glob the regenerator writes, so the two tools count the
     # same packets; anything deeper is named on its own line rather than dropped in silence.
+    # ONE DEFINITION, and it is the one a reader would use: a packet-shaped directory is a directory under packets/
+    # that carries a TASK.md, at any depth. Measured 2026-12-29: `packets=` counted only directories that already had
+    # a MANIFEST.tsv, so a packet-shaped directory without one was invisible to the sweep and `not_checked=0` said the
+    # tree was clean - while --changed refused exactly those directories. Two definitions, one green and one red, over
+    # the same tree.
+    # A path under a `files/` component is PAYLOAD, never a packet: a packet's own fixture tree can be shaped like
+    # packets/ all the way down (1ns-bridge-ledger-audit-01 ships files/audit/fixture/tree/packets/dia-1/pk-a and
+    # pk-b, each with a TASK.md and a MANIFEST.tsv of made-up bytes). Measured 2026-12-29: without this exclusion the
+    # any-depth definition counted those two fixtures as packet-shaped directories and put them in the baseline.
+    shaped_all = sorted(p for p in (root / 'packets').rglob('*')
+                        if p.is_dir() and (p / 'TASK.md').is_file() and 'files' not in p.relative_to(root / 'packets').parts)
+    # The CHECKED population is every directory that carries a MANIFEST.tsv, whatever else it holds: a packet that
+    # ships a SPEC.md and no TASK.md is still a packet with a manifest to check, and the first cut of this patch
+    # narrowed the population to the shaped ones and dropped 255 manifested packets out of the sweep (measured
+    # 2026-12-29: packets=422 became 167).
+    # The CHECKED population stays the two-level glob the regenerator writes (packets/dia-<date>-<hhmm>/<card>), so
+    # this gate and the writer count the same packets and a clean tree stays green. Directories deeper than that which
+    # carry a MANIFEST.tsv are NAMED on their own line below, with their own bad count, so nothing disappears silently
+    # and nothing pre-existing turns the gate red on a tree nobody touched.
     packets = sorted(p for p in (root / 'packets').glob('dia-*/*') if p.is_dir() and (p / 'MANIFEST.tsv').is_file())
-    nested = sorted(str(m.relative_to(root)) for m in (root / 'packets').rglob('MANIFEST.tsv')
-                    if m.parent not in packets)
+    shaped_without = [p for p in shaped_all if not (p / 'MANIFEST.tsv').is_file()]
+    _pk_set = set(packets)
+    nested = sorted((m.parent for m in (root / 'packets').rglob('MANIFEST.tsv') if m.parent not in _pk_set),
+                    key=lambda p: str(p))
     bad_packets = 0
     rows_tree = 0
     present_tree = removed_tree = missing_tree = never_carried_tree = derived_state_tree = unclassified_tree = 0
@@ -418,8 +447,27 @@ if sweep:
     # 2026-12-25 (main): a rule that reports nothing when it passes is a rule nobody can tell is running.
     print("PRESENT_TRACKED scope=tree ok=%d untracked=%d" % (tracked_ok_tree, tracked_untracked_tree))
     if nested:
-        print("PACKET_MANIFEST_NOT_A_PACKET %d manifest(s) sit inside a packet rather than at a packet path and are "
-              "not counted as packets: %s" % (len(nested), ", ".join(nested)))
+        # Named AND measured. "Not counted as a packet" must not mean "not looked at": a directory deeper than a packet
+        # path that carries a MANIFEST.tsv is outside the checked population (the population stays the one the
+        # regenerator writes, so this gate and the writer count the same packets), but a reader has to see what the
+        # sweep left out and whether any of it disagrees with itself. Measured 2026-12-29 at 8d8ad4e63: 10 such
+        # directories - 2 are fixture trees inside a packet's own files/, 8 are a cards/ layout - and 4 of the 10
+        # carry a real disagreement between live bytes and their own manifest.
+        _nested_bad = 0
+        _nested_named = []
+        for _d in nested:
+            _buf = io.StringIO()
+            _out = sys.stdout
+            sys.stdout = _buf
+            try:
+                _rc, _ = check(_d, 'tree')
+            finally:
+                sys.stdout = _out
+            if _rc:
+                _nested_bad += 1
+            _nested_named.append("%s=%s" % (_d.relative_to(root), "bad" if _rc else "ok"))
+        print("PACKET_MANIFEST_NOT_A_PACKET dirs=%d bad=%d - these carry a MANIFEST.tsv deeper than a packet path and "
+              "are NOT counted as packets: %s" % (len(nested), _nested_bad, ", ".join(_nested_named)))
     # 2026-12-25 (main): a sweep run while a write is in progress reports a tree that was changing underneath it, and
     # the desk read one such total as a state (4587 rows for a tree that held 4588). Every sweep now stamps the
     # revision it read and how many paths under packets/ were uncommitted when it read them.
@@ -448,6 +496,60 @@ if sweep:
         print("PACKET_MANIFEST_NOT_PLACED %d packet(s) came back not-checked in a tree that has a checkout (%s), so "
               "the gate could not place them in a tree it could see" % (tracked_not_checked_tree, rev.stdout.strip()))
         bad_packets += tracked_not_checked_tree
+    # SHAPED BUT NOT MANIFESTED, and it is not the same population as `not_checked`. `not_checked` is "I read this
+    # packet and could not place it in a tree I could see"; this is "this directory is a packet by the tree's own shape
+    # and it carries no MANIFEST.tsv at all". Folding the second into the first hides it, which is what happened on
+    # 2026-12-29: --all printed not_checked=0 over a tree where --changed refused three directories by name.
+    shaped_rel = [str(p.relative_to(root)) for p in shaped_without]
+    baseline_file = root / 'architecture' / 'packet-manifest-baseline.tsv'
+    if write_baseline:
+        lines = [
+            "# packet-shaped directories with no MANIFEST.tsv, measured 2026-12-29 at 8d8ad4e63.",
+            "# Definition, and it is the only one this gate uses: a packet-shaped directory is a directory under",
+            "# packets/ that carries a TASK.md, at ANY depth. A directory that also carries MANIFEST.tsv is not here.",
+            "# Three numbers, because one is not enough: shaped=%d manifested=%d shaped_without_manifest=%d."
+            % (len(shaped_all), len(packets), len(shaped_rel)),
+            "# Regenerate with: python3 tools/check-packet-manifest.py --all --write-baseline",
+            "# This file only shrinks. A line that no longer describes the tree is a stale line and fails the sweep.",
+            "path",
+        ]
+        lines.extend(shaped_rel)
+        baseline_file.parent.mkdir(parents=True, exist_ok=True)
+        baseline_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        print("PACKET_MANIFEST_BASELINE_WRITTEN path=%s shaped=%d manifested=%d shaped_without_manifest=%d"
+              % (baseline_file.relative_to(root), len(shaped_all), len(packets), len(shaped_rel)))
+    else:
+        print("PACKET_MANIFEST_SHAPED scope=tree shaped=%d manifested=%d shaped_without_manifest=%d"
+              % (len(shaped_all), len(packets), len(shaped_rel)))
+        baseline = set()
+        if baseline_file.is_file():
+            baseline = {l.strip() for l in baseline_file.read_text(encoding="utf-8").splitlines()
+                        if l.strip() and not l.startswith("#") and l.strip() != "path"}
+        if not baseline_file.is_file():
+            print("PACKET_MANIFEST_BASELINE absent: %d packet-shaped director%s carries no MANIFEST.tsv and there is no "
+                  "baseline naming them; write it with: python3 tools/check-packet-manifest.py --all --write-baseline"
+                  % (len(shaped_rel), "y" if len(shaped_rel) == 1 else "ies"))
+            for name in shaped_rel[:20]:
+                print("  shaped_without_manifest %s" % name)
+        else:
+            new = sorted(set(shaped_rel) - baseline)
+            stale = sorted(baseline - set(shaped_rel))
+            if new:
+                print("PACKET_MANIFEST_SHAPED_NEW n=%d director%s became packet-shaped with no MANIFEST.tsv and the "
+                      "baseline does not name %s" % (len(new), "y" if len(new) == 1 else "ies",
+                                                     "it" if len(new) == 1 else "them"))
+                for name in new:
+                    print("  shaped_without_manifest %s missing=MANIFEST.tsv remedy: derive it from this directory's "
+                          "bytes, or stop carrying a TASK.md here" % name)
+                rc |= 1
+            if stale:
+                print("PACKET_MANIFEST_BASELINE_STALE n=%d line(s) no longer describe the tree; delete them, because "
+                      "this baseline only shrinks" % len(stale))
+                for name in stale[:20]:
+                    print("  baseline_stale %s" % name)
+                rc |= 1
+            if not new and not stale:
+                print("PACKET_MANIFEST_BASELINE ok=%d unchanged" % len(baseline))
     if bad_packets:
         print("PACKET_MANIFEST_FAIL scope=tree packets=%d rows=%d bad_packets=%d%s root=%s%s"
               % (len(packets), rows_tree, bad_packets, gap, root, stamp))
