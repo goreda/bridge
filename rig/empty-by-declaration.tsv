@@ -6,3 +6,4 @@
 #
 # Format, one per line, tab separated:  <target>	<platform>	<reason>
 # A line that no longer describes the tree (the target compiles something now) prints STALE_DECLARATION.
+GorAVMetalHarness	linux	known COVERAGE GAP, not a correct state: every source file is inside canImport(AppKit) && canImport(CoreAudio) && canImport(Metal) with no #else, so it compiles to nothing on Linux
