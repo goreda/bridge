@@ -12,6 +12,7 @@ import subprocess
 import sys
 import pathlib
 import gate_line
+import gatebase
 
 
 def changed_packet_dirs():
@@ -56,9 +57,17 @@ def main(argv):
               % (len(baseline()), BASELINE_FROZEN_AT))
         return 1
     bad = []
+    excused = []
     for d in dirs:
         root = pathlib.Path(d)
         if not root.is_dir():
+            continue
+        # A packet cut before the rule is not a new cut, and today's touch is not today's birth (main, 2026-12-29):
+        # adding a MANIFEST.tsv to a card cut on 10 December made this gate ask it for a run.sh it never had to carry.
+        # The card's own batch date decides, the excuse is printed BY NAME, and the helper is shared with every other
+        # gate that asks the same "was this newly cut" question (gatebase.cut_date).
+        if not gatebase.is_new_cut(d):
+            excused.append(d)
             continue
         if (root / "run.sh").exists():
             continue
@@ -72,6 +81,9 @@ def main(argv):
                 declared += f.read_text(encoding="utf-8", errors="replace")
         if "runnable=no reason=" not in declared and d not in baseline():
             bad.append(d)
+    for d in excused:
+        print("CUT_PACKET_RUNNABLE_BASELINED_BY_DATE %s: cut %s, before %s when the rule came in, so this gate did not "
+              "ask it for a run.sh" % (d, gatebase.cut_date(d), gatebase.CUT_RULE_FROM))
     if bad:
         for d in bad:
             print("CUT_PACKET_RUNNABLE_RED %s has no run.sh, so the packet measures nothing" % d)
