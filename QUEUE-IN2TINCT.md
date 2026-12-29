@@ -1046,7 +1046,7 @@ they already say `null`, and a fixture edited to say `0` is a test weakened to m
 ## 2026-12-12 13:48 - the delivery tree, verified by digest: the crop rules are in it, and the magnet root source is not
 
 **Tree:** `goreda/instinct`, ref **`mac-source-sync-20261103`**, prefix `archive/gor/`. The inventory is
-`archive/gor/architecture/delivery.tsv` (2,654 lines, `path sha256 mode`).
+`archive/gor/architecture/delivery.tsv` (2,654 lines, `path sha256 mode`), a path that resolves in the gor tree, named in the private key.
 
 **The read is verified, not assumed.** `archive/gor/ref-0557` (1,538 lines)
 hashes to `797a4eb1f76f59cb4b12b17257a160dccc2cf2e0cc7e027f87c8e15cf026c3b4`, which is **exactly** the
