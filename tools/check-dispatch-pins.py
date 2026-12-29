@@ -697,9 +697,22 @@ def main():
           "baseline_first_run=%d baseline_no_card_named=%d baseline_landing_commit_empty=%d"
           % (unexplained, sum(current.values()), " + ".join("%s=%d" % kv for kv in parts) or "none",
              nrefs, ncommits, tip, b_first_run, b_no_card, b_landing_empty))
+    # 2026-12-29 (main 14:34): a baseline larger than what this run measured is not a pass. The debt file carried 248
+    # rows and 614 occurrences while this clone could find one pin it could not resolve, and the gate printed
+    # `unexplained=0` and `DISPATCH_PINS_OK` over it - a green standing on a number that no longer described anything.
+    # A file bigger than the measurement makes "the population did not grow" meaningless, because the thing it compares
+    # against is not the thing it measured. The check is the comparison itself, and it reds.
+    measured_population = sum(debt_population.values())
+    recorded_population = sum(current.values())
+    baseline_stale = recorded_population > measured_population
+    if baseline_stale:
+        print("DEBT_BASELINE_STALE baseline=%d measured=%d - the debt file records more unresolved pins than this run "
+              "measured, so the comparison it feeds is against a population that no longer exists; the file is the "
+              "record and this run cannot shrink it, so a run that can show the pins resolved has to rewrite it"
+              % (recorded_population, measured_population))
     if findings:
         print("DISPATCH_PINS_RED rows=%d findings=%d resolved=%d" % (rows, len(findings), resolved))
-    if findings or unexplained:
+    if findings or unexplained or baseline_stale:
         return 1
     print("DISPATCH_PINS_OK rows=%d resolved=%d" % (rows, resolved))
     return 0

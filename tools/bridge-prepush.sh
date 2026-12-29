@@ -95,15 +95,19 @@ if [ "$missing" -gt 0 ]; then
   # not, because it still holds the pre-rewrite objects under backup refs; taking its view as the truth would erase 218
   # rows nobody measured out. The file is the union: the committed rows stay, and a pin this clone cannot resolve is
   # added. Dropping a row needs a run that can show the pin resolved, which is a different measurement than this one.
+  # The file is the record and it wins for every pin it already carries: a row's class is what the run that recorded it
+  # measured, and this clone relabelling it would change the meaning of the count (measured here: relabelling the 30
+  # overlapping rows moved `recorded` from 614 to 561 without a pin moving). The view only ADDS pins the file does not
+  # carry, and the result is sorted by pin so the file's order does not depend on who wrote it last.
   {
     head -1 "$debt_work"
-    awk -F'\t' 'NR>1' "$debt_work"
-    awk -F'\t' 'NR>1{print $1}' "$debt_work" | sort -u > /tmp/bridge-debt-view.pins
-    awk -F'\t' 'NR>1 && !($1 in seen)' "$DEBT_REL" | while IFS= read -r line; do
+    awk -F'\t' 'NR>1{print $1}' "$DEBT_REL" 2>/dev/null | sort -u > /tmp/bridge-debt-file.pins
+    awk -F'\t' 'NR>1' "$DEBT_REL" 2>/dev/null
+    awk -F'\t' 'NR>1 && !($1 in seen)' "$debt_work" | while IFS= read -r line; do
       pin=$(printf '%s' "$line" | cut -f1)
-      grep -qxF "$pin" /tmp/bridge-debt-view.pins || printf '%s\n' "$line"
+      grep -qxF "$pin" /tmp/bridge-debt-file.pins || printf '%s\n' "$line"
     done
-  } | { head -1; sort -u -t"$(printf '\t')" -k1,1; } > "$debt_work.union" && mv "$debt_work.union" "$debt_work"
+  } | { IFS= read -r header; printf '%s\n' "$header"; sort -u -t"$(printf '\t')" -k1,1; } > "$debt_work.union" && mv "$debt_work.union" "$debt_work"
   echo "DEBT_VIEW_NARROWER view=$view_pins pins, file=$file_pins pins, $missing of the file's pins resolve in this object set; the file is written as the union so no row is dropped by a narrower view"
 fi
 if ! cmp -s "$debt_work" "$DEBT_REL"; then
