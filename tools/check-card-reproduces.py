@@ -25,6 +25,11 @@ WHAT A CARD MUST CARRY, either form:
           observed-at: <product> <sha>
           persists-because: <one sentence saying why the same behaviour is believed to hold at the pinned base>
 
+A red on a card whose DISPATCH status is closed (declined-at-base, withdrawn, superseded, retired, void, refused) is
+printed as CARD_REPRODUCES_CLOSED_RED and counted in `closed_red` with its status named beside the number, and it does
+not enter the exit code: the card cannot be judged again, and its record already lives in its DISPATCH row and in
+RETURNS-1NS.md. A red on any other card - including a card with no DISPATCH row at all - enters the exit code.
+
 A card that names its base as unreproducible is not judged here: it cannot bind a reproduction to a base it does not
 name, and its own text already says so.
 
@@ -43,6 +48,42 @@ REPRO_BASE = re.compile(r"^\s*base:\s*`?(?:goreda/)?([A-Za-z0-9_.-]+)?`?\s*(?:ma
 STEP = re.compile(r"^\s*step:\s*(\S.*)$", re.M)
 OBSERVED_AT = re.compile(r"^\s*observed-at:\s*`?(?:goreda/)?([A-Za-z0-9_.-]+)?`?\s*(?:main at |main )?`?([0-9a-f]{7,40})`?", re.M)
 PERSISTS = re.compile(r"^\s*persists-because:\s*(\S.*)$", re.M)
+
+
+DISPATCH = os.path.join("docs", "DISPATCH.tsv")
+
+# A card that can never be judged again keeps its verdict visible but out of the exit code. The record already carries
+# it - its DISPATCH row and its line in RETURNS-1NS.md - so a reader who wants it still finds it; an rc held red forever
+# on a closed item is not a gate, it is an alarm nobody can clear (main, 2026-12-29 09:45).
+CLOSED = ("declined-at-base", "withdrawn", "superseded", "retired", "void", "refused")
+
+
+def dispatch_status():
+    """card -> status, read from docs/DISPATCH.tsv, or None when that file cannot be read here.
+
+    Only a status this function actually read can excuse a red. No file means nothing is excused: the gate falls back
+    to counting every red, which is the loud direction."""
+    try:
+        text = open(DISPATCH, encoding="utf-8", errors="replace").read()
+    except OSError:
+        return None
+    lines = text.splitlines()
+    if not lines:
+        return None
+    head = lines[0].split("\t")
+    try:
+        ci, si = head.index("card"), head.index("status")
+    except ValueError:
+        return None
+    out = {}
+    for line in lines[1:]:
+        parts = line.split("\t")
+        if len(parts) <= max(ci, si):
+            continue
+        card, status = parts[ci].strip(), parts[si].strip()
+        if card:
+            out[card] = status
+    return out
 
 
 def card_text(packet):
@@ -135,11 +176,22 @@ def main():
         print("CARD_REPRODUCES_NOTHING no packet in scope: no packet under packets/ carries a stamp on or after "
               "%04d-%02d-%02d" % CUT_SINCE)
         return 0
+    statuses = dispatch_status()
+    if statuses is None:
+        print("CARD_REPRODUCES_CLOSED_UNKNOWN docs/DISPATCH.tsv is not readable from here, so no card can be shown "
+              "closed and every red counts in the exit code")
     reds = not_runs = 0
+    closed = {}
     for p in packets:
         card = os.path.basename(p.rstrip("/"))
         state, reason = judge(p)
         if state == "red":
+            status = (statuses or {}).get(card, "")
+            if status in CLOSED:
+                closed[status] = closed.get(status, 0) + 1
+                print("CARD_REPRODUCES_CLOSED_RED %s (status=%s, counted for the record, not in rc): %s"
+                      % (card, status, reason))
+                continue
             reds += 1
             print("CARD_REPRODUCES_RED %s: %s" % (card, reason))
         elif state == "not_run":
@@ -147,11 +199,19 @@ def main():
             print("CARD_REPRODUCES_NOT_RUN %s: %s" % (card, reason))
         else:
             print("CARD_REPRODUCES_OK %s: %s" % (card, reason))
+    n_closed = sum(closed.values())
+    scope = ", ".join("%s=%d" % (k, closed[k]) for k in sorted(closed))
+    closed_part = (" closed_red=%d (%s; counted for the record, not in rc)" % (n_closed, scope)) if n_closed else ""
+    if len(packets) != reds + not_runs + n_closed:
+        print("CARD_REPRODUCES_GAP cards=%d red=%d not_run=%d closed_red=%d do not add up, so this run cannot be read"
+              % (len(packets), reds, not_runs, n_closed))
+        return 2
     if reds:
-        print("CARD_REPRODUCES_RED cards=%d red=%d not_run=%d" % (len(packets), reds, not_runs))
+        print("CARD_REPRODUCES_RED cards=%d red=%d not_run=%d%s" % (len(packets), reds, not_runs, closed_part))
         return 1
-    print("CARD_REPRODUCES_OK cards=%d red=0 not_run=%d - not_run means the reproduction was named and bound to the "
-          "base but NOT executed here: this gate never certifies that a claimed defect exists" % (len(packets), not_runs))
+    print("CARD_REPRODUCES_OK cards=%d red=0 not_run=%d%s - not_run means the reproduction was named and bound to the "
+          "base but NOT executed here: this gate never certifies that a claimed defect exists"
+          % (len(packets), not_runs, closed_part))
     return 0
 
 
