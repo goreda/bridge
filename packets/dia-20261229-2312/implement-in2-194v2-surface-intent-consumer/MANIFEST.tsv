@@ -1,5 +1,0 @@
-path	bytes	sha256	role	state	removed_by
-LANDING.txt	2153	d3db53b0ce20ff5c75aff81f5fca3aa0d02f4f70ff7a047e5ad8fca085536f6a	card	present	
-TASK.md	15119	c084f45e3fd4c9bbcd89f8734bbd69a0a83ec9a02bd39cba62da7176310a45d9	card	present	
-files/measured-at.txt	1354	eb2d5f5cfb338dca63c65a5f3f2bb72a06b806b6f1c11ae60b631539702f4c96	card	present	
-files/pins.tsv	803	edef6334caf2cb0eff9131bf5d97b599563b7b8c4539948129dd329f2cb7dbb7	card	present	
