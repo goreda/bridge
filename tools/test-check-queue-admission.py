@@ -74,6 +74,32 @@ arm('a packet with no patch and no report declaration is still refused',
     carried == '' and 'NO_PATCH_OR_KIND' in codes, 'carried=%r codes=%s' % (carried, codes))
 shutil.rmtree(d, ignore_errors=True)
 
-print('checks=2 fails=%d' % fails)
+# 3. THE POSITIVE CONTROL (main, 2026-12-29). The gate had never said yes: every card in the tree predates
+#    ADMIT_SINCE, so `ok` had only ever been 0 and "the gate admits nothing" and "nothing eligible has arrived" were
+#    the same reading. A rule-era packet that meets every rule must produce QUEUE_ADMITTED and verdict=OK, or the
+#    gate is only a refusal machine. The fixture is dated inside the rule's window on purpose.
+import subprocess
+root = tempfile.mkdtemp()
+pdir = os.path.join(root, 'dia-20261229-0900', 'probe-admissible')
+for rel, text in {
+    'LANDING.txt': 'assert the helper lands a move\n',
+    'MANIFEST.tsv': ('path\tbytes\tsha256\trole\tstate\tremoved_by\n'
+                     'files/fixtures/move.patch\t10\t00\tpayload\tpresent\t\n'),
+    'files/fixtures/move.patch': '--- a\n+++ b\n',
+    'files/pins.tsv': 'path\tbase\tpins\nfiles/fixtures/move.patch\t0a230557\tfiles/fixtures/move.patch\n',
+    'SPEC.json': '{"integrator": "desk", "target_tree": "gorav"}\n',
+}.items():
+    fp = os.path.join(pdir, rel)
+    os.makedirs(os.path.dirname(fp), exist_ok=True)
+    open(fp, 'w', encoding='utf-8').write(text)
+r = subprocess.run([sys.executable, os.path.join(HERE, 'check-queue-admission.py'), '--ref', pdir],
+                   capture_output=True, text=True, cwd=HERE)
+out = r.stdout + r.stderr
+arm('a rule-era packet that meets every rule is ADMITTED, so the gate can say yes',
+    r.returncode == 0 and 'QUEUE_ADMITTED' in out and 'verdict=OK' in out and 'ok=1' in out,
+    'rc=%d %s' % (r.returncode, out.strip()[-300:]))
+shutil.rmtree(root, ignore_errors=True)
+
+print('checks=3 fails=%d' % fails)
 print('SELFTEST_OK' if fails == 0 else 'SELFTEST_FAILED')
 sys.exit(1 if fails else 0)
