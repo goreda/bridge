@@ -288,9 +288,24 @@ def case_pin_tree_routes():
     trees = [l for l in out.stdout.splitlines() if l.startswith("DISPATCH_PINS_TREES")]
     debt = [l for l in out.stdout.splitlines() if l.startswith("DISPATCH_PINS_DEBT")]
     blank = [l for l in out.stdout.splitlines() if l.startswith("PIN_TREE_BLANK")]
-    ok = (bool(trees) and "unrecorded:2" in trees[0] and "goreda/gor:1" in trees[0] and "bridge:0" in trees[0]
+    # The default route reads the baseline from the debt file's own history. A repo that never committed the file
+    # is `first-run`, which is a state of its own and never zero.
+    root2 = tempfile.mkdtemp()
+    make_repo(root2)
+    write_dispatch(root2, [dispatch_row("card-only", absent_pin(), tree="goreda/bridge")])
+    commit(root2, "C: a record with no debt file at all")
+    out2 = gate(root2)
+    debt2 = [l for l in out2.stdout.splitlines() if l.startswith("DISPATCH_PINS_DEBT")]
+    first_run = bool(debt2) and "baseline_first_run=1" in debt2[0] and "baseline_landing_commit_empty=0" in debt2[0]
+    # Then the file gets one committed state, and the next run must read it instead of starting over.
+    write_debt(root, [("f" * 40, "absent_from_this_object_set", 7)])
+    commit(root, "D: a recorded population")
+    out3 = gate(root)
+    from_history = any(l.startswith("DEBT_BASELINE_FROM_HISTORY") for l in out3.stdout.splitlines())
+    ok = (first_run and from_history
+          and bool(trees) and "unrecorded:2" in trees[0] and "goreda/gor:1" in trees[0] and "bridge:0" in trees[0]
           and bool(blank)
-          and bool(debt) and "unexplained=1" in debt[0] and "baseline_missing=1" in debt[0])
+          and bool(debt) and "unexplained=1" in debt[0] and "baseline_no_card_named=1" in debt[0])
     return ("10-pin-tree-routes", ok, (trees[0] if trees else out.stdout[-300:]) + " | " + (debt[0] if debt else "")
             + " | " + (blank[0] if blank else "no PIN_TREE_BLANK"))
 

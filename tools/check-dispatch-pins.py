@@ -51,7 +51,11 @@ PIN_TREES = ("goreda/bridge", "goreda/gor", "goreda/gorav", "unrecorded")
 # --- ledger debt, first landing and shrink-only (r10) -----------------------
 DEBT_REL = "tools/dispatch-pins-unresolved-debt.tsv"
 DISPATCH_REL = "docs/DISPATCH.tsv"
-CLASSES = ("absent_from_this_object_set", "unreachable_from_examined_refs", "not_a_pin")
+CLASSES = ("absent_from_this_object_set", "unreachable_from_examined_refs", "not_a_pin", "unrecorded")
+# 2026-12-29 (main 14:21): `unrecorded` is a class the debt file may carry. A pin whose row never recorded a tree
+# is not absent from this object set - it was never looked for - so recording it under `absent_from_this_object_set`
+# would put a measured class on an unmeasured pin. It stays in the population, under its own name, so the count is
+# shrink-only and visible instead of silently dropped.
 COORD = re.compile(r"/|\.swift$|\.[A-Za-z0-9]+:\d+")
 LANDING_FIELDS = ("landing_commit", "landing_verified", "verified_at", "baseline")
 BASELINE_MARK = "baseline_established"
@@ -241,6 +245,30 @@ def debt_at(commit):
     return pairs, bad
 
 
+def debt_history_baseline():
+    """(previous_pairs, mode, lines) from the DEBT FILE's own committed history (main, 2026-12-29 14:19).
+
+    The shrink-only baseline is a NUMBER the repository carries, not a landing sha published in a cell. The old route
+    asked a DISPATCH row for `landing_commit`, and every witnessed row's cell is empty because `LANDING_SHA_PUBLISHED`
+    forbids a sha in a published cell - so the baseline could never be established and the gate could never be green.
+    A number is not a sha: publishing the population breaks no rule, and it travels with the repository instead of
+    living in one seat's sandbox (the `committer-identities.tsv` failure, main 2026-12-29 14:19).
+
+    `first-run` is a state of its own and is never read as zero: reading a first run as zero would report the whole
+    population as growth.
+    """
+    log = subprocess.run(["git", "log", "-1", "--format=%H", "--", DEBT_REL], cwd=REPO, capture_output=True, text=True)
+    shas = [x for x in log.stdout.split() if x]
+    if not shas:
+        return None, "first-run", ["DEBT_BASELINE_FIRST_RUN %s has no committed history - this run records the "
+                                   "population and cannot judge growth" % DEBT_REL]
+    text = git_show(shas[0], DEBT_REL)
+    if text is None:
+        return None, "first-run", ["DEBT_BASELINE_FIRST_RUN %s is not readable at %s" % (DEBT_REL, shas[0][:9])]
+    pairs, bad = read_debt_text(text)
+    return pairs, "previous", ["DEBT_BASELINE_FROM_HISTORY commit=%s recorded=%d" % (shas[0][:9], sum(pairs.values()))] + bad
+
+
 def baseline(trusted_ref, trusted_name, card, previous_card, label="goreda/bridge@main"):
     """(previous_pairs, mode, lines) - the baseline this landing is judged against, or why there is none.
 
@@ -258,6 +286,9 @@ def baseline(trusted_ref, trusted_name, card, previous_card, label="goreda/bridg
         return None, "missing", ["DEBT_TRUSTED_DISPATCH_ABSENT %s:%s" % (trusted_ref, DISPATCH_REL)]
     row = row_for(text, card)
     if row is None:
+        if not card:
+            return None, "missing", ["DEBT_LANDING_CARD_NOT_NAMED - no landing card was named on the command line, "
+                                     "so no row was looked up; this is an invocation defect, not a ledger one"]
         return None, "missing", ["DEBT_LANDING_ROW_ABSENT %r - the trusted ref carries no row for this card" % card]
     if not HEX40.match(row["landing_commit"]):
         return None, "missing", ["DEBT_LANDING_COMMIT_EMPTY %r" % row["landing_commit"]]
@@ -550,8 +581,22 @@ def main():
         print(line)
     tname = arg("--trusted-ref-name", "")
     label = arg("--trusted-ref-label", "goreda/bridge@main")
-    previous, mode, lines = baseline(arg("--trusted-ref", ""), tname, arg("--landing-card", ""),
-                                     arg("--previous-card", ""), label)
+    # 2026-12-29 (main 14:19): the baseline comes from the debt file's history. The card route survives only for an
+    # explicit invocation that names a card; it is no longer the default, because it depended on a published sha.
+    b_first_run = b_no_card = b_landing_empty = 0
+    card_named = arg("--landing-card", "")
+    prev_named = arg("--previous-card", "")
+    if card_named or prev_named:
+        previous, mode, lines = baseline(arg("--trusted-ref", ""), tname, card_named, prev_named, label)
+        if previous is None:
+            if any(x.startswith("DEBT_LANDING_COMMIT_EMPTY") for x in lines):
+                b_landing_empty = 1
+            else:
+                b_no_card = 1
+    else:
+        previous, mode, lines = debt_history_baseline()
+        if previous is None:
+            b_first_run = 1
     for line in lines:
         print(line)
     resolutions = read_resolutions(arg("--resolutions", ""))
@@ -576,8 +621,8 @@ def main():
     for pair in classified:
         counts[pair[1]] = counts.get(pair[1], 0) + 1
     reach = str(counts["unreachable_from_examined_refs"]) if refs else "NOT_MEASURED"
-    print("DEBT_CLASS_COUNTS absent_from_this_object_set=%d unreachable=%s not_a_pin=%d stale=%d"
-          % (counts["absent_from_this_object_set"], reach, counts["not_a_pin"], stale))
+    print("DEBT_CLASS_COUNTS absent_from_this_object_set=%d unreachable=%s not_a_pin=%d unrecorded=%d stale=%d"
+          % (counts["absent_from_this_object_set"], reach, counts["not_a_pin"], unrecorded_unresolved, stale))
     print("DEBT_CLASS_MEANING absent_from_this_object_set = not in the objects THIS clone fetched. It does not "
           "mean the pin exists nowhere: a pin that resolves in a clone holding more objects, or in the repository "
           "it names, is outside this measurement - so the class is a fact about this object set, not about the "
@@ -608,8 +653,12 @@ def main():
         print("DEBT_UNEXPLAINED_FINDINGS n=%d pairs=%d - the debt file records fewer occurrences than the findings "
               "carry" % (sum(shortfall.values()), len(shortfall)))
     if previous is None:
-        parts.append(("baseline_missing", 1))
-        print("DEBT_BASELINE_MISSING - shrink-only cannot be judged without a verified previous row")
+        if b_first_run:
+            parts.append(("baseline_first_run", 1))
+        elif b_landing_empty:
+            parts.append(("baseline_landing_commit_empty", 1))
+        else:
+            parts.append(("baseline_no_card_named", 1))
     elif mode != "first":
         n, clines = compare_debt(current, previous, resolutions, tname)
         if n:
@@ -617,9 +666,10 @@ def main():
         for line in clines:
             print(line)
     unexplained = sum(n for _k, n in parts)
-    print("DISPATCH_PINS_DEBT unexplained=%d recorded=%d (%s) scope refs=%d commits=%d tip=%s"
+    print("DISPATCH_PINS_DEBT unexplained=%d recorded=%d (%s) scope refs=%d commits=%d tip=%s "
+          "baseline_first_run=%d baseline_no_card_named=%d baseline_landing_commit_empty=%d"
           % (unexplained, sum(current.values()), " + ".join("%s=%d" % kv for kv in parts) or "none",
-             nrefs, ncommits, tip))
+             nrefs, ncommits, tip, b_first_run, b_no_card, b_landing_empty))
     if findings:
         print("DISPATCH_PINS_RED rows=%d findings=%d resolved=%d" % (rows, len(findings), resolved))
     if findings or unexplained:
