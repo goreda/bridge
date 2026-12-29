@@ -81,12 +81,30 @@ if [ ! -f docs/DISPATCH.tsv ]; then
   echo "DEBT_STEP_SKIPPED no docs/DISPATCH.tsv in this tree, so there is no unresolved-pin population to write here"
 else
 debt_work=$(mktemp "${TMPDIR:-/tmp}/debt.XXXXXX") || { echo "PREPUSH_REFUSED the debt file could not be staged in a temp file"; exit 1; }
-if ! python3 tools/check-dispatch-pins.py --write-debt "$debt_work" >/tmp/bridge-debt-write.log 2>&1; then
+python3 tools/check-dispatch-pins.py --write-debt "$debt_work" >/tmp/bridge-debt-write.log 2>&1
+debt_rc=$?
+debt_refused=""
+# 2026-12-29 (main 15:23): rc=2 is a REFUSAL, not a failure, and the two must not share one exit. The writer refuses
+# when this clone cannot reproduce the population the file records: a plain clone holds none of the 244 unrefed pins,
+# and a prepared one resolves them and would write 4 rows over 248 (measured 15:21, b81e6917 -> c3f3dd6c). In both
+# cases the file is byte for byte unchanged, so there is nothing to commit and nothing to lose, and a push that stopped
+# here would close the whole delivery line to protect a file nobody touched. Every other non-zero still stops the push:
+# a writer that crashed has not told us the file is intact.
+# Two protections, and they are not the same sentence: the union below already keeps every row the file carries (measured
+# 15:24, plain clone: `DEBT_VIEW_NARROWER view=248 pins, file=248 pins` -> `DEBT_UNCHANGED same bytes as the committed
+# file`), and this refusal backs it up. The guard does not replace the union and the union is not the guard.
+if [ "$debt_rc" -eq 2 ]; then
+  debt_refused=1
+  echo "DEBT_WRITE_REFUSED (the file is unchanged) - this clone cannot reproduce the population the file records, so the push continues on the committed file:"
+  tail -3 /tmp/bridge-debt-write.log | sed 's/^/  /'
+  rm -f "$debt_work"
+elif [ "$debt_rc" -ne 0 ]; then
   echo "PREPUSH_REFUSED the unresolved-pin population could not be regenerated, so no debt row was written and the push stops:"
   tail -3 /tmp/bridge-debt-write.log | sed 's/^/  /'
   rm -f "$debt_work"
   exit 1
 fi
+if [ -z "$debt_refused" ]; then
 # 2026-12-29: these two counted every line but the first, so once the file carried `#` lines the header and the
 # comments were printed as pins ("file=253 pins" over 248 rows). A count names the rows it counted.
 view_pins=$(awk -F'\t' '!/^#/ && $1 != "pin"{n++} END{print n+0}' "$debt_work")
@@ -137,6 +155,7 @@ if ! cmp -s "$debt_work" "$DEBT_REL"; then
   fi
 else
   echo "DEBT_UNCHANGED $DEBT_REL view=$view_pins pins, same bytes as the committed file, and the gate reads this same file below"
+fi
 fi
 rm -f "$debt_work"
 fi
