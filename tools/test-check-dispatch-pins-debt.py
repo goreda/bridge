@@ -569,13 +569,57 @@ def case_writer_reproduces_an_unrefed_row():
             "rc=%d unchanged=%s %s" % (out.returncode, before == after, out.stdout[-160:]))
 
 
+def case_writer_refuses_to_add():
+    """24 - the drop guard's twin: a write that would record a row the record does not carry is refused.
+
+    Measured 2026-12-29 15:49 on a clean clone holding 244 pins and missing 318: the write produced 603 rows over a
+    record of 248 and rc=0, so every clone wrote the ledger to its own number."""
+    root = tempfile.mkdtemp()
+    make_repo(root)
+    pin = absent_pin()
+    write_dispatch(root, [dispatch_row("card-a", pin)])
+    path = write_debt(root, [], measured_in="test-clone @ 24 (pins 0 = 0 reachable + 0 present_at_origin_unrefed "
+                                            "+ 0 absent_from_origin)")
+    commit(root, "B: a ledger whose pin this object set does not hold")
+    with open(path, encoding="utf-8") as fh:
+        before = fh.read()
+    out = gate(root, "--write-debt", path)
+    with open(path, encoding="utf-8") as fh:
+        after = fh.read()
+    ok = (out.returncode == 2 and before == after and "DEBT_WRITE_WOULD_ADD" in out.stdout
+          and "extra_pins=1" in out.stdout and "rows_written=" in out.stdout)
+    return ("24-writer-refuses-to-add", ok,
+            "rc=%d unchanged=%s %s" % (out.returncode, before == after, out.stdout[-200:]))
+
+
+def case_writer_writes_when_no_row_is_added():
+    """25 - and the same population with the row already recorded writes: the guard refuses growth, not writing."""
+    root = tempfile.mkdtemp()
+    make_repo(root)
+    pin = absent_pin()
+    write_dispatch(root, [dispatch_row("card-a", pin)])
+    path = write_debt(root, [(pin, "absent_from_this_object_set", 1)],
+                      measured_in="test-clone @ 25 (pins 1 = 0 reachable + 0 present_at_origin_unrefed "
+                                   "+ 1 absent_from_this_object_set)")
+    commit(root, "B: a ledger that already carries the row this object set measures")
+    with open(path, encoding="utf-8") as fh:
+        before = fh.read()
+    out = gate(root, "--write-debt", path)
+    with open(path, encoding="utf-8") as fh:
+        after = fh.read()
+    ok = out.returncode == 0 and before == after and "DEBT_WRITTEN" in out.stdout
+    return ("25-writer-writes-when-no-row-is-added", ok,
+            "rc=%d unchanged=%s %s" % (out.returncode, before == after, out.stdout[-200:]))
+
+
 CASES = [case_summary_line, case_unmeasured_class, case_fixture_pin_unresolved, case_coordinate_refused,
          case_total_grew, case_swapped_pair, case_pair_slid, case_first_landing, case_resolution_record,
          case_pin_tree_routes, case_measured_in_stated, case_measured_in_unstated,
          case_unrefed_shrank, case_debt_counts_by_class, case_baseline_drift, case_baseline_unstated,
          case_writer_keeps_comments, case_total_disagrees_with_stated, case_resolved_names_its_scope,
          case_pins_not_in_object_set, case_writer_refuses_missing_pins, case_writer_refuses_to_drop,
-         case_writer_reproduces_an_unrefed_row]
+         case_writer_reproduces_an_unrefed_row, case_writer_refuses_to_add,
+         case_writer_writes_when_no_row_is_added]
 
 
 def main():

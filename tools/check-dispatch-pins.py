@@ -734,6 +734,29 @@ def main():
                   "needs a class for a pin that is present here and carried by no ref before it may write this file"
                   % target)
             return 2
+        # 2026-12-29 (main 15:49): the drop guard had no symmetric twin, and the missing half is the one that grows a
+        # record. Measured on a clean clone holding 244 of the pins and missing 318: the write produced 603 rows over a
+        # record of 248 - 355 rows nobody had recorded - and rc=0. A clone with fewer objects therefore wrote a BIGGER
+        # ledger, and the same file went to a different number in every clone. A record is not a measurement of whoever
+        # ran the writer: the writer may REPRODUCE it, and a row it cannot reproduce is a refusal in both directions.
+        claimed_pins = {pin for (pin, _cls) in claimed_here}
+        extra = sorted(pin for pin in written_pins if pin not in claimed_pins)
+        if extra:
+            by_class = {}
+            extra_set = set(extra)
+            for (pin, cls), n in rows_out:
+                if pin in extra_set:
+                    by_class[cls] = by_class.get(cls, 0) + n
+            # 2026-12-29 (main 15:51): `extra` is a set of PINS and `rows_out` is a list of ROWS, and the first version of
+            # this line called both of them "rows" - the class of unit error that made `resolved=1276` read as commits and
+            # `pins=4 total=4` read as one population. Every number here carries its unit in its own name.
+            print("DEBT_WRITE_WOULD_ADD extra_pins=%d rows_written=%d record_pins=%d - none of these pins is in the "
+                  "record (%s); a writer may reproduce the record, never grow it"
+                  % (len(extra), len(rows_out), len(claimed_pins),
+                     ", ".join("%s=%d" % kv for kv in sorted(by_class.items())) or "none"))
+            print("DEBT_WRITE_REFUSED %s - not rewritten: the file stays byte for byte as it was, because this object "
+                  "set would record %d row(s) the record does not carry" % (target, len(extra)))
+            return 2
         # 2026-12-29 (main 15:02): the writer carried its own header and dropped every comment line it did not
         # recognise. Its first prepush run after 11e landed (8d4772a37) took `# measured_in=` out of the file, and the
         # gate then read the file as unstated - the writer destroyed the line that says which clone produced the
