@@ -101,13 +101,38 @@ def has_integrator_and_tree(pdir):
     return False
 
 
+def carried_patches(pdir):
+    """The patches a packet carries: its own MANIFEST first, the shallow globs after.
+
+    The glob was a guess about layout - `*.patch` and `files/*.patch` only - so a real packet with five patches at
+    files/fixtures/ read as carrying none and was refused as NO_PATCH_OR_KIND (measured 2026-12-28 on
+    packets/dia-20261225-0801/implement-the-landing-helper-can-land-a-move). The manifest is the packet's own
+    statement of its payload: a row naming a .patch is a patch at whatever depth, provided the file is really there
+    and the path stays inside the packet.
+    """
+    found = set(glob.glob(os.path.join(pdir, "*.patch"))) | set(glob.glob(os.path.join(pdir, "files", "*.patch")))
+    man = os.path.join(pdir, "MANIFEST.tsv")
+    if os.path.isfile(man):
+        for line in open(man, encoding="utf-8", errors="replace"):
+            if not line.strip() or line.startswith("#"):
+                continue
+            for cell in line.split("\t"):
+                c = cell.strip().strip("`")
+                if not c.endswith(".patch") or c.startswith("/") or ".." in c:
+                    continue
+                full = os.path.join(pdir, c)
+                if os.path.isfile(full):
+                    found.add(full)
+    return sorted(found)
+
+
 def check(pdir):
     """(codes, carried) - carried is "patch" or "report", the route the packet took through the gate."""
     codes = []
     landing = read(os.path.join(pdir, "LANDING.txt"))
     if not any(line.strip().startswith("assert ") for line in landing.splitlines()):
         codes.append("NO_ASSERT")
-    patches = glob.glob(os.path.join(pdir, "*.patch")) + glob.glob(os.path.join(pdir, "files", "*.patch"))
+    patches = carried_patches(pdir)
     carried = "patch" if patches else ("report" if declared_report(pdir) else "")
     if not patches and not carried:
         codes.append("NO_PATCH_OR_KIND")
