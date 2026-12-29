@@ -114,6 +114,10 @@ open class MLMultiArray: NSObject {
     open var count: Int { 0 }
     open var dataType: MLMultiArrayDataType { .float32 }
     open var pixelBuffer: AnyObject? { nil }
+    /// Established by: MLMultiArray.dataPointer - Core ML documents
+    /// `var dataPointer: UnsafeMutableRawPointer { get }`. The type has to be the pointer type: an
+    /// `AnyObject` here would accept `.bindMemory` and prove nothing.
+    open var dataPointer: UnsafeMutableRawPointer { UnsafeMutableRawPointer.allocate(byteCount: 1, alignment: 1) }
     open subscript(idx: Int) -> NSNumber {
         get { 0 }
         set {}
