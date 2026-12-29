@@ -833,8 +833,11 @@ def main():
         _sum = _passed + len(reused) + len(stubbed) + _excluded + _failed + _waiting + _not_attempted
         line += "empty=%d empty_by_declaration=%d not_examined=%d " % (
             len(empty_modules), len(empty_declared), len(dash_named))
-        if empty_undeclared:
-            line = re.sub(r"verdict=(compiled|green)", "verdict=error EMPTY_MODULE %s" % empty_undeclared[0], line, count=1)
+        # A stale declaration is RED, not an alarm (main, 2026-12-29): an alarm nobody reads is how four
+        # defects got through today, and the repair here is deleting one line - cheap enough to demand.
+        if empty_undeclared or stale_declaration:
+            _first = ("EMPTY_MODULE %s" % empty_undeclared[0]) if empty_undeclared else ("STALE_DECLARATION %s" % stale_declaration[0])
+            line = re.sub(r"verdict=(compiled|green)", "verdict=error %s" % _first, line, count=1)
         line += "attempted=%d passed=%d failed=%d blocked=%d excluded=%d not_attempted=%d reused=%d counts=%s " % (
             len(attempted), _passed, _failed, _waiting, _excluded, _not_attempted, len(reused),
             "OK" if _sum == len(mods) else "INCONSISTENT(%d!=%d)" % (_sum, len(mods)))
@@ -865,8 +868,9 @@ def main():
             print("apptarget: empty_by_declaration %s platform=%s reason=%s"
                   % (_m, declared_empty[_m][0], declared_empty[_m][1]))
         for _m in stale_declaration:
-            print("apptarget: STALE_DECLARATION %s - declared empty on %s (%s), but it compiles something now; "
-                  "a declaration that no longer describes the tree is a lie in the other direction"
+            print("apptarget: STALE_DECLARATION %s - declared empty on %s (%s), but it compiles something now. "
+                  "The declaration no longer describes the tree: delete its line from "
+                  "rig/empty-by-declaration.tsv. This is a red, not a note."
                   % (_m, declared_empty[_m][0], declared_empty[_m][1]))
         if dash_named:
             print("apptarget: not_examined=%d dash-named targets: %s - the module pass judges modules, and a "
@@ -907,7 +911,7 @@ def main():
                   "Linux typecheck." % shell)
             break
     print("apptarget: boundary: typecheck against stub surfaces on Linux, not a Mac build.")
-    return 1 if empty_undeclared else 0
+    return 1 if (empty_undeclared or stale_declaration) else 0
 
 
 if __name__ == "__main__":
