@@ -65,6 +65,10 @@ ALLOWED = [
     "the file this card is about",
     "the lines it sits on",
     "what it does today travel in the private assignment",
+    # 2026-12-29: a packet's README lists what its own SPEC.md holds. "the claim, its lines, the base and the
+    # acceptance clauses" is an inventory of the packet, not a location in the private tree, and the DEFINITE rule
+    # read "its lines" as one. Found by this gate's first push carrying a packet (the desk's expire packet).
+    "the claim, its lines, the base and the acceptance clauses",
 ]
 
 # Rule FINGERPRINT: naming the module, its imports, or its dependencies beyond the toolchain line.

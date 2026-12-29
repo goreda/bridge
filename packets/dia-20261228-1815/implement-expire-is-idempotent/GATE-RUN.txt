@@ -1,0 +1,19 @@
+THE GATE THIS CARD IS JUDGED BY, AND HOW TO RUN IT
+
+This packet carries its own gate: `check-card-shape.py` at its root, the version that reads a repository by asking git
+(`git -C <repo> rev-parse --git-dir`) rather than by testing whether `.git` is a directory - so a linked worktree counts
+as a checkout. It is the file that produced the green on this card; a green from any other copy is a green from a
+different instrument.
+
+Run it from a goreda/bridge clone, with the packet at its usual path and the gorav tree named:
+
+    CARD_BASE_REPOS=/path/to/gorav-checkout python3 check-card-shape.py \
+        packets/dia-20261228-1815/implement-expire-is-idempotent
+
+Green: `CARD_SHAPE_OK cards=1 fail=0 not_run=0`.
+If the gorav path is a plain directory rather than a clone, it must declare its commit - a `.base-sha` file holding
+`276248f4e104fb21c690def4d4076196900333f8`, or a directory name ending `@276248f4e104`. Without that the gate refuses,
+by design: a snapshot that does not say which commit it is must not answer for any base.
+
+The same file also carries `check-card-measured-at.py`'s subject matter only in the sense that the card cites lines; the
+measured-at gate is a separate script and is not carried here.

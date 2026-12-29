@@ -1,0 +1,26 @@
+2026-12-28 15:36 UTC - the moment the card's line references were read at the card's own base
+
+base       goreda/gorav main at 276248f4e104fb21c690def4d4076196900333f8
+file       Sources/GorAVMetalPresenter/core/FrameCadence.swift
+sha256     9dc34d587c030cd0fb79d81375cda8c6d34ea9700f64bc7b602e13cd14cb9a87
+size       7118 B
+lines      144
+read at    2026-12-28T15:36:49Z
+read by    the gor lane, in a clean checkout at that commit; reported to main and relayed to the desk
+where      /tmp/gv-base@276248f4e104 (a linked worktree - `.git` is a file there, which is why the shape gate's old
+           clone test refused it until the fix of 2026-12-28 18:37)
+
+WHAT THE CARD MEANS, AND WHERE IT IS AT THIS BASE
+  47   the first accepted present:  if firstCompleted == nil { firstCompleted = completed }
+  69   the interval cut:            let cutoff = now - Self.windowSeconds
+
+CROSS-REFERENCE, NOT THIS BASE'S NUMBERS
+  at 7a3532387 (blob sha256 c23a71f6ea1ec4cb63aa8c6bd30e2748abc9bae74879acd01f5b194c65cf0561) the same two
+  constructs were at 44 and 65. At 276248f4e1 those numbers land on doc-comment prose: the drift is +3 and +4.
+
+SURROUNDING SHAPE AT THIS BASE
+  expire(now:) starts at 66; the guard `now - first > Self.windowSeconds` is at 68; the two filters using `cutoff` are
+  at 74 and 80; `windowSeconds = 60` is at 21.
+
+The drift is small, which is why it is written down: a small drift is exactly what a reader without a tree would not
+notice. The card cites one pair at its own base and keeps the other pair labelled with the base it belongs to.
