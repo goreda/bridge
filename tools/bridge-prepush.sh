@@ -233,6 +233,11 @@ python3 tools/name-acceptance-transitions.py --repo . --from "${GATE_BASE_SHA}" 
     | grep -E '^ACCEPTANCE_TRANSITIONS |^ACCEPTANCE_CONTRADICTION' || true
 run_gate python3 tools/check-supersede-self.py || { echo "PREPUSH_REFUSED check-supersede-self.py found a ledger row whose superseded_packet_commit equals its packet_commit"; exit 1; }
 run_gate python3 tools/check-commit-coordinates.py || { echo "PREPUSH_REFUSED check-commit-coordinates.py found a commit message naming a product file and line"; exit 1; }
+# A conflict marker in a changed file is a file whose bytes no longer mean what a reader thinks (2026-12-29: a commit
+# went in with `<<<<<<<` at the top of a row in delivery.tsv; the two sides happened to be byte-identical, so nothing was
+# lost - luck, not a rule). `=======` alone is not a marker, because it is also a markdown H1 underline: a file is judged
+# a conflict only when it carries an opening or a closing marker, and then every marker line in it is named.
+run_gate python3 tools/check-conflict-markers.py --changed || { echo "PREPUSH_REFUSED check-conflict-markers.py found a conflict marker in a changed file; a marker in a record is a silent corruption"; exit 1; }
 run_gate python3 tools/gen-acceptance-doc.py --check || { echo "PREPUSH_REFUSED the acceptance vocabulary and the doc disagree; edit docs/bridge/ACCEPTANCE-VALUES.tsv and run tools/gen-acceptance-doc.py"; exit 1; }
 run_gate python3 tools/check-bridge-no-source.py --changed || { echo "PREPUSH_REFUSED check-bridge-no-source.py found product source in this push; it does not go on the public bridge"; exit 1; }
 # Public text does not point at a place the reader cannot reach (2026-12-26): a 7-40 hex token in a public field is a
