@@ -203,6 +203,7 @@ fi
 # error as the gate whose scope was empty. It is measured over the packets THIS push carries, and its own
 # NOTHING_TO_MEASURE line is not a pass: a push that carries a packet and reads no file refuses here.
 run_gate python3 tools/check-packet-public-language.py --changed || { echo "PREPUSH_REFUSED check-packet-public-language.py found a public packet file that fingerprints the private code, locates the change, or names a path outside this tree"; exit 1; }
+run_gate python3 tools/check-packet-manifest.py --changed || { echo "PREPUSH_REFUSED check-packet-manifest.py found a packet whose MANIFEST disagrees with the files it holds"; exit 1; }
 run_gate python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED check-cut-is-queued.py --ref found a cut in this push whose card has no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
 # The landing assertion (main, 2026-12-25): a packet cut from that date names the assertion its landing must make true,
 # because a return carries what the lab measured and not a claim the landing step can be held to. The gate refuses a
@@ -214,6 +215,9 @@ run_gate python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED c
 # and the findings that exist today are carried in tools/no-product-source-debt.tsv, a list that may only shrink - so
 # this refuses anything new from the first push and still lets the desk work.
 run_gate python3 tools/check-no-product-source.py || { echo "PREPUSH_REFUSED check-no-product-source.py found product source that is not in the debt list"; exit 1; }
+# 2026-12-29 (main): a MANIFEST that disagrees with the files its packet holds was a sweep, not a gate - it ran when
+# somebody typed the command, and the two defects it found today were found only after the push that made them. It is
+# measured here over the packets this push carries. Its NOTHING_TO_MEASURE line names the scope and is not the OK line.
 run_gate python3 tools/check-packet-landing.py || { echo "PREPUSH_REFUSED check-packet-landing.py found a packet with no landing assertion and no reasoned none; a packet whose landing nobody can check is a packet nobody can close"; exit 1; }
 
 run_gate python3 tools/check-card-measured-at.py --changed || { echo "PREPUSH_REFUSED check-card-measured-at.py found a new card citing a line number with no files/measured-at.txt: a coordinate without its moment reads as current"; exit 1; }

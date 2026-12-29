@@ -23,6 +23,7 @@ missing_unexplained on the tree line is a `present` row whose file is not there:
 import hashlib
 import re
 import io
+import os
 import pathlib
 import subprocess
 import sys
@@ -285,15 +286,16 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
              prefix_duplicate, bytes_elsewhere, readback_compared, readback_mismatch))
     return 0, len(rows) - 1
 
-FLAGS = {"--all", "--root"}
+FLAGS = {"--all", "--root", "--changed"}
 argv = sys.argv[1:]
 # An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09).
 _bad = [a for a in argv if a.startswith("--") and a not in FLAGS]
 if _bad:
-    print("BAD_ARG %s: this gate understands --all and --root and does not understand %s, so it did not run"
+    print("BAD_ARG %s: this gate understands --all, --root and --changed and does not understand %s, so it did not run"
           % (__file__.rsplit("/", 1)[-1], ", ".join(_bad)))
     sys.exit(2)
 sweep = "--all" in argv
+changed = "--changed" in argv
 root = pathlib.Path(argv[argv.index("--root") + 1]) if "--root" in argv else pathlib.Path(__file__).resolve().parent.parent
 if "--root" in argv and argv.index("--root") + 1 >= len(argv):
     print("BAD_ARG check-packet-manifest.py: --root needs a directory, so it did not run")
@@ -305,6 +307,28 @@ if "--root" in argv and not root.is_dir():
     sys.exit(1)
 dirs = [a for i, a in enumerate(argv)
         if not a.startswith("--") and not (i and argv[i - 1] == "--root")]
+if changed:
+    # 2026-12-29 (main): the population a push is answerable for - the packet directories THIS push changes. Until now
+    # the gate had --all and a named directory, so "the packets this push carries" was a population nobody could ask
+    # for, and a tool with no such mode is a sweep: the two manifest defects it found today were both mine, and I saw
+    # them only because I ran it by hand after the push that made them. A push carrying no packet has nothing to answer
+    # for and says so with its scope on the line - which is not the same sentence as measured and clean.
+    import subprocess as _sp
+    _spec = os.environ.get("CUT_REF_RANGE") or (
+        "%s...HEAD" % os.environ["GATE_BASE_SHA"] if os.environ.get("GATE_BASE_SHA") else "HEAD~1...HEAD")
+    _out = _sp.run(["git", "diff", "--name-only", _spec], cwd=str(root), capture_output=True, text=True).stdout
+    _dirs = set()
+    for _line in _out.split("\n"):
+        _parts = _line.split("/")
+        if len(_parts) >= 3 and _parts[0] == "packets":
+            _d = root / "/".join(_parts[:3])
+            if _d.is_dir():
+                _dirs.add(_d)
+    dirs = sorted(str(d) for d in _dirs)
+    if not dirs:
+        print("PACKET_MANIFEST_NOTHING_TO_MEASURE scope=changed packets=0 - this push carries no packet, so this gate "
+              "measured nothing; that is not the same sentence as measured and clean")
+        sys.exit(0)
 rc = 0
 rows_named = 0
 for arg in dirs:
