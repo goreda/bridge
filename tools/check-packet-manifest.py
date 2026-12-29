@@ -293,6 +293,16 @@ def check(packet: pathlib.Path, scope: str = 'dir') -> tuple:
              prefix_duplicate, bytes_elsewhere, readback_compared, readback_mismatch))
     return 0, len(rows) - 1
 
+def _measured_ref(root):
+    """The commit the baseline was measured at, read from the tree rather than typed into the header."""
+    try:
+        out = subprocess.run(["git", "-C", str(root), "rev-parse", "--short=9", "HEAD"],
+                             capture_output=True, text=True)
+        return out.stdout.strip() or "an unrecorded tree"
+    except Exception:
+        return "an unrecorded tree"
+
+
 FLAGS = {"--all", "--root", "--changed", "--write-baseline"}
 argv = sys.argv[1:]
 # An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09).
@@ -337,7 +347,45 @@ if changed:
         print("PACKET_MANIFEST_NOTHING_TO_MEASURE scope=changed packets=0 - this push carries no packet, so this gate "
               "measured nothing; that is not the same sentence as measured and clean")
         sys.exit(0)
-rc = 0
+    # ONE DEFINITION, TWO SCOPES (main, 2026-12-29 19:46). --all treated a packet-shaped directory with no
+    # MANIFEST.tsv as a baselined fact and --changed refused the same directory by name, so the gate answered yes in
+    # one scope and no in the other over one tree - a gate that answers both ways answers nothing. The baseline file
+    # is now the single arbiter in both scopes: a directory it names is known here too and is printed as known, not
+    # refused; a directory it does not name is red, and the red names the directory, what is missing, and the two
+    # ways out. The definition is the sweep's own - a directory under packets/ that carries a TASK.md, at any depth,
+    # and no MANIFEST.tsv - so the two scopes cannot drift apart on what "packet-shaped" means.
+    _baseline_file = root / 'architecture' / 'packet-manifest-baseline.tsv'
+    _baseline = set()
+    if _baseline_file.is_file():
+        _baseline = {l.strip() for l in _baseline_file.read_text(encoding="utf-8").splitlines()
+                     if l.strip() and not l.startswith("#") and l.strip() != "path"}
+    _shaped_known, _shaped_new = [], []
+    for _d in dirs:
+        _dp = pathlib.Path(_d)
+        if not (_dp / 'TASK.md').is_file() or (_dp / 'MANIFEST.tsv').is_file():
+            continue
+        _rel = str(_dp.relative_to(root))
+        (_shaped_known if _rel in _baseline else _shaped_new).append(_rel)
+    if _shaped_known:
+        print("PACKET_MANIFEST_SHAPED_BASELINED n=%d packet-shaped director%s this push touches carries no "
+              "MANIFEST.tsv and the baseline names %s, so %s a known fact of the tree and not this push's defect"
+              % (len(_shaped_known), "y" if len(_shaped_known) == 1 else "ies",
+                 "it" if len(_shaped_known) == 1 else "them", "it is" if len(_shaped_known) == 1 else "they are"))
+        for _name in _shaped_known:
+            print("  shaped_baselined %s" % _name)
+    rc_changed = 0
+    if _shaped_new:
+        print("PACKET_MANIFEST_SHAPED_NEW scope=changed n=%d director%s became packet-shaped with no MANIFEST.tsv and "
+              "the baseline does not name %s" % (len(_shaped_new), "y" if len(_shaped_new) == 1 else "ies",
+                                                 "it" if len(_shaped_new) == 1 else "them"))
+        for _name in _shaped_new:
+            print("  shaped_without_manifest %s missing=MANIFEST.tsv remedy: derive it from this directory's bytes, "
+                  "or stop carrying a TASK.md here" % _name)
+        rc_changed = 1
+    dirs = [d for d in dirs if str(pathlib.Path(d).relative_to(root)) not in set(_shaped_known)]
+else:
+    rc_changed = 0
+rc = rc_changed
 rows_named = 0
 for arg in dirs:
     _rc, _rows = check(pathlib.Path(arg), 'dir')
@@ -512,7 +560,7 @@ if sweep:
     baseline_file = root / 'architecture' / 'packet-manifest-baseline.tsv'
     if write_baseline:
         lines = [
-            "# packet-shaped directories with no MANIFEST.tsv, measured 2026-12-29 at 8d8ad4e63.",
+            "# packet-shaped directories with no MANIFEST.tsv, measured 2026-12-29 at %s." % _measured_ref(root),
             "# Definition, and it is the only one this gate uses: a packet-shaped directory is a directory under",
             "# packets/ that carries a TASK.md, at ANY depth. A directory that also carries MANIFEST.tsv is not here.",
             "# Three numbers, because one is not enough: shaped=%d manifested=%d shaped_without_manifest=%d."
@@ -537,6 +585,8 @@ if sweep:
             print("PACKET_MANIFEST_BASELINE absent: %d packet-shaped director%s carries no MANIFEST.tsv and there is no "
                   "baseline naming them; write it with: python3 tools/check-packet-manifest.py --all --write-baseline"
                   % (len(shaped_rel), "y" if len(shaped_rel) == 1 else "ies"))
+            # An absent baseline is not a clean tree: it is the scope that refuses in --changed answering yes here.
+            rc |= 1
             for name in shaped_rel[:20]:
                 print("  shaped_without_manifest %s" % name)
         else:
