@@ -797,7 +797,7 @@ def main():
             # The last two classes, decided HERE so there is one rule and one number: a name the tree
             # declares but this run cannot see (the gate typechecks one file at a time) is CONTEXT, and a
             # name declared nowhere is PRODUCT. --classify prints this breakdown; it never judges again
-            # (main, 2026-12-25: two classifiers gave product=36 and UNRESOLVED_AGAINST_STUBS=0 on the same three files).
+            # (main, 2026-12-25: two classifiers gave product=36 and real=0 on the same three files).
             prod, ctx, unres = [], [], []
             for e in real:
                 m = CANNOT.search(e)
@@ -847,14 +847,14 @@ def main():
             # number nobody can use, and the class is already computed right here (unres). Printed even when it
             # is 0, so a reader can tell "this file has no unresolved names" from "this build did not say"
             # (main, 2026-12-25).
-            # UNRESOLVED_AGAINST_STUBS= is this file's product remainder after the carve-outs; diagnostics= is every error
+            # real= is this file's product remainder after the carve-outs; diagnostics= is every error
             # this run attributed to the file. Two names, because the summary's count is a total: one word
             # for both is how a reader quotes 3 as 1432 (main, 2026-12-27).
-            print("perfile: RED %s UNRESOLVED_AGAINST_STUBS=%d diagnostics=%d unresolved=%d first=%s" % (
+            print("perfile: RED %s real=%d diagnostics=%d unresolved=%d first=%s" % (
                 f_orig, len(real), own_count, len(unres), real[0].split(": error: ", 1)[-1][:120]))
             if args.names:
                 # Printed from the CLASSIFIED list, with its class on the line, and every one of them: a
-                # printer that dumps the pre-classification list printed 105 UNRESOLVED_AGAINST_STUBS lines under owners[UNRESOLVED_AGAINST_STUBS=6]
+                # printer that dumps the pre-classification list printed 105 REAL lines under owners[real=6]
                 # (ops, 2026-12-25), and a printer that stops at 40 leaves the count with no name. Each
                 # diagnostic carries exactly one class, so no site is printed twice.
                 for e in real:
@@ -898,7 +898,7 @@ def main():
     for _path, _real, _own, _cl in verdicts:
         if _real:
             _f += 1
-            print("perfile: FAIL sha=%s file=%s UNRESOLVED_AGAINST_STUBS=%d" % (_measured, _relname(_path), _real))
+            print("perfile: FAIL sha=%s file=%s real=%d" % (_measured, _relname(_path), _real))
         elif _own == 0:
             _p += 1
             print("perfile: PASS sha=%s file=%s" % (_measured, _relname(_path)))
@@ -910,7 +910,7 @@ def main():
           % (_measured, _p + _f, _p + _f + _n, _p, _f, _n))
 
     for (nf, nd, sg, pl, ca, cx, un, ob) in notreal_files:
-        print("perfile: NOT-REAL %s diagnostics=%d UNRESOLVED_AGAINST_STUBS=0 (stub-gaps=%d platform=%d cascade=%d context=%d "
+        print("perfile: NOT-REAL %s diagnostics=%d real=0 (stub-gaps=%d platform=%d cascade=%d context=%d "
               "unresolved=%d objc=%d) - every diagnostic here belongs to another class, so this file is "
               "neither clean nor red" % (nf, nd, sg, pl, ca, cx, un, ob))
 
@@ -941,7 +941,7 @@ def main():
             print("perfile: unresolved-site %s symbol=%s why=%s" % (site_file, site_sym, site_why))
     # The billed set is every diagnostic this run saw, not the ones left after the carve-outs: the block
     # below subtracts each class from it, and subtracting a class from a total that already excluded it is
-    # how the block came to report UNRESOLVED_AGAINST_STUBS=0 while --classify named 36 product symbols (main, 2026-12-25).
+    # how the block came to report real=0 while --classify named 36 product symbols (main, 2026-12-25).
     # The billed set is every diagnostic this run saw, and the objc sites are diagnostics of their own
     # class: they are collected apart from all_errors, so a total of len(all_errors) alone would leave 172
     # of them outside the arithmetic - and then a reader adds owners[objc] to errors and gets a number
@@ -975,13 +975,13 @@ def main():
               "fell out of every bucket, so no count in this summary is complete" % (
                   clean, red, notreal, len(files)))
         return 2
-    print("perfile: files=%d population=%d clean=%d red=%d diagnostics-not-real=%d objc-files=%d objc-sites=%d cascade=%d (of them ambiguity-after-platform=%d) platform=%d platform-files=%d diagnostics=%d UNRESOLVED_AGAINST_STUBS=%d accepted=%d owners[UNRESOLVED_AGAINST_STUBS=%d platform=%d objc=%d cascade=%d] stub-gaps=%d context=%d unresolved=%d first=%s" % (
+    print("perfile: files=%d population=%d clean=%d red=%d diagnostics-not-real=%d objc-files=%d objc-sites=%d cascade=%d (of them ambiguity-after-platform=%d) platform=%d platform-files=%d diagnostics=%d real=%d accepted=%d owners[real=%d platform=%d objc=%d cascade=%d] stub-gaps=%d context=%d unresolved=%d first=%s" % (
         len(files), len(every), clean, red, notreal, objc_files, len(objc_sites), cascade, cascade_after_platform,
         platform, platform_files,
         total, real_billed, accepted_total, max(0, total - platform - cascade - stubgap - context - unresolved - len(objc_sites)), platform,
         len(objc_sites), cascade, stubgap,
         context, unresolved, first or "-"))
-    print("perfile: classify-sum UNRESOLVED_AGAINST_STUBS=%d + platform=%d + objc=%d + cascade=%d + stub-gaps=%d + context=%d "
+    print("perfile: classify-sum real=%d + platform=%d + objc=%d + cascade=%d + stub-gaps=%d + context=%d "
           "+ unresolved=%d = %d = diagnostics=%d" % (
               real_billed, platform, len(objc_sites), cascade, stubgap, context, unresolved,
               real_billed + carve, total))
@@ -994,7 +994,7 @@ def main():
     # this line refuses both (main, 2026-12-25).
     # The check is only meaningful when this run printed class lines at all. Without --names nothing is
     # printed, so comparing printed against declared would report every class as unnamed - a defect of the
-    # comparison, not of the run. The skip says which it is (measured 2026-12-25: UNRESOLVED_AGAINST_STUBS=0/1 on a run without
+    # comparison, not of the run. The skip says which it is (measured 2026-12-25: real=0/1 on a run without
     # --names, which reads as a missing name and is a missing flag).
     if not args.names:
         print("perfile: printed-class skipped (no --names: this run prints no class lines, so nothing is "

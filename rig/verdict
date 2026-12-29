@@ -226,7 +226,7 @@ def excluded_count(tree, override=""):
 def persist_perfile_evidence(work, log_path):
     """One file per source file, each with its sha256, plus a manifest: the per-file diagnostics, kept.
 
-    On 2026-12-25 a verdict reported owners[UNRESOLVED_AGAINST_STUBS=324] and could not answer "which 20 of them are real?"
+    On 2026-12-25 a verdict reported owners[real=324] and could not answer "which 20 of them are real?"
     the next morning: the pass that produced them was captured into a variable and dropped. Evidence a
     verdict cites is written where it can be read again, under its own name and with its own hash.
     """
@@ -523,7 +523,7 @@ def stage_typecheck(tree, manifest, stubset, work, stub_set_name, jobs, ffmpeg="
                             "--xcc-flag=-I%s" % (stubset / "OpenGL")])
     # The C shim needs the same include path the module pass was given: a per-file typecheck of a file that
     # imports CFFmpeg cannot find the C headers otherwise, and every one of those files reads as a product
-    # error (measured 2026-12-25: UNRESOLVED_AGAINST_STUBS=487 with the module pass at 14/17, against 317 with the flag by hand).
+    # error (measured 2026-12-25: real=487 with the module pass at 14/17, against 317 with the flag by hand).
     # perfile_cmd is a command string, not a list: it is handed to rig/gate as one line.
     if ffmpeg:
         perfile_cmd += " --xcc-flag=-I%s --xcc-flag=-I%s" % (ffmpeg, Path(ffmpeg) / "libavformat")
