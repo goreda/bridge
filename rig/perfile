@@ -81,6 +81,9 @@ def stub_member_index(stubs_dir):
     return idx
 
 
+STUB_ROOT = None   # set from --stubs in main(); used only to resolve a stub's own source for shape checks
+
+
 def platform_override(err, idx):
     """The stub member that makes this diagnostic a Linux limit, or None."""
     m = OBJC_OVERRIDE.search(err)
@@ -96,6 +99,60 @@ def platform_override(err, idx):
             hits = [k for k in idx if k[1] == member]
             if len(hits) == 1:
                 return "%s.%s stub=%s" % (hits[0][0], member, idx[hits[0]])
+    # The compiler this rig runs (Swift 6.0.3) prints the bare form, with no member name:
+    #   error: method does not override any method from its superclass
+    # With no name in the message the rule above never matched, so an override-shape defect in a STUB fell
+    # through to `real` and the gate accused the product (measured 2026-12-29: AppKit's stub declared
+    # `acceptsFirstMouse` as a property where AppKit documents `func acceptsFirstMouse(for:) -> Bool`).
+    # The name is read from the source line the diagnostic points at, and the shape is checked against the
+    # stub, so the reason names the defect instead of guessing.
+    if NO_SUPER_BARE.search(err):
+        loc = re.match(r"(.+?):(\d+):(\d+): (?:error|warning): ", err)
+        if loc:
+            try:
+                src_line = Path(loc.group(1)).read_text(errors="ignore").splitlines()[int(loc.group(2)) - 1]
+            except (OSError, IndexError):
+                src_line = ""
+            mm = re.search(r"override\s+(func|var|let)\s+([A-Za-z_]\w*)", src_line)
+            if mm:
+                kind, member = mm.group(1), mm.group(2)
+                hits = [k for k in idx if k[1] == member]
+                if len(hits) == 1:
+                    typ, stubfile = hits[0][0], idx[hits[0]]
+                    want = "var" if kind == "var" else "func"
+                    have = stub_decl_kind(stubfile, member, STUB_ROOT)
+                    if have and have != want:
+                        return "%s.%s stub=%s OVERRIDE-SHAPE the stub declares %s %s, the override is %s" % (
+                            typ, member, stubfile, have, member, kind)
+                    return "%s.%s stub=%s (override not found on the stub type)" % (typ, member, stubfile)
+        # No name resolvable: say so rather than bill the product for the instrument's missing rule.
+        return "unresolved-override stub=? (no member name in the message and none resolvable from the source line)"
+    return None
+
+
+NO_SUPER_BARE = re.compile(r"(?:method|property) does not override any (?:method|property) from its superclass")
+
+
+def stub_decl_kind(stub_file, member, stub_root=None):
+    """How a stub declares a member: 'var', 'func', or None. Reads the stub's own source, so the claim is
+    checkable and a shape mismatch is evidence rather than a guess."""
+    cands = [Path(stub_file)]
+    if stub_root:
+        cands.append(Path(stub_root) / Path(stub_file).name)
+        cands += list(Path(stub_root).rglob(Path(stub_file).name))
+    txt = None
+    for c in cands:
+        try:
+            txt = c.read_text(errors="ignore")
+            break
+        except OSError:
+            continue
+    if txt is None:
+        return None
+    if re.search(r"\b(func)\s+%s\s*\(" % re.escape(member), txt):
+        return "func"
+    if re.search(r"\b(var|let)\s+%s\b" % re.escape(member), txt):
+        return "var"
     return None
 
 
@@ -249,6 +306,8 @@ def main():
     ap.add_argument("--search", action="append", default=[],
                     help="tree to search for a declaration (repeatable; default: --tree)")
     args = ap.parse_args()
+    global STUB_ROOT
+    STUB_ROOT = args.stubs
 
     swiftc = Path(args.swift_home) / "usr" / "bin" / "swiftc"
     work = Path(args.work)
