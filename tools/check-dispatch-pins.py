@@ -44,7 +44,7 @@ PIN_COLUMNS = ("packet_commit", "superseded_packet_commit", "cleared_ref")
 # --- ledger debt, first landing and shrink-only (r10) -----------------------
 DEBT_REL = "tools/dispatch-pins-unresolved-debt.tsv"
 DISPATCH_REL = "docs/DISPATCH.tsv"
-CLASSES = ("absent_from_object_database", "unreachable_from_examined_refs", "not_a_pin")
+CLASSES = ("absent_from_this_object_set", "unreachable_from_examined_refs", "not_a_pin")
 COORD = re.compile(r"/|\.swift$|\.[A-Za-z0-9]+:\d+")
 LANDING_FIELDS = ("landing_commit", "landing_verified", "verified_at", "baseline")
 BASELINE_MARK = "baseline_established"
@@ -344,13 +344,14 @@ def examined_refs(spec):
 
 
 def classify(pin, refs):
-    """not_a_pin, absent_from_object_database, unreachable_from_examined_refs, or resolved.
+    """not_a_pin, absent_from_this_object_set, unreachable_from_examined_refs, or resolved.
 
-    The first class was called `absent_from_object_database` until 2026-12-29, and the name said less than the
-    measurement: it is returned when `git cat-file -t` cannot find the object at all, which is "the repository does not
-    hold this", not "no examined ref reaches it". Measured that day: 248 of 248 pins in the population answered
-    `missing` to `git cat-file --batch-check`, so every one of them was the stronger claim under the weaker name. A
-    class name that understates its measurement is read as the lighter thing.
+    The first class was `absent_from_examined_refs`, then `absent_from_object_database`, and since 2026-12-29 14:13
+    (main) `absent_from_this_object_set`. The last rename is the one that matters: it is returned when `git cat-file -t`
+    cannot find the object in THIS clone's object store, which is "this object set does not hold it" and not "the
+    repository does not". Measured that day: 248 of 569 distinct pins answered `missing` to
+    `git cat-file --batch-check` here, while a clone that had fetched more objects resolved 1224 pin occurrences
+    against the same rows. A class name that overstates its measurement is read as a verdict on the ledger.
 
     `resolved` means the object is present and an examined ref reaches it: such a value should not be in the
     population at all, and the caller reports the population as stale rather than folding it into a class.
@@ -358,7 +359,7 @@ def classify(pin, refs):
     if not HEX40.match(pin):
         return "not_a_pin"
     if not kind_of(pin):
-        return "absent_from_object_database"
+        return "absent_from_this_object_set"
     if not refs:
         return "unmeasured"
     for ref in refs:
@@ -453,9 +454,22 @@ def main():
         return rc
     print("SCOPE columns=%s objects=this-clone-after-fetch" % ",".join(PIN_COLUMNS))
     nrefs, refs = object_set()
-    print("OBJECTS this clone holds after a full fetch: %d refs under refs/remotes/origin and refs/tags "
-          "(origin/HEAD and the remote branches); a value absent from origin's refs is missing from the "
-          "repository, not from the clone" % nrefs)
+    # 2026-12-29 (main 14:13): the same rows measured unexplained=615 in this clone and unexplained=54 in a clone
+    # that resolved more of the pins. A count that moves with the object set is not a count until it says which
+    # object set, so the scope is measured here and printed beside every number below.
+    try:
+        ncommits = int(subprocess.run(["git", "rev-list", "--all", "--count"], cwd=REPO,
+                                      capture_output=True, text=True, timeout=120).stdout.strip())
+    except Exception:
+        ncommits = -1
+    try:
+        tip = subprocess.run(["git", "rev-parse", "--short", arg("--trusted-ref", "") or "HEAD"], cwd=REPO,
+                             capture_output=True, text=True, timeout=30).stdout.strip() or "UNKNOWN"
+    except Exception:
+        tip = "UNKNOWN"
+    print("OBJECTS this clone holds after a full fetch: %d refs, %d commits reachable from all of them, tip %s. "
+          "A value absent here is absent from THIS object set - another clone that fetched other repositories "
+          "resolves it - so no count on this line may be read as a fact about the repository" % (nrefs, ncommits, tip))
 
     findings = []
     rows = 0
@@ -525,12 +539,16 @@ def main():
             stale += 1
             continue
         classified.append((value, cls))
-    counts = {"absent_from_object_database": 0, "unreachable_from_examined_refs": 0, "not_a_pin": 0}
+    counts = {"absent_from_this_object_set": 0, "unreachable_from_examined_refs": 0, "not_a_pin": 0}
     for pair in classified:
         counts[pair[1]] = counts.get(pair[1], 0) + 1
     reach = str(counts["unreachable_from_examined_refs"]) if refs else "NOT_MEASURED"
-    print("DEBT_CLASS_COUNTS absent_from_object_database=%d unreachable=%s not_a_pin=%d stale=%d"
-          % (counts["absent_from_object_database"], reach, counts["not_a_pin"], stale))
+    print("DEBT_CLASS_COUNTS absent_from_this_object_set=%d unreachable=%s not_a_pin=%d stale=%d"
+          % (counts["absent_from_this_object_set"], reach, counts["not_a_pin"], stale))
+    print("DEBT_CLASS_MEANING absent_from_this_object_set = not in the objects THIS clone fetched. It does not "
+          "mean the pin exists nowhere: a pin that resolves in a clone holding more objects, or in the repository "
+          "it names, is outside this measurement - so the class is a fact about this object set, not about the "
+          "ledger, until the pin itself says which tree it resolves in")
     if stale:
         print("DEBT_POPULATION_STALE n=%d - these values resolve against the examined refs now, so the population "
               "was taken against an older object set; they are not classified" % stale)
@@ -560,8 +578,9 @@ def main():
         for line in clines:
             print(line)
     unexplained = sum(n for _k, n in parts)
-    print("DISPATCH_PINS_DEBT unexplained=%d recorded=%d (%s)"
-          % (unexplained, sum(current.values()), " + ".join("%s=%d" % kv for kv in parts) or "none"))
+    print("DISPATCH_PINS_DEBT unexplained=%d recorded=%d (%s) scope refs=%d commits=%d tip=%s"
+          % (unexplained, sum(current.values()), " + ".join("%s=%d" % kv for kv in parts) or "none",
+             nrefs, ncommits, tip))
     if findings:
         print("DISPATCH_PINS_RED rows=%d findings=%d resolved=%d" % (rows, len(findings), resolved))
     if findings or unexplained:
