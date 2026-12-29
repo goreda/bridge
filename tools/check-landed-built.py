@@ -23,7 +23,7 @@ What the gate enforces:
   - a row whose status is `landed` and whose build is `built-red` is a finding, at any date: a row in the tree whose
     build failed must not read as landed;
   - a row that says `landed` with no line in docs/LANDED-MARKERS-<date>.tsv is a finding, and a line whose
-    availability is neither `named` nor `private-record` is a finding. A landing whose coordinate cannot be turned
+    availability is not one of AVAILABILITY is a finding. A landing whose coordinate cannot be turned
     back into a path and a marker is not a witness, it is a note that something was checked;
   - a `built` or `recorded` cell with no membership, or with `excluded`/`filtered`, is a finding. A green module says
     nothing about a file the target does not compile, so the sentence that makes a `built` right has to be in the
@@ -233,9 +233,20 @@ def main():
         return 1
     total = sum(counted.values())
     if markers is not None:
-        named = sum(1 for m in markers if (m.get('availability') or '').strip() == 'named')
-        private = sum(1 for m in markers if (m.get('availability') or '').strip() == 'private-record')
-        print('LANDED_MARKERS named=%d private_record=%d rows=%d' % (named, private, len(markers)))
+        # Every value the vocabulary allows is printed, and anything else is counted as `other`, so the parts always
+        # sum to the whole: a summary whose parts do not add up makes the reader do arithmetic to find the rows that
+        # went missing, which is how a row stops being looked at.
+        counts = dict((v, 0) for v in AVAILABILITY)
+        other = 0
+        for m in markers:
+            v = (m.get('availability') or '').strip()
+            if v in counts:
+                counts[v] += 1
+            else:
+                other += 1
+        print('LANDED_MARKERS %s other=%d rows=%d - named means the coordinate is in this file; named-in-private-key '
+              'means the file and the marker are here and the tree they resolve in is in the private key'
+              % (' '.join('%s=%d' % (v.replace('-', '_'), counts[v]) for v in AVAILABILITY), other, len(markers)))
     print('LANDED_BUILT landed_rows=%d built=%d built_red=%d recorded=%d not_asked=%d cutoff=%s built_file=%s - '
           'not_asked is a count, not a pass: those rows are in the tree and no compiler has seen them'
           % (total, counted['built'], counted['built-red'], counted['recorded'], counted['not-asked'], a.cutoff,
