@@ -31,6 +31,11 @@ public struct CMTimeFlags: OptionSet, Hashable {
 }
 
 public struct CMTime: Hashable {
+    /// Established by: CMTime.init(seconds:preferredTimescale:) - Core Media documents this initializer.
+    public init(seconds: Double, preferredTimescale: CMTimeScale) {
+        self.init(value: CMTimeValue((seconds * Double(preferredTimescale)).rounded()), timescale: preferredTimescale)
+    }
+
     public var value: CMTimeValue
     public var timescale: CMTimeScale
     public var flags: CMTimeFlags
@@ -131,3 +136,9 @@ public func CMSampleBufferGetSampleAttachmentsArray(_ sbuf: CMSampleBuffer,
 public typealias CMItemCount = Int
 public typealias CMItemIndex = Int
 public typealias CVImageBuffer = CVPixelBuffer
+
+// Established by: CMTime.seconds - Core Media documents `var seconds: Double { get }`, the value divided
+// by the timescale. It has to return a Double, or arithmetic on it measures nothing.
+public extension CMTime {
+    var seconds: Double { timescale == 0 ? 0 : Double(value) / Double(timescale) }
+}

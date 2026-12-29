@@ -146,6 +146,14 @@ open class AVAssetWriter: NSObject {
     open var status: Status { .unknown }
     open var error: Error? { nil }
     open var shouldOptimizeForNetworkUse: Bool = false
+    /// Established by: AVAssetWriter's segmented-writing surface. Core Media documents these as
+    /// `var outputFileTypeProfile: AVFileTypeProfile { get set }`,
+    /// `var preferredOutputSegmentInterval: CMTime { get set }`,
+    /// `var initialSegmentStartTime: CMTime { get set }`.
+    open var outputFileTypeProfile: AVFileTypeProfile = .init(rawValue: "")
+    open var preferredOutputSegmentInterval: CMTime = CMTime()
+    open var initialSegmentStartTime: CMTime = CMTime()
+
     open var movieFragmentInterval: CMTime = .zero
     open weak var delegate: AVAssetWriterDelegate?
     open func canAdd(_ input: AVAssetWriterInput) -> Bool { false }
@@ -163,10 +171,18 @@ public protocol AVAssetWriterDelegate: AnyObject {
                      segmentType: AVAssetSegmentType, segmentReport: AVAssetSegmentReport?)
 }
 
-// Established by: AVAssetSegmentType - initialization = 1, separableSegment = 2.
+// Established by: AVFileTypeProfile - a RawRepresentable wrapper over a String UTI, with the CMAF profile
+// constant for the CMAF profile.
+public struct AVFileTypeProfile: RawRepresentable, Hashable {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let mpeg4CMAFCompliant = AVFileTypeProfile(rawValue: "com.apple.mpeg4-cmaf-compliant")
+}
+
+// Established by: AVAssetSegmentType - initialization = 1, separable = 2.
 public enum AVAssetSegmentType: Int {
     case initialization = 1
-    case separableSegment = 2
+    case separable = 2
 }
 
 open class AVAssetSegmentReport: NSObject {}
