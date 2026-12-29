@@ -1849,3 +1849,7 @@ NAMED, not shipped - works only when the lab can resolve the name, and none of t
 The base for the re-cuts is the gor delivery tree (`Packages/gorav/...`) at a named commit, because a sha on that branch
 is read from origin by the lane and is therefore attestable; the desk cannot attest a gorav pin from its own box, and
 says so rather than cutting against an unattested snapshot.
+
+## 2026-12-29 23:12 - in2-194 re-cut as implement-in2-194v2-surface-intent-consumer
+
+| implement-in2-194v2-surface-intent-consumer | `cut` | cut 2026-12-29 23:08 +03 in the 2312 batch as the re-cut of in2-194, which asked for a new file with no caller; this one asks for the named consumer of `decideSurfaceIntent` in the file that already decides it. The product patch travels to the lab over i2i and is not in the packet |
