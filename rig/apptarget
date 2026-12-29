@@ -767,12 +767,21 @@ def main():
         #   reused         built from a valid stamp in this pass
         _waiting_set = {m for m in todo if m in waiting and (waiting[m] & set(mods))}
         _waiting = len(_waiting_set)
-        _failed = len([m for m in todo if m in attempted and m not in _waiting_set])
+        # A module that failed leaves `todo` (it lands in the `failed` dict) - so counting failures out of
+        # `todo` alone reports zero for a module that was tried and went red. That is exactly what the
+        # self-check caught on the second stub set (2026-12-29, counts=INCONSISTENT(0!=1)).
+        _other = len([m for m in todo if m in attempted and m not in _waiting_set])
+        _failed = len(failed) + _other
         _not_attempted = len([m for m in todo if m not in attempted])
         _passed = len([m for m in built if m not in stubbed and m not in reused])
-        _sum = _passed + len(reused) + len(stubbed) + _failed + _waiting + _not_attempted
-        line += "attempted=%d passed=%d failed=%d blocked=%d not_attempted=%d reused=%d counts=%s " % (
-            len(attempted), _passed, _failed, _waiting, _not_attempted, len(reused),
+        # `excluded` is the state the stub-gap path puts a module in: it built, its diagnostics were all
+        # stub-surface holes, and the offending files were dropped. Those modules leave `todo` without
+        # becoming `built`, so a sum that omits them is INCONSISTENT - which is how this was found
+        # (2026-12-29: a second stub set with NSColor.red removed produced counts=INCONSISTENT(0!=1)).
+        _excluded = len(excluded)
+        _sum = _passed + len(reused) + len(stubbed) + _excluded + _failed + _waiting + _not_attempted
+        line += "attempted=%d passed=%d failed=%d blocked=%d excluded=%d not_attempted=%d reused=%d counts=%s " % (
+            len(attempted), _passed, _failed, _waiting, _excluded, _not_attempted, len(reused),
             "OK" if _sum == len(mods) else "INCONSISTENT(%d!=%d)" % (_sum, len(mods)))
         line += "files=%d/%d modules=%d/%d ffmpeg=%s stubmod=%s" % (measured, len(app_files), len([m for m in built if m not in stubbed]), len(mods),
                                                          "yes" if ffinc else "no", stubmod)
