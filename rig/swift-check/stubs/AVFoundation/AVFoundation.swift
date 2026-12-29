@@ -75,6 +75,9 @@ open class AVAsset: NSObject {
 // Established by: AVURLAsset - init(url:options:).
 open class AVURLAsset: AVAsset {
     public init(url: URL, options: [String: Any]? = nil) { super.init() }
+    /// Established by: AVURLAsset.loadTracks(withMediaType:) - AVFoundation documents
+    /// `func loadTracks(withMediaType mediaType: AVMediaType) async throws -> [AVAssetTrack]`.
+    open func loadTracks(withMediaType mediaType: AVMediaType) async throws -> [AVAssetTrack] { [] }
 }
 
 // Established by: AVAssetTrack - var mediaType: AVMediaType { get }, var naturalSize: CGSize { get },
@@ -153,7 +156,6 @@ open class AVAssetWriter: NSObject {
     open var outputFileTypeProfile: AVFileTypeProfile = .init(rawValue: "")
     open var preferredOutputSegmentInterval: CMTime = CMTime()
     open var initialSegmentStartTime: CMTime = CMTime()
-
     open var movieFragmentInterval: CMTime = .zero
     open weak var delegate: AVAssetWriterDelegate?
     open func canAdd(_ input: AVAssetWriterInput) -> Bool { false }

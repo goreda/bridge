@@ -152,23 +152,33 @@ open class MLMultiArrayConstraint: NSObject {
 // (the tree reads per-operation device usage and buckets the ops by device name).
 open class MLComputePlan: NSObject {
     public class func load(contentsOf url: URL, configuration: MLModelConfiguration) async throws -> MLComputePlan { MLComputePlan() }
-    open var modelStructure: MLModelStructure { MLModelStructure() }
+    open var modelStructure: MLModelStructure { .pipeline(.init()) }
     open func computeDeviceUsage(forOperation operation: MLModelStructure.Program.Operation) -> MLComputeDevice? { nil }
 }
 
-open class MLModelStructure: NSObject {
-    open var program: MLModelStructure.Program? { nil }
-}
+// Established by: MLModelStructure - Core ML documents it as an ENUM whose cases carry the structure:
+// `.program(MLModelStructure.Program)`, `.neuralNetwork(MLModelStructure.NeuralNetwork)`,
+// `.pipeline(MLModelStructure.Pipeline)`. A class with a `program` property is the wrong shape: it makes a
+// correct `case .program(let ...)` match fail. Same class of stub bug as AVAssetSegmentType.separableSegment.
+public enum MLModelStructure {
+    case program(Program)
+    case neuralNetwork(NeuralNetwork)
+    case pipeline(Pipeline)
 
-extension MLModelStructure {
     open class Program: NSObject {
-        open var functions: [String: MLModelStructure.Program.Function] { [:] }
+        open var functions: [String: Program.Function] { [:] }
+    }
+    open class NeuralNetwork: NSObject {}
+    open class Pipeline: NSObject {
+        open var submodels: [MLModelStructure] { [] }
     }
 }
 
 extension MLModelStructure.Program {
     open class Function: NSObject {
-        open var block: MLModelStructure.Program.Block? { nil }
+        // Core ML documents `var block: MLModelStructure.Program.Block` (non-optional); an optional here is a
+        // stub shape error, because a correct `.operations` read off it would not compile.
+        open var block: MLModelStructure.Program.Block { .init() }
     }
     open class Block: NSObject {
         open var operations: [MLModelStructure.Program.Operation] { [] }

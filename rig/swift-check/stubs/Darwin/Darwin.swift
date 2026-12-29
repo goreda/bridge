@@ -20,3 +20,16 @@ extension stat {
     public var st_birthtimespec: timespec { st_mtim }
 }
 
+import Foundation
+
+// Established by: ProcessInfo.thermalState - Foundation documents `var thermalState: ProcessInfo.ThermalState`
+// with cases nominal, fair, serious, critical. Linux Foundation has no such property, so it is modelled here.
+public extension ProcessInfo {
+    enum ThermalState: Int, Sendable {
+        case nominal = 0
+        case fair = 1
+        case serious = 2
+        case critical = 3
+    }
+    var thermalState: ThermalState { .nominal }
+}
