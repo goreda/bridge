@@ -40,6 +40,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 PIN_COLUMNS = ("packet_commit", "superseded_packet_commit", "cleared_ref")
+# 2026-12-29 (main 14:16): a pin is bare forty hex and does not say which tree resolves it, so no seat could
+# resolve 248 of them - the class was a fact about the object set, read as a verdict on the ledger. `pin_tree`
+# names the tree per row: a repository, or `unrecorded` when the row never recorded one. There is no third form
+# and no blank: an empty cell would read as "no tree needed", which is the claim this column exists to refuse.
+PIN_TREE_COLUMN = "pin_tree"
+SELF_TREE = "goreda/bridge"
+PIN_TREES = ("goreda/bridge", "goreda/gor", "goreda/gorav", "unrecorded")
 
 # --- ledger debt, first landing and shrink-only (r10) -----------------------
 DEBT_REL = "tools/dispatch-pins-unresolved-debt.tsv"
@@ -110,19 +117,27 @@ def cells(header, rows, path):
         return []
     card_i = header.index("card") if "card" in header else 0
     pin_i = [header.index(c) for c in PIN_COLUMNS if c in header]
+    tree_i = header.index(PIN_TREE_COLUMN) if PIN_TREE_COLUMN in header else None
     out = []
     for r in rows:
         if not any(c.strip() for c in r):
             continue
         card = r[card_i].strip() if len(r) > card_i else ""
+        # A ledger written before the column existed reads as `unrecorded`: the row never said which tree, and
+        # guessing one is the fault the column is for. A blank cell reads the same way, and is named by the gate.
+        # No column at all is a ledger written before the column existed: it reads `unrecorded`. A column that
+        # exists and holds a BLANK cell is a row that should have declared a tree and did not, so the blank is
+        # carried up as "" and named by the gate - a blank that quietly became `unrecorded` would hide the defect
+        # the column exists to make visible.
+        tree = r[tree_i].strip() if tree_i is not None and len(r) > tree_i else "unrecorded"
         for i, cell in enumerate(r):
             v = cell.strip()
             if HEX40.match(v):
-                out.append((base, card, v, True))
+                out.append((base, card, v, True, tree))
         for i in pin_i:
             v = r[i].strip() if len(r) > i else ""
             if v and v != "-" and not HEX40.match(v):
-                out.append((base, card, v, False))
+                out.append((base, card, v, False, tree))
     return out
 
 
@@ -474,6 +489,9 @@ def main():
     findings = []
     rows = 0
     resolved = 0
+    foreign = {}
+    bridge_unresolved = 0
+    unrecorded_unresolved = 0
     for path in (DISPATCH, CLEARANCE):
         header, body, base = read_ledger(path)
         if not header:
@@ -481,13 +499,28 @@ def main():
             findings.append(("LEDGER_ABSENT", base, "", path))
             continue
         rows += len([r for r in body if any(c.strip() for c in r)])
-        for f, card, value, is_pin in cells(header, body, path):
+        for f, card, value, is_pin, tree in cells(header, body, path):
+            if tree == "":
+                findings.append(("PIN_TREE_BLANK", f, card, "pin_tree is empty - a row declares a repository or says unrecorded"))
+                tree = "unrecorded"
+            elif tree not in PIN_TREES:
+                findings.append(("PIN_TREE_UNKNOWN", f, card, tree))
             if not is_pin:
                 findings.append(("PIN_MALFORMED", f, card, value))
                 continue
+            # A pin that names another repository is NOT looked for here and is NOT debt: this object set cannot
+            # answer for goreda/gor, and counting its absence as a finding is the category error of 2026-12-29.
+            if tree not in (SELF_TREE, "unrecorded"):
+                foreign[tree] = foreign.get(tree, 0) + 1
+                continue
             k = kind_of(value)
             if not k:
-                findings.append(("PIN_UNRESOLVED", f, card, value))
+                if tree == SELF_TREE:
+                    bridge_unresolved += 1
+                    findings.append(("PIN_UNRESOLVED", f, card, value))
+                else:
+                    # The row never said which tree, so the number reads "does not resolve here", not "debt".
+                    unrecorded_unresolved += 1
             elif k != "commit":
                 findings.append(("PIN_NOT_A_COMMIT", f, card, value))
             else:
@@ -549,6 +582,12 @@ def main():
           "mean the pin exists nowhere: a pin that resolves in a clone holding more objects, or in the repository "
           "it names, is outside this measurement - so the class is a fact about this object set, not about the "
           "ledger, until the pin itself says which tree it resolves in")
+    print("DISPATCH_PINS_TREES searched=%s unexplained_by_tree=bridge:%d unrecorded:%d not_searched=%s - a pin "
+          "whose pin_tree names another repository is not looked for in this object set and is not counted as "
+          "debt; its resolution belongs to that repository's seat. `unrecorded` says the row never recorded a "
+          "tree, so its number reads as does-not-resolve-here, not as debt"
+          % (SELF_TREE, bridge_unresolved, unrecorded_unresolved,
+             ",".join("%s:%d" % kv for kv in sorted(foreign.items())) or "none"))
     if stale:
         print("DEBT_POPULATION_STALE n=%d - these values resolve against the examined refs now, so the population "
               "was taken against an older object set; they are not classified" % stale)

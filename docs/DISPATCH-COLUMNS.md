@@ -82,6 +82,26 @@ unpublished record, and the published cell carries only whether an authorized ch
 `packet_commit` and `superseded_packet_commit` DO carry Bridge pins and are expected to: they say which packet a
 card was measured against, and the Bridge is public. The gate looks at the field, not at the string.
 
+## `pin_tree`: which tree a pin resolves in
+
+A pin is bare forty hex. Until 2026-12-29 nothing on the row said which repository that commit belongs to, and no
+seat could answer for all of them: the same rows measured `unexplained=615` in a clone with forty refs and 54 in a
+clone that had fetched more objects, because a pin from another repository is simply absent here. `pin_tree` names
+the tree per row.
+
+Three values, and no blank:
+
+- `goreda/bridge` - the pins on this row resolve in the Bridge. The gate looks for them in this object set, and a
+  missing one is a finding.
+- `goreda/gor`, `goreda/gorav` (or another repository name) - the pins belong there. The gate does NOT look for them
+  here and does not count their absence as debt; resolving them is that repository's seat.
+- `unrecorded` - the row never recorded a tree. Its unresolved pins are counted as "does not resolve here", never as
+  debt, and are never guessed into a repository.
+
+Rows written before the column existed carry `unrecorded`: 424 rows whose pins were measured in the Bridge object set
+carry `goreda/bridge`, and 640 carry `unrecorded` (555 with no pin resolvable here, 59 mixed, 26 with no pin at all).
+A new row that leaves the cell blank is a defect the gate names, because a blank would read as "no tree needed".
+
 ## Where the sentences go
 
 Free text does not disappear; it moves. A row that needs to explain itself writes that explanation in the return

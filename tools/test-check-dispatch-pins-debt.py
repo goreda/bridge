@@ -5,7 +5,7 @@
 
 The card's acceptance is this line and nothing else:
 
-    DEBT_TESTS_OK cases=9
+    DEBT_TESTS_OK cases=10
 
 Nine cases: the summary line, an unmeasured class, and (a) to (g) as the card names them. Every case builds its own
 throwaway repository, so a case cannot pass on another case's fixture - which is the failure the receiver's own red
@@ -26,7 +26,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 HEADER = ("card\tlab\tdispatched_at\tpacket_commit\tsuperseded_packet_commit\tstatus\tverdict_source\treturn_kind\t"
           "integrator\ttarget_tree\tlanding_commit\tlanding_verified\tverified_at\tarms_present\tpin_update\t"
-          "cleared_by\tcleared_at\tclearance\tfile_owner\tcard_file\tbaseline")
+          "cleared_by\tcleared_at\tclearance\tfile_owner\tcard_file\tbaseline\tpin_tree")
 DEBT_HEADER = "pin\tclass\tcount"
 CLASSES = ("absent_from_this_object_set", "unreachable_from_examined_refs", "not_a_pin")
 
@@ -56,7 +56,7 @@ def write_dispatch(root, rows):
             f.write("\t".join(r) + "\n")
 
 
-def dispatch_row(card, landing_commit, verified="witnessed", baseline=""):
+def dispatch_row(card, landing_commit, verified="witnessed", baseline="", tree="goreda/bridge"):
     """A row wide enough for every column the gate reads, by name."""
     row = [""] * len(HEADER.split("\t"))
     idx = {name: i for i, name in enumerate(HEADER.split("\t"))}
@@ -69,6 +69,7 @@ def dispatch_row(card, landing_commit, verified="witnessed", baseline=""):
     row[idx["landing_verified"]] = verified
     row[idx["verified_at"]] = "2026-12-27T19:00+03:00"
     row[idx["baseline"]] = baseline
+    row[idx["pin_tree"]] = tree
     return row
 
 
@@ -270,8 +271,33 @@ def case_resolution_record():
     return ("g-resolution-record", ok, detail)
 
 
+def case_pin_tree_routes():
+    """10 - the tree decides who searches: a foreign pin is not looked for here and is not debt, an unrecorded
+    one is counted as does-not-resolve, and only a `goreda/bridge` pin can be a finding in this object set."""
+    root = tempfile.mkdtemp()
+    make_repo(root)
+    write_debt(root, [])
+    b = commit(root, "B: a commit this fixture holds")
+    write_dispatch(root, [dispatch_row("card-gor", absent_pin(), tree="goreda/gor"),
+                          dispatch_row("card-unrecorded", absent_pin(), tree="unrecorded"),
+                          dispatch_row("card-blank", absent_pin(), tree=""),
+                          dispatch_row("card-bridge", b, tree="goreda/bridge")])
+    c = commit(root, "C: the record")
+    git(root, "branch", "trusted", c)
+    out = gate(root, "--landing-card", "card-bridge")
+    trees = [l for l in out.stdout.splitlines() if l.startswith("DISPATCH_PINS_TREES")]
+    debt = [l for l in out.stdout.splitlines() if l.startswith("DISPATCH_PINS_DEBT")]
+    blank = [l for l in out.stdout.splitlines() if l.startswith("PIN_TREE_BLANK")]
+    ok = (bool(trees) and "unrecorded:2" in trees[0] and "goreda/gor:1" in trees[0] and "bridge:0" in trees[0]
+          and bool(blank)
+          and bool(debt) and "unexplained=1" in debt[0] and "baseline_missing=1" in debt[0])
+    return ("10-pin-tree-routes", ok, (trees[0] if trees else out.stdout[-300:]) + " | " + (debt[0] if debt else "")
+            + " | " + (blank[0] if blank else "no PIN_TREE_BLANK"))
+
+
 CASES = [case_summary_line, case_unmeasured_class, case_fixture_pin_unresolved, case_coordinate_refused,
-         case_total_grew, case_swapped_pair, case_pair_slid, case_first_landing, case_resolution_record]
+         case_total_grew, case_swapped_pair, case_pair_slid, case_first_landing, case_resolution_record,
+         case_pin_tree_routes]
 
 
 def main():
