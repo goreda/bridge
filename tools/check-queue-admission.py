@@ -219,6 +219,26 @@ def record_and_judge(refusals, full_run):
     return (int(found.group(1)) if found else 0), (float(age.group(1)) if age else 0.0)
 
 
+STAMP_DIR = re.compile(r"^dia-\d{8}-\d{4}$")
+
+
+def packets_in(d):
+    """The packet inside an argument, never the container that holds it.
+
+    `packets/<stamp>/<card>` is the layout: the stamp directory is where a packet sits, not the packet. Judged by its
+    own basename it became a SECOND identity for the same bytes, so a refusal recorded while the gate discovered
+    packets (card name) and one recorded when the same packet was named on the command line (stamp name) were two
+    ledger rows - and a run that saw one of them cleared the other, printing REFUSED_CLEARED for a packet the run had
+    just refused under another name. main, 2026-12-29 09:45: a line that says it cleared a packet names THAT packet.
+    """
+    name = os.path.basename(d.rstrip("/"))
+    kids = sorted(os.listdir(d)) if os.path.isdir(d) else []
+    kids = [os.path.join(d, k) for k in kids if os.path.isdir(os.path.join(d, k))]
+    if STAMP_DIR.match(name) and kids:
+        return kids
+    return [d]
+
+
 def main(argv):
     root = os.getcwd()
     full_run = "--ref" not in argv
@@ -233,6 +253,7 @@ def main(argv):
     else:
         dirs = argv[1:] or sorted(
             d for d in glob.glob(os.path.join(root, "packets", "*", "*")) if os.path.isdir(d))
+    dirs = [p for d in dirs for p in packets_in(d)]
     if not dirs:
         print("verdict=GAP queue_admission packets=0 no packet directory to read base=%s" % tree_id(root))
         return 2

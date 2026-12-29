@@ -115,6 +115,26 @@ arm('a packet with no readable cut date is UNKNOWN, not judged',
     'rc=%d %s' % (r.returncode, out.strip()[-300:]))
 shutil.rmtree(root, ignore_errors=True)
 
-print('checks=4 fails=%d' % fails)
+# 5. ONE PACKET, ONE NAME (main, 2026-12-29 09:45). `packets/<stamp>/<card>` is the layout, so the stamp directory is
+#    where a packet sits, not the packet. Judged by its own basename it was a second identity for the same bytes: a
+#    refusal recorded while the gate discovered packets carried the card's name, one recorded when the same packet was
+#    named on the command line carried the stamp's, and a run that saw one cleared the other - printing
+#    REFUSED_CLEARED for a packet it had just refused under the other name.
+root = tempfile.mkdtemp()
+stamp = os.path.join(root, 'dia-20261229-0900')
+card = os.path.join(stamp, 'probe-inner-card')
+os.makedirs(card, exist_ok=True)
+open(os.path.join(card, 'LANDING.txt'), 'w').write('assert something\n')
+open(os.path.join(card, 'SPEC.json'), 'w').write('{"integrator": "desk", "target_tree": "gorav"}\n')
+r = subprocess.run([sys.executable, os.path.join(HERE, 'check-queue-admission.py'), '--ref', stamp],
+                   capture_output=True, text=True, cwd=HERE)
+out = r.stdout + r.stderr
+named = [l for l in out.splitlines() if l.startswith('QUEUE_REFUSED') or l.startswith('QUEUE_ADMITTED')]
+arm('a stamp directory named on the command line is judged as the card inside it, under the card name',
+    bool(named) and 'probe-inner-card' in named[0] and 'dia-20261229-0900' not in named[0],
+    'rc=%d lines=%s' % (r.returncode, named))
+shutil.rmtree(root, ignore_errors=True)
+
+print('checks=5 fails=%d' % fails)
 print('SELFTEST_OK' if fails == 0 else 'SELFTEST_FAILED')
 sys.exit(1 if fails else 0)
