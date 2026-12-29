@@ -17,6 +17,13 @@ Four refusals, named:
 
 Exit 0 when every packet is admitted, 1 when any is refused, 2 when there is nothing to read.
 
+A packet that cannot run says so, and the saying is part of the verdict (main, 2026-12-29 10:09). `run.sh` is the
+mechanical half; `runnable=no reason=<...>` in TASK.md or BATCH.md is the half a task packet carries. A packet with
+neither prints NOT_RUNNABLE_UNSTATED and is refused - silence is not a state. A packet that does declare it prints
+QUEUE_NOT_RUNNABLE with its reason and is counted in `not_runnable` on the verdict line. And a packet whose TASK.md and
+BATCH.md name different cards prints QUEUE_CONTRADICTS with both sentences and is refused as CONTRADICTS_SELF: a packet
+that cannot say which of its own sentences is the card has not been cut yet.
+
 A refusal on a card whose DISPATCH status is closed (declined-at-base, withdrawn, superseded, retired, void, refused)
 prints QUEUE_CLOSED_RED, is counted in `closed_red` with its status named beside the number, and does not enter the
 verdict or the refusal ledger: a declined card carries no patch because that is what declining means, and an age on a
@@ -56,6 +63,8 @@ FIX = {
     "NO_PATCH_OR_KIND": "ship the patch as *.patch in the packet, or declare `\"kind\": \"report\"` in SPEC.json with the reason there is no patch",
     "NO_INTEGRATOR": "name the integrator and the target tree (SPEC.json fields, or `integrator` and `target file` in PIN.txt)",
     "NO_PIN": "add a files/pins.tsv row naming the base commit and the file it pins",
+    "NOT_RUNNABLE_UNSTATED": "a packet that cannot run must say so: `runnable=no reason=<...>` in TASK.md, or carry run.sh",
+    "CONTRADICTS_SELF": "TASK.md and BATCH.md name different cards: make the packet say one thing",
 }
 
 
@@ -258,6 +267,61 @@ def dispatch_status(root):
     return out
 
 
+RUNNABLE_LINE = re.compile(r"^\s*runnable\s*[=:]\s*(yes|no)\b[ \t]*(.*)$", re.M | re.I)
+
+
+def runnability(pdir):
+    """(state, reason) - "runnable", "not_runnable", or "unstated".
+
+    main, 2026-12-29 10:09: a packet that cannot run must SAY SO, and the reason is what the reader needs - "not
+    runnable" alone is the silence this replaced. `run.sh` is the mechanical half; the `runnable=` line is the half a
+    packet without one carries. A packet with neither is unstated, and unstated is red: it is not a state, it is the
+    absence of one.
+    """
+    if os.path.isfile(os.path.join(pdir, "run.sh")):
+        return "runnable", ""
+    text = "".join(read(os.path.join(pdir, n)) for n in ("TASK.md", "BATCH.md", "SPEC.md", "SPEC.json"))
+    m = RUNNABLE_LINE.search(text)
+    if not m:
+        return "unstated", "no run.sh and no `runnable=` line"
+    if m.group(1).lower() == "yes":
+        return "unstated", "says runnable=yes and carries no run.sh"
+    reason = m.group(2).strip()
+    if reason.lower().startswith("reason"):
+        reason = reason.split("=", 1)[1].strip() if "=" in reason else reason[6:].strip()
+    if not reason:
+        return "unstated", "says runnable=no with no reason"
+    return "not_runnable", reason
+
+
+def task_batch_conflict(pdir):
+    """(task_sentence, batch_sentence) when TASK.md and BATCH.md disagree about the card, else None.
+
+    main, 2026-12-29 10:09: two files in one packet naming different cards mean the packet does not know which
+    sentence is the card. Compared mechanically - the title line and the `runnable=` line - because that is what the
+    files declare, not what a reader infers from their prose.
+    """
+    a, b = read(os.path.join(pdir, "TASK.md")), read(os.path.join(pdir, "BATCH.md"))
+    if not a or not b:
+        return None
+
+    def title(t):
+        for line in t.splitlines():
+            if line.startswith("# "):
+                return line[2:].strip()
+        return ""
+
+    def runline(t):
+        m = RUNNABLE_LINE.search(t)
+        return m.group(0).strip() if m else ""
+
+    for f in (title, runline):
+        x, y = f(a), f(b)
+        if x != y:
+            return (x or "(none)", y or "(none)")
+    return None
+
+
 STAMP_DIR = re.compile(r"^dia-\d{8}-\d{4}$")
 
 
@@ -301,6 +365,7 @@ def main(argv):
     refusals = []
     unknown = []
     closed = {}
+    not_runnable = 0
     statuses = dispatch_status(root)
     if statuses is None:
         print("QUEUE_CLOSED_UNKNOWN docs/DISPATCH.tsv is not readable from %s, so no card can be shown closed and every "
@@ -319,7 +384,20 @@ def main(argv):
         if when < ADMIT_SINCE:
             legacy += 1
             continue
+        run_state, run_reason = runnability(d)
+        if run_state == "not_runnable":
+            not_runnable += 1
+            print("QUEUE_NOT_RUNNABLE %-55s reason=%s" % (name, run_reason[:200]))
+        elif run_state == "unstated":
+            print("QUEUE_NOT_RUNNABLE %-55s unstated: %s" % (name, run_reason))
+        conflict = task_batch_conflict(d)
+        if conflict:
+            print("QUEUE_CONTRADICTS %-56s task=%r batch=%r" % (name, conflict[0][:80], conflict[1][:80]))
         codes, carried = check(d)
+        if run_state == "unstated":
+            codes = codes + ["NOT_RUNNABLE_UNSTATED"]
+        if conflict:
+            codes = codes + ["CONTRADICTS_SELF"]
         if codes:
             status = (statuses or {}).get(name, "")
             if status in CLOSED:
@@ -340,8 +418,10 @@ def main(argv):
     n_closed = sum(closed.values())
     scope = ", ".join("%s=%d" % (k, closed[k]) for k in sorted(closed))
     closed_part = (" closed_red=%d (%s; counted for the record, not in rc)" % (n_closed, scope)) if n_closed else ""
-    print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d unknown=%d%s by_patch=%d by_report=%d"
-          % (len(dirs), ok + red + n_closed, ok, red, legacy, len(unknown), closed_part, by_patch, by_report))
+    print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d unknown=%d not_runnable=%d%s by_patch=%d "
+          "by_report=%d"
+          % (len(dirs), ok + red + n_closed, ok, red, legacy, len(unknown), not_runnable, closed_part, by_patch,
+             by_report))
     if ok + red + n_closed != len(dirs) - legacy - len(unknown):
         print("QUEUE_ADMISSION_GAP packets=%d legacy=%d unknown=%d ok=%d red=%d closed_red=%d do not add up, so this "
               "run cannot be read" % (len(dirs), legacy, len(unknown), ok, red, n_closed))
@@ -356,9 +436,9 @@ def main(argv):
     # they get their own line and their own name, and the verdict line carries the code the process returns.
     print("QUEUE_ADMISSION_RECORD findings=%d oldest_h=%.1f - the refusal record this run wrote; bookkeeping, and it "
           "does not move the verdict, which reads red" % (findings, oldest_h))
-    print("verdict=%s queue_admission packets=%d judged=%d ok=%d red=%d%s legacy=%d base=%s exit=%d"
-          % ("OK" if red == 0 else "RED", len(dirs), ok + red + n_closed, ok, red, closed_part, legacy, tree_id(root),
-             0 if red == 0 else 1))
+    print("verdict=%s queue_admission packets=%d judged=%d ok=%d red=%d not_runnable=%d%s legacy=%d base=%s exit=%d"
+          % ("OK" if red == 0 else "RED", len(dirs), ok + red + n_closed, ok, red, not_runnable, closed_part, legacy,
+             tree_id(root), 0 if red == 0 else 1))
     return 0 if red == 0 else 1
 
 

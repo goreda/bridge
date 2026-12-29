@@ -88,6 +88,7 @@ for rel, text in {
     'files/fixtures/move.patch': '--- a\n+++ b\n',
     'files/pins.tsv': 'path\tbase\tpins\nfiles/fixtures/move.patch\t0a230557\tfiles/fixtures/move.patch\n',
     'SPEC.json': '{"integrator": "desk", "target_tree": "gorav"}\n',
+    'TASK.md': '# probe-admissible\n\nrunnable=no reason=a fixture: it carries no run.sh and says so\n',
 }.items():
     fp = os.path.join(pdir, rel)
     os.makedirs(os.path.dirname(fp), exist_ok=True)
@@ -165,6 +166,47 @@ arm('the same card with an open status is still refused',
     rc == 1 and 'QUEUE_REFUSED' in out and 'closed_red' not in out and 'verdict=RED' in out,
     'rc=%d %s' % (rc, out.strip()[-400:]))
 
-print('checks=7 fails=%d' % fails)
+# 8-10. THE RUNNABILITY LINE (main, 2026-12-29 10:09). A packet that cannot run says so, and the saying enters the
+#     verdict: silence is refused, a stated reason is counted, and a packet whose own two files name different cards is
+#     refused with both sentences printed.
+def run_fixture(task="", batch="", runsh=False, spec='{"integrator": "desk", "target_tree": "gorav"}'):
+    root = tempfile.mkdtemp()
+    card = os.path.join(root, 'packets', 'dia-20261229-0900', 'probe-runnable')
+    os.makedirs(card)
+    open(os.path.join(card, 'LANDING.txt'), 'w').write('assert something\n')
+    open(os.path.join(card, 'SPEC.json'), 'w').write(spec + '\n')
+    open(os.path.join(card, 'files', 'pins.tsv') if os.path.isdir(os.path.join(card, 'files')) else os.path.join(card, 'MANIFEST.tsv'), 'a').close()
+    os.makedirs(os.path.join(card, 'files'), exist_ok=True)
+    open(os.path.join(card, 'files', 'pins.tsv'), 'w').write('path\tbase\tpins\na\t0a230557\ta\n')
+    open(os.path.join(card, 'MANIFEST.tsv'), 'w').write('path\tbytes\tsha256\trole\tstate\tremoved_by\n')
+    if task:
+        open(os.path.join(card, 'TASK.md'), 'w').write(task)
+    if batch:
+        open(os.path.join(card, 'BATCH.md'), 'w').write(batch)
+    if runsh:
+        open(os.path.join(card, 'run.sh'), 'w').write('echo hi\n')
+    r = subprocess.run([sys.executable, os.path.join(HERE, 'check-queue-admission.py'), '--ref', card],
+                       capture_output=True, text=True, cwd=root)
+    out = r.stdout + r.stderr
+    shutil.rmtree(root, ignore_errors=True)
+    return r.returncode, out
+
+
+rc, out = run_fixture(task='# probe-runnable\n\nnothing says whether it runs\n')
+arm('a packet with no run.sh and no runnable= line is refused, not passed silently',
+    rc == 1 and 'NOT_RUNNABLE_UNSTATED' in out, 'rc=%d %s' % (rc, out.strip()[-300:]))
+
+rc, out = run_fixture(task='# probe-runnable\n\nrunnable=no reason=it measures nothing and says so\n',
+                     spec='{"integrator": "desk", "target_tree": "gorav", "kind": "report"}')
+arm('a packet that states runnable=no with a reason is counted on the verdict line',
+    rc == 0 and 'QUEUE_NOT_RUNNABLE' in out and 'not_runnable=1' in out and 'it measures nothing and says so' in out,
+    'rc=%d %s' % (rc, out.strip()[-300:]))
+
+rc, out = run_fixture(task='# card one\n\nrunnable=no reason=same\n', batch='# card two\n\nrunnable=no reason=same\n')
+arm('TASK.md and BATCH.md naming different cards is refused, both sentences printed',
+    rc == 1 and 'QUEUE_CONTRADICTS' in out and 'card one' in out and 'card two' in out and 'CONTRADICTS_SELF' in out,
+    'rc=%d %s' % (rc, out.strip()[-400:]))
+
+print('checks=10 fails=%d' % fails)
 print('SELFTEST_OK' if fails == 0 else 'SELFTEST_FAILED')
 sys.exit(1 if fails else 0)
