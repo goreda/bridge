@@ -15,7 +15,7 @@ Findings, one line each, and the exit is non-zero if there is any:
 
 A ledger whose every value resolves prints one line and exits zero:
 
-    DISPATCH_PINS_OK rows=<n> resolved=<n>
+    DISPATCH_PINS_OK rows=<n> resolved=<n> resolved_scope=pin-cells distinct_resolved=<n> objects=this-clone
 
 The object set is printed before the findings, because `resolved` means nothing in a clone nobody fetched: a value
 absent from origin's refs is missing from the repository, not from the clone.
@@ -572,6 +572,12 @@ def main():
     findings = []
     rows = 0
     resolved = 0
+    # 2026-12-29 (main 15:14): `resolved` counted pin CELLS, and the line printed it beside `rows` as if the two were
+    # the same kind of number - `rows=1124 resolved=1276` reads as more pins resolved than the ledger holds. A pin in
+    # two cells resolved twice. The counter stays (it measures the cells this pass answered), the line now names its
+    # scope and prints the distinct pins beside it, and both are this clone's numbers: a pin this object set holds is
+    # resolved here and may be absent in a clone that fetched less.
+    resolved_pins = set()
     foreign = {}
     bridge_unresolved = 0
     unrecorded_unresolved = 0
@@ -622,6 +628,7 @@ def main():
                 findings.append(("PIN_NOT_A_COMMIT", f, card, value))
             else:
                 resolved += 1
+                resolved_pins.add(value)
 
     # --shape-only exists so the push path can refuse a pin's SHAPE without refusing every unresolved pin. The two are
     # different questions and they were one flag: on 2026-12-29 a push wrote `862628b48` into `packet_commit` - nine
@@ -847,11 +854,13 @@ def main():
                   "written by a run that measured something else"
                   % (stated_total, stated_reach, stated_unref, stated_abs, distinct_unrefed, distinct_absent))
     if findings:
-        print("DISPATCH_PINS_RED rows=%d findings=%d resolved=%d" % (rows, len(findings), resolved))
+        print("DISPATCH_PINS_RED rows=%d findings=%d resolved=%d resolved_scope=pin-cells distinct_resolved=%d"
+              % (rows, len(findings), resolved, len(resolved_pins)))
     if (findings or unexplained or total_disagrees or baseline_unstated or absent_grew or unrefed_shrank
             or not stated):
         return 1
-    print("DISPATCH_PINS_OK rows=%d resolved=%d" % (rows, resolved))
+    print("DISPATCH_PINS_OK rows=%d resolved=%d resolved_scope=pin-cells distinct_resolved=%d objects=this-clone"
+          % (rows, resolved, len(resolved_pins)))
     return 0
 
 

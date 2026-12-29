@@ -451,11 +451,43 @@ def case_total_disagrees_with_stated():
                                             line[0] if line else ghost.stdout[-200:]))
 
 
+def case_resolved_names_its_scope():
+    """19 - `resolved` counts pin cells and says so; the distinct pins are printed beside it.
+
+    One pin in two cells: resolved=2, distinct_resolved=1. Two pins in two cells: resolved=2, distinct_resolved=2.
+    The commits the pins name are made inside the fixture, so the case measures the counter and not a resolution."""
+    def run(same_pin):
+        root = tempfile.mkdtemp()
+        make_repo(root)
+        write_debt(root, [], measured_in="test-clone @ 19", baseline=(0, 0))
+        first = commit(root, "B: a commit a pin can name")
+        if same_pin:
+            second = first
+        else:
+            with open(os.path.join(root, "docs", "second.txt"), "w", encoding="utf-8") as fh:
+                fh.write("a second commit the pins can name\n")
+            second = commit(root, "C: a second commit a pin can name")
+        write_dispatch(root, [dispatch_row("card-a", first), dispatch_row("card-b", second)])
+        c = commit(root, "D: the ledger")
+        git(root, "branch", "trusted", c)
+        out = gate(root)
+        return [l for l in out.stdout.splitlines() if l.startswith("DISPATCH_PINS_OK")], out
+
+    line_one, out_one = run(True)
+    line_two, out_two = run(False)
+    ok = (bool(line_one) and "resolved=2" in line_one[0] and "distinct_resolved=1" in line_one[0]
+          and "resolved_scope=pin-cells" in line_one[0]
+          and bool(line_two) and "resolved=2" in line_two[0] and "distinct_resolved=2" in line_two[0])
+    return ("19-resolved-names-its-scope", ok,
+            (line_one[0] if line_one else out_one.stdout[-160:]) + " || "
+            + (line_two[0] if line_two else out_two.stdout[-160:]))
+
+
 CASES = [case_summary_line, case_unmeasured_class, case_fixture_pin_unresolved, case_coordinate_refused,
          case_total_grew, case_swapped_pair, case_pair_slid, case_first_landing, case_resolution_record,
          case_pin_tree_routes, case_measured_in_stated, case_measured_in_unstated,
          case_unrefed_shrank, case_debt_counts_by_class, case_baseline_drift, case_baseline_unstated,
-         case_writer_keeps_comments, case_total_disagrees_with_stated]
+         case_writer_keeps_comments, case_total_disagrees_with_stated, case_resolved_names_its_scope]
 
 
 def main():
