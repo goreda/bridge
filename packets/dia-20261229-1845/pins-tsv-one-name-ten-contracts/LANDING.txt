@@ -1,0 +1,1 @@
+assert test python3 tools/test-check-pins-carriage.py

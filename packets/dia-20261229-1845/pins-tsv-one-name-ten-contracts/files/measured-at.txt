@@ -1,0 +1,4 @@
+# measured-at
+
+This packet was cut 2026-12-29 18:45 +03 at goreda/bridge e0a0b06ee.
+The measurement in SPEC.md was produced by reading every packets/**/files/pins.tsv at that commit.
