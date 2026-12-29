@@ -48,6 +48,7 @@ QUEUES = {"1ns": "QUEUE-1NS.md", "in2": "QUEUE-IN2TINCT.md", "desk": "QUEUE-DESK
 # 14:05 the same morning came back CUT_QUEUED_MISSING with their rows in the file: a false red about a whole lab,
 # not a missing row. Both shapes are read now; the header row (`| Row |`) matches and never equals a card name.
 ROW = re.compile(r"^\|\s*`?([^`|\s]+)`?\s*\|")
+import gatebase
 
 
 def labs():
@@ -123,15 +124,20 @@ MANIFEST_ONLY = {}
 
 
 def cut_today(d):
-    """True when the directory's own stamp is today's date: the cut window this gate's rule is about.
+    """True when the card was cut on or after the rule's date: the window this gate's rule is about.
+
+    It used to mean "stamped today", which excused a card cut yesterday as readily as one cut in November, so the
+    window was one calendar day wide and everything older fell outside it (main, 2026-12-29). The date is read in one
+    place now - gatebase.is_new_cut - so this gate and the other three that ask "was this newly cut" cannot drift.
+    The name stays: the function still answers "is this inside the rule's window", and renaming it would make the
+    call sites read as if the answer changed shape.
 
     Main, 2026-12-26 21:20: fixing a file in a cut directory from last week is not a new cut, and demanding a queue
     row for every card in it would either add rows that say "queued" about work nobody is doing, or block the fix.
     The exclusion is printed and counted - an exclusion nobody can see is the same fault as a count with no fact
     behind it.
     """
-    m = re.search(r"dia-(\d{8})-(\d{4})$", d.name)
-    return bool(m) and m.group(1) == datetime.datetime.now().strftime("%Y%m%d")
+    return gatebase.is_new_cut(d)
 
 
 def cut_dirs_from_paths(paths):
@@ -567,6 +573,7 @@ def main(argv):
         note_manifest_only()
         return 0
     cards = internal = 0
+    no_lab = []
     bad = len(NEAR_MISS_REFUSED)
     markerless = []
     historical_dirs = historical_cards = 0
@@ -600,6 +607,7 @@ def main(argv):
                     print(f"CUT_QUEUED_NO_LAB_QUEUE {card}: DISPATCH names lab {lab_name!r}, which has no queue "
                           f"file; a bridge-internal card, not unqueued work")
                     internal += 1
+                    no_lab.append((card, lab_name))
                 else:
                     print(f"CUT_QUEUED_UNLABELLED {card}: no DISPATCH row names this card, so there is no lab "
                           f"and no queue to check")
@@ -623,6 +631,12 @@ def main(argv):
               "cards: %s%s"
               % (len(markerless), "y" if len(markerless) == 1 else "ies", ", ".join(CARD_MARKERS),
                  ", ".join(markerless[:8]), "" if len(markerless) <= 8 else " (+%d more)" % (len(markerless) - 8)))
+    if no_lab:
+        # A COUNT IS NOT A LIST (main, 2026-12-29): this class was counted and never named, and `NO_LAB_QUEUE` reads
+        # like a neutral fact. It is not neutral - a card whose lab has no queue file has nobody working on it, and a
+        # reader has to be able to see which cards those are and which labs they name.
+        print("NO_LAB_QUEUE n=%d cards=%s labs=%s - these cards have no lab queue, so nobody is working on them"
+              % (len(no_lab), ", ".join(c for c, _ in no_lab), ", ".join(sorted({l for _, l in no_lab}))))
     print(f"cut_queued cards={cards} violations={bad} no_lab_queue={internal} no_marker={len(markerless)} "
           f"manifest_only={len(MANIFEST_ONLY)} date-directories ({sum(len(v) for v in MANIFEST_ONLY.values())} packets)")
     # 2026-12-25 (main): the token line was bare and the numbers sat on the line above it, so a green read as a
