@@ -112,7 +112,11 @@ Eleven checks added to `Sources/color-stage-tests/main.swift`, named so the coun
     equal to the same line produced by the same input at the base: same input, same output, per call site. Curve and
     peaks are equal exactly; the receipt list must equal the base list with exactly one trailing `surface-intent:` line
     added, so a changed, dropped or reordered pre-existing receipt fails this check. A run that reports a total instead
-    of thirteen lines has not run S11.
+    of thirteen lines has not run S11. The intent each call site must carry is the decision its own three inputs
+    produce - the hint on, the decoder from the source's transfer characteristic, and the screen report from the
+    target's - and never the target alone: a table built from the target measures its author's model, not the
+    product. An HDR source on an SDR target is a tone-map that names `noExtendedDynamicRangeHeadroom`; an SDR source
+    on an HDR target is `.nativeSDR`, because there is nothing to extend.
 
 Separately, and not one of the eleven: the checks already in `color-stage-tests` (T1 to T11, with T4b) still pass
 unchanged, including the override, the Dolby Vision fallback and the peak-fits pair, and the return states they were
@@ -146,6 +150,12 @@ new file: none - this card changes an existing file
 archive whose tar sha256 the desk measured as `62a7a990a67b27cab720d7e7af88ae7bade3278f325b0b8a8c6d1e7436b6c7c8` at
 2026-12-29T23:06+03:00. This packet names the revision by seven characters and proves the bytes by sha256, which is what a
 public surface carries.
+
+**Where that commit resolves, so a 404 is not read as a base mismatch:** `5b343a3e8` resolves in
+`goreda/instinct` at `archive/gor/Packages/gorav`, the vendored delivery tree this card's own pins call a tree
+this repository cannot open. In `goreda/gorav` the ref did not resolve when this was measured, and the bytes are
+identical in both trees at that commit - `ColorStage.swift` there is 10,364 B, sha256
+`76d4206fc69feff11cc74c52846e42fd0381da610dbf9305453483079c41ef75`, the same bytes this card pins.
 
 **Base, said once so nobody re-derives it:** this card names base `5b343a3e8` and the file
 `Sources/GorAVPlaybackCore/ColorStage.swift` at it, sha256
