@@ -1046,7 +1046,7 @@ they already say `null`, and a fixture edited to say `0` is a test weakened to m
 ## 2026-12-12 13:48 - the delivery tree, verified by digest: the crop rules are in it, and the magnet root source is not
 
 **Tree:** `goreda/instinct`, ref **`mac-source-sync-20261103`**, prefix `archive/gor/`. The inventory is
-`archive/gor/architecture/delivery.tsv` (2,654 lines, `path sha256 mode`), a path that resolves in the gor tree, named in the private key.
+`archive/gor/architecture/delivery.tsv` (2,654 lines in the 2026-12-12 snapshot this entry was written from; at the gor tip of 2026-12-29 the same file is 6,130 lines, 821,642 B), a path that resolves in the gor tree, named in the private key.
 
 **The read is verified, not assumed.** `archive/gor/ref-0557` (1,538 lines)
 hashes to `797a4eb1f76f59cb4b12b17257a160dccc2cf2e0cc7e027f87c8e15cf026c3b4`, which is **exactly** the
@@ -1159,7 +1159,7 @@ enter the bridge in any form.
 Bugun uc kez ayni hata yapildi. `kni ocr` bulunamadi cunku dizin adinda bosluk vardi; `magnetbrowser`
 olu bir dosyaydi ama canli panel `ref-0562` icinde; `wt_server` hic aranmadi
 cunku arama yanlis agactaydi - teslim edilen agac `Resources/vendor/wt_server/wt_server.mjs` dosyasini
-tasiyor (5.431 satir, 273.974 B, sha256 `5ed005ac...`) ve bunu `architecture/delivery.tsv` soyluyor.
+tasiyor (5.431 satir, 273.974 B, sha256 `5ed005ac...`; bunlar `wt_server.mjs`in 2026-12-12 anlik goruntusunun sayilari, ve ayni dosya gor tipinde 2026-12-29 itibariyla 6.062 satir, 316.426 B) ve bunu `architecture/delivery.tsv` soyluyor.
 
 **Kural:** bir dosyayi "yok" diye raporlamadan once `architecture/delivery.tsv` okunur; o dosya neyin
 teslim edildigini soyler. Ve bir log degeri (`4675`) kod token'i degilse kaynakta aranmaz - kart onun
