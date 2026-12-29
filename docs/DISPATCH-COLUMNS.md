@@ -156,6 +156,10 @@ a measurement gap.
 A row may not sit in `accepted-pending-landing` unless someone can still land it. When the answer is "only the product
 tree can say", the cell says `unmeasurable-here`, and when the card never said where to look it says `unjudgeable`.
 
+## `not_run` counts the legs the card says cannot run (2026-12-29)
+
+`not_run` is the number of acceptance legs the card itself states cannot be run where the work is measured, with the reason living in the card body; a card that states none carries `0`, and a number without that sentence in the card is a count of nothing.
+
 ## `landing_verified` says where the proof is, not how sure we are
 
     yes        the landing is visible in THIS repository: the card's clearance ref resolves here
