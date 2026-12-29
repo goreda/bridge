@@ -235,4 +235,3 @@ TOTAL	15643	6308
 #                            They are locators a bridge reader cannot open, which is why they are counted here and
 #                            not waved through.
 #   new total       15643   and from here it only goes down
-# growth: QUEUE-IN2TINCT.md old=273/177 new=275/178 reason=the 19:07 correction record for in2-185 names the gorav commits it corrects against (bf5e709b, and 5d90e4a7/7e9446b5 on the return sentence)
