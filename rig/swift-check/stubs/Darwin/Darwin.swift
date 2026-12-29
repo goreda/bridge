@@ -33,3 +33,13 @@ public extension ProcessInfo {
     }
     var thermalState: ThermalState { .nominal }
 }
+
+// Established by: struct stat's macOS field names - Darwin's <sys/stat.h> spells the timestamps
+// st_atimespec / st_mtimespec / st_ctimespec, glibc spells the same fields st_atim / st_mtim / st_ctim.
+// These are the macOS names the product compiles against, provided here so a Darwin-only field name is not
+// read as a product error. (The same shim apptarget writes for its module pass.)
+public extension stat {
+    var st_atimespec: timespec { st_atim }
+    var st_mtimespec: timespec { st_mtim }
+    var st_ctimespec: timespec { st_ctim }
+}

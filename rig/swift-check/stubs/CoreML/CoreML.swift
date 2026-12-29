@@ -148,12 +148,12 @@ open class MLMultiArrayConstraint: NSObject {
 
 // MARK: - Compute plan
 // Established by: MLComputePlan (macOS 14.4+) - class func load(contentsOf: URL, configuration: MLModelConfiguration)
-// async throws -> MLComputePlan, func computeDeviceUsage(forOperation: MLComputePlan.Operation) -> MLComputeDevice?
+// async throws -> MLComputePlan, func computeDeviceUsage(for: MLModelStructure.Program.Operation) -> MLComputeDevice?
 // (the tree reads per-operation device usage and buckets the ops by device name).
 open class MLComputePlan: NSObject {
     public class func load(contentsOf url: URL, configuration: MLModelConfiguration) async throws -> MLComputePlan { MLComputePlan() }
     open var modelStructure: MLModelStructure { .pipeline(.init()) }
-    open func computeDeviceUsage(forOperation operation: MLModelStructure.Program.Operation) -> MLComputeDevice? { nil }
+    open func computeDeviceUsage(for operation: MLModelStructure.Program.Operation) -> MLComputeDevice? { nil }
 }
 
 // Established by: MLModelStructure - Core ML documents it as an ENUM whose cases carry the structure:

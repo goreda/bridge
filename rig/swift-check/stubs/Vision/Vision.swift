@@ -41,7 +41,10 @@ open class VNObservation: NSObject {
 }
 
 public typealias VNFaceObservation = VNObservation
-public typealias VNPixelBufferObservation = VNObservation
+// Established by: VNPixelBufferObservation - Vision documents it as its own class, a VNObservation whose
+// payload is `var pixelBuffer: CVPixelBuffer`. It was a typealias here, which accepts any VNObservation where
+// the real type is required: a stub that says "checked" and proves nothing.
+open class VNPixelBufferObservation: VNObservation {}
 public typealias VNHumanHandPoseObservation = VNObservation
 
 open class VNFaceLandmarks: NSObject {
