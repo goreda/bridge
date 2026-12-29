@@ -1,0 +1,19 @@
+2026-12-29 13:13 +03
+
+Read in the desk's clone at bridge 03dba5cee (refs/remotes/origin/main, fetched from origin).
+
+base: bridge 03dba5cee
+
+The three paths this card is read against, at that commit:
+
+  tools/check-bridge-privacy.py             40444 B  sha256 eb79e83fb9348b5875857306d9ad6597291ff89d9d2cfae95aa621fe3d1cbaac
+  tools/mirror-return.sh                      976 B  sha256 ae5d57b5ff830f5e879f224cd71ca3e487d7ae22e7d49eb9e13a6a7e188052a1
+  docs/bridge/PRIVACY-CERTIFICATE-DESIGN.md  3429 B  sha256 8070040bf7f9d24621f4526ab6fbf9466df296cfeafdf8e3c0a67db51a493aec
+
+What is absent at that commit, measured the same moment:
+
+  docs/bridge/PRIVACY-CERTIFICATES.tsv        absent from the tree
+  tools/*.py carrying a certificate mode       none (searched for the manifest-hash name and for a certificate row writer)
+  tools/mirror-return.sh line 14               runs the checker with --incoming only; the value half is not asked at intake
+
+That absence is the card. Nothing here is a claim that the work is done or partly done.

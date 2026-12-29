@@ -24,6 +24,10 @@ WHAT A CARD MUST CARRY, either form:
   (b) two labelled sentences in the card text, when the behaviour was observed at another base:
           observed-at: <product> <sha>
           persists-because: <one sentence saying why the same behaviour is believed to hold at the pinned base>
+  (c) files/measured-at.txt, for a card cut BEFORE the work, whose claim is an absence at its base rather than a
+      behaviour to reproduce: the file must name the base commit the card pins and carry at least one sha256 pin. A
+      base and a pin are the whole of this form; without both the card is red. The accepted set is three spellings of
+      one requirement - the base and the bytes - and not "any file that looks like a measurement" (main, 2026-12-29).
 
 A red on a card whose DISPATCH status is closed (declined-at-base, withdrawn, superseded, retired, void, refused) is
 printed as CARD_REPRODUCES_CLOSED_RED and counted in `closed_red` with its status named beside the number, and it does
@@ -48,6 +52,9 @@ REPRO_BASE = re.compile(r"^\s*base:\s*`?(?:goreda/)?([A-Za-z0-9_.-]+)?`?\s*(?:ma
 STEP = re.compile(r"^\s*step:\s*(\S.*)$", re.M)
 OBSERVED_AT = re.compile(r"^\s*observed-at:\s*`?(?:goreda/)?([A-Za-z0-9_.-]+)?`?\s*(?:main at |main )?`?([0-9a-f]{7,40})`?", re.M)
 PERSISTS = re.compile(r"^\s*persists-because:\s*(\S.*)$", re.M)
+SHA256_PIN = re.compile(r"\b[0-9a-f]{64}\b")
+HEX_TOKEN = re.compile(r"\b[0-9a-f]{7,40}\b")
+ABSENCE = re.compile(r"(?i)\babsent\b")
 
 
 DISPATCH = os.path.join("docs", "DISPATCH.tsv")
@@ -143,8 +150,31 @@ def judge(packet):
     if ob and not pe:
         return "red", ("the card names %s %s as where the behaviour was observed and says nothing about why it holds "
                        "at %s" % ((ob.group(1) or product).lower(), ob.group(2), pin))
+    measured_path = os.path.join(packet, "files", "measured-at.txt")
+    # Form (c) is for a card cut BEFORE the work, whose claim is an ABSENCE at its base. A measurement that only pins
+    # line references is not that: `implement-expire-is-idempotent` carries one and still claims a behaviour, and
+    # reading its measurement as a reproduction would move a declined card to not_run and erase why it was declined
+    # (measured 2026-12-29: the first version of this branch did exactly that, on that card).
+    if os.path.exists(measured_path) and ABSENCE.search(open(measured_path, encoding="utf-8", errors="replace").read()):
+        mt = open(measured_path, encoding="utf-8", errors="replace").read()
+        pins = SHA256_PIN.findall(mt)
+        if not pins:
+            return "red", ("files/measured-at.txt carries no sha256 pin, so it says what was looked at without saying "
+                           "what was there: a base and a pin are the whole of this form")
+        seen = HEX_TOKEN.findall(mt)
+        if not [h for h in seen if same_base(h, base)]:
+            if seen:
+                return "red", ("files/measured-at.txt is measured at %s %s and the card pins %s: a measurement at "
+                               "another base is the defect this gate exists for, not a formality"
+                               % (product, seen[0], pin))
+            return "red", ("files/measured-at.txt names no base commit, so the %d pin(s) in it cannot be bound to %s"
+                           % (len(pins), pin))
+        return "not_run", ("measured at %s with %d sha256 pin(s), recorded and not executed here: this form records "
+                           "what was present and absent at the base, not a step this gate can run" % (pin, len(pins)))
+
     return "red", ("the card claims a behaviour, carries no reproduction bound to %s, and does not say at which base it "
-                   "was observed (files/reproduces.txt, or observed-at: plus persists-because:)" % pin)
+                   "was observed (files/reproduces.txt, observed-at: plus persists-because:, or files/measured-at.txt "
+                   "with the base and a sha256 pin)" % pin)
 
 
 def discover():

@@ -1,0 +1,8 @@
+path	bytes	sha256	role	state	removed_by
+LANDING.txt	67	bededa0cc8658417f3d3cd04b6fe130593714172bebbb055753fcd56d1f1db7b	card	present	
+README.md	1526	547a08715460b6a62aac1bb21e1b9ff60e0d373127aff3376bf3dfec5638f5ba	payload	present	
+SPEC.md	3603	205dc710ef6cb4cbcfdfeb98784bb6c8f786f1869972921784640f5334a39f91	payload	present	
+TASK.md	2100	e08ab95a8dbde78a7f8341357459e56af6e88dea5bc65f05b165e783117f0e3d	payload	present	
+files/measured-at.txt	1038	8825e8406878203f0f5dfe5100db1b4bd807af9ab06de1e28a3dd590b32a9e9b	evidence	present	
+files/pins.tsv	604	3b72446ddaeff4bb0f7e52ed119151311307d828964e14c972c18f555098270d	evidence	present	
+run.sh	1954	2e40e0fa4703351443a55dbdeb047dbf857986f2ee3f307ee4c4902eec5ad62f	evidence	present	

@@ -380,7 +380,7 @@ def main(argv):
         dirs = argv[1:] or added_packets(root)
         if not dirs:
             print("QUEUE_ADMISSION packets=0 judged=0 ok=0 red=0 legacy=0 by_patch=0 by_report=0 by_delivery=0")
-            write_log(root, 0, 0, 0, 0, 0, 0)
+            write_log(root, 0, 0, 0, 0, 0, 0, 0)
             print("verdict=OK queue_admission packets=0 judged=0 ok=0 red=0 legacy=0 base=%s" % tree_id(root))
             return 0
     else:
