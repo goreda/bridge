@@ -518,6 +518,57 @@ def main():
         if files and "-" not in d.name:
             mods.setdefault(d.name, []).extend(files)
 
+    # --- what this pass did not measure (main, 2026-12-29) ------------------------------------------
+    # Two shapes read as green today and measure nothing:
+    #   (a) a module whose every file sits inside a conditional that is false on this host and whose
+    #       #else compiles nothing: GorAVMetalHarness builds in 0.9 s and reports rc=0, and `built`
+    #       counted it. Measured 2026-12-29.
+    #   (b) a target the module pass never looks at, because its name carries a dash
+    #       (`if files and "-" not in d.name`). shell-mac-test is one: the runner sees rc=0 and a
+    #       SHELL_MAC_TEST_SKIPPED line, and the gate sees nothing at all. Not examining a target is
+    #       the same thing as calling it green.
+    # So: empties are named, declared empties are allowed by name and reason, undeclared ones are red,
+    # a declaration that no longer describes the tree is an alarm, and the unexamined are counted out
+    # loud instead of being silently skipped.
+    EMPTY_COND = re.compile(r"^\s*#if\s+(os\(macOS\)|canImport\(AppKit\)|canImport\(Cocoa\)|"
+                            r"canImport\(CoreAudio\)|canImport\(Metal\))")
+
+    def compiles_to_nothing(path):
+        try:
+            lines = Path(path).read_text(errors="ignore").splitlines()
+        except OSError:
+            return False
+        body = [i for i, l in enumerate(lines) if l.strip() and not l.strip().startswith("//")]
+        if not body or not EMPTY_COND.match(lines[body[0]]):
+            return False
+        if not lines[body[-1]].strip().startswith("#endif"):
+            return False
+        depth = 0
+        for i in body:
+            t = lines[i].strip()
+            if t.startswith("#if"):
+                depth += 1
+            elif t.startswith("#endif"):
+                depth -= 1
+            elif t.startswith("#else") and depth == 1:
+                return False        # an #else branch compiles here, so the module is not empty
+        return depth == 0
+
+    empty_modules = sorted(m for m, fs in mods.items() if fs and all(compiles_to_nothing(f) for f in fs))
+    dash_named = sorted(d.name for d in src_roots if "-" in d.name and list(d.rglob("*.swift")))
+    _decl_path = Path(__file__).resolve().parent / "empty-by-declaration.tsv"
+    declared_empty = {}
+    if _decl_path.is_file():
+        for _ln in _decl_path.read_text().splitlines():
+            if not _ln.strip() or _ln.lstrip().startswith("#"):
+                continue
+            _parts = _ln.split("\t")
+            if len(_parts) >= 3:
+                declared_empty[_parts[0].strip()] = (_parts[1].strip(), _parts[2].strip())
+    empty_declared = [m for m in empty_modules if m in declared_empty]
+    empty_undeclared = [m for m in empty_modules if m not in declared_empty]
+    stale_declaration = sorted(m for m in declared_empty if m not in empty_modules)
+
     def module_stamp(files, stub_stamp):
         h = hashlib.sha1()
         h.update(stub_stamp.encode())
@@ -780,6 +831,10 @@ def main():
         # (2026-12-29: a second stub set with NSColor.red removed produced counts=INCONSISTENT(0!=1)).
         _excluded = len(excluded)
         _sum = _passed + len(reused) + len(stubbed) + _excluded + _failed + _waiting + _not_attempted
+        line += "empty=%d empty_by_declaration=%d not_examined=%d " % (
+            len(empty_modules), len(empty_declared), len(dash_named))
+        if empty_undeclared:
+            line = re.sub(r"verdict=(compiled|green)", "verdict=error EMPTY_MODULE %s" % empty_undeclared[0], line, count=1)
         line += "attempted=%d passed=%d failed=%d blocked=%d excluded=%d not_attempted=%d reused=%d counts=%s " % (
             len(attempted), _passed, _failed, _waiting, _excluded, _not_attempted, len(reused),
             "OK" if _sum == len(mods) else "INCONSISTENT(%d!=%d)" % (_sum, len(mods)))
@@ -802,6 +857,21 @@ def main():
             print("apptarget: product-error " + e)
         for e in casc[:12]:
             print("apptarget: cascade " + e)
+        for _m in empty_undeclared:
+            print("apptarget: EMPTY_MODULE %s - every source file is inside a conditional that is false on "
+                  "this host and no #else compiles anything; rig/empty-by-declaration.tsv does not declare it, "
+                  "so this is a red, not a pass" % _m)
+        for _m in empty_declared:
+            print("apptarget: empty_by_declaration %s platform=%s reason=%s"
+                  % (_m, declared_empty[_m][0], declared_empty[_m][1]))
+        for _m in stale_declaration:
+            print("apptarget: STALE_DECLARATION %s - declared empty on %s (%s), but it compiles something now; "
+                  "a declaration that no longer describes the tree is a lie in the other direction"
+                  % (_m, declared_empty[_m][0], declared_empty[_m][1]))
+        if dash_named:
+            print("apptarget: not_examined=%d dash-named targets: %s - the module pass judges modules, and a "
+                  "target whose name carries a dash is not one; naming them is the point, not a note"
+                  % (len(dash_named), ", ".join(dash_named)))
 
     if shimmed:
         print("apptarget: darwin-branch shimmed (rig, not product): %s" % ", ".join(sorted(shimmed)))
@@ -837,7 +907,7 @@ def main():
                   "Linux typecheck." % shell)
             break
     print("apptarget: boundary: typecheck against stub surfaces on Linux, not a Mac build.")
-    return 0 if not any(True for _ in []) else 0
+    return 1 if empty_undeclared else 0
 
 
 if __name__ == "__main__":

@@ -1,0 +1,8 @@
+# empty-by-declaration.tsv - targets that compile to NOTHING on a platform, declared by name.
+#
+# A target listed here is not a pass and not a red: it is a target whose sources are entirely inside a
+# conditional that is false on this platform, with no #else that compiles anything. Declaring it is the
+# only way to say so; leaving it undeclared makes apptarget print verdict=error EMPTY_MODULE <name>.
+#
+# Format, one per line, tab separated:  <target>	<platform>	<reason>
+# A line that no longer describes the tree (the target compiles something now) prints STALE_DECLARATION.
