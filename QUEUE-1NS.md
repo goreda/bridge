@@ -2848,7 +2848,7 @@ bytes from the gor delivery tree at a named commit, with the commit, the sha256 
 
 ## 2026-12-29 21:16 - 1ns-218v2 CUT, byte-free
 
-The re-cut of 1ns-218 is withdrawn once more and no packet for it is in this tree until the replacement lands. The three-layer re-cut restored three fixes and silently dropped three others, because it was cut against an earlier base than the card it replaced.
+The re-cut of 1ns-218 is withdrawn once more and no packet for it is in this tree until the replacement lands. Its landing assertion counted ten checks that were not the card's ten: the count matched and the set did not.
 
 ## 2026-12-29 22:00 - withdrawing a packet and replacing it takes two pushes, not one
 
