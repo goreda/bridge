@@ -246,6 +246,15 @@ def read_debt(path):
     with open(path, encoding="utf-8", errors="replace") as f:
         return read_debt_text(f.read())
 
+def in_object_set(pin):
+    """True when THIS object set holds the pin. The distinction the gate was missing on 2026-12-29: a pin the debt
+    file records as `present_at_origin_unrefed` is served by origin BY SHA and carried by no ref, so a plain clone -
+    which fetches refs and nothing else - holds none of them. Not holding a pin is not evidence of debt; it is
+    evidence that the measurement did not happen here."""
+    return subprocess.run(["git", "cat-file", "-e", pin], cwd=REPO,
+                          capture_output=True).returncode == 0
+
+
 def git_show(ref, path):
     """The bytes of a path at a ref, or None. Every authority here is read this way, never from a working copy."""
     r = subprocess.run(["git", "show", "%s:%s" % (ref, path)], cwd=REPO, capture_output=True, text=True)
@@ -646,6 +655,49 @@ def main():
             return 2
         rows_out = sorted(debt_population.items(), key=lambda kv: (kv[0][1], kv[0][0]))
         total = sum(n for (_, _), n in rows_out)
+        # 2026-12-29 (main 15:20): the writer is the gate's second exit and it had the same hole. Two states, and
+        # the writer may do neither. In a plain clone the pass above classified every unrefed pin
+        # `absent_from_this_object_set` - the class that means "not in the objects this clone fetched" - and the
+        # writer wrote that over a file whose rows said origin serves them by sha. In a PREPARED clone those pins
+        # resolve here, so they never enter the population at all and the write DELETED the 244 rows (measured:
+        # b81e6917 -> c3f3dd6c, pins 248 -> 4). prepush commits that write, so one push REPLACED the measured ledger
+        # with a ledger measured nowhere, or with a ledger measured as empty: data loss, not a red gate. A writer
+        # that cannot reproduce a row does not delete it, and the file stays byte for byte as it was.
+        claimed_here = read_debt(target)[0]
+        if not claimed_here:
+            # 2026-12-29 (main 15:23): prepush writes to a fresh temp file, so the claims this write would replace are
+            # the COMMITTED file's, not the empty target's. Measured 15:24: with the target alone, prepush's writer ran
+            # as rc=0 over a plain clone (`DEBT_WRITTEN pins=248`) and the refusal never fired - the guard protected a
+            # direct invocation and nothing else.
+            claimed_here = read_debt(os.path.join(REPO, DEBT_REL))[0]
+        claimed_present_here = [(pin, n) for (pin, cls), n in claimed_here.items()
+                                if cls == "present_at_origin_unrefed"]
+        held_here = [pin for pin, _n in claimed_present_here if in_object_set(pin)]
+        written_pins = {pin for (pin, _cls) in rows_out}
+        dropped = [pin for pin, _n in claimed_present_here if pin not in written_pins]
+        if claimed_present_here and len(held_here) < len(claimed_present_here):
+            print("DISPATCH_PINS_NOT_RUN reason=pins_not_in_object_set missing=%d of %d claimed-present pins - "
+                  "the file this write would replace says origin serves them by sha and no ref carries them, and "
+                  "this object set holds %d of them, so a file written from it would record a measurement that did "
+                  "not happen. Fetch them first: awk -F'\\t' '$2==\"present_at_origin_unrefed\"{print $1}' %s | "
+                  "xargs git fetch --no-tags origin"
+                  % (len(claimed_present_here) - len(held_here), len(claimed_present_here), len(held_here), target))
+            if held_here:
+                print("DISPATCH_PINS_PARTLY_UNHELD missing=%d of %d claimed-present pins - the object set holds %d "
+                      "of them, and a ledger written from a partial object set records a partial measurement as a "
+                      "whole one" % (len(claimed_present_here) - len(held_here), len(claimed_present_here),
+                                     len(held_here)))
+            print("DEBT_WRITE_REFUSED %s - not rewritten: the file stays byte for byte as it was, because this "
+                  "object set cannot reproduce the population the file records" % target)
+            return 2
+        if dropped:
+            print("DEBT_WRITE_WOULD_DROP missing=%d of %d claimed-present pins - this pass did not classify them as "
+                  "anything the file can carry, so the write would delete rows the file records as served by origin; "
+                  "a writer that cannot reproduce a row does not delete it" % (len(dropped), len(claimed_present_here)))
+            print("DEBT_WRITE_REFUSED %s - not rewritten: the file stays byte for byte as it was, and the writer "
+                  "needs a class for a pin that is present here and carried by no ref before it may write this file"
+                  % target)
+            return 2
         # 2026-12-29 (main 15:02): the writer carried its own header and dropped every comment line it did not
         # recognise. Its first prepush run after 11e landed (8d4772a37) took `# measured_in=` out of the file, and the
         # gate then read the file as unstated - the writer destroyed the line that says which clone produced the
@@ -676,6 +728,35 @@ def main():
               % (sum(1 for x in shape if x[0] == "PIN_MALFORMED"),
                  sum(1 for x in shape if x[0] == "PIN_NOT_A_COMMIT"), rows))
         return 1 if shape else 0
+
+    # 2026-12-29 (main 15:16): a gate that cannot judge must not print a debt. The same tip read GREEN in a clone
+    # that had fetched the 244 unrefed pins and RED in a plain clone that had not, because there the class became
+    # `absent_from_this_object_set` and 610 occurrences read as `findings=610` over a ledger with no new debt at all.
+    # A red nobody can act on teaches people to read red as normal. So the state is decided before any finding is
+    # printed: every pin the file says origin serves, and this object set holds none of them, is a measurement that
+    # did not happen - NOT_RUN, with the fetch that fixes it. A pin that is present here and absent at origin is the
+    # debt it was recorded as, and it reds as before.
+    debt_path = arg("--debt", os.path.join(REPO, DEBT_REL))
+    claimed, bad = read_debt(debt_path)
+    claimed_present = [(pin, n) for (pin, cls), n in claimed.items() if cls == "present_at_origin_unrefed"]
+    held = [pin for pin, _n in claimed_present if in_object_set(pin)]
+    written = stated_baseline(debt_path)
+    file_absent = len({pin for (pin, cls) in claimed if cls == "absent_from_origin"})
+    baseline_breached = written is not None and file_absent > written[0]
+    if claimed_present and not held and not baseline_breached:
+        print("DISPATCH_PINS_NOT_RUN reason=pins_not_in_object_set missing=%d of %d claimed-present pins "
+              "(%d occurrences of %d ledger rows) - the debt file says origin serves these pins by sha and no ref "
+              "carries them, and this object set holds none of them, so their resolution was not measured here. "
+              "Fetch them first: awk -F'\\t' '$2==\"present_at_origin_unrefed\"{print $1}' %s | xargs git fetch "
+              "--no-tags origin" % (len(claimed_present), len(claimed_present),
+                                    sum(n for _pin, n in claimed_present), rows, DEBT_REL))
+        print("DISPATCH_PINS_NOT_RUN no per-pin lines printed: each one is the same missing object, not a ledger "
+              "debt - a red here would read as debt that nobody can act on")
+        return 2
+    if claimed_present and held and len(held) < len(claimed_present):
+        print("DISPATCH_PINS_PARTLY_UNHELD missing=%d of %d claimed-present pins - the object set holds some of "
+              "them, so the measurement ran; the ones it does not hold read as findings, not as NOT_RUN"
+              % (len(claimed_present) - len(held), len(claimed_present)))
 
     for kind, f, card, value in findings:
         print("%s %s %s %s" % (kind, f, card, value))
