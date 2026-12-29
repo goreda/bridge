@@ -303,17 +303,112 @@ def _measured_ref(root):
         return "an unrecorded tree"
 
 
-FLAGS = {"--all", "--root", "--changed", "--write-baseline"}
+def _verdict(*codes):
+    """The exit code of a run that made several measurements. 2 outranks 1: a run that could not measure one of its
+    questions must not come back looking like a measured verdict."""
+    codes = [c for c in codes if c]
+    return 2 if 2 in codes else (1 if codes else 0)
+
+
+def _rows(text):
+    """The rows of a baseline: no comments, no header line, no blanks. One parser for both sides of the comparison
+    below, so a difference is a difference in the debt and not in how two readers strip a file."""
+    return [l.strip() for l in text.splitlines() if l.strip() and not l.startswith('#') and l.strip() != 'path']
+
+
+def _baseline_shrink(root, base_arg=None):
+    """The baseline may only shrink, measured against the same file at the push's base commit.
+
+    2026-12-29 (main): the sweep compares the baseline with the TREE, and that catches a row for a directory that is
+    not there (stale) and a directory the baseline does not name (new). It cannot catch the pair: a push that creates
+    a packet-shaped directory AND writes its row in the same commit. Croupier proved that on 7b892564d in a clean
+    worktree - shaped 762, shaped_without_manifest 593, `PACKET_MANIFEST_BASELINE ok=593 unchanged`, rc=0 - so the
+    gate stayed green while the debt it exists to refuse grew by one. The only guard was that a row must name a real
+    shaped directory, and "create the directory, then write its row" defeats that completely.
+
+    So the direction is measured against a COMMIT, not against a number written in the file. The rows on disk are
+    compared with the rows of the same path at the push's base: a row that was not there is RED and is named; a row
+    that is gone is the desired direction; equal is fine. The asymmetry is the point - the data can only shrink, so
+    raising the ceiling takes a change to this script, which is reviewed, rather than an edit to a data file that the
+    gate then reads as its own permission.
+
+    This is the shape of tools/check-baseline-shrinks.py, copied rather than invented beside it: same base resolution,
+    same line-set comparison (so a swap cannot pass by keeping the count equal), same added/removed counts printed on
+    every run. It is deliberately NOT the shape of tools/landing-baseline.txt's `# count=` ceiling, which sits in the
+    data file it constrains and can therefore be raised by the same edit that raises the debt.
+
+    Base: GATE_BASE_SHA when tools/bridge-prepush.sh exports it (the resolved remote tip, the push's base), else
+    --base, else origin/main. A base that does not resolve is NOT_RUN with rc=2: a direction nobody measured must not
+    print a verdict. A tree with no commit at all has no base and is named, not failed, the way the tracked check is.
+    """
+    rel = 'architecture/packet-manifest-baseline.tsv'
+    path = root / 'architecture' / 'packet-manifest-baseline.tsv'
+    base = base_arg or os.environ.get('GATE_BASE_SHA') or 'origin/main'
+    head = subprocess.run(['git', '-C', str(root), 'rev-parse', '--verify', 'HEAD'], capture_output=True, text=True)
+    if head.returncode != 0 or not head.stdout.strip():
+        print('PACKET_MANIFEST_BASELINE_SHRINK_NOT_RUN reason=no-git-checkout (no commit holds this tree, so there is no '
+              'base to compare the baseline against; this is the lab-box case, and it is named rather than failed)')
+        return 0
+    r = subprocess.run(['git', '-C', str(root), 'rev-parse', '--verify', '%s^{commit}' % base],
+                       capture_output=True, text=True)
+    if r.returncode != 0 or not r.stdout.strip():
+        print('PACKET_MANIFEST_BASELINE_SHRINK_NOT_RUN base=%s does not resolve in this checkout, so whether the '
+              'baseline grew was not measured; fix with: git fetch origin (or name the base with --base <ref>)' % base)
+        return 2
+    sha = r.stdout.strip()
+    at_base = subprocess.run(['git', '-C', str(root), 'show', '%s:%s' % (sha, rel)], capture_output=True, text=True)
+    try:
+        after = _rows(path.read_text(encoding='utf-8'))
+    except OSError:
+        print('PACKET_MANIFEST_BASELINE_SHRINK_MISSING path=%s is in %s and not in the tree; deleting a baseline is not '
+              'the direction it may move in' % (rel, sha[:12]))
+        return 1
+    if at_base.returncode != 0:
+        print('PACKET_MANIFEST_BASELINE_SHRINK_NEW rows_pushed=%d - %s is not in %s, so this push creates the baseline '
+              'and there is nothing to shrink from' % (len(after), rel, sha[:12]))
+        return 0
+    before = _rows(at_base.stdout)
+    added = [x for x in after if x not in set(before)]
+    removed = [x for x in before if x not in set(after)]
+    print('PACKET_MANIFEST_BASELINE_SHRINK path=%s base=%s@%s rows_base=%d rows_pushed=%d added=%d removed=%d'
+          % (rel, base, sha[:12], len(before), len(after), len(added), len(removed)))
+    if added:
+        print('PACKET_MANIFEST_BASELINE_GREW n=%d row(s) in %s were not in that file at %s: rows_base=%d '
+              'rows_pushed=%d. The baseline may only shrink, so a packet-shaped directory that appears with its row in '
+              'the same push is refused here instead of being read back as an unchanged fact of the tree.'
+              % (len(added), rel, sha[:12], len(before), len(after)))
+        for x in added[:20]:
+            print('  baseline_added %s remedy: give that directory a MANIFEST.tsv, or stop carrying a TASK.md there; a '
+                  'deliberate rise is a change to this script, not an edit to this file' % x)
+        if len(added) > 20:
+            print('  baseline_added ... and %d more' % (len(added) - 20))
+        return 1
+    if removed:
+        print('PACKET_MANIFEST_BASELINE_SHRUNK rows_base=%d rows_pushed=%d removed=%d - debt paid, and %d is the count '
+              'this push leaves behind' % (len(before), len(after), len(removed), len(after)))
+        return 0
+    print('PACKET_MANIFEST_BASELINE_SHRINK_OK rows_base=%d rows_pushed=%d unchanged' % (len(before), len(after)))
+    return 0
+
+
+FLAGS = {"--all", "--root", "--changed", "--write-baseline", "--base"}
 argv = sys.argv[1:]
 # An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09).
 _bad = [a for a in argv if a.startswith("--") and a not in FLAGS]
 if _bad:
-    print("BAD_ARG %s: this gate understands --all, --root and --changed and does not understand %s, so it did not run"
+    print("BAD_ARG %s: this gate understands --all, --root, --changed, --write-baseline and --base and does not "
+          "understand %s, so it did not run"
           % (__file__.rsplit("/", 1)[-1], ", ".join(_bad)))
     sys.exit(2)
 sweep = "--all" in argv
 changed = "--changed" in argv
 write_baseline = "--write-baseline" in argv
+base_arg = None
+if "--base" in argv:
+    if argv.index("--base") + 1 >= len(argv):
+        print("BAD_ARG check-packet-manifest.py: --base needs a ref, so it did not run")
+        sys.exit(2)
+    base_arg = argv[argv.index("--base") + 1]
 root = pathlib.Path(argv[argv.index("--root") + 1]) if "--root" in argv else pathlib.Path(__file__).resolve().parent.parent
 if "--root" in argv and argv.index("--root") + 1 >= len(argv):
     print("BAD_ARG check-packet-manifest.py: --root needs a directory, so it did not run")
@@ -324,7 +419,11 @@ if "--root" in argv and not root.is_dir():
     print("PACKET_MANIFEST_ROOT_NOT_FOUND %s - the root named is not a directory, so nothing was read" % root)
     sys.exit(1)
 dirs = [a for i, a in enumerate(argv)
-        if not a.startswith("--") and not (i and argv[i - 1] == "--root")]
+        if not a.startswith("--") and not (i and argv[i - 1] in ("--root", "--base"))]
+# The direction of the baseline is measured before any scope is read, because it is not a fact about a packet: it is a
+# fact about this push. A push that carries only the baseline file has no packet to answer for and still has to answer
+# for the row it added, so the code travels with every exit below, including the one that says nothing was measured.
+shrink_rc = _baseline_shrink(root, base_arg)
 if changed:
     # 2026-12-29 (main): the population a push is answerable for - the packet directories THIS push changes. Until now
     # the gate had --all and a named directory, so "the packets this push carries" was a population nobody could ask
@@ -346,7 +445,7 @@ if changed:
     if not dirs:
         print("PACKET_MANIFEST_NOTHING_TO_MEASURE scope=changed packets=0 - this push carries no packet, so this gate "
               "measured nothing; that is not the same sentence as measured and clean")
-        sys.exit(0)
+        sys.exit(shrink_rc)
     # ONE DEFINITION, TWO SCOPES (main, 2026-12-29 19:46). --all treated a packet-shaped directory with no
     # MANIFEST.tsv as a baselined fact and --changed refused the same directory by name, so the gate answered yes in
     # one scope and no in the other over one tree - a gate that answers both ways answers nothing. The baseline file
@@ -566,7 +665,11 @@ if sweep:
             "# Three numbers, because one is not enough: shaped=%d manifested=%d shaped_without_manifest=%d."
             % (len(shaped_all), len(packets), len(shaped_rel)),
             "# Regenerate with: python3 tools/check-packet-manifest.py --all --write-baseline",
-            "# This file only shrinks. A line that no longer describes the tree is a stale line and fails the sweep.",
+            "# This file only shrinks, and the gate measures the direction rather than trusting this sentence: it compares these",
+            "# rows with the same path at the push's base commit (GATE_BASE_SHA, else --base, else origin/main) and refuses a row",
+            "# that was not there (PACKET_MANIFEST_BASELINE_GREW, with rows_base beside rows_pushed). A deliberate rise is a change",
+            "# to tools/check-packet-manifest.py, which is reviewed; it is not an edit here. A line that no longer describes the",
+            "# tree is a stale line and fails the sweep.",
             "path",
         ]
         lines.extend(shaped_rel)
@@ -574,6 +677,10 @@ if sweep:
         baseline_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
         print("PACKET_MANIFEST_BASELINE_WRITTEN path=%s shaped=%d manifested=%d shaped_without_manifest=%d"
               % (baseline_file.relative_to(root), len(shaped_all), len(packets), len(shaped_rel)))
+        # The shrink verdict above compared the file as it stood before this write. Said out loud, because a run that
+        # writes a bigger file and prints the previous file's direction is a run whose two numbers describe two files.
+        print("PACKET_MANIFEST_BASELINE_WRITTEN_SHRINK_CHECK compared the file before this write; the next run and the "
+              "push measure this one")
     else:
         print("PACKET_MANIFEST_SHAPED scope=tree shaped=%d manifested=%d shaped_without_manifest=%d"
               % (len(shaped_all), len(packets), len(shaped_rel)))
@@ -627,4 +734,4 @@ if not dirs and not sweep:
             print("PACKET_MANIFEST_PATH_NOT_FOUND %s - the packet directory named is not in the tree, so nothing was read" % d)
         sys.exit(1)
     print("PACKET_MANIFEST_NOTHING scope=none packets=0 rows=0 (no packet in scope: name packet directories, or --all for the tree)")
-sys.exit(rc)
+sys.exit(_verdict(rc, shrink_rc))

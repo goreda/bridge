@@ -3,7 +3,11 @@
 # packets/ that carries a TASK.md, at ANY depth. A directory that also carries MANIFEST.tsv is not here.
 # Three numbers, because one is not enough: shaped=761 manifested=426 shaped_without_manifest=592.
 # Regenerate with: python3 tools/check-packet-manifest.py --all --write-baseline
-# This file only shrinks. A line that no longer describes the tree is a stale line and fails the sweep.
+# This file only shrinks, and the gate measures the direction rather than trusting this sentence: it compares these
+# rows with the same path at the push's base commit (GATE_BASE_SHA, else --base, else origin/main) and refuses a row
+# that was not there (PACKET_MANIFEST_BASELINE_GREW, with rows_base beside rows_pushed). A deliberate rise is a change
+# to tools/check-packet-manifest.py, which is reviewed; it is not an edit here. A line that no longer describes the
+# tree is a stale line and fails the sweep.
 path
 packets/199by-standing-queues/demuxer-guard-branches
 packets/dia-20261206-1640/P1-pip-geometry
