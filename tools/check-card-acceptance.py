@@ -32,27 +32,17 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "tools" / "card-acceptance-baseline.txt"
 ACCEPT_HEAD = re.compile(r"^#+\s*(acceptance|definition of done|done means|done when|acceptance criterion)\b", re.I)
 DUE = re.compile(r"^\s*acceptance due:\s*\S", re.I)
-# WHEN THE RULE STARTED, and why the question needs a date at all (main, 2026-12-29): `--changed` asks "was this card
-# cut without its acceptance", and it answered it from `git diff` against the merge base - so adding a MANIFEST.tsv to
-# three cards cut on 10 December made them look like three new cuts, and prepush refused a commit that cut nothing.
-# The cut date is a property of the CARD, not of the diff: it is the date in its packet directory's own name
-# (`packets/dia-20261210-1425/in2-185`). A card cut before this date is history and is excused BY NAME; a card cut on
-# or after it is asked. The ledger's `dispatched_at` cannot be the only source: 17 rows carry it empty today.
-# NOTE ON THE THRESHOLD'S SOURCE (main, 2026-12-29): this is the BATCH date, not the card's own cut date - a batch
-# directory is cut once and the cards in it are dispatched over the following days. It is still the right source for a
-# threshold, because the 27 December line does not move by a day or two; it is not the right source for a claim about
-# when one card was cut, and nothing here makes that claim.
-CUT_RULE_FROM = "2026-12-27"
-CUT_DATE = re.compile(r"^dia-(\d{4})(\d{2})(\d{2})-")
+# WHEN THE RULE STARTED lives in gatebase, once (main, 2026-12-29): four gates ask "was this card newly cut" and each
+# one reading its own date is how they drifted apart. `gatebase.cut_date` reads the BATCH date from the packet
+# directory's name; it is the right source for a threshold because the 27 December line does not move by a day or two,
+# and it is not a claim about when one card was cut.
+import gatebase
+
+CUT_RULE_FROM = gatebase.CUT_RULE_FROM
 
 
 def cut_date(packet):
-    """The card's own cut date, from its packet directory name, as YYYY-MM-DD, or '' when the name carries none."""
-    for part in reversed(packet.parts):
-        m = CUT_DATE.match(part)
-        if m:
-            return "%s-%s-%s" % m.groups()
-    return ""
+    return gatebase.cut_date(packet)
 
 
 def baseline():

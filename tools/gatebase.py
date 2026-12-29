@@ -66,3 +66,46 @@ def refuse(gate, exc):
 def range_args(sha, head="HEAD"):
     """The three-dot range a gate passes to `git diff`, with the base as a sha rather than a name."""
     return "%s...%s" % (sha, head)
+
+# ── WHEN A CARD WAS CUT, in one place (main, 2026-12-29) ────────────────────────────────────────────────────────
+# A gate that asks "was this card cut without X" answers from `git diff`, and a diff cannot tell a card cut today from a
+# card somebody touched today: adding a MANIFEST.tsv to three cards cut on 10 December made three gates read them as
+# three new cuts, and each gate was being fixed on its own. The cut date is a property of the CARD, and it is in its
+# packet directory's own name (`packets/dia-20261210-1425/in2-185`). It is the BATCH date, not a per-card claim: a batch
+# is cut once and its cards are dispatched over the days after. That is the right source for a threshold, and nothing
+# here claims more than that.
+import re as _re
+
+CUT_RULE_FROM = "2026-12-27"
+_CUT_DATE = _re.compile(r"^dia-(\d{4})(\d{2})(\d{2})-")
+
+
+def cut_date(packet):
+    """The batch date in a packet directory's name as YYYY-MM-DD, or '' when the name carries none."""
+    for part in reversed(str(packet).replace("\\", "/").split("/")):
+        m = _CUT_DATE.match(part)
+        if m:
+            return "%s-%s-%s" % m.groups()
+    return ""
+
+
+def is_new_cut(packet):
+    """True when the packet was cut on or after CUT_RULE_FROM, or when its name carries no date to excuse it."""
+    d = cut_date(packet)
+    return True if not d else d >= CUT_RULE_FROM
+
+
+def batch_vs_dispatch(pairs):
+    """How many cards carry both dates and disagree. ONE counter, so two gates cannot count the same thing two ways.
+
+    `pairs` is an iterable of (packet, dispatched_at). Measured 2026-12-29: 292 of 999 disagree, almost all by a day or
+    two, because a batch is cut once and its cards are dispatched over the days after it - normal shape, not an anomaly,
+    so this is a count and never a red on its own.
+    """
+    n = 0
+    for packet, dispatched_at in pairs:
+        d = cut_date(packet)
+        at = (dispatched_at or "").strip()[:10]
+        if d and at and d != at:
+            n += 1
+    return n
