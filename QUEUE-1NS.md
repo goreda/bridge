@@ -2842,3 +2842,5 @@ against, and a card whose base cannot be reproduced cannot be returned to, only 
 **The shape:** a card that names its base by path and sha256 and ships no bytes is not a runnable card. Same finding as
 the four in2 cards closed today (`QUEUE-IN2TINCT.md`, the 2026-12-29 20:07 section). The re-cut will carry the base
 bytes from the gor delivery tree at a named commit, with the commit, the sha256 and the line count in the packet.
+
+**And the base it names is the wrong tree.** The source the card names is a seven-character commit on the decoder-only candidate tree, not gorav main - the same misnaming corrected on in2-185, in2-186 and in2-187 on 2026-12-29. The card's own text stays as written because it is a closed record; what a re-cut must not do is inherit that line. A re-cut names its base the way those three now do: the gor delivery tree at a named commit, with the commit, the sha256 and the line count, and the bytes in the packet.

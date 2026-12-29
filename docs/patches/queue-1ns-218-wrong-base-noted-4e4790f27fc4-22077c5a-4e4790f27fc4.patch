@@ -1,0 +1,17 @@
+# status: applied to goreda/bridge as 9e812645d (1ns-218's wrong base noted in its closure section)
+bu bir dizi, 1 parca, sirayla uygulanir - taban: croupier'in yayinladigi tip, 20:16:28 = e4e61f982fc4f36120b8f71a13bcc9745fa64289
+base-blob   QUEUE-1NS.md git-blob 0175844e1c5ac715bf025e14afecb1602a85b831  sha256 f01b030b0431652b6a66c9dc80e8b2dd6139d3f9a395948753bfa1a44a203b84  2844 satir  501300 B
+result-blob QUEUE-1NS.md git-blob 50f13f4c49d7a2888c903135e6645abcdd15abb6  sha256 6c9fac1f39f932a29642e7e124ee3153ebb59019503b81ebc3a8d6e2969fe6b6  2846 satir  501815 B
+status      pending
+ne yapiyor: 1ns-218 kapatma bolumune tek paragraf ekler: kartin kaynak dedigi taban yanlis agac - yedi haneli bir commit, decoder-only aday agacin, gorav main degil; ayni yanlis adlandirma 2026-12-29'da in2-185/186/187'de duzeltildi. Kartin kendi metni kapali kayit oldugu icin DEGISTIRILMEZ; re-cut o satiri devralmamali ve tabanini o uc kartin artik yaptigi gibi adlandirmali: gor teslim agaci, adi gecen commit + sha256 + satir sayisi + baytlar pakette. Yedi haneli commit kimligi bu dosyaya YAZILMADI (locator tavani), bu yuzden yeni locator token'i yok.
+body-sha256 5f41dda625537ebc5d798c503ef3b5f36fabeb9dcd539d36e262d277282713f4
+diff --git a/QUEUE-1NS.md b/QUEUE-1NS.md
+index 0175844e1c5ac715bf025e14afecb1602a85b831..50f13f4c49d7a2888c903135e6645abcdd15abb6 100644
+--- a/QUEUE-1NS.md
++++ b/QUEUE-1NS.md
+@@ -2842,3 +2842,5 @@ against, and a card whose base cannot be reproduced cannot be returned to, only
+ **The shape:** a card that names its base by path and sha256 and ships no bytes is not a runnable card. Same finding as
+ the four in2 cards closed today (`QUEUE-IN2TINCT.md`, the 2026-12-29 20:07 section). The re-cut will carry the base
+ bytes from the gor delivery tree at a named commit, with the commit, the sha256 and the line count in the packet.
++
++**And the base it names is the wrong tree.** The source the card names is a seven-character commit on the decoder-only candidate tree, not gorav main - the same misnaming corrected on in2-185, in2-186 and in2-187 on 2026-12-29. The card's own text stays as written because it is a closed record; what a re-cut must not do is inherit that line. A re-cut names its base the way those three now do: the gor delivery tree at a named commit, with the commit, the sha256 and the line count, and the bytes in the packet.
