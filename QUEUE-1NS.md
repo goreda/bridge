@@ -2848,7 +2848,7 @@ bytes from the gor delivery tree at a named commit, with the commit, the sha256 
 
 ## 2026-12-29 21:16 - 1ns-218v2 CUT, byte-free
 
-The re-cut of 1ns-218 is withdrawn, and the packet that carried it is no longer in this tree. Its base (the gor delivery tree at a named commit, the file by path, its sha256 and its counts) is carried by the packet that replaces it, which is cut in the same batch and states what the two looser modes mean.
+The re-cut of 1ns-218 is withdrawn again, and no packet for it is in this tree until the replacement lands. The card asked for a case-insensitive whole-word fuzzy match while the lab had measured the case-sensitive pair, so a lab following it would have written a check a correct implementation fails.
 
 ## 2026-12-29 22:00 - withdrawing a packet and replacing it takes two pushes, not one
 
