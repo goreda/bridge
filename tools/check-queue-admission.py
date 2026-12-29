@@ -239,10 +239,19 @@ def main(argv):
     ok = red = legacy = 0
     by_patch = by_report = 0
     refusals = []
+    unknown = []
     for d in dirs:
         name = os.path.basename(d.rstrip("/"))
         when = cut_date(d)
-        if when is not None and when < ADMIT_SINCE:
+        if when is None:
+            # A packet whose date cannot be read is UNKNOWN, not judged (main, 2026-12-29). It used to fall through
+            # to check() and count as a judgement, which put 110 old-layout directories in the same population as
+            # rule-era packets and made `judged` mean two things. None is a state of the reader, not a property of
+            # the packet: it is counted, named, and kept out of the verdict.
+            unknown.append(name)
+            print("QUEUE_UNKNOWN %-58s no readable cut date, so this run did not judge it" % name)
+            continue
+        if when < ADMIT_SINCE:
             legacy += 1
             continue
         codes, carried = check(d)
@@ -257,8 +266,11 @@ def main(argv):
             by_patch += carried == "patch"
             by_report += carried == "report"
             print("QUEUE_ADMITTED %-57s %s" % (name, carried))
-    print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d by_patch=%d by_report=%d"
-          % (len(dirs), ok + red, ok, red, legacy, by_patch, by_report))
+    print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d unknown=%d by_patch=%d by_report=%d"
+          % (len(dirs), ok + red, ok, red, legacy, len(unknown), by_patch, by_report))
+    if unknown:
+        print("QUEUE_UNKNOWN_PACKETS %d of %d carry no readable cut date, so they enter no verdict: %s"
+              % (len(unknown), len(dirs), ", ".join(sorted(unknown)[:8]) + (" ..." if len(unknown) > 8 else "")))
     write_log(root, ok + red, ok, red, legacy, by_patch, by_report)
     findings, oldest_h = record_and_judge(refusals, full_run)
     # THE VERDICT LINE CARRIES THE VERDICT (main, 2026-12-28 16:23): the exit reads `red`, and this line also printed

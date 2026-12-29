@@ -100,6 +100,21 @@ arm('a rule-era packet that meets every rule is ADMITTED, so the gate can say ye
     'rc=%d %s' % (r.returncode, out.strip()[-300:]))
 shutil.rmtree(root, ignore_errors=True)
 
-print('checks=3 fails=%d' % fails)
+# 4. THE THIRD BUCKET (main, 2026-12-29). A packet whose cut date cannot be read used to fall through to check()
+#    and count as a judgement, so `judged` carried old-layout directories and rule-era packets in one number and
+#    `None` was neither legacy nor a state. It is UNKNOWN now: counted, named, and out of the verdict.
+root = tempfile.mkdtemp()
+pdir = os.path.join(root, 'no-date-here', 'probe-undated')
+os.makedirs(pdir, exist_ok=True)
+open(os.path.join(pdir, 'LANDING.txt'), 'w').write('assert something\n')
+r = subprocess.run([sys.executable, os.path.join(HERE, 'check-queue-admission.py'), '--ref', pdir],
+                   capture_output=True, text=True, cwd=HERE)
+out = r.stdout + r.stderr
+arm('a packet with no readable cut date is UNKNOWN, not judged',
+    'QUEUE_UNKNOWN' in out and 'unknown=1' in out and 'judged=0' in out,
+    'rc=%d %s' % (r.returncode, out.strip()[-300:]))
+shutil.rmtree(root, ignore_errors=True)
+
+print('checks=4 fails=%d' % fails)
 print('SELFTEST_OK' if fails == 0 else 'SELFTEST_FAILED')
 sys.exit(1 if fails else 0)
