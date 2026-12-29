@@ -1,0 +1,72 @@
+# 1ns-218 v2 - sub-auto modes (no/exact/fuzzy/all) against a base that ships its bytes
+
+Block dia-20261229-2045. Module: GorAVSubtitles. Size M1. Source: `Sources/GorAVSubtitles/SubtitleAutoLoad.swift` in the gor delivery tree (product root
+`archive/gor/Packages/gorav` inside the gor delivery branch - the file's own location, corrected 2026-12-29) at commit `5b343a3e8af1634a18f811ec60c200aec0241a95`, sha256 `916511c7a6386df47030b9840481986bd523365294ac0c37bdc20c99d410c924`,
+171 lines. The bytes themselves do not travel in this packet: the bridge is public and product source does not go
+into it. They reach the lab by a private channel, and `files/measured-at.txt` carries the digest and the counts so
+the lab can verify what it was handed against what this card names.
+
+**This is the re-cut of 1ns-218**, which was closed as dead on arrival on 2026-12-29: it named its base export and
+shipped no bytes, and the commit it named as its source was the decoder-only candidate tree, not gorav main. This
+version names the gor delivery tree, and the bytes it is a change against are in the packet.
+
+Base: goreda/gorav 5b343a3e8af1634a18f811ec60c200aec0241a95
+base: goreda/gorav 5b343a3e8af1634a18f811ec60c200aec0241a95
+step: read Sources/GorAVSubtitles/SubtitleAutoLoad.swift at that base - it carries no `SubtitleAutoLoadMode` and no
+      `discover(forVideoPath:searchPaths:mode:)` overload, so every call behaves as exact
+step: a reader holding the base tree can confirm the absence with `grep -n "mode" <that file>`; the digest in
+      files/measured-at.txt says which bytes that answer is about
+step: the quoted mpv v0.41.0 text in MPV-QUOTE.txt names four modes; the file names none of them
+file: Sources/GorAVSubtitles/SubtitleAutoLoad.swift
+station: GorAVSubtitles
+new file: none - this card changes an existing file
+
+**Base, said once so nobody re-derives it:** this card names base `5b343a3e8` (gor delivery tree, product root
+`archive/gor/Packages/gorav`) and the file `Sources/GorAVSubtitles/SubtitleAutoLoad.swift` at it, sha256
+`916511c7a6386df47030b9840481986bd523365294ac0c37bdc20c99d410c924`, 171 lines, 8300 B. The packet does NOT carry those
+bytes: this repository is public and product source does not go into it. The digests match the base tree, and the
+bytes reach the lab on the private channel; `files/measured-at.txt` is what the lab checks its copy against.
+
+## What to build
+
+1. Add `public enum SubtitleAutoLoadMode: String, Sendable { case no, exact, fuzzy, all }` with the four names exactly as
+   quoted in the mpv v0.41.0 `--sub-auto` text, and `discover(forVideoPath:searchPaths:mode:)`.
+2. Keep the existing entry points working: `discover(forVideoPath:)` and `discover(forVideoPath:searchPaths:)` mean
+   `.exact`, so no caller changes.
+3. `.no` returns an empty result as a fact, not an error. `.fuzzy` accepts a subtitle whose basename contains the video
+   basename. `.all` returns every subtitle in the video's own directory and in the configured search paths.
+4. Ordering extends the order this file already implements: exact basename first, then tagged matches sorted by tag, then
+   fuzzy matches sorted by path; dedupe by path. The existing case rules and symlink/special-file handling are untouched.
+5. Nothing in this card invents a directory name: the directories are this file's own configured search paths and the
+   caller's `searchPaths`.
+
+## Done means
+
+- Seven checks added to the existing `subtitle-autoload-tests` coverage: mode no returns empty; exact finds
+  `movie.en.srt`; fuzzy finds `movie.2024.en.srt`; fuzzy does not match an unrelated name; all returns every subtitle in
+  the directory and in the search paths; ordering is exactly the order above with a fixture whose listing order is
+  reversed; a symlink loop is still skipped.
+- The checks that were already in that target still pass unchanged, and the `vtt` extension case still passes. The return
+  states that both were re-run.
+- Run: `swift run subtitle-autoload-tests`. Paste the command, the PASS/FAIL counts and the exit code.
+
+LIGHT: no macOS run on the lab side. Linux Swift 6.0.3 only. A row that cannot run on Linux is written NOT_RUN with the
+reason, never as passed.
+
+Destination: goreda integrates onto the delivery branch, except returns for files under Packages/gorav which goreda
+integrates on the gorav lane.
+
+Secret scan: run `grep -rniE '(api[_-]?key|secret|password|token|private key)' <returned files>` and paste the command
+with its exit code. No credentials, no user data, no licensed fonts, no private source, no private tree paths in any file
+of the return.
+
+Return the whole changed file, the whole test file, the base you started from (it is in this packet), and a README that
+names the run command and its output. Nothing else.
+
+Mechanical fields, so the gates read the packet's own statement rather than inferring it:
+
+integrator: goreda
+target tree: goreda/gorav
+target file: Sources/GorAVSubtitles/SubtitleAutoLoad.swift
+delivers: the lab's return - the whole changed `Sources/GorAVSubtitles/SubtitleAutoLoad.swift` at base `5b343a3e8af1634a18f811ec60c200aec0241a95` (sha256 `916511c7a6386df47030b9840481986bd523365294ac0c37bdc20c99d410c924`, 171 lines, 8300 B) with the test file carrying the seven mode checks and a README naming the run command; goreda applies it on the gorav lane, because the file's own location is that tree
+runnable=no reason=the card's measurement is the lab's `swift run subtitle-autoload-tests` on Linux Swift 6.0.3 over the files the return carries; this packet ships no code to run, and the base bytes the change is against are not in this repository, so a run here would measure the absence of the change and nothing about the change itself

@@ -1,0 +1,6 @@
+path	bytes	sha256	role	state	removed_by
+LANDING.txt	195	b41e6d403827b2e77e03dea93a95bd2850b336a834d050bbdfa5cd04c1e8a5d0	card	present	
+TASK.md	5722	f7e22c20a6dd87af78fde6f8423416ea1cfddbf71596db910f8b318911e32a6e	card	present	
+files/measured-at.txt	552	97b6483cd7a9d5701a52fd3764d1f8d56e05a103a3d1827ff6d04b1664ad7140	card	present	
+files/pins.tsv	714	638a5fe6325753aa5df6f9d92d06e16f1435b049c9e7086c489eae1c63239ca4	card	present	
+SPEC.md	1884	56bc5148da567fb7e854c02fc3d41769708d460b8c1275c5e8303dcbccdbd195	card	recorded-not-committed	-
