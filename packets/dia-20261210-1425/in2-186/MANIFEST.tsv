@@ -2,4 +2,4 @@ path	bytes	sha256	role	state	removed_by
 BASE-SHA256.txt	330	5cf5fb318353fa34bfb450adceac14b5c5357627157a123fc2dc1f7622e4692d	evidence	present	
 CALL-SITES.md	215	ce3c5031b1768980d0bc37d84c2e4269a4a535bd5dc35ca67dba41333abd257b	evidence	present	
 SECRET-SCAN.txt	194	2467412b70f281b606787defa521c9f6cab5e73da8c3f2693e82bb2a0b1dac16	evidence	present	
-TASK.md	3100	2efe3c9fe326761f64aaab6dac5138062bce737128b0230d006c0eb799521d3a	payload	present	
+TASK.md	2954	27237ac067aed0ceab44d78b6bcdb3db0e8547b22b857c24f931c717d7ab3a84	payload	present	

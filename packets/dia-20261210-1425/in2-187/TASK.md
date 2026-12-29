@@ -3,7 +3,7 @@
 Full run requested by architect block dia-20261207-1415, forwarded by the owner 2026-12-07 14:11; no pilot hold.
 Issued under block dia-20261210-1425.
 
-Target tree: goreda/gorav. Sources: `Sources/GorAVSubtitles/SubtitleSchedule.swift` at gorav commit `5cb5d9a27a095a4215bed7be640254c5dc655c81` - the decoder-only candidate tree, NOT main: its package is `GorAVDecoderOnlyCandidate` and its own subject line says it is not a production replacement. The base is named by sha256 in BASE-SHA256.txt; no export ships in the packet.
+Target tree: goreda/gorav. Sources: `Sources/GorAVSubtitles/SubtitleSchedule.swift` at gorav commit `5cb5d9a` (decoder-only candidate tree, NOT main). The base is named by sha256 in BASE-SHA256.txt; no export ships in the packet.
 
 ## Why this card exists
 
