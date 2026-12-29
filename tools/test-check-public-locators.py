@@ -160,7 +160,42 @@ d = build({'docs/a.md': 'carries packets/dia-20260101-0000/1ns-1/files/base-fixt
            'packets/dia-20260101-0000/1ns-1/files/base-fixture-01': 'bytes\n'}, ceiling=[])
 arm('the same locator passes when the packet carries the file', d, 0, ['PUBLIC_LOCATORS_OK'])
 
-print('checks=16 fails=%d' % fails)
+
+# 15/16. THE CEILING DOES NOT RISE BY ITSELF (main, 2026-12-29). A row that rose in this push must carry a
+# `# growth:` line with the same old and new numbers and the reason, and the gate prints the rise on every run of
+# that push; a rise nobody stated is refused. The base is the commit the ceiling stood at, so the arm compares two
+# ceilings rather than one.
+def rise_fixture(stated):
+    d = build({'docs/a.md': 'pin deadbeef1\npin cafe1234\n'}, ceiling=[('docs/a.md', 1, 1)])
+    subprocess.run(['git', '-C', d, '-c', 'user.email=f@f', '-c', 'user.name=f', 'commit', '-qm', 'base'],
+                   capture_output=True, env=ENV)
+    base = subprocess.run(['git', '-C', d, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    body = ['# fixture ceiling', 'surface\toccurrences\tdistinct', 'docs/a.md\t2\t2']
+    if stated:
+        body.append('# growth: docs/a.md old=1/1 new=2/2 reason=the fixture carries a second pin and says so')
+    open(os.path.join(d, 'docs/bridge/PUBLIC-LOCATOR-CEILING.tsv'), 'w').write('\n'.join(body) + '\n')
+    return d, base
+
+
+d, base = rise_fixture(True)
+rc, out = run(d, env=dict(ENV, LOCATOR_BASE=base))
+ok = rc == 0 and 'PUBLIC_LOCATOR_GROWTH surface=docs/a.md old=1/1 new=2/2 reason=the fixture' in out
+print('OK a stated rise passes and the gate prints it' if ok
+      else 'FAIL a stated rise did not print its growth line: rc=%d %s' % (rc, out.strip()[:300]))
+if not ok:
+    fails += 1
+shutil.rmtree(d, ignore_errors=True)
+
+d, base = rise_fixture(False)
+rc, out = run(d, env=dict(ENV, LOCATOR_BASE=base))
+ok = rc != 0 and 'PUBLIC_LOCATOR_GROWTH' in out and 'GROWTH_UNSTATED' in out
+print('OK a rise with no statement is refused' if ok
+      else 'FAIL a rise with no statement passed: rc=%d %s' % (rc, out.strip()[:300]))
+if not ok:
+    fails += 1
+shutil.rmtree(d, ignore_errors=True)
+
+print('checks=18 fails=%d' % fails)
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)

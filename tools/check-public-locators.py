@@ -257,6 +257,58 @@ def read_ceiling():
     return rows
 
 
+GROWTH = re.compile(r'^#\s*growth:\s*(\S+)\s+old=(\d+)/(\d+)\s+new=(\d+)/(\d+)\s+reason=(\S.*?)\s*$')
+
+
+def growth_statements():
+    """{surface: (old_occ, old_dis, new_occ, new_dis, reason)} from the `# growth:` lines in the ceiling file.
+
+    2026-12-29 (main): the ceiling does not rise by itself. A row may be raised only with a statement of the rise in
+    the file itself, and the gate prints that statement on every run of the push that raises it, so a reader sees
+    `PUBLIC_LOCATOR_GROWTH old=.. new=.. reason=..` instead of finding the number already higher. A rise with no
+    statement is red: a reason nobody wrote is a decision nobody took.
+    """
+    path = ROOT / CEILING
+    out = {}
+    if not path.exists():
+        return out
+    for line in path.read_text(encoding='utf-8', errors='replace').split('\n'):
+        m = GROWTH.match(line.strip())
+        if m:
+            out[m.group(1)] = (int(m.group(2)), int(m.group(3)), int(m.group(4)), int(m.group(5)), m.group(6))
+    return out
+
+
+def base_ceiling():
+    """{surface: (occ, dis)} as the ceiling stood at the base of this push, or None when the base cannot be read.
+
+    The base is LOCATOR_BASE when it is set, origin/main otherwise. Without it the gate can only see the numbers the
+    file carries now, and a row that rose this push is indistinguishable from a row that always stood there - which is
+    the half of the measurement the rise needs.
+    """
+    base = (os.environ.get('LOCATOR_BASE') or '').strip()
+    if not base:
+        r = git('rev-parse', '--verify', '-q', 'origin/main')
+        base = (r.stdout or '').strip() if r.returncode == 0 else ''
+    if not base:
+        return None
+    r = git('show', '%s:%s' % (base, str(CEILING)))
+    if r.returncode != 0:
+        return None
+    rows = {}
+    for line in (r.stdout or '').split('\n'):
+        if not line.strip() or line.startswith('#'):
+            continue
+        cells = line.split('\t')
+        if len(cells) < 3 or cells[0] == 'surface':
+            continue
+        try:
+            rows[cells[0]] = (int(cells[1]), int(cells[2]))
+        except ValueError:
+            continue
+    return rows
+
+
 def read_identity():
     """{surface: {token}} from the private gate input, or None when the input is not there."""
     d = os.environ.get(GATE_INPUT_ENV)
@@ -494,8 +546,30 @@ def main():
         print('PUBLIC_LOCATORS_RED')
         return 1
     ceiling_total = sum(v[0] for k, v in ceiling.items() if k != 'TOTAL')
+    # A rise is measured against the base, not against nothing: a row that was raised in this push prints the rise
+    # with its reason, and a rise whose statement is missing or does not match the numbers is red.
+    base_rows = base_ceiling()
+    stated = growth_statements()
+    unstated = []
+    if base_rows is None:
+        print('PUBLIC_LOCATOR_GROWTH_CHECK base=none - the ceiling was not compared against a base, so a row that rose '
+              'in this push cannot be told from a row that always stood there')
+    else:
+        for rel in sorted(ceiling):
+            if rel == 'TOTAL':
+                continue
+            was, now = base_rows.get(rel), ceiling[rel]
+            if was is None or now <= was:
+                continue
+            got = stated.get(rel)
+            print('PUBLIC_LOCATOR_GROWTH surface=%s old=%d/%d new=%d/%d reason=%s'
+                  % (rel, was[0], was[1], now[0], now[1], got[4] if got else 'none'))
+            if got is None or got[:4] != (was[0], was[1], now[0], now[1]):
+                unstated.append(rel)
+                print('PUBLIC_LOCATOR_GROWTH_UNSTATED %s - a row rose without a `# growth:` line carrying the same old '
+                      'and new numbers and the reason; the ceiling does not rise by itself' % rel)
     # A new surface is new in full; a surface that grew is new by the excess, not by every locator it carries.
-    new_count = sum(o for (_, o, _) in new) + sum(max(0, o - c) for (_, o, c, _, _) in grew) + len(unknown)
+    new_count = sum(o for (_, o, _) in new) + sum(max(0, o - c) for (_, o, c, _, _) in grew) + len(unknown) + len(unstated)
     print('PUBLIC_LOCATORS_LEGACY residue=%d ceiling=%d new=%d surfaces_new=%d surfaces_grew=%d slack=%d'
           % (total, ceiling_total, new_count, len(new), len(grew), len(slack)))
     print('PUBLIC_LOCATORS_%s' % ('OK' if not new_count else 'RED'))
