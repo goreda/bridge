@@ -1823,3 +1823,29 @@ empty one: nobody chases it.
 
 The four cells now read `claimed-returned, no artifact`, and the round-459 sentence stays in the cell as a CLAIM with
 the measurement that fails to support it. Nothing is deleted; the claim is kept and marked.
+
+## 2026-12-29 20:07 - four in2 cards closed by name: dead on arrival, not abandoned
+
+The cells at 48-50 and 54 say `closed` with "no return artifact". That sentence stays as history and it is not the
+finding: a reader takes it for work that was handed out and abandoned. These four were never runnable. Measured at
+`7b892564d` with `git ls-tree -r origin/main -- <paket>`:
+
+| card | packet | what the packet carries | why it cannot be run as cut |
+| --- | --- | --- | --- |
+| in2-188 | `packets/dia-20261211-0020/in2-188` | `TASK.md` and nothing else | no `BASE-SHA256.txt`, no base bytes, no base record of any kind |
+| in2-189 | `packets/dia-20261211-0020/in2-189` | `TASK.md` and nothing else | same |
+| in2-190 | `packets/dia-20261211-0020/in2-190` | `TASK.md` and nothing else | same |
+| in2-194 | `packets/dia-20261211-1513/in2-194` | `TASK.md`, `files/BASE-SHA256.txt`, `files/SYMBOL-ABSENCE.txt` | the base is named by digest and the bytes do not ship in the packet; no v2 exists |
+
+`in2-191`, `in2-192` and `in2-193` are closed for the same reason and are not dead ends: each has a v2 re-cut
+(`packets/dia-20261212-0035/in2-191v2`, `packets/dia-20261212-0040/in2-192v2`, `packets/dia-20261212-0055/in2-193v2`),
+and each of those three packets is `TASK.md` only as well - measured at the same revision. Their dispatch rows
+(`docs/DISPATCH.tsv` 453, 455, 457) have read `unrecorded` since 2026-12-12: a row nobody advanced, not a missing row.
+
+**The shape, third instance today:** a card that names its base by path and sha256 and ships no bytes is not a runnable
+card, and a re-cut of such a card inherits the defect unless the re-cut carries the bytes. The `in2-185` form - base
+NAMED, not shipped - works only when the lab can resolve the name, and none of these could.
+
+The base for the re-cuts is the gor delivery tree (`Packages/gorav/...`) at a named commit, because a sha on that branch
+is read from origin by the lane and is therefore attestable; the desk cannot attest a gorav pin from its own box, and
+says so rather than cutting against an unattested snapshot.

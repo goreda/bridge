@@ -2828,3 +2828,17 @@ Settled by the written record (it names the earlier packet, so the earlier is cu
 | `report-an-info-line-that-misses-its-key-is-not-an-absent-key` | `packets/dia-20261224-0113/report-an-info-line-that-misses-its-key-is-not-an-absent-key` | `67111fa1460f99c15c32f1e99b57afe90f02cfff` | CUT 2026-12-24 00:02, re-cut 2026-12-24 01:13 in the withheld-base form (the 0002 packet is withdrawn: its public half named the base, the file and the line numbers). The coordinates are in the private assignment. NOT dispatched - waits on the intake seat's clearance at the new pin. |
 | `implement-a-subtitle-whose-size-cannot-be-read-is-refused` | `packets/dia-20261224-0612/implement-a-subtitle-whose-size-cannot-be-read-is-refused` | `private` | cut, not dispatched: a subtitle file whose size cannot be read is refused instead of being read whole as though it were small. Awaiting the send. |
 | `implement-subtitle-cue-delivery-names-its-nil` | `packets/dia-20261225-0355/implement-subtitle-cue-delivery-names-its-nil` | `private` | withdrawn 2026-12-25 04:05: the premise was measured false on the assigned artifact before the send - the typed answer already names a closed producer, a foreign session, a stale generation, a film time that is not a number, a quiet instant and a delivered state, and the one empty answer left is the compatibility wrapper's projection. The card asked for work already done; nothing was sent, and no replacement is cut until a real behaviour gap is measured. |
+
+## 2026-12-29 20:07 - 1ns-218 closed by name: base named, bytes absent
+
+`packets/dia-20261210-1405/1ns-218` carries `BASE-SHA256.txt`, `CALL-SITES.md`, `MPV-QUOTE.txt`, `SECRET-SCAN.txt` and
+`TASK.md`. It carries no `files/` at all: the TASK names its base export as a `files/base-*.swift` export whose name is in the private record, with a
+sha256 in `BASE-SHA256.txt`, and the bytes are not in the packet. The chain it stands on is also not here - its base is
+1ns-203's changed file, and the base file it chains to is not in the tree (its name is in the private record). Measured at `7b892564d`.
+
+So 1ns-218 is closed as DEAD ON ARRIVAL, not as abandoned: no lab can reproduce the bytes this card is a change
+against, and a card whose base cannot be reproduced cannot be returned to, only re-cut.
+
+**The shape:** a card that names its base by path and sha256 and ships no bytes is not a runnable card. Same finding as
+the four in2 cards closed today (`QUEUE-IN2TINCT.md`, the 2026-12-29 20:07 section). The re-cut will carry the base
+bytes from the gor delivery tree at a named commit, with the commit, the sha256 and the line count in the packet.
