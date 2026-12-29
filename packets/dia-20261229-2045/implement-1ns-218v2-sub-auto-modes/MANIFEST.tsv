@@ -1,0 +1,6 @@
+path	bytes	sha256	role	state	removed_by
+LANDING.txt	1574	72018b3afc531a10a5241dc1c385cf03866d8c1ce377f8b429af0cce83b07cae	card	present	
+MPV-QUOTE.txt	2275	f7fe1a6e73348c5fbda05350388819904020829f1e8aba138c713424cfbb71d3	payload	present	
+TASK.md	10698	a2dbec03ed82c983255fd8ed34ce661150a257611ad117882acb0e8f017b97be	card	present	
+files/measured-at.txt	870	1259d95ce63118b5aedd2b3be3ace46783e0ef001384b479500f74175eccc416	card	present	
+files/pins.tsv	823	a3818499affcea9f22cc528da97a68b42791ac6232c15cde55056456e19bae56	card	present	
