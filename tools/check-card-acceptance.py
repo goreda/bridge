@@ -32,6 +32,23 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "tools" / "card-acceptance-baseline.txt"
 ACCEPT_HEAD = re.compile(r"^#+\s*(acceptance|definition of done|done means|done when|acceptance criterion)\b", re.I)
 DUE = re.compile(r"^\s*acceptance due:\s*\S", re.I)
+# WHEN THE RULE STARTED, and why the question needs a date at all (main, 2026-12-29): `--changed` asks "was this card
+# cut without its acceptance", and it answered it from `git diff` against the merge base - so adding a MANIFEST.tsv to
+# three cards cut on 10 December made them look like three new cuts, and prepush refused a commit that cut nothing.
+# The cut date is a property of the CARD, not of the diff: it is the date in its packet directory's own name
+# (`packets/dia-20261210-1425/in2-185`). A card cut before this date is history and is excused BY NAME; a card cut on
+# or after it is asked. The ledger's `dispatched_at` cannot be the only source: 17 rows carry it empty today.
+CUT_RULE_FROM = "2026-12-27"
+CUT_DATE = re.compile(r"^dia-(\d{4})(\d{2})(\d{2})-")
+
+
+def cut_date(packet):
+    """The card's own cut date, from its packet directory name, as YYYY-MM-DD, or '' when the name carries none."""
+    for part in reversed(packet.parts):
+        m = CUT_DATE.match(part)
+        if m:
+            return "%s-%s-%s" % m.groups()
+    return ""
 
 
 def baseline():
@@ -77,8 +94,8 @@ def changed_packets():
     return sorted(out)
 
 
-def dispatch_acceptance():
-    """card -> the acceptance cell of its newest DISPATCH row."""
+def dispatch_rows():
+    """card -> the newest DISPATCH row (a dict), so a caller can read the acceptance cell AND dispatched_at."""
     out = {}
     f = ROOT / "docs" / "DISPATCH.tsv"
     if not f.is_file():
@@ -91,8 +108,13 @@ def dispatch_acceptance():
             continue
         if len(cells) >= len(head):
             row = dict(zip(head, cells))
-            out[row.get("card", "").strip()] = (row.get("acceptance", "") or "").strip()
+            out[row.get("card", "").strip()] = row
     return out
+
+
+def dispatch_acceptance():
+    """card -> the acceptance cell of its newest DISPATCH row."""
+    return {k: (v.get("acceptance", "") or "").strip() for k, v in dispatch_rows().items()}
 
 
 def main(argv):
@@ -111,6 +133,8 @@ def main(argv):
             print("CARD_ACCEPTANCE_NOT_RUN no packet named and neither --changed nor --all given")
             return 3
     bad = exempt = ok = 0
+    rows = dispatch_rows()
+    divergence = 0
     for p in packets:
         # A packet named on the command line may live outside this tree (a test fixture): read it where it is, and
         # only use the tree-relative form for the baseline and for the output.
@@ -121,6 +145,22 @@ def main(argv):
             rel = str(path)
         if not path.is_dir():
             continue
+        cut = cut_date(path)
+        # A card cut before the rule is HISTORY, and it is excused BY NAME rather than silently: the date lives in the
+        # packet directory's own name, so adding a MANIFEST.tsv to a card cut on 10 December cannot make it a new cut.
+        # A card whose directory carries no date cannot claim history, so it is asked.
+        old_card = bool(cut) and cut < CUT_RULE_FROM
+        # Two dates that both exist and disagree are their own finding: a date in two places does not confirm the other
+        # unless someone reads both. Measured 2026-12-29: 999 cards carry both, and 292 disagree (mostly by a day or
+        # two, because a batch directory is cut once and its cards dispatched over the following days) - so this is
+        # printed for the cards in scope and never made a red on its own.
+        if cut and not old_card:
+            _row = rows.get(path.name, {})
+            _at = (_row.get("dispatched_at", "") or "").strip()[:10]
+            if _at and _at != cut:
+                divergence += 1
+                print("CARD_ACCEPTANCE_DATE_DIVERGENCE %s: the packet directory says cut %s and the dispatch row says "
+                      "dispatched_at %s - two dates in two places, and only one of them was read here" % (rel, cut, _at))
         good, why = verdict(path)
         if good:
             # A written criterion in the packet is half the record; the ledger's cell is the other half, and it was
@@ -129,11 +169,24 @@ def main(argv):
             card = path.name
             cell = dispatch_acceptance().get(card, "")
             if "--changed" in argv and (not cell or cell == "unrecorded"):
+                # The ledger cell is judged only in --changed scope, and there the card's own cut date decides: the
+                # section is there and the cell was never filled, which for a card cut before the rule is history. It
+                # is excused BY NAME rather than silently, the same way the missing-verdict class is excused below.
+                if old_card:
+                    exempt += 1
+                    print("CARD_ACCEPTANCE_BASELINED_BY_DATE %s: cut %s, before %s when the rule came in; the dispatch "
+                          "acceptance cell is %r" % (rel, cut, CUT_RULE_FROM, cell))
+                    continue
                 bad += 1
                 print("CARD_ACCEPTANCE_MISSING %s: the packet carries an acceptance section and the dispatch row's "
                       "acceptance cell is %r - the ledger is where a reader looks, so the cut writes it" % (rel, cell))
                 continue
             ok += 1
+            continue
+        if old_card:
+            exempt += 1
+            print("CARD_ACCEPTANCE_BASELINED_BY_DATE %s: cut %s, before %s when the rule came in; %s"
+                  % (rel, cut, CUT_RULE_FROM, why))
             continue
         if rel in base:
             exempt += 1
@@ -149,9 +202,10 @@ def main(argv):
         print("CARD_ACCEPTANCE_NOTHING_TO_MEASURE scope=packets/ checked=0 not-this-column: "
               "no packet in scope; the ledger's acceptance column is judged by dispatch-status.py --acceptance")
         return 0
-    print("card_acceptance checked=%d ok=%d baselined=%d missing=%d" % (checked, ok, exempt, bad))
-    print("CARD_ACCEPTANCE_%s checked=%d ok=%d baselined=%d missing=%d"
-          % ("OK" if not bad else "RED", checked, ok, exempt, bad))
+    print("card_acceptance checked=%d ok=%d baselined=%d missing=%d date_divergence=%d"
+          % (checked, ok, exempt, bad, divergence))
+    print("CARD_ACCEPTANCE_%s checked=%d ok=%d baselined=%d missing=%d date_divergence=%d"
+          % ("OK" if not bad else "RED", checked, ok, exempt, bad, divergence))
     return 0 if not bad else 1
 
 
