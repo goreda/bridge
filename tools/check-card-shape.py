@@ -121,6 +121,64 @@ def snapshot_paths(product, sha):
     return None, "no readable tree for %s at %s (looked in %s)" % (product, sha, ", ".join(tried) or "nothing"), ""
 
 
+BRIDGE_PLACEMENT = re.compile(r"(?<![\w/])((?:docs|tools|rig|state|archive)/[\w./-]+)")
+DELIVERS = re.compile(r"^[ \t]*delivers:[ \t]*(\S[^\n]*)$", re.I | re.M)
+
+
+BRIDGE_TARGET = re.compile(r"target[_ ]tree\"?\s*:?\s*\"?\s*(?:goreda/)?bridge\b", re.I)
+BRIDGE_DOC = re.compile(r"(?<![\w/])docs/bridge/[\w./-]+")
+
+
+def declares_bridge_target(pdir, lines):
+    """A bridge card that names no `Base:` line still says which tree it is cut on, and the branch has to find it.
+
+    Measured 2026-12-29 over the eight cards the ledger files under target_tree=bridge: two of them carry no `Base:`
+    line at all, so a branch keyed on the base alone left them in the product form and refused them for lines a bridge
+    card cannot carry. The declaration of the target tree is the card's own sentence about where it lands, and it is
+    read here so the branch reaches the cards it was written for. A card that declares neither a bridge base nor a
+    bridge target is untouched.
+    """
+    text = "\n".join(lines)
+    for extra in ("TASK.md", "SPEC.md", "SPEC.json"):
+        path = os.path.join(pdir, extra)
+        if os.path.isfile(path):
+            try:
+                text += "\n" + open(path, encoding="utf-8", errors="replace").read()
+            except OSError:
+                pass
+    return bool(BRIDGE_TARGET.search(text) or BRIDGE_DOC.search(text))
+
+
+def bridge_placement(pdir, lines):
+    """Rule 35's question, in the bridge's own language: which part of this tree does the card touch?
+
+    Rule 35 asks a product card for `file:`, `station:` and `new file:` because those three coordinates say which file
+    a change lands in and how to find it in a snapshot. A bridge card has no product snapshot and no module, so the
+    rule as written could not be satisfied by any card cut on the bridge - measured 2026-12-29 on
+    `implement-a-gate-proves-it-can-fail`, cut 2026-12-27, red on the same line, and on the certificate card cut the
+    same day. A rule that reds every card of a kind is not measuring that kind.
+
+    The branch does not replace the question, it translates it: the card names the paths under this tree it changes
+    (`docs/`, `tools/`, `rig/`, `state/`, `archive/`), or it carries the `delivers:` line that names what the landing
+    will receive and from where. A bridge card that names neither is still red, and says so.
+    """
+    text = "\n".join(lines)
+    for extra in ("TASK.md", "SPEC.md"):
+        path = os.path.join(pdir, extra)
+        if os.path.isfile(path):
+            try:
+                text += "\n" + open(path, encoding="utf-8", errors="replace").read()
+            except OSError:
+                pass
+    m = DELIVERS.search(text)
+    if m and m.group(1).strip():
+        return "delivers: " + m.group(1).strip()
+    paths = sorted(set(BRIDGE_PLACEMENT.findall(text)))
+    if paths:
+        return "paths: " + ", ".join(paths[:3])
+    return ""
+
+
 def check_three_lines(pdir, name, lines, product, sha):
     """Rule 35's checks for one card, or the grandfather count for a card cut before the rule."""
     global grandfathered
@@ -143,6 +201,18 @@ def check_three_lines(pdir, name, lines, product, sha):
     if when < THREE_LINES_SINCE:
         if len(carried) < len(CARD_LINE_KEYS):
             grandfathered += 1
+        return
+    # Rule 35, bridge branch (main, 2026-12-29): a card cut on the bridge tree answers the rule's question with the
+    # paths it changes, or with the `delivers:` line that names where its landing input comes from. The product form
+    # stays the product form; this branch is reached only when the card's own base names the bridge.
+    if product.rstrip("/").split("/")[-1] == "bridge" or declares_bridge_target(pdir, lines):
+        placement = bridge_placement(pdir, lines)
+        if placement:
+            print("CARD_SHAPE_BRIDGE_PLACEMENT %s: %s" % (name, placement[:110]))
+            return
+        fail(name, "35 bridge card names no placement: rule 35 asks a bridge card for the paths under this tree it "
+                   "changes (docs/, tools/, rig/, state/, archive/) or for the `delivers:` line that says where its "
+                   "landing input comes from, and this card carries neither")
         return
     missing = [k for k in CARD_LINE_KEYS if k not in carried]
     if missing:

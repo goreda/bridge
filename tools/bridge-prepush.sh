@@ -222,6 +222,10 @@ run_gate python3 tools/check-packet-landing.py || { echo "PREPUSH_REFUSED check-
 
 run_gate python3 tools/check-card-measured-at.py --changed || { echo "PREPUSH_REFUSED check-card-measured-at.py found a new card citing a line number with no files/measured-at.txt: a coordinate without its moment reads as current"; exit 1; }
 run_gate python3 tools/check-accepted-has-a-writer.py || { echo "PREPUSH_REFUSED check-accepted-has-a-writer.py found an accepted row with no writer or a patch state whose packet holds no patch"; exit 1; }
+# Rule 35 (main, 2026-12-29): the shape rule had a bridge branch written into it and no proof behind it, and a
+# branch nobody runs is the same class as a gate nobody wired in. Its four arms run here: a bridge card with a
+# placement is admitted, a bridge card with none is still refused, and a product card is untouched.
+run_gate python3 tools/test-check-card-shape.py || { echo "PREPUSH_REFUSED the card-shape rule's own proof fails - the bridge branch or the product form no longer refuses what it must"; exit 1; }
 run_gate python3 tools/check-card-acceptance.py --changed || { echo "PREPUSH_REFUSED check-card-acceptance.py found a newly cut card with no acceptance and no acceptance due line - the record is born at the start of the work, not at its end"; exit 1; }
 # The acceptance column (main, 2026-12-29): `docs/DISPATCH.tsv` carries one of the words in
 # docs/bridge/ACCEPTANCE-VALUES.tsv, and until today the only thing that read that column was a status command
