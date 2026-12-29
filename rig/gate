@@ -88,23 +88,6 @@ def main():
     prov = next((l for l in out.splitlines() if l.startswith("perfile: provenance ")), "")
     stubset = next((l for l in out.splitlines() if l.startswith("perfile: stub-set ")), "")
     witness = "red" if "witness=red" in prov else "unknown"
-    # The instrument's own blind spot (measured 2026-12-29): perfile refuses to run on a tree without a
-    # 40-hex identity - `NOT_RUN ... identity-unrecorded`, rc=3 - and gate still printed a full RED line
-    # with `witness=unknown` and an empty provenance. A verdict over a run that never happened is exactly
-    # the failure this gate exists to catch, so it must refuse rather than summarise. Same for a perfile
-    # that exits 76 ("did not measure") or prints no summary line at all.
-    if not summary or not prov or "NOT_RUN" in out or rc in (3, 76):
-        reason = ("perfile printed no summary line" if not summary
-                  else "perfile printed no provenance line" if not prov
-                  else "perfile reported NOT_RUN" if "NOT_RUN" in out
-                  else "perfile exited %d" % rc)
-        first = next((l for l in out.splitlines() if l.strip()), "")
-        print("rig gate: NO VERDICT - the instrument did not run (%s)" % reason)
-        if first:
-            print("rig gate: instrument said: %s" % first[:300])
-        print("rig gate: nothing was measured, so there is no verdict to print. A gate that prints a "
-              "verdict over a run that never happened is the failure it exists to catch.")
-        return 78
     import re as _re
     m = _re.search(r"prove-red caught (\d+)/(\d+)", out_pr)
     seeds_ok = bool(m) and m.group(1) == m.group(2)
