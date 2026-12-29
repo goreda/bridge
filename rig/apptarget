@@ -565,6 +565,12 @@ def main():
         return ["-emit-module", "-parse-as-library"]
 
     todo = list(mods)
+    # "denedim" and "denedim ve gecti" are two different words (main, 2026-12-29). A module can be in
+    # the build list and never have been compiled: a dependency that never built leaves it waiting, and a
+    # run that ends early leaves it in todo. The verdict line carries the counts separately, so a number
+    # that only ever meant "considered" cannot be read as "passed".
+    attempted = set()
+    reused = set()
     for _ in range(10):
         progress = False
         for m in list(todo):
@@ -581,10 +587,11 @@ def main():
                 # "cannot find 'MediaTitleRead' in scope" for a type its own package declares.
                 want = module_stamp(mods[m], stub_stamp)
                 if stamp_path.read_text() == want:
-                    built.append(m); todo.remove(m); progress = True; continue
+                    built.append(m); reused.add(m); todo.remove(m); progress = True; continue
             cmd = [str(swiftc)] + module_flags(mods[m]) + base + \
                   ["-module-name", m, "-emit-module-path", str(modout / (m + ".swiftmodule"))] + mods[m]
             record_module_command(work, m, cmd, mods[m])
+            attempted.add(m)
             rc, out = run(cmd)
             if rc == 0:
                 stamp_path.write_text(module_stamp(mods[m], stub_stamp))
@@ -750,6 +757,23 @@ def main():
             line += "verdict=error %s:%s:%s: %s " % (
                 Path(m.group(1)).name if m else first, m.group(2) if m else "",
                 m.group(3) if m else "", m.group(4) if m else "")
+        # States, one word each (main, 2026-12-29): `modules=3/4` cannot say whether the fourth module was
+        # tried and failed, was waiting on a dependency that never built, or was never compiled at all.
+        #   attempted      a compile ran for this module in this pass (keyed by module: retries collapse)
+        #   passed         built in THIS pass (reused and stubbed excluded - they are printed apart)
+        #   failed         attempted, still not built, not waiting on a module of this package
+        #   blocked        attempted, failed on `no such module <dep>` where <dep> IS a module of this package
+        #   not_attempted  never compiled at all
+        #   reused         built from a valid stamp in this pass
+        _waiting_set = {m for m in todo if m in waiting and (waiting[m] & set(mods))}
+        _waiting = len(_waiting_set)
+        _failed = len([m for m in todo if m in attempted and m not in _waiting_set])
+        _not_attempted = len([m for m in todo if m not in attempted])
+        _passed = len([m for m in built if m not in stubbed and m not in reused])
+        _sum = _passed + len(reused) + len(stubbed) + _failed + _waiting + _not_attempted
+        line += "attempted=%d passed=%d failed=%d blocked=%d not_attempted=%d reused=%d counts=%s " % (
+            len(attempted), _passed, _failed, _waiting, _not_attempted, len(reused),
+            "OK" if _sum == len(mods) else "INCONSISTENT(%d!=%d)" % (_sum, len(mods)))
         line += "files=%d/%d modules=%d/%d ffmpeg=%s stubmod=%s" % (measured, len(app_files), len([m for m in built if m not in stubbed]), len(mods),
                                                          "yes" if ffinc else "no", stubmod)
         if stubbed:
