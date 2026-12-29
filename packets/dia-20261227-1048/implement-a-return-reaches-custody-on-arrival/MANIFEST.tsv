@@ -1,1 +1,5 @@
 path	bytes	sha256	role	state	removed_by
+LANDING.txt	63	ff208380dd04fcba3dbc21574c99b9757cda1aa814eaa8ffa65b395174147717	payload	present	
+SPEC.json	50	4eef4254e035576c9fb8bafdbb0558b7a8b1811475ebf1a1950b527c2c874fed	data	present	
+TASK.md	3317	67854828bc1633cf789b6e9a6a3545b032183339631812238a4c6c8ad71eb1df	card	present	
+files/pins.tsv	15	df174427dacb622b810e9afe955273e0f91429a76360e75d2220a762cf78eb76	payload	present	

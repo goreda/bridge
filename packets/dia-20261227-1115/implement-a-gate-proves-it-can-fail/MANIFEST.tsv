@@ -1,2 +1,6 @@
 path	bytes	sha256	role	state	removed_by
-files/gate-mutants-report.md	2276	-	payload	present	
+LANDING.txt	47	7b2b951c9646949299c560bbbb82de911164a881ac9df34838065bb990b8bdd4	payload	present	
+SPEC.json	289	7795deb612304180f8e426b877794944bed6a3f94a9b0dea0d975f5ddd5bd4fb	data	present	
+TASK.md	2532	5cd6a8833ec16f64c30af9c23974aec48bd5f7894754ec37ce93ca8a17d6643c	card	present	
+files/gate-mutants-report.md	2276	4eb7a5b5d39e4002d35b7cb0bca212a4aa4efaa4fa861f9584b0d7270f8bc63c	payload	present	
+files/pins.tsv	181	7c24daea08fc3f360acdcc92fad42b24bd2c05f36f81dc23edf4857cf2a9569b	payload	present	
