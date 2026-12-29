@@ -1,0 +1,19 @@
+--- a/private/QUEUED-FOR-DESK-RULES.md
++++ b/private/QUEUED-FOR-DESK-RULES.md
+@@ -15,3 +15,16 @@
+ 
+ Why it earns a line: it changes what the hook-tidying item means. That item is not four hooks tidied into a tool, it is the only
+ enforcement that exists being moved off a layer that does not run.
++
++## A return in custody: arrival is not the end of the path (card implement-a-return-reaches-custody-on-arrival)
++
++The rule the desk does not carry: a return that arrives in `returns/` is PUSHED to `goreda/returns-custody` in the same
++round it arrives, so that it does not depend on an agent's workspace, which dies with the agent. Measured 2026-12-27 and
++again 2026-12-29 on bridge `f8eeccefd` and `2f4a8fb55`: no step in `docs/bridge/DESK-RULES.md`, `docs/bridge/RETURN-PATH.md`
++or `docs/SEATS.md` writes to that repository, and both of those files are now stubs pointing at this private record, so the
++step has to be written here to exist at all.
++
++Why it earns a line: the custody repository holds 256 returns, its newest content is 2026-12-24, and the bridge carries 496
++return directories of which 240 exist only in the public tree. Two returns dispatched 2026-12-20 (`livecaption-namesake`,
++`violation-classification`) are in `returns/` today and in no custody copy, which is the card's own question answered: they
++did not reach custody because nothing pushes them, not because a push failed.

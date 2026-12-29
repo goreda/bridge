@@ -1,0 +1,3 @@
+path	base	pins
+tools/test-check-bridge-no-source.py	2f4a8fb55	tools/test-check-bridge-no-source.py
+tools/test-check-queue-admission.py	2f4a8fb55	tools/test-check-queue-admission.py

@@ -6,3 +6,7 @@ served from a public surface without naming product files. It moved to the priva
 
 The file stays at this path so that the records that cite it still resolve. It carries no product file name and no
 instruction: a reader who needs the guide needs the private record, not this page.
+
+The custody step belongs to this path: a return that arrives in `returns/` is pushed to `goreda/returns-custody` in
+the round it arrives, so that it does not depend on an agent workspace that dies with the agent. The rule is written in
+the private record (the desk-rules queue) because this page no longer carries instructions.
