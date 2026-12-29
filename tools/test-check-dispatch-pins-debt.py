@@ -28,7 +28,7 @@ HEADER = ("card\tlab\tdispatched_at\tpacket_commit\tsuperseded_packet_commit\tst
           "integrator\ttarget_tree\tlanding_commit\tlanding_verified\tverified_at\tarms_present\tpin_update\t"
           "cleared_by\tcleared_at\tclearance\tfile_owner\tcard_file\tbaseline")
 DEBT_HEADER = "pin\tclass\tcount"
-CLASSES = ("absent_from_examined_refs", "unreachable_from_examined_refs", "not_a_pin")
+CLASSES = ("absent_from_object_database", "unreachable_from_examined_refs", "not_a_pin")
 
 
 def sh(args, cwd):
@@ -118,7 +118,7 @@ def case_summary_line():
     """1 - the summary line, with a debt file that accounts for every finding."""
     root = tempfile.mkdtemp()
     make_repo(root)
-    write_debt(root, [(absent_pin(), "absent_from_examined_refs", 1)])
+    write_debt(root, [(absent_pin(), "absent_from_object_database", 1)])
     b = commit(root, "B: debt recorded")
     write_dispatch(root, [dispatch_row("card-a", b, baseline="baseline_established")])
     c = commit(root, "C: the record")
@@ -148,7 +148,7 @@ def case_fixture_pin_unresolved():
     make_repo(root)
     with open(os.path.join(root, "docs", "DISPATCH.tsv"), "w", encoding="utf-8") as f:
         f.write(HEADER + "\n" + "\t".join(dispatch_row("card-a", absent_pin())) + "\n")
-    write_debt(root, [(absent_pin(), "absent_from_examined_refs", 1)])
+    write_debt(root, [(absent_pin(), "absent_from_object_database", 1)])
     commit(root, "one commit carrying a pin the repository does not hold")
     out = gate(root)
     return ("a-fixture-pin-unresolved",
@@ -160,7 +160,7 @@ def case_coordinate_refused():
     """b - a debt row carrying a product path is refused."""
     root = tempfile.mkdtemp()
     make_repo(root)
-    write_debt(root, [("modules/example/SomeFile.swift:12", "absent_from_examined_refs", 1)])
+    write_debt(root, [("modules/example/SomeFile.swift:12", "absent_from_object_database", 1)])
     commit(root, "B: a debt row that carries a coordinate")
     out = gate(root)
     return ("b-coordinate-refused", "DEBT_CARRIES_COORDINATE" in out.stdout or "DEBT_ROW_SHAPE" in out.stdout,
@@ -172,8 +172,8 @@ def case_total_grew():
     root = tempfile.mkdtemp()
     pin = absent_pin()
     two_landings(root,
-                 [(pin, "absent_from_examined_refs", 1)],
-                 [(pin, "absent_from_examined_refs", 3)])
+                 [(pin, "absent_from_object_database", 1)],
+                 [(pin, "absent_from_object_database", 3)])
     out = gate(root, "--landing-card", "card-b", "--previous-card", "card-a")
     return ("c-total-grew", "DEBT_PAIR_ROSE" in out.stdout, [l for l in out.stdout.splitlines() if "DEBT_PAIR_ROSE" in l][:1])
 
@@ -183,8 +183,8 @@ def case_swapped_pair():
     root = tempfile.mkdtemp()
     pin = absent_pin()
     two_landings(root,
-                 [(pin, "absent_from_examined_refs", 1), ("1" * 40, "not_a_pin", 1)],
-                 [(pin, "absent_from_examined_refs", 1), ("2" * 40, "not_a_pin", 1)])
+                 [(pin, "absent_from_object_database", 1), ("1" * 40, "not_a_pin", 1)],
+                 [(pin, "absent_from_object_database", 1), ("2" * 40, "not_a_pin", 1)])
     out = gate(root, "--landing-card", "card-b", "--previous-card", "card-a")
     ok = ("DEBT_NEW_PAIR" in out.stdout) and ("DEBT_PAIR_LEFT_UNRECORDED" in out.stdout)
     return ("d-swapped-pair", ok, [l for l in out.stdout.splitlines() if l.startswith("DEBT_NEW_PAIR")][:1])
@@ -195,8 +195,8 @@ def case_pair_slid():
     root = tempfile.mkdtemp()
     p1, p2 = absent_pin(), "3" * 40
     two_landings(root,
-                 [(p1, "absent_from_examined_refs", 2), (p2, "absent_from_examined_refs", 1)],
-                 [(p1, "absent_from_examined_refs", 1), (p2, "absent_from_examined_refs", 2)])
+                 [(p1, "absent_from_object_database", 2), (p2, "absent_from_object_database", 1)],
+                 [(p1, "absent_from_object_database", 1), (p2, "absent_from_object_database", 2)])
     out = gate(root, "--landing-card", "card-b", "--previous-card", "card-a")
     return ("e-pair-slid", "DEBT_PAIR_ROSE" in out.stdout, [l for l in out.stdout.splitlines() if "DEBT_PAIR_ROSE" in l][:1])
 
@@ -205,7 +205,7 @@ def case_first_landing():
     """f - no previous verified row: the ROW says baseline_established and no shrink is judged."""
     root = tempfile.mkdtemp()
     make_repo(root)
-    write_debt(root, [(absent_pin(), "absent_from_examined_refs", 2)])
+    write_debt(root, [(absent_pin(), "absent_from_object_database", 2)])
     b = commit(root, "B: the first debt file")
     write_dispatch(root, [dispatch_row("card-a", b, baseline="baseline_established")])
     c = commit(root, "C: the record, carrying the marker in its own column")
@@ -234,7 +234,7 @@ def case_resolution_record():
     """
     pin = absent_pin()
     root = tempfile.mkdtemp()
-    two_landings(root, [(pin, "absent_from_examined_refs", 1)], [])
+    two_landings(root, [(pin, "absent_from_object_database", 1)], [])
     out_no_record = gate(root, "--landing-card", "card-b", "--previous-card", "card-a")
     bad = os.path.join(root, "resolutions.tsv")
     with open(bad, "w", encoding="utf-8") as f:
@@ -247,7 +247,7 @@ def case_resolution_record():
     root2 = tempfile.mkdtemp()
     make_repo(root2)
     x = commit(root2, "X: an object this clone holds")
-    write_debt(root2, [(x, "absent_from_examined_refs", 1)])
+    write_debt(root2, [(x, "absent_from_object_database", 1)])
     write_dispatch(root2, [dispatch_row("card-a", x)])
     a2 = commit(root2, "A: the previous landing, the pin recorded as absent")
     write_debt(root2, [])

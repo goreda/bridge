@@ -44,7 +44,7 @@ PIN_COLUMNS = ("packet_commit", "superseded_packet_commit", "cleared_ref")
 # --- ledger debt, first landing and shrink-only (r10) -----------------------
 DEBT_REL = "tools/dispatch-pins-unresolved-debt.tsv"
 DISPATCH_REL = "docs/DISPATCH.tsv"
-CLASSES = ("absent_from_examined_refs", "unreachable_from_examined_refs", "not_a_pin")
+CLASSES = ("absent_from_object_database", "unreachable_from_examined_refs", "not_a_pin")
 COORD = re.compile(r"/|\.swift$|\.[A-Za-z0-9]+:\d+")
 LANDING_FIELDS = ("landing_commit", "landing_verified", "verified_at", "baseline")
 BASELINE_MARK = "baseline_established"
@@ -344,7 +344,13 @@ def examined_refs(spec):
 
 
 def classify(pin, refs):
-    """not_a_pin, absent_from_examined_refs, unreachable_from_examined_refs, or resolved.
+    """not_a_pin, absent_from_object_database, unreachable_from_examined_refs, or resolved.
+
+    The first class was called `absent_from_object_database` until 2026-12-29, and the name said less than the
+    measurement: it is returned when `git cat-file -t` cannot find the object at all, which is "the repository does not
+    hold this", not "no examined ref reaches it". Measured that day: 248 of 248 pins in the population answered
+    `missing` to `git cat-file --batch-check`, so every one of them was the stronger claim under the weaker name. A
+    class name that understates its measurement is read as the lighter thing.
 
     `resolved` means the object is present and an examined ref reaches it: such a value should not be in the
     population at all, and the caller reports the population as stale rather than folding it into a class.
@@ -352,7 +358,7 @@ def classify(pin, refs):
     if not HEX40.match(pin):
         return "not_a_pin"
     if not kind_of(pin):
-        return "absent_from_examined_refs"
+        return "absent_from_object_database"
     if not refs:
         return "unmeasured"
     for ref in refs:
@@ -519,12 +525,12 @@ def main():
             stale += 1
             continue
         classified.append((value, cls))
-    counts = {"absent_from_examined_refs": 0, "unreachable_from_examined_refs": 0, "not_a_pin": 0}
+    counts = {"absent_from_object_database": 0, "unreachable_from_examined_refs": 0, "not_a_pin": 0}
     for pair in classified:
         counts[pair[1]] = counts.get(pair[1], 0) + 1
     reach = str(counts["unreachable_from_examined_refs"]) if refs else "NOT_MEASURED"
-    print("DEBT_CLASS_COUNTS absent=%d unreachable=%s not_a_pin=%d stale=%d"
-          % (counts["absent_from_examined_refs"], reach, counts["not_a_pin"], stale))
+    print("DEBT_CLASS_COUNTS absent_from_object_database=%d unreachable=%s not_a_pin=%d stale=%d"
+          % (counts["absent_from_object_database"], reach, counts["not_a_pin"], stale))
     if stale:
         print("DEBT_POPULATION_STALE n=%d - these values resolve against the examined refs now, so the population "
               "was taken against an older object set; they are not classified" % stale)
