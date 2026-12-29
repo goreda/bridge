@@ -51,6 +51,14 @@ MEMBERSHIP = ('whole-target', 'named-file', 'gate-suite')
 CLAIMING = ('landed', 'pushed-unbuilt')
 
 
+
+# The availability vocabulary, in one place (2026-12-29). A marker says how a reader can reach its coordinate:
+# `named` - the coordinate is in this file and anyone can measure it; `named-in-private-key` - the file and the
+# marker are in this file, but the tree they resolve in (the tip, the blob) is named in the private key, so the
+# file can be measured here and the tree cannot; `private-record` - the coordinate lives in a named private record.
+# A fourth value in the data and not here is how the same word came to mean two things in two files.
+AVAILABILITY = ('named', 'named-in-private-key', 'private-record')
+
 def read_tsv(path):
     rows, header = [], None
     for raw in io.open(path, encoding='utf-8').read().split('\n'):
@@ -118,9 +126,11 @@ def judge(dispatch_rows, built_rows, cutoff, label, markers=None):
             if av is None:
                 findings.append('%s MARKER_MISSING %s says landed and no marker line exists: the claim cannot be '
                                 're-measured from here and nobody is told where it can be' % (label, card))
-            elif av not in ('named', 'private-record'):
-                findings.append('%s MARKER_UNKNOWN %s marker availability=%r: say `named` (the coordinate is here) '
-                                'or `private-record` (and name it), not a blank' % (label, card, av))
+            elif av not in AVAILABILITY:
+                findings.append('%s MARKER_UNKNOWN %s marker availability=%r: say `named` (the coordinate is here), '
+                                '`named-in-private-key` (the file is here, the tree it resolves in is in the private '
+                                'key) or `private-record` (and name it), not a blank'
+                                % (label, card, av))
         b = build.get(card)
         verdict = (b.get('build') or '').strip() if b else 'not-asked'
         ts = norm(stamp(r))
