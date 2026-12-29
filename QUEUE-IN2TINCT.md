@@ -45,13 +45,13 @@ Read 2026-12-12 10:52 +03 from this file's own latest `Card state` line and the 
 | in2-185 | `open` | returns/in2-185/EVIDENCE.md - 11-line empty template added by bcfa0815; check-return-evidence.py returns/in2-185 -> RETURN_EVIDENCE_FAIL in2-185 no toolchain line, rc=1 | - | |
 | in2-186 | `open` | returns/in2-186/EVIDENCE.md - 11-line empty template added by bcfa0815; check-return-evidence.py returns/in2-186 -> RETURN_EVIDENCE_FAIL in2-186 no toolchain line, rc=1 | - | |
 | in2-187 | `open` | returns/in2-187/EVIDENCE.md - 11-line empty template added by bcfa0815; check-return-evidence.py returns/in2-187 -> RETURN_EVIDENCE_FAIL in2-187 no toolchain line, rc=1 | - | |
-| in2-188 | `stale` | cut round 278, `packets/dia-20261211-0020/in2-188/TASK.md`; no `returns/in2-188` | - | |
-| in2-189 | `stale` | cut round 278, `packets/dia-20261211-0020/in2-189/TASK.md`; no `returns/in2-189` | - | |
-| in2-190 | `stale` | cut round 278, `packets/dia-20261211-0020/in2-190/TASK.md`; no `returns/in2-190` | - | |
-| in2-191 | `claimed-returned, no artifact` | cut round 279, `packets/dia-20261211-1353/in2-191/TASK.md`; the round-459 return is a CLAIM with no artifact - `returns/in2-191` holds 0 files and no copy of a return exists anywhere in the tree (measured 2026-12-29 19:35 at `6d5b998a3`), so the claim is unsupported | - | |
-| in2-192 | `claimed-returned, no artifact` | cut round 291, `packets/dia-20261211-1513/in2-192/TASK.md`; the round-459 return is a CLAIM with no artifact - `returns/in2-192` holds 0 files and no copy exists anywhere in the tree (measured 2026-12-29 19:35 at `6d5b998a3`), so the claim is unsupported | - | |
-| in2-193 | `claimed-returned, no artifact` | cut round 291, `packets/dia-20261211-1513/in2-193/TASK.md`; the round-459 return is a CLAIM with no artifact - `returns/in2-193` holds 0 files and no copy exists anywhere in the tree (measured 2026-12-29 19:35 at `6d5b998a3`), so the claim is unsupported | - | |
-| in2-194 | `claimed-returned, no artifact` | cut round 291, `packets/dia-20261211-1513/in2-194/TASK.md`; the round-459 return is a CLAIM with no artifact - `returns/in2-194` holds 0 files and no copy exists anywhere in the tree (measured 2026-12-29 19:35 at `6d5b998a3`), so the claim is unsupported | - | |
+| in2-188 | `closed` | cut round 278, `packets/dia-20261211-0020/in2-188/TASK.md`; closed 2026-12-29 with the reason "no return artifact under `returns/in2-188`" - the closure table "The seven closures, row by row" carries the state and the artifact column | - | |
+| in2-189 | `closed` | cut round 278, `packets/dia-20261211-0020/in2-189/TASK.md`; closed 2026-12-29 with the reason "no return artifact under `returns/in2-189`" - the closure table "The seven closures, row by row" carries the state and the artifact column | - | |
+| in2-190 | `closed` | cut round 278, `packets/dia-20261211-0020/in2-190/TASK.md`; closed 2026-12-29 with the reason "no return artifact under `returns/in2-190`" - the closure table "The seven closures, row by row" carries the state and the artifact column | - | |
+| in2-191 | `closed` | cut round 279, `packets/dia-20261211-1353/in2-191/TASK.md`; closed 2026-12-29 with the reason "claimed returned round 459, no artifact under `returns/in2-191`" - the closure table "The seven closures, row by row" carries the state and the artifact column | - | |
+| in2-192 | `closed` | cut round 291, `packets/dia-20261211-1513/in2-192/TASK.md`; closed 2026-12-29 with the reason "claimed returned round 459, no artifact under `returns/in2-192`" - the closure table "The seven closures, row by row" carries the state and the artifact column | - | |
+| in2-193 | `closed` | cut round 291, `packets/dia-20261211-1513/in2-193/TASK.md`; closed 2026-12-29 with the reason "claimed returned round 459, no artifact under `returns/in2-193`" - the closure table "The seven closures, row by row" carries the state and the artifact column | - | |
+| in2-194 | `closed` | cut round 291, `packets/dia-20261211-1513/in2-194/TASK.md`; closed 2026-12-29 with the reason "claimed returned round 459, no artifact under `returns/in2-194`" - the closure table "The seven closures, row by row" carries the state and the artifact column | - | |
 | in2-198 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1104/in2-198/TASK.md` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0) | |
 | in2-200 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-200/TASK.md`; no `returns/in2-200` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the plan's **application** is `NOT_RUN (macOS)` | |
 | in2-199 | `recorded` | cut 2026-12-12, `packets/dia-20261212-1110/in2-199/TASK.md`; no `returns/in2-199` | **`n=12`** (desk run: `ALL_CHECKS_PASS n=12`, exit 0); Linux part only - the app-side launch array is `NOT_RUN (macOS)` | |
@@ -1120,9 +1120,10 @@ landed-on-main=25 mislabelled=5 not-on-main=0 recorded=20 taken=0 recorded-but-u
 ```
 
 **`stale=7` above is the RETIRED table's historical count, not a live state.** Those seven rows (`in2-188`..
-`in2-194`) were closed by name on 2026-12-29 with `NOT_RUN` / `re-cut required` - the rows are in the closure section
-above - and no live row in this file carries `stale` any more. The table this count came from was declared retired at
-its own line 37; it is kept as history and is not maintained.
+`in2-194`) were closed by name on 2026-12-29 - `closed` in the main table, with the state and the artifact column in
+"The seven closures, row by row", which IS maintained - and no live row in this file carries `stale` any more. The
+table this count came from was declared retired at its own line 37; that count table is kept as history and is not
+maintained, which is a different sentence from the closure table's.
 
 **And the 15-card gap does not exist.** Measured row by row: **25 rows** carry a state word (`20 recorded` +
 `5 cut`), and **all 25 packets are on `origin/main`** - `not-on-main=0`. So none of the "missing" cards is a
@@ -1755,8 +1756,11 @@ to take a paragraph's word for a state:
 | in2-193 | `closed` `NOT_RUN` `re-cut required` | round 291 | none - `returns/in2-193` holds 0 files |
 | in2-194 | `closed` `NOT_RUN` `re-cut required` | round 291 | none - `returns/in2-194` holds 0 files |
 
-The retired table's seven `stale` cells (around line 48) are NOT a live state and are not rewritten: that table was
-declared retired at its own line 37 and is kept as history. No live row in this file carries `stale` any more.
+THIS TABLE IS THE AUTHORITY for these seven closures, and it is maintained: the seven live rows in the main table
+carry `closed` and point here by name, so one place states the state and the artifact column and the other does not
+repeat it. Two things that are NOT this table: the retired count table at line 37, which is history and is not
+maintained, and the `stale` cells that table carried, which are not a live state. No live row in this file carries
+`stale` any more.
 
 ## 2026-12-29 19:07 - declared corrections: in2-185's "17 packets" count and its export promise
 

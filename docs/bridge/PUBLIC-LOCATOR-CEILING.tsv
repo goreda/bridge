@@ -14,7 +14,11 @@
 # not hide the token, it delays it. The identity tier lives in the private gate input (BRIDGE_GATE_INPUT,
 # public-locator-tokens.tsv), the same place the coordinate baseline keeps its values. A seven-character COMMIT
 # prefix elsewhere in this file - the rebasing blocks name the commits they are correcting against - is not an
-# identity token: it names a commit a reader can look up, which is the opposite of what the identity tier hides.
+# identity token, and it is NOT a claim that a reader can open the commit: those commits live in `goreda/gorav`, which
+# is private (unauthenticated GitHub answers 200 for `goreda/bridge` and 404 for `goreda/gorav`, measured 2026-12-29
+# by the 1ns bekci). The prefix is written rather than the full id because the full id is not needed here and the
+# shorter form adds no identification to a reader who cannot reach the commit either way; what this file tracks is the
+# count of them, not their reachability.
 #
 #
 # REBASING, 2026-12-28 (main, 10:58: a ceiling that can rise on a stated reason is a ceiling that can rise on
