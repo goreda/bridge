@@ -77,6 +77,19 @@ HEX64 = re.compile(r'(?<![0-9a-zA-Z])[0-9a-f]{64}(?![0-9a-zA-Z])')
 # the path; a bare `packets/` is not a pointer to anything.
 PACKET_PATH = re.compile(r'(?<![\w./-])packets/[\w./-]*[\w/]')
 PIN_COLUMNS = {'packet_commit', 'superseded_packet_commit'}
+
+# THE CLASS NAMES IN ONE PLACE (2026-12-29). The classifier emits four kinds - hex, product-hex, packet and
+# sha256 - and the print below described three of them, so a product-hex finding reached a dict lookup with no
+# key and the gate died with KeyError instead of printing a verdict. A gate that crashes while formatting its own
+# finding has measured nothing, and the wrapper's PREPUSH_REFUSED made the crash look like a clean refusal.
+# A kind nobody registered now prints with its own name and its own line, so an unregistered class is visible
+# rather than fatal.
+KIND_DESC = {
+    'hex': 'a 7-40 hex token that does not resolve in this repository',
+    'product-hex': 'a short revision that resolves in a product tree, carried on a surface that is not in the ceiling',
+    'packet': 'a packet path this tree does not carry',
+    'sha256': 'a 64-hex digest of something this tree does not carry',
+}
 # 2026-12-28 (main, 11:14): an unresolved hex is either a dead reference or a product commit from a tree the reader
 # cannot see, and until now nobody could tell which - so the count could be hiding any proportion of real leaks. A row
 # may now DECLARE one, with its date and its reason, the same shape as the ledger's unresolved-pin marker:
@@ -428,9 +441,8 @@ def main():
             for n, col, kind, tok in hits:
                 print('%s:%d LOCATOR_%s %s carries %r - %s, and this surface is not in the ceiling'
                       % (rel, n, kind.upper(), col, tok,
-                         {'hex': 'a 7-40 hex token that does not resolve in this repository',
-                          'packet': 'a packet path this tree does not carry',
-                          'sha256': 'a 64-hex digest of something this tree does not carry'}[kind]))
+                         KIND_DESC.get(kind, 'a class this gate has not registered, named here rather than '
+                                      'described: add it to KIND_DESC')))
             continue
         if occ > row[0] or dis > row[1]:
             grew.append((rel, occ, row[0], dis, row[1]))
