@@ -385,7 +385,13 @@ def check_packet(pdir):
     task_only = not os.path.isfile(spec_path) and os.path.isfile(os.path.join(pdir, "TASK.md"))
     if task_only:
         spec_path = os.path.join(pdir, "TASK.md")
-        skipped_rules.update((160, 161, 162, 163, 164))
+        # 2026-12-29 (main): this used to declare rules 160-164 SKIPPED whenever SPEC.md was absent, and the summary
+        # line printed `CARD_SHAPE_OK` beside that list. Measured on the 1ns-218v2 packet: rule 163 RAN in this very
+        # form (it refused the packet with "no pins row names a goreda/gorav tree at any commit" before files/pins.tsv
+        # existed), so the skip list named as un-run a rule that had just run and refused. A list of skipped rules that
+        # is maintained apart from the code that runs them drifts from it, and the drift reads as a pass. So the list is
+        # not written here at all: the format fact is reported (card text read from TASK.md), and a rule that genuinely
+        # cannot run reports NOT_APPLICABLE with its reason at the point where it declines.
     if not os.path.isfile(spec_path):
         fail(name, "no SPEC.md")
         return
@@ -654,9 +660,14 @@ def main():
         return 1
     # A packet cut before 2026-12-18 carries TASK.md and predates rules 160-164: those are named as skipped rather
     # than counted as passes, because a rule that was never applied is not a check that passed.
+    # 2026-12-29 (main): the summary must say what ran. A skipped rule is never support for a green: it is printed as
+    # NOT_APPLICABLE with its reason where it declines, and this line counts them so a reader can tell a measured card
+    # from one whose green rests on rules that did not run.
+    print("CARD_SHAPE_RULES cards_measured=%d skipped=%d%s" % (cards, len(skipped_rules),
+          "" if not skipped_rules else " skipped_rules=" + ",".join(str(r) for r in sorted(skipped_rules))))
     if skipped_rules:
-        print("CARD_SHAPE_RULES_SKIPPED %s (packet cut before 2026-12-18: the card text is TASK.md)"
-              % ",".join(str(r) for r in sorted(skipped_rules)))
+        print("CARD_SHAPE_SKIPPED_IS_NOT_A_PASS %d rule(s) did not run, so this card is NOT fully measured; a green "
+              "beside a skipped rule is the defect this line exists to prevent" % len(skipped_rules))
     if grandfathered:
         print("CARD_SHAPE_GRANDFATHERED cards=%d (cut before 2026-12-26: the three lines were not required, and this "
               "count is the debt, not a skip list a new card can join)" % grandfathered)
