@@ -544,12 +544,38 @@ def case_writer_refuses_to_drop():
             "rc=%d unchanged=%s %s" % (out.returncode, before == after, out.stdout[-200:]))
 
 
+def case_writer_reproduces_an_unrefed_row():
+    """23 - the writer produces the record's own `present_at_origin_unrefed` class.
+
+    A pin that is present in this object set and carried by no examined ref is written back as itself, so a prepared
+    clone's write round-trips the record byte for byte instead of deleting the rows it cannot name (measured
+    2026-12-29 15:44 against the published file: `DEBT_WRITTEN pins=248 total=614`, sha unchanged `b81e6917`)."""
+    root = tempfile.mkdtemp()
+    make_repo(root)
+    base = commit(root, "B: a commit the examined ref carries")
+    git(root, "tag", "examined", base)
+    pins = sorted(unrefed_pins(root, 2))
+    write_dispatch(root, [dispatch_row("card-a", pins[0]), dispatch_row("card-b", pins[1])])
+    path = write_debt(root, [(pin, "present_at_origin_unrefed", 1) for pin in pins],
+                      measured_in="test-clone @ 23 (pins 2 = 0 reachable + 2 present_at_origin_unrefed "
+                                   "+ 0 absent_from_origin)")
+    with open(path, encoding="utf-8") as fh:
+        before = fh.read()
+    out = gate(root, "--write-debt", path)
+    with open(path, encoding="utf-8") as fh:
+        after = fh.read()
+    ok = out.returncode == 0 and before == after and "DEBT_WRITTEN" in out.stdout
+    return ("23-writer-reproduces-an-unrefed-row", ok,
+            "rc=%d unchanged=%s %s" % (out.returncode, before == after, out.stdout[-160:]))
+
+
 CASES = [case_summary_line, case_unmeasured_class, case_fixture_pin_unresolved, case_coordinate_refused,
          case_total_grew, case_swapped_pair, case_pair_slid, case_first_landing, case_resolution_record,
          case_pin_tree_routes, case_measured_in_stated, case_measured_in_unstated,
          case_unrefed_shrank, case_debt_counts_by_class, case_baseline_drift, case_baseline_unstated,
          case_writer_keeps_comments, case_total_disagrees_with_stated, case_resolved_names_its_scope,
-         case_pins_not_in_object_set, case_writer_refuses_missing_pins, case_writer_refuses_to_drop]
+         case_pins_not_in_object_set, case_writer_refuses_missing_pins, case_writer_refuses_to_drop,
+         case_writer_reproduces_an_unrefed_row]
 
 
 def main():

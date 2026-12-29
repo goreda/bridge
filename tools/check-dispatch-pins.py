@@ -598,6 +598,25 @@ def main():
     # The population this gate records when it writes the debt file: every pin it could not resolve here, with the
     # class it earned. Collected in the same pass that counts them, so the file and the count cannot disagree.
     debt_population = {}
+    # 2026-12-29 (recut-16): a pin that is present in this object set and carried by no examined ref is the file's
+    # `present_at_origin_unrefed` - the RISK class 244 of its rows carry. The writer could not produce that class at
+    # all: its population only collected pins `kind_of` could not find, so a PREPARED clone resolved those 244 and the
+    # write DELETED their rows (measured 15:21: pins 248 -> 4, b81e6917 -> c3f3dd6c), and a plain clone relabelled
+    # them `absent_from_this_object_set`. The class is a measurement of this object set against this ref set, so it is
+    # taken once here, from the same refs the gate reports as its object set, and used by the pass that writes the file.
+    reachable_from_refs = None
+    prior_class = {}
+    if "--write-debt" in sys.argv:
+        _spec = arg("--examined-ref", "")
+        _refs = examined_refs(_spec) if _spec else object_set()[1]
+        if _refs:
+            _r = subprocess.run(["git", "rev-list"] + _refs, cwd=REPO, capture_output=True, text=True)
+            reachable_from_refs = set(_r.stdout.split())
+        _target = arg("--write-debt", "")
+        _prior = read_debt(_target)[0] if _target else {}
+        if not _prior:
+            _prior = read_debt(os.path.join(REPO, DEBT_REL))[0]
+        prior_class = {pin: cls for (pin, cls) in _prior}
     for path in (DISPATCH, CLEARANCE):
         header, body, base = read_ledger(path)
         if not header:
@@ -626,17 +645,27 @@ def main():
             if not k:
                 if tree == SELF_TREE:
                     bridge_unresolved += 1
-                    debt_population[(value, "absent_from_this_object_set")] = \
-                        debt_population.get((value, "absent_from_this_object_set"), 0) + 1
+                    _cls = "absent_from_origin" if prior_class.get(value) == "absent_from_origin" \
+                        else "absent_from_this_object_set"
+                    debt_population[(value, _cls)] = debt_population.get((value, _cls), 0) + 1
                     findings.append(("PIN_UNRESOLVED", f, card, value))
                 else:
                     # The row never said which tree, so the number reads "does not resolve here", not "debt".
                     unrecorded_unresolved += 1
-                    debt_population[(value, "unrecorded")] = debt_population.get((value, "unrecorded"), 0) + 1
+                    # The four `absent_from_origin` rows carry no pin_tree, so they reach this branch as unrecorded;
+                    # the record's own claim about origin survives the same way it does above.
+                    _cls = "absent_from_origin" if prior_class.get(value) == "absent_from_origin" else "unrecorded"
+                    debt_population[(value, _cls)] = debt_population.get((value, _cls), 0) + 1
             elif k != "commit":
                 findings.append(("PIN_NOT_A_COMMIT", f, card, value))
             else:
                 resolved += 1
+                # A class the record already carries is not this clone's to downgrade: `absent_from_origin` says origin
+                # answered `not our ref`, which only a clone that asked origin can measure. A clone that cannot ask
+                # keeps the claim it was given instead of rewriting it as its own smaller measurement.
+                if reachable_from_refs is not None and tree == SELF_TREE and value not in reachable_from_refs:
+                    debt_population[(value, "present_at_origin_unrefed")] = \
+                        debt_population.get((value, "present_at_origin_unrefed"), 0) + 1
                 resolved_pins.add(value)
 
     # --shape-only exists so the push path can refuse a pin's SHAPE without refusing every unresolved pin. The two are
@@ -653,7 +682,10 @@ def main():
         if not target:
             print("DEBT_WRITE_REFUSED --write-debt needs a path")
             return 2
-        rows_out = sorted(debt_population.items(), key=lambda kv: (kv[0][1], kv[0][0]))
+        # The record's own order is by pin, not by class: the file carries absent_from_origin rows interleaved among
+        # the unrefed ones, so sorting by (class, pin) rewrote 248 rows into a different order on the first write and
+        # made a byte comparison against the record say "changed" for a file that had not changed at all.
+        rows_out = sorted(debt_population.items(), key=lambda kv: kv[0][0])
         total = sum(n for (_, _), n in rows_out)
         # 2026-12-29 (main 15:20): the writer is the gate's second exit and it had the same hole. Two states, and
         # the writer may do neither. In a plain clone the pass above classified every unrefed pin
@@ -673,7 +705,11 @@ def main():
         claimed_present_here = [(pin, n) for (pin, cls), n in claimed_here.items()
                                 if cls == "present_at_origin_unrefed"]
         held_here = [pin for pin, _n in claimed_present_here if in_object_set(pin)]
-        written_pins = {pin for (pin, _cls) in rows_out}
+        # `rows_out` holds ((pin, class), count) pairs, so the pin is the pair's first element and its class the second:
+        # unpacking the ITEM as (pin, class) instead put a tuple into this set, no string pin ever matched, and every
+        # claimed-present row read as dropped - measured 15:43 in a prepared clone: claimed=244 held=244 written=248
+        # dropped=244, a refusal that was this line's own arithmetic and not a fact about the file.
+        written_pins = {item[0][0] for item in rows_out}
         dropped = [pin for pin, _n in claimed_present_here if pin not in written_pins]
         if claimed_present_here and len(held_here) < len(claimed_present_here):
             print("DISPATCH_PINS_NOT_RUN reason=pins_not_in_object_set missing=%d of %d claimed-present pins - "
