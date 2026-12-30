@@ -262,6 +262,68 @@ printed_stubgap = 0
 printed_objc = 0
 
 
+_UNCITED_CACHE = None
+
+
+def uncited_stub_members():
+    """Stub declarations whose shape carries no citation.
+
+    A stub member is a claim about a platform. When it cites the documented declaration it mirrors, the claim
+    is checkable. When it does not, the member is a shape written from recall, and a file that typechecks only
+    because of it has no verdict - it has a question. (Measured 2026-12-29: a `computeDeviceUsage(for:)` written
+    from recall made a call Apple does not have typecheck here, the pass called the file clean, and the red
+    build landed on the owner's Mac.)
+    """
+    global _UNCITED_CACHE
+    if _UNCITED_CACHE is not None:
+        return _UNCITED_CACHE
+    out = {}
+    root = Path(STUB_ROOT) if STUB_ROOT else None
+    if root and root.is_dir():
+        decl = re.compile(r"^\s*(?:@\w+\s+)*(?:open |public )(?:final )?(?:func|var|let|class|struct|enum|typealias)\s+([A-Za-z_]\w{2,})")
+        for f in sorted(root.rglob("*.swift")):
+            try:
+                lines = f.read_text(errors="ignore").splitlines()
+            except OSError:
+                continue
+            for i, ln in enumerate(lines):
+                m = decl.match(ln)
+                if not m:
+                    continue
+                cited = ("Established by" in ln) or ("developer.apple.com" in ln)
+                if not cited:
+                    j = i - 1
+                    while j >= 0 and lines[j].strip().startswith("//"):
+                        if ("Established by" in lines[j]) or ("developer.apple.com" in lines[j]):
+                            cited = True
+                            break
+                        j -= 1
+                _nm = m.group(1)
+                if _nm in ("func", "var", "let", "class", "struct", "enum", "typealias", "init",
+                           "subscript", "static", "open", "public", "final", "required"):
+                    continue
+                if not cited:
+                    out.setdefault(_nm, f.name)
+    _UNCITED_CACHE = out
+    return out
+
+
+def uncited_for(path):
+    """The uncited stub members this file names, first one first."""
+    try:
+        text = Path(path).read_text(errors="ignore")
+    except OSError:
+        return []
+    hits = []
+    for name, stubfile in uncited_stub_members().items():
+        # A CALL site or a member reference, not a word in a comment or a string: `.name(` or `name(`
+        # for a function, `.name` for a property. Matching the bare word made every file that says
+        # "copy" in prose depend on CoreGraphics (measured while building this rule, 2026-12-29).
+        if re.search(r"(?:\.\s*%s\b|\b%s\s*\()" % (re.escape(name), re.escape(name)), text):
+            hits.append((name, stubfile))
+    return sorted(hits)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tree", required=True)
@@ -978,8 +1040,17 @@ def main():
                       "- the file imports AppKit and produced no diagnostic: on this host its body is compiled "
                       "out, so the clean line is not a measurement of it" % (_measured, _relname(_path)))
             else:
-                _p += 1
-                print("perfile: PASS sha=%s file=%s" % (_measured, _relname(_path)))
+                _unc = uncited_for(_path)
+                if _unc:
+                    # A clean line that rests on an uncited stub declaration is not a verdict: the shape it
+                    # typechecked against was written from recall, and a call Apple may not have is not a
+                    # clean file (main, 2026-12-29, after the invented computeDeviceUsage shipped a red build).
+                    print("perfile: NOT_VERIFIED sha=%s file=%s member=%s stub=%s - clean only against a stub "
+                          "declaration that cites no documented API, so this file has a question, not a verdict"
+                          % (_measured, _relname(_path), _unc[0][0], _unc[0][1]))
+                else:
+                    _p += 1
+                    print("perfile: PASS sha=%s file=%s" % (_measured, _relname(_path)))
         else:
             _n += 1
             _why = ",".join("%s=%d" % (k, v) for k, v in sorted(_cl.items()) if v)
@@ -1077,6 +1148,16 @@ def main():
         total, real_billed, accepted_total, max(0, total - platform - cascade - stubgap - context - unresolved - len(objc_sites)), platform,
         len(objc_sites), cascade, stubgap,
         context, unresolved, first or "-"))
+
+    # The same rule module-pass enforces: every file counted must belong to the population,
+    # and the count can never exceed it. Silence here meant two numbers could disagree on the
+    # line and no sentence said so (measured 30 Dec: mutant files=2 population=1, rc=0).
+    _every_set = set(every)
+    _ghosts = [f for f in files if f not in _every_set]
+    if _ghosts or len(files) > len(every):
+        print("perfile: verdict=error COUNTS_INCONSISTENT")
+        print("perfile: COUNTS_INCONSISTENT - the per-file count is %d and the file population is %d; a file was counted that the population does not contain (%s). This is a red, not a note." % (len(files), len(every), _ghosts[0] if _ghosts else "-"))
+        return 1
     print("perfile: classify-sum UNRESOLVED_AGAINST_STUBS=%d + platform=%d + objc=%d + cascade=%d + stub-gaps=%d + context=%d "
           "+ unresolved=%d = %d = diagnostics=%d" % (
               real_billed, platform, len(objc_sites), cascade, stubgap, context, unresolved,
