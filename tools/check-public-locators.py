@@ -409,9 +409,12 @@ def measure(files):
             continue
         for _n, _ln in enumerate(_lines, 1):
             _cells = [c.strip() for c in _ln.split('\t')]
+            # a cell may name the repository alone ('gorav'), the owner alone ('goreda'), or the pair
+            _by_name = {k.split('/')[1]: k for k in _vis_probe if '/' in k}
+            for _c in _cells:
+                if _c in _by_name:
+                    line_repos.setdefault((str(_path), _n), set()).add(_by_name[_c])
             _here = [c for c in _cells if c in _owners]
-            if not _here:
-                continue
             for _o in _here:
                 for _c in _cells:
                     if '%s/%s' % (_o, _c) in _vis_probe:

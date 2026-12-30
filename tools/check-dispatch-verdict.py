@@ -224,6 +224,10 @@ def main():
             # printed as one - the gate did not resolve it and does not claim it did.
             _row_repos = {r for cell in cells for r in REPO_NAME.findall(cell)}
             # the table keeps the owner and the repository in two columns, so the pair names one repository
+            _by_name = {k.split('/')[1]: k for k in VIS if '/' in k}
+            for _cell in cells:
+                if _cell.strip() in _by_name:
+                    _row_repos.add(_by_name[_cell.strip()])
             if 'integrator' in hdr and 'target_tree' in hdr:
                 _o = cells[hdr.index('integrator')].strip()
                 _t = cells[hdr.index('target_tree')].strip()

@@ -370,3 +370,17 @@ python3 tools/check-dispatch-pins.py --trusted-ref refs/remotes/origin/main --tr
 # The offer step is its own file so it can be measured without pushing; a push that cannot run it says so rather than
 # skipping silently.
 bash tools/land-next-offer.sh --repo "$root" || echo "LAND_QUEUE_OFFER_UNMEASURED the offer step could not run, so no packet was offered and no refusal was aged"
+
+# A GATE THAT MEASURED NOTHING IS NOT A GATE THAT PASSED (main, 2026-12-30 10:50). The machine reads this script's exit
+# code and a reader reads its lines; while a not-applicable run exited zero, those two said different things. The pass
+# line now carries the count beside the verdict, so a green with three silent gates cannot be mistaken for a green
+# with three verdicts, and the count is kept so the question "how many gates declared themselves closed this week"
+# has an answer that does not depend on anyone remembering.
+notapp_file="${BRIDGE_NOT_APPLICABLE_LOG:-/workspace/bridge-rounds/GATES-NOT-APPLICABLE.tsv}"
+mkdir -p "$(dirname "$notapp_file")" 2>/dev/null || true
+[ -s "$notapp_file" ] || printf 'at\tbase\tgates_ran\tgates_not_applicable\thead\n' >> "$notapp_file" 2>/dev/null || true
+printf '%s\t%s\t%s\t%s\t%s\n' "$(date -Iseconds)" "$(git rev-parse --short HEAD)" "$gates" "$nothing" \
+    "$(git log -1 --format=%s | cut -c1-80)" >> "$notapp_file" 2>/dev/null || true
+echo "PREPUSH_OK gates_ran=$gates gates_not_applicable=$nothing history=$notapp_file - the exit reads the gates, and a "
+echo "  not-applicable count above zero means that many gates had nothing to judge: their lines name what they did not measure"
+
