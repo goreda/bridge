@@ -1,0 +1,2 @@
+written at 2026-12-30T13:10:00+03:00 for this directory, not copied from an earlier packet: the two earlier packets for this card carried a copied acceptance sentence, one naming the withdrawn directory 1112 and one naming none at all.
+the runner was measured from this packet root: source=git=/home/sandbox/work/instinct, files_read=32, config_call_sites=6, list_call_sites=0 - the packet carries no tree/ of its own, so the clone answered and the runner says so.

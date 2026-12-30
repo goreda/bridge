@@ -1,0 +1,3 @@
+source	shipped_file	lines	bytes	git-blob	what
+a265fd4e3	archive/gor/Sources/gor/AppDelegate.swift	3295	170611	7d95a2c2	the call sites the structured argument is wired into
+a265fd4e3	archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleAutoLoad.swift	-	-	-	the overload the card fills
