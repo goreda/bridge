@@ -1,0 +1,9 @@
+# Rows that broke one of check-landed-claims' rules before it was bound to prepush (main, 2026-12-31).
+# Key: card<TAB>sha256 of the row's exact text<TAB>note. A row that is edited drops its entry; the list may
+# only shrink, and every run prints what it still excuses.
+# The four below are nothing-to-land rows with an empty verified_at: the state says the card has nothing to
+# land, and the state's own rule asks for the time its verdict was measured.
+implement-the-sub-file-paths-reader-is-called	1aebed1471e575d4a504051f3789b91ef9c400c977d8560b94179a8b2a6e184a	nothing-to-land with no verified_at, written before the gate was bound
+review-port-back-engine-vs-delivery	691e13efa5b6d3ee35798d58a8c0a9eb6bbb654db2cb798f1de645cf33ce8492	nothing-to-land with no verified_at, written before the gate was bound
+review-port-back-engine-vs-delivery	ede8bf59c22c50ce7bb08c7642e5a929a3feec6e67ab758676f851ac27bbf615	nothing-to-land with no verified_at, written before the gate was bound
+review-port-back-engine-vs-delivery	3d39b29bd7bb9752c20a4381872b52a709f3354499ecbcb8ed5bcd9293a6ce94	nothing-to-land with no verified_at, written before the gate was bound

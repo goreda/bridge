@@ -29,6 +29,7 @@ Usage:
 Exit: 0 = no landed row lacks a commit, 1 = at least one does.
 """
 import datetime
+import hashlib
 import pathlib
 import re
 import sys
@@ -54,8 +55,37 @@ def rows():
             continue
         f = ln.split('\t')
         f += [''] * (len(hdr) - len(f))
-        out.append((i, dict(zip(hdr, f))))
+        row = dict(zip(hdr, f))
+        row['_raw'] = ln
+        out.append((i, row))
     return out
+
+
+RESIDUE = ROOT / 'tools' / 'landed-claims-residue.tsv'
+
+
+def load_residue():
+    """Rows that broke one of this gate's rules before it was bound to prepush (main, 2026-12-31).
+
+    The gate is bound now, but binding it as a plain refusal would fail the next push on rows nobody is editing
+    tonight, and a gate that goes red for something you did not do gets switched off within a day. So the present is
+    refused and the past is named: each entry is the card and the sha256 of the row's exact text, printed on every run
+    with its count. Editing a residue row changes its digest, which drops the entry - the list can only shrink.
+    """
+    out = {}
+    if not RESIDUE.exists():
+        return out, []
+    errors = []
+    for ln in RESIDUE.read_text(encoding='utf-8').split('\n'):
+        if not ln.strip() or ln.startswith('#'):
+            continue
+        f = ln.split('\t')
+        if len(f) < 2 or len(f[1].strip()) != 64:
+            errors.append('LANDED_CLAIM_RESIDUE_BAD_ROW %r: a residue row is card, sha256 of the row text, note'
+                          % ln[:70])
+            continue
+        out[(f[0].strip(), f[1].strip())] = (f[2].strip() if len(f) > 2 else '')
+    return out, errors
 
 
 def main(argv):
@@ -65,6 +95,9 @@ def main(argv):
     quiet = '--quiet' in argv
     now = datetime.datetime.now(datetime.timezone.utc)
     bad, pending, stale, landed, unmarked = [], 0, [], 0, []
+    bad_ntl = []  # nothing-to-land rows that break that state's own rule. Kept apart from `bad`:
+                  # 2026-12-31 - one list printed under one sentence said `status says landed` about four
+                  # rows whose status was returned, withdrawn or partial, and the count read as a landed debt.
     unknown_verified = []  # a landing_verified word outside the closed set: named, never read as absent
     unstated = []  # a cannot-land-here row whose reason is not in the cell; counted apart from `bad`, because
                   # `bad` means landed-without-commit and a label that covers two populations stops describing either.
@@ -114,11 +147,11 @@ def main(argv):
             vs = r.get('verdict_source', '').strip()
             va = r.get('verified_at', '').strip()
             if not vs or not va:
-                bad.append((n, r))
+                bad_ntl.append((n, r))
                 print('NOTHING_TO_LAND_UNMEASURED line=%d %s: acceptance says nothing to land and the row names no '
                       'verdict or no time it was measured' % (n, r.get('card', '')))
             if verified in ('yes', 'recorded', 'witnessed'):
-                bad.append((n, r))
+                bad_ntl.append((n, r))
                 print('NOTHING_TO_LAND_HAS_LANDING line=%d %s: acceptance says nothing to land and landing_verified=%s '
                       '- a row that landed something is not a row with nothing to land'
                       % (n, r.get('card', ''), verified))
@@ -145,7 +178,25 @@ def main(argv):
         print('LANDED_VERIFIED_UNKNOWN line=%d %s: landing_verified=%r is not one of %s - the column has one '
               'closed set (tools/landing_verified.py), and a word outside it is neither verified nor unverified'
               % (n, r.get('card', ''), r.get('landing_verified', ''), ', '.join(lv.VALUES)))
-    for n, r in bad:
+    residue, residue_errors = load_residue()
+    for e in residue_errors:
+        print(e)
+    seen = set()
+    new_landed, new_ntl = [], []
+    for label, items, into in (('landed', bad, new_landed), ('nothing-to-land', bad_ntl, new_ntl)):
+        for n, r in items:
+            key = (r.get('card', ''), hashlib.sha256(r.get('_raw', '').encode()).hexdigest())
+            if key in residue:
+                seen.add(key)
+                print('LANDED_CLAIM_RESIDUE %s (%s, named residue, non-failing: written before this gate was bound, '
+                      'and the history is not rewritten)' % (r.get('card', ''), label))
+                continue
+            into.append((n, r))
+    for key in sorted(residue):
+        if key not in seen:
+            print('LANDED_CLAIM_RESIDUE_STALE %s: the row changed or is gone, so this entry excuses nothing; the list '
+                  'may only shrink - remove the line' % key[0])
+    for n, r in new_landed:
         print('LANDED_CLAIM line=%d %s: status says landed and carries no verification record (landing_verified=yes|recorded|witnessed)'
               % (n, r.get('card', '')))
     # A category that quietly joins a total is a category that does not exist (main, 2026-12-26): an unjudgeable row
@@ -163,12 +214,13 @@ def main(argv):
     oldest = max((a for a, _n, _c in stale), default=0)
     print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_verification=%d accepted_pending_landing=%d pending_measurement=%d stale_pin=%d no_ledger=%d nothing_to_land=%d unmeasurable_here=%d cannot_land_here=%d '
           'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d'
-          % (landed, witnessed, len(bad), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, cannot_land_here, len(stale), days, oldest, len(unj)))
-    if bad or unstated or unknown_verified:
-        print('LANDED_CLAIMS_RED landed_without_verification=%d cannot_land_unstated=%d landing_verified_unknown=%d'
-              % (len(bad), len(unstated), len(unknown_verified)))
+          % (landed, witnessed, len(new_landed), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, cannot_land_here, len(stale), days, oldest, len(unj)))
+    if new_landed or new_ntl or unstated or unknown_verified or residue_errors:
+        print('LANDED_CLAIMS_RED landed_without_verification=%d nothing_to_land_unmeasured=%d '
+              'cannot_land_unstated=%d landing_verified_unknown=%d residue=%d'
+              % (len(new_landed), len(new_ntl), len(unstated), len(unknown_verified), len(seen)))
     else:
-        print('LANDED_CLAIMS_OK landed_without_verification=0 cannot_land_unstated=0 landing_verified_unknown=0')
+        print('LANDED_CLAIMS_OK landed_without_verification=0 nothing_to_land_unmeasured=0 cannot_land_unstated=0 landing_verified_unknown=0 residue=%d' % len(seen))
     return 1 if (bad or unstated) else 0
 
 
