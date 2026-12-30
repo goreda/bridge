@@ -162,6 +162,29 @@ def main():
             if len(f) < 2:
                 continue
             no_commit_debt.setdefault(f[0].strip(), set()).add(f[1].strip())
+    # CELL_DEBT: two classes cannot be fixed from inside this repository - a pin cell that carries a sentence
+    # instead of a commit id (PIN_SHAPE) and a cell that carries a hex fragment in prose (CELL_HEX). They are
+    # carried as debt, one line each: card, class, sha256 of the exact cell text, and the reason in words. The
+    # digest is the record, not an optimisation: a card alone would let any text at all pass, and a reason alone
+    # would let the same card pass with different text. Shrink-only - an entry whose finding is gone is printed as
+    # stale and dropped with --prune-debt, and a finding that is not listed is a finding (main, 2026-12-30).
+    cell_debt, cell_debt_seen = {}, set()
+    cell_debt_path = pathlib.Path('tools/dispatch-cell-debt.txt')
+    if cell_debt_path.exists():
+        for ln in cell_debt_path.read_text(encoding='utf-8').split('\n'):
+            if not ln.strip() or ln.startswith('#'):
+                continue
+            f = ln.split('\t')
+            if len(f) < 3:
+                continue
+            cell_debt.setdefault((f[0].strip(), f[1].strip()), set()).add(f[2].strip())
+    def debt_or_finding(path, n, card, cls, text, msg):
+        dg = hashlib.sha256(text.encode()).hexdigest()
+        if dg in cell_debt.get((card, cls), set()):
+            cell_debt_seen.add((card, cls, dg))
+            print('%s:%d %s_DEBT %s [debt] %s' % (path, n, cls, card, msg))
+            return
+        findings.append('%s:%d %s %s %s' % (path, n, cls, card, msg))
     landing_refs = {}
     clear_path = pathlib.Path('docs/bridge/CLEARANCE.tsv')
     if clear_path.exists():
@@ -207,7 +230,7 @@ def main():
                 # citation or an address, and a loop that refuses it first answers before the question is asked
                 continue
             if re.search(r'(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{8,}(?![0-9a-f])', cell):
-                findings.append('%s:%d CELL_HEX %s %s carries %r' % (a.dispatch, n, card, hdr[j], cell[:50]))
+                debt_or_finding(a.dispatch, n, card, 'CELL_HEX', cell, '%s carries %r' % (hdr[j], cell[:50]))
                 break
         # PIN_SHAPE: the two pin columns are exempt from CELL_HEX because a pin is meant to be a 40-hex commit id.
         # Exempt from one check is not exempt from every check: a cell there must be a full 40 or empty, because a
@@ -216,7 +239,8 @@ def main():
             if pk in hdr:
                 pv = cells[hdr.index(pk)].strip()
                 if pv and not re.fullmatch(r'[0-9a-f]{40}', pv):
-                    findings.append('%s:%d PIN_SHAPE %s %s %r is not a 40-hex commit id' % (a.dispatch, n, card, pk, pv[:60]))
+                    debt_or_finding(a.dispatch, n, card, 'PIN_SHAPE', pv,
+                                    '%s %r is not a 40-hex commit id' % (pk, pv[:60]))
         if re.search(r'[0-9a-f]{7,}', status):
             # a commit id pasted into the prose cell is the same leak as one in landing_commit, and the status
             # column is where the eight rows kept theirs after the landing column was cleaned
@@ -374,7 +398,7 @@ def main():
                 continue
             for cell in ln.split('\t'):
                 if re.search(r'(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{8,}(?![0-9a-f])', cell):
-                    findings.append('%s:%d CELL_HEX notes cell carries %r' % (notes.name, ln_no, cell[:60]))
+                    debt_or_finding(notes.name, ln_no, notes.name, 'CELL_HEX', cell, 'notes cell carries %r' % cell[:60])
                     break
     stale = sorted(set(no_commit_debt) - no_commit_seen)
     for card in stale:
@@ -389,15 +413,27 @@ def main():
         debt_path.write_text("\n".join(kept).rstrip("\n") + "\n", encoding='utf-8')
         for card in stale:
             print('LANDED_NO_LANDING_REF_DEBT_DROPPED %s' % card)
+    cell_stale = sorted({(c, cl) for (c, cl) in cell_debt if not any(
+        (c, cl, dg) in cell_debt_seen for dg in cell_debt[(c, cl)])})
+    for card, cl in cell_stale:
+        print('DISPATCH_CELL_DEBT_STALE %s %s the finding is gone, so the entry has to leave the file' % (card, cl))
+    if cell_stale and a.prune_debt:
+        drop = set(cell_stale)
+        kept = [ln for ln in cell_debt_path.read_text(encoding='utf-8').split('\n')
+                if ln.startswith('#') or not ln.strip()
+                or (ln.split('\t')[0].strip(), ln.split('\t')[1].strip()) not in drop]
+        cell_debt_path.write_text("\n".join(kept).rstrip("\n") + "\n", encoding='utf-8')
+        for card, cl in cell_stale:
+            print('DISPATCH_CELL_DEBT_DROPPED %s %s' % (card, cl))
     for card in sorted(set(baseline) - need):
         findings.append('%s BASELINE_STALE %s the row no longer needs the exception' % (a.baseline, card))
     for m in unmeasured:
         print(m)
     for f in findings:
         print(f)
-    print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d witnessed=%d superseded=%d superseded_unlevered=%d superseded_grandfathered=%d object_set=%s'
+    print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d witnessed=%d superseded=%d superseded_unlevered=%d superseded_grandfathered=%d cell_debt=%d object_set=%s'
           % (len([l for l in lines[1:] if l.strip()]), closed, unrecorded, len(need), len(need & set(baseline)), len(baseline), len(findings), witnessed,
-             superseded_seen['superseded'], superseded_seen['superseded-unlevered'], superseded_seen['grandfathered'],
+             superseded_seen['superseded'], superseded_seen['superseded-unlevered'], superseded_seen['grandfathered'], len(cell_debt_seen),
              ','.join(os.path.basename(os.path.abspath(d)) or d for d in trees) or 'NONE'))
     # 2026-12-25 (main): bare pass token; the row count and the finding count go on the verdict line.
     # 2026-12-27: one verdict token per run. A run that could not measure may not also print OK - the two would be

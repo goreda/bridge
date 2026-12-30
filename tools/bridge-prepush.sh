@@ -300,6 +300,7 @@ run_gate python3 tools/check-rule-examples.py || { echo "PREPUSH_REFUSED check-r
 # about the disposition. The round-time gate can only resolve a cell that points at something, so a cell
 # rewritten at 00:50 was not read until the next round; this runs on the rows this push changes.
 run_gate python3 tools/check-verdict-source.py --changed || { echo "PREPUSH_REFUSED check-verdict-source.py found a returned row whose provenance is not a citation or a named measurement; a reader cannot resolve prose"; exit 1; }
+run_gate python3 tools/check-dispatch-verdict.py || { echo "PREPUSH_REFUSED check-dispatch-verdict.py found a status cell outside the vocabulary, or a pin cell that is not a commit id, or a row the debt file does not name; tools/dispatch-cell-debt.txt carries the rows this repository cannot fix"; exit 1; }
 # The rig's decision functions (red_class, delivery_disposition) decide every verdict, and their tests run on Linux
 # with no toolchain - but until 2026-12-25 nothing invoked them, so a broken rule and a passing rule had the same
 # output: nothing. A runnable thing nobody runs is indistinguishable from a passing one (main, 2026-12-25). Wired
