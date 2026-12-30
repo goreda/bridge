@@ -235,6 +235,27 @@ print('OK another column gets no exemption' if ok else 'FAIL another column was 
 if not ok:
     fails += 1
 
+# 2026-12-30 (main, 10:23): a token that belongs to a PRIVATE repository the row names is a citation, not an address.
+# The rule must not refuse the legitimate work - a record naming its own base in a private product tree - and it must
+# still refuse the same token in a row that names nothing, because then nobody can tell which base it speaks from.
+VIS = ('repo\tvisibility\twhy\n'
+       'goreda/bridge\tpublic\tthe gate runs here\n'
+       'goreda/gorav\tprivate\tproduct tree, never published\n')
+d = build({'docs/a.md': 'the base is goreda/gorav at abc1234def\n',
+           'docs/bridge/REPO-VISIBILITY.tsv': VIS},
+          ceiling=[('docs/a.md', 0, 0), ('docs/bridge/REPO-VISIBILITY.tsv', 0, 0)])
+out = arm('a token in a private repository the row names is a citation, not a finding', d, 0,
+          ['PUBLIC_LOCATORS_CITATION', 'citation_repo=goreda/gorav', 'verified=unverified-by-gate'])
+checks += 1
+ok = 'locators_citation=1' in out and 'locators_unresolved=0' in out
+print('OK the citation is counted on its own line' if ok else 'FAIL the citation was not counted apart: %s' % out.strip()[:300])
+if not ok:
+    fails += 1
+
+d = build({'docs/a.md': 'the base is abc1234def\n', 'docs/bridge/REPO-VISIBILITY.tsv': VIS},
+          ceiling=[('docs/a.md', 0, 0), ('docs/bridge/REPO-VISIBILITY.tsv', 0, 0)])
+arm('the same token in a row that names no repository is still refused', d, 1, ['LOCATOR_HEX', 'PUBLIC_LOCATORS_RED'])
+
 print('checks=%d fails=%d' % (checks, fails))
 if fails:
     print('SELFTEST_FAIL')
