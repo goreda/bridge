@@ -34,6 +34,8 @@ There is no switch that narrows the scan to one surface: product source and comm
 every run, because a green that skipped them would be a green over a set nobody measured.
 """
 import argparse
+import datetime
+import hashlib
 import os
 import re
 import subprocess
@@ -463,6 +465,194 @@ def incoming_mode(a):
     return 1 if fails else 0
 
 
+
+# ---------------------------------------------------------------------------------------------------------------------
+# The privacy certificate (docs/bridge/PRIVACY-CERTIFICATE-DESIGN.md, accepted 2026-12-27).
+#
+# The value half of this gate ran in exactly one place: the push, at the last moment before bytes become public.
+# The step that sits beside the private data - intake, tools/mirror-return.sh - judged structure only. A payload
+# could therefore be handled for the whole length of its life with no value check at all, and the four disclosures
+# of 2026-12-29 came out of that window.
+#
+# At intake the list is readable, so the check runs there and leaves a certificate bound to the payload's bytes:
+#
+#   manifest         the sorted `path<TAB>sha256(content)` lines for the payload
+#   manifest_sha256  sha256 of that text
+#   list_version     the integer the private list carries, which rises when the list changes
+#   values_checked   how many values were tested
+#
+# The public path then needs no list: it carries the certificate and refuses a payload whose manifest hash has no
+# clean row. The list's own hash is never written anywhere public - twelve values are guessable, so their hash is
+# recoverable by brute force, and an integer carries what the gate needs without carrying that.
+CERTIFICATES = os.path.join('docs', 'bridge', 'PRIVACY-CERTIFICATES.tsv')
+CERT_COLUMNS = ('manifest_sha256', 'list_version', 'values_checked', 'classes', 'result', 'issued_at',
+                'issued_by', 'paths')
+LIST_VERSION_RX = re.compile(r'^#\s*version\s*[:=]?\s*(\d+)\s*$', re.IGNORECASE)
+
+
+def read_list_version(path):
+    """The integer the private list carries, or None.
+
+    A list with no version cannot issue a certificate: a certificate is valid only while its version and its count
+    match the list in use, and a version nobody wrote is a version nobody can check.
+    """
+    if not path:
+        return None
+    try:
+        with open(path, encoding='utf-8') as f:
+            for line in f:
+                m = LIST_VERSION_RX.match(line.strip())
+                if m:
+                    return int(m.group(1))
+    except OSError:
+        return None
+    return None
+
+
+def payload_manifest(payload):
+    """The manifest over the payload's regular files: sorted `relpath<TAB>sha256` lines, and the sha256 of that text."""
+    rows = []
+    for root, dirs, names in os.walk(payload):
+        dirs.sort()
+        for name in sorted(names):
+            full = os.path.join(root, name)
+            if os.path.islink(full) or not os.path.isfile(full):
+                continue
+            rel = os.path.relpath(full, payload).replace(os.sep, '/')
+            h = hashlib.sha256()
+            with open(full, 'rb') as f:
+                for chunk in iter(lambda: f.read(65536), b''):
+                    h.update(chunk)
+            rows.append('%s\t%s' % (rel, h.hexdigest()))
+    rows.sort()
+    text = ''.join(r + '\n' for r in rows)
+    return text, hashlib.sha256(text.encode('utf-8')).hexdigest(), len(rows)
+
+
+def payload_value_hits(payload, values):
+    """Lines of the payload that carry a value from the private list. Nothing about the value is returned."""
+    vset = [v for v in values if v]
+    hits = []
+    for root, dirs, names in os.walk(payload):
+        dirs.sort()
+        for name in sorted(names):
+            full = os.path.join(root, name)
+            if os.path.islink(full) or not os.path.isfile(full):
+                continue
+            rel = os.path.relpath(full, payload).replace(os.sep, '/')
+            try:
+                with open(full, encoding='utf-8', errors='replace') as f:
+                    for n, line in enumerate(f, 1):
+                        if any(v in line for v in vset):
+                            hits.append((rel, n))
+            except OSError:
+                hits.append((rel, 0))
+    return hits
+
+
+def read_certificates(root):
+    """Every row of the certificate file, oldest first. Append only: a row is never edited and never deleted, so
+    the newest clean row for a manifest is the verdict and the older rows are the record of how it got there."""
+    path = os.path.join(root, CERTIFICATES)
+    rows = []
+    if not os.path.exists(path):
+        return rows
+    header = None
+    with open(path, encoding='utf-8') as f:
+        for line in f:
+            cells = line.rstrip('\n').split('\t')
+            if header is None:
+                header = cells
+                continue
+            if len(cells) < len(CERT_COLUMNS):
+                continue
+            rows.append(dict(zip(header, cells)))
+    return rows
+
+
+def certificate_mode(a):
+    """Intake: judge the payload against the private list and append a certificate bound to its bytes."""
+    payload = a.certificate
+    values_path = a.values or os.environ.get('BRIDGE_PRIVACY_VALUES', '')
+    values = read_values(values_path)
+    if not values:
+        print('CERTIFICATE_NO_LIST path=%s - the private list is not readable, so no certificate can be issued. The '
+              'list lives outside this repository; point BRIDGE_PRIVACY_VALUES or --values at it. A payload that '
+              'cannot be certified is not certified: this line is the refusal, not a skip.'
+              % (values_path or '(unset)'))
+        return 1
+    version = a.list_version
+    if version is None:
+        env_version = os.environ.get('BRIDGE_PRIVACY_LIST_VERSION', '').strip()
+        version = int(env_version) if env_version.isdigit() else read_list_version(values_path)
+    if version is None:
+        print('CERTIFICATE_NO_LIST_VERSION path=%s - the list carries no version line, so a certificate issued now '
+              'could not be checked against the list later. Add a `# version: <integer>` line to the list and raise '
+              'it when the list changes; that integer is the only thing about the list that may be published.'
+              % values_path)
+        return 1
+    if not payload_files(payload):
+        print('CERTIFICATE_NO_INPUT no regular file under %s' % payload)
+        return 1
+    _text, manifest_sha, paths = payload_manifest(payload)
+    hits = payload_value_hits(payload, values)
+    classes = {}
+    for _where, _n, kind, _t in incoming_hits(payload, a.dest or payload):
+        classes[kind] = classes.get(kind, 0) + 1
+    result = 'clean' if not hits else 'dirty'
+    for where, n in hits[:a.limit]:
+        print('%s:%s: FAIL RESTRICTED_VALUE: a value on the private restricted list, not printed here' % (where, n))
+    classes_txt = ','.join('%s=%d' % (k, v) for k, v in sorted(classes.items())) or 'none'
+    row = [manifest_sha, str(version), str(len(values)), classes_txt, result,
+           datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'),
+           a.issued_by or os.environ.get('BRIDGE_CERT_ISSUER', 'desk'), str(paths)]
+    path = os.path.join(a.root, CERTIFICATES)
+    new = not os.path.exists(path)
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
+    with open(path, 'a', encoding='utf-8') as f:
+        if new:
+            f.write('\t'.join(CERT_COLUMNS) + '\n')
+        f.write('\t'.join(row) + '\n')
+    print('CERTIFICATE_ISSUED manifest=%s result=%s values_checked=%d list_version=%d paths=%d classes=%s '
+          'value_hits=%d exit=%d - the manifest is the payload bytes; the list is never printed and its hash is '
+          'never written' % (manifest_sha, result, len(values), version, paths, classes_txt, len(hits),
+                             1 if hits else 0))
+    return 1 if hits else 0
+
+
+def expect_certificate_mode(a):
+    """The public path: refuse a payload whose manifest hash has no clean certificate, and say which refusal it is."""
+    payload = a.expect_certificate
+    if not payload_files(payload):
+        print('CERTIFICATE_NO_INPUT no regular file under %s' % payload)
+        return 1
+    _text, manifest_sha, paths = payload_manifest(payload)
+    rows = read_certificates(a.root)
+    if not rows:
+        print('CERTIFICATE_MISSING manifest=%s paths=%d - no certificate under %s, so this payload has never been '
+              'judged against the private list' % (manifest_sha, paths, CERTIFICATES))
+        return 1
+    same = [r for r in rows if r.get('manifest_sha256') == manifest_sha]
+    clean = [r for r in same if r.get('result') == 'clean']
+    if not clean:
+        if same:
+            print('CERTIFICATE_DIRTY manifest=%s rows=%d - these are the bytes a certificate names, and that '
+                  'certificate says the payload is not clean' % (manifest_sha, len(same)))
+        else:
+            print('CERTIFICATE_MISMATCH manifest=%s certificates=%d - the certificate hash does not match these '
+                  'bytes. A certificate exists, but not for this payload: that is a different refusal from a '
+                  'missing certificate, and the two are printed apart because a gate that cannot tell them apart '
+                  'cannot be read' % (manifest_sha, len(rows)))
+        return 1
+    newest = clean[-1]
+    print('CERTIFICATE_OK manifest=%s list_version=%s values_checked=%s paths=%d issued_at=%s issued_by=%s '
+          'rows=%d' % (manifest_sha, newest.get('list_version'), newest.get('values_checked'), paths,
+                       newest.get('issued_at'), newest.get('issued_by'), len(same)))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.')
@@ -476,10 +666,23 @@ def main():
     ap.add_argument('--as', dest='dest', default='',
                     help='the path the payload will land at, which decides the surface')
     ap.add_argument('--message', default=None, help='a proposed commit message, judged on the commit surface')
+    ap.add_argument('--certificate', metavar='DIR',
+                    help='intake: judge this payload against the private list and append a certificate bound '
+                         'to its bytes (docs/bridge/PRIVACY-CERTIFICATES.tsv)')
+    ap.add_argument('--expect-certificate', metavar='DIR',
+                    help='the public path: refuse a payload whose manifest hash has no clean certificate; '
+                         'prints MISSING and MISMATCH apart')
+    ap.add_argument('--list-version', type=int, default=None,
+                    help='the integer the private list carries, when it is not written in the list itself')
+    ap.add_argument('--issued-by', default='', help='the seat issuing a certificate (default: desk)')
     ap.add_argument('--values', default='',
                     help='the private restricted-value list (one value per line); never printed, never in this repo. '
                          'Falls back to BRIDGE_PRIVACY_VALUES. Without it only the structural half runs.')
     a = ap.parse_args()
+    if a.certificate:
+        return certificate_mode(a)
+    if a.expect_certificate:
+        return expect_certificate_mode(a)
     if a.incoming or a.message is not None:
         return incoming_mode(a)
     scope = None

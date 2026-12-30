@@ -12,6 +12,9 @@ msg=${2-}
 fail=0
 echo "== product source: every line of the returned files, judged at the path it will occupy"
 python3 tools/check-bridge-privacy.py --incoming "$d" --as "$d" || fail=1
+echo "== the privacy certificate: judged against the private list here, where the list is readable, and bound to these bytes"
+python3 tools/check-bridge-privacy.py --certificate "$d" --as "$d" || fail=1
+python3 tools/check-bridge-privacy.py --expect-certificate "$d" || fail=1
 echo "== the mirror commit message"
 python3 tools/check-bridge-privacy.py --message "$msg" || fail=1
 if [ "$fail" -ne 0 ]; then echo "RETURN_MIRROR_RED - do not mirror" >&2; exit 1; fi
