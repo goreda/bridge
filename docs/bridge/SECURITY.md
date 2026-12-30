@@ -44,6 +44,14 @@ The pre-push gate reads two variables. One line each, with what happens when it 
 A refusal for a missing variable is the gate working: it will not certify a tree it could not read. The fix is the
 command above, not an unset and not `--no-verify`.
 
+The list is held by the seat that pushes this repository, not by a desk in general, and that is a fact about a box
+rather than about a role. Measured on 2026-12-30: the lab card desk holds no copy at all - a filesystem search for
+`RESTRICTED-VALUES*` finds nothing there, both variables are unset, and the private repository asks that box for
+credentials - and it will not be given one, because the list carries twelve restricted values and a second copy on a
+box that does not push is exposure with no gain. So the variable is supplied to the seat that pushes and never
+assumed: a desk that prepares a return and a seat that pushes it are two different boxes with two different answers
+to this question.
+
 ## 1. The bridge carries product material, and no personal data
 
 Product source may stay on the bridge: the owner's 123a decision allows it, and `snapshots/` and `native/` hold it
