@@ -21,13 +21,13 @@ spec = importlib.util.spec_from_file_location("gate", ROOT / "tools" / "check-ac
 gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
 
-HEADER = ["card", "lab", "dispatched_at", "status", "acceptance", "integrator", "writer"]
+HEADER = ["card", "lab", "dispatched_at", "status", "acceptance", "integrator", "writer", "landing_commit", "verdict_source"]
 NEW = "2026-12-28T09:00:00+0300"
 OLD = "2026-12-20T18:24:00+0300"
 
 
-def row(card, acceptance, integrator, writer, when=NEW):
-    return [card, "in2", when, "unlanded", acceptance, integrator, writer]
+def row(card, acceptance, integrator, writer, when=NEW, landing="", source="ALL_CHECKS_PASS n=21 rc=0, symlinkLoop NOT_RUN"):
+    return [card, "in2", when, "unlanded", acceptance, integrator, writer, landing, source]
 
 
 def main():
@@ -59,11 +59,41 @@ def main():
 
     # case 5: the older cell carries the word and the newer one does not - the row is still accepted, and a gate
     # that reads only `acceptance` would wave it through.
-    old_cell = [["card", "lab", "dispatched_at", "status", "acceptance", "integrator", "writer"],
-                ["status-only", "in2", NEW, "accepted-pending-landing", "unrecorded", "the middots seat", "-"]]
+    old_cell = [HEADER,
+                ["status-only", "in2", NEW, "accepted-pending-landing", "unrecorded", "the middots seat", "-", "", ""]]
     f, judged, _ = gate.judge(old_cell, old_cell[0], packets_root="/nonexistent")
     good = any(x.startswith("ACCEPTED_NO_WRITER status-only") for x in f) and judged == 1
     print(("OK  " if good else "FAIL") + " case 5: the word in the older cell alone is still accepted -> %s" % (f[:1] or "nothing"))
+    ok &= good
+
+    # cases 12 to 15, the word this desk needed on 2026-12-30: a measured return whose change is whole files and which
+    # has not landed. Case 12 is the green one; cases 13, 14 and 15 are the three refusals that keep it from becoming a
+    # way out, and each must be red on its own.
+    f, judged, _ = gate.judge([HEADER, row("files-ok", "accepted-files-pending-landing", "the middots seat", "desk")],
+                              HEADER, packets_root="/nonexistent")
+    good = f == [] and judged == 1
+    print(("OK  " if good else "FAIL") + " case 12: a measured return with whole files and no landing -> %s" % (f[:1] or "no findings"))
+    ok &= good
+
+    f, judged, _ = gate.judge([HEADER, row("files-landed", "accepted-files-pending-landing", "the middots seat", "desk",
+                                           landing="0123456789abcdef")],
+                              HEADER, packets_root="/nonexistent")
+    good = any(x.startswith("ACCEPTED_FILES_WITH_LANDING files-landed") for x in f)
+    print(("OK  " if good else "FAIL") + " case 13: the word beside a filled landing_commit -> %s" % (f[:1] or "nothing"))
+    ok &= good
+
+    f, judged, _ = gate.judge([HEADER, row("files-unmeasured", "accepted-files-pending-landing", "the middots seat", "desk",
+                                           source="returned, looks fine")],
+                              HEADER, packets_root="/nonexistent")
+    good = any(x.startswith("ACCEPTED_FILES_NO_MEASUREMENT files-unmeasured") for x in f)
+    print(("OK  " if good else "FAIL") + " case 14: the word with no measurement in the row -> %s" % (f[:1] or "nothing"))
+    ok &= good
+
+    f, judged, _ = gate.judge([HEADER, row("files-undispatched", "accepted-files-pending-landing", "the middots seat", "desk",
+                                           when="")],
+                              HEADER, packets_root="/nonexistent")
+    good = any(x.startswith("ACCEPTED_FILES_NO_DISPATCH files-undispatched") for x in f)
+    print(("OK  " if good else "FAIL") + " case 15: the word with a blank dispatched_at -> %s" % (f[:1] or "nothing"))
     ok &= good
 
     # case 6, the exit-state arm (main, 2026-12-28 16:23): an empty ledger is NOT-JUDGED, and it must say so with 77

@@ -635,8 +635,16 @@ def main(argv=None):
             if _head is None:
                 _head = _cells
                 continue
-            if len(_cells) >= len(_head):
-                _row = dict(zip(_head, _cells))
+            # A SHORT ROW IS A ROW, NOT A ROW THAT IS ABSENT (2026-12-30). This read `len(_cells) >= len(_head)`,
+            # so the day the header gained a twenty-fifth column every 24-cell row fell out of this map at once:
+            # card_dates came back empty, three rows in docs/LANDED-UNBUILT-20261228.tsv lost the dispatch date that
+            # made them residue, and the gate refused them as new - findings=3 on a tree whose only change was a
+            # header. The ledger's own rule is that a row written before a column existed answers nothing rather
+            # than answering "-", so a short row is the normal case and the reader has to pad it, the way
+            # check-accepted-has-a-writer.py does. A row with MORE cells than the header is still malformed and is
+            # still skipped.
+            if _head and _cells and len(_cells) <= len(_head):
+                _row = dict(zip(_head, _cells + [""] * (len(_head) - len(_cells))))
                 card_dates[_row.get("card", "").strip()] = _row.get("dispatched_at", "") or ""
     for rel in targets:
         if not is_record(rel) or rel in allow_r4 or rel in own_lists:

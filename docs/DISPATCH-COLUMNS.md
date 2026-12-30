@@ -102,6 +102,16 @@ Rows written before the column existed carry `unrecorded`: 424 rows whose pins w
 carry `goreda/bridge`, and 640 carry `unrecorded` (555 with no pin resolvable here, 59 mixed, 26 with no pin at all).
 A new row that leaves the cell blank is a defect the gate names, because a blank would read as "no tree needed".
 
+## `writer`: the seat that writes the change (2026-12-30)
+
+Column 25. `writer` names the seat that writes the change a card asks for - not the lab that returned the verdict, and not
+the integrator that lands it. An accepted row names all three, and the cell is required for a row whose `status` or
+`acceptance` is an accepted state and whose `dispatched_at` is on or after 2026-12-28. Rows written before carry no
+twenty-fifth cell: a short row answers nothing rather than answering `-`. `tools/check-accepted-has-a-writer.py` enforces
+it and `docs/bridge/DISPATCH-COLUMNS.md` carries the role's full account. It exists because on 2026-12-28 thirty-two rows
+said "accepted" and not one of their packets held a patch: the role that writes the change had no name in the ledger, so
+nothing was written and the rows read as a queue.
+
 ## Where the sentences go
 
 Free text does not disappear; it moves. A row that needs to explain itself writes that explanation in the return

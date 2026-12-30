@@ -46,7 +46,11 @@ PIN_COLUMNS = ("packet_commit", "superseded_packet_commit", "cleared_ref")
 # and no blank: an empty cell would read as "no tree needed", which is the claim this column exists to refuse.
 PIN_TREE_COLUMN = "pin_tree"
 SELF_TREE = "goreda/bridge"
-PIN_TREES = ("goreda/bridge", "goreda/gor", "goreda/gorav", "unrecorded")
+# goreda/instinct joined the list on 2026-12-30, the night a card's base WAS a commit in it: 218v2 is cut against a
+# commit in that repository whose vendored root is the gor delivery tree, and the row could not name a real tree
+# without being refused. This does not relax a refusal - an unknown tree still gets PIN_TREE_UNKNOWN, and a pin in a
+# tree this object set does not hold is still not searched here and is still not counted as debt.
+PIN_TREES = ("goreda/bridge", "goreda/gor", "goreda/gorav", "goreda/instinct", "unrecorded")
 
 # --- ledger debt, first landing and shrink-only (r10) -----------------------
 DEBT_REL = "tools/dispatch-pins-unresolved-debt.tsv"

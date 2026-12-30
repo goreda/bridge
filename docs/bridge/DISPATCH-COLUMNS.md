@@ -1,6 +1,6 @@
 # The DISPATCH columns, and who owns a file
 
-`docs/DISPATCH.tsv` has 18 columns. The last one is `file_owner`, added 2026-12-25.
+`docs/DISPATCH.tsv` has 25 columns. The twenty-fourth is `pin_tree`, added 2026-12-29, and the twenty-fifth is `writer`, added 2026-12-30. This paragraph said "18 columns, the last one is `file_owner`" until then, which had been true on 2026-12-25 and stopped being true on 2026-12-29; a count in a contract is a claim about the tree and goes stale like any other.
 
 | column | name |
 |---|---|
@@ -21,7 +21,13 @@
 | 15 | cleared_by |
 | 16 | cleared_at |
 | 17 | clearance |
-| 18 | file_owner |
+| 19 | file_owner |
+| 20 | card_file |
+| 21 | acceptance |
+| 22 | not_run |
+| 23 | baseline |
+| 24 | pin_tree |
+| 25 | writer |
 
 ## The rule for `file_owner`
 
@@ -119,12 +125,14 @@ either the desk can say where the change goes, or it has said, in the card, why 
 Measured on 2026-12-25: of 112 `returned-unlanded` cards, 35 carried "the card names no product path and no commit message
 names it". A card with nowhere to apply itself is a request to go looking, and the integrator pays for it.
 
-## Column 24, `writer`: the seat that writes the change
+## Column 25, `writer`: the seat that writes the change
+
+This role was written here as column 24, before `pin_tree` existed. The twenty-fourth column is `pin_tree` now (`183bbec56`, 2026-12-29): the number moved and the role did not, which is why the table above and this heading had to be corrected together.
 
 `writer` names the seat that writes the change a card asks for - not the lab that reviewed it, and not the seat that
 lands it. The three roles are separate and an accepted row names all three: the lab returns a verdict, the writer turns
 it into bytes, the integrator lands them. The cell is required for a row whose `acceptance` or `status` is an accepted
-state and whose `dispatched_at` is on or after 2026-12-28. Rows written before carry no twenty-fourth cell; a short row
+state and whose `dispatched_at` is on or after 2026-12-28. Rows written before carry no twenty-fifth cell; a short row
 answers nothing rather than answering `-`, and `tools/check-accepted-has-a-writer.py` pads it instead of crashing on it.
 
 The gate reads both cells that carry this vocabulary - `status` and `acceptance` - because a row is accepted if either of
@@ -167,7 +175,7 @@ design, and a sparse column is a different thing: it means the fact is recorded 
 
 <!-- BEGIN GENERATED: acceptance values (docs/bridge/ACCEPTANCE-VALUES.tsv) -->
 
-One of 18 values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed`, `unrecorded`, `accepted-pending-landing`, `landed`, `derived-not-verified`, `unjudgeable`, `witnessed`, `nothing-to-land`, `no-ledger`, `unmeasurable-here`, `pending-measurement`, `stale-pin`, `accepted-patch-pending-landing`, `accepted-verdict-no-writer`, `declined` and `cannot-land-here`.
+One of 19 values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed`, `unrecorded`, `accepted-pending-landing`, `landed`, `derived-not-verified`, `unjudgeable`, `witnessed`, `nothing-to-land`, `no-ledger`, `unmeasurable-here`, `pending-measurement`, `stale-pin`, `accepted-patch-pending-landing`, `accepted-verdict-no-writer`, `declined`, `cannot-land-here` and `accepted-files-pending-landing`.
 
 | value | written when | what it means |
 | --- | --- | --- |
@@ -189,6 +197,7 @@ One of 18 values, on every row, and no empty cell: `accepted`, `not-accepted`, `
 | `accepted-verdict-no-writer` | the card is accepted as a finding and no seat is named to write the change | a verdict with no writer is not inventory and not a backlog either: it needs a seat before it needs a landing. main, 2026-12-28: every accepted return names the seat that writes the change and the seat that lands it |
 | `declined` | the lab matched the pinned file exactly on the pinned base and measured the claimed behaviour to be absent | the card is declined where it stands, not carried: the desk keeps the packet as the single byte record of that decision and the card does not return to the queue |
 | `cannot-land-here` | the card is accepted as a finding and there is no tree in which its change can land | accepted is not the same as landed: the row says where the change would go and why that place cannot take it, so nobody reads the acceptance as a landing |
+| `accepted-files-pending-landing` | the return arrived, its measurement is written, and the change is in the return as whole files with no landing commit | THIS IS THE NORMAL STATE OF EVERY LAB RETURN BEFORE IT LANDS, and until 2026-12-30 it had no word: rows borrowed `accepted`, which is historical since 2026-12-26, and a reader had to guess between two meanings. `landing_commit` MUST be blank for this word - if it is filled, the row is `landed` or `witnessed` and this word is wrong. Three refusals come with it, so the word cannot become a way out: a filled landing_commit, a row with no measurement (no n=, no rc=, no named NOT_RUN), and a blank dispatched_at are each red. tools/check-accepted-has-a-writer.py holds all three |
 
 <!-- END GENERATED -->
 

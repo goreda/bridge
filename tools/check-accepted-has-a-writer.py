@@ -20,6 +20,7 @@ Usage:
 """
 import csv
 import glob
+import re
 import os
 import pathlib
 import subprocess
@@ -28,8 +29,15 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import gatebase  # noqa: E402
 
-ACCEPTED = ("accepted", "accepted-pending-landing", "accepted-patch-pending-landing", "accepted-verdict-no-writer")
+ACCEPTED = ("accepted", "accepted-pending-landing", "accepted-patch-pending-landing", "accepted-verdict-no-writer",
+            "accepted-files-pending-landing")
 PATCH_STATE = "accepted-patch-pending-landing"
+# The normal state of a lab return before it lands: measured, whole files in the return, no landing commit. Added
+# 2026-12-30 (main) because every return this desk handles is in it and the ledger had no word for it, so rows
+# borrowed `accepted` - historical since 2026-12-26 - and a reader guessed between two meanings. Three refusals
+# travel with the word, so it cannot become a way out: a filled landing_commit, no measurement, no dispatched_at.
+FILES_STATE = "accepted-files-pending-landing"
+MEASURED = re.compile(r"(\bn\s*=\s*\d+|\brc\s*=\s*\d+|\bNOT_RUN\b|\bPASS\b)")
 BORN = "2026-12-28"
 
 
@@ -98,6 +106,19 @@ def judge(rows, header, only=None, packets_root="packets"):
             findings.append("ACCEPTED_NO_PATCH %s says %s in %s and the packet holds no .patch or .diff, so the "
                             "word 'patch pending landing' names a patch nobody wrote"
                             % (card, PATCH_STATE, ",".join(n for n, v in accepted if v == PATCH_STATE)))
+        if any(v == FILES_STATE for _, v in accepted):
+            landing = cell(row, header, "landing_commit").strip()
+            if not blank(landing):
+                findings.append("ACCEPTED_FILES_WITH_LANDING %s says %s and landing_commit is filled (%s): that row is "
+                                "landed or witnessed, and this word is only for a return that has not landed"
+                                % (card, FILES_STATE, landing[:12]))
+            if not MEASURED.search(cell(row, header, "verdict_source") or ""):
+                findings.append("ACCEPTED_FILES_NO_MEASUREMENT %s says %s and the row carries no measurement - no n=, no "
+                                "rc=, no named NOT_RUN - so the word names an acceptance nobody measured"
+                                % (card, FILES_STATE))
+            if blank(dispatched):
+                findings.append("ACCEPTED_FILES_NO_DISPATCH %s says %s and dispatched_at is blank: a return that was "
+                                "never dispatched is not a return" % (card, FILES_STATE))
         if not new:
             older += 1
             continue
