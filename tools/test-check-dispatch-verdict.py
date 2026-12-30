@@ -39,6 +39,21 @@ def row(card, status, reason, cleared_at="2026-12-29T11:20:00+03:00"):
     return "\t".join(cells[c] for c in COLS)
 
 
+def row_short(card, status, drop="landing_verified", split=None):
+    """A row whose WIDTH differs from the header's, in the two directions a real row goes wrong.
+
+    drop:  a middle column removed -> every later cell is one to the left (measured 2026-12-31 02:44: a `returned` row
+           with landing_verified absent had its acceptance cell read as `0`, the value of not_run).
+    split: a cell carrying a tab -> one cell becomes two and everything after it moves right.
+    """
+    cells = dict.fromkeys(COLS, "")
+    cells.update({'card': card, 'status': status, 'dispatched_at': '2026-12-25T14:00:00+03:00'})
+    out = [cells[c] for c in COLS if drop is None or c != drop]
+    if split:
+        out = [c.replace(split, split + "\t") for c in out]
+    return "\t".join(out)
+
+
 def run(rows):
     d = tempfile.mkdtemp()
     p = os.path.join(d, "DISPATCH.tsv")
@@ -85,6 +100,26 @@ rc, out = run([row("c7", "superseded", "superseded by the commit 'a subject long
 arm("a bare commit id in a published cell is still CELL_HEX",
     rc == 1 and "CELL_HEX" in out, "rc=%d %s" % (rc, out[-300:]))
 
-print("checks=%d fails=%d" % (7, fails))
+# 2026-12-31 (main, 02:44): the row's width against the header's. A `returned` row is the arm that matters, because
+# no other rule fires on it - it passed both this gate and check-landed-claims at 02:44 with a cell missing.
+# the fixture header is len(COLS) wide; the real table's is 25. The arm asks for the two numbers, not for a literal.
+SHORT = "ROW_SHORT cells=%d of %d" % (len(COLS) - 1, len(COLS))
+WIDE = "ROW_SHORT cells=%d of %d" % (len(COLS) + 1, len(COLS))
+rc, out = run([row_short("s1", "returned")])
+arm("a row one cell short is red, and says both numbers",
+    rc == 1 and SHORT in out and "findings=0" not in out,
+    "rc=%d %s" % (rc, out[-300:]))
+arm("a short row is not counted as closed",
+    "closed=0" in out and "row_short=1" in out, out[-300:])
+
+rc, out = run([row("s2", "returned", "")])
+arm("the same row at the header's width passes",
+    rc == 0 and "closed=1" in out and "row_short=0" in out, "rc=%d %s" % (rc, out[-300:]))
+
+rc, out = run([row_short("s3", "returned", drop=None, split="2026-12-25")])
+arm("a cell carrying a tab widens the row and is the same finding",
+    rc == 1 and WIDE in out, "rc=%d %s" % (rc, out[-300:]))
+
+print("checks=%d fails=%d" % (10, fails))
 print("SELFTEST_OK" if fails == 0 else "SELFTEST_FAILED")
 sys.exit(1 if fails else 0)

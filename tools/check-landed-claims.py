@@ -34,6 +34,7 @@ import pathlib
 import re
 import sys
 import landing_verified as lv  # noqa: E402  (tools/ is the script directory)
+import row_width  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DISPATCH = ROOT / 'docs' / 'DISPATCH.tsv'
@@ -46,15 +47,28 @@ NOT_WAITING = {'blocked', 'parked', 'withdrawn', 'retired', 'superseded', 'void'
 BLOCKED_WORDS = re.compile(r'(?i)\b(blocked by|awaiting (the )?owner|owner decision|gate refused)\b')
 
 
+# A row that is not the header's width, named by tools/row_width.py and never read. It is a module-level list because
+# rows() has three callers and none of them takes an argument; main() prints it and the exit reads it, so the count on
+# the verdict line and the condition that decides the exit stay one number.
+SHORT_ROWS = []
+
+
 def rows():
     lines = DISPATCH.read_text().split('\n')
     hdr = lines[0].split('\t')
     out = []
+    del SHORT_ROWS[:]
     for i, ln in enumerate(lines[1:], 2):
         if not ln.strip():
             continue
         f = ln.split('\t')
-        f += [''] * (len(hdr) - len(f))
+        # 2026-12-31 (main): the padding this used to do answered "which column is this" with a guess. A 24-cell row
+        # against a 25-cell header had its `acceptance` cell read out of the column next door, and this gate passed it
+        # in silence. The test is the shared one, so both readers of this table refuse the same row.
+        short = row_width.check(str(DISPATCH), i, hdr, f)
+        if short:
+            SHORT_ROWS.append(short)
+            continue
         row = dict(zip(hdr, f))
         row['_raw'] = ln
         out.append((i, row))
@@ -199,6 +213,8 @@ def main(argv):
     for n, r in new_landed:
         print('LANDED_CLAIM line=%d %s: status says landed and carries no verification record (landing_verified=yes|recorded|witnessed)'
               % (n, r.get('card', '')))
+    for f in SHORT_ROWS:
+        print(f)
     # A category that quietly joins a total is a category that does not exist (main, 2026-12-26): an unjudgeable row
     # is not accepted, not landed and not pending, and it enters none of the counts below.
     unj = [(n, r.get('card', '')) for n, r in rows() if r.get('acceptance') == 'unjudgeable']
@@ -213,20 +229,22 @@ def main(argv):
                   % (n, card, age))
     oldest = max((a for a, _n, _c in stale), default=0)
     print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_verification=%d accepted_pending_landing=%d pending_measurement=%d stale_pin=%d no_ledger=%d nothing_to_land=%d unmeasurable_here=%d cannot_land_here=%d '
-          'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d'
-          % (landed, witnessed, len(new_landed), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, cannot_land_here, len(stale), days, oldest, len(unj)))
-    if new_landed or new_ntl or unstated or unknown_verified or residue_errors:
+          'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d row_short=%d'
+          % (landed, witnessed, len(new_landed), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, cannot_land_here, len(stale), days, oldest, len(unj), len(SHORT_ROWS)))
+    if new_landed or new_ntl or unstated or unknown_verified or residue_errors or SHORT_ROWS:
         print('LANDED_CLAIMS_RED landed_without_verification=%d nothing_to_land_unmeasured=%d '
-              'cannot_land_unstated=%d landing_verified_unknown=%d residue=%d'
-              % (len(new_landed), len(new_ntl), len(unstated), len(unknown_verified), len(seen)))
+              'cannot_land_unstated=%d landing_verified_unknown=%d residue=%d row_short=%d'
+              % (len(new_landed), len(new_ntl), len(unstated), len(unknown_verified), len(seen), len(SHORT_ROWS)))
     else:
-        print('LANDED_CLAIMS_OK landed_without_verification=0 nothing_to_land_unmeasured=0 cannot_land_unstated=0 landing_verified_unknown=0 residue=%d' % len(seen))
+        print('LANDED_CLAIMS_OK landed_without_verification=0 nothing_to_land_unmeasured=0 cannot_land_unstated=0 landing_verified_unknown=0 residue=%d row_short=0' % len(seen))
     # 2026-12-31 (main): the exit reads the same four counters the verdict line prints, and nothing else.
     # `bad` is the raw list and still holds the four named residue rows, so exiting on it would refuse the first
     # push after this gate was bound on rows nobody touched tonight; `new_landed` is that list after the residue
     # has been taken out, which is exactly what landed_without_verification counts. The rule for this file: a
     # counter printed on the verdict line and a condition that decides the exit are the same number, never two.
-    return 1 if (new_landed or new_ntl or unstated or unknown_verified) else 0
+    # A row this gate did not read is not a row this gate passed: `row_short` is on both the verdict line and this
+    # condition, and it is the same list (2026-12-31, docs/bridge/GATE-MEASUREMENT-RULES.md rule 1).
+    return 1 if (new_landed or new_ntl or unstated or unknown_verified or SHORT_ROWS) else 0
 
 
 if __name__ == '__main__':

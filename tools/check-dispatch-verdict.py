@@ -26,6 +26,7 @@ Exit 0 clean, 1 findings, 2 could not read its input.
 """
 import argparse, hashlib, os, pathlib, re, subprocess, sys
 import verdict_source as vresolve  # noqa: E402  (tools/ is the script directory)
+import row_width  # noqa: E402
 import gate_line
 
 # The day `superseded` started having to prove itself. A row closed before this is a population with a date on it.
@@ -220,7 +221,7 @@ def main():
                                  timeout=20).stdout.strip() == 'true'
     except Exception:
         shallow = False
-    findings, need, closed, unrecorded = [], set(), 0, 0
+    findings, need, closed, unrecorded, short_rows = [], set(), 0, 0, 0
     VIS = repo_visibility()
     REACHABLE = sorted(reachable_ids())
     citations = 0
@@ -231,8 +232,13 @@ def main():
         if not ln.strip():
             continue
         cells = ln.split('\t')
-        if len(cells) <= max(ci, li):
-            findings.append('%s:%d ROW_SHORT %d cells' % (a.dispatch, n, len(cells)))
+        short = row_width.check(a.dispatch, n, hdr, cells)
+        if short:
+            # 2026-12-31 (main): the width test moved into tools/row_width.py, because check-landed-claims.py reads the
+            # same table and was silent on the same row. Two callers, one implementation: a structural invariant
+            # checked in two places is caught earlier, where a fact written in two places only goes stale twice.
+            findings.append(short)
+            short_rows += 1
             continue
         card, landing = cells[0], cells[li].strip()
         status, _ = split_status(cells[ci])  # the count is read by tools/check-partial-return-is-counted.py
@@ -447,8 +453,8 @@ def main():
         print(m)
     for f in findings:
         print(f)
-    print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d witnessed=%d superseded=%d superseded_unlevered=%d superseded_grandfathered=%d cell_debt=%d object_set=%s'
-          % (len([l for l in lines[1:] if l.strip()]), closed, unrecorded, len(need), len(need & set(baseline)), len(baseline), len(findings), witnessed,
+    print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d row_short=%d witnessed=%d superseded=%d superseded_unlevered=%d superseded_grandfathered=%d cell_debt=%d object_set=%s'
+          % (len([l for l in lines[1:] if l.strip()]), closed, unrecorded, len(need), len(need & set(baseline)), len(baseline), len(findings), short_rows, witnessed,
              superseded_seen['superseded'], superseded_seen['superseded-unlevered'], superseded_seen['grandfathered'], len(cell_debt_seen),
              ','.join(os.path.basename(os.path.abspath(d)) or d for d in trees) or 'NONE'))
     # 2026-12-25 (main): bare pass token; the row count and the finding count go on the verdict line.
@@ -456,7 +462,7 @@ def main():
     # read as the same result by whoever greps the last line.
     nrows = len([l for l in lines[1:] if l.strip()])
     if findings:
-        print('DISPATCH_VERDICT_RED rows=%d findings=%d' % (nrows, len(findings)))
+        print('DISPATCH_VERDICT_RED rows=%d findings=%d row_short=%d' % (nrows, len(findings), short_rows))
         return 1
     if unmeasured:
         print('DISPATCH_VERDICT_NOT_MEASURABLE rows=%d findings=0 unmeasured=%d - fetch the history (git fetch '
