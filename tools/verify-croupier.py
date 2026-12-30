@@ -708,7 +708,12 @@ def main():
                 superseded_missing.add(card)
                 print("DISPATCH_SUPERSEDED_MISSING %s %d cuts, superseded_packet_commit is empty" % (card, len(dirs)))
             newest = dirs[-1]
-            if pc:
+            # The newest-cut question is asked of the row that says the card is out there: `cut`. A withdrawn row
+            # names the packet it withdrew, and that packet is by definition not the newest cut - asking it for the
+            # newest one is how a correct row read stale (main, 2026-12-30 17:29: the 1647 card's 1520 row). The
+            # rule that a row carries the packet it is about does not change; only the row it is asked of does.
+            row_status = (r[d_status].strip() if len(r) > d_status else "")
+            if pc and row_status == "cut":
                 try:
                     tree = git(BR, "ls-tree", "-r", "--name-only", pc)
                 except RuntimeError:
