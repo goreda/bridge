@@ -153,13 +153,13 @@ def main(argv):
             print('STALE_ACCEPTED line=%d %s: accepted %d days ago, no landing commit, no named blocker'
                   % (n, card, age))
     oldest = max((a for a, _n, _c in stale), default=0)
-    print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_commit=%d accepted_pending_landing=%d pending_measurement=%d stale_pin=%d no_ledger=%d nothing_to_land=%d unmeasurable_here=%d cannot_land_here=%d '
+    print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_verification=%d accepted_pending_landing=%d pending_measurement=%d stale_pin=%d no_ledger=%d nothing_to_land=%d unmeasurable_here=%d cannot_land_here=%d '
           'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d'
           % (landed, witnessed, len(bad), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, cannot_land_here, len(stale), days, oldest, len(unj)))
     if bad or unstated:
-        print('LANDED_CLAIMS_RED landed_without_commit=%d cannot_land_unstated=%d' % (len(bad), len(unstated)))
+        print('LANDED_CLAIMS_RED landed_without_verification=%d cannot_land_unstated=%d' % (len(bad), len(unstated)))
     else:
-        print('LANDED_CLAIMS_OK landed_without_commit=0 cannot_land_unstated=0')
+        print('LANDED_CLAIMS_OK landed_without_verification=0 cannot_land_unstated=0')
     return 1 if (bad or unstated) else 0
 
 
