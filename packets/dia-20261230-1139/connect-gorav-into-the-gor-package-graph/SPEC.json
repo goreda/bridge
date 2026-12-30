@@ -1,0 +1,1 @@
+{"integrator": "desk", "target_tree": "instinct", "pin_tree": "goreda/instinct", "kind": "report", "reason": "the app package graph at fb87da3a969d35b6502c06c6101f0e4c17834259 carries no gorav and no dependency at all, so product code written into archive/gor cannot reach the product; this card names that wall, which the single cards downstream assume away."}

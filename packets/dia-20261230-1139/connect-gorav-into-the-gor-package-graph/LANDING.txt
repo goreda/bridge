@@ -1,0 +1,1 @@
+assert test bash packets/dia-20261230-1139/connect-gorav-into-the-gor-package-graph/run.sh prints PACKAGE_GRAPH_OK with gorav_in_graph=yes, call_site>=1 and build=pass, and that the return carries the build log of the app package; a run that cannot build prints build=not_run with the reason, and a card that proves its claim with a grep is not accepted.

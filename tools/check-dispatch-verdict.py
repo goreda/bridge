@@ -31,7 +31,11 @@ import gate_line
 # The day `superseded` started having to prove itself. A row closed before this is a population with a date on it.
 SUPERSEDED_CUTOFF = '2026-12-29T11:14:00+03:00'
 
-CLOSED = {'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'blocked', 'parked', 'cleared',
+# 2026-12-30 (main, 11:33): `cut` was a missing WORD, not a made-up value - a card that is cut and has no return yet
+# had no state to stand in, so `unlanded` was used for it, which reads as "tried and did not land" and contradicted the
+# row. `cut` says what is true: the packet exists and nothing has come back. `unlanded` narrows to "a return came back
+# and did not land", and a row carrying it must be able to show the return it means.
+CLOSED = {'cut', 'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'blocked', 'parked', 'cleared',
           'unrecorded', 'withdrawn', 'superseded', 'not-a-card', 'retired', 'void',
           # 2026-12-29 (main): a dispatched packet that never became runnable is a state, not silence.
           'invalid-packet',

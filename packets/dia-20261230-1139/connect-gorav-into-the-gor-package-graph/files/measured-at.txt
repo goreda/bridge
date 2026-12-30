@@ -1,0 +1,6 @@
+measured at 2026-12-30T11:39:00+03:00 by the croupier, at goreda/instinct fb87da3a969d35b6502c06c6101f0e4c17834259
+package graph: archive/gor/Package.swift, blob 3a00bd28182ebac72b2d311def2e3f9929aa0f07, 256 bytes. swift-tools-version 5.9, name "gor", platforms [.macOS(.v13)], one executableTarget(name: "gor", path: "Sources/gor"), and no .package(...) at all - zero dependencies.
+gorav in the graph: 0. GorAVSubtitles anywhere under archive/gor: 0 files.
+call site: 0 files under archive/gor/Sources/gor import or name gorav.
+the app file the next card works in: archive/gor/Sources/gor/AppDelegate.swift, blob 7d95a2c2dcf7f0315f23522e73aff13c4b16c79f, 170,611 bytes, 3,295 lines; configuration call sites at 929, 942, 977, 984, 985, 987; required list ["mpv.conf"] + requiredLua at 758; structured sub-file-paths call sites 0.
+build: not run by this packet. The desk has no product toolchain for this tree, so build=not_run is printed with its reason, and the acceptance asks the returning seat for the build log rather than accepting a grep.

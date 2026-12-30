@@ -1,0 +1,3 @@
+source	shipped_file	lines	bytes	sha256	what
+fb87da3a969d35b6502c06c6101f0e4c17834259	archive/gor/Package.swift	14	256	3a00bd28182ebac72b2d311def2e3f9929aa0f07	the package graph with no dependency at all; the card asks for gorav to enter it
+fb87da3a969d35b6502c06c6101f0e4c17834259	archive/gor/Sources/gor/AppDelegate.swift	3295	170611	7d95a2c2dcf7f0315f23522e73aff13c4b16c79f	the file that passes the configuration to mpv, and the place a call site would go
