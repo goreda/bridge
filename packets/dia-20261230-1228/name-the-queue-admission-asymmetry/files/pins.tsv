@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	git-blob	what
+a7eff79f2	tools/check-queue-admission.py	496	25279	5790da4f	the gate with two empty branches that disagree
+a7eff79f2	tools/test-check-queue-admission.py	242	-	-	the self-test that must gain an arm for each empty shape
+a7eff79f2	tools/bridge-prepush.sh	393	35887	2ad08b71	the caller whose bare --ref call must keep its meaning

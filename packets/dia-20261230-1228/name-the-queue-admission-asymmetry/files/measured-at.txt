@@ -1,0 +1,5 @@
+measured at 2026-12-30T12:28:00+03:00 by the croupier in this tree, at commit a7eff79f2
+called with nothing after --ref, the gate prints QUEUE_ADMISSION packets=0 judged=0 and then verdict=OK with exit 0
+called as a full run with no packet directory, the gate prints verdict=GAP and exits 2
+both are reached when no packet directory was found; the verdict and the exit code disagree about the same fact
+verdict= already carries judged= at both branches, which is why the withdrawn card, which asked for that, would have changed nothing

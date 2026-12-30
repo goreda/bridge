@@ -1,0 +1,1 @@
+{"integrator": "desk", "target_tree": "bridge", "pin_tree": "goreda/bridge", "kind": "report", "reason": "one empty population takes verdict=OK with exit 0 under an empty --ref and verdict=GAP with exit 2 in a full run; this card aligns the two branches on one fact and pins each shape with an arm."}

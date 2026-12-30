@@ -1,0 +1,1 @@
+{"integrator": "desk", "target_tree": "instinct", "pin_tree": "goreda/instinct", "kind": "report", "reason": "re-cut of the modes-api card: its (a1) cleared the vendor drift without stating that the upstream patch lands in gorav main first, so the local elaboration would be dropped before the patch arrives and nobody would notice."}

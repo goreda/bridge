@@ -1,0 +1,9 @@
+measured at 2026-12-30T12:28:00+03:00 by the croupier for this re-cut; the figures are those of the withdrawn card, re-cut the same day, and none was re-measured here
+measured at 2026-12-30T11:50:00+03:00 by the croupier for this cut, from the figures the desk and the 1ns seat produced between 11:44 and 11:49 on the delivery tree
+the desk's own clone does not carry the delivery commit 83dfd4e086, so the desk could not re-verify these numbers here; the returning seat reproduces them at the pin and says so if one does not hold
+main fb87da3a: archive/gor/Package.swift 256 bytes, zero .package(...) - gorav is not in the graph
+delivery 83dfd4e086: the same manifest is 6,686 bytes over 86 lines with dependencies [.package(name: "gorav", path: "Packages/gorav")]
+vendor pin: source-lock.json 82,441 bytes, 676 lines, repository goreda/gorav, revision acf1098007ded7c7596b7387d8fcee36ddf4c78c, 651 file hashes plus 2 preserved_local
+the pinned file: Packages/gorav/Sources/GorAVSubtitles/SubtitleAutoLoad.swift at acf10980 is 8,300 bytes, 171 lines, blob bff1b970 - the same bytes as the 1ns-280 base 053d69cda9, one signature discover(forVideoPath:), no list parameter
+the refresh tool: archive/gor/tools/sync-gorav-vendor.py, 28,329 bytes, 413 lines, --revision required, resolves the sha it is given and writes engine_commit and engine_full_tree into source-lock.json; it does not pull the newest main
+instrument: swift build --target GorAVSubtitles on the rig, 8 seconds, complete; --product builds the whole 937-task graph and did not finish in 100 seconds, which reads as "did not build" and is wrong

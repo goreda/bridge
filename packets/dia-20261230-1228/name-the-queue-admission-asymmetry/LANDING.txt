@@ -1,0 +1,1 @@
+assert test that the two empty branches of check-queue-admission.py print the same verdict value and the same exit code, that each branch names itself, that a run which judged zero packets never exits 0 with a pass value, that judged= keeps travelling beside verdict=, and that the gate's self-test carries an arm for each empty shape.

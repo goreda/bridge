@@ -1,0 +1,6 @@
+source	shipped_file	lines	bytes	git-blob	what
+83dfd4e086	archive/gor/Packages/gorav/source-lock.json	676	82441	193b36a1	the vendor lock whose revision line this card moves
+83dfd4e086	archive/gor/tools/sync-gorav-vendor.py	413	28329	0b83a901	the refresh tool that refuses drift by design, and the one this card runs
+83dfd4e086	archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleAutoLoad.swift	217	8469	ed0d7078	the vendored file the lock disagrees with; the drift this card resolves first
+83dfd4e086	archive/gor/Package.swift	86	6686	-	the manifest that carries gorDeps, where GorAVSubtitles is added
+83dfd4e086	archive/gor/Sources/gor/AppDelegate.swift	3295	170611	7d95a2c2	the call site: the config call sites the modes API is wired into
