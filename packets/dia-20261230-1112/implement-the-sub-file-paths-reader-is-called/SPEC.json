@@ -1,0 +1,1 @@
+{"integrator": "desk", "target_tree": "gorav", "kind": "report", "reason": "the defect is a parameter nobody fills and the fix may be a call site that already exists in the application tree; the first deliverable is the measurement of that tree, which the packet archive scans did not cover, so the packet ships no patch."}
