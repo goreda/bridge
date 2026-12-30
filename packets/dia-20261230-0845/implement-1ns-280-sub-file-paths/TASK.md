@@ -2,6 +2,9 @@
 
 Block dia-20261230-0845, cut by the croupier on 2026-12-30 at 08:45 +03; card `1ns-280`, re-cut of `1ns-237`.
 Module: GorAVSubtitles. Size M1.
+file: Sources/GorAVSubtitles/SubtitleAutoLoad.swift
+station: GorAVSubtitles
+new file: none - this card changes an existing file
 Source: `archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleAutoLoad.swift` in the gor delivery
 tree, at delivery tip `053d69cda9` as the croupier measured it at 08:39 on 2026-12-30.
 
