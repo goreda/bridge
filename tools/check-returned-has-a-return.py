@@ -108,15 +108,22 @@ def main():
         print('RETURNED_NO_RETURN_ROW %s:%d %s' % (a.dispatch, n, card))
     for card in sorted(stale_names):
         print('RETURNED_NO_RETURN_DEBT_STALE %s the row is traceable now, so the entry has to leave the file' % card)
+    n_returned = sum(1 for r in rows if (r.get('status') or '').strip() == 'returned')
+    if n_returned == 0:
+        # A gate that finds nothing is not green, it is unmeasured, and it says so by name (main, 2026-12-30).
+        print('RETURNED_NO_RETURN_NOTHING_TO_JUDGE rows=0 no row in %s carries status=returned, so nothing was judged' % a.dispatch)
     print('RETURNED_NO_RETURN rows=%d traceable=%d untraceable=%d new=%d debt_keys=%d scope=rows whose status is returned in %s'
-          % (sum(1 for r in rows if (r.get('status') or '').strip() == 'returned'), traceable, len(untraceable),
+          % (n_returned, traceable, len(untraceable),
              len(new), sum(len(v) for v in debt.values()), a.dispatch))
 
     new_d = globals().get('new_d', [])
     for n, card in new_d:
         print('DISPATCHED_AT_EMPTY_ROW %s:%d %s' % (a.dispatch, n, card))
+    n_empty_dispatch = sum(1 for r in rows if not (r.get('dispatched_at') or '').strip())
+    if n_empty_dispatch == 0:
+        print('DISPATCHED_AT_EMPTY_NOTHING_TO_JUDGE rows=0 every row in %s carries a dispatched_at' % a.dispatch)
     print('DISPATCHED_AT_EMPTY rows=%d new=%d debt_keys=%d scope=every row with an empty dispatched_at in %s; debt_keys counts card+digest pairs, and four cards carry two rows with the same packet_commit and card_file, so 13 keys cover 17 rows'
-          % (sum(1 for r in rows if not (r.get('dispatched_at') or '').strip()), len(new_d),
+          % (n_empty_dispatch, len(new_d),
              sum(len(v) for v in debt_d.values()), a.dispatch))
 
     if a.prune_debt:
