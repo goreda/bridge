@@ -2844,7 +2844,7 @@ Settled by the written record (it names the earlier packet, so the earlier is cu
 | implement-the-sub-file-paths-reader-is-called | `cut` | cut 2026-12-30 13:22 +03, `packets/dia-20261230-1322/implement-the-sub-file-paths-reader-is-called/TASK.md`; one number (6), pins the product base, list_call_sites 0 measured=chain, no overload claim |
 | review-port-back-engine-vs-delivery | `withdrawn` | 2026-12-30 16:48 +03: re-cut as `packets/dia-20261230-1647/review-port-back-engine-vs-delivery`; the pins table now carries both ends of every file. |
 | review-port-back-engine-vs-delivery | `withdrawn` | 2026-12-30 16:48 +03: re-cut as `packets/dia-20261230-1647/review-port-back-engine-vs-delivery`; the pins table now carries both ends of every file. |
-| review-port-back-engine-vs-delivery | `cut` | packet `packets/dia-20261230-1647/review-port-back-engine-vs-delivery`, cut 2026-12-30 16:48 +03 by the desk for the 1ns seat; a review card and it lands nothing. Every file is pinned at both ends (slice and port-back exit), so the hunk set is built by the reader from its own object database; no bytes are carried and nothing is sent. |
+| review-port-back-engine-vs-delivery | `cut` | packet `packets/dia-20261230-1647/review-port-back-engine-vs-delivery`, cut 2026-12-30 16:48 +03 by the desk for the 1ns seat; a review card and it lands nothing. Every file is pinned at both ends (slice and port-back exit), so the hunk set is built by the reader from its own object database; the bytes the lab needs travel over i2i, outside the packet and outside this tree; SPEC.json names their identity so the lab can prove the bytes it received are the bytes this card was cut against. |
 
 ## 2026-12-29 20:07 - 1ns-218 closed by name: base named, bytes absent
 
