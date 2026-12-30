@@ -964,7 +964,9 @@ def main():
           % (out_of_scope, '' if out_of_scope == 1 else 's'))
     for kind, path, was, n in grown[:20]:
         print('  %s_GROWN %s debt=%d found=%d - the class may only shrink; describe where the call '
-              'sits instead of naming the product file and line' % (kind, path, was, n))
+              'sits instead of naming the product file and line. The boundary: a FILE NAME plus a line number is a '
+              'LOCATION (a reader can fetch that file and take it out), so it leaves; a TYPE or MODULE name is a '
+              'DESCRIPTION (a symbol, from which no file can be fetched), so it stays' % (kind, path, was, n))
     if len(grown) > 20:
         print('  ... %d more grown paths not printed' % (len(grown) - 20))
     fails += len(grown)

@@ -238,8 +238,10 @@ def main():
             va = cells[hdr.index('verified_at')].strip() if 'verified_at' in hdr else ''
             witnessed += 1
             if not vs or not va:
-                findings.append('%s:%d LANDING_WITNESS_UNNAMED %s landing_verified=witnessed and the row names no '
-                                'witness or no date' % (a.dispatch, n, card))
+                findings.append('%s:%d LANDING_WITNESS_UNNAMED %s landing_verified=witnessed requires the witness in '
+                                'column verdict_source and its date in column verified_at, and this row has '
+                                'verdict_source=%s verified_at=%s' % (a.dispatch, n, card, 'empty' if not vs else 'set',
+                                                                      'empty' if not va else 'set'))
             if vs and va and not vresolve.resolve(vs, card, pathlib.Path('.'))[0]:
                 # The witness cell is read by the one resolver the desk shares (tools/verdict_source.py): a witnessed
                 # landing rests on a named lane and a named time, and the citation that names them has to resolve.
