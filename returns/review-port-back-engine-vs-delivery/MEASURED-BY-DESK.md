@@ -5,7 +5,9 @@ Measured by: the bridge desk's writer seat, from its own clone of goreda/gorav. 
 Written 2026-12-30 after the 17:10 return, from the desk's clone of `goreda/gorav`. The lab measured three files; the
 return names the other eight files and all 25 hunks as not measured. Both are measurable from this tree, so they are
 measured here rather than left as a gap. This is the desk measuring its own card's claim, which is weaker evidence
-than a lab's independent read, and it is written as what it is.
+than a lab's independent read, and it is written as what it is. The clone named in this paragraph's first sentence is
+the bridge desk writer's clone, the same seat the line above names: the lab desk holds no `goreda/gorav` tree and did
+not make this measurement.
 
 Commands, run in the desk's clone:
 
