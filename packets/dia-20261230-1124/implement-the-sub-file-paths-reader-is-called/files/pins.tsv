@@ -1,0 +1,2 @@
+source	shipped_file	lines	bytes	sha256	what
+fb87da3a969d35b6502c06c6101f0e4c17834259	archive/gor/Sources/gor	3295	-	7d95a2c2dcf7f0315f23522e73aff13c4b16c79f	the application tree at the base; AppDelegate.swift is the file that reads the configuration and builds mpv arguments

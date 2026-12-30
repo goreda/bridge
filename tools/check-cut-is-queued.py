@@ -623,6 +623,15 @@ def main(argv):
         return self_test()
     lab = labs()
     use_ref = "--ref" in argv
+    if use_ref:
+        # A GATE THAT CANNOT READ ITS OWN INVOCATION DOES NOT JUDGE THE WORLD (main, 2026-12-30 11:24). --ref takes no
+        # value; a value passed after it used to be read as a cut directory named after that value, and the gate then
+        # printed a verdict about queue rows when what it had failed to do was read its argument.
+        _i = argv.index("--ref")
+        if _i + 1 < len(argv) and not argv[_i + 1].startswith("-"):
+            print("BAD_INVOCATION check-cut-is-queued.py: --ref takes no value, and %r was passed after it; this run "
+                  "read no cut directory and makes no statement about queue rows" % argv[_i + 1])
+            raise SystemExit(2)
     window = 0
     for i, a in enumerate(argv):
         if a == "--window" and i + 1 < len(argv):
