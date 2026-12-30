@@ -19,7 +19,7 @@ the packet that knows the mpv.conf path, and a static pass over the archive's So
 `mpv_set_option_string` matched nowhere. The list itself sits in the configuration at
 `Resources/vendor/mpv/mpv.conf:76` with twelve entries.
 
-Both of those scans covered the packet archive only. **The application tree was not scanned.** That is the gap this card
+Both of those scans covered the packet archive only. **The application tree was not scanned** - it was scanned at this cut and the numbers are in the packet: 589 files, seven naming mpv.conf, every match a comment, zero call-site lines. The working tree is complete at any depth; the history was taken to 3,102 commits so that a claim about when a reader existed can be made at all. That is the gap this card
 closes, and the gap is the reason the card is not a defect report: the call site may exist there, and if it does, the
 overload already has its value and the work is a test rather than a writer.
 
