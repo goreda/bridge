@@ -1,26 +1,8 @@
 # dispatch_blob 2a9e0cef71c1a20dc1888c1802838577c685069e - the baseline below was measured against this blob; a later blob does not move these rows, it adds a new measurement
 # queue_blob QUEUE-DESK.md 4efa802f72a73b23ecaa1a26c9a3bcf4ee058200
-# queue_blob QUEUE-1NS.md a774be67054c0f2726c55867a88f8e4994c6639c
+# queue_blob QUEUE-1NS.md 47fa6e687bc059438ae03a1f19e0a1b1e56248c1
 # queue_blob QUEUE-IN2TINCT.md 05837146eee23196498d8f83666e92952f7f2d69
 # every input is pinned, because a measurement whose inputs can move is not a measurement: the dispatch was fixed and the queues were not
 word	card	reason
-cut	commentary-aware-default-audio-track	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-cut	connect-gorav-into-the-gor-package-graph	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
 cut	implement-a-return-reaches-custody-on-arrival	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-cut	implement-middots-admin-titles-sessionstorage	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-cut	implement-middots-fetch-calls-carry-their-deadline	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-cut	implement-the-sub-file-paths-reader-is-called	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
 not-landed	1ns-harness-target-list	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	f2-plain-tests-component	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	gor-import-gate-scope	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	gor-installed-version-record	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	gor-vendor-pack-line	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	implement-a-discard-that-cannot-be-accepted-is-counted	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	implement-a-failed-mail-link-can-be-retried	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	implement-cadence-window-is-one-clock	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	implement-custody-unread-report	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	implement-expire-trims-the-cadence-samples	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	implement-impossible-headroom-is-not-published	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	implement-late-handoff-is-a-recorded-violation	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	implement-scope-hash-failure-is-not-a-null-scope	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md
-not-landed	implement-work-line-counts-its-own-samples	unowned at 2026-12-30 12:30 +03, counted across QUEUE-DESK.md, QUEUE-1NS.md, QUEUE-IN2TINCT.md

@@ -23,7 +23,14 @@ def queue_ids(only=None):
         p = ROOT / name
         if not p.exists():
             continue
-        ids |= {m.group(1) for m in re.finditer(r'^\|([A-Za-z0-9._-]+)\|', p.read_text(encoding='utf-8'), re.M)}
+        # three queue files, three dialects: cells split on the pipe, the first cell trimmed of
+        # spaces and backticks. The parser learns the shape of a table, not the shape of a file.
+        for line in p.read_text(encoding='utf-8').splitlines():
+            if not line.startswith('|'):
+                continue
+            first = line.split('|')[1].strip().strip('`').strip()
+            if re.fullmatch(r'[A-Za-z0-9._-]+', first):
+                ids.add(first)
     return ids
 
 
