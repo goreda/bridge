@@ -152,12 +152,6 @@ measures from the tables in this card: the eleven files are pinned there by path
 and sha256, and the hunk set is named as a diff between two commits rather than carried as bytes. The
 earlier plan to hand the lab a tarball over the private channel is withdrawn, and no copy travels.
 
-**The payload does not travel in this packet and does not enter this repository.** No product
-source goes into the bridge in any form - not the tarball, not the files unpacked, not a copy under
-`files/`. The bytes travel to the lab by i2i; this packet carries the card, the manifest and the
-routing only, and it names the payload's identity so the lab can prove the bytes it received are
-the bytes this card was cut against.
-
 ## Acceptance and build
 
 This packet is `packets/dia-20261230-1608/review-port-back-engine-vs-delivery`, and its acceptance is written for that directory and for no other.
