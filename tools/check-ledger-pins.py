@@ -343,6 +343,10 @@ def main():
         print('LEDGER_PINS_DECLARED declared_bulk=%d malformed=%d unmeasurable=%d resolved=%d exit=0 - the ledger '
               'declares the rows it cannot resolve and the reason is in its header; this is not a green, and the '
               'ceiling may only go down' % (covered, malformed, unmeasurable, resolved))
+        # 2026-12-31 (main): this branch is a pass and says so. It is not a green - the line above says the ledger
+        # declares what it cannot resolve - and the word carries both: the state, and the fact that nothing refused.
+        print('LEDGER_PINS_DECLARED_OK declared_bulk=%d malformed=%d unmeasurable=%d resolved=%d exit=0'
+              % (covered, malformed, unmeasurable, resolved))
         return 0
     print('LEDGER_PINS_OK resolved=%d pins=%d exit=0 - every pin resolved in the repository its own row names' % (resolved, pins))
     return 0

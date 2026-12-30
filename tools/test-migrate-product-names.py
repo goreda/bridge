@@ -133,4 +133,5 @@ for shape, line in PARTIAL.items():
     arm('the %s is recognised as a partial substitution' % shape, bool(hit))
 
 print('MIGRATE_NAMES_TEST fails=%d' % fails)
+print('MIGRATE_NAMES_TEST_RED fails=%d' % fails if fails else 'MIGRATE_NAMES_TEST_OK fails=0')
 sys.exit(1 if fails else 0)

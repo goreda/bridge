@@ -46,6 +46,8 @@ def main():
                 print(f"  the refusal did not name the token {want_token}")
             print("  " + r.stdout.strip().replace("\n", "\n  "))
     print(f"CORRECTION_REPUBLISHES_TEST {ok}/{len(ARMS)}")
+    print(f"CORRECTION_REPUBLISHES_TEST_RED {ok}/{len(ARMS)}" if ok != len(ARMS)
+          else f"CORRECTION_REPUBLISHES_TEST_OK {ok}/{len(ARMS)}")
     return 0 if ok == len(ARMS) else 1
 
 if __name__ == "__main__":

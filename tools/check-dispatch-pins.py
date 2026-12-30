@@ -810,6 +810,8 @@ def main():
         print("DISPATCH_PINS_SHAPE malformed=%d not_a_commit=%d pending=%d rows=%d - the shape of a pin, not its resolution"
               % (sum(1 for x in shape if x[0] == "PIN_MALFORMED"),
                  sum(1 for x in shape if x[0] == "PIN_NOT_A_COMMIT"), len(PENDING), rows))
+        print("DISPATCH_PINS_SHAPE_RED findings=%d" % len(shape) if shape
+              else "DISPATCH_PINS_SHAPE_OK findings=0 rows=%d" % rows)
         return 1 if shape else 0
 
     # 2026-12-29 (main 15:16): a gate that cannot judge must not print a debt. The same tip read GREEN in a clone

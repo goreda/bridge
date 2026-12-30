@@ -144,7 +144,11 @@ def main():
           "no_source=%d no_source_named=%d unnamed=%d stray=%d"
           % (returned, sum(1 for v in recs.values() if v[0]), marked, len(missing),
              len(mismatched), len(no_source), len(no_source_named), len(unnamed), len(stray)))
-    return 1 if (missing or mismatched or no_source or unnamed or stray) else 0
+    _red = bool(missing or mismatched or no_source or unnamed or stray)
+    print('PARTIAL_COUNT_RED missing=%d mismatched=%d no_source=%d unnamed=%d stray=%d'
+          % (len(missing), len(mismatched), len(no_source), len(unnamed), len(stray)) if _red
+          else 'PARTIAL_COUNT_OK missing=0 mismatched=0 no_source=0 unnamed=0 stray=0')
+    return 1 if _red else 0
 
 
 if __name__ == "__main__":

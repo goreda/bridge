@@ -980,6 +980,7 @@ def main():
             % (len(files), total, fails, 'unmeasured' if others is None else len(others), parts,
                1 if fails else 0)).rstrip()
     print(line)
+    print('BRIDGE_PRIVACY_RED fail=%d' % fails if fails else 'BRIDGE_PRIVACY_OK fail=0')
     return 1 if fails else 0
 
 

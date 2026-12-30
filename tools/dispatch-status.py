@@ -200,6 +200,7 @@ def main():
             return '%s=%d%s' % (w, tally[w], ' (historical)' if w in historical else '')
         print('ACCEPTANCE rows=%d %s unrecognised=%d'
               % (len(rows), ' '.join(render(w) for w in words), bad))
+        print('ACCEPTANCE_RED unrecognised=%d' % bad if bad else 'ACCEPTANCE_OK unrecognised=0 rows=%d' % len(rows))
         return 0 if bad == 0 else 1
     pdirs, rdirs, rnv = packet_dirs(), return_dirs(), rnv_cards()
     detail = {k: [] for k in counts}

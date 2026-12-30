@@ -71,8 +71,12 @@ def main():
         print('PACKET_RESIDUE_GREW residue=%d ceiling=%d - rows written before the cutoff may only fall' % (residue, RESIDUE_CEILING))
     print('PACKET_NAMES_CARD checked=%d named=%d packet_unnamed=%d residue=%d residue_ceiling=%d new_rows_unnamed=%d red=%d cutoff=%s' %
           (checked, named, none, residue, RESIDUE_CEILING, new_rows, red, CUTOFF))
+    # 2026-12-31 (main): --debt reports and does not refuse; the verdict says OK and names the mode, so a reader is
+    # not told a refusing gate passed when it did not refuse.
     if '--debt' in sys.argv:
+        print('PACKET_NAMES_CARD_OK mode=debt red=%d - --debt reports and does not refuse' % red)
         return 0
+    print('PACKET_NAMES_CARD_RED red=%d' % red if red else 'PACKET_NAMES_CARD_OK mode=refusing red=0')
     return 1 if red else 0
 
 

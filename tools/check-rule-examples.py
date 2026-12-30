@@ -87,6 +87,7 @@ def main(argv):
     if flagged:
         print("  a rule that illustrates itself with a real coordinate is refused: invent the example and say so, "
               "or state the requirement without an example")
+    print(f"RULE_EXAMPLES_RED flagged={flagged}" if flagged else f"RULE_EXAMPLES_OK flagged=0 files={checked}")
     return 1 if flagged else 0
 
 

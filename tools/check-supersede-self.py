@@ -58,7 +58,13 @@ def main():
         print('SUPERSEDE_SELF %s dispatched %s: superseded_packet_commit equals packet_commit (%s) - the field names '
               'the packet this row replaced, and a row cannot replace itself' % (p[i_card], p[i_when], pkt[:9]))
     print('SUPERSEDE_SELF_KNOWN_BAD rows=%d known=%d new=%d' % (found, len(bad), new))
-    return 1 if new else 0
+    # 2026-12-31 (main): the last line is the verdict, and the word in it is the condition the exit reads.
+    if new:
+        print('SUPERSEDE_SELF_RED rows=%d known=%d new=%d - a row names its own packet as the one it superseded'
+              % (found, len(bad), new))
+        return 1
+    print('SUPERSEDE_SELF_OK rows=%d known=%d new=0' % (found, len(bad)))
+    return 0
 
 
 if __name__ == '__main__':

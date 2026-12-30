@@ -294,7 +294,7 @@ run_gate python3 tools/check-public-locators.py || { echo "PREPUSH_REFUSED check
 BRIDGE_PRIVACY_VALUES="$values" run_gate python3 tools/check-bridge-privacy.py || { echo "PREPUSH_REFUSED check-bridge-privacy.py found a hit; a hit is a stop"; exit 1; }
 # A rule may not illustrate itself with a real coordinate (2026-12-23, three times in one day). The gate runs its own
 # proof first, so a gate that stopped being able to go red is caught here rather than trusted.
-run_gate python3 tools/test-check-rule-examples.py >/dev/null || { echo "PREPUSH_REFUSED the rule-example gate's own proof fails"; exit 1; }
+run_gate python3 tools/test-check-rule-examples.py || { echo "PREPUSH_REFUSED the rule-example gate's own proof fails"; exit 1; }
 run_gate python3 tools/check-rule-examples.py || { echo "PREPUSH_REFUSED check-rule-examples.py found a rule illustrated with a real coordinate; a hit is a stop"; exit 1; }
 # 2026-12-26 (main): a verdict provenance cell is a citation that resolves or a named measurement, never prose
 # about the disposition. The round-time gate can only resolve a cell that points at something, so a cell

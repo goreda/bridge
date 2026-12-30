@@ -112,10 +112,13 @@ def main(argv):
             print(f"  ... and {len(distinct) - 5} more distinct")
     if brief:
         print(brief_line(rows))
+        print("CORRECTION_REPUBLISHES_RED" if red else "CORRECTION_REPUBLISHES_OK")
         return 1 if red else 0
     if missing:
+        print("CORRECTION_REPUBLISHES_NOT_MEASURABLE missing=%d - a declaration names no readable token" % len(missing))
         return 2
     print("CORRECTION_REPUBLISHES " + ("red" if red else "green"))
+    print("CORRECTION_REPUBLISHES_RED" if red else "CORRECTION_REPUBLISHES_OK")
     return 1 if red else 0
 
 

@@ -802,7 +802,14 @@ def main(argv=None):
                  len(debt_errors), list_rose, full_tree_count(root, allow, allow_r4), _base,
                  1 if (findings or list_bad) else 0))
         print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list_stale" counts facts about this gate\'s own allow list, which no longer matches the tree. The exit reads findings and list_bad, and list_bad is list_new + list_fixed + debt_errors + list_rose: the two classes are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
-        return 1 if (findings or list_bad) else 0
+        # 2026-12-31 (main): the last line of a run is its verdict, and the word in it is the condition the exit
+        # reads. The CLASSES line above carries the counters; this one says pass or fail.
+        if findings or list_bad:
+            print('BRIDGE_NO_SOURCE_RED findings=%d list_bad=%d - the exit reads these two numbers and no other'
+                  % (findings, list_bad))
+            return 1
+        print('BRIDGE_NO_SOURCE_OK findings=0 list_bad=0')
+        return 0
     if residue_rows:
         # Two numbers, two sets, said out loud (main, 2026-12-27): the count this gate refuses on is not the total,
         # and a reader who takes it for the total is reading a smaller tree than the one that exists.
@@ -832,7 +839,12 @@ def main(argv=None):
              list_rose, len(allow), len(sha_allow), len(sha_used), sha_unused, sha_cells + len(sha_covered),
              1 if (findings or list_bad) else 0))
     print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list_stale" counts facts about this gate\'s own allow list, which no longer matches the tree. The exit reads findings and list_bad, and list_bad is list_new + list_fixed + debt_errors + list_rose: the two classes are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
-    return 1 if (findings or list_bad) else 0
+    if findings or list_bad:
+        print('BRIDGE_NO_SOURCE_RED findings=%d list_bad=%d - the exit reads these two numbers and no other'
+              % (findings, list_bad))
+        return 1
+    print('BRIDGE_NO_SOURCE_OK findings=0 list_bad=0')
+    return 0
 
 
 if __name__ == '__main__':

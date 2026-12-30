@@ -123,6 +123,12 @@ def main(argv):
     for r in standing_ledger:
         print('STANDING_LEDGER_DISAGREES %s line=%d says cut, ledger %s'
               % (r['card'], r['line'], disp.get(r['card']) or 'no row'))
+    # 2026-12-31 (main): the verdict word follows the exit. In tree mode the exit is 0 whatever `failed` says - the
+    # behaviour this gate already had, printed here rather than changed tonight.
+    _red = bool(failed) if a.changed else False
+    print('QUEUE_AGREES_RED failed=%d scope=%s' % (failed, 'changed' if a.changed else 'tree') if _red
+          else 'QUEUE_AGREES_OK failed=%d scope=%s mode=%s' % (failed, 'changed' if a.changed else 'tree',
+                                                              'refusing' if a.changed else 'reporting'))
     if a.changed:
         return 1 if failed else 0
     return 0
