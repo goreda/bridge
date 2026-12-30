@@ -33,36 +33,37 @@ of the eleven and is pinned in the last row of `files/pins.tsv`.
 ## Hunk by hunk: VAR / YOK / OLCULMEDI
 
 The two ends are the port-back's own result `5c735686` and the slice `53034522`. A hunk is VAR when its post-image is
-at the review base `d5722e46`, and the line numbers below are read at the slice, which is the same blob as the review
-base - so a hunk that is VAR sits at the same lines there. No hunk is YOK and none is OLCULMEDI.
+at the review base `d5722e46`. Each row carries the two ranges from the hunk header and nothing else: no context line,
+no source text. The line numbers are read at the slice, which is the same blob as the review base, so a hunk that is
+VAR sits at the same lines there. No hunk is YOK and none is OLCULMEDI.
 
-| file | hunk | the port-back's own result (old) | the slice = the review base (new) | state |
-| --- | --- | --- | --- | --- |
-| `AudioMasterScheduler.swift` | 1 | `-9,6 +9,16` | `public protocol AudioMasterScheduler {` | **VAR** |
-| `AudioMasterScheduler.swift` | 2 | `-20,12 +30,23` | `public struct AudioMasterClock: AudioMasterScheduler, Sendable {` | **VAR** |
-| `shim.h` | 1 | `-702,6 +702,9` | `static inline int gorav_r10_stream_disposition(const AVFormatContext *f, int idx` | **VAR** |
-| `AdmissionTable.swift` | 1 | `-177,8 +177,13` | `public enum AdmissionTable {` | **VAR** |
-| `AdmissionTable.swift` | 2 | `-206,22 +211,36` | `public enum AdmissionTable {` | **VAR** |
-| `AudioLegPlan.swift` | 1 | `-120,10 +120,26` | `public struct AudioSelection: Sendable, Equatable {` | **VAR** |
-| `AudioLegPlan.swift` | 2 | `-131,6 +147,7` | `public struct AudioSelection: Sendable, Equatable {` | **VAR** |
-| `AudioLegPlan.swift` | 3 | `-147,7 +164,12` | `public struct AudioSelection: Sendable, Equatable {` | **VAR** |
-| `GorAVEmbeddedSession.swift` | 1 | `-1537,7 +1537,8` | `public enum EmbeddedSubtitleRefusal: Equatable, Sendable {` | **VAR** |
-| `GorAVEmbeddedSession.swift` | 2 | `-1572,7 +1573,8` | `public enum EmbeddedSubtitleRefusal: Equatable, Sendable {` | **VAR** |
-| `FFmpegSoftwareAudioDecoder.swift` | 1 | `-393,6 +393,14` | `public final class FFmpegSoftwareAudioDecoder: @unchecked Sendable {` | **VAR** |
-| `FFmpegSoftwareAudioDecoder.swift` | 2 | `-687,9 +695,22` | `public final class FFmpegSoftwareAudioDecoder: @unchecked Sendable {` | **VAR** |
-| `FFmpegSoftwareAudioDecoder.swift` | 3 | `-700,9 +721,18` | `public final class FFmpegSoftwareAudioDecoder: @unchecked Sendable {` | **VAR** |
-| `FFmpegSoftwareAudioDecoder.swift` | 4 | `-710,7 +740,9` | `public final class FFmpegSoftwareAudioDecoder: @unchecked Sendable {` | **VAR** |
-| `MediaInventory.swift` | 1 | `-20,6 +20,11` | `public struct MediaInventory: Equatable, Sendable {` | **VAR** |
-| `MediaInventory.swift` | 2 | `-32,7 +37,7` | `public struct MediaInventory: Equatable, Sendable {` | **VAR** |
-| `MediaInventory.swift` | 3 | `-42,6 +47,7` | `public struct MediaInventory: Equatable, Sendable {` | **VAR** |
-| `MediaInventory.swift` | 4 | `-163,6 +169,16` | `public struct MediaInventory: Equatable, Sendable {` | **VAR** |
-| `MediaInventory.swift` | 5 | `-189,14 +205,16` | `public struct MediaInventory: Equatable, Sendable {` | **VAR** |
-| `AudioTrackPlan.swift` | 1 | `-19,16 +19,23` | `public struct AudioTrackInfo: Equatable, Sendable {` | **VAR** |
-| `AudioTrackPlan.swift` | 2 | `-77,6 +84,16` | `public enum AudioTrackPlan {` | **VAR** |
-| `TrackSurface.swift` | 1 | `-24,12 +24,18` | `public struct TrackSurfaceContainerTrack: Equatable, Sendable {` | **VAR** |
-| `TrackSurface.swift` | 2 | `-126,17 +132,22` | `public struct TrackListEntry: Equatable, Sendable {` | **VAR** |
-| `main.swift` | 1 | `-24,6 +24,21` | `check("A7-language-absent", AudioTrackPlan.select(.language("fra"), from: tracks` | **VAR** |
-| `main.swift` | 1 | `-115,5 +115,77` | `for cause in AudioUnavailableCause.allCases {` | **VAR** |
+| file | hunk | the port-back's own result (old) | state |
+| --- | --- | --- | --- |
+| `AudioMasterScheduler.swift` | 1 | `-9,6 +9,16` | **VAR** |
+| `AudioMasterScheduler.swift` | 2 | `-20,12 +30,23` | **VAR** |
+| `shim.h` | 1 | `-702,6 +702,9` | **VAR** |
+| `AdmissionTable.swift` | 1 | `-177,8 +177,13` | **VAR** |
+| `AdmissionTable.swift` | 2 | `-206,22 +211,36` | **VAR** |
+| `AudioLegPlan.swift` | 1 | `-120,10 +120,26` | **VAR** |
+| `AudioLegPlan.swift` | 2 | `-131,6 +147,7` | **VAR** |
+| `AudioLegPlan.swift` | 3 | `-147,7 +164,12` | **VAR** |
+| `GorAVEmbeddedSession.swift` | 1 | `-1537,7 +1537,8` | **VAR** |
+| `GorAVEmbeddedSession.swift` | 2 | `-1572,7 +1573,8` | **VAR** |
+| `FFmpegSoftwareAudioDecoder.swift` | 1 | `-393,6 +393,14` | **VAR** |
+| `FFmpegSoftwareAudioDecoder.swift` | 2 | `-687,9 +695,22` | **VAR** |
+| `FFmpegSoftwareAudioDecoder.swift` | 3 | `-700,9 +721,18` | **VAR** |
+| `FFmpegSoftwareAudioDecoder.swift` | 4 | `-710,7 +740,9` | **VAR** |
+| `MediaInventory.swift` | 1 | `-20,6 +20,11` | **VAR** |
+| `MediaInventory.swift` | 2 | `-32,7 +37,7` | **VAR** |
+| `MediaInventory.swift` | 3 | `-42,6 +47,7` | **VAR** |
+| `MediaInventory.swift` | 4 | `-163,6 +169,16` | **VAR** |
+| `MediaInventory.swift` | 5 | `-189,14 +205,16` | **VAR** |
+| `AudioTrackPlan.swift` | 1 | `-19,16 +19,23` | **VAR** |
+| `AudioTrackPlan.swift` | 2 | `-77,6 +84,16` | **VAR** |
+| `TrackSurface.swift` | 1 | `-24,12 +24,18` | **VAR** |
+| `TrackSurface.swift` | 2 | `-126,17 +132,22` | **VAR** |
+| `main.swift` | 1 | `-24,6 +24,21` | **VAR** |
+| `main.swift` | 1 | `-115,5 +115,77` | **VAR** |
 
 What this does not measure: whether each hunk is correct, whether the port-back closed the difference to its first
 delivery copy, the build, and the runtime. Those stay NOT_RUN.
