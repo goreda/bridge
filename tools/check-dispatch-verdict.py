@@ -62,6 +62,34 @@ CLOSED = {'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'bl
           # being obsolete, it is unverifiable because the evidence is gone.
           'returned-bytes-lost-after-delivery'}
 
+
+# ONE MACHINE, TWO GATES (main, 2026-12-30 10:32). The locator gate decided the question and this gate applies the
+# same answer: a sha in a PUBLIC repository is an address a reader can fetch, a sha in a PRIVATE repository is a
+# citation a reader cannot - and what answers the security question is the TARGET's visibility, not the token's
+# presence. The visibility file is the locator gate's, read here rather than copied, and the wording is that gate's.
+VISIBILITY_FILE = pathlib.Path('docs/bridge/REPO-VISIBILITY.tsv')
+REPO_NAME = re.compile(r'\b(goreda/[a-z0-9._-]+)\b')
+
+
+def repo_visibility():
+    out = {}
+    if not VISIBILITY_FILE.exists():
+        print('DISPATCH_VISIBILITY_MISSING %s - no repository visibility was read, so a sha outside this repository is '
+              'unresolved rather than a citation' % VISIBILITY_FILE)
+        return out
+    for line in VISIBILITY_FILE.read_text(encoding='utf-8').split('\n'):
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        cells = line.split('\t')
+        if len(cells) >= 2:
+            out[cells[0].strip()] = cells[1].strip()
+    return out
+
+
+def reachable_ids():
+    r = subprocess.run(['git', 'rev-list', '--objects', 'HEAD'], capture_output=True, text=True)
+    return {ln.split(' ')[0] for ln in r.stdout.split('\n') if ln} if r.returncode == 0 else set()
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dispatch', default='docs/DISPATCH.tsv')
@@ -151,6 +179,9 @@ def main():
     except Exception:
         shallow = False
     findings, need, closed, unrecorded = [], set(), 0, 0
+    VIS = repo_visibility()
+    REACHABLE = sorted(reachable_ids())
+    citations = 0
     unmeasured = []
     witnessed = 0
     unverified = 0
@@ -167,7 +198,9 @@ def main():
         # column was closed while another still carried one, and a check that watches one field watches nothing.
         pin_cols = {hdr.index(c) for c in ('card', 'packet_commit', 'superseded_packet_commit') if c in hdr}
         for j, cell in enumerate(cells):
-            if j in pin_cols:
+            if j in pin_cols or j == li:
+                # the landing column is judged below, where its repository visibility is known: a hex there is a
+                # citation or an address, and a loop that refuses it first answers before the question is asked
                 continue
             if re.search(r'(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{8,}(?![0-9a-f])', cell):
                 findings.append('%s:%d CELL_HEX %s %s carries %r' % (a.dispatch, n, card, hdr[j], cell[:50]))
@@ -186,10 +219,24 @@ def main():
             findings.append('%s:%d STATUS_HEX %s the status cell carries a hex token %r'
                             % (a.dispatch, n, card, cells[ci][:50]))
         if landing:
-            # the published table never carries a product commit id: a sha in a private repository is no use to
-            # a reader without access, so publishing it verifies nothing and leaks something. The sha lives in
-            # the unpublished record; the published cell carries only whether an authorized check backed it.
-            findings.append('%s:%d LANDING_SHA_PUBLISHED %s landing_commit carries %r' % (a.dispatch, n, card, landing[:12]))
+            # A sha in a PUBLIC repository is an address: the table publishes addresses, and this one would be a
+            # duplicate of the pin columns. A sha in a PRIVATE repository the row names by name is a CITATION and is
+            # printed as one - the gate did not resolve it and does not claim it did.
+            _row_repos = {r for cell in cells for r in REPO_NAME.findall(cell)}
+            # the table keeps the owner and the repository in two columns, so the pair names one repository
+            if 'integrator' in hdr and 'target_tree' in hdr:
+                _o = cells[hdr.index('integrator')].strip()
+                _t = cells[hdr.index('target_tree')].strip()
+                if _o and _t:
+                    _row_repos.add('%s/%s' % (_o, _t))
+            _priv = sorted(r for r in _row_repos if VIS.get(r) == 'private')
+            if _priv and not any(i.startswith(landing) for i in REACHABLE):
+                citations += 1
+                print('%s:%d CITATION %s landing_commit=%r citation_repo=%s verified=unverified-by-gate'
+                      % (a.dispatch, n, card, landing[:12], _priv[0]))
+            else:
+                findings.append('%s:%d LANDING_SHA_PUBLISHED %s landing_commit carries %r'
+                                % (a.dispatch, n, card, landing[:12]))
         if status == '':
             status = 'unrecorded'
         if status == 'unrecorded':

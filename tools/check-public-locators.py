@@ -363,6 +363,7 @@ def measure(files):
     """{surface: [(line, column, kind, token)]} - the locators this tree cannot open, per surface."""
     per_surface = {}
     cell_repos = {}
+    line_repos = {}
     tokens = set()
     sha_tokens = set()
     packets = set()
@@ -378,6 +379,7 @@ def measure(files):
         for n, col, cell in fields_of(ROOT / rel):
             cells += 1
             cell_repos[(rel, n, col)] = set(REPO_NAME.findall(cell))
+            line_repos.setdefault((rel, n), set()).update(REPO_NAME.findall(cell))
             if col in PIN_COLUMNS:
                 continue
             for tok in HEX7_40.findall(HEX64.sub('', cell)):
@@ -425,7 +427,11 @@ def measure(files):
             if kind == 'hex' and tok in reachable:
                 continue
             if kind == 'hex':
-                _priv = sorted(r for r in cell_repos.get((rel, n, col), set()) if vis.get(r) == 'private')
+                # The ROW names the repository, not the cell: a table keeps the owner and the repository in their own
+                # columns, so a landing sha in one column is a citation when the same row names the private tree it
+                # belongs to. Reading only the cell asked a narrower question than the rule.
+                _named = cell_repos.get((rel, n, col), set()) | line_repos.get((rel, n), set())
+                _priv = sorted(r for r in _named if vis.get(r) == 'private')
                 if _priv:
                     # The row names the repository this token belongs to, and that repository is private, so the token
                     # is the base the record speaks from - a citation, not an address. The gate does not claim it
