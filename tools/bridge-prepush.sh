@@ -322,6 +322,7 @@ fi
 run_gate python3 tools/check-packet-public-language.py --changed || { echo "PREPUSH_REFUSED check-packet-public-language.py found a public packet file that fingerprints the private code, locates the change, or names a path outside this tree"; exit 1; }
 run_gate python3 tools/check-packet-manifest.py --changed || { echo "PREPUSH_REFUSED check-packet-manifest.py found a packet whose MANIFEST disagrees with the files it holds"; exit 1; }
 run_gate python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED check-cut-is-queued.py --ref found a cut in this push whose card has no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
+run_gate python3 tools/check-a-packet-commit-names-its-card.py --debt || { echo "PREPUSH_REFUSED check-a-packet-commit-names-its-card.py could not run"; exit 1; }
 run_gate python3 tools/check-a-cut-has-an-owner.py || { echo "PREPUSH_REFUSED check-a-cut-has-an-owner.py found a card that says cut or not-landed and sits on no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
 # The landing assertion (main, 2026-12-25): a packet cut from that date names the assertion its landing must make true,
 # because a return carries what the lab measured and not a claim the landing step can be held to. The gate refuses a
