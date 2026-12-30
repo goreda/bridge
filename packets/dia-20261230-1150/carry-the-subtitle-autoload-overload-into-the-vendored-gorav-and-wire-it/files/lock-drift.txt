@@ -1,0 +1,21 @@
+LOCK DRIFT, measured on the rig 2026-12-30 11:53 +03 - and it changes what step (a) is
+
+Updating the pin alone does not bring the overload. The vendor lock carries a `files` map of 651 paths, each with a
+sha256; the rig compared the 19 of those paths that exist in the slice:
+
+- Sources/GorAVSubtitles/SubtitleAutoLoad.swift: lock 916511c7a638..., file b2d8f13d6eb1...  -> DOES NOT MATCH
+- Package.swift:                            lock 9ca74bf38012..., file e3ec04c7f33b...  -> DOES NOT MATCH
+- the other 17 files match.
+
+So the lock says acf1098 while the vendored SubtitleAutoLoad.swift is not that revision's file: there is local drift,
+and a refresh that preserves it would update the pin and still not deliver the overload.
+
+STEP (a) IS THEREFORE TWO THINGS: move the pin to a3825141c1 AND remove the local drift. The card carries the names of
+the two `preserved_local` entries; if this file is on that list the exception is removed, and if it is not the drift is
+removed directly. Neither half alone earns the step.
+
+THE EVIDENCE SENTENCE this card uses, and it is a measurement rather than a promise: "the lock held on 17 of the 19
+files and failed on 2, and one of the two is the file this card is about."
+
+Why this is worth writing down: a lock carrying 651 hashes is worse than no lock when one file disagrees with it, because
+it reads as "the lock exists and was verified".
