@@ -1,0 +1,31 @@
+THE INSTRUMENT, written 2026-12-30 11:44 +03, three lines and two separate trees
+
+The seat for this card is the rig (Swift 6.0.3 / x86-64 Linux), not a lab without a Swift toolchain: a card whose
+measurement cannot be produced on its own seat waits forever with acceptance=pending-measurement.
+
+1. In archive/gor, after .package(path:) is added:  swift package resolve
+   Resolution does not compile; it reads manifests. The AppKit imports below do not block it. This line is the proof
+   that the graph resolves.
+
+2. In the gorav tree:  swift build --product GorAVSubtitles
+   This is the proof that the product itself compiles on Linux. --product only accepts the root package's own
+   products, so it runs in gorav, not in the app.
+
+3. Do NOT try to build the gor target on Linux. Measured at the base: the app target imports AppKit in 24 files and
+   AVFoundation in 1 file (ScreenCaptureEngine.swift); CoreMedia 0, Metal 0. A bare swift build therefore does not run,
+   and if it is run its result is read wrong. What the rig measures is "the graph plus GorAVSubtitles", not "the gor
+   application".
+
+So (a) and (b) are measured on Linux, and (c) stays with the owner's installation: there is no running macOS CI - the
+owner's runners are stopped - and the only macOS build is his own ./build.sh --update. When this card closes it will say
+"(a) and (b) proven, (c) waiting on the owner's installation", and it will not say "product behaviour changed".
+
+BASE, and the two things that are separate: the pins are goreda/instinct main fb87da3a (package manifest blob 3a00bd28,
+256 bytes; the app delegate blob 7d95a2c2, 170,611 bytes, 3,295 lines), and the BUILD EVIDENCE is taken in the delivery
+branch tree, because Tests/ and the fixtures live there. The pin is on main; the build is on the delivery branch.
+
+CANDIDATE FORM, not a decision: gorav's own package manifest at 7f7f4e15 declares platforms [.macOS(.v13)] - the same
+as the app - tools-version 5.9 - the same - zero .package(...) of its own, and GorAVSubtitles is one of nine library
+products, a target with no dependencies of its own over 18 source files. So .package(path:) plus
+.product(name: "GorAVSubtitles", ...) brings nothing in from outside. The card states this as the least invasive
+candidate; the build decides, not the card.
