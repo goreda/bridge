@@ -2839,6 +2839,7 @@ Settled by the written record (it names the earlier packet, so the earlier is cu
 |make-the-queue-admission-gate-say-what-it-judged| `cut` | cut 2026-12-30 12:10 +03, `packets/dia-20261230-1210/make-the-queue-admission-gate-say-what-it-judged/TASK.md`; the same empty population takes two verdicts, OK with exit 0 under an empty --ref and GAP with exit 2 in a full run
 |make-a-cut-status-carry-its-queue-row| `cut` | cut 2026-12-30 12:16 +03, `packets/dia-20261230-1216/make-a-cut-status-carry-its-queue-row/TASK.md`; a row that says cut and sits on no queue row is a card nobody owns, five of them at the cut
 | commentary-aware-default-audio-track | `cut` | cut 2026-12-30 12:14 +03, returned to cut the same hour; the whole comment-slice chain (185 -> assertion patch -> comment patch) waits on this card, and it sat on no queue until 2026-12-30 12:35 +03 |
+| implement-the-sub-file-paths-reader-is-called | `cut` | cut 2026-12-30 12:58 +03, `packets/dia-20261230-1258/implement-the-sub-file-paths-reader-is-called/TASK.md`; re-cut of the 1124 packet, whose acceptance sentence named the withdrawn directory 1112 |
 
 ## 2026-12-29 20:07 - 1ns-218 closed by name: base named, bytes absent
 

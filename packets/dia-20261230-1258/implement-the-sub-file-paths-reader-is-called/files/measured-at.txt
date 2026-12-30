@@ -1,0 +1,10 @@
+re-cut at 2026-12-30T12:58:00+03:00: the packet at dia-20261230-1124 named the withdrawn directory 1112 in its acceptance sentence, and a pushed packet cannot be corrected in place - the correction rule refuses an added line that names a path the removed line did not, which is exactly what a directory fix does. This packet carries the same card with the sentence naming its own directory.
+measured at 2026-12-30T11:25:00+03:00 by the croupier, at goreda/instinct fb87da3a969d35b6502c06c6101f0e4c17834259
+target tree: archive/gor/Sources/gor - the application tree. The first cut measured goreda/gorav, the library, and named it the application tree; that was wrong and this file replaces the earlier measurement.
+base: fb87da3a969d35b6502c06c6101f0e4c17834259 is that repository's main. AppDelegate.swift resolves there as blob 7d95a2c2dcf7f0315f23522e73aff13c4b16c79f, 3,295 lines.
+files: 32 Swift files under the path at the base.
+config call sites, non-comment: 6, all in AppDelegate.swift - 929 --config-dir, 942 --script-opts=osc-visibility, 977 --script-opts=ytdl_hook-ytdl_path, 984 --script-opts-add=photon-scriptdir, 985 photon-menu-enabled, 987 gor-diag. Line 758 builds the required list ["mpv.conf"] + requiredLua and checks it with lstat, so the configuration is read and enforced here.
+structured list call sites: 0. subFilePaths and configuredSubFilePaths appear only in two returned diffs under docs/review/return-pulls/1ns-237 and 1ns-238, which are snapshots and not compiled; sub-file-paths appears eight times under archive/gor, all of them mpv.conf files, and zero times under Sources.
+the two claims, kept apart: mpv.conf is read and mpv is given a configuration (six lines above); the structured list has no caller (zero).
+build: not run by this packet. The desk has no product toolchain for this tree, so the build log is the returning seat's to produce, and the acceptance says so rather than accepting a grep in its place.
+this packet does not carry tree/; the distribution tarball does. Run from the repository, the runner falls back to the clone and says source=git=<repo>, and with no clone it prints source=none and a red with a reason.
