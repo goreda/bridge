@@ -1,0 +1,3 @@
+source	shipped_file	lines	bytes	git-blob	what
+cb2370234	tools/bridge-prepush.sh	393	35887	2ad08b71	the gate list this card measures; read, never hand-typed
+cb2370234	tools/check-ledger-pins.py	-	-	-	the one script the push invokes twice, remote then offline

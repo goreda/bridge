@@ -1,0 +1,1 @@
+{"integrator": "desk", "target_tree": "bridge", "pin_tree": "goreda/bridge", "kind": "report", "reason": "one push runs 39 gates and four correct refusals cost four push cycles; this card measures which gate repeats a population another gate already printed, and which gates print none."}

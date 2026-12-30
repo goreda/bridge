@@ -1,0 +1,1 @@
+{"integrator": "desk", "target_tree": "bridge", "pin_tree": "goreda/bridge", "kind": "report", "reason": "check-queue-admission.py --ref HEAD judges nothing and prints verdict=OK with exit 0, so a green there means the gate looked at nothing; this card makes that state say so and pins the bare --ref meaning with an arm."}

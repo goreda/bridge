@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	git-blob	what
+cb2370234	tools/check-queue-admission.py	496	25279	5790da4f	the gate whose flag has two meanings; the defect this card is about
+cb2370234	tools/test-check-queue-admission.py	242	-	-	the self-test that must gain the three arms
+cb2370234	tools/bridge-prepush.sh	393	35887	2ad08b71	the caller whose bare --ref call must keep its meaning

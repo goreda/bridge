@@ -1,0 +1,6 @@
+measured at 2026-12-30T12:07:00+03:00 by the croupier in this tree, at commit cb2370234
+tools/check-queue-admission.py is 496 lines and 25,279 bytes at that commit
+called with no path after --ref, the gate judged 1 packet and printed judged=1 red=1 - the real refusal, which is what the push sees
+called with the word HEAD after --ref, the gate judged 0 packets, printed QUEUE_UNKNOWN HEAD "no readable cut date, so this run did not judge it", and then printed verdict=OK with exit 0
+the two forms differ only in whether a path follows the flag: no path means the packets this push adds, a path means judge that path
+consequence, measured the same hour: a green read from the HEAD form would have been reported as a pass while nothing had been judged; the desk read it that way once before noticing the judged=0

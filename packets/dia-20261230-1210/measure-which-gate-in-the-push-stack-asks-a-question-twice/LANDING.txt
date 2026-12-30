@@ -1,0 +1,1 @@
+assert test that the gate list was read from tools/bridge-prepush.sh rather than typed, that every gate the push runs was run here with a wall time, that each duplicate pair is named by script with the population the two share, and that the gates printing no population are named; no gate is deleted, disabled, reordered or weakened.

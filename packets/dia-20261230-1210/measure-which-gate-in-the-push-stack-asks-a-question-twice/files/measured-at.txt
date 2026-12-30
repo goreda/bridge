@@ -1,0 +1,6 @@
+measured at 2026-12-30T12:10:00+03:00 by the croupier for this cut, from the tree it had just pushed
+the gate list was read from tools/bridge-prepush.sh at commit cb2370234 of this repository, which is the commit this packet was cut from
+the file names 39 gates; the count was taken by counting the gate invocations the script itself runs, not by listing tools/*.py
+one push on this date cost about 85 seconds of gate time and was refused four times in one hour, each refusal correct and each one surfacing only after the previous gate had finished
+two gates are the same script invoked twice in one push: the ledger pin gate runs once against the remote and once offline; this card requires the second run to say what it adds
+populations are counted with the tokens the gates already print (population, checked, rows, packets, files, surfaces, gates); no new field is introduced by this card
