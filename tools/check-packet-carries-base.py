@@ -20,6 +20,17 @@ A gate is only as good as the file set it reads, so each mode says which one it 
                  (PACKET_CARRIES_CHANGE) is red in every mode, in an old packet as much as in a new one.
   --emit-baseline  print what --all would count as baselined, then exit 0: the packet directories whose unnamed
                    findings are baselined, and the exact finding lines that are.
+
+THE PAYLOAD SET, in one place (main, 2026-12-30): a packet's payload is what it ships under `files/`. `SPEC.md`,
+`SPEC.json`, `TASK.md`, `LANDING.txt`, `MANIFEST.tsv`, `run.sh` and the packet's own check script are card metadata and
+the tooling around the card, never the bytes a lab measures - so they are not judged here and cannot make a packet
+red. Before this line the scan walked the whole packet, which made a card's own `SPEC.json` a shipped payload that
+named no base and turned 15 byte-free cards into 15 violations overnight.
+
+NO PAYLOAD IS NOTHING, NEVER OK (main, 2026-12-30): a packet that ships no payload has nothing for rule 193 to judge,
+and the run says so with the population it read. `files=0 -> OK` was the green-about-nothing shape this gate exists to
+refuse, printed by the gate itself. A card directory given as an argument is judged as the packet it is, so `--all` and
+a single path answer the same way about the same packet.
 """
 import argparse
 import hashlib
@@ -62,13 +73,35 @@ def declared_base(packet):
 
 
 def shipped(packet):
-    """The files a packet ships as the bytes under test. An arm's own fixture is the change applied by design."""
-    for f in sorted(packet.rglob("*")):
+    """The files a packet ships as the bytes under test: the `files/` tree, and nothing beside it.
+
+    2026-12-30 (main): this walked the whole packet, so a card's `SPEC.json` and its `check-card-shape.py` were judged
+    as payload and a byte-free card came out PACKET_BASE_UNNAMED for naming no base for its own metadata. The payload is
+    what a lab measures, and it lives under `files/`. An arm's own fixture is the change applied by design and is
+    excluded, as is anything the harness ships.
+    """
+    payload_root = packet / "files"
+    if not payload_root.is_dir():
+        return
+    for f in sorted(payload_root.rglob("*")):
         if not f.is_file() or f.suffix.lower() in TEXT_EXT or HARNESS.match(f.name):
             continue
         if ARM_DIRS & set(f.parts):
             continue
         yield f
+
+
+def packets_under(d):
+    """The packets a directory names: a cut directory holds packets, and a packet directory is one.
+
+    2026-12-30 (main): `--all` read cut directories and a path argument read whatever was under it, so the two modes
+    disagreed about the same packet - `--all` judged its `SPEC.json`, a single path judged nothing and said OK. One
+    resolver, so both modes answer the same way.
+    """
+    p = ROOT / d
+    if (p / "files").is_dir() or (p / "SPEC.md").is_file() or (p / "SPEC.json").is_file() or (p / "TASK.md").is_file():
+        return [p]
+    return sorted(x for x in p.glob("*") if x.is_dir())
 
 
 def cut_dirs_this_tree(base):
@@ -100,14 +133,24 @@ def all_cut_dirs():
 
 
 def findings(dirs):
-    """([(kind, packet_dir, line)], files_checked): every shipped file that is not the base its packet names."""
+    """([(kind, packet_dir, line)], files, packets, packets_with_no_payload).
+
+    A packet that ships no payload is counted and not judged: rule 193 asks whether the bytes a packet ships are the
+    base it names, and a packet that ships none answers that question by not being in the population.
+    """
     out = []
-    checked = 0
+    checked = judged = 0
+    no_payload = []
     for d in dirs:
-        for packet in sorted(p for p in (ROOT / d).glob("*") if p.is_dir()):
+        for packet in packets_under(d):
+            judged += 1
             rel_packet = str(packet.relative_to(ROOT))
             base = declared_base(packet)
-            for f in shipped(packet):
+            payload = list(shipped(packet))
+            if not payload:
+                no_payload.append(rel_packet)
+                continue
+            for f in payload:
                 checked += 1
                 digest = hashlib.sha256(f.read_bytes()).hexdigest()
                 rel = str(f.relative_to(packet))
@@ -119,7 +162,7 @@ def findings(dirs):
                     out.append(("PACKET_BASE_UNNAMED", rel_packet,
                                 f"PACKET_BASE_UNNAMED {packet.name}/{rel}: the packet names no base blob sha256 "
                                 f"to check against"))
-    return out, checked
+    return out, checked, judged, no_payload
 
 
 def read_baseline(path):
@@ -148,7 +191,7 @@ def main(argv):
         ap.error("give dirs, --all or --emit-baseline, not two of them")
 
     if a.emit_baseline:
-        found, checked = findings(all_cut_dirs())
+        found, checked, judged, no_payload = findings(all_cut_dirs())
         dirs = sorted({p for kind, p, _ in found if kind == "PACKET_BASE_UNNAMED"})
         lines = sorted(line for kind, _, line in found if kind == "PACKET_CARRIES_CHANGE")
         print("# packet directories whose unnamed findings are baselined")
@@ -158,20 +201,34 @@ def main(argv):
         for line in lines:
             print(line)
         # 2026-12-25 (main): the pass token below carried no count; the baseline mode says what it read instead.
-        print(f"packet_carries_base files={checked} baseline_dirs={len(dirs)} baseline_lines={len(lines)}")
+        print(f"packet_carries_base files={checked} packets={judged} no_payload={len(no_payload)} "
+              f"baseline_dirs={len(dirs)} baseline_lines={len(lines)}")
+        if not checked:
+            print(gate_line.nothing("PACKET_BASE", "no packet in the corpus ships payload under files/, so rule 193 "
+                                                  "has nothing to judge", packets=judged,
+                                    no_payload=len(no_payload)))
+            return 0
         print(f"PACKET_BASE_OK files={checked} violations=0 (baseline mode)")
         return 0
 
     if a.all:
-        found, checked = findings(all_cut_dirs())
+        found, checked, judged, no_payload = findings(all_cut_dirs())
         frozen_dirs, frozen_lines = read_baseline(a.baseline)
         bad = [(kind, p, line) for kind, p, line in found
                if not ((kind == "PACKET_BASE_UNNAMED" and p in frozen_dirs) or line in frozen_lines)]
         for _, _, line in bad:
             print(line)
-        print(f"packet_carries_base files={checked} baselined={len(found) - len(bad)} violations={len(bad)}")
-        print(("PACKET_BASE_RED files=%d violations=%d" % (checked, len(bad))) if bad
-              else ("PACKET_BASE_OK files=%d violations=0 (all cuts)" % checked))
+        print(f"packet_carries_base files={checked} packets={judged} no_payload={len(no_payload)} "
+              f"baselined={len(found) - len(bad)} violations={len(bad)}")
+        if not checked:
+            print(gate_line.nothing("PACKET_BASE", "no packet in the corpus ships payload under files/, so rule 193 "
+                                                  "has nothing to judge", packets=judged,
+                                    no_payload=len(no_payload)))
+            return 0
+        print(("PACKET_BASE_RED files=%d packets=%d no_payload=%d violations=%d"
+               % (checked, judged, len(no_payload), len(bad))) if bad
+              else ("PACKET_BASE_OK files=%d packets=%d no_payload=%d violations=0 (all cuts)"
+                    % (checked, judged, len(no_payload))))
         return 1 if bad else 0
 
     if a.dirs:
@@ -193,12 +250,19 @@ def main(argv):
         # word is NOTHING and it carries the scope, so no reader can take a green from a run that looked at nothing.
         print(gate_line.nothing("PACKET_BASE", "no cut directory this tree adds or changes"))
         return 0
-    found, checked = findings(dirs)
+    found, checked, judged, no_payload = findings(dirs)
     for _, _, line in found:
         print(line)
-    print(f"packet_carries_base files={checked} violations={len(found)}")
-    print(("PACKET_BASE_RED files=%d violations=%d" % (checked, len(found))) if found
-          else ("PACKET_BASE_OK files=%d violations=0" % checked))
+    print(f"packet_carries_base files={checked} packets={judged} no_payload={len(no_payload)} "
+          f"violations={len(found)}")
+    if not checked:
+        print(gate_line.nothing("PACKET_BASE", "no packet in scope ships payload under files/, so rule 193 has "
+                                              "nothing to judge", packets=judged, no_payload=len(no_payload)))
+        return 0
+    print(("PACKET_BASE_RED files=%d packets=%d no_payload=%d violations=%d"
+           % (checked, judged, len(no_payload), len(found))) if found
+          else ("PACKET_BASE_OK files=%d packets=%d no_payload=%d violations=0"
+                % (checked, judged, len(no_payload))))
     return 1 if found else 0
 
 

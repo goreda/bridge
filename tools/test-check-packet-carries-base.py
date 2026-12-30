@@ -8,6 +8,8 @@
   --all baselined     an unnamed old packet listed in the baseline             -> green, counted
   --all new           an unnamed packet that is not in the baseline            -> red
   --all carries       a baselined packet that ships the change applied         -> red anyway
+  no payload          a card that ships only metadata under its top level      -> NOTHING, never OK, in both modes
+  metadata is not payload  a card that ships a payload AND a SPEC.json beside it -> the SPEC.json is not judged
 """
 import hashlib
 import os
@@ -95,6 +97,39 @@ def main():
             packet(root2, "dia-20261223-0345", "base-card", CHANGED, True)
             carries = run(root2, "--all")
             ok &= carries.returncode == 1 and "PACKET_CARRIES_CHANGE" in carries.stdout
+
+    # The two modes answer the same way about the same packet, and a packet with no payload is NOTHING, not OK.
+    with tempfile.TemporaryDirectory() as d3:
+        root3 = pathlib.Path(d3)
+        pkt = root3 / "packets" / "dia-20261230-1200" / "metadata-only"
+        (pkt / "files").mkdir(parents=True)
+        (pkt / "SPEC.json").write_text('{"integrator": "goreda", "kind": "cut"}\n', encoding="utf-8")
+        (pkt / "files" / "pins.tsv").write_text("source\tshipped_file\n", encoding="utf-8")
+        single = run(root3, "packets/dia-20261230-1200/metadata-only")
+        every = run(root3, "--all")
+        same = ("PACKET_BASE_NOTHING_TO_MEASURE" in single.stdout
+                and "PACKET_BASE_NOTHING_TO_MEASURE" in every.stdout
+                and "PACKET_BASE_OK" not in single.stdout
+                and "PACKET_BASE_OK" not in every.stdout
+                and single.returncode == 0 and every.returncode == 0)
+        print(("OK  " if same else "FAIL")
+              + " no payload: a metadata-only card is NOTHING in both modes (single rc=%d, --all rc=%d)"
+              % (single.returncode, every.returncode))
+        ok &= same
+
+    with tempfile.TemporaryDirectory() as d4:
+        root4 = pathlib.Path(d4)
+        pkt = packet(root4, "dia-20261230-1210", "payload-and-metadata", BASE, True)
+        (pkt / "SPEC.json").write_text('{"integrator": "goreda"}\n', encoding="utf-8")
+        (pkt / "check-card-shape.py").write_text("print('a check script is not payload')\n", encoding="utf-8")
+        judged = run(root4, "packets/dia-20261230-1210/payload-and-metadata")
+        clean_meta = (judged.returncode == 0 and "files=1" in judged.stdout
+                      and "PACKET_BASE_UNNAMED" not in judged.stdout
+                      and "PACKET_CARRIES_CHANGE" not in judged.stdout)
+        print(("OK  " if clean_meta else "FAIL")
+              + " metadata is not payload: SPEC.json and a check script are not judged -> %s"
+              % (judged.stdout.strip().split("\n")[-1][:80]))
+        ok &= clean_meta
 
     print(("PASS" if ok else "FAIL")
           + f" base-ok={clean.returncode} no-cut={bare.returncode} carries-change={changed.returncode}"
