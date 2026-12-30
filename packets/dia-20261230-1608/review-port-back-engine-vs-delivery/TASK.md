@@ -150,7 +150,7 @@ and its output; otherwise the line is `build=NOT_RUN`.
 No payload is sent. This card is read from the public bridge, at its own directory, and the lab
 measures from the tables in this card: the eleven files are pinned there by path, ref, blob, size, lines
 and sha256, and the hunk set is named as a diff between two commits rather than carried as bytes. The
-earlier plan to hand the lab a tarball over the private channel is withdrawn, and no copy travels.
+earlier plan to hand the lab a tarball over the private channel is withdrawn, and no copy is made.
 
 ## Acceptance and build
 
@@ -162,4 +162,4 @@ This packet is `packets/dia-20261230-1608/review-port-back-engine-vs-delivery`, 
 - The build runs on the rig, not in the lab: `swift package resolve` and
   `swift build --product GorAVSubtitles` in `goreda/gorav`.
 - `not-a-change`: the card lands nothing; its verdict is the return.
-- `not_run` unless it travels with the command and its output: the build.
+- `not_run` unless the command and its output arrive with the return: the build.
