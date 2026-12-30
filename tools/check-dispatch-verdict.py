@@ -31,6 +31,21 @@ import gate_line
 # The day `superseded` started having to prove itself. A row closed before this is a population with a date on it.
 SUPERSEDED_CUTOFF = '2026-12-29T11:14:00+03:00'
 
+# 2026-12-30 (main): a returned row may carry ONE optional suffix, ` partial(<n>)`, immediately after the status
+# word, so the count of open items sits where the reader is already looking. One form and no variants: the base
+# word, a single space, `partial(`, digits, `)`. `returned` passes, `returned partial(5)` passes,
+# `returned partial(abc)` and `returned partial(5) extra` do not - they are not a status, and a cell that is not a
+# status must fail as one rather than be read for the word it starts with.
+PARTIAL_SUFFIX = re.compile(r'^(\S+) partial\((\d+)\)$')
+
+
+def split_status(cell):
+    """(base word, partial count or None). Only the one suffix form is recognised."""
+    m = PARTIAL_SUFFIX.match(cell.strip())
+    if m:
+        return m.group(1), int(m.group(2))
+    return cell.strip(), None
+
 # 2026-12-30 (main, 11:33): `cut` was a missing WORD, not a made-up value - a card that is cut and has no return yet
 # had no state to stand in, so `unlanded` was used for it, which reads as "tried and did not land" and contradicted the
 # row. `cut` says what is true: the packet exists and nothing has come back. `unlanded` narrows to "a return came back
@@ -219,7 +234,8 @@ def main():
         if len(cells) <= max(ci, li):
             findings.append('%s:%d ROW_SHORT %d cells' % (a.dispatch, n, len(cells)))
             continue
-        card, status, landing = cells[0], cells[ci].strip(), cells[li].strip()
+        card, landing = cells[0], cells[li].strip()
+        status, partial_open = split_status(cells[ci])
         verified = cells[vi].strip() if vi is not None and len(cells) > vi else ''
         # every published cell except the Bridge pin columns is scanned for a hex fragment: twice tonight a
         # column was closed while another still carried one, and a check that watches one field watches nothing.
