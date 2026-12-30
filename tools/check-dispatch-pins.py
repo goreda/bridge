@@ -156,6 +156,10 @@ def cells(header, rows, path):
             if v and v != "-" and not HEX40.match(v):
                 # `pending:<reason>` is a first-class value: the cell says a value is owed and names why.
                 # A bare `pending:` is the blank cell wearing a word, so it stays malformed.
+                if v.startswith("packet=none"):
+                    if v[len("packet=none"):].replace("reason=", "").strip():
+                        PENDING.append((card, v))
+                        continue
                 if v.startswith("pending:"):
                     reason = v[len("pending:"):].strip()
                     if reason:
