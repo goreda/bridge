@@ -33,9 +33,17 @@ def rows_by_word():
     return {w: [r['card'] for r in rows if r['status'] == w] for w in WORDS}
 
 
-def dispatch_blob():
-    return subprocess.run(['git', 'hash-object', 'docs/DISPATCH.tsv'], cwd=ROOT,
+def blob_of(rel):
+    return subprocess.run(['git', 'hash-object', rel], cwd=ROOT,
                           capture_output=True, text=True).stdout.strip()
+
+
+def dispatch_blob():
+    return blob_of('docs/DISPATCH.tsv')
+
+
+def queue_blobs():
+    return ['# queue_blob %s %s' % (name, blob_of(name)) for name in QUEUES]
 
 
 def baseline():
@@ -56,13 +64,15 @@ def main():
         q = queue_ids()
         rw = rows_by_word()
         blob = dispatch_blob()
-        out = ['# dispatch_blob %s - the baseline below was measured against this blob; a later blob does not move these rows, it adds a new measurement' % blob,
-               'word\tcard\treason']
+        out = ['# dispatch_blob %s - the baseline below was measured against this blob; a later blob does not move these rows, it adds a new measurement' % blob]
+        out += queue_blobs()
+        out += ['# every input is pinned, because a measurement whose inputs can move is not a measurement: the dispatch was fixed and the queues were not',
+                'word\tcard\treason']
         for w in WORDS:
             for card in sorted(c for c in rw[w] if c not in q):
                 out.append('%s\t%s\tunowned at 2026-12-30 12:30 +03, counted across %s' % (w, card, ', '.join(QUEUES)))
         BASE.write_text('\n'.join(out) + '\n', encoding='utf-8')
-        print('UNOWNED_BASELINE_WRITTEN rows=%d blob=%s file=%s' % (len(out) - 2, blob, BASE.relative_to(ROOT)))
+        print('UNOWNED_BASELINE_WRITTEN rows=%d blob=%s file=%s' % (len(out) - 5, blob, BASE.relative_to(ROOT)))
         return 0
     q = queue_ids()
     desk = queue_ids(only='QUEUE-DESK.md')
@@ -73,6 +83,10 @@ def main():
            len([c for c in rw['cut'] if c not in q]),
            len([c for c in rw['not-landed'] if c not in q])))
     red = 0
+    for name in QUEUES:
+        mentioned = [c for c in rw['cut'] if c in (ROOT / name).read_text(encoding='utf-8') and c not in queue_ids(only=name)]
+        if mentioned:
+            print('UNOWNED_PROSE file=%s cards=%s - named in the file but on no table row, so not queued' % (name, ','.join(mentioned)))
     for w in WORDS:
         unowned = [c for c in rw[w] if c not in q]
         new = [c for c in unowned if c not in base.get(w, set())]
