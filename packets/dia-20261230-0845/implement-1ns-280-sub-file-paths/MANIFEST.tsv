@@ -1,7 +1,7 @@
 path	bytes	sha256	role	state	removed_by
 LANDING.txt	992	99a21224f0a061f723bfb857d738390489ac5f7baffa273a050816f85abc66b3	card	present	
 SPEC.json	322	638eafcb4b7d9f6cce0bfa4817874d287d656d85ffc73e989a4ba93ad71723fc	evidence	present	
-TASK.md	5859	867ce4b20273cc16b9bba3d82f1432bdedd141e3f309ccc845cc1a4e8cd90cb1	card	present	
+TASK.md	6169	dc33da8cab0ebf5594a663cf0a5bd781192ed8ce870d1c1d89b1e280d98ff03d	card	present	
 files/measured-at.txt	1526	4aedbc08598e2622b233c0494fda2ad0f204a17f5e0908d5e3ff04133eb62562	evidence	present	
 files/pins.tsv	491	ca4add760fe40061feb40e5e7e0a740aa2f9b1e2cda624dcd4cb83b2a48a5980	evidence	present	
 run.sh	1740	de4a6df911e58b9c2c22148f25c21184924ed564dd2ebd2bb53237f80b6f5710	evidence	present	

@@ -1,10 +1,10 @@
 # implement-1ns-280 - B11 `CONF-global-sub-file-paths`: bind the list that already sits in the config into the code
 
 Block dia-20261230-0845, cut by the croupier on 2026-12-30 at 08:45 +03; card `1ns-280`, re-cut of `1ns-237`.
-Module: GorAVSubtitles. Size M1.
-file: Sources/GorAVSubtitles/SubtitleAutoLoad.swift
-station: GorAVSubtitles
-new file: none - this card changes an existing file
+Module: GorAVSubtitles. Size M1. integrator: goreda
+target file: Sources/GorAVSubtitles/SubtitleAutoLoad.swift
+target tree: gorav, station: GorAVSubtitles
+new file: none - this card changes an existing file. toolchain: named by the lab in its own return; a run that does not name it is not a green run. runnable: yes - 234 declared paths resolved 234, missing 0, in b11-base-053d69cd.tar.gz (1,756,847 B, 599 files)
 Source: `archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleAutoLoad.swift` in the gor delivery
 tree, at delivery tip `053d69cda9` as the croupier measured it at 08:39 on 2026-12-30.
 
@@ -61,14 +61,14 @@ digest and the counts so the lab can check what it was handed against what this 
 
 ## What is not at the base, and is the whole point
 
-- `sub-file-paths` **is configured**: `Resources/vendor/mpv/mpv.conf:76`, 12 entries, in this order:
+- `sub-file-paths` **is configured**: `archive/gor/Resources/vendor/mpv/mpv.conf:76`, 12 entries, in this order:
   `sub;Sub;subs;Subs;subtitles;Subtitles;srt;Srt;SRT;ass;Ass;ASS`.
 - No file in `Sources/` names any of them: the croupier's `git grep` over `Sources` is empty.
 
 ## What to build
 
 1. Discovery reads the configured list from the configuration the product already ships (`sub-file-paths`
-   in `Resources/vendor/mpv/mpv.conf`), in the order it appears there. No second default list written in
+   in `archive/gor/Resources/vendor/mpv/mpv.conf`), in the order it appears there. No second default list written in
    code: a list in the source and a list in the config is the same fact kept twice, and it will disagree.
 2. Each entry is a subdirectory name resolved relative to the video's own directory. The video's own
    directory keeps its current place ahead of the configured entries, so nothing that resolves today stops
@@ -81,8 +81,8 @@ digest and the counts so the lab can check what it was handed against what this 
 
 ## Acceptance, and how the lab states it
 
-The lab derives the expected count from its own base before it runs anything and prints it as
-`ALL_CHECKS_PASS n=<derived>`; the desk does not put a number in this card. A run that depends on the
+result line: `ALL_CHECKS_PASS n=<the count the lab derived from its own base>` - the lab derives the expected count
+from its own base before it runs anything, and the desk puts no number in this card. A run that depends on the
 conditions it ran under, and does not say so, is not a green run: name the toolchain, the target and the
 base commit with every result.
 

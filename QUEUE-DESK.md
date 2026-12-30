@@ -38,3 +38,14 @@ characters, and the reason. The gate exempts that one line and nothing else; the
 the removed line did not already name, no digest the packet does not hold.
 
 CORRECTION packets/dia-20261210-1425/in2-185 line="Target tree: goreda/gorav. Source: `Sources/GorAVSubtitles/SubtitleTrack.swift` at gorav main tip 5cb5d9a. Base export: `files/base-SubtitleTrack.swift`, sha256 in BASE-SHA256.txt." :: the packet ships no `files/base-SubtitleTrack.swift` export; the base is named by its sha256 in BASE-SHA256.txt, the pin+sha form, and 22 of the 26 packets in this tree that carry it hold a real return under `returns/<id>` (three the unfilled template, one nothing), so the corrected line says that and adds no work. unresolved-hex(2026-12-29: the gorav pin 5cb5d9a names a commit in the gorav tree, which this repository cannot open)
+
+
+
+CORRECTION packets/dia-20261230-0845/implement-1ns-280-sub-file-paths line="Module: GorAVSubtitles. Size M1." :: a card correction: the field this line now carries was prose, and a gate that reads a field read nothing
+CORRECTION packets/dia-20261230-0845/implement-1ns-280-sub-file-paths line="file: Sources/GorAVSubtitles/SubtitleAutoLoad.swift" :: a card correction: the field this line now carries was prose, and a gate that reads a field read nothing
+CORRECTION packets/dia-20261230-0845/implement-1ns-280-sub-file-paths line="station: GorAVSubtitles" :: a card correction: the field this line now carries was prose, and a gate that reads a field read nothing
+CORRECTION packets/dia-20261230-0845/implement-1ns-280-sub-file-paths line="new file: none - this card changes an existing file" :: a card correction: the field this line now carries was prose, and a gate that reads a field read nothing
+CORRECTION packets/dia-20261230-0845/implement-1ns-280-sub-file-paths line="- `sub-file-paths` **is configured**: `Resources/vendor/mpv/mpv.conf:76`, 12 entries, in this order:" :: a card correction: the field this line now carries was prose, and a gate that reads a field read nothing
+CORRECTION packets/dia-20261230-0845/implement-1ns-280-sub-file-paths line="   in `Resources/vendor/mpv/mpv.conf`), in the order it appears there. No second default list written in" :: a card correction: the field this line now carries was prose, and a gate that reads a field read nothing
+CORRECTION packets/dia-20261230-0845/implement-1ns-280-sub-file-paths line="The lab derives the expected count from its own base before it runs anything and prints it as" :: a card correction: the field this line now carries was prose, and a gate that reads a field read nothing
+CORRECTION packets/dia-20261230-0845/implement-1ns-280-sub-file-paths line="`ALL_CHECKS_PASS n=<derived>`; the desk does not put a number in this card. A run that depends on the" :: a card correction: the field this line now carries was prose, and a gate that reads a field read nothing
