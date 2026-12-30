@@ -1,5 +1,7 @@
 # The desk's own measurement of the return's first two open items
 
+Measured by: the bridge desk's writer seat, from its own clone of goreda/gorav. The lab desk does not hold that tree and did not make this measurement.
+
 Written 2026-12-30 after the 17:10 return, from the desk's clone of `goreda/gorav`. The lab measured three files; the
 return names the other eight files and all 25 hunks as not measured. Both are measurable from this tree, so they are
 measured here rather than left as a gap. This is the desk measuring its own card's claim, which is weaker evidence
