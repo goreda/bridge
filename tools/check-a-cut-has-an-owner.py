@@ -85,6 +85,10 @@ def main():
     desk = queue_ids(only='QUEUE-DESK.md')
     rw = rows_by_word()
     base = baseline()
+    prepush = (ROOT / 'tools' / 'bridge-prepush.sh').read_text(encoding='utf-8')
+    wired = 'check-a-cut-has-an-owner.py' in prepush
+    print('UNOWNED_WIRING wired=%s - %s' % ('prepush' if wired else 'no',
+          'this gate runs in every push' if wired else 'this gate is NOT in the push; it runs only when someone runs it by hand'))
     print('UNOWNED_SCOPE cut_no_desk_row=%d cut_no_queue_row_all_labs=%d not_landed_no_queue_row_all_labs=%d - three scopes, printed apart because one number cannot carry three' %
           (len([c for c in rw['cut'] if c not in desk]),
            len([c for c in rw['cut'] if c not in q]),

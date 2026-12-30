@@ -120,6 +120,9 @@ def read_ledger(path):
     return rows[0], rows[1:], os.path.basename(path)
 
 
+PENDING = []
+
+
 def cells(header, rows, path):
     """Every pin this ledger carries, as (file, card, value, is_pin_column).
 
@@ -151,6 +154,13 @@ def cells(header, rows, path):
         for i in pin_i:
             v = r[i].strip() if len(r) > i else ""
             if v and v != "-" and not HEX40.match(v):
+                # `pending:<reason>` is a first-class value: the cell says a value is owed and names why.
+                # A bare `pending:` is the blank cell wearing a word, so it stays malformed.
+                if v.startswith("pending:"):
+                    reason = v[len("pending:"):].strip()
+                    if reason:
+                        PENDING.append((card, v))
+                        continue
                 out.append((base, card, v, False, tree))
     return out
 
@@ -787,9 +797,9 @@ def main():
         shape = [x for x in findings if x[0] in ("PIN_MALFORMED", "PIN_NOT_A_COMMIT")]
         for kind, f, card, value in shape:
             print("%s %s %s %s" % (kind, f, card, value))
-        print("DISPATCH_PINS_SHAPE malformed=%d not_a_commit=%d rows=%d - the shape of a pin, not its resolution"
+        print("DISPATCH_PINS_SHAPE malformed=%d not_a_commit=%d pending=%d rows=%d - the shape of a pin, not its resolution"
               % (sum(1 for x in shape if x[0] == "PIN_MALFORMED"),
-                 sum(1 for x in shape if x[0] == "PIN_NOT_A_COMMIT"), rows))
+                 sum(1 for x in shape if x[0] == "PIN_NOT_A_COMMIT"), len(PENDING), rows))
         return 1 if shape else 0
 
     # 2026-12-29 (main 15:16): a gate that cannot judge must not print a debt. The same tip read GREEN in a clone
