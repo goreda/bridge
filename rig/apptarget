@@ -304,8 +304,40 @@ def compiles_to_nothing(path):
     return depth == 0
 
 
-def empty_state(tree, mods=None):
+def declaration_source(tree, ref):
+    """The empty-by-declaration rows, read from the TESTED TREE itself: its ref, or its own file.
+
+    On 2026-12-30 the same gate, the same tree and the same path printed two verdicts in two seats,
+    because one working copy carried a row the other did not. A gate's answer has to be a function of the
+    tested tree, so the rows come from that tree and from nowhere else: a git checkout reads them at a
+    NAMED REF (`git show <ref>:rig/empty-by-declaration.tsv`), a plain directory or tarball reads the file
+    it carries. Reading another repo's declaration is not offered: a declaration that travels apart from
+    the code it describes states a fact about two different moments.
+
+    Not found is NOT_MEASURED with its reason - never a red, never a green, and never a silent fallback.
+    """
+    rel = "rig/empty-by-declaration.tsv"
+    d = Path(tree).resolve()
+    rc, _ = run(["git", "-C", str(d), "rev-parse", "--git-dir"], timeout=60)
+    if rc == 0:
+        src = "git:%s@%s" % (d, ref)
+        rc, out = run(["git", "-C", str(d), "show", "%s:%s" % (ref, rel)], timeout=60)
+        if rc == 0:
+            return {"source": src, "repo": str(d), "path": rel, "text": out, "error": None}
+        return {"source": src, "repo": str(d), "path": rel, "text": None,
+                "error": "%s does not carry %s at %s: %s"
+                         % (d, rel, ref, (out.strip().splitlines() or ["git show failed"])[-1][:200])}
+    p = d / rel
+    if p.is_file():
+        return {"source": "workdir", "repo": str(d), "path": str(p), "text": p.read_text(), "error": None}
+    return {"source": "workdir", "repo": str(d), "path": str(p), "text": None,
+            "error": "%s is not a git checkout and does not carry %s" % (d, rel)}
+
+
+def empty_state(tree, mods=None, decl=None):
     """Which modules compile to nothing, which of those are declared, which declarations are stale."""
+    if decl is None:
+        decl = declaration_source(tree, os.environ.get("GOR_DECL_REF", "HEAD"))
     if mods is None:
         mods = {}
         for d in sorted(d for d in list(tree.glob("Sources/*")) + list(tree.glob("Packages/*/Sources/*"))
@@ -318,16 +350,15 @@ def empty_state(tree, mods=None):
                  if d.is_dir()]
     empty_modules = sorted(m for m, fs in mods.items() if fs and all(compiles_to_nothing(f) for f in fs))
     dash_named = sorted(d.name for d in src_roots if "-" in d.name and list(d.rglob("*.swift")))
-    _decl_path = Path(__file__).resolve().parent / "empty-by-declaration.tsv"
     declared_empty = {}
-    if _decl_path.is_file():
-        for _ln in _decl_path.read_text().splitlines():
-            if not _ln.strip() or _ln.lstrip().startswith("#"):
-                continue
-            _parts = _ln.split("\t")
-            if len(_parts) >= 3:
-                declared_empty[_parts[0].strip()] = (_parts[1].strip(), _parts[2].strip())
+    for _ln in (decl.get("text") or "").splitlines():
+        if not _ln.strip() or _ln.lstrip().startswith("#"):
+            continue
+        _parts = _ln.split("\t")
+        if len(_parts) >= 3:
+            declared_empty[_parts[0].strip()] = (_parts[1].strip(), _parts[2].strip())
     return {
+        "decl": decl,
         "mods": mods,
         "empty_modules": empty_modules,
         "declared_empty": declared_empty,
@@ -375,6 +406,9 @@ def main():
         "SWIFT_HOME", str(Path.home() / ".swift-check" / "swift-6.0.3-RELEASE-ubuntu22.04")))
     ap.add_argument("--ffmpeg", default="", help="vendored ffmpeg tarball or include dir")
     ap.add_argument("--sha", default="", help="tree identity to print when the tree is not a git checkout")
+    ap.add_argument("--decl-ref", default=os.environ.get("GOR_DECL_REF", "HEAD"),
+                    help="git ref of the TESTED TREE that carries rig/empty-by-declaration.tsv (default HEAD); "
+                         "the verdict line prints which source answered")
     ap.add_argument("--stubs-only", action="store_true",
                     help="build the stub set and its modules, stamp them, and stop: the standalone proof "
                          "that a set builds, with no tree and no app target needed")
@@ -552,8 +586,21 @@ def main():
     # The empty-target rule is answered on EVERY run, in both modes (main, 2026-12-29). It used to be
     # computed inside the module pass, so the default gate printed nothing about it and the eight-line
     # declaration file at the tip spoke to nobody.
-    _es = empty_state(tree)
+    _decl = declaration_source(tree, args.decl_ref)
+    _es = empty_state(tree, decl=_decl)
+    if _decl["error"]:
+        # Not read is not "no rows" and not "all declared": the rule was not answered, so this run says
+        # neither red nor green, names the source it tried, and stops before judging any target.
+        print("apptarget: decl_source=%s decl_repo=%s decl_rows=unread" % (_decl["source"], _decl["repo"]))
+        print("apptarget: NOT_MEASURED reason=declaration_not_in_tested_tree source=%s detail=%s - the "
+              "empty-target rule was not answered, so nothing here is a red and nothing is a green"
+              % (_decl["source"], _decl["error"]))
+        print("apptarget: verdict=not_measured reason=declaration_not_in_tested_tree decl_source=%s"
+              % _decl["source"])
+        return 2
     print_empty_state(_es, summary=not args.module_pass)
+    print("apptarget: decl_source=%s decl_repo=%s decl_rows=%d"
+          % (_decl["source"], _decl["repo"], len(_es["declared_empty"])))
     _empty_red = bool(_es["empty_undeclared"] or _es["stale_declaration"])
 
     if not args.module_pass:
@@ -561,10 +608,13 @@ def main():
         # The module pass stays for diagnosis (whole-module symbols, module-level failures).
         rc_all = 0
         for a in apps:
+            # The per-file verdict line is printed by rig/perfile, so the declaration source travels to it
+            # in the environment: one run, one answer, on both lines (main, 2026-12-30).
             rc = subprocess.call([str(Path(__file__).resolve().parent / "perfile"),
                                   "--tree", str(tree), "--app", str(a),
                                   "--stubs", args.stubs, "--work", args.work,
-                                  "--swift-home", args.swift_home])
+                                  "--swift-home", args.swift_home],
+                                 env=dict(os.environ, GORAV_DECL_SOURCE=_decl["source"]))
             rc_all = rc_all or rc
         return 1 if (_empty_red or rc_all) else 0
 
@@ -852,6 +902,7 @@ def main():
         product = [e for e in errs if e not in objc and e not in gaps and e not in plat and e not in casc]
 
         line = "apptarget: tree=%s sha=%s app=%s " % (tree, sha, app_dir.name)
+        line += "decl_source=%s " % _decl["source"]
         if not errs:
             line += "verdict=compiled "
         elif not product and not plat:
@@ -918,12 +969,12 @@ def main():
                                                          "yes" if ffinc else "no", stubmod)
         if stubbed:
             line += " stubbed=%s" % ",".join(sorted(stubbed))
-        if errs:
-            # cascade= is printed even when it is 0: a class that vanishes from the line cannot be
-            # checked, and the number that used to be read here was the cascade count wearing the
-            # product's name.
-            line += " product-errors=%d stub-gaps=%d objc=%d platform=%d cascade=%d" % (
-                len(product), len(gaps), len(objc), len(plat), len(casc))
+        # Printed on EVERY run, zeros included (main, 2026-12-30). It used to sit behind `if errs:`, so a
+        # clean line said nothing about these classes at all: `stub-gaps=0` and "this field is not printed"
+        # looked the same to a reader, and a class that vanishes from a line cannot be checked. The four
+        # lists are built above whether or not there are diagnostics.
+        line += " product-errors=%d stub-gaps=%d objc=%d platform=%d cascade=%d" % (
+            len(product), len(gaps), len(objc), len(plat), len(casc))
         print(line)
         if not _counts_ok:
             print("apptarget: COUNTS_INCONSISTENT - the module states add up to %d and the module count is "
