@@ -26,8 +26,8 @@ files (6 source files, `BASE-ENGINE.txt`, `EXIT.txt`, `MANIFEST.tsv`, `SHA256SUM
 
 ## Who read the bytes
 
-The gor lane, in its own worktree at 2026-12-30 17:07 +03 (`/tmp/gmain-5c73`), named with
-its resolving commands in the archive's own `BASE-ENGINE.txt` and `EXIT.txt`.
+The gor lane, in its own worktree at 2026-12-30 17:07 +03 (`/tmp/gmain-5c73`), is the seat that read these
+bytes; it is named here by the resolving commands in the archive's own `BASE-ENGINE.txt` and `EXIT.txt`.
 
 ## What this does not measure
 
