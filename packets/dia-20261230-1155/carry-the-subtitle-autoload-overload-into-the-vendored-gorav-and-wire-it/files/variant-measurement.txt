@@ -1,0 +1,23 @@
+THE LOCAL VARIANT, and why --preserve is forbidden on this card
+
+archive/gor/gorav-197d-pin.json (blob 724a46ba, 90,786 bytes, 746 lines) says it in its own words:
+
+  byte_equal_differ["Sources/GorAVSubtitles/SubtitleAutoLoad.swift"] =
+    {"ours": "bdf2a96b5fd4...", "engine": "916511c7a638...", "declared_adaptation": false}
+
+and its adaptation_reason carries "carried local variant of a vendored path" while the 25-entry declared_adaptations
+list does not contain this file. So the pin itself says: our copy differs, and the difference is NOT a declared
+adaptation.
+
+--preserve therefore silences the drift and keeps the local variant: the pin would be updated and the overload would
+still not arrive. It is not this card's tool.
+
+Before anything is overwritten, three measurements on the rig, all three written into the return:
+1. what the difference is between the lock's bytes (blob bff1b970) and today's tree file (blob b2d8f13d6eb1, 169 bytes
+   apart);
+2. how the pin's "ours" (bdf2a96b5fd4) differs from today's tree file;
+3. whether the new pin's file (blob 27d467e6) closes that difference or not.
+
+Why this is a measurement and not a formality: the local variant is undeclared but it may be a FIX. Overwriting it
+blindly deletes that fix silently, and the owner's first rule is that the working application is not broken. The card
+runs only once these three answers exist; until then the drift is a fact, not an obstacle to push aside.
