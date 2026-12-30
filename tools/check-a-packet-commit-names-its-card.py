@@ -34,12 +34,16 @@ def main():
         cell = (r.get('packet_commit') or '').strip()
         if not cell:
             continue
-        if cell.startswith('packet=none'):
+        # `packet=<sha> unnamed` keeps the sha: the packet exists and the commit carries it, but the
+        # message does not name the card. The word `none` never enters a cell - a packet that exists is
+        # not absent, and a cell that names something absent is misinformation, not a diagnosis.
+        m = re.match(r'^packet=([0-9a-f]{40})\s+unnamed$', cell)
+        if m:
             none += 1
-            reason = cell[len('packet=none'):].replace('reason=', '').strip()
-            if not reason:
-                red += 1
-                print('PACKET_CELL_NO_REASON card=%s - a bare packet=none is the blank cell wearing a word' % card)
+            continue
+        if cell.startswith('packet='):
+            red += 1
+            print('PACKET_CELL_UNREADABLE card=%s value=%s - a packet cell is packet=<40 hex> unnamed, pending:<reason>, or a bare sha' % (card, cell[:24]))
             continue
         if cell.startswith('pending:'):
             continue
@@ -65,7 +69,7 @@ def main():
     if residue > RESIDUE_CEILING:
         red += 1
         print('PACKET_RESIDUE_GREW residue=%d ceiling=%d - rows written before the cutoff may only fall' % (residue, RESIDUE_CEILING))
-    print('PACKET_NAMES_CARD checked=%d named=%d packet_none=%d residue=%d residue_ceiling=%d new_rows_unnamed=%d red=%d cutoff=%s' %
+    print('PACKET_NAMES_CARD checked=%d named=%d packet_unnamed=%d residue=%d residue_ceiling=%d new_rows_unnamed=%d red=%d cutoff=%s' %
           (checked, named, none, residue, RESIDUE_CEILING, new_rows, red, CUTOFF))
     if '--debt' in sys.argv:
         return 0
