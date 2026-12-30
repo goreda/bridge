@@ -147,10 +147,9 @@ and its output; otherwise the line is `build=NOT_RUN`.
 
 ## Payload
 
-No payload is sent. This card is read from the public bridge, at its own directory, and the lab
-measures from the tables in this card: the eleven files are pinned there by path, ref, blob, size, lines
-and sha256, and the hunk set is named as a diff between two commits rather than carried as bytes. The
-earlier plan to hand the lab a tarball over the private channel is withdrawn, and no copy is made.
+No payload enters this packet or this repository. The bytes the lab needs travel over i2i, outside
+the packet and outside this tree; SPEC.json names their identity so the lab can prove the bytes it
+received are the bytes this card was cut against.
 
 ## Acceptance and build
 

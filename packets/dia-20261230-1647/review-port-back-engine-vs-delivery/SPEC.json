@@ -7,8 +7,10 @@
  "slice": "53034522e7faed58d02d179fd854db61024382a5",
  "port_back_exit": "5c735686b6fbec50e92e80c68c28df5e6c6efc37",
  "payload": {
-  "name": "none",
-  "note": "nothing is sent: this card is read from the public bridge, at its own directory"
+  "name": "commentary-chain-53034522.tar.gz",
+  "bytes": 118625,
+  "sha256": "a0ca4dacac2904b8dc74717fdf6d8741e6fbbc37bd4052c44226fc911096ca89",
+  "travels": "i2i, outside this packet and outside this tree"
  },
  "reason": "the engine and the delivery differ in three files, and four patches sit on top of them; the return answers the gap and the new behaviour on two rows, and this packet carries the card, the manifest and the routing only - no product source enters the bridge.",
  "card_class": "review"
