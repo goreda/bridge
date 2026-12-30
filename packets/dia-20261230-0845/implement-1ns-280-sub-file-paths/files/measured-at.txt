@@ -1,0 +1,25 @@
+2026-12-30 08:45 +03
+
+Read in the croupier's clone of goreda/instinct: delivery branch mac-source-sync-20261103 at
+053d69cda9c4ffde52f35e3097c84d34f5d42c1e (git ls-remote at 08:39 and again at 08:45), export path
+archive/gor/Packages/gorav/Sources/GorAVSubtitles.
+
+base: goreda/instinct 053d69cda9 (the delivery tree)
+base-tree: archive/gor/Packages/gorav
+pin: archive/gor/Packages/gorav/Sources/GorAVSubtitles/SubtitleAutoLoad.swift
+  8300 B  171 lines  sha256 916511c7a6386df47030b9840481986bd523365294ac0c37bdc20c99d410c924
+  git blob bff1b970b94f0ea66ea2448e8f656ef0a7ce5fde
+
+The export at that commit carries 18 files, and SubtitleSidecarPlan.swift is one of them at 10,933 B.
+
+What is absent at this base, measured the same moment:
+
+  discover(forVideoPath:) at line 96 is the single entry point, and it takes no configured directory list
+  it lists only the video's own directory: line 98 deletingLastPathComponent, line 103 contentsOfDirectory
+  the configured list exists at archive/gor/Resources/vendor/mpv/mpv.conf:76, 12 entries, in this order:
+    sub;Sub;subs;Subs;subtitles;Subtitles;srt;Srt;SRT;ass;Ass;ASS
+  no file under archive/gor/Packages/gorav/Sources names sub-file-paths: git grep over Sources is empty
+  every caller passes one argument: SubtitleSidecarSession.swift:144 and autoload-tests/main.swift 30, 38, 46, 52
+
+That absence is the card. The product bytes do not travel in this packet: the bridge is public, and the lab
+receives them on the private channel and checks them against the pin above.

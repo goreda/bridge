@@ -1,0 +1,5 @@
+path	bytes	sha256	role	state	removed_by
+LANDING.txt	992	99a21224f0a061f723bfb857d738390489ac5f7baffa273a050816f85abc66b3	card	present	
+TASK.md	5731	6fe84ffef501db1587dc36a9a5e046f2040f80c2418a9a13b266b9593e550687	card	present	
+files/measured-at.txt	1526	4aedbc08598e2622b233c0494fda2ad0f204a17f5e0908d5e3ff04133eb62562	evidence	present	
+run.sh	1740	de4a6df911e58b9c2c22148f25c21184924ed564dd2ebd2bb53237f80b6f5710	evidence	present	
