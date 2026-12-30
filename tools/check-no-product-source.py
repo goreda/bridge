@@ -47,7 +47,9 @@ import re
 import sys
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
-SOURCE_EXT = {".mjs", ".js", ".ts", ".tsx", ".lua", ".c", ".h", ".rs"}
+# 2026-12-30 (main): .metal joins the list. It is read as text and passed through the same byte rule as the
+# others, so a .metal that is not text falls to MEDIA_BYTES rather than counting as source.
+SOURCE_EXT = {".mjs", ".js", ".ts", ".tsx", ".lua", ".c", ".h", ".rs", ".metal"}
 
 # A source extension over bytes that are not text is a media file wearing the extension, and the class is named
 # rather than excused (2026-12-26). The tree carried 24 of them: an FFmpeg return's HLS segments are `.ts`, and

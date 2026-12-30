@@ -54,7 +54,11 @@ _sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import gatebase  # noqa: E402
 import sys
 
-SOURCE_EXT = ('.swift', '.c', '.h', '.m', '.mm', '.mjs', '.lua')
+# 2026-12-30 (main): .metal is product source. A shader is source, and the product's own text sits inside it.
+# Measured the same day: a .metal file carrying GorAV text sat in the tree and this gate read files=13090
+# findings=0, because the extension was in neither SOURCE_EXT nor RECORD_EXT - invisible to the source test
+# and to the record scan at once. Nine .metal files were in the tree when it was measured.
+SOURCE_EXT = ('.swift', '.c', '.h', '.m', '.mm', '.mjs', '.lua', '.metal')
 RULE4_FROM = '2026-12-27'
 WIDE_PATH = re.compile(r'Sources/|\.swift|archive/gor|Packages/gorav')
 # No word boundary after the day: a dispatch stamp reads 2026-12-20T03:41, and \b between '20' and 'T' never
