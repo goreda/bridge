@@ -221,6 +221,13 @@ run_gate() {
     [ -n "$_out" ] && printf '%s\n' "$_out"
     if printf '%s\n' "$_out" | grep -qE '_(NOTHING|NO_CUT|NO_CUT_PENDING|NO_SPEC)\b'; then
         nothing=$((nothing + 1))
+        # A COUNT IS NOT A DIAGNOSIS (main, 2026-12-30 10:55): "two gates were not applicable" says nothing about which
+        # two, and a count nobody can attribute is the same noise as a count with no population. The gate names itself,
+        # and the name travels to the pass line and to the history.
+        _g="${*##*/}"
+        notapp_names="${notapp_names:-}${notapp_names:+,}$_g"
+        _reason=$(printf '%s\n' "$_out" | grep -oE '[A-Z_]+_NOTHING[^:]*: [^.]*' | head -1 | cut -c1-140)
+        notapp_reasons="${notapp_reasons:-}${notapp_reasons:+ | }${_g}: ${_reason:-no reason line printed}"
     fi
     return $_rc
 }
@@ -378,9 +385,9 @@ bash tools/land-next-offer.sh --repo "$root" || echo "LAND_QUEUE_OFFER_UNMEASURE
 # has an answer that does not depend on anyone remembering.
 notapp_file="${BRIDGE_NOT_APPLICABLE_LOG:-/workspace/bridge-rounds/GATES-NOT-APPLICABLE.tsv}"
 mkdir -p "$(dirname "$notapp_file")" 2>/dev/null || true
-[ -s "$notapp_file" ] || printf 'at\tbase\tgates_ran\tgates_not_applicable\thead\n' >> "$notapp_file" 2>/dev/null || true
-printf '%s\t%s\t%s\t%s\t%s\n' "$(date -Iseconds)" "$(git rev-parse --short HEAD)" "$gates" "$nothing" \
-    "$(git log -1 --format=%s | cut -c1-80)" >> "$notapp_file" 2>/dev/null || true
-echo "PREPUSH_OK gates_ran=$gates gates_not_applicable=$nothing history=$notapp_file - the exit reads the gates, and a "
+[ -s "$notapp_file" ] || printf 'at\tbase\tgates_ran\tgates_not_applicable\tnames\thead\n' >> "$notapp_file" 2>/dev/null || true
+printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(date -Iseconds)" "$(git rev-parse --short HEAD)" "$gates" "$nothing" \
+    "${notapp_names:-none}" "$(git log -1 --format=%s | cut -c1-80)" >> "$notapp_file" 2>/dev/null || true
+echo "PREPUSH_OK gates_ran=$gates gates_not_applicable=$nothing gates_not_applicable_names=${notapp_names:-none} history=$notapp_file - the exit reads the gates, and a "
 echo "  not-applicable count above zero means that many gates had nothing to judge: their lines name what they did not measure"
 
