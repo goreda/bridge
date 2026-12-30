@@ -328,6 +328,14 @@ def read_identity():
     return seen
 
 
+
+# 2026-12-30 (main): a manifest hash in the certificate file is not a locator. It names the bytes THIS commit
+# publishes - the certificate's own subject - and the locator rule forbids pointing at something the reader cannot
+# reach, not at yourself. The exemption is one file and one column, and the gate's own test carries the arms that keep
+# it there: the same digest in another file, or in another column of this file, is still a finding.
+CERTIFICATE_SURFACE = 'docs/bridge/PRIVACY-CERTIFICATES.tsv'
+CERTIFICATE_COLUMN = 'manifest_sha256'
+
 def measure(files):
     """{surface: [(line, column, kind, token)]} - the locators this tree cannot open, per surface."""
     per_surface = {}
@@ -381,6 +389,7 @@ def measure(files):
                         if kind == 'hex' and tok not in reachable}
     product_short = in_product(short_unresolved)
     findings = {}
+    cert_exempt = 0
     for rel, hits in per_surface.items():
         for n, col, kind, tok in hits:
             if kind == 'hex' and tok in reachable:
@@ -394,7 +403,15 @@ def measure(files):
                 continue
             if kind == 'sha256' and tok in digests:
                 continue
+            if kind == 'sha256' and rel == CERTIFICATE_SURFACE and col == CERTIFICATE_COLUMN:
+                cert_exempt += 1
+                continue
             findings.setdefault(rel, []).append((n, col, kind, tok))
+    if cert_exempt:
+        print('PUBLIC_LOCATORS_CERTIFICATE_EXEMPT surface=%s column=%s tokens=%d - a manifest hash names the '
+              'bytes this commit publishes, so it points at itself and not at something the reader cannot '
+              'reach; the gate\'s own test carries the arms that keep the exemption to this file and this '
+              'column' % (CERTIFICATE_SURFACE, CERTIFICATE_COLUMN, cert_exempt))
     bridge_short = {t for hits in per_surface.values() for (_, _, k, t) in hits if k == 'hex'} & reachable
     print('PUBLIC_LOCATORS_HEX_CLASSES short_hex=%d product=%d bridge=%d neither=%d'
           % (len(short_unresolved) + len(bridge_short), len(product_short), len(bridge_short),

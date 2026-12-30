@@ -195,7 +195,47 @@ if not ok:
     fails += 1
 shutil.rmtree(d, ignore_errors=True)
 
-print('checks=18 fails=%d' % fails)
+checks = 18
+
+# The certificate exemption (main, 2026-12-30): a manifest hash in the certificate file names the bytes this commit
+# publishes, so the locator rule has no subject there. An exemption without arms is a hole with the gate's name on it,
+# so the two arms below are the ones that keep it to one file and one column.
+DIGEST = 'a' * 64
+d = build({'docs/bridge/PRIVACY-CERTIFICATES.tsv':
+           'manifest_sha256\tlist_version\tvalues_checked\tclasses\tresult\tissued_at\tissued_by\tpaths\n'
+           '%s\t1\t12\tnone\tclean\t2026-12-30T00:00:00Z\tdesk\t3\n' % DIGEST},
+          ceiling=[('docs/bridge/PRIVACY-CERTIFICATES.tsv', 0, 0)])
+out = arm('a manifest hash in the certificate file is not a locator', d, 0, ['PUBLIC_LOCATORS_OK'])
+checks += 1
+ok = 'PUBLIC_LOCATORS_CERTIFICATE_EXEMPT' in out
+checks += 1
+print('OK the exemption says what it exempted' if ok else 'FAIL the exemption is silent')
+if not ok:
+    fails += 1
+
+d = build({'docs/bridge/OTHER.md': 'a record naming %s\n' % DIGEST},
+          ceiling=[('docs/bridge/OTHER.md', 0, 0)])
+out = arm('the same digest in another file is still a finding', d, 1, ['LOCATOR_SHA256'])
+checks += 1
+ok = 'PUBLIC_LOCATORS_CERTIFICATE_EXEMPT' not in out
+checks += 1
+print('OK another file gets no exemption' if ok else 'FAIL another file was exempted too')
+if not ok:
+    fails += 1
+
+d = build({'docs/bridge/PRIVACY-CERTIFICATES.tsv':
+           'manifest_sha256\tlist_version\tvalues_checked\tclasses\tresult\tissued_at\tissued_by\tpaths\n'
+           'b\t1\t12\tnone\t%s\t2026-12-30T00:00:00Z\tdesk\t3\n' % DIGEST},
+          ceiling=[('docs/bridge/PRIVACY-CERTIFICATES.tsv', 0, 0)])
+out = arm('the same digest in another column of the certificate file is still a finding', d, 1, ['LOCATOR_SHA256'])
+checks += 1
+ok = 'PUBLIC_LOCATORS_CERTIFICATE_EXEMPT' not in out
+checks += 1
+print('OK another column gets no exemption' if ok else 'FAIL another column was exempted too')
+if not ok:
+    fails += 1
+
+print('checks=%d fails=%d' % (checks, fails))
 if fails:
     print('SELFTEST_FAIL')
     sys.exit(1)

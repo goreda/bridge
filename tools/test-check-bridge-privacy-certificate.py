@@ -13,9 +13,10 @@ intake-actually-asks    A return carrying one of the private list's values, in a
 
 Run: python3 tools/test-check-bridge-privacy-certificate.py
 
-It prints one line per clause with its own counts, then SELFTEST_OK clauses=3 pass=3. A clause that could not
+It prints one line per clause with its own counts, then SELFTEST_OK clauses=4 pass=4. A clause that could not
 measure prints NOT_RUN and the run is not green: a clause that measured nothing has not passed.
 """
+import hashlib
 import os
 import shutil
 import subprocess
@@ -56,9 +57,18 @@ def make_payload(base, files):
     return base
 
 
+def block_sha(path):
+    with open(path, encoding='utf-8') as f:
+        lines = [ln.rstrip('\n') for ln in f if ln.strip() and not ln.lstrip().startswith('#')]
+    return hashlib.sha256(''.join(ln + '\n' for ln in lines).encode('utf-8')).hexdigest()
+
+
 def fixture_list(base, version=7, value=SYNTHETIC):
+    """A list and the identity record that sits beside it: the version, the value count, and the block hash."""
     path = os.path.join(base, 'private-values.tsv')
     write(path, '# version: %d\n%s\tfixture card\tfixture class\n' % (version, value))
+    record = os.path.join(base, 'RESTRICTED-VALUES.version.tsv')
+    write(record, '# version\tvalues_sha256\tvalues_checked\n%d\t%s\t1\n' % (version, block_sha(path)))
     return path
 
 
@@ -189,6 +199,43 @@ def clause_intake_actually_asks(base):
     return checks, passed, notes
 
 
+def clause_version_guard(base):
+    """The version is a claim, so it is checked: a value that moves without the version moving is red, and the same
+    value with the version raised passes. Without this arm the version line is decoration."""
+    checks, passed, notes = 0, 0, []
+    lst = fixture_list(base, version=1)
+    record = os.path.join(base, 'RESTRICTED-VALUES.version.tsv')
+    payload = make_payload(os.path.join(base, 'guard-payload'), {'a.txt': 'clean line\n'})
+    root = os.path.join(base, 'guard-tree')
+
+    rc, out = run([sys.executable, CHECKER, '--certificate', payload, '--root', root, '--values', lst], cwd=base)
+    checks += 1
+    if rc == 0 and 'CERTIFICATE_ISSUED' in out:
+        passed += 1
+    else:
+        notes.append('a list whose block matches its record did not certify rc=%d' % rc)
+
+    # The value moves, the version does not: this is the red the version exists for.
+    write(lst, '# version: 1\nSYNTHETIC-VALUE-MOVED-9A2B\tfixture card\tfixture class\n')
+    rc, out = run([sys.executable, CHECKER, '--certificate', payload, '--root', root, '--values', lst], cwd=base)
+    checks += 1
+    if rc == 1 and 'CERTIFICATE_LIST_CHANGED_WITHOUT_VERSION' in out:
+        passed += 1
+    else:
+        notes.append('a value that moved without the version moving was not refused rc=%d' % rc)
+
+    # The same change with the version raised in both places: green again.
+    write(lst, '# version: 2\nSYNTHETIC-VALUE-MOVED-9A2B\tfixture card\tfixture class\n')
+    write(record, '# version\tvalues_sha256\tvalues_checked\n2\t%s\t1\n' % block_sha(lst))
+    rc, out = run([sys.executable, CHECKER, '--certificate', payload, '--root', root, '--values', lst], cwd=base)
+    checks += 1
+    if rc == 0 and 'CERTIFICATE_ISSUED' in out:
+        passed += 1
+    else:
+        notes.append('a raised version with a matching record did not certify rc=%d' % rc)
+    return checks, passed, notes
+
+
 def main():
     base = tempfile.mkdtemp(prefix='certificate-selftest-')
     total_checks = 0
@@ -208,6 +255,14 @@ def main():
         clauses += 1
         ok_clauses += 1 if checks and passed == checks else 0
         print('CLAUSE mutant checks=%d pass=%d verdict=%s%s'
+              % (checks, passed, 'PASS' if checks and passed == checks else 'FAIL',
+                 '' if passed == checks else ' - ' + '; '.join(notes)))
+
+        checks, passed, notes = clause_version_guard(base)
+        total_checks += checks
+        clauses += 1
+        ok_clauses += 1 if checks and passed == checks else 0
+        print('CLAUSE version-guard checks=%d pass=%d verdict=%s%s'
               % (checks, passed, 'PASS' if checks and passed == checks else 'FAIL',
                  '' if passed == checks else ' - ' + '; '.join(notes)))
 

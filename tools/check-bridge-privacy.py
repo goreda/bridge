@@ -570,6 +570,84 @@ def read_certificates(root):
     return rows
 
 
+
+def values_block_sha256(path):
+    """The sha256 of the list's value block: every non-comment, non-blank line, in order.
+
+    This is a hash of the private list, and it is computed only on the private side, compared only against the record
+    that sits beside the list, and never written into this repository. What the bridge publishes is the integer.
+    """
+    if not path:
+        return None
+    try:
+        with open(path, encoding='utf-8') as f:
+            lines = [ln.rstrip('\n') for ln in f if ln.strip() and not ln.lstrip().startswith('#')]
+    except OSError:
+        return None
+    return hashlib.sha256(''.join(ln + '\n' for ln in lines).encode('utf-8')).hexdigest()
+
+
+def list_record_path(values_path):
+    """Where the list's identity record lives: beside the list, unless the environment names another path."""
+    named = os.environ.get('BRIDGE_PRIVACY_VALUES_RECORD', '').strip()
+    if named:
+        return named
+    if not values_path:
+        return ''
+    return os.path.join(os.path.dirname(os.path.abspath(values_path)), 'RESTRICTED-VALUES.version.tsv')
+
+
+def read_list_record(path):
+    """(version, values_sha256, values_checked) from the record beside the list, or None."""
+    if not path:
+        return None
+    try:
+        with open(path, encoding='utf-8') as f:
+            for line in f:
+                if not line.strip() or line.lstrip().startswith('#'):
+                    continue
+                cells = line.rstrip('\n').split('\t')
+                if len(cells) >= 3 and cells[0].strip().isdigit():
+                    return int(cells[0]), cells[1].strip(), cells[2].strip()
+    except OSError:
+        return None
+    return None
+
+
+def version_guard(values_path, version, values):
+    """The list's version is a claim, so it is checked, not trusted.
+
+    The record beside the list carries the version, the value count and the sha256 of the value block as they stood
+    when that version was written. If the block changed and the version did not, the list is claiming an identity it
+    no longer has, and every certificate issued against it would claim a freshness it does not have either. That is a
+    refusal here, not a review note.
+    """
+    record_path = list_record_path(values_path)
+    record = read_list_record(record_path)
+    if record is None:
+        return ('CERTIFICATE_NO_LIST_RECORD path=%s - the list carries no identity record beside it, so a version '
+                'cannot be checked against the bytes it names. Write %s with `version<TAB>values_sha256<TAB>'
+                'values_checked` for the list as it stands.' % (record_path or '(unset)', record_path or '(unset)'))
+    rec_version, rec_sha, rec_count = record
+    block = values_block_sha256(values_path)
+    if block is None:
+        return ('CERTIFICATE_NO_LIST_BLOCK path=%s - the value block could not be read' % values_path)
+    if rec_version != version:
+        return ('CERTIFICATE_LIST_VERSION_MISMATCH list_version=%d record_version=%d - the list and its record '
+                'disagree about which list this is, so a certificate could name either one'
+                % (version, rec_version))
+    if block != rec_sha:
+        return ('CERTIFICATE_LIST_CHANGED_WITHOUT_VERSION list_version=%d values_checked=%d record_checked=%s - the '
+                'value block changed and the version did not. Raise the version in the list and in its record '
+                'together; a version that does not move when the values move is a version that says nothing'
+                % (version, len(values), rec_count))
+    if str(len(values)) != rec_count:
+        return ('CERTIFICATE_LIST_COUNT_MISMATCH values_checked=%d record_checked=%s at list_version=%d - the block '
+                'hash matches but the count does not, so one of the two numbers is stale'
+                % (len(values), rec_count, version))
+    return None
+
+
 def certificate_mode(a):
     """Intake: judge the payload against the private list and append a certificate bound to its bytes."""
     payload = a.certificate
@@ -590,6 +668,10 @@ def certificate_mode(a):
               'could not be checked against the list later. Add a `# version: <integer>` line to the list and raise '
               'it when the list changes; that integer is the only thing about the list that may be published.'
               % values_path)
+        return 1
+    guard = version_guard(values_path, version, values)
+    if guard:
+        print(guard)
         return 1
     if not payload_files(payload):
         print('CERTIFICATE_NO_INPUT no regular file under %s' % payload)
