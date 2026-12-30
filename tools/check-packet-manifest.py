@@ -447,9 +447,21 @@ if changed:
     for _line in _out.split("\n"):
         _parts = _line.split("/")
         if len(_parts) >= 3 and _parts[0] == "packets":
-            _d = root / "/".join(_parts[:3])
-            if _d.is_dir():
-                _dirs.add(_d)
+            # THE PACKET IS THE NEAREST DIRECTORY THAT CARRIES A MANIFEST.tsv (main, 2026-12-30 10:20): a card nested
+            # one level deeper than packets/<dia>/<card>/ made the fixed three-part cut name its container, and the
+            # gate then refused `packets/<dia>/cards` for a MANIFEST it was never meant to hold. Walking up to the
+            # nearest manifest reads the nested layout and the flat one with one rule.
+            _cand = root / "/".join(_parts[:-1])
+            _chosen = None
+            while str(_cand).startswith(str(root / "packets")) and _cand != root / "packets":
+                if (_cand / "MANIFEST.tsv").exists():
+                    _chosen = _cand
+                    break
+                _cand = _cand.parent
+            if _chosen is None:
+                _chosen = root / "/".join(_parts[:3])
+            if _chosen.is_dir():
+                _dirs.add(_chosen)
     dirs = sorted(str(d) for d in _dirs)
     if not dirs:
         print("PACKET_MANIFEST_NOTHING_TO_MEASURE scope=changed packets=0 - this push carries no packet, so this gate "
