@@ -1,0 +1,3 @@
+source	shipped_file	lines	bytes	sha256	what
+goreda/bridge 405b45148d821fae026790cfcb382c4db4036a15	packets/dia-20261220-0523/cards/gorav-playbackcore-blob/MANIFEST.tsv	6	495	66f61062835f1c912275516f337792b9180fc96ebc1555cbfdfc971e7b61ae79	the manifest this card regenerates, as it stands at that commit: 5 rows, and its stale rows are the card's measurement
+goreda/bridge 405b45148d821fae026790cfcb382c4db4036a15	packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/MANIFEST.tsv	6	492	5cfc3bd5fbbc92c5c1de6970160ebf70e2a3ef64a6009316fa3e8c5ef63f8fa4	the manifest this card regenerates, as it stands at that commit: 5 rows, and its stale rows are the card's measurement

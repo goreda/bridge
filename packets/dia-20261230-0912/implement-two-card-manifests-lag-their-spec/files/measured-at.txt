@@ -1,0 +1,8 @@
+measured at 2026-12-30T09:12:00+03:00 by the croupier, at bridge tip 405b45148d821fae026790cfcb382c4db4036a15
+scope: two card directories under packets/dia-20261220-0523/cards/ and the MANIFEST.tsv in each, read against the bytes beside them
+gorav-playbackcore-blob SPEC.md: manifest 1,246 B f72e804238b818526104309e785a189117ebd1c58c717b7dff0e8623d26038a7; disk 1,226 B df1505f99823c55ffab2a1df16b7cf198a8c62a32a55b7a65cdb2c7358b274d1
+gorav-playbackcore-blob files/pins.tsv: manifest 138 B 8a1aecd539188524173ac9e072cec4dc5192b622ef375d6fa5bd6bc1043f235c; disk 112 B 14be25378701809cb11b25ac1be7c89d0ef0645ccede1181821e95ca1f92ce86
+middots-main-sha-ref-binding SPEC.md: manifest 1,243 B d377bb041bdfc5a6fd6ff42ed4a3f7063ab92a877db77bc028058368ceb4d730; disk 1,223 B 0b8b4146b10440a97d7aa61336ffd88ceb37d233e5f848ddf0f0a0aa1ade7c8e
+middots-main-sha-ref-binding files/pins.tsv: manifest 138 B 12e8516516de68b99881a3f1857fef78e8e450e3bac3de57a306797aea0b026d; disk 112 B c765746fa5b06fe154a06e32309672b4bd5c7f372602e339a3371c3efc5806ca
+middots-main-sha-ref-binding LEDGER-NOTE.md: 190 B 928c4496597ee0ea9abc3eaa7b83ea7af675767c8c0f4427166a498f4195c25c on disk, no row in that directory's MANIFEST.tsv
+the run's own line at that moment: CARD_MANIFEST_RED cards=2 rows=10 mismatch=9

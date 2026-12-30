@@ -1,0 +1,6 @@
+{
+"integrator": "desk",
+"target_tree": "bridge",
+"kind": "report",
+"reason": "the defect and the fix are both in goreda/bridge, and the desk is the seat that applies it, so the packet ships no patch: the deliverable is the measurement of two card manifests whose rows name bytes that are not on disk, plus the rule the fix has to satisfy. The two files regenerated are packets/dia-20261220-0523/cards/gorav-playbackcore-blob/MANIFEST.tsv and packets/dia-20261220-0523/cards/middots-main-sha-ref-binding/MANIFEST.tsv, and the check that must read a nested cards/ directory is tools/check-packet-manifest.py."
+}
