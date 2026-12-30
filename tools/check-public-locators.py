@@ -398,6 +398,24 @@ def measure(files):
             for p in PACKET_PATH.findall(cell):
                 per_surface.setdefault(rel, []).append((n, col, 'packet', p))
                 packets.add(p)
+    # A table keeps the owner and the repository in two columns, so `goreda` and `gorav` name one repository between
+    # them. The row names it; a rule that reads one cell asks a narrower question than the rule says.
+    _vis_probe = repo_visibility()
+    _owners = {k.split('/')[0] for k in _vis_probe}
+    for _path in files:
+        try:
+            _lines = (ROOT / str(_path)).read_text(encoding='utf-8', errors='replace').split('\n')
+        except OSError:
+            continue
+        for _n, _ln in enumerate(_lines, 1):
+            _cells = [c.strip() for c in _ln.split('\t')]
+            _here = [c for c in _cells if c in _owners]
+            if not _here:
+                continue
+            for _o in _here:
+                for _c in _cells:
+                    if '%s/%s' % (_o, _c) in _vis_probe:
+                        line_repos.setdefault((str(_path), _n), set()).add('%s/%s' % (_o, _c))
     reachable = resolvable(tokens)
     # A digest resolves when a file this tree carries hashes to it.
     import hashlib

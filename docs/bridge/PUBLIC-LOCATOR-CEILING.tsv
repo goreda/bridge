@@ -261,3 +261,7 @@ TOTAL	15648	6308
 #                            locators, not longer; this one occurrence is the digest the packet already publishes in
 #                            BASE-SHA256.txt.
 #   new total       15648   and from here it only goes down
+# docs/DISPATCH.tsv carries 0 SURFACE locators, measured 2026-12-30 after the four-bucket split: a sha in a
+# private repository the row names is a citation and a sha256 is a digest, and neither is an address, so
+# neither is counted here. The row is a ceiling and may only go down; it is not a licence to add one.
+docs/DISPATCH.tsv	0	0
