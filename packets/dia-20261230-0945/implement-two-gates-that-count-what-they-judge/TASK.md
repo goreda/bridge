@@ -30,7 +30,7 @@ a rule that is green over 1 row is one edit away from being green over none. The
     DISPATCH.tsv LANDED_NOT_BUILT implement-1ns-280-sub-file-paths status=landed written 2026-12-30T08:45:00+03:00 and no build verdict exists: from the cutoff that row is `pushed-unbuilt`, not `landed`
     LANDED_BUILT_RED landed_rows=14 findings=16
 
-Two landed rows have no marker line at all, and the gate's own sentence says why that is a finding: the claim cannot
+Ten landed rows have no marker line the gate can find, and the gate's own sentence says why that is a finding: the claim cannot
 be re-measured from here. The marker search is bound to one file, so a row whose marker lives anywhere else reads as
 unmarked. And this gate is wired into no run - `tools/bridge-prepush.sh` does not call it, and `tools/test-gate-mutants.py`
 is the only other file that names it - so its red is seen by whoever runs it by hand.
@@ -43,7 +43,7 @@ is the only other file that names it - so its red is seen by whoever runs it by 
 2. `check-landed-built.py` finds a marker by the rule the record states, not by one file: a row may name its marker
    where the marker actually is, and a row that names none is a finding by name - not every row in the ledger read as
    unmarked because the search started in a file that does not hold them.
-3. `check-landed-built.py` is wired into a run, or the card states in one sentence why it stays out - a gate nobody
+3. `check-landed-built.py` is wired into a run, or the card names the run it joins - prepush or a round step - because a gate nobody
    calls is a gate whose red is a fact nobody reads.
 
 ## Acceptance
