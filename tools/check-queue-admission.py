@@ -458,8 +458,27 @@ def main(argv):
               "run cannot be read" % (len(dirs), legacy, len(unknown), ok, red, n_closed))
         return 2
     if unknown:
+        # A NUMBER WITHOUT ITS POPULATION IS NOISE, NOT A FINDING (main, 2026-12-30 10:05), and a population typed into
+        # the source is wrong a week later (10:06): the desk's 1,131 was a snapshot taken on 29 Dec and the tree held
+        # 1,140 this morning. So every count here is computed at run time, at the level it is counted at, and the two
+        # levels are printed side by side rather than as one number.
+        import re as _re
+        _cut = sorted({os.path.dirname(d.rstrip("/")) for d in dirs})
+        _dated = [c for c in _cut if _re.match(r"^dia-\d{8}-\d{4}$", os.path.basename(c))]
+        _undated = [c for c in _cut if c not in _dated]
+        _names = [os.path.basename(c) for c in _undated]
+        _fam_nnn = sum(1 for c in _undated if _re.match(r"^\d{3,4}[a-z]?-", os.path.basename(c)))
+        _fam_w = sum(1 for c in _undated if _re.match(r"^[wW]-", os.path.basename(c)))
         print("QUEUE_UNKNOWN_PACKETS %d of %d carry no readable cut date, so they enter no verdict: %s"
               % (len(unknown), len(dirs), ", ".join(sorted(unknown)[:8]) + (" ..." if len(unknown) > 8 else "")))
+        print("QUEUE_UNKNOWN_POPULATION population=card directories under packets/<stamp>/<card>/ counted by this gate=%d "
+              "unknown=%d | cut-dir level, counted at packets/<stamp>: cut_dirs=%d dated=%d undated=%d "
+              "dated_regime_start=%s undated_range_by_name=%s..%s families=NNN(N)x-<slug>:%d w-/W-<slug>:%d | "
+              "this is a BASELINE of directories that predate the dated regime, not a live risk: no verdict is drawn "
+              "from them and no cut date is invented for them"
+              % (len(dirs), len(unknown), len(_cut), len(_dated), len(_undated),
+                 (os.path.basename(_dated[0]) if _dated else "none"),
+                 (sorted(_names)[0] if _names else "none"), (sorted(_names)[-1] if _names else "none"), _fam_nnn, _fam_w))
     write_log(root, ok + red + n_closed, ok, red, legacy, by_patch, by_report, by_delivery)
     findings, oldest_h = record_and_judge(refusals, full_run)
     # THE VERDICT LINE CARRIES THE VERDICT (main, 2026-12-28 16:23): the exit reads `red`, and this line also printed
