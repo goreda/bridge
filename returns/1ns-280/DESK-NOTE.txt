@@ -16,9 +16,8 @@ ff967210fbe24d88203310ad826d27aed71bc159103c1e49084d2f4f00dd6089, autoload-tests
 1ef376902f97ed746d73763da950b17a4ee68da5a4050f40df9b7484d7d43c0c, run.log
 860794ffdc6f5bf6304ff4eab7a8e86d15ca8410419a3e268136d80b65ce0b74.
 
-The bytes remain retrievable from commit 405b4514 in this repository's history; removing the file from
-the tree does not remove it from that commit. The line is here so the removal cannot be read as the
-bytes being gone: what changed on 2026-12-30 is where the archive sits, not whether it exists.
+The archive was published in this tree for part of 2026-12-30 and removed the same day. This
+repository's history was not rewritten, and this note does not point at the historical copy.
 
 The run, as its own log states it: the shipped configuration was read; one arm is NOT_RUN, and the
 run closes with ALL_CHECKS_PASS n=16. The NOT_RUN arm is not counted in the 16, which is the correct

@@ -3,5 +3,5 @@
 # digest. It was published in this tree for part of 2026-12-30 and removed the same day: this repository is public
 # and carries no product source (owner, 2026-12-25). sha256sum -c reads no line here and that is correct - no file
 # in this directory is a checksum subject any more.
-# The bytes remain retrievable from commit 405b4514 in this repository's history; removing the file from the tree
-# does not remove it from that commit. This line is here so the removal cannot be read as the bytes being gone.
+# The archive was published in this tree for part of 2026-12-30 and removed the same day. This repository's
+# history was not rewritten, and this note does not point at the historical copy.
