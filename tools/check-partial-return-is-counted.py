@@ -29,7 +29,7 @@ import pathlib
 import re
 import sys
 
-PARTIAL_TOKEN = re.compile(r"partial\((\d+)\)")
+PARTIAL_TOKEN = re.compile(r"partial\((\d+|unknown)\)")
 OPEN_FIELD = re.compile(r"\bopen=(\d+)\b")
 # 2026-12-30 (main): a record may name the absence of a count instead of leaving a silent gap:
 # `open=unknown reason=<text>`. It is a value that says what it does not have, so it passes and is
@@ -81,7 +81,7 @@ def main():
     recs = returns_records(args.returns)
 
     returned = marked = 0
-    missing, mismatched, no_source, no_source_named, stray = [], [], [], [], []
+    missing, mismatched, no_source, no_source_named, unnamed, stray = [], [], [], [], [], []
 
     for r in rows:
         if len(r) != len(head):
@@ -107,7 +107,14 @@ def main():
             continue
         if open_count is None:
             if named:
-                no_source_named.append((card, "the record names the absence of a count"))
+                # 2026-12-30 (main): the escape is legitimate, and the escape carries its NAME on the row too.
+                # A record that says `open=unknown reason=...` and a cell that says only `returned` leaves the
+                # reader of the status column believing the card is answered, so that shape is a red now.
+                if token and token.group(1) == 'unknown':
+                    no_source_named.append((card, "the record names the absence of a count and the cell says so"))
+                else:
+                    unnamed.append((card, "the record names the absence of a count and the status cell does not "
+                                          "carry partial(unknown)"))
             else:
                 no_source.append((card, "the record says PARTIAL and carries neither open=<n> nor open=unknown reason=<text>"))
             continue
@@ -116,7 +123,7 @@ def main():
                             % (open_count, open_count)))
             continue
         marked += 1
-        if int(token.group(1)) != open_count:
+        if token.group(1) == 'unknown' or int(token.group(1)) != open_count:
             mismatched.append((card, "status partial(%s) against the record's open=%d"
                                % (token.group(1), open_count)))
 
@@ -128,14 +135,16 @@ def main():
         print("PARTIAL_COUNT_HAS_NO_SOURCE %s (%s)" % (card, why))
     for card, why in no_source_named:
         print("PARTIAL_COUNT_SOURCE_NAMED %s (%s)" % (card, why))
+    for card, why in unnamed:
+        print("PARTIAL_COUNT_NAMED_BUT_UNMARKED %s (%s)" % (card, why))
     for card, why in stray:
         print("PARTIAL_COUNT_WITHOUT_RETURN %s (%s)" % (card, why))
 
     print("PARTIAL_COUNT rows_returned=%d records_partial=%d marked=%d missing=%d mismatched=%d "
-          "no_source=%d no_source_named=%d stray=%d"
+          "no_source=%d no_source_named=%d unnamed=%d stray=%d"
           % (returned, sum(1 for v in recs.values() if v[0]), marked, len(missing),
-             len(mismatched), len(no_source), len(no_source_named), len(stray)))
-    return 1 if (missing or mismatched or no_source or stray) else 0
+             len(mismatched), len(no_source), len(no_source_named), len(unnamed), len(stray)))
+    return 1 if (missing or mismatched or no_source or unnamed or stray) else 0
 
 
 if __name__ == "__main__":

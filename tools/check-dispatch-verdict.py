@@ -36,14 +36,14 @@ SUPERSEDED_CUTOFF = '2026-12-29T11:14:00+03:00'
 # word, a single space, `partial(`, digits, `)`. `returned` passes, `returned partial(5)` passes,
 # `returned partial(abc)` and `returned partial(5) extra` do not - they are not a status, and a cell that is not a
 # status must fail as one rather than be read for the word it starts with.
-PARTIAL_SUFFIX = re.compile(r'^(\S+) partial\((\d+)\)$')
+PARTIAL_SUFFIX = re.compile(r'^(\S+) partial\((\d+|unknown)\)$')
 
 
 def split_status(cell):
-    """(base word, partial count or None). Only the one suffix form is recognised."""
+    """(base word, partial count, 'unknown' or None). Only the one suffix form is recognised."""
     m = PARTIAL_SUFFIX.match(cell.strip())
     if m:
-        return m.group(1), int(m.group(2))
+        return m.group(1), (m.group(2) if m.group(2) == 'unknown' else int(m.group(2)))
     return cell.strip(), None
 
 # 2026-12-30 (main, 11:33): `cut` was a missing WORD, not a made-up value - a card that is cut and has no return yet
@@ -235,7 +235,7 @@ def main():
             findings.append('%s:%d ROW_SHORT %d cells' % (a.dispatch, n, len(cells)))
             continue
         card, landing = cells[0], cells[li].strip()
-        status, partial_open = split_status(cells[ci])
+        status, _ = split_status(cells[ci])  # the count is read by tools/check-partial-return-is-counted.py
         verified = cells[vi].strip() if vi is not None and len(cells) > vi else ''
         # every published cell except the Bridge pin columns is scanned for a hex fragment: twice tonight a
         # column was closed while another still carried one, and a check that watches one field watches nothing.
