@@ -87,7 +87,9 @@ card was measured against, and the Bridge is public. The gate looks at the field
 A pin is bare forty hex. Until 2026-12-29 nothing on the row said which repository that commit belongs to, and no
 seat could answer for all of them: the same rows measured `unexplained=615` in a clone with forty refs and 54 in a
 clone that had fetched more objects, because a pin from another repository is simply absent here. `pin_tree` names
-the tree per row.
+the tree per row. Column 24 - the ledger's last two cells are `pin_tree` (24) and `writer` (25), and every gate reads
+them by the header's own name rather than by position, so a row written before either column existed answers nothing
+instead of answering `-`.
 
 Three values, and no blank:
 
