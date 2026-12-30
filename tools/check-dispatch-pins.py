@@ -375,7 +375,10 @@ def baseline(trusted_ref, trusted_name, card, previous_card, label="goreda/bridg
     if not HEX40.match(row["landing_commit"]):
         return None, "missing", ["DEBT_LANDING_COMMIT_EMPTY %r" % row["landing_commit"]]
     if row["landing_verified"] != "witnessed":
-        return None, "missing", ["DEBT_LANDING_NOT_WITNESSED landing_verified=%r" % row["landing_verified"]]
+        return None, "missing", ["DEBT_LANDING_NOT_WITNESSED landing_verified=%r (this gate requires "
+                                   "`witnessed` specifically - a stricter subset of the column's "
+                                   "closed set, which also reads `recorded` and `yes` as verified; "
+                                   "tools/landing_verified.py holds the set)" % row["landing_verified"]]
     if not row["verified_at"]:
         return None, "missing", ["DEBT_VERIFIED_AT_EMPTY - the row must carry the time the witness line was read"]
     anc = subprocess.run(["git", "merge-base", "--is-ancestor", row["landing_commit"], trusted_ref], cwd=REPO,

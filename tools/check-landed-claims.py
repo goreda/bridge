@@ -32,6 +32,7 @@ import datetime
 import pathlib
 import re
 import sys
+import landing_verified as lv  # noqa: E402  (tools/ is the script directory)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DISPATCH = ROOT / 'docs' / 'DISPATCH.tsv'
@@ -64,6 +65,7 @@ def main(argv):
     quiet = '--quiet' in argv
     now = datetime.datetime.now(datetime.timezone.utc)
     bad, pending, stale, landed, unmarked = [], 0, [], 0, []
+    unknown_verified = []  # a landing_verified word outside the closed set: named, never read as absent
     unstated = []  # a cannot-land-here row whose reason is not in the cell; counted apart from `bad`, because
                   # `bad` means landed-without-commit and a label that covers two populations stops describing either.
     witnessed = 0  # 2026-12-27: a landing a named lane measured, with no record to point at. Counted
@@ -86,7 +88,9 @@ def main(argv):
     for n, r in rows():
         acc = r.get('acceptance', '')
         verified = r.get('landing_verified', '')
-        if r.get('status') == 'landed' and verified not in ('yes', 'recorded', 'witnessed'):
+        if lv.classify(verified) == 'unknown':
+            unknown_verified.append((n, r))
+        if r.get('status') == 'landed' and lv.classify(verified) != 'verified':
             bad.append((n, r))
         # `landed` counts the rows that name a landing commit, whatever their acceptance cell says. Counting only
         # the rows whose acceptance cell already agrees is how a counter reports a subset and calls it a total
@@ -137,6 +141,10 @@ def main(argv):
             named = r.get('status') in NOT_WAITING or bool(BLOCKED_WORDS.search(r.get('verdict_source', '')))
             if age >= days and not named:
                 stale.append((age, n, r.get('card', '')))
+    for n, r in unknown_verified:
+        print('LANDED_VERIFIED_UNKNOWN line=%d %s: landing_verified=%r is not one of %s - the column has one '
+              'closed set (tools/landing_verified.py), and a word outside it is neither verified nor unverified'
+              % (n, r.get('card', ''), r.get('landing_verified', ''), ', '.join(lv.VALUES)))
     for n, r in bad:
         print('LANDED_CLAIM line=%d %s: status says landed and carries no verification record (landing_verified=yes|recorded|witnessed)'
               % (n, r.get('card', '')))
@@ -156,10 +164,11 @@ def main(argv):
     print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_verification=%d accepted_pending_landing=%d pending_measurement=%d stale_pin=%d no_ledger=%d nothing_to_land=%d unmeasurable_here=%d cannot_land_here=%d '
           'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d'
           % (landed, witnessed, len(bad), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, cannot_land_here, len(stale), days, oldest, len(unj)))
-    if bad or unstated:
-        print('LANDED_CLAIMS_RED landed_without_verification=%d cannot_land_unstated=%d' % (len(bad), len(unstated)))
+    if bad or unstated or unknown_verified:
+        print('LANDED_CLAIMS_RED landed_without_verification=%d cannot_land_unstated=%d landing_verified_unknown=%d'
+              % (len(bad), len(unstated), len(unknown_verified)))
     else:
-        print('LANDED_CLAIMS_OK landed_without_verification=0 cannot_land_unstated=0')
+        print('LANDED_CLAIMS_OK landed_without_verification=0 cannot_land_unstated=0 landing_verified_unknown=0')
     return 1 if (bad or unstated) else 0
 
 
