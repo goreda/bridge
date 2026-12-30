@@ -32,6 +32,22 @@ turns it red and the red was watched, not assumed.
 A gate bound to a list is not bound until it has been seen red. That rule came from the desk on 2026-12-30 after a gate
 sat in the list and had never once been observed refusing anything.
 
+## 4. A gate that changed must show its own line, or the push is refused
+
+Rule 2 is the principle; this is the part with teeth. When a gate file is in the push, that gate has to produce a line
+of its own in the same run, and a changed gate with no line refuses the push instead of warning about it.
+
+The alarm for that is `GATE_LANDING_UNPROVEN`, raised in the lane that runs `push-gate.sh`. Neither that file nor that
+token is in this repository - `git grep` finds neither, and `push-gate.sh` lives in the `archive/gor` tree - so this
+rule states the invariant here and leaves the token where a reader can resolve it. Naming a token this tree cannot
+resolve would be the same fault as publishing a sha nobody can fetch.
+
+Why it has to be a refusal, and not a note: a gate that changed and printed nothing has been shown to run zero times,
+and a run that prints nothing is currently indistinguishable from a gate that was never called. In
+`tools/bridge-prepush.sh`, `run_gate()` reads its counters out of the gate's text, so an empty result increments
+nothing and the gate counts as passed. That is the hole this rule closes: no output is not a pass, it is an unproven
+landing.
+
 ## 3. Each arm's exit is measured separately, and never through a pipe
 
 `cmd | grep ...; echo rc=$?` prints **grep's** status, not `cmd`'s. Measured on 2026-12-31: a four-arm measurement read
