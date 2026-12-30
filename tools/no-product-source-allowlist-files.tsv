@@ -86,6 +86,7 @@ tools/	tools/check-public-locators.py
 tools/	tools/check-public-surface.py
 tools/	tools/check-queue-admission.py
 tools/	tools/check-queue-manifest-counts.py
+tools/	tools/check-queue-row-agrees.py
 tools/	tools/check-receipt-manifests.py
 tools/	tools/check-recipe-conformance.py
 tools/	tools/check-refused-age.py
