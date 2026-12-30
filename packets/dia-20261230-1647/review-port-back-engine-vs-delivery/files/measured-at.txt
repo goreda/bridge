@@ -1,0 +1,9 @@
+2026-12-30 16:08 +03
+
+Read in the desk's clone, out of the object database, not from a working tree. The base was read with
+git ls-remote origin refs/heads/main and then fetched; every row in TASK.md was read at the commit named beside it:
+the base d5722e46, the slice commit 53034522 and the port-back exit state, three names kept apart. Line numbers were read with
+git cat-file -p <commit>:<path> and counted with wc -l; the tables carry base names because the paths live in
+files/pins.tsv. The open trace sits at line 127 at the port-back exit state and at line 133 at the slice commit,
+and both numbers were read at the cut rather than carried from the cut input. .rej and .orig: 0 at the base and 0 at the slice,
+counted over the whole tree (3371 paths).
