@@ -1,0 +1,1 @@
+{"integrator": "desk", "target_tree": "instinct", "pin_tree": "goreda/instinct", "kind": "report", "reason": "the vendored gorav inside the app is pinned one revision before the overload that shipped upstream; the fix is an existing tool with a named revision, so the packet ships no patch and the card names the pin, the tool, the four-link chain and the instrument."}

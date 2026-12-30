@@ -1,0 +1,3 @@
+source	shipped_file	lines	bytes	sha256	what
+83dfd4e086	archive/gor/Packages/gorav/source-lock.json	676	82441	193b36a1	the vendor lock whose revision line this card moves
+83dfd4e086	archive/gor/tools/sync-gorav-vendor.py	413	28329	0b83a901	the existing refresh tool, with --revision required
