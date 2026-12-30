@@ -1,0 +1,10 @@
+LANDING CONDITION ON STEP (a), added 2026-12-30 11:42 +03 at main's order
+
+Connecting gorav into the package graph changes archive/gor/Package.swift, and that changes what ./build.sh compiles.
+The owner's first rule is that the working application is not broken, so step (a) reaches the delivery branch only
+under this condition: archive/gor compiles clean in the rig - Swift 6.0.3, x86-64 Linux - and the build output is in
+the card. A package-graph change that does not compile in the rig does not go to delivery.
+
+build=not_run is an honest statement today, because the desk has no product toolchain for this tree. It is not a
+landing justification tomorrow: the seat that returns this card produces the build, and the card is not accepted
+without it.
