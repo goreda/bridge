@@ -1,0 +1,5 @@
+measured at 2026-12-30T12:40:00+03:00 by the croupier in this tree, at commit 11cdbc0b2
+tools/check-a-cut-has-an-owner.py reports cut with no desk row 6, cut with no queue row across all labs 1, not-landed with no queue row across all labs 1
+the one unowned cut card is implement-a-return-reaches-custody-on-arrival; it is absent from all three queue files by first-cell reading
+the earlier count of twenty was a parser artefact: the gate read only the QUEUE-DESK dialect, so two files whose rows are padded or backticked read as silent
+commentary-aware-default-audio-track, the most expensive of those cards, gained a QUEUE-1NS row at 12:35 +03 in that file own dialect, which moved QUEUE-1NS from a774be67 to 47fa6e68

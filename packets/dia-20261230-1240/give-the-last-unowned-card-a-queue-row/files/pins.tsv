@@ -1,0 +1,3 @@
+source	shipped_file	lines	bytes	git-blob	what
+11cdbc0b2	docs/DISPATCH.tsv	-	-	-	the status column this card reads
+11cdbc0b2	tools/check-a-cut-has-an-owner.py	-	-	-	the gate that names the card, and the one whose count this card drives to zero

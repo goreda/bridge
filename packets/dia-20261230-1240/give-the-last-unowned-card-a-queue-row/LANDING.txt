@@ -1,0 +1,1 @@
+assert test that tools/check-a-cut-has-an-owner.py reports zero unowned cards for the word cut, or that the remaining card's row explains why it stays; that the row is written in the receiving queue file's own dialect; and that the row carries a reason with a date, so the queue reads as a record rather than a list.
