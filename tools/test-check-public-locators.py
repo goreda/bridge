@@ -94,7 +94,9 @@ arm('a 64-hex digest of a file this tree carries passes', d, 0, ['legacy_residue
 # 7b. a 64-hex digest of something the reader cannot reach is a locator, and this is the arm that would have caught
 # the returns row that published a patch checksum while every gate said green.
 d = build({'docs/a.md': 'digest ' + 'a' * 64 + '\n'}, ceiling=[])
-arm('a 64-hex digest of nothing in this tree is refused', d, 1, ['LOCATOR_SHA256', 'PUBLIC_LOCATORS_RED'])
+# 2026-12-30 (main, 10:24): a sha256 is a fingerprint and leads nowhere, so it is a bucket of its own and not a
+# refusal. This arm used to demand a refusal; the rule changed and the arm states the rule that stands.
+arm('a 64-hex digest of nothing in this tree is a digest, not a refusal', d, 0, ['locators_digest=1'])
 
 # 8. the ceiling absent is not a green over nothing.
 d = build({'docs/a.md': 'pin deadbeef1\n'}, ceiling=None)
@@ -207,15 +209,17 @@ d = build({'docs/bridge/PRIVACY-CERTIFICATES.tsv':
           ceiling=[('docs/bridge/PRIVACY-CERTIFICATES.tsv', 0, 0)])
 out = arm('a manifest hash in the certificate file is not a locator', d, 0, ['PUBLIC_LOCATORS_OK'])
 checks += 1
-ok = 'PUBLIC_LOCATORS_CERTIFICATE_EXEMPT' in out
+# The exemption is not needed for a digest any more: every sha256 is classified as a digest before any exemption is
+# asked for, so this arm now states that - a certificate row is a digest like any other, and the gate says so.
+ok = 'locators_digest=1' in out
 checks += 1
-print('OK the exemption says what it exempted' if ok else 'FAIL the exemption is silent')
+print('OK a certificate digest is counted as a digest' if ok else 'FAIL a certificate digest was not counted: %s' % out.strip()[:200])
 if not ok:
     fails += 1
 
 d = build({'docs/bridge/OTHER.md': 'a record naming %s\n' % DIGEST},
           ceiling=[('docs/bridge/OTHER.md', 0, 0)])
-out = arm('the same digest in another file is still a finding', d, 1, ['LOCATOR_SHA256'])
+out = arm('the same digest in another file is a digest too, wherever it sits', d, 0, ['locators_digest=1'])
 checks += 1
 ok = 'PUBLIC_LOCATORS_CERTIFICATE_EXEMPT' not in out
 checks += 1
@@ -227,7 +231,7 @@ d = build({'docs/bridge/PRIVACY-CERTIFICATES.tsv':
            'manifest_sha256\tlist_version\tvalues_checked\tclasses\tresult\tissued_at\tissued_by\tpaths\n'
            'b\t1\t12\tnone\t%s\t2026-12-30T00:00:00Z\tdesk\t3\n' % DIGEST},
           ceiling=[('docs/bridge/PRIVACY-CERTIFICATES.tsv', 0, 0)])
-out = arm('the same digest in another column of the certificate file is still a finding', d, 1, ['LOCATOR_SHA256'])
+out = arm('a digest in another column is a digest, and needs no certificate exemption', d, 0, ['locators_digest=1'])
 checks += 1
 ok = 'PUBLIC_LOCATORS_CERTIFICATE_EXEMPT' not in out
 checks += 1

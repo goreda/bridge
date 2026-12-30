@@ -418,6 +418,7 @@ def measure(files):
     vis = repo_visibility()
     citations = set()
     citation_lines = []
+    digest_tokens = set()
     cert_exempt = 0
     for rel, hits in per_surface.items():
         for n, col, kind, tok in hits:
@@ -440,7 +441,13 @@ def measure(files):
                 continue
             if kind == 'packet' and (ROOT / tok).exists():
                 continue
-            if kind == 'sha256' and tok in digests:
+            if kind == 'sha256':
+                # 2026-12-30 (main, 10:24): a sha256 is a FINGERPRINT, not an address. No provider hands out content
+                # by sha256, so it leads a reader nowhere and cannot be a surface; it cannot be held to a ceiling that
+                # bounds addresses either. Counted on its own line, with no ceiling. The header of this gate already
+                # said digests are meant to be published - the header was right and the classification was short one
+                # bucket.
+                digest_tokens.add(tok)
                 continue
             if kind == 'sha256' and rel == CERTIFICATE_SURFACE and col == CERTIFICATE_COLUMN:
                 cert_exempt += 1
@@ -456,8 +463,12 @@ def measure(files):
     _surface = len(_allhex & reachable)
     _citation = len(citations)
     _unres = len(_allhex - reachable - citations)
-    print('PUBLIC_LOCATORS_THREE_NUMBERS locators_surface=%d locators_citation=%d locators_unresolved=%d'
-          % (_surface, _citation, _unres))
+    print('PUBLIC_LOCATORS_FOUR_NUMBERS locators_surface=%d locators_citation=%d locators_digest=%d '
+          'locators_unresolved=%d - a surface is an address this public repository opens and the ceiling applies to '
+          'it; a citation is a commit in a private repository the row names and no ceiling applies, verified by the row '
+          'and not by this gate; a digest is a fingerprint that leads nowhere and no ceiling applies; an unresolved '
+          'token is named and refused'
+          % (_surface, _citation, len(digest_tokens), _unres))
     for rel, n, col, tok, repo in citation_lines:
         print('PUBLIC_LOCATORS_CITATION surface=%s line=%d citation_repo=%s verified=unverified-by-gate'
               % (rel, n, repo))
