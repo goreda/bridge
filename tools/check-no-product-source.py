@@ -402,8 +402,10 @@ def population(root, dirs):
     gates regenerate __pycache__ on every run, which moved the exemption counters themselves (`EXEMPTION_GREW tools/
     n=320 baseline=285 delta=+35`, docs/ +1, rig/ +13) and turned the gate red on its own artefacts. The population is
     now the tracked set from `git ls-files`, so an untracked file cannot move a counter and a `git add`ed one does -
-    that pair is the control. The line prints the commit the index sits on, because a number that does not say what
-    it counts is the defect this replaces.
+    that pair is the control. The index and HEAD are two fields, not one: `population=index` says the number came
+    from the index, `head=` says which commit the tree was read at. The index can be ahead of HEAD - a staged
+    entry does exactly that - and the number is still the index's when it is. A number that does not say what it
+    counts is the defect this replaces, so the line names both.
     """
     p = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, text=True)
     if p.returncode != 0:
