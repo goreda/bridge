@@ -221,7 +221,12 @@ def main(argv):
               % (len(new_landed), len(new_ntl), len(unstated), len(unknown_verified), len(seen)))
     else:
         print('LANDED_CLAIMS_OK landed_without_verification=0 nothing_to_land_unmeasured=0 cannot_land_unstated=0 landing_verified_unknown=0 residue=%d' % len(seen))
-    return 1 if (bad or unstated) else 0
+    # 2026-12-31 (main): the exit reads the same four counters the verdict line prints, and nothing else.
+    # `bad` is the raw list and still holds the four named residue rows, so exiting on it would refuse the first
+    # push after this gate was bound on rows nobody touched tonight; `new_landed` is that list after the residue
+    # has been taken out, which is exactly what landed_without_verification counts. The rule for this file: a
+    # counter printed on the verdict line and a condition that decides the exit are the same number, never two.
+    return 1 if (new_landed or new_ntl or unstated or unknown_verified) else 0
 
 
 if __name__ == '__main__':
