@@ -1,0 +1,4 @@
+source	shipped_file	lines	bytes	git-blob	what
+9f32bde1d	docs/DISPATCH.tsv	-	-	-	the status column this card reads; 12 rows say cut at the time of the cut
+9f32bde1d	QUEUE-DESK.md	-	-	-	the queue rows whose first column is the card id
+9f32bde1d	tools/queue-state.py	-	-	-	the counter whose silence hid the five

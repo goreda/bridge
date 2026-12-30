@@ -1,0 +1,1 @@
+assert test that the gate reads the dispatch status column and the desk queue rows, prints both populations, names every cut row that has no queue row by card id, carries the five existing cards as a baseline of ids that may only fall, and refuses a push only when a card outside that baseline appears unowned.

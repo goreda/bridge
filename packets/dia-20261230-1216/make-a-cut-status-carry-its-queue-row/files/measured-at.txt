@@ -1,0 +1,6 @@
+measured at 2026-12-30T12:16:00+03:00 by the croupier in this tree, at commit 9f32bde1d
+docs/DISPATCH.tsv holds 12 rows whose status is cut, counted from the status column
+QUEUE-DESK.md carries 24 card ids in the first column of its table rows
+five of the twelve cut rows have no queue row; they are named in files/unowned-cut-baseline.txt
+queue-state.py reads the queue rows rather than the status column, so its pending count did not move when those five were cut; the queue said pending=1 while five cut cards stood unowned
+the twelve cut rows were themselves reclassified the same hour from a status word that the status document does not define; the two facts are separate and both are recorded

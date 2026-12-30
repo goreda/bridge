@@ -1,0 +1,1 @@
+{"integrator": "desk", "target_tree": "bridge", "pin_tree": "goreda/bridge", "kind": "report", "reason": "twelve rows say cut and five of them sit on no desk queue row, so the queue printed pending=1 while five cut cards stood unowned; this card adds a gate that names each unowned cut row and refuses only on growth beyond a baseline of card ids."}
