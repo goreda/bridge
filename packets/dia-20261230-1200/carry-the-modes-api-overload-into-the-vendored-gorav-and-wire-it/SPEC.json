@@ -1,0 +1,1 @@
+{"integrator": "desk", "target_tree": "instinct", "pin_tree": "goreda/instinct", "kind": "report", "reason": "the vendored gorav is behind the modes API and its lock disagrees with the tree; this card replaces the withdrawn autoload-overload card, whose pin and claim were different."}
