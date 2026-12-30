@@ -10,6 +10,7 @@
   --all carries       a baselined packet that ships the change applied         -> red anyway
   no payload          a card that ships only metadata under its top level      -> NOTHING, never OK, in both modes
   metadata is not payload  a card that ships a payload AND a SPEC.json beside it -> the SPEC.json is not judged
+  source outside files/  a card that keeps a product source file beside files/  -> red, named, never NOTHING
 """
 import hashlib
 import os
@@ -130,6 +131,33 @@ def main():
               + " metadata is not payload: SPEC.json and a check script are not judged -> %s"
               % (judged.stdout.strip().split("\n")[-1][:80]))
         ok &= clean_meta
+
+    # A product source file outside files/ is named, not counted as "no payload": the payload root moved, and "not
+    # where I looked" is not "nowhere". The two lines below are the control: red with the pattern, NOTHING without it.
+    with tempfile.TemporaryDirectory() as d5:
+        root5 = pathlib.Path(d5)
+        stray = root5 / "packets" / "dia-20261230-1230" / "source-beside-files"
+        (stray / "files").mkdir(parents=True)
+        (stray / "SPEC.json").write_text('{"integrator": "goreda"}\n', encoding="utf-8")
+        (stray / "AutoLoad.swift").write_bytes(BASE)
+        red = run(root5, "packets/dia-20261230-1230/source-beside-files")
+        named = (red.returncode == 1 and "PACKET_SOURCE_OUTSIDE_FILES" in red.stdout
+                 and "AutoLoad.swift" in red.stdout and "NOTHING_TO_MEASURE" not in red.stdout)
+        print(("OK  " if named else "FAIL")
+              + " source outside files/: a product file beside files/ is red and named -> %s"
+              % (red.stdout.strip().split("\n")[-1][:80]))
+        ok &= named
+
+        clean_pkt = root5 / "packets" / "dia-20261230-1240" / "clean-no-payload"
+        (clean_pkt / "files").mkdir(parents=True)
+        (clean_pkt / "SPEC.json").write_text('{"integrator": "goreda"}\n', encoding="utf-8")
+        green = run(root5, "packets/dia-20261230-1240/clean-no-payload")
+        nothing = (green.returncode == 0 and "PACKET_BASE_NOTHING_TO_MEASURE" in green.stdout
+                   and "PACKET_BASE_OK" not in green.stdout)
+        print(("OK  " if nothing else "FAIL")
+              + " source outside files/: the same card without one is NOTHING -> %s"
+              % (green.stdout.strip().split("\n")[-1][:80]))
+        ok &= nothing
 
     print(("PASS" if ok else "FAIL")
           + f" base-ok={clean.returncode} no-cut={bare.returncode} carries-change={changed.returncode}"

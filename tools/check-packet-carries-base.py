@@ -27,6 +27,11 @@ the tooling around the card, never the bytes a lab measures - so they are not ju
 red. Before this line the scan walked the whole packet, which made a card's own `SPEC.json` a shipped payload that
 named no base and turned 15 byte-free cards into 15 violations overnight.
 
+A SOURCE FILE OUTSIDE `files/` IS NOT NOTHING EITHER (main, 2026-12-30): narrowing the payload root to `files/` means
+a product file kept beside it is no longer looked at, and "not where I looked" is not "nowhere". A packet that keeps a
+product source file outside `files/` is a named finding (PACKET_SOURCE_OUTSIDE_FILES), whatever else it ships - the
+file is neither judged as payload nor accounted for, and a card whose change sits there would answer itself.
+
 NO PAYLOAD IS NOTHING, NEVER OK (main, 2026-12-30): a packet that ships no payload has nothing for rule 193 to judge,
 and the run says so with the population it read. `files=0 -> OK` was the green-about-nothing shape this gate exists to
 refuse, printed by the gate itself. A card directory given as an argument is judged as the packet it is, so `--all` and
@@ -80,15 +85,40 @@ def shipped(packet):
     what a lab measures, and it lives under `files/`. An arm's own fixture is the change applied by design and is
     excluded, as is anything the harness ships.
     """
-    payload_root = packet / "files"
-    if not payload_root.is_dir():
+    root = packet / "files"
+    if not root.is_dir():
         return
-    for f in sorted(payload_root.rglob("*")):
+    for f in sorted(root.rglob("*")):
         if not f.is_file() or f.suffix.lower() in TEXT_EXT or HARNESS.match(f.name):
             continue
         if ARM_DIRS & set(f.parts):
             continue
         yield f
+
+
+PRODUCT_SOURCE = re.compile(r"\.(swift|mjs|cjs|js|jsx|ts|tsx|rs|c|h|m|mm|cc|cpp|hpp|metal)$", re.I)
+
+
+def source_outside_files(packet):
+    """Files a packet keeps outside `files/` whose name is a product source file.
+
+    The payload root is `files/`, so a product file beside it is in neither population: not judged as payload, and not
+    covered by the NOTHING that says this packet ships nothing. It is named instead. The pattern is the product
+    languages this tree carries; a `.py` here is the packet's own tooling and a `.json` is card metadata, which is why
+    neither is in it.
+    """
+    out = []
+    if not (packet / "files").is_dir():
+        return out
+    for f in sorted(packet.rglob("*")):
+        if not f.is_file():
+            continue
+        rel = f.relative_to(packet)
+        if rel.parts and rel.parts[0] == "files":
+            continue
+        if PRODUCT_SOURCE.search(f.name):
+            out.append(rel)
+    return out
 
 
 def packets_under(d):
@@ -99,9 +129,14 @@ def packets_under(d):
     resolver, so both modes answer the same way.
     """
     p = ROOT / d
-    if (p / "files").is_dir() or (p / "SPEC.md").is_file() or (p / "SPEC.json").is_file() or (p / "TASK.md").is_file():
+    marker = ("files", "SPEC.md", "SPEC.json", "TASK.md", "LANDING.txt", "MANIFEST.tsv", "run.sh")
+    if any((p / n).exists() for n in marker):
         return [p]
-    return sorted(x for x in p.glob("*") if x.is_dir())
+    cards = [x for x in sorted(p.glob("*")) if x.is_dir()
+             and any((x / n).exists() for n in ("files", "SPEC.md", "SPEC.json", "TASK.md"))]
+    # a cut directory that is itself a packet (the older naming, where the card's code sits at its top level) is one
+    # packet; a cut directory that holds packets is read as its cards. Nothing else is a packet.
+    return cards or [p]
 
 
 def cut_dirs_this_tree(base):
@@ -146,9 +181,16 @@ def findings(dirs):
             judged += 1
             rel_packet = str(packet.relative_to(ROOT))
             base = declared_base(packet)
+            stray = source_outside_files(packet)
+            for rel in stray:
+                out.append(("PACKET_SOURCE_OUTSIDE_FILES", rel_packet,
+                            f"PACKET_SOURCE_OUTSIDE_FILES {packet.name}/{rel}: a product source file outside files/, "
+                            f"where rule 193 does not look - the payload root is files/, so this file is neither "
+                            f"judged as payload nor accounted for"))
             payload = list(shipped(packet))
             if not payload:
-                no_payload.append(rel_packet)
+                if not stray:
+                    no_payload.append(rel_packet)
                 continue
             for f in payload:
                 checked += 1
@@ -203,7 +245,7 @@ def main(argv):
         # 2026-12-25 (main): the pass token below carried no count; the baseline mode says what it read instead.
         print(f"packet_carries_base files={checked} packets={judged} no_payload={len(no_payload)} "
               f"baseline_dirs={len(dirs)} baseline_lines={len(lines)}")
-        if not checked:
+        if not checked and not found:
             print(gate_line.nothing("PACKET_BASE", "no packet in the corpus ships payload under files/, so rule 193 "
                                                   "has nothing to judge", packets=judged,
                                     no_payload=len(no_payload)))
@@ -220,7 +262,7 @@ def main(argv):
             print(line)
         print(f"packet_carries_base files={checked} packets={judged} no_payload={len(no_payload)} "
               f"baselined={len(found) - len(bad)} violations={len(bad)}")
-        if not checked:
+        if not checked and not found:
             print(gate_line.nothing("PACKET_BASE", "no packet in the corpus ships payload under files/, so rule 193 "
                                                   "has nothing to judge", packets=judged,
                                     no_payload=len(no_payload)))
@@ -255,7 +297,7 @@ def main(argv):
         print(line)
     print(f"packet_carries_base files={checked} packets={judged} no_payload={len(no_payload)} "
           f"violations={len(found)}")
-    if not checked:
+    if not checked and not found:
         print(gate_line.nothing("PACKET_BASE", "no packet in scope ships payload under files/, so rule 193 has "
                                               "nothing to judge", packets=judged, no_payload=len(no_payload)))
         return 0
