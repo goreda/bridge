@@ -869,7 +869,7 @@ def main(argv):
             for rel in sorted(counts["per_row_files"].get(row, [])):
                 files_out.append("%s\t%s" % (row, rel))
         (ROOT / ALLOW_BASELINE_FILES).write_text("\n".join(files_out) + "\n", encoding="utf-8")
-        print("ALLOW_BASELINE_WRITTEN %s rows=%d %s files=%d"
+        print("ALLOW_BASELINE_WRITTEN population=index %s rows=%d %s files=%d"
               % (ALLOW_BASELINE, len(rows), ALLOW_BASELINE_FILES, len(files_out) - len(files_header)))
         return 0
     # An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09):

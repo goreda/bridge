@@ -338,6 +338,7 @@ run_gate python3 tools/check-packet-manifest.py --changed || { echo "PREPUSH_REF
 # chain, not by hand: a product source outside files/ in a packet this push carries stops the push by name.
 run_gate python3 tools/check-packet-carries-base.py || { echo "PREPUSH_REFUSED check-packet-carries-base.py found a packet carrying product source outside files/, or a packet whose payload it cannot read; a hit is a stop"; exit 1; }
 run_gate python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED check-cut-is-queued.py --ref found a cut in this push whose card has no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
+run_gate python3 tools/check-queue-row-agrees.py --changed --against origin/main || { echo "PREPUSH_REFUSED check-queue-row-agrees.py found a cut row this push adds whose card has no packet in the tree, or whose ledger status is not cut; the queue file is hand-written and nothing regenerates it, so it drifts from the ledger silently unless a gate reads both"; exit 1; }
 run_gate python3 tools/check-a-packet-commit-names-its-card.py --debt || { echo "PREPUSH_REFUSED check-a-packet-commit-names-its-card.py could not run"; exit 1; }
 run_gate python3 tools/check-a-cut-has-an-owner.py || { echo "PREPUSH_REFUSED check-a-cut-has-an-owner.py found a card that says cut or not-landed and sits on no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
 # The landing assertion (main, 2026-12-25): a packet cut from that date names the assertion its landing must make true,
