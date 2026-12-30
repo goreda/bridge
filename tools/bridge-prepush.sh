@@ -302,6 +302,11 @@ run_gate python3 tools/check-rule-examples.py || { echo "PREPUSH_REFUSED check-r
 run_gate python3 tools/check-verdict-source.py --changed || { echo "PREPUSH_REFUSED check-verdict-source.py found a returned row whose provenance is not a citation or a named measurement; a reader cannot resolve prose"; exit 1; }
 run_gate python3 tools/check-dispatch-verdict.py || { echo "PREPUSH_REFUSED check-dispatch-verdict.py found a status cell outside the vocabulary, or a pin cell that is not a commit id, or a row the debt file does not name; tools/dispatch-cell-debt.txt carries the rows this repository cannot fix"; exit 1; }
 run_gate python3 tools/check-returned-has-a-return.py || { echo "PREPUSH_REFUSED check-returned-has-a-return.py found a returned row that names no return this tree can resolve, or a row with no dispatched_at; tools/returned-no-return-debt.txt and tools/dispatched-at-debt.txt carry the rows written before the rule"; exit 1; }
+# 2026-12-30 (main): a returned row says a return exists, not that the card is answered. The count travels in the status
+# cell (`partial(<n>)`) and its source is the RETURNS row (`open=<n>` or `open=unknown reason=<text>`); a count with no
+# source, a source with no count, and two numbers for one card are each refused here. Measured at the tree it landed on:
+# marked=1 no_source=0 no_source_named=1 rc=0, and the negative arms are measured in the same day's report.
+run_gate python3 tools/check-partial-return-is-counted.py || { echo "PREPUSH_REFUSED check-partial-return-is-counted.py found a partial return wearing a closed word, two numbers for one card, or a count with no source; a hit is a stop"; exit 1; }
 # The rig's decision functions (red_class, delivery_disposition) decide every verdict, and their tests run on Linux
 # with no toolchain - but until 2026-12-25 nothing invoked them, so a broken rule and a passing rule had the same
 # output: nothing. A runnable thing nobody runs is indistinguishable from a passing one (main, 2026-12-25). Wired
