@@ -898,3 +898,17 @@ Two different patch sets, not two results of one patch set. The difference is th
 History is not rewritten; the record is completed. The reverts of the desk's own cut still stand, on the reason that survives: one seat cuts and another verifies, and two independent cuts of one change leave which one landed ambiguous. The lesson, recorded because it recurred five times today in one form or another: a comparison is a comparison only when both inputs are named - "A alone -> X; A+B -> Y" - or the difference reads as a property of the instrument instead of a property of the inputs.
 
 CORRECTION 2026-12-29 15:24: commit `0d78dd3a9` says "perfile now carries it 12 times where it carried 10, because two of the added lines print it beside the new class". That sentence is wrong: `10` was the number of LINES carrying `UNRESOLVED_AGAINST_STUBS` and `12` the number of OCCURRENCES, and both were true before the patch and after it - the patch adds no line carrying that name (`git diff c9bb5dbdf..HEAD -- rig/perfile | grep '^+' | grep -c UNRESOLVED` = 0). The name was not rewritten; the measurement, not the patch, is what the sentence misread.
+
+## held: workflow scope — one record for every patch waiting on it
+
+Two patches are held for one reason and are listed here together so the next reader does not find one and miss the other. The reason, measured 2026-12-30 23:19: the push token answers `x-oauth-scopes: repo` at `https://api.github.com/`, and GitHub refuses a push that creates or updates a workflow file without the `workflow` scope. The refusal is literal: `refusing to allow a Personal Access Token to create or update workflow .github/workflows/gor-install-direct.yml without workflow scope`.
+
+Held, by name:
+
+1. `.github/workflows/rig-swift-check.yml` — a 21-line patch that would wire the decisions tests into the hosted lane (recorded at line 588 of this log; the same refusal, first hit on 2026-12-25).
+2. `.github/workflows/gor-update-chain.yml` and `.github/workflows/gor-install-direct.yml` — the installed-version step removed from both jobs that carried it and from the install job (patch `out-remove-installed-version-mentions`, sha256 `1bd445561a20beaa763faace3b14fa095d7dc9ed265f3ded03b739053afde1bb`, 6 files, committed as `6c37c2b588` on `b0232cd7fa` and rebased; the other four files of that patch landed as `c64dbe01bb` on 2026-12-30).
+3. The removal of `archive/gor/INSTALLED-VERSION.tsv` and `archive/gor/tools/record_installed_version.py` (patch `out-remove-installed-version-v2`, sha256 `0386acf52670127545788a365cf1cbbc50db09789fd1110c1bcbec161f99efd1`) waits behind (2): removing the tool while the workflows still call it breaks the runs, and the patch applies cleanly only on `mac-source-sync-20261103` at `fa61fad012` (`git apply --check` rc=0, measured 2026-12-30).
+
+Until the scope exists, the record file is contained, not removed: a stale banner on `archive/gor/INSTALLED-VERSION.tsv` and a no-op `record_installed_version.py` that writes nothing and says so. Containment is not the fix, and it is labelled as containment wherever it appears.
+
+No token is requested from the owner here and none is stored: the scope question is closed, and this record exists so the waiting is visible rather than remembered.
