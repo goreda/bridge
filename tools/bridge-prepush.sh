@@ -168,17 +168,25 @@ fi
 # (BRIDGE_PRIVACY_VALUES, or INSTINCT_CLONE with the list inside it); with neither the push is refused and the
 # reason is the missing name, not a path that happened to be empty.
 values="${BRIDGE_PRIVACY_VALUES:-}"
+values_source="BRIDGE_PRIVACY_VALUES"
 if [ -z "$values" ] && [ -n "${INSTINCT_CLONE:-}" ]; then
     values="$INSTINCT_CLONE/returns/RESTRICTED-VALUES.tsv"
+    values_source="INSTINCT_CLONE"
 fi
 if [ -z "$values" ]; then
     echo "PREPUSH_REFUSED no private restricted-value list given (BRIDGE_PRIVACY_VALUES, or INSTINCT_CLONE holding it)"
-    echo "  It lives in goreda/instinct (private) at returns/RESTRICTED-VALUES.tsv; the desk and the seat that pushes hold it."
+    # 2026-12-30 (main): a refusal names what it looked for, and this one looked in both variables and found
+    # neither. The sentence after it says who holds the list - the seat that pushes, not a desk in general - because
+    # a reader who assumes every desk holds it will unset nothing and learn nothing; docs/bridge/SECURITY.md carries
+    # the measurement of the desk that does not hold it.
+    echo "  PREPUSH_REFUSAL_SCOPE BRIDGE_PRIVACY_VALUES=unset INSTINCT_CLONE=unset list=absent - this refusal measured both variables and neither names a list"
+    echo "  It lives in goreda/instinct (private) at returns/RESTRICTED-VALUES.tsv; the seat that pushes holds it, and a box that does not must be given the variable."
     exit 1
 fi
 if [ ! -r "$values" ]; then
     echo "PREPUSH_REFUSED the private restricted-value list is not readable at $values"
-    echo "  It lives in goreda/instinct (private) at returns/RESTRICTED-VALUES.tsv; the desk and the seat that pushes hold it."
+    echo "  PREPUSH_REFUSAL_SCOPE named_by=$values_source readable=0 path=$values - the variable is set and the file it names is not there"
+    echo "  It lives in goreda/instinct (private) at returns/RESTRICTED-VALUES.tsv; the seat that pushes holds it, and a box that does not must be given the variable."
     echo "  Set BRIDGE_PRIVACY_VALUES to a readable copy, or check out goreda/instinct, and run again."
     exit 1
 fi
