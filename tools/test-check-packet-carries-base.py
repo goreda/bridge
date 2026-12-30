@@ -11,6 +11,8 @@
   no payload          a card that ships only metadata under its top level      -> NOTHING, never OK, in both modes
   metadata is not payload  a card that ships a payload AND a SPEC.json beside it -> the SPEC.json is not judged
   source outside files/  a card that keeps a product source file beside files/  -> red, named, never NOTHING
+  files/ is mandatory    a card cut from 2026-12-30 with its code at its own root -> red, named
+  residue                the same shape cut before that date                      -> counted, printed, green
 """
 import hashlib
 import os
@@ -158,6 +160,36 @@ def main():
               + " source outside files/: the same card without one is NOTHING -> %s"
               % (green.stdout.strip().split("\n")[-1][:80]))
         ok &= nothing
+
+    # A files/ tree is mandatory from 2026-12-30: the same shape is a violation when the cut carries that date and
+    # residue when it does not. Both runs print the residue line, so its absence never means anything.
+    with tempfile.TemporaryDirectory() as d6:
+        root6 = pathlib.Path(d6)
+        old_pkt = root6 / "packets" / "dia-20261220-0900" / "old-root-code"
+        old_pkt.mkdir(parents=True)
+        (old_pkt / "lib").mkdir()
+        (old_pkt / "lib" / "step.js").write_bytes(BASE)
+        (old_pkt / "TASK.md").write_text("the card\n", encoding="utf-8")
+        old_run = run(root6, "--all")
+        residue_ok = (old_run.returncode == 0 and "SOURCE_OUTSIDE_FILES_RESIDUE packets=1 files=1" in old_run.stdout
+                      and "PACKET_SOURCE_OUTSIDE_FILES" not in old_run.stdout)
+        print(("OK  " if residue_ok else "FAIL")
+              + " residue: code at the root of a packet cut before the boundary is counted, not refused -> %s"
+              % [l for l in old_run.stdout.split("\n") if "RESIDUE" in l][:1])
+        ok &= residue_ok
+
+        new_pkt = root6 / "packets" / "dia-20261230-1200" / "new-root-code"
+        new_pkt.mkdir(parents=True)
+        (new_pkt / "lib").mkdir()
+        (new_pkt / "lib" / "step.js").write_bytes(BASE)
+        (new_pkt / "TASK.md").write_text("the card\n", encoding="utf-8")
+        new_run = run(root6, "--all")
+        named = (new_run.returncode == 1 and "PACKET_SOURCE_OUTSIDE_FILES new-root-code" in new_run.stdout
+                 and "SOURCE_OUTSIDE_FILES_RESIDUE packets=1 files=1" in new_run.stdout)
+        print(("OK  " if named else "FAIL")
+              + " files/ is mandatory: the same shape cut on the boundary is a named violation -> rc=%d"
+              % new_run.returncode)
+        ok &= named
 
     print(("PASS" if ok else "FAIL")
           + f" base-ok={clean.returncode} no-cut={bare.returncode} carries-change={changed.returncode}"

@@ -32,6 +32,11 @@ a product file kept beside it is no longer looked at, and "not where I looked" i
 product source file outside `files/` is a named finding (PACKET_SOURCE_OUTSIDE_FILES), whatever else it ships - the
 file is neither judged as payload nor accounted for, and a card whose change sits there would answer itself.
 
+A `files/` TREE IS MANDATORY FROM 2026-12-30 (main, 2026-12-30): a packet cut on or after that date that keeps its code
+at its own root instead of under `files/` is a violation, named. A packet cut before it is residue: counted on every run
+in one line that never refuses a push, so the population is visible and so is its growth. The past is not rewritten and
+it is not made invisible either.
+
 NO PAYLOAD IS NOTHING, NEVER OK (main, 2026-12-30): a packet that ships no payload has nothing for rule 193 to judge,
 and the run says so with the population it read. `files=0 -> OK` was the green-about-nothing shape this gate exists to
 refuse, printed by the gate itself. A card directory given as an argument is judged as the packet it is, so `--all` and
@@ -97,6 +102,23 @@ def shipped(packet):
 
 
 PRODUCT_SOURCE = re.compile(r"\.(swift|mjs|cjs|js|jsx|ts|tsx|rs|c|h|m|mm|cc|cpp|hpp|metal)$", re.I)
+
+
+FILES_ROOT_FROM = "2026-12-30"
+
+
+def residue_line(residue, scope):
+    """The residue line, with the scope it was counted in: a count without its scope is the class this night's errors
+    are made of, and this line is the one that must never be read as a fact about a tree it did not read."""
+    return ("SOURCE_OUTSIDE_FILES_RESIDUE packets=%d files=%d boundary=%s scope=%s"
+            % (residue[0], residue[1], FILES_ROOT_FROM, scope))
+
+
+def root_source(packet):
+    """Product source files a packet keeps outside a `files/` tree it does not have: the older packet convention."""
+    if (packet / "files").is_dir():
+        return []
+    return [f for f in sorted(packet.rglob("*")) if f.is_file() and PRODUCT_SOURCE.search(f.name)]
 
 
 def source_outside_files(packet):
@@ -176,11 +198,22 @@ def findings(dirs):
     out = []
     checked = judged = 0
     no_payload = []
+    residue = [0, 0]
     for d in dirs:
         for packet in packets_under(d):
             judged += 1
             rel_packet = str(packet.relative_to(ROOT))
             base = declared_base(packet)
+            loose = root_source(packet)
+            if loose:
+                if gatebase.cut_date(packet) >= FILES_ROOT_FROM:
+                    out.append(("PACKET_SOURCE_OUTSIDE_FILES", rel_packet,
+                                f"PACKET_SOURCE_OUTSIDE_FILES {packet.name}: cut {gatebase.cut_date(packet)}, and it keeps "
+                                f"{len(loose)} product source file(s) at its own root instead of under files/ - a "
+                                f"files/ tree is required from {FILES_ROOT_FROM}"))
+                else:
+                    residue[0] += 1
+                    residue[1] += len(loose)
             stray = source_outside_files(packet)
             for rel in stray:
                 out.append(("PACKET_SOURCE_OUTSIDE_FILES", rel_packet,
@@ -204,7 +237,7 @@ def findings(dirs):
                     out.append(("PACKET_BASE_UNNAMED", rel_packet,
                                 f"PACKET_BASE_UNNAMED {packet.name}/{rel}: the packet names no base blob sha256 "
                                 f"to check against"))
-    return out, checked, judged, no_payload
+    return out, checked, judged, no_payload, tuple(residue)
 
 
 def read_baseline(path):
@@ -233,7 +266,7 @@ def main(argv):
         ap.error("give dirs, --all or --emit-baseline, not two of them")
 
     if a.emit_baseline:
-        found, checked, judged, no_payload = findings(all_cut_dirs())
+        found, checked, judged, no_payload, residue = findings(all_cut_dirs())
         dirs = sorted({p for kind, p, _ in found if kind == "PACKET_BASE_UNNAMED"})
         lines = sorted(line for kind, _, line in found if kind == "PACKET_CARRIES_CHANGE")
         print("# packet directories whose unnamed findings are baselined")
@@ -245,6 +278,7 @@ def main(argv):
         # 2026-12-25 (main): the pass token below carried no count; the baseline mode says what it read instead.
         print(f"packet_carries_base files={checked} packets={judged} no_payload={len(no_payload)} "
               f"baseline_dirs={len(dirs)} baseline_lines={len(lines)}")
+        print(residue_line(residue, "the corpus (--all)"))
         if not checked and not found:
             print(gate_line.nothing("PACKET_BASE", "no packet in the corpus ships payload under files/, so rule 193 "
                                                   "has nothing to judge", packets=judged,
@@ -254,7 +288,7 @@ def main(argv):
         return 0
 
     if a.all:
-        found, checked, judged, no_payload = findings(all_cut_dirs())
+        found, checked, judged, no_payload, residue = findings(all_cut_dirs())
         frozen_dirs, frozen_lines = read_baseline(a.baseline)
         bad = [(kind, p, line) for kind, p, line in found
                if not ((kind == "PACKET_BASE_UNNAMED" and p in frozen_dirs) or line in frozen_lines)]
@@ -262,6 +296,7 @@ def main(argv):
             print(line)
         print(f"packet_carries_base files={checked} packets={judged} no_payload={len(no_payload)} "
               f"baselined={len(found) - len(bad)} violations={len(bad)}")
+        print(residue_line(residue, "the corpus (--all)"))
         if not checked and not found:
             print(gate_line.nothing("PACKET_BASE", "no packet in the corpus ships payload under files/, so rule 193 "
                                                   "has nothing to judge", packets=judged,
@@ -290,13 +325,15 @@ def main(argv):
         # 2026-12-25 (main): the parenthetical said the scope was empty and the verdict word still said OK, so the
         # comment above claimed a fix the line did not make. An empty scope is not a pass and not a failure: the
         # word is NOTHING and it carries the scope, so no reader can take a green from a run that looked at nothing.
+        print(residue_line((0, 0), "no cut in this tree"))
         print(gate_line.nothing("PACKET_BASE", "no cut directory this tree adds or changes"))
         return 0
-    found, checked, judged, no_payload = findings(dirs)
+    found, checked, judged, no_payload, residue = findings(dirs)
     for _, _, line in found:
         print(line)
     print(f"packet_carries_base files={checked} packets={judged} no_payload={len(no_payload)} "
           f"violations={len(found)}")
+    print(residue_line(residue, "the paths given" if a.dirs else "this push"))
     if not checked and not found:
         print(gate_line.nothing("PACKET_BASE", "no packet in scope ships payload under files/, so rule 193 has "
                                               "nothing to judge", packets=judged, no_payload=len(no_payload)))
