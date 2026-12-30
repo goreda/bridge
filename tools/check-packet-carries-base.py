@@ -108,8 +108,12 @@ FILES_ROOT_FROM = "2026-12-30"
 
 
 def residue_line(residue, scope):
-    """The residue line, with the scope it was counted in: a count without its scope is the class this night's errors
-    are made of, and this line is the one that must never be read as a fact about a tree it did not read."""
+    """The residue line, with the scope it was counted in. The scope is not optional (main, 2026-12-30): a residue
+    count without one reads as a fact about the whole tree, and that is the class this night's errors are made of. A
+    caller with no scope gets an exception, so no code path can print the line bare."""
+    if not scope or not scope.strip():
+        raise ValueError("SOURCE_OUTSIDE_FILES_RESIDUE needs the scope it was counted in: a residue count without a "
+                         "scope reads as a fact about a tree it did not read")
     return ("SOURCE_OUTSIDE_FILES_RESIDUE packets=%d files=%d boundary=%s scope=%s"
             % (residue[0], residue[1], FILES_ROOT_FROM, scope))
 

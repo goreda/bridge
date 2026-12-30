@@ -25,6 +25,14 @@ BASE = b"let a = 1\n"
 CHANGED = b"let a = 1\nlet b = 2\n"
 CHECK = str(pathlib.Path(__file__).resolve().parent / "check-packet-carries-base.py")
 
+# The gate is loaded as a module too, for the one rule that is a property of the printer and not of a run: the residue
+# line refuses to print without the scope it was counted in.
+import importlib.util
+
+_spec = importlib.util.spec_from_file_location("gate", CHECK)
+gate = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(gate)
+
 
 def packet(root, cut, card, payload, declare):
     pkt = pathlib.Path(root) / "packets" / cut / card
@@ -190,6 +198,29 @@ def main():
               + " files/ is mandatory: the same shape cut on the boundary is a named violation -> rc=%d"
               % new_run.returncode)
         ok &= named
+
+    # The scope is mandatory: a caller with none gets an exception, so no path can print the line bare, and every
+    # mode that prints it prints it once with its scope.
+    try:
+        gate.residue_line((1, 1), "")
+        no_scope_raises = False
+    except ValueError:
+        no_scope_raises = True
+    print(("OK  " if no_scope_raises else "FAIL")
+          + " scope: a residue line with no scope raises instead of printing")
+    ok &= no_scope_raises
+
+    with tempfile.TemporaryDirectory() as d7:
+        root7 = pathlib.Path(d7)
+        packet(root7, "dia-20261223-0345", "one-card", BASE, True)
+        counts = []
+        for label, args in (("--all", ("--all",)), ("a path", ("packets/dia-20261223-0345/one-card",))):
+            out = run(root7, *args)
+            counts.append((label, out.stdout.count("SOURCE_OUTSIDE_FILES_RESIDUE")))
+        once = all(n == 1 for _, n in counts)
+        print(("OK  " if once else "FAIL")
+              + " scope: every mode prints the residue line once -> %s" % counts)
+        ok &= once
 
     print(("PASS" if ok else "FAIL")
           + f" base-ok={clean.returncode} no-cut={bare.returncode} carries-change={changed.returncode}"
