@@ -1,6 +1,6 @@
-# dispatch_blob 5606ec5e636d92e67827616171e4cb40f11d25be - the baseline below was measured against this blob; a later blob does not move these rows, it adds a new measurement
-# queue_blob QUEUE-DESK.md 1bc58171d4c200d90bc4267f1af3aa39f8e119d9
-# queue_blob QUEUE-1NS.md 47fa6e687bc059438ae03a1f19e0a1b1e56248c1
+# dispatch_blob 28bcba81c20753f93ffcf7c2983a5c9823c1245f - the baseline below was measured against this blob; a later blob does not move these rows, it adds a new measurement
+# queue_blob QUEUE-DESK.md 5a1e0b77653fdedf6a5264ad6f5a639cad28539d
+# queue_blob QUEUE-1NS.md b64ac70715c524649d95cd7c23ce752ce41af9d2
 # queue_blob QUEUE-IN2TINCT.md 05837146eee23196498d8f83666e92952f7f2d69
 # every input is pinned, because a measurement whose inputs can move is not a measurement: the dispatch was fixed and the queues were not
 word	card	reason

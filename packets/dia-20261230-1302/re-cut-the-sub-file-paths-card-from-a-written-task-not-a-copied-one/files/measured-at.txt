@@ -1,0 +1,5 @@
+measured at 2026-12-30T13:02:00+03:00 by the croupier in this tree, at commit a265fd4e3
+packets/dia-20261230-1258/implement-the-sub-file-paths-reader-is-called/TASK.md is 3,540 bytes over 47 lines
+its line 3 reads "cut by the croupier on 2026-12-30 at 12:58 +03 and corrected at 11:25", and a block cut at 12:58 cannot have been corrected at 11:25
+its acceptance section starts at line 41 and names no packet directory; the directory appears only on line 3
+the same packet LANDING.txt names its own directory, its run.sh prints source=packet=/source=git=/source=none, and the runner returns files_read=32 config_call_sites=6 list_call_sites=0 - so the operative files are right and the prose is not

@@ -1,0 +1,1 @@
+assert test that the re-cut packet's block line names its own cut date and time with no earlier timestamp, that its acceptance section and its LANDING.txt name the same packet directory, and that its runner prints source=packet= or source=git= and returns found=32 config_call_sites=6 list_call_sites=0.
