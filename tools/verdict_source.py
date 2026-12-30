@@ -37,9 +37,15 @@ PRIVATE_SRC = re.compile(r'^private ledger ([a-z0-9-]+)#(\d+)$')
 # the keyword to a path is a cloak - `witnessed by <path>:<line>` - because then the keyword points at the path and
 # there is no measurement in it. No real product path is written here; the bridge carries none. The whole cell is accepted; the semicolon rule does not
 # split it, since these cells carry `; ` inside their evidence.
-DATE = re.compile(r'\b\d{4}-\d{2}-\d{2}\b')
+# 2026-12-30 (main): the ISO `T` separator was refused. `\b` after the day fails between `30` and `T`, both are word
+# characters, so `peer record 2026-12-30T23:30 ...` matched neither DATE nor CLOCK and a valid citation read as prose.
+# The fix is not a case for `T`: it is the whole family of ISO 8601 stamps, matched as one token and bounded by
+# lookarounds instead of word boundaries. Measured before the change, on the five strings in
+# tools/test-verdict-source-stamps.py: the space form passed, the T form was refused, and so was every offset form.
+STAMP = re.compile(r'\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:?\d{2})?')
+DATE = re.compile(r'(?<!\d)\d{4}-\d{2}-\d{2}(?!\d)')
 # A clock time is the other way the table says when: `peer record 13:09:10 (isolated run 13:10:30)`, `desk run 22:08`.
-CLOCK = re.compile(r'\b\d{2}:\d{2}(:\d{2})?\b')
+CLOCK = re.compile(r'(?<!\d)\d{2}:\d{2}(?::\d{2})?(?!\d)')
 FILE_LINE = re.compile(r'\.\w{1,6}:\d')
 
 
@@ -59,7 +65,9 @@ class _NamedMeasurement:
         fl = FILE_LINE.search(rest)
         if fl and fl.start() < cut:
             cut = fl.start()
-        when = DATE.search(rest)
+        when = STAMP.search(rest)
+        if when is None or when.start() >= cut:
+            when = DATE.search(rest)
         if when is None or when.start() >= cut:
             when = CLOCK.search(rest)
         return when if when and when.start() < cut else None

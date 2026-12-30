@@ -300,6 +300,10 @@ run_gate python3 tools/check-rule-examples.py || { echo "PREPUSH_REFUSED check-r
 # about the disposition. The round-time gate can only resolve a cell that points at something, so a cell
 # rewritten at 00:50 was not read until the next round; this runs on the rows this push changes.
 run_gate python3 tools/check-verdict-source.py --changed || { echo "PREPUSH_REFUSED check-verdict-source.py found a returned row whose provenance is not a citation or a named measurement; a reader cannot resolve prose"; exit 1; }
+# 2026-12-30 (main): the named-measurement stamp was refused in its ISO `T` form - `\b` fails between the day and
+# the T - so a valid citation read as prose. The fix was the family (T, space, seconds, fraction, Z, offsets),
+# and this test is what keeps it a family instead of a case.
+run_gate python3 tools/test-verdict-source-stamps.py || { echo "PREPUSH_REFUSED test-verdict-source-stamps.py found a valid ISO stamp the resolver refuses, or a keyword pointing straight at a path"; exit 1; }
 run_gate python3 tools/check-dispatch-verdict.py || { echo "PREPUSH_REFUSED check-dispatch-verdict.py found a status cell outside the vocabulary, or a pin cell that is not a commit id, or a row the debt file does not name; tools/dispatch-cell-debt.txt carries the rows this repository cannot fix"; exit 1; }
 run_gate python3 tools/check-returned-has-a-return.py || { echo "PREPUSH_REFUSED check-returned-has-a-return.py found a returned row that names no return this tree can resolve, or a row with no dispatched_at; tools/returned-no-return-debt.txt and tools/dispatched-at-debt.txt carry the rows written before the rule"; exit 1; }
 # 2026-12-30 (main): a returned row says a return exists, not that the card is answered. The count travels in the status

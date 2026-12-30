@@ -232,6 +232,7 @@ tools/	tools/test-place-row.py
 tools/	tools/test-push-record-path.py
 tools/	tools/test-queue-state-header.py
 tools/	tools/test-scan-packet-secrets.py
+tools/	tools/test-verdict-source-stamps.py
 tools/	tools/tests/bridge-privacy/clean/docs/note.md
 tools/	tools/tests/bridge-privacy/dirty/docs/home.md
 tools/	tools/tests/bridge-privacy/dirty/docs/message-id-truncated.md
