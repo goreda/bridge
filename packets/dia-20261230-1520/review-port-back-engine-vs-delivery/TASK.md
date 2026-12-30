@@ -138,6 +138,9 @@ the bytes this card was cut against.
 
 ## Acceptance and build
 
+This packet is `packets/dia-20261230-1520/review-port-back-engine-vs-delivery`, and its acceptance is written for that directory and for no other.
+
+
 - This is a review card. Its return is a verdict with per-file evidence, not a code change, and it
   lands nothing.
 - The build runs on the rig, not in the lab: `swift package resolve` and

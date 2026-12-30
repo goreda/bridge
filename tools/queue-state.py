@@ -34,8 +34,16 @@ def rows():
     lines = QUEUE.read_text(encoding='utf-8').split('\n')
     head = None
     for l in lines:
-        if l.strip().startswith('|') and 'card' in l and 'state' in l:
-            head = [c.strip() for c in l.strip().strip('|').split('|')]
+        if not l.strip().startswith('|'):
+            continue
+        cells = [c.strip() for c in l.strip().strip('|').split('|')]
+        # A header is a row whose FIRST CELL is exactly `card` and one of whose cells is exactly `state`.
+        # 2026-12-30: this used to be a substring test (`'card' in l and 'state' in l`), and a data row whose
+        # prose said "the return states which of the 14 hunks ..." was read as the header: the whole table
+        # shifted, and the queue printed pending=0 while it held two rows. A reader that finds the thing it
+        # looks for INSIDE another thing has not read the table - the same class as a tree name read as a tree.
+        if cells and cells[0] == 'card' and 'state' in cells:
+            head = cells
             continue
         if not l.strip().startswith('|') or head is None:
             continue

@@ -2,7 +2,7 @@
  "integrator": "desk",
  "target_tree": "gorav",
  "pin_tree": "goreda/gorav",
- "kind": "review",
+ "kind": "report",
  "base": "d5722e46adb98137e8de7abaf3d36e73ceb3a43f",
  "slice": "53034522e7faed58d02d179fd854db61024382a5",
  "port_back_exit": "5c735686b6fbec50e92e80c68c28df5e6c6efc37",
@@ -12,5 +12,6 @@
   "sha256": "a0ca4dacac2904b8dc74717fdf6d8741e6fbbc37bd4052c44226fc911096ca89",
   "travels": "i2i, not in this packet"
  },
- "reason": "the engine and the delivery differ in three files, and four patches sit on top of them; the return answers the gap and the new behaviour on two rows, and this packet carries the card, the manifest and the routing only - no product source enters the bridge."
+ "reason": "the engine and the delivery differ in three files, and four patches sit on top of them; the return answers the gap and the new behaviour on two rows, and this packet carries the card, the manifest and the routing only - no product source enters the bridge.",
+ "card_class": "review"
 }
