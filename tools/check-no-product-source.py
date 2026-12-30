@@ -422,7 +422,7 @@ def population(root, dirs):
             if dd in ("", ".") or rel == dd or rel.startswith(dd.rstrip("/") + "/"):
                 keep.append(rel)
                 break
-    return keep, head, "index@commit:%s" % head[:12]
+    return keep, head, "index"
 
 
 def scan(dirs, root):
@@ -453,8 +453,6 @@ def scan(dirs, root):
             bad += 1
             lines.append("WORKING_TREE_MISSING %s (the index carries this path and the working tree does not, so its "
                          "content was not read and this run cannot pass on it)" % rel)
-            continue
-        if not f.is_file():
             continue
         rel = str(f.relative_to(root))
         if rel in (ALLOW, ALLOW_BASELINE, ALLOW_BASELINE_FILES):
@@ -646,6 +644,7 @@ def scan(dirs, root):
               "debt_declared": declared if declared is not None else -1,
               "allowlisted": allowlisted, "prefix_hole": prefix_hole,
               "population": pop,
+              "head": head,
               "per_row": per_row, "per_row_class": per_row_class, "guarded_by_row": guarded_by_row,
               "per_row_files": per_row_files,
               "allow_delta": allow_delta,
@@ -830,7 +829,7 @@ def self_test():
         subprocess.run(["git", "-C", tmp, "-c", "user.name=t", "-c", "user.email=t@t", "add",
                         "packets/d/files/a/untracked.txt"], check=True)
         c3, _l3, _r = scan(["packets"], tmp)
-        res = [("tracked_counted", c1["files"] == 1 and c1["population"].startswith("index@commit:")),
+        res = [("tracked_counted", c1["files"] == 1 and c1["population"] == "index" and bool(c1.get("head"))),
                ("untracked_ignored", c2["files"] == c1["files"]),
                ("added_counted", c3["files"] == c1["files"] + 1)]
         good = all(v for _n, v in res)
@@ -897,11 +896,11 @@ def main(argv):
         print("NO_PRODUCT_SOURCE_EMPTY %s: 0 files under the paths it was given, so it looked at nothing and has "
               "not passed" % ", ".join(str(d) for d in dirs))
         return 1
-    print("no_product_source files=%d population=%s violations=%d excused=%d changed=%d unseen=%d table_rows=%d "
+    print("no_product_source files=%d population=%s head=%s violations=%d excused=%d changed=%d unseen=%d table_rows=%d "
           "allowlisted=%d diffs=%d blocks=%d media_bytes=%d debt_carried=%d debt_rows=%d debt_declared=%d "
           "debt_fixed=%d "
           "provenance_checked=%d provenance_failed=%d provenance_not_checked=%d prefix_hole=%d"
-          % (counts["files"], counts["population"], counts["violations"], counts["excused"], counts["changed"],
+          % (counts["files"], counts["population"], counts.get("head") or "unreadable (git rev-parse HEAD failed, so the head this index was compared against is not named)", counts["violations"], counts["excused"], counts["changed"],
              counts["unseen"],
              counts["table_rows"], counts["allowlisted"], counts["diff_findings"], counts["block_findings"],
              counts["media_bytes"], counts["debt_carried"], counts["debt_rows"], counts["debt_declared"], counts["debt_fixed"],
