@@ -1,6 +1,18 @@
 # The bridge's own machinery, by prefix, each with a reason. This is the one path rule in this gate and it is
 # bounded by being small, printed on every run, and visible in a diff.
-tools/	the bridge's own tools and gates: machinery, reviewed on every push, not product
+tools/	the bridge's own tools and gates: machinery, reviewed on every push, not product	guarded
 docs/	the bridge's own documents and ledgers: paths, states and routing, which 2536 permits
 rig/	the rig's own harness
 .github/	the workflows that run the gates
+rig/swift-check/stubs/	the rig's synthetic SDK stubs, written to compile the check: headers, not the product's	source
+rig/swift-check/stubs-20261225a/	the rig's synthetic SDK stubs, written to compile the check: headers, not the product's	source
+rig/swift-check/stubs-20261226a/	the rig's synthetic SDK stubs, written to compile the check: headers, not the product's	source
+rig/swift-check/stubs-e/	the rig's synthetic SDK stubs, written to compile the check: headers, not the product's	source
+docs/bridge/	the bridge's own tooling that keeps the ledgers: promotable.py and queue-shape-check.py	guarded
+docs/feed/	the bridge's own feed tooling: apply.py, feed.py and poolstore.py	guarded
+rig/lib/	the rig's own harness code	guarded
+rig/cases/	the rig's check cases: inputs written to fail a rule, not product source	guarded
+rig/probes/	the rig's probe sources, written to be measured by the rig	guarded
+rig/tests/	the rig's own tests	guarded
+rig/scenarios/	the rig's own scenarios	guarded
+rig/swift-check/	the rig's swift check: its stubs and its own code, written to compile the check	guarded

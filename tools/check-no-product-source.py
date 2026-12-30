@@ -47,6 +47,10 @@ import re
 import sys
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
+# What a row in the allow-list may excuse. A row is a path, a reason, and a class: without the class a prefix row
+# excused a source file by its address alone, which is how nine .metal files sat in this tree while this gate was
+# green (2026-12-30, measured). The classes are the gate's own two lists, plus "none" for a file that is neither.
+ALLOW_SCOPES = {"none", "guarded", "source"}
 # 2026-12-30 (main): .metal joins the list. It is read as text and passed through the same byte rule as the
 # others, so a .metal that is not text falls to MEDIA_BYTES rather than counting as source.
 SOURCE_EXT = {".mjs", ".js", ".ts", ".tsx", ".lua", ".c", ".h", ".rs", ".metal"}
@@ -176,6 +180,16 @@ def provenance(rows, histories, sizes):
 
 
 ALLOW = "tools/no-product-source-allowlist.tsv"
+# Every row of the allow-list carries the count it was recorded at, and a row that grows is a finding. The hole this
+# closes is the one measured on 2026-12-30: a file dropped into an excused directory was excused silently, and a bare
+# count on the line could not show it, because a count with nothing to compare it to is a number nobody remembers
+# (main, 2026-12-30: "delta POZITIFSE KIRMIZI - adiyla, dosyayla"). Shrinking is free; the file is rewritten by hand
+# or with --write-allow-baseline, because a baseline is a decision and not a side effect of a run.
+ALLOW_BASELINE = "tools/no-product-source-allowlist-baseline.tsv"
+# The count says a row grew; only the paths say which file did it. The list is the companion of the count, written by
+# the same flag, and a run whose count grew names the paths the list does not hold (main, 2026-12-30: "adiyla,
+# dosyayla").
+ALLOW_BASELINE_FILES = "tools/no-product-source-allowlist-files.tsv"
 DEBT = "tools/no-product-source-debt.tsv"
 # The product's own identifiers. A file that carries these is product source whatever it is called and whatever
 # extension it has - the 84 middots files were invisible because the rule read the path, and a path is not content
@@ -207,10 +221,57 @@ def load_allow(root):
             continue
         f = line.split("\t")
         if len(f) < 2 or not f[0].strip() or not f[1].strip():
-            errors.append("EXEMPTION_BAD_ALLOW_ROW %s:%d %r: a row is prefix, reason" % (ALLOW, n, line[:70]))
+            errors.append("EXEMPTION_BAD_ALLOW_ROW %s:%d %r: a row is path, reason, and optionally a class"
+                          % (ALLOW, n, line[:70]))
             continue
-        rows.append((f[0].strip(), f[1].strip()))
+        scope = f[2].strip() if len(f) > 2 and f[2].strip() else "none"
+        if scope not in ALLOW_SCOPES:
+            errors.append("EXEMPTION_BAD_ALLOW_SCOPE %s:%d %r: the third column says %r, and a row may excuse only "
+                          "%s (none = a file whose extension is not product source; guarded = .py/.swift as well; "
+                          "source = a SOURCE_EXT extension as well)"
+                          % (ALLOW, n, line[:70], scope, ", ".join(sorted(ALLOW_SCOPES))))
+            continue
+        rows.append((f[0].strip(), f[1].strip(), scope))
     return rows, errors
+
+
+def load_allow_baseline(root, rows):
+    """row -> the count it was recorded at. A row with no recorded count is recorded at 0, so it may excuse nothing
+    new until someone writes the number down. No rows means no baseline is needed: an empty allow-list has nothing
+    to grow."""
+    if not rows:
+        return {}, []
+    p = pathlib.Path(root) / ALLOW_BASELINE
+    if not p.exists():
+        return {}, ["EXEMPTION_BASELINE_MISSING %s: the allow-list has %d row(s) and no baseline, so this run cannot "
+                    "say whether a row grew - and a comparison it did not make is not a pass"
+                    % (ALLOW_BASELINE, len(rows))]
+    out = {}
+    for n, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        f = line.split("\t")
+        if len(f) < 2 or not f[1].strip().isdigit():
+            return {}, ["EXEMPTION_BASELINE_BAD_ROW %s:%d %r: a row is path, count" % (ALLOW_BASELINE, n, line[:70])]
+        out[f[0].strip()] = int(f[1].strip())
+    return out, []
+
+
+def load_allow_baseline_files(root):
+    """The paths each row excused when the baseline was written. Missing is not an error: the count still refuses
+    growth, and the finding then says the file list was not recorded rather than guessing which file is new."""
+    p = pathlib.Path(root) / ALLOW_BASELINE_FILES
+    if not p.exists():
+        return set(), []
+    out = set()
+    for line in p.read_text(encoding="utf-8").split("\n"):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        f = line.split("\t")
+        if len(f) < 2 or not f[1].strip():
+            continue
+        out.add(f[1].strip())
+    return out, []
 
 
 def load_debt(root):
@@ -241,10 +302,36 @@ def load_debt(root):
     return rows, declared, errors
 
 
+def allow_class(rel):
+    """Which of the gate's lists a path belongs to, for the allow-list: source, guarded, or neither."""
+    ext = pathlib.Path(rel).suffix.lower()
+    if ext in SOURCE_EXT:
+        return "source"
+    if ext in GUARDED:
+        return "guarded"
+    return "none"
+
+
 def allowed(rel, rows):
-    for prefix, _reason in rows:
-        if rel == prefix or rel.startswith(prefix):
-            return prefix
+    """A row that names this path excuses it; a prefix row excuses only the class it declares.
+
+    2026-12-30 (main): the prefix rule ran before the extension test, so a product-source file dropped under an
+    allow-listed prefix was excused by its address alone. Measured that day, same bytes: a `.metal` file with the
+    product's text in it was allowlisted under `docs/` (allowlisted 806 -> 807, violations stayed 80) and refused
+    under `returns/` (violations 81). Now a row carries a class - none, guarded or source - and a prefix excuses a
+    path only when the path is in that class. `.py` and `.swift` are excusable by prefix for `tools/` alone, which
+    is what the machinery prefix is for; `docs/`, `rig/` and `.github/` excuse no GUARDED file, so a product `.py`
+    hidden under `docs/` is refused. What a prefix still hides is counted per row and printed on every run, because
+    a single total said nothing a reader could act on (main, 2026-12-30).
+    """
+    cls = allow_class(rel)
+    for row, reason, scope in rows:
+        if row == rel:
+            return row, reason, scope
+        if not rel.startswith(row):
+            continue
+        if cls == "none" or scope == cls:
+            return row, reason, scope
     return None
 
 
@@ -312,7 +399,8 @@ def scan(dirs, root):
     allow, allow_errors = load_allow(root)
     errors = errors + allow_errors
     lines, bad = list(errors), len(errors)
-    checked = excused = changed = violations = allowlisted = 0
+    checked = excused = changed = violations = allowlisted = prefix_hole = 0
+    per_row, per_row_class, guarded_by_row, per_row_files = {}, {}, {}, {}
     media_bytes = 0
     diff_findings = block_findings = 0
     findings = []
@@ -323,6 +411,10 @@ def scan(dirs, root):
             if not f.is_file():
                 continue
             rel = str(f.relative_to(root))
+            if rel in (ALLOW, ALLOW_BASELINE, ALLOW_BASELINE_FILES):
+                # The allow-list and its baseline are the gate's own measurement, not the tree it measures: counted,
+                # the baseline would depend on itself and writing it would move its own number by one.
+                continue
             if rel.startswith(".git/") or "/.git/" in rel:
                 # The repository's own metadata is not part of the tree a reader sees, and a commit message that
                 # quotes a marker is not a source file. Measured 2026-12-25: .git/COMMIT_EDITMSG carried the marker
@@ -330,8 +422,19 @@ def scan(dirs, root):
                 continue
             checked += 1
             sizes[rel] = f.stat().st_size
-            if allowed(rel, allow):
+            got = allowed(rel, allow)
+            if got:
                 allowlisted += 1
+                row = got[0]
+                cls = allow_class(rel)
+                per_row[row] = per_row.get(row, 0) + 1
+                per_row_files.setdefault(row, []).append(rel)
+                per_row_class[(row, cls)] = per_row_class.get((row, cls), 0) + 1
+                if row != rel and cls == "guarded":
+                    # A GUARDED file excused by a prefix rather than by its own name: the machinery rule, and the
+                    # hole it leaves. Counted per row so the number names what hides, not just how much.
+                    prefix_hole += 1
+                    guarded_by_row[row] = guarded_by_row.get(row, 0) + 1
                 continue
             # A patch that carries a product path is product source, and so is a long fenced block of product code:
             # the file is not a source file, its contents are (2026-12-25, main: whole source files, source diffs and
@@ -456,10 +559,51 @@ def scan(dirs, root):
         lines.append("EXEMPTION_UNSEEN %s (the table excuses this path and this run did not find it: a row that "
                      "excuses nothing is a stale excuse)" % p)
     bad += len(unseen)
+    allow_base, base_errors = load_allow_baseline(root, allow)
+    base_files, _bf_errors = load_allow_baseline_files(root)
+    errors.extend(base_errors)
+    bad += len(base_errors)
+    lines.extend(base_errors)
+    allow_delta = {}
+    for row, _reason, _scope in allow:
+        n = per_row.get(row, 0)
+        b = allow_base.get(row, 0)
+        allow_delta[row] = (n, b, n - b)
+        if n > b:
+            grew = sorted(p for p in per_row_files.get(row, []) if p not in base_files)
+            if not grew:
+                grew = sorted(per_row_files.get(row, []))
+                shown = "not-recorded (the count grew by %d and %s does not list the paths)" % (n - b, ALLOW_BASELINE_FILES)
+            else:
+                shown = ", ".join(grew[:5]) + (" (+%d more)" % (len(grew) - 5) if len(grew) > 5 else "")
+            bad += 1
+            lines.append("EXEMPTION_GREW %s n=%d baseline=%d delta=+%d files=%s (an excused row that grew: a file "
+                         "dropped into an excused path is the hole this gate exists to close, so growth refuses "
+                         "and shrinking does not)" % (row, n, b, n - b, shown))
+    for row, reason, scope in allow:
+        n = per_row.get(row, 0)
+        b = allow_base.get(row, 0)
+        lines.append("EXEMPTED_BY_PREFIX %s n=%d baseline=%d delta=%+d none=%d guarded=%d source=%d scope=%s reason=%s"
+                     % (row, n, b, n - b, per_row_class.get((row, "none"), 0),
+                        per_row_class.get((row, "guarded"), 0), per_row_class.get((row, "source"), 0), scope, reason))
+        if n < b:
+            lines.append("EXEMPTION_SHRANK %s n=%d baseline=%d delta=%+d (smaller than recorded, which is allowed: run "
+                         "--write-allow-baseline to record the smaller number, because a baseline standing above the "
+                         "tree stops being a measurement)" % (row, n, b, n - b))
+    if prefix_hole:
+        lines.append("PRODUCT_SOURCE_PREFIX_HOLE total=%d by_row=%s (GUARDED extensions, .py and .swift, excused by "
+                     "a prefix row rather than by a row naming them. Only a row whose scope is `guarded` can do this, "
+                     "and the number is printed per row because one total names nothing a reader can act on)"
+                     % (prefix_hole, ", ".join("%s=%d" % (r, n) for r, n in sorted(guarded_by_row.items()))))
     counts = {"files": checked, "violations": violations, "excused": excused, "changed": changed,
               "debt_carried": carried, "debt_fixed": len(fixed), "debt_rows": len(debt),
               "debt_declared": declared if declared is not None else -1,
-              "allowlisted": allowlisted, "diff_findings": diff_findings, "block_findings": block_findings,
+              "allowlisted": allowlisted, "prefix_hole": prefix_hole,
+              "per_row": per_row, "per_row_class": per_row_class, "guarded_by_row": guarded_by_row,
+              "per_row_files": per_row_files,
+              "allow_delta": allow_delta,
+              "allow_rows": allow,
+              "diff_findings": diff_findings, "block_findings": block_findings,
               "unseen": len(unseen), "table_rows": len(table), "bad": bad, "media_bytes": media_bytes,
               "provenance_checked": prov_checked, "provenance_failed": prov_failed,
               "provenance_not_checked": prov_not_checked}
@@ -471,7 +615,7 @@ def self_test():
     import tempfile
     ok = True
 
-    def build(tmp, files, rows):
+    def build(tmp, files, rows, allow_rows=None, allow_baseline=None):
         root = pathlib.Path(tmp)
         (root / "packets/d").mkdir(parents=True, exist_ok=True)
         for rel, body in files.items():
@@ -480,7 +624,10 @@ def self_test():
             p.write_text(body, encoding="utf-8")
         (root / BASELINE).parent.mkdir(parents=True, exist_ok=True)
         (root / BASELINE).write_text("".join(rows), encoding="utf-8")
-        (root / ALLOW).write_text("# no bridge machinery in this test tree\n", encoding="utf-8")
+        (root / ALLOW).write_text(allow_rows if allow_rows is not None
+                                  else "# no bridge machinery in this test tree\n", encoding="utf-8")
+        if allow_baseline is not None:
+            (root / ALLOW_BASELINE).write_text(allow_baseline, encoding="utf-8")
         (root / DEBT).write_text("# count=0\n", encoding="utf-8")
 
     def row(path, body, reason="fixture built for this packet"):
@@ -592,6 +739,33 @@ def self_test():
         good = all(v for _n, v in res)
         print("SELFTEST marker_exemption %s %s" % ("OK" if good else "FAIL", " ".join("%s=%s" % (n, v) for n, v in res)))
         ok = ok and good
+    # 8. the row that grew. A file dropped into an excused path is the hole of 2026-12-30, so the arm holds both
+    # directions: at the recorded count the run passes, one file over it refuses and names the row and the file.
+    allow = "machinery/\tthe bridge's own machinery, in this test tree\n"
+    body = "console.log('harness')\n"
+
+    def machinery_tree(baseline, extra=None):
+        tmp = tempfile.mkdtemp()
+        build(tmp, {"files/a/x.txt": body}, [], allow_rows=allow, allow_baseline=baseline)
+        (pathlib.Path(tmp) / "machinery").mkdir(parents=True, exist_ok=True)
+        (pathlib.Path(tmp) / "machinery" / "harness.txt").write_text(body, encoding="utf-8")
+        if extra:
+            (pathlib.Path(tmp) / "machinery" / extra).write_text(body, encoding="utf-8")
+        return scan(["packets", "machinery"], tmp)
+
+    c, l, rc = machinery_tree("machinery/\t1\n")
+    at_baseline = rc == 0 and not any(x.startswith("EXEMPTION_GREW") for x in l)
+    c, l, rc = machinery_tree("machinery/\t1\n", extra="extra.txt")
+    grown_refused = rc == 1 and any(x.startswith("EXEMPTION_GREW machinery/ n=2 baseline=1 delta=+1") for x in l)
+    c, l, rc = machinery_tree("machinery/\t5\n")
+    shrunk_allowed = rc == 0 and any(x.startswith("EXEMPTION_SHRANK machinery/") for x in l)
+    c, l, rc = machinery_tree(None)
+    no_baseline_refused = rc == 1 and any(x.startswith("EXEMPTION_BASELINE_MISSING") for x in l)
+    res = [("at_baseline", at_baseline), ("grown_refused", grown_refused),
+           ("shrunk_allowed", shrunk_allowed), ("no_baseline_refused", no_baseline_refused)]
+    good = all(v for _n, v in res)
+    print("SELFTEST allow_row_growth %s %s" % ("OK" if good else "FAIL", " ".join("%s=%s" % (n, v) for n, v in res)))
+    ok = ok and good
     print("NO_PRODUCT_SOURCE_SELFTEST_%s" % ("OK" if ok else "FAIL"))
     return 0 if ok else 1
 
@@ -600,12 +774,38 @@ def main(argv):
     # The one flag this gate takes, and it takes it before the refusal below: the controls have to be runnable.
     if argv == ["--self-test"]:
         return self_test()
+    if argv == ["--write-allow-baseline"]:
+        # Writing the baseline is a decision, so it is a flag and never a side effect of a run: the number a run
+        # records is the number the next run is measured against.
+        counts, _lines, _rc = scan([pathlib.Path(".")], ROOT)
+        rows = counts["allow_rows"]
+        out = ["# Generated - do not hand-edit. Written by:",
+               "#     python3 tools/check-no-product-source.py --write-allow-baseline",
+               "# run from the repository root, against the commit that carries this file. It records, per row of",
+               "# tools/no-product-source-allowlist.tsv, the number of files that row excused on that commit.",
+               "# Growth refuses; shrinking is free and is recorded by running the same command again (main, 2026-12-30)."]
+        for row, _reason, _scope in rows:
+            out.append("%s\t%d" % (row, counts["per_row"].get(row, 0)))
+        (ROOT / ALLOW_BASELINE).write_text("\n".join(out) + "\n", encoding="utf-8")
+        files_header = ["# Generated - do not hand-edit. Written by:",
+                     "#     python3 tools/check-no-product-source.py --write-allow-baseline",
+                     "# run from the repository root. It records, per row of tools/no-product-source-allowlist.tsv,",
+                     "# every path that row excused. The count file refuses growth; this list names the file that",
+                     "# caused it, which is why the two are written by one command and never by a hand."]
+        files_out = list(files_header)
+        for row, _reason, _scope in rows:
+            for rel in sorted(counts["per_row_files"].get(row, [])):
+                files_out.append("%s\t%s" % (row, rel))
+        (ROOT / ALLOW_BASELINE_FILES).write_text("\n".join(files_out) + "\n", encoding="utf-8")
+        print("ALLOW_BASELINE_WRITTEN %s rows=%d %s files=%d"
+              % (ALLOW_BASELINE, len(rows), ALLOW_BASELINE_FILES, len(files_out) - len(files_header)))
+        return 0
     # An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09):
     # a -- argument is a caller's mistake and reading it as a path either fails with a confusing message or, worse,
     # scans a directory that does not exist and reports clean.
     _bad = [a for a in argv if a.startswith("--")]
     if _bad:
-        print("BAD_ARG %s: this gate understands --self-test and no other flag, so it did not run"
+        print("BAD_ARG %s: this gate understands --self-test and --write-allow-baseline and no other flag, so it did not run"
               % __file__.rsplit("/", 1)[-1])
         sys.exit(2)
     # The whole tree by default: a source file outside packets/ is the same violation as one inside it, and the
@@ -629,12 +829,13 @@ def main(argv):
     print("no_product_source files=%d violations=%d excused=%d changed=%d unseen=%d table_rows=%d "
           "allowlisted=%d diffs=%d blocks=%d media_bytes=%d debt_carried=%d debt_rows=%d debt_declared=%d "
           "debt_fixed=%d "
-          "provenance_checked=%d provenance_failed=%d provenance_not_checked=%d"
+          "provenance_checked=%d provenance_failed=%d provenance_not_checked=%d prefix_hole=%d"
           % (counts["files"], counts["violations"], counts["excused"], counts["changed"], counts["unseen"],
              counts["table_rows"], counts["allowlisted"], counts["diff_findings"], counts["block_findings"],
              counts["media_bytes"], counts["debt_carried"], counts["debt_rows"], counts["debt_declared"], counts["debt_fixed"],
              counts["provenance_checked"], counts["provenance_failed"],
-             counts["provenance_not_checked"]))
+             counts["provenance_not_checked"], counts["prefix_hole"]))
+
     if rc:
         # The product-source paths are not a mystery to be solved by the next reader: they are the owner's
         # decision, and the line says so (main, 2026-12-25).

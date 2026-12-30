@@ -1,0 +1,21 @@
+# Generated - do not hand-edit. Written by:
+#     python3 tools/check-no-product-source.py --write-allow-baseline
+# run from the repository root, against the commit that carries this file. It records, per row of
+# tools/no-product-source-allowlist.tsv, the number of files that row excused on that commit.
+# Growth refuses; shrinking is free and is recorded by running the same command again (main, 2026-12-30).
+tools/	285
+docs/	270
+rig/	69
+.github/	2
+rig/swift-check/stubs/	2
+rig/swift-check/stubs-20261225a/	3
+rig/swift-check/stubs-20261226a/	3
+rig/swift-check/stubs-e/	3
+docs/bridge/	2
+docs/feed/	3
+rig/lib/	9
+rig/cases/	6
+rig/probes/	5
+rig/tests/	4
+rig/scenarios/	1
+rig/swift-check/	137
