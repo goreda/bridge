@@ -4,6 +4,7 @@
 # every path that row excused. The count file refuses growth; this list names the file that
 # caused it, which is why the two are written by one command and never by a hand.
 tools/	tools/acceptance-transitions.py
+tools/	tools/arm-exit.sh
 tools/	tools/arm-gate.py
 tools/	tools/audit-packet-manifests.py
 tools/	tools/base-reproducible.py
@@ -169,6 +170,7 @@ tools/	tools/return_evidence.py
 tools/	tools/returned-no-return-debt.txt
 tools/	tools/round-log.py
 tools/	tools/round-verify.py
+tools/	tools/row_width.py
 tools/	tools/rule-numbers-retired.txt
 tools/	tools/scan-inbound.sh
 tools/	tools/scan-packet-secrets.py
@@ -234,6 +236,7 @@ tools/	tools/test-migrate-product-names.py
 tools/	tools/test-place-row.py
 tools/	tools/test-push-record-path.py
 tools/	tools/test-queue-state-header.py
+tools/	tools/test-row-width.py
 tools/	tools/test-scan-packet-secrets.py
 tools/	tools/test-verdict-source-stamps.py
 tools/	tools/tests/bridge-privacy/clean/docs/note.md
@@ -338,6 +341,7 @@ docs/	docs/bridge/EXEMPTION-ROW-RENEWALS.tsv
 docs/	docs/bridge/EXPOSURE.md
 docs/	docs/bridge/GATE-ARTEFACTS.tsv
 docs/	docs/bridge/GATE-COVERAGE.md
+docs/	docs/bridge/GATE-MEASUREMENT-RULES.md
 docs/	docs/bridge/GATE-RED-PATHS-2026-12-28.tsv
 docs/	docs/bridge/GORAV-PATH-MAP.md
 docs/	docs/bridge/LAB-BOARD-SCRUB.md
