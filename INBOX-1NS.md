@@ -1192,3 +1192,20 @@ re-cut came at `dia-20261230-1302` and the new acceptance gate will judge it bef
 **And the warning worth keeping.** Twice today a `NOT_RUN` was named wrongly - once as `real=1`, once as
 `compiler_not_found`. A right decision resting on a wrong reason sends the next round the wrong way. It is the third
 member of the same family as "the gate spoke and the reader did not hear".
+
+## 2026-12-30 13:24 +03 - correction to the 13:08 entry, appended and not edited in place
+
+Two sentences in the entry above are now wrong, and the entry stays as it was pushed. The two facts:
+
+- The 13:08 entry says the last re-cut came at `dia-20261230-1302`. That was the re-cut card's own packet, not the
+  reader's. The reader's live packet at 13:08 was `dia-20261230-1310`, and it was re-cut again at 13:22 as
+  `packets/dia-20261230-1322/implement-the-sub-file-paths-reader-is-called`, which is live now; 1310 is withdrawn with
+  the reason naming 1322.
+- The 13:08 entry says the distribution was stopped on the third defect, without a time. It was stopped at 13:17 +03,
+  and for a different reason than a wrong sentence: the archive sent carried no redaction marker at all, no
+  `REDACTIONS.txt`, and the four lines that were redacted earlier stood unmarked. The payload was rebuilt from the raw
+  tree and verified independently - 443,569 bytes, 46 entries, four marked lines, checksum list 37 of 37.
+
+The 1322 packet keeps what the acceptance gate measures on it: the block line names this cut and its time, the
+acceptance section and the landing line name this packet's own runner, and `files/measured-at.txt` opens by saying the
+text was written for this directory rather than copied from an earlier packet.
