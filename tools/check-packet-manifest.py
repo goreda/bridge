@@ -602,6 +602,8 @@ if sweep:
         rc |= 1
     # 2026-12-25 (main): a rule that reports nothing when it passes is a rule nobody can tell is running.
     print("PRESENT_TRACKED scope=tree ok=%d untracked=%d" % (tracked_ok_tree, tracked_untracked_tree))
+    _excl_dirs = len(nested) if nested else 0
+    _excl_lines = 0
     if nested:
         # Named AND measured. "Not counted as a packet" must not mean "not looked at": a directory deeper than a packet
         # path that carries a MANIFEST.tsv is outside the checked population (the population stays the one the
@@ -632,6 +634,7 @@ if sweep:
             for _line in _txt.splitlines():
                 if _line.strip():
                     print("  not_a_packet %s: %s" % (_rel, _line.strip()))
+                    _excl_lines += 1
     # 2026-12-25 (main): a sweep run while a write is in progress reports a tree that was changing underneath it, and
     # the desk read one such total as a state (4587 rows for a tree that held 4588). Every sweep now stamps the
     # revision it read and how many paths under packets/ were uncommitted when it read them.
@@ -725,11 +728,14 @@ if sweep:
             if not new and not stale:
                 print("PACKET_MANIFEST_BASELINE ok=%d unchanged" % len(baseline))
     if bad_packets:
-        print("PACKET_MANIFEST_FAIL scope=tree packets=%d rows=%d bad_packets=%d%s root=%s%s"
-              % (len(packets), rows_tree, bad_packets, gap, root, stamp))
+        print("PACKET_MANIFEST_FAIL scope=tree packets=%d rows=%d bad_packets=%d%s excluded=%d dirs=%d lines not_measured root=%s%s"
+              % (len(packets), rows_tree, bad_packets, gap, _excl_dirs, _excl_lines, root, stamp))
     else:
-        print("PACKET_MANIFEST_OK scope=tree packets=%d rows=%d%s root=%s%s"
-              % (len(packets), rows_tree, gap, root, stamp))
+        # A sweep that leaves directories out says how many, and how many lines it printed about them, on the same
+        # line as its verdict: an exclusion a reader has to reconstruct from the lines above is a number nobody can
+        # quote (main, 2026-12-30 07:08). not_measured, because these directories are outside the checked population.
+        print("PACKET_MANIFEST_OK scope=tree packets=%d rows=%d%s excluded=%d dirs=%d lines not_measured root=%s%s"
+              % (len(packets), rows_tree, gap, _excl_dirs, _excl_lines, root, stamp))
 if not dirs and not sweep:
     # 2026-12-25 (main): with no argument this gate printed nothing and exited 0, so "no packet in scope" and
     # "every packet clean" were the same output. The empty scope is named with its count and its own token, the way
