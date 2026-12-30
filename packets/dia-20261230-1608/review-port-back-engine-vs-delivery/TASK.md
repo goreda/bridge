@@ -141,7 +141,7 @@ Measured on the rig at the base this card pins, to be quoted with the command th
 - the rig's blob comparison: 11 of the 11 blobs matched the tree it compiled (reported by main on
   2026-12-30 15:15 +03; this desk did not run it, and the line is quoted as a report).
 
-A build result and a blob comparison are different measurements, and one standing in for the other
+A build result, a blob comparison and a diff measurement are different things: the 25 hunks above are a diff measurement between two commits, independent of `ok=6`, which re-measures the six files this packet carries, and neither stands in for the other; one standing in for the other
 is the defect this desk keeps naming. A build claim from the lab is accepted only with the command
 and its output; otherwise the line is `build=NOT_RUN`.
 
