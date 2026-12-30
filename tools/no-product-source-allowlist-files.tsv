@@ -135,10 +135,12 @@ tools/	tools/install-identity-hook.sh
 tools/	tools/land-next-offer.sh
 tools/	tools/land-next.sh
 tools/	tools/land-patch.sh
+tools/	tools/landed-claims-residue.tsv
 tools/	tools/landed-no-landing-ref-debt.txt
 tools/	tools/landing-baseline.txt
 tools/	tools/landing-scope-declarations.tsv
 tools/	tools/landing-symbol-exceptions.txt
+tools/	tools/landing_verified.py
 tools/	tools/ledger-language-baseline.txt
 tools/	tools/measure-clean.py
 tools/	tools/measure-gate-red-paths.py
