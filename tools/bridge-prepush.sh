@@ -346,6 +346,10 @@ run_gate python3 tools/check-accepted-has-a-writer.py || { echo "PREPUSH_REFUSED
 # placement is admitted, a bridge card with none is still refused, and a product card is untouched.
 run_gate python3 tools/test-check-card-shape.py || { echo "PREPUSH_REFUSED the card-shape rule's own proof fails - the bridge branch or the product form no longer refuses what it must"; exit 1; }
 run_gate python3 tools/check-card-acceptance.py --changed || { echo "PREPUSH_REFUSED check-card-acceptance.py found a newly cut card with no acceptance and no acceptance due line - the record is born at the start of the work, not at its end"; exit 1; }
+# 2026-12-30: a re-cut copies the previous TASK.md, and the copied sentence carries the copied directory. Three cuts of
+# one card shipped a header, a DISPATCH line and a measured-at line that its own acceptance section refuted. The
+# acceptance of a card names the packet directory it is the acceptance of, and the gate reads that from the bytes.
+run_gate python3 tools/check-acceptance-names-its-directory.py --changed || { echo "PREPUSH_REFUSED check-acceptance-names-its-directory.py found a card whose acceptance section does not name its own packet directory - a copied acceptance carries the directory it was copied from"; exit 1; }
 # The acceptance column (main, 2026-12-29): `docs/DISPATCH.tsv` carries one of the words in
 # docs/bridge/ACCEPTANCE-VALUES.tsv, and until today the only thing that read that column was a status command
 # somebody typed. A value outside the vocabulary landed green at 3b31606ae - the cell carried a sentence where a
