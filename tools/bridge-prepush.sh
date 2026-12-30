@@ -323,6 +323,11 @@ fi
 # NOTHING_TO_MEASURE line is not a pass: a push that carries a packet and reads no file refuses here.
 run_gate python3 tools/check-packet-public-language.py --changed || { echo "PREPUSH_REFUSED check-packet-public-language.py found a public packet file that fingerprints the private code, locates the change, or names a path outside this tree"; exit 1; }
 run_gate python3 tools/check-packet-manifest.py --changed || { echo "PREPUSH_REFUSED check-packet-manifest.py found a packet whose MANIFEST disagrees with the files it holds"; exit 1; }
+# 2026-12-30 (main): the packet-payload gate existed and no push reached it. A gate wired into nothing fires on
+# nothing, so it runs here over the packets THIS push adds or changes (gatebase resolves GATE_BASE_SHA, the
+# base prepush handed down), and its own NOTHING line is not a pass. The negative control is measured in the
+# chain, not by hand: a product source outside files/ in a packet this push carries stops the push by name.
+run_gate python3 tools/check-packet-carries-base.py || { echo "PREPUSH_REFUSED check-packet-carries-base.py found a packet carrying product source outside files/, or a packet whose payload it cannot read; a hit is a stop"; exit 1; }
 run_gate python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED check-cut-is-queued.py --ref found a cut in this push whose card has no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
 run_gate python3 tools/check-a-packet-commit-names-its-card.py --debt || { echo "PREPUSH_REFUSED check-a-packet-commit-names-its-card.py could not run"; exit 1; }
 run_gate python3 tools/check-a-cut-has-an-owner.py || { echo "PREPUSH_REFUSED check-a-cut-has-an-owner.py found a card that says cut or not-landed and sits on no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
