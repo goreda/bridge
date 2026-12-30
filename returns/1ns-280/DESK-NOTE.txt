@@ -6,13 +6,15 @@ Archive: return-1ns-280.tar.gz, 9,317 bytes, sha256
 the desk received, and equal to the value in the dispatch record. The four files it carries are
 README.md, SubtitleAutoLoad.swift, autoload-tests-main.swift and run.log.
 
-Why the bytes sit inside the archive and not unpacked beside it: this repository is public and
-refuses a whole source file by rule, and the desk measured that refusal rather than working around it
-in prose - `tools/check-bridge-no-source.py --changed` returned WHOLE_SOURCE_FILE for the unpacked
-test file and NO_SOURCE_RECORD_PATHS for the lab's README. So the archive IS the payload: it holds
-every byte of the return, SHA256SUMS beside it names the archive, and a reader extracts it to get the
-four files. That is a byte in the tree, not a pointer to a page that can disappear. Inner digests,
-computed here after extraction, so the archive's contents can be checked against this note:
+Where the archive is: `goreda/instinct` main, `returns/1ns-280/return-1ns-280.tar.gz`, the same bytes and
+the same sha256 named above. It was published in this tree for part of 2026-12-30 and removed the same day,
+because this repository is public and carries no product source (the owner's rule of 2026-12-25) - the
+archive holds two whole product files, which is exactly what that rule refuses. This note, the archive's
+identity and the inner digests stay here so a reader can find the bytes and check them: README.md
+9350c86b55a8b253ce5951b9bebe7d3eed0af52a9194790482c973b1aad785d4, SubtitleAutoLoad.swift
+ff967210fbe24d88203310ad826d27aed71bc159103c1e49084d2f4f00dd6089, autoload-tests-main.swift
+1ef376902f97ed746d73763da950b17a4ee68da5a4050f40df9b7484d7d43c0c, run.log
+860794ffdc6f5bf6304ff4eab7a8e86d15ca8410419a3e268136d80b65ce0b74.
 README.md 9350c86b55a8b253ce5951b9bebe7d3eed0af52a9194790482c973b1aad785d4, SubtitleAutoLoad.swift
 ff967210fbe24d88203310ad826d27aed71bc159103c1e49084d2f4f00dd6089, autoload-tests-main.swift
 1ef376902f97ed746d73763da950b17a4ee68da5a4050f40df9b7484d7d43c0c, run.log
