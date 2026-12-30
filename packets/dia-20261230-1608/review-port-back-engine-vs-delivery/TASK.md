@@ -1,7 +1,7 @@
 # review-port-back-engine-vs-delivery
 
 A review card. It lands nothing and it changes nothing; its return is a verdict with per-file
-evidence. Cut by the desk on 2026-12-30 15:20 +03 from its own clone.
+evidence. Cut by the desk on 2026-12-30 16:08 +03 from its own clone.
 
 ## The one sentence the card exists for
 
@@ -147,10 +147,10 @@ and its output; otherwise the line is `build=NOT_RUN`.
 
 ## Payload
 
-The lab cannot read the commit unless it is handed bytes. The payload is
-`commentary-chain-53034522.tar.gz`, 118,625 bytes, sha256
-`a0ca4dacac2904b8dc74717fdf6d8741e6fbbc37bd4052c44226fc911096ca89`: the 11 sources above under
-their repository paths, plus `BASE.txt`, `MANIFEST.tsv` and `SHA256SUMS`.
+No payload is sent. This card is read from the public bridge, at its own directory, and the lab
+measures from the tables in this card: the eleven files are pinned there by path, ref, blob, size, lines
+and sha256, and the hunk set is named as a diff between two commits rather than carried as bytes. The
+earlier plan to hand the lab a tarball over the private channel is withdrawn, and no copy travels.
 
 **The payload does not travel in this packet and does not enter this repository.** No product
 source goes into the bridge in any form - not the tarball, not the files unpacked, not a copy under
