@@ -69,10 +69,19 @@ def main():
     if args.against:
         print("PINS_CARRIAGE_SCOPE against=%s packets_changed=%d" % (args.against, len(only or ())))
     rows, bad = [], 0
+    # A NUMBER CARRIES ITS UNIT AND ITS POPULATION (main, 2026-12-30 10:02): the debt line printed `packets=432` and
+    # `claimed_missing=246` as if the two could be read as a pair, and they count a directory and a row. Every count
+    # below is now named for the thing it counts, and the population each is drawn from is printed beside it.
+    packet_dirs = 0
+    packets_with_pins = 0
+    pin_rows_population = 0
+    contributors = {}
     for pkt in packets(only):
+        packet_dirs += 1
         pins = os.path.join(pkt, "files", "pins.tsv")
         if not os.path.exists(pins):
             continue
+        packets_with_pins += 1
         for n, L in enumerate(open(pins, encoding="utf-8", errors="replace").read().split("\n"), 1):
             f = L.split("\t")
             if len(f) < 2:
@@ -80,12 +89,15 @@ def main():
             shipped = f[1].strip()
             if not shipped.startswith("files/"):
                 continue
+            pin_rows_population += 1
             path = os.path.join(pkt, shipped)
             if os.path.exists(path):
                 continue
             bad += 1
-            rows.append((os.path.relpath(pkt, ROOT), str(n), shipped, f[0].strip()))
-            print("PINS_CLAIMS_MISSING_FILE packet=%s row=%d path=%s source=%s" % (os.path.relpath(pkt, ROOT), n, shipped, f[0].strip()))
+            rel = os.path.relpath(pkt, ROOT)
+            contributors[rel] = contributors.get(rel, 0) + 1
+            rows.append((rel, str(n), shipped, f[0].strip()))
+            print("PINS_CLAIMS_MISSING_FILE packet=%s row=%d path=%s source=%s" % (rel, n, shipped, f[0].strip()))
     if args.write:
         with open(args.write, "w", encoding="utf-8") as fh:
             fh.write("packet\trow\tclaimed_path\tsource\n")
@@ -98,11 +110,17 @@ def main():
     # TWO QUESTIONS, TWO WORDS (main, 2026-12-28 16:23): the same counter answers "how much standing debt is there"
     # here and "does this push add any" under --against. One verdict name for both let a log reader take a debt reading
     # for a judgement. This mode is the debt reading, it is named for it, and the line carries the code it returns.
-    print("PINS_CARRIAGE_DEBT packets=%d claimed_missing=%d exit=%d - packets counts packet directories carrying a "
-          "pins.tsv; claimed_missing counts pins rows whose shipped_file names a path under files/ that the packet does "
-          "not contain. This is the STANDING DEBT reading, not a verdict on a push; the verdict on a push is "
-          "PINS_CARRIAGE_NEW, which runs with --against"
-          % (sum(1 for _ in packets()), bad, 1 if bad else 0))
+    top = sorted(contributors.items(), key=lambda kv: -kv[1])[:3]
+    print("PINS_CARRIAGE_DEBT packet_dirs=%d manifest=%d pin_rows=%d pin_rows_population=%d packets_with_pins=%d "
+          "packets_without_pins=%d contributors=%d exit=%d - pin_rows=%d of %d in %d packets, from %d packets that "
+          "contribute them; largest three: %s. packet_dirs counts directories under packets/<dia>/<card>/ carrying a "
+          "MANIFEST.tsv, manifest is that same set (the reader only yields a directory that has one), packets_with_pins "
+          "counts those directories that also carry files/pins.tsv, and pin_rows counts rows whose shipped_file names a "
+          "path under files/ that the packet does not carry. This is the STANDING DEBT reading, not a verdict on a push; "
+          "the verdict on a push is PINS_CARRIAGE_NEW, which runs with --against"
+          % (packet_dirs, packet_dirs, bad, pin_rows_population, packets_with_pins, packet_dirs - packets_with_pins,
+             len(contributors), 1 if bad else 0, bad, pin_rows_population, packets_with_pins, len(contributors),
+             ", ".join("%s %d" % (k, v) for k, v in top)))
     return 1 if bad else 0
 
 
