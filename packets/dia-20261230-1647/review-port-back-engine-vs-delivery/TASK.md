@@ -15,8 +15,8 @@ patches on top of them, which behaviour is now the same?
   read out of the object database at that commit or at the one named beside it.
 - the four patches: one commit, `53034522e7faed58d02d179fd854db61024382a5` ("commentary-aware
   default audio track: the provider member, the decision, and the wiring"), touching 11 files.
-- port-back exit state: `5c735686b6fbec50e92e80c68c28df5e6c6efc37`. The three rows in the second
-  table are quoted at that commit, because that is what the port-back left behind.
+- the port-back's own result: `5c735686b6fbec50e92e80c68c28df5e6c6efc37`, the commit that leveled main
+  with the delivery copy for these three files. It is the PARENT of the slice and therefore OLDER than the slice: the port-back finished first and the four patches went on top of it, which is why the three rows in the second table are quoted at that commit.
 - the port-back diff itself was computed against `5661db20`, which is the pre-port base and is
   not the review base.
 
@@ -38,7 +38,7 @@ of fact:
   it exercised. New behaviour is a presence, not the absence of a difference, and a return that
   merges the two rows says neither.
 
-## The three files, at the port-back exit state the port-back exit commit `5c735686` (quoted, not re-measured here)
+## The three files, at the port-back's own result `5c735686` (quoted, not re-measured here)
 The path of each file is not written in this card. Each is pinned in `files/pins.tsv`, one row per file, with the commit, the git blob, the size and the line count; a reader resolves a base name through its blob, and a blob resolves in the object database whether or not a path is printed.
 
 
@@ -48,21 +48,21 @@ The path of each file is not written in this card. Each is pinned in `files/pins
 | `MediaInventory.swift` | gorav blob `442516d664` | 14,681 | 283 |
 | `GorAVEmbeddedSession.swift` | gorav blob `bc355ef12e` | 190,798 | 3,353 |
 
-The named open trace sits, pinned, at `MediaInventory.swift:127` at the port-back exit commit `5c735686`, and at `:133` at the slice commit `53034522` - the fourth patch added lines above it. Both numbers were read at the cut; the
+The named open trace sits, pinned, at `MediaInventory.swift:127` at the port-back's own result `5c735686`, and at `:133` at the slice commit `53034522` - the fourth patch added lines above it. Both numbers were read at the cut; the
 line is the same line, its number moved.
 
 `.rej` and `.orig`: **0 at both the base and the slice** (`git ls-tree -r --name-only <commit> | grep -cE '\.(rej|orig)$'`, 3371 paths each).
 
 ## The same three files at the slice commit `53034522` (measured at the cut)
 
-| file | blob | bytes | lines | vs the port-back exit commit `5c735686` |
+| file | blob | bytes | lines | vs the port-back's own result `5c735686` |
 | --- | --- | --- | --- | --- |
 | `FFmpegSoftwareAudioDecoder.swift` | gorav blob `7e19dd3576` | 82,894 | 1,307 | differs |
 | `MediaInventory.swift` | gorav blob `6125e300b8` | 15,853 | 301 | differs |
 | `GorAVEmbeddedSession.swift` | gorav blob `c75bb1b835` | 190,940 | 3,355 | differs |
 
-All three moved past the port-back's exit state, so the review compares the engine against
-`53034522`/`d5722e46`, not against the port-back exit commit `5c735686`. A row copied from the first table into a verdict is
+All three moved past the port-back's own result, so the review compares the engine against
+`53034522`/`d5722e46`, not against that earlier commit `5c735686`. A row copied from the first table into a verdict is
 not a measurement of the base.
 
 ## The 11 files the four patches touch, at `53034522`
