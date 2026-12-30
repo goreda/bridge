@@ -15,15 +15,24 @@ identity and the inner digests stay here so a reader can find the bytes and chec
 ff967210fbe24d88203310ad826d27aed71bc159103c1e49084d2f4f00dd6089, autoload-tests-main.swift
 1ef376902f97ed746d73763da950b17a4ee68da5a4050f40df9b7484d7d43c0c, run.log
 860794ffdc6f5bf6304ff4eab7a8e86d15ca8410419a3e268136d80b65ce0b74.
-README.md 9350c86b55a8b253ce5951b9bebe7d3eed0af52a9194790482c973b1aad785d4, SubtitleAutoLoad.swift
-ff967210fbe24d88203310ad826d27aed71bc159103c1e49084d2f4f00dd6089, autoload-tests-main.swift
-1ef376902f97ed746d73763da950b17a4ee68da5a4050f40df9b7484d7d43c0c, run.log
-860794ffdc6f5bf6304ff4eab7a8e86d15ca8410419a3e268136d80b65ce0b74.
 
-The run, as its own log states it: the shipped configuration was read; one arm is NOT_RUN and is
-named - containment-lexical-and-resolved - because the guard is private and no fixture asserts it;
-and the run closes with ALL_CHECKS_PASS n=16. The NOT_RUN arm is not counted in the 16, which is the
-correct arithmetic for a run that says what it did not measure.
+The bytes remain retrievable from commit 405b4514 in this repository's history; removing the file from
+the tree does not remove it from that commit. The line is here so the removal cannot be read as the
+bytes being gone: what changed on 2026-12-30 is where the archive sits, not whether it exists.
+
+The run, as its own log states it: the shipped configuration was read; one arm is NOT_RUN, and the
+run closes with ALL_CHECKS_PASS n=16. The NOT_RUN arm is not counted in the 16, which is the correct
+arithmetic for a run that says what it did not measure.
+
+That arm, under the name the product itself gives it: the containment guard
+`isContainedSubdirectory(entry:below:)`, a private API, which refuses an entry that is absolute or
+carries a `..` component (lexically) and refuses again after resolution if the directory it resolves
+to lies outside the video's directory (symlinks followed). ONE ARM, THREE NAMES, written here so no
+later reader counts three: the guard's own name is `isContainedSubdirectory`; the runner's label for
+the arm is `containment-lexical-and-resolved`, which is that one guard's two refusals; and the lab's
+return message called it an extra directory-boundary refusal, a one-time alias for the same arm. It is
+NOT_RUN for one reason, in the runner's own words: the guard is private and no fixture in that runner
+asserts it.
 
 Toolchain, and this is a documentary gap on a real run: the log does NOT name it. README.md and the
 peer statement say x86-64 Linux, Swift 6.0.3; the log's own lines carry the build output and the two
@@ -37,6 +46,27 @@ ff967210fbe24d88203310ad826d27aed71bc159103c1e49084d2f4f00dd6089, against the ba
 916511c7a6386df47030b9840481986bd523365294ac0c37bdc20c99d410c924.
 Test candidate: autoload-tests-main.swift, 12,098 bytes, 210 lines, sha256
 1ef376902f97ed746d73763da950b17a4ee68da5a4050f40df9b7484d7d43c0c.
+
+Landing, 2026-12-30: the return entered goreda/gorav main in one commit,
+a3825141c155f4685b99778a4256c745d09ca965, message "sub-auto: sub-file paths from the session
+configuration". Two files, and they did not land the same way - so this note makes two statements
+rather than one average:
+
+- the test file landed BYTE-IDENTICAL to the candidate: autoload-tests-main.swift, 12,098 B, 210 lines,
+  sha256 1ef376902f97ed746d73763da950b17a4ee68da5a4050f40df9b7484d7d43c0c, blob
+  ea2305f6b2f4ea3d8a90000861e5a77a2101f42a in the tree.
+- the product file did NOT land as the candidate's bytes. The candidate was rebased onto the file that
+  stands at main today, not onto the base this card pinned, so the two comment lines that 580ac29f added
+  are preserved. Candidate: 13,348 B, 252 lines, sha256
+  ff967210fbe24d88203310ad826d27aed71bc159103c1e49084d2f4f00dd6089. Landed: 13,517 B, 254 lines,
+  sha256 80665a38d9029d8ac1160ab76b750c464163ddce92ba3722ee6114fb34494db1, blob
+  80284c21555d8a242181f7b177b7a65793b60046. The candidate's values stay on purpose: a later reader who
+  compares the return with the tree must see a rebase and not a loss.
+
+The arithmetic, closed: the landing reports 94 insertions and 0 deletions, the base file is 116 lines,
+and 116+94=210 matches the landed file's 210 lines; the base file at the base commit is blob 5e69b3f0,
+6,079 B. An earlier count of 87 came from a pattern that skipped blank lines, which is why the two
+numbers disagreed for an hour.
 
 Scope, in the lab's own account: no call site in the pinned packet knows the mpv.conf path, and no
 live connection was made outside the new overload. That is the third clause of the scope decision
