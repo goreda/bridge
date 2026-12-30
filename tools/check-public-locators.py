@@ -120,6 +120,29 @@ PRODUCT_REPOS = [q for q in os.environ.get('BRIDGE_PRODUCT_REPOS', '').split(':'
     '/home/sandbox/work/gorav', '/home/sandbox/work/middots', '/home/sandbox/work/middots-mailing',
     '/home/sandbox/work/kni']
 IDENTITY_FILE = 'public-locator-tokens.tsv'
+# A private repository's sha is harmless in a public file: nobody outside can fetch that repository, so it is not an
+# address offered to a reader. What harms is a TRACEABLE address. The security question is therefore answered by the
+# TARGET's visibility, not by the token's presence (main, 2026-12-30 10:23). One row per repository, because
+# visibility is a fact about the repository and not about the token - a hand-kept token map is what goes stale.
+REPO_VISIBILITY = pathlib.Path('docs/bridge/REPO-VISIBILITY.tsv')
+REPO_NAME = re.compile(r'\b(goreda/[a-z0-9._-]+)\b')
+
+
+def repo_visibility():
+    """{repo: 'public'|'private'} from the visibility file. An absent repository is not assumed public."""
+    out = {}
+    path = ROOT / REPO_VISIBILITY
+    if not path.exists():
+        print('PUBLIC_LOCATORS_VISIBILITY_MISSING %s - no repository visibility was read, so every token outside this '
+              'repository is unresolved rather than a citation' % REPO_VISIBILITY)
+        return out
+    for line in path.read_text(encoding='utf-8').split('\n'):
+        if not line.strip() or line.lstrip().startswith('#'):
+            continue
+        cells = line.split('\t')
+        if len(cells) >= 2:
+            out[cells[0].strip()] = cells[1].strip()
+    return out
 
 
 def git(*args, **kw):
@@ -339,6 +362,7 @@ CERTIFICATE_COLUMN = 'manifest_sha256'
 def measure(files):
     """{surface: [(line, column, kind, token)]} - the locators this tree cannot open, per surface."""
     per_surface = {}
+    cell_repos = {}
     tokens = set()
     sha_tokens = set()
     packets = set()
@@ -353,6 +377,7 @@ def measure(files):
             declared_lines = set()
         for n, col, cell in fields_of(ROOT / rel):
             cells += 1
+            cell_repos[(rel, n, col)] = set(REPO_NAME.findall(cell))
             if col in PIN_COLUMNS:
                 continue
             for tok in HEX7_40.findall(HEX64.sub('', cell)):
@@ -390,10 +415,24 @@ def measure(files):
     product_short = in_product(short_unresolved)
     findings = {}
     cert_exempt = 0
+    vis = repo_visibility()
+    citations = set()
+    citation_lines = []
+    cert_exempt = 0
     for rel, hits in per_surface.items():
         for n, col, kind, tok in hits:
             if kind == 'hex' and tok in reachable:
                 continue
+            if kind == 'hex':
+                _priv = sorted(r for r in cell_repos.get((rel, n, col), set()) if vis.get(r) == 'private')
+                if _priv:
+                    # The row names the repository this token belongs to, and that repository is private, so the token
+                    # is the base the record speaks from - a citation, not an address. The gate does not claim it
+                    # resolved the token; it says so on the line, because "I could not resolve it" and "I resolved it"
+                    # are different sentences and only the first one is true here.
+                    citations.add(tok)
+                    citation_lines.append((rel, n, col, tok, _priv[0]))
+                    continue
             if kind == 'hex' and tok in product_short:
                 # A product commit abbreviation: a product coordinate, not provenance. Labelled apart so a reader can
                 # tell which half of the class moved.
@@ -413,6 +452,15 @@ def measure(files):
               'reach; the gate\'s own test carries the arms that keep the exemption to this file and this '
               'column' % (CERTIFICATE_SURFACE, CERTIFICATE_COLUMN, cert_exempt))
     bridge_short = {t for hits in per_surface.values() for (_, _, k, t) in hits if k == 'hex'} & reachable
+    _allhex = {tok for hits in per_surface.values() for (_, _, k, tok) in hits if k == 'hex'}
+    _surface = len(_allhex & reachable)
+    _citation = len(citations)
+    _unres = len(_allhex - reachable - citations)
+    print('PUBLIC_LOCATORS_THREE_NUMBERS locators_surface=%d locators_citation=%d locators_unresolved=%d'
+          % (_surface, _citation, _unres))
+    for rel, n, col, tok, repo in citation_lines:
+        print('PUBLIC_LOCATORS_CITATION surface=%s line=%d citation_repo=%s verified=unverified-by-gate'
+              % (rel, n, repo))
     print('PUBLIC_LOCATORS_HEX_CLASSES short_hex=%d product=%d bridge=%d neither=%d'
           % (len(short_unresolved) + len(bridge_short), len(product_short), len(bridge_short),
              len(short_unresolved) - len(product_short)))

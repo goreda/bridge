@@ -1,0 +1,7 @@
+# repo	visibility	why
+# The one fact a citation needs: whether a reader outside the project can open the repository at all.
+# A sha in a private repository is not an address offered to the public, so the ceiling does not count it.
+# Written 2026-12-30 (main, 10:23). Two rows are measured facts; a repository absent from this file is treated
+# as unresolved, because a visibility nobody wrote down is a visibility the gate must not assume.
+goreda/bridge	public	the gate runs here; every tracked file is published
+goreda/gorav	private	product tree, never published
