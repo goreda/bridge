@@ -1,0 +1,25 @@
+ARCHITECT DECISION, received 2026-12-30 11:35 +03, and the three things it puts into this card
+
+1. The single source is the vendor mpv.conf, and this is measured, not chosen.
+   writableMPVConfigDir() (AppDelegate 752-857) refreshes mpv.conf from the vendor file on every launch - symlink plus
+   rename in development, replaceItemAt in the package - and --config-dir= takes exactly that directory (AppDelegate
+   913, 929). So the vendor mpv.conf IS the file mpv reads. Identity at the base this card pins: 202 lines, 6,781
+   bytes, sha256 b7f7e571f43c67cbda1439ee2c5bd713825a9011b1c67b3901ac6cd587d397cd.
+   The card's work: parse sub-file-paths from THAT file and hand it to discover. No hand-kept array, no second source.
+
+2. Two traps the implementation must answer, both named here rather than left to be discovered:
+   (i) mpv.conf line 60 is sub-auto=all, which in mpv means "load every subtitle it finds"; gorav's fuzzy reader is
+       containment-based and case-sensitive. The two therefore disagree about which FILES as well as which
+       DIRECTORIES, and the card says so instead of promising equivalence.
+   (ii) mpv.conf line 76's value ends with ';'. A naive split yields an empty final element; it must be dropped before
+        it becomes a path.
+
+3. The overload has no address, and that is the card's largest defect so far. In the snapshot the architect holds,
+   SubtitleAutoLoad.swift (blob bff1b970, 8,300 B, 171 lines) carries discover(forVideoPath:) only; the structured
+   sub-file-paths overload this card names is not in that snapshot. The cut named the overload without a file, a line
+   and a blob. Requirement on the return: the overload is named with all three, because a subject with no address
+   cannot be found by anyone reading the card.
+
+AND, recorded because it decides what "done" can mean: the app does not call gorav at all today - GorAV/gorav/Gorav
+matches zero in the 32 files of this tree. So this card reaching the product depends on the app connecting gorav, and
+without that sentence the difference between "implemented" and "product behaviour changed" disappears.
