@@ -1150,3 +1150,45 @@ middots-wipe-marker-binding placed at 619b00fd: an unknown-wipe marker binds to 
 
 **rig note 2026-12-22 15:12 +03 - the app-target gate has both halves.**
 rig/perfile on the gor app target: bucket 3 = 1 on a tip that carried a real source error and bucket 3 = 0 on the fixed tip, with the same stub set (gor-stubs-20261222c, zip sha256 0f8d2def), the same flags and the same 75 files. Standing role: pre-flight on any tip about to be installed, one line, bucket 3 only. An empty bucket 3 does not mean the tip builds; it means it will not fail for a reason Linux could see. Detail in rig/swift-check/README.md.
+
+## 2026-12-30 13:08 +03 - the desk's half of the day: a record that does not carry what it points at
+
+For the architect. Every line below carries its own measurement; nothing here says "fixed" without the push that
+carries the fix.
+
+**One sentence for the day: a record does not carry the thing it points at.** Seven measured instances.
+
+- `check-cut-is-queued`'s parser knew one of the three queue dialects. It reported twenty unowned cards; the true number
+  was one. The twenty went to the lane as a number and a work order was issued from it. Fixed in `4d8416eeb`, and the
+  fixture with a negative arm is in `45a1cc4ad`: the old parser must miss the 1ns and in2 dialects, or the test is red.
+- A cell said `packet=none`; the packets existed and the commit messages did not name the cards. The cell now says
+  `packet=<sha> unnamed` in `9b75ddb7a`, so the sha a reader had already verified is not erased to correct a sentence.
+- `packets/dia-20261230-1124/LANDING.txt` named the withdrawn directory's runner. The re-cut at `1258` copied its
+  `TASK.md` from the packet it replaced and carried three wrong sentences: "corrected at 11:25" for a block cut at
+  12:58, a ledger row saying the acceptance sentence names the directory when it names none, and a `measured-at.txt`
+  line saying the same. The distribution was stopped on the third.
+- `compiler_not_found` was reported while `~/.local/bin/swiftc` was present; the refusal line now prints
+  `searched=<every candidate>`.
+- A `.git/info/exclude` remnant hid a residue from `git status`, so the first counts read zero.
+- `gor-gate-baseline.yml`'s "0 runs" was not a missing runner: the workflow was not in origin at all.
+- 784 of 784 historical packets name no directory in their acceptance section. The new gate refuses that only for new
+  cuts and counts the history rather than refusing it.
+
+**Gates wired today.** `check-a-cut-has-an-owner.py` (`441d18760`) reads both words and three scopes apart and states in
+its own verdict whether the push runs it. `check-a-packet-commit-names-its-card.py` (`443f323ac`) measures whether a
+`packet_commit` cell names its card: 449 of 1045 do, 596 do not, so it runs in debt mode with a cutoff and a residue
+ceiling of 596 that may only fall. `check-acceptance-names-its-directory.py` (`dba7dcf26`) reads the packet's own bytes
+for the directory its acceptance section must name. The darwin product gate and its two-way proof are the rig's half of
+the day and are not restated here.
+
+**Decisions, four.** A baseline is a blob, not a moment: dispatch plus the three queue files, four blobs in the header of
+`docs/bridge/UNOWNED-BASELINE.tsv`. `pending:<reason>` and `packet=<sha> unnamed` are first-class values; their bare forms
+are red. A `packet_commit` must point at a commit whose message names the card, with a cutoff and a residue ceiling. A
+packet's text is never corrected in place; it is re-cut, because a directory fix names a path the removed line did not.
+
+**Lab line.** `1ns-280` returned 16/16. The `sub-file-paths` reader is ready to distribute and is stopped: the last
+re-cut came at `dia-20261230-1302` and the new acceptance gate will judge it before anything moves.
+
+**And the warning worth keeping.** Twice today a `NOT_RUN` was named wrongly - once as `real=1`, once as
+`compiler_not_found`. A right decision resting on a wrong reason sends the next round the wrong way. It is the third
+member of the same family as "the gate spoke and the reader did not hear".
