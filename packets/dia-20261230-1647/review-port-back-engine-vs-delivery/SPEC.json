@@ -6,7 +6,6 @@
  "base": "d5722e46adb98137e8de7abaf3d36e73ceb3a43f",
  "slice": "53034522e7faed58d02d179fd854db61024382a5",
  "port_back_result": "5c735686b6fbec50e92e80c68c28df5e6c6efc37",
- "port_back_result_note": "the port-back finished first: this commit is the parent of the slice and older than it",
  "payload": {
   "name": "commentary-chain-53034522.tar.gz",
   "bytes": 118625,
