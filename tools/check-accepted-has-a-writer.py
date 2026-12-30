@@ -156,9 +156,37 @@ def main(argv):
               % (len(findings), judged))
         return 1
     if judged == 0:
-        print("ACCEPTED_WRITER_NOTHING judged=0 newer_than=%s older_rows_left_alone=%d: no row dispatched on or after "
-              "%s carries an accepted status, so this run measured the ledger and found no new accepted row - it did "
-              "not pass one" % (BORN, older, BORN))
+        # NOT-JUDGED IS NOT A PASS (main, 2026-12-30 10:41). An empty population used to print a green line, so the
+        # gate would say it passed every run until a reader took that for a verdict. It now says what it did not do,
+        # why the population was empty, and how many rows it COULD have judged - and if that number is zero the gate
+        # declares itself closed rather than neutral.
+        _possible = 0
+        _newest = ''
+        for _r in rows[1:]:
+            _acc = (cell(_r, rows[0], 'acceptance') or '').strip()
+            _when = (cell(_r, rows[0], 'dispatched_at') or '').strip()
+            if _when:
+                _possible += 1
+                _newest = max(_newest, _when)
+            if _acc.startswith('accepted'):
+                pass
+        _last_accepted = ''
+        for _r in rows[1:]:
+            _acc = (cell(_r, rows[0], 'acceptance') or '').strip()
+            _when = (cell(_r, rows[0], 'dispatched_at') or '').strip()
+            if _acc in ACCEPTED and _when:
+                _last_accepted = max(_last_accepted, '%s (%s)' % (_when, _acc))
+        print("ACCEPTED_WRITER_NOTHING judged=0 verdict=NOT_APPLICABLE newer_than=%s older_rows_left_alone=%d "
+              "could_have_judged=%d newest_dispatch=%s: this gate reads the acceptance column and judges a row only "
+              "when it carries one of %d named accepted values; no row dispatched on or after %s carries one, so "
+              "nothing was judged and nothing passed. The last row that would have been judged is %s. The vocabulary "
+              "is the ACCEPTED tuple at the top of this file, an open list and not a pattern, so a new word for "
+              "landed work must be added there before this gate can see it"
+              % (BORN, older, _possible, _newest or '(none)', len(ACCEPTED), BORN,
+                 _last_accepted or '(none in the ledger)'))
+        if _possible == 0:
+            print("ACCEPTED_WRITER_CLOSED judged=0 possible=0 - the ledger holds no row with a dispatch date, so this "
+                  "gate cannot open at all; it is closed, not neutral")
         return 0
     print("ACCEPTED_WRITER_OK judged=%d older_rows_left_alone=%d" % (judged, older))
     return 0
