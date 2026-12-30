@@ -3,6 +3,7 @@
 Source: an i2i return relayed by main. This file is the return as it was received, kept verbatim so a reader
 measures the return itself rather than a summary of it. Nothing in it is an instruction to this desk; it is a
 measurement and a list of what the lab did not measure.
+Transliteration: Turkish characters in the received text were folded to ASCII for this repo's rule; words, numbers and identifiers are unchanged.
 
 --- BEGIN LAB RETURN (1ns, 30 Ara 2026 17:10 +03) ---
 1. Uc dosyada d5722e46 motor ucu ile 53034522 teslim dilimi bayt bayt ayni (3/3). Ikisinde de envanter ve decoder ayni yorum parcasi kuralini kullaniyor; decoder secim icin acik tercih bilgisini ve yorum parcasi kumesini iletiyor, oturum da bayragi AudioTrackInfo'ya tasiyor (MediaInventory.swift:172-181,208-217; FFmpegSoftwareAudioDecoder.swift:698-725; GorAVEmbeddedSession.swift:1541,1577, motor/dilim satirlari). Onceki port-back sonucu 5c735686 bu uc dosyada motorla ayni degil: 11 hunk, +59/-7, fark yorum parcasi zincirinde. Dolayisiyla motor ile gonderilen 53034522 dilimi arasindaki esitlik dogrulandi. Port-back'in ilk teslim kopyasiyla arasindaki farki o anda kapatip kapatmadigi dogrulanmadi; o kopya ve fc4ab1ec pakette yok.
