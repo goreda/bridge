@@ -672,6 +672,18 @@ def main():
                 print('PUBLIC_LOCATOR_GROWTH_UNSTATED %s - a row rose without a `# growth:` line carrying the same old '
                       'and new numbers and the reason; the ceiling does not rise by itself' % rel)
     # A new surface is new in full; a surface that grew is new by the excess, not by every locator it carries.
+    # 2026-12-30 (main): the verdict printed the count and not the token. A reader who saw new=1 could not tell what
+    # was new, and the gate was read as broken because the number looked the same from four different inputs. The
+    # token IS the measurement; the count is only its size. Printed for both shapes that carry a token: a surface
+    # outside the ceiling in full, and a surface that grew past it.
+    for rel, occ, dis in new:
+        for n, col, kind, tok in findings.get(rel, []):
+            print('PUBLIC_LOCATORS_NEW surface=%s line=%d column=%s class=%s token=%s'
+                  % (rel, n, col, kind, tok))
+    for rel, occ, was, dis, cdis in grew:
+        for n, col, kind, tok in findings.get(rel, []):
+            print('PUBLIC_LOCATORS_GREW surface=%s line=%d column=%s class=%s token=%s excess=%d'
+                  % (rel, n, col, kind, tok, occ - was))
     new_count = sum(o for (_, o, _) in new) + sum(max(0, o - c) for (_, o, c, _, _) in grew) + len(unknown) + len(unstated)
     print('PUBLIC_LOCATORS_LEGACY residue=%d ceiling=%d new=%d surfaces_new=%d surfaces_grew=%d slack=%d'
           % (total, ceiling_total, new_count, len(new), len(grew), len(slack)))
