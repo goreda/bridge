@@ -51,7 +51,7 @@ The path of each file is not written in this card. Each is pinned in `files/pins
 The named open trace sits, pinned, at `MediaInventory.swift:127` at the port-back exit commit `5c735686`, and at `:133` at the slice commit `53034522` - the fourth patch added lines above it. Both numbers were read at the cut; the
 line is the same line, its number moved.
 
-`.rej` and `.orig` at `53034522`: **0** (`git ls-tree -r --name-only 53034522 | grep -cE '\.(rej|orig)$'`).
+`.rej` and `.orig`: **0 at both the base and the slice** (`git ls-tree -r --name-only <commit> | grep -cE '\.(rej|orig)$'`, 3371 paths each).
 
 ## The same three files at the slice commit `53034522` (measured at the cut)
 
