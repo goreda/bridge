@@ -1,0 +1,1 @@
+{"integrator": "desk", "target_tree": "instinct", "pin_tree": "goreda/instinct", "kind": "report", "reason": "the app passes a config directory to mpv and no subtitle-path list; this packet is written for its own directory, states one number for the config call sites, pins the product base rather than a bridge commit, and claims no overload the payload does not carry."}

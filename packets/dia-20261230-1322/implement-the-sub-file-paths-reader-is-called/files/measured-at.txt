@@ -1,0 +1,4 @@
+written at 2026-12-30T13:22:00+03:00 for this directory, not copied: the three earlier packets for this card carried a copied acceptance sentence or a number the chain does not support.
+config call sites 6, all in the app delegate file at lines 929, 942, 977, 984, 985, 987; C API call sites 0.
+list_call_sites 0 measured=chain: writableMPVConfigDir 752, source selection 770-771, the config file lstat 758-768, directory copy 772+, --config-dir= 929, and mpv reads the file. The four tokens occur zero times in 32 Swift files and the config file only inside the lstat at 758.
+the runner was measured from the 1310 packet root against the redacted archive: source=packet=/tmp/lab5/tree, files_read=32, config_call_sites=6, list_call_sites=0, SUB_FILE_PATHS_OK exit 0. The build was not run here.

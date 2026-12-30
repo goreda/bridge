@@ -2841,6 +2841,7 @@ Settled by the written record (it names the earlier packet, so the earlier is cu
 | commentary-aware-default-audio-track | `cut` | cut 2026-12-30 12:14 +03, returned to cut the same hour; the whole comment-slice chain (185 -> assertion patch -> comment patch) waits on this card, and it sat on no queue until 2026-12-30 12:35 +03 |
 | implement-the-sub-file-paths-reader-is-called | `cut` | cut 2026-12-30 12:58 +03, `packets/dia-20261230-1258/implement-the-sub-file-paths-reader-is-called/TASK.md`; re-cut of the 1124 packet, whose acceptance sentence named the withdrawn directory 1112 |
 | implement-the-sub-file-paths-reader-is-called | `cut` | cut 2026-12-30 13:10 +03, `packets/dia-20261230-1310/implement-the-sub-file-paths-reader-is-called/TASK.md`; written for its own directory, acceptance gate ok=1 bad=0, runner 32/6/0 |
+| implement-the-sub-file-paths-reader-is-called | `cut` | cut 2026-12-30 13:22 +03, `packets/dia-20261230-1322/implement-the-sub-file-paths-reader-is-called/TASK.md`; one number (6), pins the product base, list_call_sites 0 measured=chain, no overload claim |
 
 ## 2026-12-29 20:07 - 1ns-218 closed by name: base named, bytes absent
 
