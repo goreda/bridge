@@ -1,0 +1,5 @@
+measured at 2026-12-30T09:55:00+03:00 by the croupier, at bridge tip f7f0fe7670c0b884375fdc4cfd8f5dcc73c5e7cb
+scope: the 194v2 row's landing cell and the three gates that read it, run by hand against docs/DISPATCH.tsv in this tree
+the landing: goreda/gorav d63b5edc3fe50aa673011d144cc63a105bada226, ancestor of that main cb77c9b5, author and committer croupier <croupier@bridge>, 2026-12-29 23:26:59 +03
+refusals with the landing written as a bare sha: LANDING_SHA_PUBLISHED (landing_commit carries d63b5edc3fe5), CELL_HEX (verdict_source carries the same token), LANDING_WITNESS_UNRESOLVED (the witness cell is not a citation), PUBLIC_LOCATORS_RED new=6
+the row's tokens that do not resolve in goreda/bridge, by scan: d63b5edc3fe50aa673011d144cc63a105bada226, cb77c9b5, d63b5ed, 6b890a7a, 547acbbe249a8fbe0b7b49176fb6777554ab6c2ce793a05ef1fee423a9f743d1, plus the date stamps 20261229 and 20261228 which are not locators; every one is a commit, a blob or an archive digest - no product content
