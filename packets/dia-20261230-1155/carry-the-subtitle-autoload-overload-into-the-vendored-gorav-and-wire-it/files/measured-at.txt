@@ -1,0 +1,8 @@
+measured at 2026-12-30T11:55:00+03:00 by the croupier for this cut, from figures the desk, the 1ns seat and the rig produced between 11:44 and 11:55 on the delivery tree and on gorav
+the desk's own clone does not carry the delivery commit 83dfd4e086, so the desk could not re-verify these here; the returning seat reproduces them at the pin and says so if one does not hold
+main fb87da3a: the app manifest is 256 bytes, zero .package(...) - gorav is not in the graph
+delivery 83dfd4e086: the same manifest is 6,686 bytes over 86 lines with dependencies [.package(name: "gorav", path: "Packages/gorav")]
+three states of the vendored subtitle autoload file: lock acf10980 -> 8,300 bytes / blob bff1b970 / sha256 916511c7a638; delivery tree -> 8,469 bytes / blob ed0d7078fd41 / sha256 b2d8f13d6eb1 (drift, 169 bytes); gorav 7f7f4e15 -> 21,456 bytes / blob 27d467e6 / sha256 b1c26e8c6ebe
+the pin: 7f7f4e15c67ccaece851beff971103d8266f97d1; its parent is cb77c9b582c3b022ac77cded86b3d3e8fef56549 and rev-list --count between them is 1, so the signature arrives in one commit - measured, not asserted
+the refresh tool: archive/gor/tools/sync-gorav-vendor.py, 28,329 bytes, 413 lines, --revision required; refresh() raises "unrecorded vendor drift", the run exits 1 as REFUSED and writes nothing, and --preserve / --accept-base do not open it - so step (a) is two steps
+instrument: swift build --target GorAVSubtitles on the rig, 8 seconds, complete; --product builds the whole 937-task graph and did not finish in 100 seconds, which reads as "did not build" and is wrong
