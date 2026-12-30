@@ -1,0 +1,6 @@
+measured at 2026-12-30T09:45:00+03:00 by the croupier, at bridge tip a52d7618cac160fbe0be4299112c5d5cde180867
+scope: tools/check-accepted-has-a-writer.py and tools/check-landed-built.py, run by hand against docs/DISPATCH.tsv in this tree
+check-accepted-has-a-writer: ACCEPTED_WRITER_OK judged=1 older_rows_left_alone=31 - one row judged, and the gate is wired into prepush at tools/bridge-prepush.sh:334
+check-landed-built: LANDED_BUILT_RED landed_rows=14 findings=16
+check-landed-built findings, named: MARKER_MISSING for implement-in2-194v2-surface-intent-consumer and implement-1ns-280-sub-file-paths (both say landed and no marker line exists); LANDED_NOT_BUILT for implement-a-privacy-certificate-issued-at-intake (written 2026-12-29T13:00:00+03:00) and implement-1ns-280-sub-file-paths (written 2026-12-30T08:45:00+03:00), both with no build verdict
+wiring: check-landed-built.py appears in no run - grep over tools/bridge-prepush.sh finds neither its name nor its call; tools/test-gate-mutants.py is the only other file that names it

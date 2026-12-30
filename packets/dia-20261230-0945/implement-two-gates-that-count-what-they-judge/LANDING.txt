@@ -1,0 +1,1 @@
+assert test bash packets/dia-20261230-0945/implement-two-gates-that-count-what-they-judge/run.sh prints GATES_POPULATION_OK with accepted_judged>0, landed_rows>0, markers_named>0 and markers_found=markers_named, and that each of the two gates prints its population on its own pass line; a gate whose population is zero prints a red line and the run exits non-zero.

@@ -1,0 +1,3 @@
+source	shipped_file	lines	bytes	sha256	what
+goreda/bridge a52d7618cac160fbe0be4299112c5d5cde180867	tools/check-accepted-has-a-writer.py	-	-	-	the gate whose pass line reads judged=1 at that commit; the card asks it to refuse a zero population
+goreda/bridge a52d7618cac160fbe0be4299112c5d5cde180867	tools/check-landed-built.py	-	-	-	the gate whose marker search is bound to one file and which no run calls at that commit
