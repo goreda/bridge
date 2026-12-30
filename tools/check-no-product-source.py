@@ -44,6 +44,7 @@ import hashlib
 import os
 import pathlib
 import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
@@ -392,6 +393,38 @@ def is_product_source(rel, name, root):
     return ext in GUARDED and not is_harness(rel, name)
 
 
+def population(root, dirs):
+    """The files to read: the index's, not the disk's.
+
+    Measured 2026-12-30 (main): the same commit printed files=13091, 13092, 13095 and 13098 across four runs, because
+    the walk read the disk. Two causes were measured the same day: a stray tools/__pycache__/*.pyc was counted (a
+    second gate that counts the commit read 13082 for the same tree, one file apart), and prepush's own 44 python
+    gates regenerate __pycache__ on every run, which moved the exemption counters themselves (`EXEMPTION_GREW tools/
+    n=320 baseline=285 delta=+35`, docs/ +1, rig/ +13) and turned the gate red on its own artefacts. The population is
+    now the tracked set from `git ls-files`, so an untracked file cannot move a counter and a `git add`ed one does -
+    that pair is the control. The line prints the commit the index sits on, because a number that does not say what
+    it counts is the defect this replaces.
+    """
+    p = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, text=True)
+    if p.returncode != 0:
+        return None, None, "disk (this is not a git checkout, so the number is the disk's)"
+    head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+                          capture_output=True, text=True).stdout.strip()
+    keep = []
+    for rel in p.stdout.split("\0"):
+        if not rel.strip() or rel in (ALLOW, ALLOW_BASELINE, ALLOW_BASELINE_FILES):
+            continue
+        if rel.startswith(".git/") or "/.git/" in rel:
+            continue
+        for d in dirs:
+            dd = str(d).strip()
+            dd = dd[2:] if dd.startswith("./") else dd
+            if dd in ("", ".") or rel == dd or rel.startswith(dd.rstrip("/") + "/"):
+                keep.append(rel)
+                break
+    return keep, head, "index@commit:%s" % head[:12]
+
+
 def scan(dirs, root):
     """(counts, lines, rc). Every number is returned, not printed, so the self-test can assert on it."""
     root = pathlib.Path(root)
@@ -406,115 +439,128 @@ def scan(dirs, root):
     findings = []
     seen = set()
     sizes = {}
-    for d in dirs:
-        for f in sorted((root / d).rglob("*")):
-            if not f.is_file():
-                continue
-            rel = str(f.relative_to(root))
-            if rel in (ALLOW, ALLOW_BASELINE, ALLOW_BASELINE_FILES):
-                # The allow-list and its baseline are the gate's own measurement, not the tree it measures: counted,
-                # the baseline would depend on itself and writing it would move its own number by one.
-                continue
-            if rel.startswith(".git/") or "/.git/" in rel:
-                # The repository's own metadata is not part of the tree a reader sees, and a commit message that
-                # quotes a marker is not a source file. Measured 2026-12-25: .git/COMMIT_EDITMSG carried the marker
-                # from a commit message and read as a product-source file.
-                continue
-            checked += 1
-            sizes[rel] = f.stat().st_size
-            got = allowed(rel, allow)
-            if got:
-                allowlisted += 1
-                row = got[0]
-                cls = allow_class(rel)
-                per_row[row] = per_row.get(row, 0) + 1
-                per_row_files.setdefault(row, []).append(rel)
-                per_row_class[(row, cls)] = per_row_class.get((row, cls), 0) + 1
-                if row != rel and cls == "guarded":
-                    # A GUARDED file excused by a prefix rather than by its own name: the machinery rule, and the
-                    # hole it leaves. Counted per row so the number names what hides, not just how much.
-                    prefix_hole += 1
-                    guarded_by_row[row] = guarded_by_row.get(row, 0) + 1
-                continue
-            # A patch that carries a product path is product source, and so is a long fenced block of product code:
-            # the file is not a source file, its contents are (2026-12-25, main: whole source files, source diffs and
-            # code blocks over 20 lines).
-            if pathlib.Path(rel).suffix.lower() in TEXTY:
+    rels, head, pop = population(root, dirs)
+    if rels is None:
+        # Not a git checkout: the disk is all there is, and the line says so rather than pretending otherwise.
+        rels = []
+        for d in dirs:
+            for f in sorted((root / d).rglob("*")):
+                if f.is_file():
+                    rels.append(str(f.relative_to(root)))
+    for rel in sorted(rels):
+        f = root / rel
+        if not f.is_file():
+            bad += 1
+            lines.append("WORKING_TREE_MISSING %s (the index carries this path and the working tree does not, so its "
+                         "content was not read and this run cannot pass on it)" % rel)
+            continue
+        if not f.is_file():
+            continue
+        rel = str(f.relative_to(root))
+        if rel in (ALLOW, ALLOW_BASELINE, ALLOW_BASELINE_FILES):
+            # The allow-list and its baseline are the gate's own measurement, not the tree it measures: counted,
+            # the baseline would depend on itself and writing it would move its own number by one.
+            continue
+        if rel.startswith(".git/") or "/.git/" in rel:
+            # The repository's own metadata is not part of the tree a reader sees, and a commit message that
+            # quotes a marker is not a source file. Measured 2026-12-25: .git/COMMIT_EDITMSG carried the marker
+            # from a commit message and read as a product-source file.
+            continue
+        checked += 1
+        sizes[rel] = f.stat().st_size
+        got = allowed(rel, allow)
+        if got:
+            allowlisted += 1
+            row = got[0]
+            cls = allow_class(rel)
+            per_row[row] = per_row.get(row, 0) + 1
+            per_row_files.setdefault(row, []).append(rel)
+            per_row_class[(row, cls)] = per_row_class.get((row, cls), 0) + 1
+            if row != rel and cls == "guarded":
+                # A GUARDED file excused by a prefix rather than by its own name: the machinery rule, and the
+                # hole it leaves. Counted per row so the number names what hides, not just how much.
+                prefix_hole += 1
+                guarded_by_row[row] = guarded_by_row.get(row, 0) + 1
+            continue
+        # A patch that carries a product path is product source, and so is a long fenced block of product code:
+        # the file is not a source file, its contents are (2026-12-25, main: whole source files, source diffs and
+        # code blocks over 20 lines).
+        if pathlib.Path(rel).suffix.lower() in TEXTY:
+            try:
+                text = f.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                text = ""
+            hit = diff_of_product(text)
+            if hit:
+                diff_findings += 1
+                findings.append(("DIFF_OF_PRODUCT_SOURCE", rel,
+                                 "names %s in a hunk header (a patch of a product path is source, whatever the "
+                                 "file is called)" % hit))
+            block = code_block_of_product(text)
+            if block:
+                n_lines, marker = block
+                block_findings += 1
+                findings.append(("CODE_BLOCK_OF_PRODUCT", rel,
+                                 "holds a fenced block of %d lines of code (%r): more than 20 lines of product "
+                                 "code may not be public" % (n_lines, marker)))
+        if binary_source_named(f) and pathlib.Path(rel).suffix.lower() in SOURCE_EXT:
+            media_bytes += 1
+            lines.append("MEDIA_BYTES %s a source extension over bytes that are not text (a NUL byte in the "
+                         "first 8000): a media file, counted and named, not product source and not excused"
+                         % rel)
+            continue
+        if not is_product_source(rel, f.name, root):
+            # Content, not path: a fixture-shaped name over product bytes is the exact shape this gate exists
+            # for, so the markers are read out of any file small enough to be text.
+            if f.stat().st_size <= 2_000_000:
                 try:
-                    text = f.read_text(encoding="utf-8", errors="replace")
+                    body = f.read_text(encoding="utf-8", errors="replace")
                 except OSError:
-                    text = ""
-                hit = diff_of_product(text)
-                if hit:
-                    diff_findings += 1
-                    findings.append(("DIFF_OF_PRODUCT_SOURCE", rel,
-                                     "names %s in a hunk header (a patch of a product path is source, whatever the "
-                                     "file is called)" % hit))
-                block = code_block_of_product(text)
-                if block:
-                    n_lines, marker = block
-                    block_findings += 1
-                    findings.append(("CODE_BLOCK_OF_PRODUCT", rel,
-                                     "holds a fenced block of %d lines of code (%r): more than 20 lines of product "
-                                     "code may not be public" % (n_lines, marker)))
-            if binary_source_named(f) and pathlib.Path(rel).suffix.lower() in SOURCE_EXT:
-                media_bytes += 1
-                lines.append("MEDIA_BYTES %s a source extension over bytes that are not text (a NUL byte in the "
-                             "first 8000): a media file, counted and named, not product source and not excused"
-                             % rel)
-                continue
-            if not is_product_source(rel, f.name, root):
-                # Content, not path: a fixture-shaped name over product bytes is the exact shape this gate exists
-                # for, so the markers are read out of any file small enough to be text.
-                if f.stat().st_size <= 2_000_000:
-                    try:
-                        body = f.read_text(encoding="utf-8", errors="replace")
-                    except OSError:
-                        body = ""
-                    marker = next((m for m in PRODUCT_MARKERS if m in body), None)
-                    if marker:
-                        # A marker finding may be excused, but only by a row that NAMES the marker that fired
-                        # (2026-12-26, main: settle the rule-versus-prose collision with a class, rule unchanged).
-                        # The marker list still decides what is a finding; the row decides whether a documentation
-                        # file that merely talks about an identifier is the case the marker exists for. A row that
-                        # does not name the marker excuses nothing, so a leaked source file under a harmless name
-                        # cannot inherit an excuse written for a card. This branch used to append a finding and
-                        # continue without ever consulting the table, so a marker finding could not be excused at
-                        # all - no class could have been written for it.
-                        row = table.get(rel)
-                        if row and marker in row[1]:
-                            seen.add(rel)
-                            actual = hashlib.sha256(f.read_bytes()).hexdigest()
-                            if actual == row[0]:
-                                excused += 1
-                            else:
-                                changed += 1
-                                bad += 1
-                                lines.append("EXEMPTION_CHANGED %s row=%s actual=%s (this path is blessed for other "
-                                             "content; a blessed path may not carry new content - justify this "
-                                             "content with its own row, or remove it)"
-                                             % (rel, row[0][:12], actual[:12]))
-                            continue
-                        violations += 1
-                        findings.append(("PRODUCT_SOURCE", rel,
-                                         "carries %r (product source by content, whatever the path is called)"
-                                         % marker))
+                    body = ""
+                marker = next((m for m in PRODUCT_MARKERS if m in body), None)
+                if marker:
+                    # A marker finding may be excused, but only by a row that NAMES the marker that fired
+                    # (2026-12-26, main: settle the rule-versus-prose collision with a class, rule unchanged).
+                    # The marker list still decides what is a finding; the row decides whether a documentation
+                    # file that merely talks about an identifier is the case the marker exists for. A row that
+                    # does not name the marker excuses nothing, so a leaked source file under a harmless name
+                    # cannot inherit an excuse written for a card. This branch used to append a finding and
+                    # continue without ever consulting the table, so a marker finding could not be excused at
+                    # all - no class could have been written for it.
+                    row = table.get(rel)
+                    if row and marker in row[1]:
+                        seen.add(rel)
+                        actual = hashlib.sha256(f.read_bytes()).hexdigest()
+                        if actual == row[0]:
+                            excused += 1
+                        else:
+                            changed += 1
+                            bad += 1
+                            lines.append("EXEMPTION_CHANGED %s row=%s actual=%s (this path is blessed for other "
+                                         "content; a blessed path may not carry new content - justify this "
+                                         "content with its own row, or remove it)"
+                                         % (rel, row[0][:12], actual[:12]))
                         continue
-                continue
-            if rel in table:
-                seen.add(rel)
-                actual = hashlib.sha256(f.read_bytes()).hexdigest()
-                if actual == table[rel][0]:
-                    excused += 1
-                else:
-                    changed += 1
-                    bad += 1
-                    lines.append("EXEMPTION_CHANGED %s row=%s actual=%s (this path is blessed for other content; a "
-                                 "blessed path may not carry new content - justify this content with its own row, "
-                                 "or remove it)" % (rel, table[rel][0][:12], actual[:12]))
-                continue
-            violations += 1
-            findings.append(("PRODUCT_SOURCE", rel, ""))
+                    violations += 1
+                    findings.append(("PRODUCT_SOURCE", rel,
+                                     "carries %r (product source by content, whatever the path is called)"
+                                     % marker))
+                    continue
+            continue
+        if rel in table:
+            seen.add(rel)
+            actual = hashlib.sha256(f.read_bytes()).hexdigest()
+            if actual == table[rel][0]:
+                excused += 1
+            else:
+                changed += 1
+                bad += 1
+                lines.append("EXEMPTION_CHANGED %s row=%s actual=%s (this path is blessed for other content; a "
+                             "blessed path may not carry new content - justify this content with its own row, "
+                             "or remove it)" % (rel, table[rel][0][:12], actual[:12]))
+            continue
+        violations += 1
+        findings.append(("PRODUCT_SOURCE", rel, ""))
     # The debt pass judges every finding, so `violations` is not added to `bad` here: a finding that is carried is a
     # finding counted, not a finding refused.
     # The debt pass: a finding already carried is printed and counted, a finding that is not is refused, and a row
@@ -599,6 +645,7 @@ def scan(dirs, root):
               "debt_carried": carried, "debt_fixed": len(fixed), "debt_rows": len(debt),
               "debt_declared": declared if declared is not None else -1,
               "allowlisted": allowlisted, "prefix_hole": prefix_hole,
+              "population": pop,
               "per_row": per_row, "per_row_class": per_row_class, "guarded_by_row": guarded_by_row,
               "per_row_files": per_row_files,
               "allow_delta": allow_delta,
@@ -766,6 +813,30 @@ def self_test():
     good = all(v for _n, v in res)
     print("SELFTEST allow_row_growth %s %s" % ("OK" if good else "FAIL", " ".join("%s=%s" % (n, v) for n, v in res)))
     ok = ok and good
+    # 9. the population is the index, not the disk. Both directions, because one direction is what made the count
+    # move in the first place: an untracked file must not move it, a `git add`ed one must.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = pathlib.Path(tmp)
+        (root / "packets/d/files/a").mkdir(parents=True, exist_ok=True)
+        (root / "packets/d/files/a/x.txt").write_text("console.log('harness')\n", encoding="utf-8")
+        subprocess.run(["git", "-C", tmp, "init", "-q"], check=True)
+        subprocess.run(["git", "-C", tmp, "-c", "user.name=t", "-c", "user.email=t@t", "add", "packets"],
+                       check=True)
+        subprocess.run(["git", "-C", tmp, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"],
+                       check=True)
+        c1, l1, _r = scan(["packets"], tmp)
+        (root / "packets/d/files/a/untracked.txt").write_text("console.log('stray')\n", encoding="utf-8")
+        c2, _l2, _r = scan(["packets"], tmp)
+        subprocess.run(["git", "-C", tmp, "-c", "user.name=t", "-c", "user.email=t@t", "add",
+                        "packets/d/files/a/untracked.txt"], check=True)
+        c3, _l3, _r = scan(["packets"], tmp)
+        res = [("tracked_counted", c1["files"] == 1 and c1["population"].startswith("index@commit:")),
+               ("untracked_ignored", c2["files"] == c1["files"]),
+               ("added_counted", c3["files"] == c1["files"] + 1)]
+        good = all(v for _n, v in res)
+        print("SELFTEST population_is_the_index %s %s" % ("OK" if good else "FAIL",
+                                                          " ".join("%s=%s" % (n, v) for n, v in res)))
+        ok = ok and good
     print("NO_PRODUCT_SOURCE_SELFTEST_%s" % ("OK" if ok else "FAIL"))
     return 0 if ok else 1
 
@@ -826,11 +897,12 @@ def main(argv):
         print("NO_PRODUCT_SOURCE_EMPTY %s: 0 files under the paths it was given, so it looked at nothing and has "
               "not passed" % ", ".join(str(d) for d in dirs))
         return 1
-    print("no_product_source files=%d violations=%d excused=%d changed=%d unseen=%d table_rows=%d "
+    print("no_product_source files=%d population=%s violations=%d excused=%d changed=%d unseen=%d table_rows=%d "
           "allowlisted=%d diffs=%d blocks=%d media_bytes=%d debt_carried=%d debt_rows=%d debt_declared=%d "
           "debt_fixed=%d "
           "provenance_checked=%d provenance_failed=%d provenance_not_checked=%d prefix_hole=%d"
-          % (counts["files"], counts["violations"], counts["excused"], counts["changed"], counts["unseen"],
+          % (counts["files"], counts["population"], counts["violations"], counts["excused"], counts["changed"],
+             counts["unseen"],
              counts["table_rows"], counts["allowlisted"], counts["diff_findings"], counts["block_findings"],
              counts["media_bytes"], counts["debt_carried"], counts["debt_rows"], counts["debt_declared"], counts["debt_fixed"],
              counts["provenance_checked"], counts["provenance_failed"],
