@@ -165,6 +165,7 @@ def main():
     path = args.ledger if os.path.isabs(args.ledger) else os.path.join(ROOT, args.ledger)
     if not os.path.exists(path):
         print('LEDGER_PINS_NO_INPUT %s does not exist, so nothing was read' % args.ledger)
+        print('LEDGER_PINS_NOT_MEASURABLE the run above says why this ledger could not be judged')
         return 2
     # The ledger's own repository is the one the pins are about, so a fixture is measured against itself.
     global REPO
@@ -182,6 +183,7 @@ def main():
         break
     if not header or SOURCE_COLUMN not in header:
         print('LEDGER_PINS_NO_COLUMN %s has no %r column, so there is no pin to judge' % (args.ledger, SOURCE_COLUMN))
+        print('LEDGER_PINS_NOT_MEASURABLE the run above says why this ledger could not be judged')
         return 2
     col = header.index(SOURCE_COLUMN)
     date_col = header.index('placed_at') if 'placed_at' in header else None
@@ -198,10 +200,12 @@ def main():
     tips, where = reader_tips(args.remote, args.offline)
     if tips is None:
         # The fetch itself failed and the NOT_RUN above named it. There is no tip to judge, so there is no verdict.
+        print('LEDGER_PINS_NOT_MEASURABLE the run above says why this ledger could not be judged')
         return 2
     if not tips:
         print('LEDGER_PINS_NO_ORACLE no tips under %s, so the reader view cannot be built and every pin would read as '
               'unresolved. Fetch the remote, or run with --offline in a clone that has remote-tracking refs.' % where)
+        print('LEDGER_PINS_NOT_MEASURABLE the run above says why this ledger could not be judged')
         return 2
     absent = [t for t in tips if not object_present(t)]
     if absent:
