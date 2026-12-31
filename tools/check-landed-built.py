@@ -182,7 +182,25 @@ def judge(dispatch_rows, built_rows, cutoff, label, markers=None, owed=None):
             counted[verdict] += 1
             continue
         counted['not-asked'] += 1
+        # 2026-12-31 (main): the ledger had no column for "did it build", so a row saying `landed` was asked for a
+        # verdict the ledger could not hold. The axis exists now, on the DISPATCH row: `build=`.
+        #   green run=<ref>        passes - and ONLY with the run named, because a green from another tree is the
+        #                          LANDED_BUILT defect with one more field;
+        #   green (no run)         red - a verdict about some other tree;
+        #   unmeasured reason=<x>  passes - an unmeasured build stated with its reason is information, not a gap;
+        #   nothing at all         red, as before.
+        axis = (r.get('build') or '').strip()
         if at_or_after:
+            if axis.startswith('unmeasured') and 'reason=' in axis:
+                print('%s LANDED_BUILD_UNMEASURED %s build=%s' % (label, card, axis))
+                continue
+            if axis.startswith('green') and 'run=' in axis:
+                print('%s LANDED_BUILD_GREEN %s build=%s' % (label, card, axis))
+                continue
+            if axis.startswith('green'):
+                findings.append('%s LANDED_BUILD_GREEN_WITHOUT_RUN %s build=%r: a green that does not name the run '
+                                'at its own tree is a verdict about some other tree' % (label, card, axis))
+                continue
             findings.append('%s LANDED_NOT_BUILT %s status=%s written %s and no build verdict exists: from the '
                             'cutoff that row is `pushed-unbuilt`, not `landed`' % (label, card, status, ts))
         else:

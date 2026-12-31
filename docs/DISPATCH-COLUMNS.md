@@ -30,8 +30,9 @@
 | 24 | `pin_tree` |
 | 25 | `writer` |
 | 26 | `returned_at` |
+| 27 | `build` |
 
-26 columns, numbered from the header row of `docs/DISPATCH.tsv`. The row that appended a column appends its row here in the same commit; `tools/dispatch-columns.py --check` is what makes that true.
+27 columns, numbered from the header row of `docs/DISPATCH.tsv`. The row that appended a column appends its row here in the same commit; `tools/dispatch-columns.py --check` is what makes that true.
 <!-- END GENERATED COLUMNS -->
 
 ## `docs/DISPATCH.tsv` is edited line by line, never through a csv round-trip
