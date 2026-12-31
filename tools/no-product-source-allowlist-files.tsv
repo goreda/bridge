@@ -23,6 +23,7 @@ tools/	tools/check-a-cut-has-an-owner.py
 tools/	tools/check-a-packet-commit-names-its-card.py
 tools/	tools/check-acceptance-names-its-directory.py
 tools/	tools/check-accepted-has-a-writer.py
+tools/	tools/check-archive-cut-calls-the-stripper.py
 tools/	tools/check-arm-colours.py
 tools/	tools/check-artefact-ceilings.py
 tools/	tools/check-baseline-shrinks.py
@@ -112,6 +113,7 @@ tools/	tools/classify-source.py
 tools/	tools/clearance_state.py
 tools/	tools/coordinate-count.py
 tools/	tools/coordinate-transform.py
+tools/	tools/cut-archive.sh
 tools/	tools/cut-dir-ahead-baseline.txt
 tools/	tools/cut-handover-baseline.txt
 tools/	tools/cut-packet-runnable-baseline.txt

@@ -307,6 +307,12 @@ run_gate python3 tools/check-commit-coordinates.py || { echo "PREPUSH_REFUSED ch
 # a conflict only when it carries an opening or a closing marker, and then every marker line in it is named.
 run_gate python3 tools/check-conflict-markers.py --changed || { echo "PREPUSH_REFUSED check-conflict-markers.py found a conflict marker in a changed file; a marker in a record is a silent corruption"; exit 1; }
 run_gate python3 tools/gen-acceptance-doc.py --check || { echo "PREPUSH_REFUSED the acceptance vocabulary and the doc disagree; edit docs/bridge/ACCEPTANCE-VALUES.tsv and run tools/gen-acceptance-doc.py"; exit 1; }
+# An archive that leaves this box for another seat goes through the stripper (main, 2026-12-31 13:50). Measured today: the
+# stripper landed with green arms and nothing called it, so the cut step was still someone's memory - and the archive that
+# started this carried a live token in .git/config. Two gates: the tool's own arms, and a tree-wide reading that no
+# archive-building tool skips it. `tools/cut-archive.sh` is the only path that builds one.
+run_gate python3 tools/test-strip-archive-credentials.py || { echo "PREPUSH_REFUSED the credential stripper's own arms fail - a stripper that cannot refuse is not a stripper"; exit 1; }
+run_gate python3 tools/check-archive-cut-calls-the-stripper.py || { echo "PREPUSH_REFUSED an archive-building tool does not call strip-archive-credentials.py; an archive that leaves this box carries whatever the tree carries"; exit 1; }
 run_gate python3 tools/check-bridge-no-source.py --changed || { echo "PREPUSH_REFUSED check-bridge-no-source.py found product source in this push; it does not go on the public bridge"; exit 1; }
 # Public text does not point at a place the reader cannot reach (2026-12-26): a 7-40 hex token in a public field is a
 # locator, and it counts only if this repository can open it. 64-hex digests and the two DISPATCH pin columns are exempt

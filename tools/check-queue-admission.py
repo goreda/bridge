@@ -269,6 +269,7 @@ def record_and_judge(refusals, full_run):
 # declining means, so refusing it forever would turn this gate back into one that reds at everything. Its record is its
 # DISPATCH row and its line in RETURNS-1NS.md. Only a status read here can excuse a refusal - no file, nothing excused.
 CLOSED = ("declined-at-base", "withdrawn", "superseded", "retired", "void", "refused")
+LANDED = ("landed",)
 
 
 def dispatch_status(root):
@@ -399,6 +400,7 @@ def main(argv):
     refusals = []
     unknown = []
     closed = {}
+    landed_packets = []
     not_runnable = 0
     statuses = dispatch_status(root)
     if statuses is None:
@@ -434,6 +436,15 @@ def main(argv):
             codes = codes + ["CONTRADICTS_SELF"]
         if codes:
             status = (statuses or {}).get(name, "")
+            # A landed card is the opposite of a closed one (main, 2026-12-31 13:50): CLOSED means the packet will
+            # never be applied, and `landed` means it was. Putting them in one bucket would make closed_red a bag
+            # that hides the number worth seeing - how many packets belong to cards that already landed and carry
+            # no patch. It gets its own counter and never enters rc, but it is counted, so it stays visible.
+            if status in LANDED:
+                landed_packets.append((name, ",".join(codes)))
+                print("QUEUE_LANDED %-58s status=%s, counted for the record, not in rc: %s"
+                      % (name, status, ",".join(codes)))
+                continue
             if status in CLOSED:
                 closed[status] = closed.get(status, 0) + 1
                 print("QUEUE_CLOSED_RED %-57s status=%s, counted for the record, not in rc: %s"
@@ -453,11 +464,12 @@ def main(argv):
     n_closed = sum(closed.values())
     scope = ", ".join("%s=%d" % (k, closed[k]) for k in sorted(closed))
     closed_part = (" closed_red=%d (%s; counted for the record, not in rc)" % (n_closed, scope)) if n_closed else ""
-    print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d unknown=%d not_runnable=%d%s by_patch=%d "
+    landed_part = (" landed=%d (a card that landed, its packet carries no patch; counted, not in rc)" % len(landed_packets)) if landed_packets else ""
+    print("QUEUE_ADMISSION packets=%d judged=%d ok=%d red=%d legacy=%d unknown=%d not_runnable=%d%s%s by_patch=%d "
           "by_report=%d by_delivery=%d"
-          % (len(dirs), ok + red + n_closed, ok, red, legacy, len(unknown), not_runnable, closed_part, by_patch,
-             by_report, by_delivery))
-    if ok + red + n_closed != len(dirs) - legacy - len(unknown):
+          % (len(dirs), ok + red + n_closed, ok, red, legacy, len(unknown), not_runnable, closed_part, landed_part,
+             by_patch, by_report, by_delivery))
+    if ok + red + n_closed + len(landed_packets) != len(dirs) - legacy - len(unknown):
         print("QUEUE_ADMISSION_GAP packets=%d legacy=%d unknown=%d ok=%d red=%d closed_red=%d do not add up, so this "
               "run cannot be read" % (len(dirs), legacy, len(unknown), ok, red, n_closed))
         return 2
