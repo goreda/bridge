@@ -167,6 +167,7 @@ tools/	tools/place-row.py
 tools/	tools/policy-row.py
 tools/	tools/product-name-class.py
 tools/	tools/push-path-coverage.py
+tools/	tools/queue-admission-sweep.sh
 tools/	tools/queue-state.py
 tools/	tools/regen-packet-manifest.py
 tools/	tools/return-count.py
