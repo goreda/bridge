@@ -252,6 +252,7 @@ tools/	tools/test-push-record-path.py
 tools/	tools/test-queue-gates-nothing.py
 tools/	tools/test-queue-state-header.py
 tools/	tools/test-return-to-custody.sh
+tools/	tools/test-returned-debt-writer.py
 tools/	tools/test-returns-arrived.py
 tools/	tools/test-row-width.py
 tools/	tools/test-scan-packet-secrets.py

@@ -59,6 +59,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dispatch', default='docs/DISPATCH.tsv')
     ap.add_argument('--prune-debt', action='store_true')
+    ap.add_argument('--write-debt', action='store_true',
+                    help='re-key the debt for rows whose cell was legitimately rewritten; never adds a card the '
+                         'file did not already carry')
     a = ap.parse_args()
 
     table = pathlib.Path(a.dispatch)
@@ -77,6 +80,7 @@ def main():
     debt_d = load_debt(DEBT_DISPATCHED)
     seen, seen_d = set(), set()
     untraceable, traceable, new, stale_names = [], 0, [], []
+    new_keys, new_keys_d = [], []
     for n, r in enumerate(rows, 2):
         status = (r.get('status') or '').strip()
         if status == 'returned':
@@ -94,12 +98,14 @@ def main():
                     seen.add((card, dg))
                 else:
                     new.append((n, card))
+                    new_keys.append((card, dg))
         if not (r.get('dispatched_at') or '').strip():
             card = (r.get('card') or '').strip()
             dg = digest((r.get('packet_commit') or '') + '|' + (r.get('card_file') or ''))
             if dg in debt_d.get(card, set()):
                 seen_d.add((card, dg))
             else:
+                new_keys_d.append((card, dg))
                 new_d = locals().get('new_d', [])
                 new_d.append((n, card))
                 globals()['new_d'] = new_d
@@ -135,6 +141,40 @@ def main():
                     or (ln.split('\t')[0].strip(), ln.split('\t')[1].strip()) in kept_pairs]
             path.write_text('\n'.join(kept).rstrip('\n') + '\n', encoding='utf-8')
         print('RETURNED_NO_RETURN_DEBT_PRUNED')
+
+    if a.write_debt:
+        # A DEBT KEY MAY BE RE-KEYED, NEVER INVENTED (main, 2026-12-31 12:28). The debt file keys a row by card AND a
+        # digest of the cells that describe its return, so an APPROVED cell rewrite moves the key while the return
+        # itself is unchanged - that is the case this writer exists for. A card the file has never carried is a
+        # different fact: a return this tree cannot resolve, arriving now. The writer refuses those by name, so
+        # running it is not a way to make a new fault quiet.
+        added = refused = 0
+        for path, debt_map, pairs in ((DEBT, debt, new_keys), (DEBT_DISPATCHED, debt_d, new_keys_d)):
+            keep = []
+            for card, dg in pairs:
+                if card not in debt_map:
+                    refused += 1
+                    print('DEBT_WRITE_REFUSED %s card=%s - the file never carried this card, so this is a new fault '
+                          'and not a moved key; it stays red' % (path.name, card))
+                    continue
+                keep.append((card, dg))
+                added += 1
+                print('DEBT_WRITE_KEY %s card=%s digest=%s' % (path.name, card, dg[:16]))
+            if keep:
+                old_text = path.read_text(encoding='utf-8') if path.exists() else ''
+                lines = [ln for ln in old_text.split('\n') if ln.strip()]
+                stale = {c for c, _ in keep}
+                lines = [ln for ln in lines if ln.split('\t')[0].strip() not in stale]
+                lines += ['%s\t%s' % (c, d) for c, d in keep]
+                path.write_text('\n'.join(lines).rstrip('\n') + '\n', encoding='utf-8')
+        total = sum(len(v) for v in debt.values()) + sum(len(v) for v in debt_d.values())
+        print('DEBT_WRITTEN keys=%d refused=%d total_after=%d - every key this run wrote is printed above, so a '
+              'reader sees the growth instead of inferring it' % (added, refused, total))
+        if refused:
+            print('RETURNED_NO_RETURN_DEBT_WRITE_REFUSED refused=%d' % refused)
+            return 1
+        print('RETURNED_NO_RETURN_DEBT_WRITE_OK keys=%d' % added)
+        return 0
 
     if new or new_d:
         print('RETURNED_NO_RETURN_RED new=%d' % (len(new) + len(new_d)))
