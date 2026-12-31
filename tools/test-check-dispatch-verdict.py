@@ -14,6 +14,9 @@ Arms, all built on a minimal 23-column DISPATCH fixture:
   4. superseded-unlevered, bare reason                 -> rc 0, counted as superseded_unlevered=1
   5. a closed-before-the-cutoff superseded row         -> rc 0, counted as superseded_grandfathered=1
   6. a path carrying a date token, and a bare sha      -> the path passes CELL_HEX, the sha does not
+  7. a yes row in a clone, ref unresolvable            -> rc 1, LANDING_VERIFIED_UNRESOLVABLE, own_history=yes
+  8. the same row with no .git under it                -> rc 3, NOT_MEASURABLE reason=no-git-history, never RED
+  9. a cell finding in a tree with no history           -> still rc 1 RED: the reason word is not a blanket silence
 
 Usage: tools/test-check-dispatch-verdict.py
 """
@@ -54,12 +57,18 @@ def row_short(card, status, drop="landing_verified", split=None):
     return "\t".join(out)
 
 
-def run(rows):
+def run(rows, cwd=None):
+    """Run the gate over a fixture.
+
+    cwd: where the gate runs, which decides the OBJECT SET it can answer from. HERE is a clone and can resolve a
+         landing commit; a fresh temp dir carries no .git, which is the export case the tarball measured on
+         2026-12-31 (findings=0 in the clone, findings=3 from `git archive`).
+    """
     d = tempfile.mkdtemp()
     p = os.path.join(d, "DISPATCH.tsv")
     open(p, "w", encoding="utf-8").write("\t".join(COLS) + "\n" + "\n".join(rows) + "\n")
     r = subprocess.run([sys.executable, GATE, "--dispatch", p, "--baseline", os.path.join(d, "none.txt")],
-                       capture_output=True, text=True, cwd=HERE)
+                       capture_output=True, text=True, cwd=cwd or HERE)
     shutil.rmtree(d, ignore_errors=True)
     return r.returncode, r.stdout + r.stderr
 
@@ -139,6 +148,44 @@ rc, out = run([_with_pin(row("declared-bare", "cut", "measured rc=0"), "no-packe
 arm("a bare no-packet: with no reason is still a finding", rc == 1 and "PIN_SHAPE" in out,
     "rc=%d %s" % (rc, out[-300:]))
 
-print("checks=%d fails=%d" % (13, fails))
+# THE OBJECT SET IS PART OF THE VERDICT (main, 2026-12-31). `landing_verified=yes` asks whether a landing is visible
+# in THIS repository, and the answer comes out of the local object store. Run from `git archive` there is no store, and
+# the same three rows that read findings=0 in a clone read DISPATCH_VERDICT_RED findings=3 - a red against rows the
+# run never measured. Both directions are arms here: the export must say it could not measure and exit 3, and the same
+# row in the clone must still be red, or the first arm would have bought the second one's silence.
+def _with_verified(line, value):
+    parts = line.split("\t")
+    parts[COLS.index("landing_verified")] = value
+    return "\t".join(parts)
+
+
+_yes = _with_verified(row("object-set-arm", "landed", ""), "yes")
+rc, out = run([_yes])
+arm("a yes row with no resolvable ref is red in a clone",
+    rc == 1 and "LANDING_VERIFIED_UNRESOLVABLE" in out and "own_history=yes" in out, "rc=%d %s" % (rc, out[-300:]))
+
+_no_git = tempfile.mkdtemp()
+try:
+    rc, out = run([_yes], cwd=_no_git)
+finally:
+    shutil.rmtree(_no_git, ignore_errors=True)
+arm("the same row in a tree with no git history is not measured, not red",
+    rc == 3 and "DISPATCH_VERDICT_NOT_MEASURABLE" in out and "reason=no-git-history" in out
+    and "DISPATCH_VERDICT_RED" not in out and "own_history=no" in out,
+    "rc=%d %s" % (rc, out[-300:]))
+
+# The other direction: the reason word may not become a blanket silence. A finding that does not come out of the
+# object store - a hex fragment published in a cell - is still red in a tree with no history, or the fix would have
+# bought the whole gate's quiet.
+_no_git2 = tempfile.mkdtemp()
+try:
+    rc, out = run([row("c7", "superseded", "superseded by the commit 'a subject long enough to quote' at 6d35bfefb; "
+                                            "lever tools/test-gatebase.py")], cwd=_no_git2)
+finally:
+    shutil.rmtree(_no_git2, ignore_errors=True)
+arm("a content finding is still red with no git history",
+    rc == 1 and "CELL_HEX" in out and "DISPATCH_VERDICT_RED" in out, "rc=%d %s" % (rc, out[-300:]))
+
+print("checks=%d fails=%d" % (16, fails))
 print("SELFTEST_OK" if fails == 0 else "SELFTEST_FAILED")
 sys.exit(1 if fails else 0)

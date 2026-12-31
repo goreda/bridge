@@ -221,6 +221,21 @@ def main():
                                  timeout=20).stdout.strip() == 'true'
     except Exception:
         shallow = False
+    # 2026-12-31: the paragraph above names two causes - a shallow clone and an export without .git - but only the
+    # shallow one was measured. In an export `git rev-parse --is-shallow-repository` fails, so `shallow` stayed False
+    # and every `yes` row whose ref lives in this repository fell through to LANDING_VERIFIED_UNRESOLVABLE: the same
+    # dispatch file read findings=0 in a clone and DISPATCH_VERDICT_RED findings=3 from `git archive` (in2-220,
+    # in2-221, implement-a-ledger-pin-that-does-not-resolve-is-red). The object set was the thing that could not
+    # answer, so the run carries the reason word and exits 3 instead of reddening rows it never measured.
+    own_history = True
+    try:
+        own_history = subprocess.run(['git', 'rev-parse', '--verify', '--quiet', 'HEAD'], capture_output=True,
+                                     text=True, timeout=20).returncode == 0
+    except Exception:
+        own_history = False
+    # blind names WHY this tree cannot answer: 'no-git-history' (an export, a tarball, a directory with no .git) or
+    # 'shallow' (a --depth clone). Empty means the object set can answer and an unresolvable ref is the row's.
+    blind = 'no-git-history' if not own_history else ('shallow' if shallow else '')
     findings, need, closed, unrecorded, short_rows = [], set(), 0, 0, 0
     VIS = repo_visibility()
     REACHABLE = sorted(reachable_ids())
@@ -321,10 +336,10 @@ def main():
         if verified == 'yes':
             refs = [r for r in landing_refs.get(card, []) if resolves(r)]
             if not refs:
-                if shallow:
+                if blind:
                     unmeasured.append('%s:%d LANDING_VERIFIED_NOT_MEASURABLE %s landing_verified=yes and no clearance '
-                                      'ref resolves here, but this clone is shallow: the commit is not in this object '
-                                      'set, which is not the row being wrong' % (a.dispatch, n, card))
+                                      'ref resolves here, but this tree cannot answer (reason=%s): the commit is not in '
+                                      'this object set, which is not the row being wrong' % (a.dispatch, n, card, blind))
                 else:
                     findings.append('%s:%d LANDING_VERIFIED_UNRESOLVABLE %s landing_verified=yes but no clearance ref '
                                     'for this card resolves in this repository' % (a.dispatch, n, card))
@@ -466,7 +481,7 @@ def main():
     print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d row_short=%d witnessed=%d superseded=%d superseded_unlevered=%d superseded_grandfathered=%d cell_debt=%d object_set=%s'
           % (len([l for l in lines[1:] if l.strip()]), closed, unrecorded, len(need), len(need & set(baseline)), len(baseline), len(findings), short_rows, witnessed,
              superseded_seen['superseded'], superseded_seen['superseded-unlevered'], superseded_seen['grandfathered'], len(cell_debt_seen),
-             ','.join(os.path.basename(os.path.abspath(d)) or d for d in trees) or 'NONE'))
+             ','.join(os.path.basename(os.path.abspath(d)) or d for d in trees) or 'NONE') + ' own_history=%s' % ('yes' if own_history else 'no'))
     # 2026-12-25 (main): bare pass token; the row count and the finding count go on the verdict line.
     # 2026-12-27: one verdict token per run. A run that could not measure may not also print OK - the two would be
     # read as the same result by whoever greps the last line.
@@ -475,8 +490,12 @@ def main():
         print('DISPATCH_VERDICT_RED rows=%d findings=%d row_short=%d' % (nrows, len(findings), short_rows))
         return 1
     if unmeasured:
-        print('DISPATCH_VERDICT_NOT_MEASURABLE rows=%d findings=0 unmeasured=%d - fetch the history (git fetch '
-              '--unshallow) and run again; this object set cannot answer the question' % (nrows, len(unmeasured)))
+        # The hint has to name the repair for the reason that fired: --unshallow does nothing for a tree with no .git.
+        hint = ('run this in a clone that carries the history: an export without .git cannot answer the question'
+                if blind == 'no-git-history' else
+                'fetch the history (git fetch --unshallow) and run again; this object set cannot answer the question')
+        print('DISPATCH_VERDICT_NOT_MEASURABLE rows=%d findings=0 unmeasured=%d reason=%s - %s'
+              % (nrows, len(unmeasured), blind or 'mixed', hint))
         return 3
     # 2026-12-31 (main): `measured=` reads as rows JUDGED, and on this file most rows carry no status claim for the
     # gate to check - 646 of 1093 read `unrecorded`. So the line says both numbers with their own names: rows read,
