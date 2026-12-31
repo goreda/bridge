@@ -78,13 +78,32 @@ def rows():
 RESIDUE = ROOT / 'tools' / 'landed-claims-residue.tsv'
 
 
+CLAIM_COLUMNS = ('card', 'status', 'acceptance', 'verdict_source', 'verified_at')
+
+
+def claim_digest(row):
+    """The row's CLAIM as one digest: what it says, never how the line is laid out.
+
+    Every column named here is one a reader would treat as the row's statement. A column added to the table, a wider
+    cell, a reordered note - none of them is a claim, and none of them drops an exemption.
+    """
+    return hashlib.sha256('\x1f'.join((row.get(c, '') or '').strip() for c in CLAIM_COLUMNS).encode()).hexdigest()
+
+
 def load_residue():
     """Rows that broke one of this gate's rules before it was bound to prepush (main, 2026-12-31).
 
     The gate is bound now, but binding it as a plain refusal would fail the next push on rows nobody is editing
     tonight, and a gate that goes red for something you did not do gets switched off within a day. So the present is
-    refused and the past is named: each entry is the card and the sha256 of the row's exact text, printed on every run
-    with its count. Editing a residue row changes its digest, which drops the entry - the list can only shrink.
+    refused and the past is named: each entry is the card and the sha256 of the row's CLAIM, printed on every run with
+    its count - the list can only shrink.
+
+    The key is the claim, not the bytes (main, 2026-12-31). It used to be sha256 of the row's exact text, and that made
+    one thing impossible: appending a column to docs/DISPATCH.tsv changed every row's text, so every residue entry
+    dropped at once and four excused rows surfaced as new findings - measured, the reason a `build=` column could not
+    land. DELIBERATE TRADE, and the next seat should read it as a decision rather than an oversight: a note or a
+    wording change no longer drops a residue entry; only a change to card, status, acceptance, verdict_source or
+    verified_at does. The exemption follows the claim, not the formatting.
     """
     out = {}
     if not RESIDUE.exists():
@@ -95,7 +114,7 @@ def load_residue():
             continue
         f = ln.split('\t')
         if len(f) < 2 or len(f[1].strip()) != 64:
-            errors.append('LANDED_CLAIM_RESIDUE_BAD_ROW %r: a residue row is card, sha256 of the row text, note'
+            errors.append('LANDED_CLAIM_RESIDUE_BAD_ROW %r: a residue row is card, sha256 of the row claim, note'
                           % ln[:70])
             continue
         out[(f[0].strip(), f[1].strip())] = (f[2].strip() if len(f) > 2 else '')
@@ -199,7 +218,7 @@ def main(argv):
     new_landed, new_ntl = [], []
     for label, items, into in (('landed', bad, new_landed), ('nothing-to-land', bad_ntl, new_ntl)):
         for n, r in items:
-            key = (r.get('card', ''), hashlib.sha256(r.get('_raw', '').encode()).hexdigest())
+            key = (r.get('card', ''), claim_digest(r))
             if key in residue:
                 seen.add(key)
                 print('LANDED_CLAIM_RESIDUE %s (%s, named residue, non-failing: written before this gate was bound, '
