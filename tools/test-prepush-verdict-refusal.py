@@ -118,6 +118,37 @@ arm_twice('the same gate with a different reason does not fire',
 arm_twice('a gate that was measured last time does not fire',
           'other.py:reason=NOTHING_TO_MEASURE:nonempty', 'g.py:reason=NOTHING_TO_MEASURE:nonempty', '')
 
-print('checks=12 fails=%d' % fails)
+# The scope vocabulary itself, extracted and run (main, 2026-12-31): a field the detector cannot see is a field that
+# makes a fixed gate look unfixed, so the list is measured with the gate's own function rather than trusted.
+def scope_source():
+    text = open(PREPUSH, encoding='utf-8').read()
+    i = text.index('nm_own_scope() {')
+    j = text.index('\n}\n', i) + 3
+    return text[i:j]
+
+
+def arm_scope(name, line, want):
+    global fails
+    src = "#!/bin/sh\n" + scope_source() + "\nprintf 'OUT=%s\\n' \"$(nm_own_scope '" + line.replace("'", "") + "')\"\n"
+    f = tempfile.NamedTemporaryFile('w', suffix='.sh', delete=False, encoding='utf-8')
+    f.write(src)
+    f.close()
+    os.chmod(f.name, 0o755)
+    r = subprocess.run(['sh', f.name], capture_output=True, text=True)
+    out = (r.stdout + r.stderr).strip()
+    ok = ('OUT=%s' % want) in out
+    print(('OK   %s' % name) if ok else ('FAIL %s: want OUT=%r got %r' % (name, want, out[-200:])))
+    if not ok:
+        fails += 1
+
+
+arm_scope('a NOTHING line carrying commits=0 is an empty own scope',
+          'COMMIT_COORDINATES_NOTHING_TO_MEASURE reason=no commit between abc and HEAD commits=0 bad=0 unread=0', 'empty')
+arm_scope('the same gate with commits=4 is not empty',
+          'COMMIT_COORDINATES_OK commits=4 bad=0', 'nonempty')
+arm_scope('a NOTHING line with no counter at all is not empty',
+          'COMMIT_COORDINATES_NOTHING_TO_MEASURE reason=no base', 'nonempty')
+
+print('checks=15 fails=%d' % fails)
 print('PREPUSH_VERDICT_REFUSAL_TESTS_OK' if fails == 0 else 'PREPUSH_VERDICT_REFUSAL_TESTS_FAILED')
 sys.exit(1 if fails else 0)

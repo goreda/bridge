@@ -221,6 +221,14 @@ nothing=0
 # zero, and until this counter existed the pass line read the same over a push where twelve gates had no population and
 # one where they had. It stays OUT of gates_ran's green and is named on the pass line with the fields it was read from.
 zero_scope=0
+nm_own_scope() {
+    # Does the GATE's own line say it was handed an empty population? One place, so the vocabulary can be MEASURED
+    # rather than trusted: a field named here is a field the twice rule can see, and a field that is not here makes a
+    # fixed gate look unfixed. `commits` joined on 2026-12-31 (main), after the fifth gate turned out to be invisible.
+    printf '%s\n' "$1" | grep -qE '(^|[^a-z_])(judged|packets|rows|cards|checked|measured|files_read|claims|cuts|commits)=0([^0-9]|$)' \
+        && echo empty || echo nonempty
+}
+
 run_gate() {
     gates=$((gates + 1))
     local _out _rc _last _class _g _gbase _a
@@ -285,10 +293,7 @@ run_gate() {
             # THE GATE'S OWN SCOPE, not the push's (main, 2026-12-31). A gate that was handed an empty population says
             # so in its own counters, and being handed nothing twice is a fact about the scope, never a defect in the
             # gate. `scope_files=` on the line is push-wide context and is never the fire condition.
-            _nm_own="nonempty"
-            if printf '%s\n' "$_tail_nm" | grep -qE '(^|[^a-z_])(judged|packets|rows|cards|checked|measured|files_read|claims|cuts)=0([^0-9]|$)'; then
-                _nm_own="empty"
-            fi
+            _nm_own="$(nm_own_scope "$_tail_nm")"
             notmeasured_pairs="${notmeasured_pairs:-}${notmeasured_pairs:+,}$_gbase:$_nm_reason:$_nm_own"
             if [ "$_rc" -eq 0 ] || [ "$_rc" -eq 2 ]; then
                 _rc=0
@@ -551,7 +556,7 @@ if [ -n "$nm_twice" ]; then
     done
 fi
 printf '%s\t%s\t%s\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(git rev-parse --short=9 HEAD)" "${notmeasured_pairs:-none}" "scope_files=$nm_scope" >> "$nm_file" 2>/dev/null || true
-echo "PREPUSH_OK gates_ran=$gates gates_not_measured=$not_measured gates_not_measured_twice=${nm_twice_names:-none} gates_not_measured_reasons=${notmeasured_pairs:-none} gates_not_measured_names=${notmeasured_names:-none} gates_zero_scope=$zero_scope gates_zero_scope_names=${zeroscope_names:-none} gates_zero_scope_fields=${zeroscope_fields:-none} gates_legacy_nothing_undercounts=$nothing gates_legacy_nothing_undercounts_names=${notapp_names:-none} gates_legacy_nothing_undercounts_note=the-old-underscore-grep-undercounts-read-gates_not_measured history=$notapp_file - the exit reads the gates, and a "
+echo "PREPUSH_OK gates_ran=$gates gates_not_measured=$not_measured gates_not_measured_twice=${nm_twice_names:-none} gates_not_measured_reasons=${notmeasured_pairs:-none} gates_not_measured_log=$nm_file gates_not_measured_names=${notmeasured_names:-none} gates_zero_scope=$zero_scope gates_zero_scope_names=${zeroscope_names:-none} gates_zero_scope_fields=${zeroscope_fields:-none} gates_legacy_nothing_undercounts=$nothing gates_legacy_nothing_undercounts_names=${notapp_names:-none} gates_legacy_nothing_undercounts_note=the-old-underscore-grep-undercounts-read-gates_not_measured history=$notapp_file - the exit reads the gates, and a "
 echo "  gates_not_measured counts runs that said NOTHING_TO_MEASURE, NOT_APPLICABLE or NOT_MEASURABLE: they are not passes, and they are not inside gates_ran's green"
 echo "  gates_legacy_nothing_undercounts is the OLD grep and it undercounts: it matches only names ending exactly _NOTHING, because \\b does not hold after an underscore. It is kept, and named for its fault, so the question it answered can still be asked; gates_not_measured is the count to read"
 echo "  a gate that said it could not measure is named in gates_not_measured_names by its script basename, comma-joined"

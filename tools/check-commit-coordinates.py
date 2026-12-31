@@ -36,7 +36,12 @@ def main():
     if rows is None:
         return 1
     if not rows:
-        print('COMMIT_COORDINATES_NOTHING_TO_MEASURE reason=no commit between %s and HEAD' % base)
+        # 2026-12-31 (main): the one gate that says nothing to measure is the one gate whose population is a commit
+        # count, and its own OK line reads `commits=%d bad=%d`. So the NOTHING line names the same two counters - a
+        # gate that cannot state its population has not measured anything, and a reader cannot tell it from a gate
+        # that looked and found nothing.
+        print('COMMIT_COORDINATES_NOTHING_TO_MEASURE reason=no commit between %s and HEAD commits=0 bad=0 '
+              'unread=0 - the range is empty, so no commit message was read' % base)
         return 0
     bad = 0
     for sha, message in rows:
