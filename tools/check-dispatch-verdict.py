@@ -273,8 +273,12 @@ def main():
                 # citation or an address, and a loop that refuses it first answers before the question is asked
                 continue
             _scan = cell
-            if j == _build_i:
-                _scan = re.sub(r'run=([0-9a-f]{7,40}|refs/\S+)', 'run=<pin>', _scan)
+            # 2027-01-01 (main's probe, after the exemption landed): the mask is a PIN POSITION and nothing wider.
+            # Two ways it could hide a hex, and both are refused here: a hex anywhere else in the same cell is still
+            # scanned, and a cell that does not make a green claim gets no mask at all - otherwise a row could put
+            # `run=<hex>` in a build cell that asserts nothing and smuggle prose hex past the rule.
+            if j == _build_i and cell.strip().startswith('green'):
+                _scan = re.sub(r'(?<![0-9a-z])run=([0-9a-f]{7,40}|refs/\S+)', 'run=<pin>', _scan, count=1)
             if re.search(r'(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{8,}(?![0-9a-f])', _scan):
                 debt_or_finding(a.dispatch, n, card, 'CELL_HEX', cell, '%s carries %r' % (hdr[j], cell[:50]))
                 break

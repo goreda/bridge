@@ -57,16 +57,17 @@ def row_short(card, status, drop="landing_verified", split=None):
     return "\t".join(out)
 
 
-def run(rows, cwd=None):
+def run(rows, cwd=None, extra=()):
     """Run the gate over a fixture.
 
     cwd: where the gate runs, which decides the OBJECT SET it can answer from. HERE is a clone and can resolve a
          landing commit; a fresh temp dir carries no .git, which is the export case the tarball measured on
          2026-12-31 (findings=0 in the clone, findings=3 from `git archive`).
+    extra: columns appended to the header, for the probes that need one the minimal fixture does not carry (`build`).
     """
     d = tempfile.mkdtemp()
     p = os.path.join(d, "DISPATCH.tsv")
-    open(p, "w", encoding="utf-8").write("\t".join(COLS) + "\n" + "\n".join(rows) + "\n")
+    open(p, "w", encoding="utf-8").write("\t".join(list(COLS) + list(extra)) + "\n" + "\n".join(rows) + "\n")
     r = subprocess.run([sys.executable, GATE, "--dispatch", p, "--baseline", os.path.join(d, "none.txt")],
                        capture_output=True, text=True, cwd=cwd or HERE)
     shutil.rmtree(d, ignore_errors=True)
@@ -186,6 +187,30 @@ finally:
 arm("a content finding is still red with no git history",
     rc == 1 and "CELL_HEX" in out and "DISPATCH_VERDICT_RED" in out, "rc=%d %s" % (rc, out[-300:]))
 
-print("checks=%d fails=%d" % (16, fails))
+# The `run=` pin position, probed in both directions main asked for (2027-01-01). The exemption exists because
+# check-landed-built refuses a green that does not name its run, and CELL_HEX refused the same cell for carrying it. A
+# mask that is a position must not become a mask that is a licence: a hex anywhere else in the cell is still refused,
+# and a cell that makes no green claim gets no mask at all.
+def _row_with_build(card, status, reason, build):
+    cells = dict.fromkeys(list(COLS) + ["build"], "")
+    cells.update({'card': card, 'status': status, 'verdict_source': reason, 'cleared_by': 'desk',
+                  'cleared_at': '2026-12-25T14:00:00+03:00', 'dispatched_at': '2026-12-25T14:00:00+03:00',
+                  'build': build})
+    return "\t".join(cells[c] for c in list(COLS) + ["build"])
+
+
+_lever = "superseded by the commit 'a subject long enough to quote' at 6d35bfefb; lever tools/test-gatebase.py"
+rc, out = run([_row_with_build("p1", "superseded", _lever,
+                               "green run=deadbeefdeadbeefdeadbeefdeadbeefdeadbeef and see "
+                               "feedfacefeedfacefeedfacefeedfacefeedface in the log")], extra=["build"])
+arm("a green cell's run pin is exempt and a second hex in the same cell is still refused",
+    rc == 1 and "CELL_HEX" in out and "DISPATCH_VERDICT_RED" in out, "rc=%d %s" % (rc, out[-400:]))
+
+rc, out = run([_row_with_build("p2", "superseded", _lever,
+                               "see run=deadbeefdeadbeefdeadbeefdeadbeefdeadbeef")], extra=["build"])
+arm("a build cell that makes no green claim gets no mask, so the hex is refused",
+    rc == 1 and "CELL_HEX" in out and "DISPATCH_VERDICT_RED" in out, "rc=%d %s" % (rc, out[-400:]))
+
+print("checks=%d fails=%d" % (18, fails))
 print("SELFTEST_OK" if fails == 0 else "SELFTEST_FAILED")
 sys.exit(1 if fails else 0)
