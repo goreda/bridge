@@ -2887,6 +2887,6 @@ the right path. Two commits, two pushes, and each one says what it is.
 Rule for the next withdrawal: withdraw first, replace second. Do not try to make one commit carry both, and do not
 write declarations for a packet that is being replaced rather than corrected.
 
-G-017 is open: the card text is on the private line, not in this record, and its state is read from its row in
-`docs/DISPATCH.tsv` rather than from this file. Nothing in this tree carries a packet for it, so no line here stamps it
-cut.
+G-017 has landed, not pending: the parity gate and its negative control are on `goreda/gorav` main, and its state is
+read from its row in `docs/DISPATCH.tsv`. The card text and that commit are on the private line; nothing in this tree
+carries a packet for it, and this line does not stamp it cut.
