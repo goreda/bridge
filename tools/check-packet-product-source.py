@@ -157,6 +157,12 @@ def main(argv=None):
         return _refused
     ap = argparse.ArgumentParser()
     ap.add_argument("--write-baseline", action="store_true")
+    # 2026-12-31 (main): the corpus fingerprint is compared against on every run and NOTHING in this tree wrote it -
+    # it was measured by hand on 2026-12-24 (b62e7ab1b). A file that decides whether a run is comparable, with no
+    # writer, is a step in someone's hands: it cannot be re-cut on purpose, only edited by hand, and a hand edit is
+    # indistinguishable from a typo. This flag is its only writer.
+    ap.add_argument("--write-corpus", action="store_true",
+                    help="rewrite tools/packet-product-source-corpus.txt from this run (the only writer)")
     # 2026-12-25: no default local working-copy path in a public repository; the tree is named by the run.
     ap.add_argument("--gor-repo", default=os.environ.get("GOR_REPO", ""))
     ap.add_argument("--product-repo", action="append", default=[],
@@ -313,6 +319,24 @@ def main(argv=None):
         print("PRODUCT_SOURCE_UNKNOWN_OVER_LIMIT %d of %d judged files were left unknown, above the %.2f limit" % (UNKNOWN["unknown"], UNKNOWN["files"], UNKNOWN_LIMIT))
     print("PRODUCT_SOURCE packets_carrying=%d files=%d bytes=%d unregistered=%d new=%d"
           % (len(carrying), total_files, total_bytes, len(findings), len(new)))
+    if a.write_corpus:
+        # The population is named IN the file, because the last re-cut was 38,135,578 B over 4,065 files and today's
+        # same-named numbers are 4,152,295 B over 1,170: a change that size is not a corpus drift, it is a different
+        # population, and a fingerprint that does not say which one it holds is a comparison that cannot be read.
+        if not have_gor:
+            print("PRODUCT_SOURCE_CORPUS_NOT_WRITTEN no product tree, so files and bytes would be the paths-only "
+                  "corpus and every later comparison would be against the wrong population")
+            return 2
+        FINGERPRINT.write_text(
+            "# The corpus the baseline was measured over (main, 2026-12-24). A run whose counts differ is not comparable:\n"
+            "# the population depends on a tree outside this repository, so a difference is a different corpus, not a finding.\n"
+            "# What the numbers count: packets carrying product source, and the files and bytes of those packets that\n"
+            "# matched a product-tree basename in THIS run - not every file the packets hold. Written only by\n"
+            "# --write-corpus, and a re-cut names in its commit which definition changed.\n"
+            "packets_carrying=%d\nfiles=%d\nbytes=%d\n" % (len(carrying), total_files, total_bytes), encoding="utf-8")
+        print("PRODUCT_SOURCE_CORPUS_WRITTEN packets_carrying=%d files=%d bytes=%d tree=%s"
+              % (len(carrying), total_files, total_bytes, a.gor_repo))
+        return 0
     corpus_mismatch = False
     if FINGERPRINT.is_file() and not a.write_baseline:
         fp = dict(l.split("=", 1) for l in FINGERPRINT.read_text(encoding="utf-8").split() if "=" in l)

@@ -102,7 +102,7 @@ def norm(ts):
     return ts.replace('+0300', '+03:00').strip()
 
 
-def judge(dispatch_rows, built_rows, cutoff, label, markers=None):
+def judge(dispatch_rows, built_rows, cutoff, label, markers=None, owed=None):
     marker_state = None
     if markers is not None:
         marker_state = {}
@@ -127,6 +127,7 @@ def judge(dispatch_rows, built_rows, cutoff, label, markers=None):
                               'named-file, or gate-suite' % (label, card, v, m)], dict((k, 0) for k in MARKER_STATES)
         build[card] = r
     findings, counted = [], {'built': 0, 'built-red': 0, 'recorded': 0, 'not-asked': 0}
+    owed_seen = []
     markers_counted = dict((k, 0) for k in MARKER_STATES)
     before = after = 0
     for r in dispatch_rows:
@@ -137,8 +138,15 @@ def judge(dispatch_rows, built_rows, cutoff, label, markers=None):
         if marker_state is not None:
             av = marker_state.get(card)
             if av is None:
-                findings.append('%s MARKER_MISSING %s says landed and no marker line exists: the claim cannot be '
-                                're-measured from here and nobody is told where it can be' % (label, card))
+                if owed and card in owed:
+                    # Declared: the row names who owes the marker. It passes, it is printed with its owner on every
+                    # run, and it is counted apart from the measured markers - so the list cannot grow in silence.
+                    markers_counted['not-asked'] = markers_counted.get('not-asked', 0)
+                    owed_seen.append(card)
+                    print('%s LANDED_MARKER_ABSENT card=%s owed_by=%s' % (label, card, owed[card]))
+                else:
+                    findings.append('%s MARKER_MISSING %s says landed and no marker line exists: the claim cannot be '
+                                    're-measured from here and nobody is told where it can be' % (label, card))
             elif av not in AVAILABILITY:
                 findings.append('%s MARKER_UNKNOWN %s marker availability=%r: say `named` (the coordinate is here), '
                                 '`named-in-private-key` (the file is here, the tree it resolves in is in the private '
@@ -249,6 +257,7 @@ def main():
         print('LANDED_BUILT_NOT_MEASURED %s does not exist' % built_path)
         return 3
     markers = None
+    owed = {}
     markers_path = None if a.no_markers else a.markers
     marker_files, other_tables, other_cards = [], [], set()
     if markers_path:
@@ -277,6 +286,20 @@ def main():
                 other_tables.append(os.path.join('docs', f))
                 other_cards.update((r.get('card') or '').strip() for r in rows if (r.get('card') or '').strip())
         markers = [r for _p, rows in marker_files for r in rows] if marker_files else None
+        # 2026-12-31 (main): a landed row with no marker line is one of TWO states, not one. Declared - the row says
+        # who owes the marker - passes and is printed with its owner, because a debt with a name is a debt somebody
+        # can close; undeclared is red, as before. Writing the marker itself is not this gate's job: it is another
+        # seat's knowledge, and a gate that invents markers is a gate measuring its own imagination.
+        OWED = os.path.join('docs', 'LANDED-MARKERS-OWED.tsv')
+        if os.path.exists(OWED):
+            _hdr, owed_rows = read_tsv(OWED)
+            for r in owed_rows:
+                c = (r.get('card') or '').strip()
+                if not c:
+                    continue
+                owed[c] = (r.get('owed_by') or 'unknown').strip() or 'unknown'
+        else:
+            print('LANDED_MARKERS_OWED_NOT_MEASURED %s does not exist, so every missing marker is undeclared' % OWED)
         if markers is None:
             print('LANDED_MARKERS_NOT_MEASURED no marker ledger: %d LANDED-MARKERS file(s) in docs/, none carrying '
                   'card,tree,file; %d carry another schema (%s). A marker table this gate cannot read is not a pass.'
@@ -295,7 +318,7 @@ def main():
               % (len(_landed), len(_ledger), len(other_cards), len(_landed - _ledger),
                  ','.join(os.path.basename(p) for p, _ in marker_files)))
     built_rows = read_tsv(built_path)[1]
-    counted, findings, markers_counted = judge(dispatch_rows, built_rows, a.cutoff, 'DISPATCH.tsv', markers)
+    counted, findings, markers_counted = judge(dispatch_rows, built_rows, a.cutoff, 'DISPATCH.tsv', markers, owed)
     if counted is None:
         for f in findings:
             print(f)

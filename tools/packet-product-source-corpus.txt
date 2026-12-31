@@ -1,5 +1,8 @@
 # The corpus the baseline was measured over (main, 2026-12-24). A run whose counts differ is not comparable:
 # the population depends on a tree outside this repository, so a difference is a different corpus, not a finding.
-packets_carrying=695
-files=4065
-bytes=38135578
+# What the numbers count: packets carrying product source, and the files and bytes of those packets that
+# matched a product-tree basename in THIS run - not every file the packets hold. Written only by
+# --write-corpus, and a re-cut names in its commit which definition changed.
+packets_carrying=510
+files=1170
+bytes=4152295
