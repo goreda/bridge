@@ -112,8 +112,13 @@ def main(argv=None):
         print('VERDICT_SOURCE_NOTHING_TO_MEASURE scope=status:returned rows=%d checked=0 '
               'not-this-row: no row in scope carries a status starting `returned`' % len(rows))
         return 0
-    print('VERDICT_SOURCE %s rows=%d checked=%d bad=%d'
-          % ('OK' if not bad else 'REFUSED', len(rows), checked, bad))
+    # THE VERDICT WORD IS A TOKEN, NOT A COLUMN (2026-12-31). This line read `VERDICT_SOURCE OK rows=...` and the
+    # pre-push classifier reads the FIRST token of the last line: it saw `VERDICT_SOURCE`, class=none, and refused the
+    # push for having no verdict - which was true of the line, not of the run. Found when a change of mine put 108 rows
+    # in this gate's scope for the first time, so the run stopped printing the NOTHING_TO_MEASURE line that used to
+    # carry its verdict.
+    print('VERDICT_SOURCE_%s rows=%d checked=%d bad=%d'
+          % ('OK' if not bad else 'RED', len(rows), checked, bad))
     return 0 if not bad else 1
 
 

@@ -39,7 +39,9 @@ work="$base/work"
 git clone -q "file://$fixture" "$work"
 
 card="1ns-280"
-out=$(python3 "$TOOL" --card "$card" --lab 1ns --received-at 2026-12-30 --workdir "$work" 2>&1); rc=$?
+fixture_ledger="$base/DISPATCH.tsv"
+printf 'card\tlab\tstatus\treturned_at\n%s\t1ns\treturned\t\n' "$card" > "$fixture_ledger"
+out=$(python3 "$TOOL" --card "$card" --lab 1ns --received-at 2026-12-30 --dispatch "$fixture_ledger" --workdir "$work" 2>&1); rc=$?
 row=$(git -C "$fixture" show main:"originals/2026-12-30-1ns/CUSTODY.tsv" 2>/dev/null | awk -F'\t' -v c="$card" '$2==c{print $1"\t"$5}')
 want=$(sha256sum "$ROOT/returns/$card"/* 2>/dev/null | head -1 | cut -d' ' -f1)
 if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q '^CUSTODY_PUSHED' && [ -n "$row" ] && printf '%s' "$row" | grep -q "$want"; then
@@ -49,7 +51,9 @@ else
 fi
 
 before=$(git -C "$fixture" rev-list --count main)
-out=$(python3 "$TOOL" --card "$card" --lab 1ns --received-at 2026-12-30 --workdir "$work" 2>&1); rc=$?
+fixture_ledger="$base/DISPATCH.tsv"
+printf 'card\tlab\tstatus\treturned_at\n%s\t1ns\treturned\t\n' "$card" > "$fixture_ledger"
+out=$(python3 "$TOOL" --card "$card" --lab 1ns --received-at 2026-12-30 --dispatch "$fixture_ledger" --workdir "$work" 2>&1); rc=$?
 after=$(git -C "$fixture" rev-list --count main)
 if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q '^CUSTODY_ALREADY_HELD' && [ "$before" = "$after" ]; then
     say OK 'a second run holds the record still: CUSTODY_ALREADY_HELD and no new commit'
@@ -64,7 +68,36 @@ else
     say FAIL "refusal arm: rc=$rc out=$(printf '%s' "$out" | tail -1)"; fails=$((fails+1))
 fi
 
+# arm 4: the shape that actually arrives - a directory of files plus RECEIPT.txt, handed over rather than written into
+# returns/<card>. It must push, copy the receipt, and write returned_at on the ledger row it is given.
+arrived="$base/arrived"
+mkdir -p "$arrived"
+printf 'the return as it came\n' > "$arrived/ANSWER.md"
+printf 'card\tfixture-card\nfile\tbytes\tsha256\nANSWER.md\t21\tdeadbeef\n' > "$arrived/RECEIPT.txt"
+ledger="$base/DISPATCH.tsv"
+printf 'card\tlab\tstatus\treturned_at\nfixture-card\t1ns\treturned\t\n' > "$ledger"
+out=$(python3 "$TOOL" --card fixture-card --dir "$arrived" --lab 1ns --received-at 2026-12-31 --dispatch "$ledger" --workdir "$work" 2>&1); rc=$?
+row=$(awk -F'\t' '$1=="fixture-card"{print $4}' "$ledger")
+if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q '^CUSTODY_PUSHED' && printf '%s' "$out" | grep -q '^DISPATCH_RETURNED_AT' && [ -n "$row" ]; then
+    say OK 'a hand-delivered directory with RECEIPT.txt pushes and writes returned_at on the row'
+else
+    say FAIL "arrived shape: rc=$rc row=$row out=$(printf '%s' "$out" | tail -2 | tr '\n' ' ')"; fails=$((fails+1))
+fi
+
+# arm 5: the documented manual path - a return already stored somewhere this tool cannot push from
+ledger2="$base/DISPATCH2.tsv"
+printf 'card\tlab\tstatus\treturned_at\nheld-elsewhere\t1ns\treturned\t\n' > "$ledger2"
+before=$(git -C "$fixture" rev-list --count main)
+out=$(python3 "$TOOL" --card held-elsewhere --record-only --returned-at 2026-12-31T11:00:00+03:00 --held-at /some/box/return --dispatch "$ledger2" 2>&1); rc=$?
+after=$(git -C "$fixture" rev-list --count main)
+row2=$(awk -F'\t' '$1=="held-elsewhere"{print $4}' "$ledger2")
+if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q '^RETURN_RECORDED' && [ "$before" = "$after" ] && [ -n "$row2" ]; then
+    say OK 'the manual path records an arrival and pushes nothing'
+else
+    say FAIL "record-only: rc=$rc row=$row2 commits $before->$after"; fails=$((fails+1))
+fi
+
 rm -rf "$base"
-printf 'checks=3 fails=%d\n' "$fails"
+printf 'checks=5 fails=%d\n' "$fails"
 if [ "$fails" -ne 0 ]; then echo SELFTEST_FAIL; exit 1; fi
 echo SELFTEST_OK

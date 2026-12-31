@@ -170,6 +170,7 @@ tools/	tools/return-count.py
 tools/	tools/return-to-custody.py
 tools/	tools/return_evidence.py
 tools/	tools/returned-no-return-debt.txt
+tools/	tools/returns-arrived.py
 tools/	tools/round-log.py
 tools/	tools/round-verify.py
 tools/	tools/row_width.py
@@ -245,6 +246,7 @@ tools/	tools/test-prepush-zero-scope.py
 tools/	tools/test-push-record-path.py
 tools/	tools/test-queue-state-header.py
 tools/	tools/test-return-to-custody.sh
+tools/	tools/test-returns-arrived.py
 tools/	tools/test-row-width.py
 tools/	tools/test-scan-packet-secrets.py
 tools/	tools/test-verdict-class.py

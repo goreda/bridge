@@ -98,21 +98,88 @@ def held(rows_text, card):
     return out
 
 
+def set_returned_at(card, stamp, dispatch_path, note):
+    """Write returned_at on the card's most recent DISPATCH row. The one place the weekly count reads."""
+    # A RUN AGAINST A FIXTURE MUST NOT EDIT THE REAL LEDGER (found the hard way on 2026-12-31: a self-test arm that
+    # pushed into a fixture custody repository also wrote returned_at into docs/DISPATCH.tsv, because the ledger
+    # defaulted to the real one). The workdir names a fixture, so the ledger must be named too.
+    if not dispatch_path and os.environ.get("CUSTODY_FIXTURE"):
+        print("DISPATCH_NOT_WRITTEN a fixture run must name its ledger with --dispatch, so the real one is untouched")
+        return 2
+    path = pathlib.Path(dispatch_path) if dispatch_path else (ROOT / "docs" / "DISPATCH.tsv")
+    lines = path.read_text(encoding="utf-8").split("\n")
+    header = lines[0].split("\t")
+    if "returned_at" not in header:
+        print("DISPATCH_NO_COLUMN %s carries no returned_at column, so the arrival cannot be written" % path)
+        return 2
+    col = header.index("returned_at")
+    target = None
+    for n, line in enumerate(lines):
+        f = line.split("\t")
+        if len(f) > col and f[0] == card:
+            target = n
+    if target is None:
+        print("DISPATCH_NO_ROW card=%s - no row to carry the arrival, and a return with no row is a finding rather "
+              "than a silent success" % card)
+        return 2
+    f = lines[target].split("\t")
+    if f[col].strip():
+        print("DISPATCH_RETURNED_AT_ALREADY card=%s returned_at=%s - the arrival is already recorded and this run does "
+              "not overwrite it" % (card, f[col]))
+        return 0
+    f[col] = stamp
+    lines[target] = "\t".join(f)
+    path.write_text("\n".join(lines), encoding="utf-8")
+    print("DISPATCH_RETURNED_AT card=%s returned_at=%s row=%d note=%s" % (card, stamp, target + 1, note))
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--card", required=True)
+    ap.add_argument("--dir", help="the return as it actually arrived: a directory of files, with or without RECEIPT.txt "
+                                  "(default: returns/<card> in this tree)")
+    ap.add_argument("--record-only", action="store_true",
+                    help="write returned_at on the DISPATCH row and push nothing: the documented manual path for a "
+                         "return that was stored by hand")
+    ap.add_argument("--held-at", help="with --record-only, where the return is held (printed in the row's note)")
+    ap.add_argument("--dispatch", help="the DISPATCH file to write returned_at into (the self-test points this at a "
+                                       "fixture, so a test can never edit the real ledger)")
     ap.add_argument("--lab")
     ap.add_argument("--received-at", help="YYYY-MM-DD; defaults to the day this runs")
+    ap.add_argument("--returned-at", help="the arrival timestamp written to DISPATCH.returned_at; defaults to now")
     ap.add_argument("--custody-url", default=os.environ.get("CUSTODY_URL") or DEFAULT_URL)
     ap.add_argument("--workdir", help="push into this local custody clone instead of cloning the URL (the self-test)")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
+    # THE SHAPE THAT ACTUALLY ARRIVES (main, 2026-12-31 10:53): a return can land as a directory of files with a
+    # RECEIPT.txt, handed over rather than written into returns/<card>. On 2026-12-31 the lab desk stored one that way
+    # by hand and said so, and a column only the script could write would have counted that return as never arrived.
+    # So there are two written paths and both set returned_at: this tool (--card with or without --dir) and
+    # --record-only for a return already held somewhere this tool cannot push from.
+    # THE SHAPE THAT ACTUALLY ARRIVES (main, 2026-12-31 10:53): a return can land as a directory of files with a
+    # RECEIPT.txt, handed over rather than written into returns/<card>. On 2026-12-31 the lab desk stored one that way by
+    # hand and said so, and a column only this script could write would have counted that return as never arrived. So
+    # there are two written paths and both set returned_at: this tool (--card with or without --dir) and --record-only
+    # for a return already held somewhere this tool cannot push from. --record-only needs no source directory, which is
+    # the whole point of it.
+    if a.record_only:
+        stamp = a.returned_at or time.strftime("%Y-%m-%dT%H:%M:%S%z")
+        where = a.held_at or a.dir or "not named"
+        rc = set_returned_at(a.card, stamp, a.dispatch, "held at %s, recorded by tools/return-to-custody.py --record-only"
+                             % where)
+        if rc == 0:
+            print("RETURN_RECORDED card=%s returned_at=%s held_at=%s - the manual path: nothing was pushed and the "
+                  "arrival is on the ledger row" % (a.card, stamp, where))
+        return rc
+
+
     card = a.card
-    src = ROOT / "returns" / card
+    src = pathlib.Path(a.dir).resolve() if a.dir else (ROOT / "returns" / card)
     if not src.is_dir():
-        print("CUSTODY_NO_RETURN card=%s path=returns/%s - there is no return directory to push, and a step that "
-              "reports success over nothing is the defect this tool exists to close" % (card, card))
+        print("CUSTODY_NO_RETURN card=%s path=%s - there is no return directory to push, and a step that reports "
+              "success over nothing is the defect this tool exists to close" % (card, src))
         return 2
     files = sorted(p for p in src.rglob("*") if p.is_file())
     if not files:
@@ -130,6 +197,8 @@ def main():
     num = card_number(card)
     slug = re.sub(r"[^a-z0-9]+", "-", card.lower()).strip("-")[:48]
 
+    if a.workdir:
+        os.environ["CUSTODY_FIXTURE"] = "1"
     work = pathlib.Path(a.workdir) if a.workdir else pathlib.Path(tempfile.mkdtemp(prefix="custody-"))
     cleanup = None if a.workdir else work
     url = a.custody_url
@@ -172,6 +241,14 @@ def main():
                     % (name, card, lab, len(data), digest, received, card))
         seq += 1
     tsv.write_text(body.rstrip("\n") + "\n" + "\n".join(rows) + "\n", encoding="utf-8")
+    # The receipt format is defined here so a hand-stored return and a tool-stored one read the same: a header line
+    # naming the card, the lab and the arrival, then one `file<TAB>bytes<TAB>sha256` line per file.
+    receipt = ["card\t%s" % card, "lab\t%s" % lab, "received_at\t%s" % received, "batch\t%s" % batch,
+               "file\tbytes\tsha256"]
+    for r in rows:
+        f = r.split("\t")
+        receipt.append("%s\t%s\t%s" % (f[0], f[3], f[4]))
+    (work / batch / "RECEIPT.txt").write_text("\n".join(receipt) + "\n", encoding="utf-8")
     if a.dry_run:
         print("CUSTODY_DRY_RUN card=%s files=%d batch=%s names=%s" % (card, len(rows), batch,
                                                                      ",".join(r.split("\t")[0] for r in rows)))
@@ -190,9 +267,16 @@ def main():
     commit = git(["rev-parse", "HEAD"], work).stdout.strip()
     back = git(["ls-remote", "origin", "refs/heads/main"], work).stdout.split("\t")[0].strip()
     print("CUSTODY_PUSHED card=%s files=%d batch=%s commit=%s origin=%s" % (card, len(rows), batch, commit[:12], back[:12]))
+    # The arrival is written where the weekly count reads it, and only after the push landed: a row that says a return
+    # arrived while the bytes are still in one box is the failure this whole path exists to stop.
+    stamp = a.returned_at or time.strftime("%Y-%m-%dT%H:%M:%S%z")
+    ledger_rc = set_returned_at(card, stamp, a.dispatch,
+                                "pushed to %s as %s, commit %s" % (batch, rows[0].split("\t")[0], commit[:12]))
     if cleanup:
         shutil.rmtree(cleanup, ignore_errors=True)
-    return 0
+    # The push landed; a ledger that could not be written is still a failure of the step, and it exits non-zero so a
+    # caller cannot read "pushed" as "recorded".
+    return ledger_rc
 
 
 if __name__ == "__main__":
