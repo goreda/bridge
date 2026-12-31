@@ -250,16 +250,50 @@ def main():
         return 3
     markers = None
     markers_path = None if a.no_markers else a.markers
-    if not markers_path:
-        cands = sorted(f for f in os.listdir('docs') if f.startswith('LANDED-MARKERS-') and f.endswith('.tsv'))
-        markers_path = os.path.join('docs', cands[-1]) if cands else None
-    if not a.no_markers:
-        if markers_path and os.path.exists(markers_path):
+    marker_files, other_tables, other_cards = [], [], set()
+    if markers_path:
+        if os.path.exists(markers_path):
             markers = read_tsv(markers_path)[1]
         else:
-            print('LANDED_MARKERS_NOT_MEASURED no marker file: the landed claims were not asked whether they can be '
-                  're-measured')
+            print('LANDED_MARKERS_NOT_MEASURED %s does not exist' % markers_path)
+            return 3
+    elif not a.no_markers:
+        # 2026-12-31 (main): select by SCHEMA, never by name. `cands[-1]` picked LANDED-MARKERS-MEASURED-20261229.tsv,
+        # which carries card,question,answer - the measurement of four markers - while the ledger of every landed
+        # row's marker is card,tree,file. Alphabetical order put a different table last, and 14 of the 18 landed
+        # rows were asked the marker question against a file that never carried their line. A table this gate cannot
+        # recognise is named, and a ledger it cannot find is NOT_MEASURED rather than a quiet pass.
+        for f in sorted(os.listdir('docs')):
+            if not (f.startswith('LANDED-MARKERS-') and f.endswith('.tsv')):
+                continue
+            try:
+                hdr, rows = read_tsv(os.path.join('docs', f))
+            except Exception:
+                continue
+            cols = set(c.strip() for c in (hdr or []))
+            if {'card', 'tree', 'file'} <= cols:
+                marker_files.append((os.path.join('docs', f), rows))
+            else:
+                other_tables.append(os.path.join('docs', f))
+                other_cards.update((r.get('card') or '').strip() for r in rows if (r.get('card') or '').strip())
+        markers = [r for _p, rows in marker_files for r in rows] if marker_files else None
+        if markers is None:
+            print('LANDED_MARKERS_NOT_MEASURED no marker ledger: %d LANDED-MARKERS file(s) in docs/, none carrying '
+                  'card,tree,file; %d carry another schema (%s). A marker table this gate cannot read is not a pass.'
+                  % (len(other_tables), len(other_tables), ','.join(os.path.basename(p) for p in other_tables) or 'none'))
+            return 3
     dispatch_rows = read_dispatch(a.dispatch)
+    if markers is not None:
+        # The three numbers that were missing this morning, on the line where the marker question is asked: how many
+        # rows claim a landing, how many the ledger actually carries, and how many are therefore unasked.
+        _landed = set((r.get('card') or '').strip() for r in dispatch_rows
+                      if (r.get('status') or '').strip() == 'landed')
+        _landed.discard('')
+        _ledger = set((r.get('card') or '').strip() for r in markers)
+        _ledger.discard('')
+        print('LANDED_MARKER_LEDGER landed=%d ledger_cards=%d measured_cards=%d not_in_marker_ledger=%d files=%s'
+              % (len(_landed), len(_ledger), len(other_cards), len(_landed - _ledger),
+                 ','.join(os.path.basename(p) for p, _ in marker_files)))
     built_rows = read_tsv(built_path)[1]
     counted, findings, markers_counted = judge(dispatch_rows, built_rows, a.cutoff, 'DISPATCH.tsv', markers)
     if counted is None:
