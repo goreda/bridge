@@ -854,6 +854,15 @@ def main(argv=None):
                  len(debt_errors), list_rose, full_tree_count(root, allow, allow_r4), _base,
                  1 if (findings or list_bad) else 0))
         print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list_stale" counts facts about this gate\'s own allow list, which no longer matches the tree. The exit reads findings and list_bad, and list_bad is list_new + list_fixed + debt_errors + list_rose: the two classes are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
+        # 2027-01-01 (main): the residue count is an exception that must be printed on every run, not one that lives
+        # in the full-tree mode alone. In prepush mode this gate returned above the residue line, so a push saw only
+        # "findings=0" and never how many rows carry a product path because they predate the rule - an exception
+        # nobody counts is an exception that grows. The line below is the same count, same words, non-failing: it is
+        # printed before the verdict so the verdict stays the last line, and it changes neither findings nor the exit.
+        print('NO_SOURCE_RECORD_PATH_RESIDUE_PREPUSH %d row(s) in the records this gate reads carry a product path and '
+              'are dated before %s - counted, not refused. Scope: this reading covers the files this push touches, so '
+              '0 here is not 0 in the tree; the tree-wide count is the full-tree run\'s NO_SOURCE_RECORD_PATH_RESIDUE '
+              'line (29 rows when it was first printed on 2027-01-01)' % (residue_rows, RULE4_FROM))
         # 2026-12-31 (main): the last line of a run is its verdict, and the word in it is the condition the exit
         # reads. The CLASSES line above carries the counters; this one says pass or fail.
         if findings or list_bad:
