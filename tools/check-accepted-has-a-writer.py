@@ -22,6 +22,7 @@ import csv
 import glob
 import re
 import os
+import os
 import pathlib
 import subprocess
 import sys
@@ -196,6 +197,28 @@ def main(argv):
               "landed work must be added there before this gate can see it"
               % (_possible, BORN, older, _possible, _newest or '(none)', len(ACCEPTED), BORN,
                  _last_accepted or '(none in the ledger)'))
+        # Reachability, measured 2026-12-31: `accepted` is a word in ACCEPTED that no row carries and no tool writes.
+        # The comment above says rows borrowed it until 2026-12-26 and the specific words replaced it; nothing in this
+        # tree produces it now. A word the vocabulary offers and no writer reaches is a gate that can never go red for
+        # the reason its name gives - so it says DEAD instead of standing green on an empty set.
+        _counts = {}
+        for _r in rows[1:]:
+            _a = (cell(_r, rows[0], 'acceptance') or '').strip()
+            if _a:
+                _counts[_a] = _counts.get(_a, 0) + 1
+        _writers = subprocess.run(['grep', '-rlE', '= *[\'"]accepted[\'"]|-> *[\'"]accepted[\'"]',
+                                   'tools'], capture_output=True, text=True).stdout.split()
+        _writers = [w for w in _writers if not os.path.basename(w).startswith('test-')
+                    and os.path.basename(w) != 'check-accepted-has-a-writer.py']
+        for _w in ACCEPTED:
+            _rows = _counts.get(_w, 0)
+            if _rows == 0 and not _writers:
+                print("ACCEPTED_WRITER_REACH word=%s rows=0 writers=0 verdict=DEAD unreachable=yes - the vocabulary "
+                      "offers this word and nothing in this tree writes it, so a green verdict here means the gate has "
+                      "no way to fail, not that the work is done" % _w)
+            elif _rows == 0:
+                print("ACCEPTED_WRITER_REACH word=%s rows=0 writers=%d verdict=UNEXERCISED - a writer exists and has "
+                      "written nothing yet" % (_w, len(_writers)))
         if _possible == 0:
             print("ACCEPTED_WRITER_CLOSED judged=0 possible=0 - the ledger holds no row with a dispatch date, so this "
                   "gate cannot open at all; it is closed, not neutral")
