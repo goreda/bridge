@@ -377,6 +377,33 @@ def is_shallow():
     return r.stdout.strip() == "true", commits
 
 
+STALE_BASELINE = 4680
+
+
+def stale_rows_now():
+    """CROUPIER rows with `deleted_at` empty whose path this tree does not carry.
+
+    The ceiling above bounds the residue but cannot see ONE new row, because a ceiling is a total. Measured 2026-12-31
+    14:35: 4680 rows are in that state, and not all of them are innocent - two of them,
+    packets/w-0261-strict-concurrency-test-hygiene/continuation-c8d3e29-20261104/callgraph/TimingLedger.swift and
+    .../PlaybackCore-FramePump-L531-1088.extract.swift, are product source that left this tree at some point. The
+    baseline is a floor, not a licence: it may only fall, and one new stale row reds the gate.
+    """
+    n = 0
+    ledger = ROOT / 'docs' / 'CROUPIER.tsv'
+    if not ledger.is_file():
+        return 0
+    for line in ledger.read_text(encoding='utf-8', errors='replace').split('\n'):
+        if not line or line.startswith('#'):
+            continue
+        cells = line.split('\t')
+        if len(cells) < 6 or not cells[0].strip():
+            continue
+        if not cells[5].strip() and not (ROOT / cells[0]).exists():
+            n += 1
+    return n
+
+
 def measure(files):
     """{surface: [(line, column, kind, token)]} - the locators this tree cannot open, per surface."""
     per_surface = {}
@@ -742,6 +769,16 @@ def main():
     print('PUBLIC_LOCATORS_LEGACY residue=%d ceiling=%d new=%d surfaces_new=%d surfaces_grew=%d slack=%d '
           'depth_unresolved=%d'
           % (total, ceiling_total, new_count, len(new), len(grew), len(slack), len(depth)))
+    stale_rows = stale_rows_now()
+    print('PUBLIC_LOCATORS_STALE_ROWS stale_rows=%d baseline=%d slack=%d - a CROUPIER row with deleted_at empty whose '
+          'path is not in this tree; the baseline may only fall, and the residue it sits in is not all innocent'
+          % (stale_rows, STALE_BASELINE, STALE_BASELINE - stale_rows))
+    if stale_rows > STALE_BASELINE:
+        print('PUBLIC_LOCATORS_STALE_GREW stale_rows=%d baseline=%d grew=%d - a CROUPIER row with deleted_at empty now '
+              'points at a path this tree does not carry; the ceiling cannot see one new row, this can'
+              % (stale_rows, STALE_BASELINE, stale_rows - STALE_BASELINE))
+        print('PUBLIC_LOCATORS_RED')
+        return 1
     if new_count:
         print('PUBLIC_LOCATORS_RED')
         return 1
