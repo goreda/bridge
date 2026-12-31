@@ -184,6 +184,8 @@ tools/	tools/row_width.py
 tools/	tools/rule-numbers-retired.txt
 tools/	tools/scan-inbound.sh
 tools/	tools/scan-packet-secrets.py
+tools/	tools/source-extensions.py
+tools/	tools/source-extensions.tsv
 tools/	tools/spec-location-baseline.txt
 tools/	tools/strip-archive-credentials.py
 tools/	tools/supersede-self-known-bad.tsv
