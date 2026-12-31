@@ -165,6 +165,20 @@ def main(argv=None):
     ap.add_argument("--no-default-trees", action="store_true",
                     help="measure the gorav tree alone; the four-tree default is the measurement of record")
     a = ap.parse_args(argv)
+    # 2026-12-31 (main): a gate that cannot find its population in the box it runs in is a gate that does not run,
+    # and `PRODUCT_SOURCE_NOT_RUN` on every run is the same shape as a green over nothing. The tree is DISCOVERED
+    # where this box keeps it, and the discovery is printed with the path and where it came from - a default that
+    # stays silent about which tree it chose is the fault the four-tree default already fixed once.
+    if not a.gor_repo:
+        _cand = pathlib.Path.home() / "work" / "gorav"
+        if _cand.is_dir():
+            a.gor_repo = str(_cand)
+            print("PRODUCT_SOURCE_TREE path=%s source=discovered - no --gor-repo and no GOR_REPO, so the tree was "
+                  "found where this box keeps it, and it is named here rather than assumed" % a.gor_repo)
+        else:
+            print("PRODUCT_SOURCE_TREE path=none source=none - no --gor-repo, no GOR_REPO, and no tree at %s" % _cand)
+    else:
+        print("PRODUCT_SOURCE_TREE path=%s source=env-or-flag" % a.gor_repo)
     # The one rule that needs no product tree: a packet may not carry a Swift source file. It is checked before the
     # tree is, because this is the rule that failed on 2026-12-28 - three packets cut by hand carried 181 .swift files
     # and the push gate found them four steps later, at the last moment before they became public. A packet that
@@ -309,8 +323,10 @@ def main(argv=None):
             print("BASELINE_CORPUS_MISMATCH baseline packets_carrying=%s files=%s bytes=%s | this run "
                   "packets_carrying=%s files=%s bytes=%s - the corpus is not the one the baseline was measured "
                   "over, so no GONE line is emitted and no verdict is given" % (want + now))
-            print("NOT_RUN packet-product-source: the corpus differs from the baseline's, and the difference comes "
-                  "from a tree outside this repository (%s); this gate cannot satisfy a cut" % a.gor_repo)
+            # The verdict is printed at the END of the run, not here: this line used to sit above the per-row
+            # findings, so the last line a reader saw was a row and the run left NO verdict at all - rc=2 with a
+            # token that is not in the verdict vocabulary. See the block before the RED/OK line.
+            pass
     print("PRODUCT_SOURCE_BASIS decision_2026_12_22=%d pre_decision=%d undispatched=%d"
           % (sum(1 for p, c in cls.items() if c == "decision-2026-12-22"), len(covered_pre), len(covered_und)))
     for p, nf, nb, has_row in new:
@@ -363,8 +379,9 @@ def main(argv=None):
     if corpus_mismatch:
         # A run that could not read its input is not a pass (main, 2026-12-25). This branch printed NOT_RUN and
         # returned 0, so a corpus the gate could not satisfy read as a green: the same fault as a gate that never
-        # ran wearing the name of one that did. It exits 2 now, which is "could not measure", not "measured clean".
-        return 2
+        # ran wearing the name of one that did. It exits 2, from the block at the end - not from here, because a
+        # return here left the per-row findings as the last line and the run with no verdict at all (2026-12-31).
+        pass
     # The classifier's own reading, on its own line: how many files it judged and how many it left unknown. `unknown` is
     # never folded into `not-code`; above the limit it reds the gate, because a gate that silently drops a fifth of the
     # population is green over files it never judged (main, 2026-12-31 13:28).
@@ -375,6 +392,12 @@ def main(argv=None):
         new = True
         print("PRODUCT_SOURCE_UNKNOWN_OVER_LIMIT %d of %d judged files were left unknown, above the %.2f limit: name "
               "them or teach the classifier, do not pass them" % (UNKNOWN["unknown"], UNKNOWN["files"], UNKNOWN_LIMIT))
+    if corpus_mismatch:
+        # One verdict token, on the last line, in the vocabulary the readers know: this run could not measure, and it
+        # says so with a name. rc=2 is "could not measure", never "measured clean".
+        print("PRODUCT_SOURCE_NOT_RUN reason=corpus-mismatch tree=%s - the corpus is not the one the baseline was "
+              "measured over, so no GONE line was emitted and nothing here says the tree is clean" % a.gor_repo)
+        return 2
     print("PRODUCT_SOURCE_" + ("RED" if (new or stale) else "OK"))
     return 1 if (new or stale) else 0
 
