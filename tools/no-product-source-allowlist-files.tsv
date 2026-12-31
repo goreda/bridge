@@ -159,6 +159,7 @@ tools/	tools/packet-path-baseline.txt
 tools/	tools/packet-product-source-baseline.txt
 tools/	tools/packet-product-source-corpus.txt
 tools/	tools/packet-public-language-baseline.txt
+tools/	tools/pins-carriage-baseline.tsv
 tools/	tools/place-row.py
 tools/	tools/policy-row.py
 tools/	tools/product-name-class.py
@@ -213,6 +214,7 @@ tools/	tools/test-check-packet-manifest.py
 tools/	tools/test-check-packet-no-base-bytes.py
 tools/	tools/test-check-packet-product-source.py
 tools/	tools/test-check-patch-queue-hunks.py
+tools/	tools/test-check-pins-carriage-ceiling.py
 tools/	tools/test-check-pins-carriage.py
 tools/	tools/test-check-placed.py
 tools/	tools/test-check-public-locators.py
