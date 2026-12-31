@@ -13,7 +13,7 @@ import csv, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 QUEUES = ('QUEUE-DESK.md', 'QUEUE-1NS.md', 'QUEUE-IN2TINCT.md')
-WORDS = ('cut', 'not-landed')
+WORDS = ('cut', 'not-landed', 'cut_private')  # cut_private added 2026-12-31: a product-tree card cut without a bridge packet
 BASE = ROOT / 'docs' / 'bridge' / 'UNOWNED-BASELINE.tsv'
 
 

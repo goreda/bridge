@@ -224,6 +224,7 @@ tools/	tools/test-check-public-locators-depth.py
 tools/	tools/test-check-public-locators.py
 tools/	tools/test-check-queue-admission.py
 tools/	tools/test-check-queue-manifest-counts.py
+tools/	tools/test-check-queue-row-agrees.py
 tools/	tools/test-check-receipt-manifests-rule188.py
 tools/	tools/test-check-receipt-manifests.py
 tools/	tools/test-check-return-route.py
