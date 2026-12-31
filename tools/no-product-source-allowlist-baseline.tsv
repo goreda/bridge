@@ -5,12 +5,12 @@
 # Growth refuses; shrinking is free and is recorded by running the same command again (main, 2026-12-30).
 tools/	321
 docs/	272
-rig/	68
+rig/	79
 .github/	2
-rig/swift-check/stubs/	2
-rig/swift-check/stubs-20261225a/	3
-rig/swift-check/stubs-20261226a/	3
-rig/swift-check/stubs-e/	3
+rig/swift-check/stubs/	0
+rig/swift-check/stubs-20261225a/	0
+rig/swift-check/stubs-20261226a/	0
+rig/swift-check/stubs-e/	0
 docs/bridge/	2
 docs/feed/	3
 rig/lib/	9

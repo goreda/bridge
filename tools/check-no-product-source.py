@@ -42,6 +42,7 @@ Usage: check-no-product-source.py [packet dir ...]   (default: all of packets/)
 import fnmatch
 import hashlib
 import os
+import importlib.util
 import pathlib
 import re
 import subprocess
@@ -54,7 +55,32 @@ ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve
 ALLOW_SCOPES = {"none", "guarded", "source"}
 # 2026-12-30 (main): .metal joins the list. It is read as text and passed through the same byte rule as the
 # others, so a .metal that is not text falls to MEDIA_BYTES rather than counting as source.
-SOURCE_EXT = {".mjs", ".js", ".ts", ".tsx", ".lua", ".c", ".h", ".rs", ".metal"}
+# The extension list is gone (2026-12-31): it answered "what is this file called" and three gates carried three
+# different lists, so the same extension got three answers. tools/classify-source.py answers by content with
+# `code` / `not-code` / `unknown`; `unknown` is counted, never folded into `not-code`.
+CLASSIFIER = pathlib.Path(__file__).with_name("classify-source.py")
+_spec = importlib.util.spec_from_file_location("classify_source", str(CLASSIFIER))
+_cs = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_cs)
+UNKNOWN = {"files": 0, "unknown": 0}
+# Names, not a source test: used only where the question is whether a file's NAME claims to be source while its bytes
+# are not (the media rule below). Nothing else in this gate reads it.
+SOURCE_SHAPED_NAMES = {".swift", ".m", ".mm", ".c", ".h", ".mjs", ".js", ".ts", ".tsx", ".rs", ".lua", ".metal"}
+HEAD_BYTES = 65536
+
+
+def is_code_file(root, rel):
+    """True when the file's own bytes say `code`. Bounded to the head: this gate runs over the whole tree."""
+    try:
+        with open(pathlib.Path(root) / rel, "rb") as fh:
+            blob = fh.read(HEAD_BYTES)
+    except OSError:
+        return False
+    decision, _family, _evidence = _cs.classify_bytes(blob)
+    UNKNOWN["files"] += 1
+    if decision == "unknown":
+        UNKNOWN["unknown"] += 1
+    return decision == "code"
 
 # A source extension over bytes that are not text is a media file wearing the extension, and the class is named
 # rather than excused (2026-12-26). The tree carried 24 of them: an FFmpeg return's HLS segments are `.ts`, and
@@ -229,7 +255,7 @@ def load_allow(root):
         if scope not in ALLOW_SCOPES:
             errors.append("EXEMPTION_BAD_ALLOW_SCOPE %s:%d %r: the third column says %r, and a row may excuse only "
                           "%s (none = a file whose extension is not product source; guarded = .py/.swift as well; "
-                          "source = a SOURCE_EXT extension as well)"
+                          "source = a source-shaped name as well)"
                           % (ALLOW, n, line[:70], scope, ", ".join(sorted(ALLOW_SCOPES))))
             continue
         rows.append((f[0].strip(), f[1].strip(), scope))
@@ -303,10 +329,14 @@ def load_debt(root):
     return rows, declared, errors
 
 
-def allow_class(rel):
-    """Which of the gate's lists a path belongs to, for the allow-list: source, guarded, or neither."""
+def allow_class(rel, root=None):
+    """Which of the gate's lists a path belongs to, for the allow-list: source, guarded, or neither.
+
+    Source is a content decision now; a caller with no tree to read (a fixture naming a path only) gets `none` rather
+    than a guess from the name.
+    """
     ext = pathlib.Path(rel).suffix.lower()
-    if ext in SOURCE_EXT:
+    if root is not None and is_code_file(root, rel):
         return "source"
     if ext in GUARDED:
         return "guarded"
@@ -336,14 +366,17 @@ def allowed(rel, rows):
     return None
 
 
-def is_product_path(rel):
-    """A product path, wherever it sits: a Sources tree, or a product extension outside the bridge's own machinery."""
+def is_product_path(rel, root=None):
+    """A product path, wherever it sits: a Sources tree, or code outside the bridge's own machinery.
+
+    `code` is a content decision since 2026-12-31; a caller that cannot read the tree (a fixture naming a path only) gets
+    the Sources rule and the guarded list, not a guess from the extension.
+    """
     if "/Sources/" in rel or rel.startswith("Sources/"):
         return True
-    ext = pathlib.Path(rel).suffix.lower()
-    if ext in SOURCE_EXT:
+    if root is not None and is_code_file(root, rel):
         return True
-    return ext in GUARDED
+    return pathlib.Path(rel).suffix.lower() in GUARDED
 
 
 def diff_of_product(text):
@@ -383,14 +416,41 @@ def code_block_of_product(text):
     return None
 
 
+# A bridge tool that names a product is not product source (main, 2026-12-31 15:10/15:28): `.py` and `.sh` are the
+# languages the bridge is written in, and a script that runs a product build is tooling. So for those two languages the
+# question is whether the code USES a product symbol - imports it, types it, calls it - not whether the file is code.
+TOOLING_LANGS = {".py", ".sh", ".bash", ".zsh"}
+PRODUCT_USE = re.compile(r"(?m)^\s*(import|from)\s+(GorAV|gorav|middots|kni)\b"
+                         r"|\bGorAV[A-Z]\w*[ \t]*[.(]|\b(middots|kni)[ \t]*[.(]")
+STRING_SPAN = re.compile(r"r?\"[^\"\n]*\"|r?'[^'\n]*'|`[^`]*`")
+
+
+def uses_product(root, rel):
+    try:
+        head = (pathlib.Path(root) / rel).read_text(errors="replace")[:8192]
+    except OSError:
+        return False
+    return bool(PRODUCT_USE.search(STRING_SPAN.sub("", head)))
+
+
+# A record format is a record, whatever its bytes look like: a table of module references and a big markdown file both
+# tripped the classifier on 2026-12-31, and neither is source. A script with no extension but a shebang is tooling, and
+# tooling is judged by what it uses, not by being code.
+RECORD_FORMATS = {".md", ".tsv", ".json", ".log", ".txt.csv"}
+
+
 def is_product_source(rel, name, root):
     parts = rel.split("/")
     if "files" in parts and "Sources" in parts:
         return True
     ext = pathlib.Path(name).suffix.lower()
-    if ext in SOURCE_EXT:
+    if ext in RECORD_FORMATS:
+        return False
+    if is_code_file(root, rel):
+        if ext in TOOLING_LANGS or (ext == "" and uses_product(root, rel) is not None):
+            return uses_product(root, rel)
         return not binary_source_named(pathlib.Path(root) / rel)
-    return ext in GUARDED and not is_harness(rel, name)
+    return pathlib.Path(name).suffix.lower() in GUARDED and not is_harness(rel, name)
 
 
 def population(root, dirs):
@@ -407,7 +467,13 @@ def population(root, dirs):
     entry does exactly that - and the number is still the index's when it is. A number that does not say what it
     counts is the defect this replaces, so the line names both.
     """
-    p = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, text=True)
+    # `packets/` is out of this gate's population (main, 2026-12-31 15:10). check-packet-product-source measures the
+    # packets a push carries (packets_carrying=511) and asking the same question twice over the same files is what made
+    # the two counts irreconcilable: with content classification this gate read 1025 where the packet gate read 511, and
+    # 807 of the 1025 were under packets/. `returns/` and `receipts/` STAY IN: that is where the four product-source
+    # files were found and removed today, and excluding them would blind this gate to the leak it exists to catch.
+    p = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--", ".", ":(exclude)packets"],
+                       capture_output=True, text=True)
     if p.returncode != 0:
         return None, None, "disk (this is not a git checkout, so the number is the disk's)"
     head = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
@@ -503,7 +569,9 @@ def scan(dirs, root):
                 findings.append(("CODE_BLOCK_OF_PRODUCT", rel,
                                  "holds a fenced block of %d lines of code (%r): more than 20 lines of product "
                                  "code may not be public" % (n_lines, marker)))
-        if binary_source_named(f) and pathlib.Path(rel).suffix.lower() in SOURCE_EXT:
+        # The one place a NAME is still the question, on purpose: a media file wearing a source extension is a disguise,
+        # and a disguise is made of names. The bytes decide everything else in this gate.
+        if binary_source_named(f) and pathlib.Path(rel).suffix.lower() in SOURCE_SHAPED_NAMES:
             media_bytes += 1
             lines.append("MEDIA_BYTES %s a source extension over bytes that are not text (a NUL byte in the "
                          "first 8000): a media file, counted and named, not product source and not excused"
@@ -600,7 +668,11 @@ def scan(dirs, root):
     prov_checked, prov_failed, prov_lines, prov_not_checked = provenance(table, histories, sizes)
     lines.extend(prov_lines)
     bad += prov_failed
-    unseen = [p for p in table if p not in seen]
+    # An exemption row outside this gate's population excuses nothing because the population never reaches it (main,
+    # 2026-12-31 15:10 took packets/ out; 466 exemption rows live there). Those are out of scope, not stale: the line
+    # would accuse a row of excusing nothing when the gate simply does not look there. Rows inside the population still
+    # have to excuse something.
+    unseen = [p for p in table if p not in seen and not p.startswith("packets/")]
     for p in unseen:
         lines.append("EXEMPTION_UNSEEN %s (the table excuses this path and this run did not find it: a row that "
                      "excuses nothing is a stale excuse)" % p)
