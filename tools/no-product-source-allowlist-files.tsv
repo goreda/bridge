@@ -179,6 +179,7 @@ tools/	tools/supersede-self-known-bad.tsv
 tools/	tools/sync-check-pins.sh
 tools/	tools/sync-clearance-column.py
 tools/	tools/test-check-a-cut-has-an-owner.py
+tools/	tools/test-check-acceptance-names-its-directory.py
 tools/	tools/test-check-accepted-has-a-writer.py
 tools/	tools/test-check-baseline-shrinks.py
 tools/	tools/test-check-bridge-no-source-record-paths.py
