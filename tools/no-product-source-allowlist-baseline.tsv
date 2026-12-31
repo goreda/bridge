@@ -3,7 +3,7 @@
 # run from the repository root, against the commit that carries this file. It records, per row of
 # tools/no-product-source-allowlist.tsv, the number of files that row excused on that commit.
 # Growth refuses; shrinking is free and is recorded by running the same command again (main, 2026-12-30).
-tools/	321
+tools/	322
 docs/	273
 rig/	79
 .github/	2

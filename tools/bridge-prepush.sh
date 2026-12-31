@@ -239,6 +239,7 @@ run_gate() {
     for _a in "$@"; do case "$_a" in *.py|*.sh) _gbase="$(basename "$_a")" ;; esac; done
     [ -n "$_gbase" ] || _gbase="$(basename "$(printf '%s\n' "$@" | tail -1)")"
     _last=$(printf '%s\n' "$_out" | grep -v '^[[:space:]]*$' | tail -1)
+    _tail_nm=$(printf '%s\n' "$_out" | grep -v '^[[:space:]]*$' | tail -2)
     _class=$(sh tools/verdict-class.sh "$_last")
     case "$_class" in
         none)
@@ -281,7 +282,14 @@ run_gate() {
             # defect at all. A count that cannot say why it counted is the noise this run is supposed to remove.
             _nm_reason="$(printf '%s\n' "$_last" | grep -oE 'reason=[^ ]+' | head -1)"
             [ -n "$_nm_reason" ] || _nm_reason="$(printf '%s\n' "$_last" | awk '{print $1}')"
-            notmeasured_pairs="${notmeasured_pairs:-}${notmeasured_pairs:+,}$_gbase:$_nm_reason"
+            # THE GATE'S OWN SCOPE, not the push's (main, 2026-12-31). A gate that was handed an empty population says
+            # so in its own counters, and being handed nothing twice is a fact about the scope, never a defect in the
+            # gate. `scope_files=` on the line is push-wide context and is never the fire condition.
+            _nm_own="nonempty"
+            if printf '%s\n' "$_tail_nm" | grep -qE '(^|[^a-z_])(judged|packets|rows|cards|checked|measured|files_read)=0([^0-9]|$)'; then
+                _nm_own="empty"
+            fi
+            notmeasured_pairs="${notmeasured_pairs:-}${notmeasured_pairs:+,}$_gbase:$_nm_reason:$_nm_own"
             if [ "$_rc" -eq 0 ] || [ "$_rc" -eq 2 ]; then
                 _rc=0
             fi ;;
@@ -300,6 +308,7 @@ run_gate() {
 
 # The coverage counter and the push script must read one record file, and the write must be reachable. A counter that
 # reports zero because its writer sits after `exit 0` is measuring the writer, not the pushes.
+run_gate python3 tools/test-prepush-not-measured-twice.py || { echo "PREPUSH_REFUSED the twice rule's own arms fail - either an empty scope fires or a real repeat does not, and a rule that cannot tell them apart is the noise it replaced"; exit 1; }
 run_gate python3 tools/test-push-record-path.py || { echo "PREPUSH_REFUSED the push script and the coverage counter do not agree on one record file, or the write cannot run"; exit 1; }
 # A commit message says what changed, not where the product keeps it. The coordinate form is refused; the bare file
 # name stays, because naming the file a stub stands in for is legitimate and the last fifty commits showed it.
@@ -520,24 +529,30 @@ printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(date -Iseconds)" "$(git rev-parse --short H
     "${notapp_names:-none}" "$(git log -1 --format=%s | cut -c1-80)" >> "$notapp_file" 2>/dev/null || true
 # The twice-in-a-row check, run over the two lists as comma-separated sets: a name in both is a finding, printed
 # with the gate's name, and counted on the pass line so a rising number cannot hide in the gate list.
-nm_twice=""
-if [ -n "$nm_prev" ] && [ -n "${notmeasured_pairs:-}" ] && [ "${nm_scope:-0}" -gt 0 ]; then
-    # A pair fires only when the SAME gate gave the SAME reason last time. A gate that could not measure because the
-    # scope was empty says so in its reason, and an empty scope is a fact about the push, not about the gate.
-    nm_twice="$(printf '%s\n' "$nm_prev" | tr ',' '\n' | while read -r _p; do
-        [ -n "$_p" ] || continue
-        case ",${notmeasured_pairs}," in *",$_p,"*) printf '%s,' "$_p" ;; esac
-    done)"
-    nm_twice="${nm_twice%,}"
-fi
+nm_compare() {
+    # The comparison itself, extracted so tools/test-prepush-not-measured-twice.py measures the rule that ships.
+    # A pair is `gate:reason:ownscope`; it is a defect only when the SAME gate gave the SAME reason last time AND both
+    # runs had a non-empty scope of its own. An empty own scope is a fact about what the gate was handed.
+    _prev="$1"
+    _now="$2"
+    _out=""
+    for _p in $(printf '%s\n' "$_now" | tr ',' ' '); do
+        case "$_p" in *:empty) continue ;; esac
+        case ",$_prev," in *",$_p,"*) _out="$_out${_out:+,}$_p" ;; esac
+    done
+    printf '%s' "$_out"
+}
+nm_twice="$(nm_compare "$nm_prev" "${notmeasured_pairs:-}")"
+nm_twice_names="$(printf '%s\n' "$nm_twice" | tr ',' '\n' | sed 's/:reason=.*//' | tr '\n' ',' )"
+nm_twice_names="${nm_twice_names%,}"
 if [ -n "$nm_twice" ]; then
     printf '%s\n' "$nm_twice" | tr ',' '\n' | while read -r _n; do
         [ -n "$_n" ] || continue
-        echo "PREPUSH_NOT_MEASURED_TWICE $_n scope_files=$nm_scope - the same gate gave the same reason on the previous push too, over a push that carried $nm_scope file(s); that is a defect in its input wiring, not a pass"
+        echo "PREPUSH_NOT_MEASURED_TWICE $_n scope_files=$nm_scope - the same gate gave the same reason on the previous push too with a non-empty scope of its OWN (the pair above carries that scope, not this one: scope_files=$nm_scope is push-wide context and is never the fire condition); that is a defect in its input wiring, not a pass"
     done
 fi
 printf '%s\t%s\t%s\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(git rev-parse --short=9 HEAD)" "${notmeasured_pairs:-none}" "scope_files=$nm_scope" >> "$nm_file" 2>/dev/null || true
-echo "PREPUSH_OK gates_ran=$gates gates_not_measured=$not_measured gates_not_measured_twice=${nm_twice:-none} gates_not_measured_reasons=${notmeasured_pairs:-none} gates_not_measured_names=${notmeasured_names:-none} gates_zero_scope=$zero_scope gates_zero_scope_names=${zeroscope_names:-none} gates_zero_scope_fields=${zeroscope_fields:-none} gates_legacy_nothing_undercounts=$nothing gates_legacy_nothing_undercounts_names=${notapp_names:-none} gates_legacy_nothing_undercounts_note=the-old-underscore-grep-undercounts-read-gates_not_measured history=$notapp_file - the exit reads the gates, and a "
+echo "PREPUSH_OK gates_ran=$gates gates_not_measured=$not_measured gates_not_measured_twice=${nm_twice_names:-none} gates_not_measured_reasons=${notmeasured_pairs:-none} gates_not_measured_names=${notmeasured_names:-none} gates_zero_scope=$zero_scope gates_zero_scope_names=${zeroscope_names:-none} gates_zero_scope_fields=${zeroscope_fields:-none} gates_legacy_nothing_undercounts=$nothing gates_legacy_nothing_undercounts_names=${notapp_names:-none} gates_legacy_nothing_undercounts_note=the-old-underscore-grep-undercounts-read-gates_not_measured history=$notapp_file - the exit reads the gates, and a "
 echo "  gates_not_measured counts runs that said NOTHING_TO_MEASURE, NOT_APPLICABLE or NOT_MEASURABLE: they are not passes, and they are not inside gates_ran's green"
 echo "  gates_legacy_nothing_undercounts is the OLD grep and it undercounts: it matches only names ending exactly _NOTHING, because \\b does not hold after an underscore. It is kept, and named for its fault, so the question it answered can still be asked; gates_not_measured is the count to read"
 echo "  a gate that said it could not measure is named in gates_not_measured_names by its script basename, comma-joined"

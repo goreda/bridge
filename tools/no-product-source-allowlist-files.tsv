@@ -254,6 +254,7 @@ tools/	tools/test-gatebase.py
 tools/	tools/test-land-patch-diff-kind.sh
 tools/	tools/test-migrate-product-names.py
 tools/	tools/test-place-row.py
+tools/	tools/test-prepush-not-measured-twice.py
 tools/	tools/test-prepush-verdict-refusal.py
 tools/	tools/test-prepush-zero-scope.py
 tools/	tools/test-push-record-path.py
