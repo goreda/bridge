@@ -657,11 +657,14 @@ def main(argv):
         if held:
             unseen = "; the tree holds %d cut director%s this run did not read (newest %s)" % (
                 len(held), "y" if len(held) == 1 else "ies", held[-1])
+        # A renewal that changed no card is still a fact this run saw, and it belongs on the line that would otherwise
+        # read as though nothing under packets/ had moved at all. It prints BEFORE the verdict, not after: the prepush
+        # reader takes the verdict word from the LAST line, and measured 2026-12-31 14:34 this note came after it, so a
+        # gate that had measured correctly was read as "no verdict token". Same defect as a gate printing a count with
+        # no verdict word - the verdict's place is a contract.
+        note_manifest_only()
         print(gate_line.nothing("CUT_QUEUED", "no cut in this run's diff and none stamped inside the window") + unseen
               + ("" if not use_ref else " base=%s" % gatebase.resolve()))
-        # A renewal that changed no card is still a fact this run saw, and it belongs on the line that would
-        # otherwise read as though nothing under packets/ had moved at all.
-        note_manifest_only()
         return 0
     cards = internal = 0
     no_lab = []
