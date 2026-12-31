@@ -28,7 +28,7 @@ def rows():
 
 
 def main():
-    checked = named = none = red = residue = new_rows = 0
+    checked = named = none = red = residue = new_rows = no_packet = 0
     for r in rows():
         card = r.get('card', '').strip()
         cell = (r.get('packet_commit') or '').strip()
@@ -46,6 +46,12 @@ def main():
             print('PACKET_CELL_UNREADABLE card=%s value=%s - a packet cell is packet=<40 hex> unnamed, pending:<reason>, or a bare sha' % (card, cell[:24]))
             continue
         if cell.startswith('pending:'):
+            continue
+        # A CARD WITH NO PACKET IS NOT AN UNNAMED PACKET (main, 2026-12-31 11:29). in2-325 was withdrawn before any
+        # directory existed under packets/, so no commit could ever name it: counting it as `unnamed` would hide a
+        # different fact behind the same word. It gets its own word and its own counter.
+        if cell.startswith('no-packet:'):
+            no_packet += 1
             continue
         checked += 1
         if not HEX40.match(cell):
@@ -69,8 +75,9 @@ def main():
     if residue > RESIDUE_CEILING:
         red += 1
         print('PACKET_RESIDUE_GREW residue=%d ceiling=%d - rows written before the cutoff may only fall' % (residue, RESIDUE_CEILING))
-    print('PACKET_NAMES_CARD checked=%d named=%d packet_unnamed=%d residue=%d residue_ceiling=%d new_rows_unnamed=%d red=%d cutoff=%s' %
-          (checked, named, none, residue, RESIDUE_CEILING, new_rows, red, CUTOFF))
+    print('PACKET_NAMES_CARD checked=%d named=%d packet_unnamed=%d no_packet=%d residue=%d residue_ceiling=%d '
+          'new_rows_unnamed=%d red=%d cutoff=%s' %
+          (checked, named, none, no_packet, residue, RESIDUE_CEILING, new_rows, red, CUTOFF))
     # 2026-12-31 (main): --debt reports and does not refuse; the verdict says OK and names the mode, so a reader is
     # not told a refusing gate passed when it did not refuse.
     if '--debt' in sys.argv:

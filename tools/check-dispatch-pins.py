@@ -159,6 +159,13 @@ def cells(header, rows, path):
                 if re.match(r'^packet=[0-9a-f]{40} unnamed$', v):
                     PENDING.append((card, v))
                     continue
+                # `no-packet:<reason>` (main, 2026-12-31 11:29): the card has no directory under packets/ at all,
+                # so no commit could ever name it. It is a declared absence with a reason, the same family as
+                # `pending:`, and a bare `no-packet:` with no reason is still malformed.
+                if v.startswith("no-packet:"):
+                    if v[len("no-packet:"):].strip():
+                        PENDING.append((card, v))
+                        continue
                 if v.startswith("packet=none"):
                     if v[len("packet=none"):].replace("reason=", "").strip():
                         PENDING.append((card, v))

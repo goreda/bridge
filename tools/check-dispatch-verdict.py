@@ -261,8 +261,18 @@ def main():
             if pk in hdr:
                 pv = cells[hdr.index(pk)].strip()
                 if pv and not re.fullmatch(r'[0-9a-f]{40}', pv):
-                    debt_or_finding(a.dispatch, n, card, 'PIN_SHAPE', pv,
-                                    '%s %r is not a 40-hex commit id' % (pk, pv[:60]))
+                    # A CELL MAY DECLARE WHAT ITS MESSAGE DOES NOT SAY (main, 2026-12-31 11:29): `packet=<40 hex>
+                    # unnamed` keeps the full sha and records that the commit carries the packet while its message
+                    # does not name the card. Two facts, one cell. Anything else here - a short id, a sentence, a
+                    # sha with no word - stays a PIN_SHAPE finding, so the form is an addition and not a loosening.
+                    # `no-packet:<reason>` is the same family for a card that has no directory under packets/ at
+                    # all: a declared absence with a reason, not a malformed pin. A bare `no-packet:` with no reason
+                    # is still a finding, because that is the blank cell wearing a word.
+                    if pv.startswith('no-packet:') and pv[len('no-packet:'):].strip():
+                        pass
+                    elif not re.fullmatch(r'packet=[0-9a-f]{40} unnamed', pv):
+                        debt_or_finding(a.dispatch, n, card, 'PIN_SHAPE', pv,
+                                        '%s %r is not a 40-hex commit id' % (pk, pv[:60]))
         if re.search(r'[0-9a-f]{7,}', status):
             # a commit id pasted into the prose cell is the same leak as one in landing_commit, and the status
             # column is where the eight rows kept theirs after the landing column was cleaned

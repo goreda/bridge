@@ -120,6 +120,25 @@ rc, out = run([row_short("s3", "returned", drop=None, split="2026-12-25")])
 arm("a cell carrying a tab widens the row and is the same finding",
     rc == 1 and WIDE in out, "rc=%d %s" % (rc, out[-300:]))
 
-print("checks=%d fails=%d" % (10, fails))
+# A PIN COLUMN MAY DECLARE WHAT ITS MESSAGE DOES NOT SAY (main, 2026-12-31 11:29). Two forms, and a bare one that
+# stays a finding: a gate that learns a word must not stop refusing the word with nothing behind it.
+def _with_pin(line, value):
+    parts = line.split("\t")
+    parts[COLS.index("packet_commit")] = value
+    return "\t".join(parts)
+
+
+_sixty = "a" * 40
+rc, out = run([_with_pin(row("declared-unnamed", "cut", "measured rc=0"), "packet=%s unnamed" % _sixty)])
+arm("a pin cell may declare packet=<40hex> unnamed", rc == 0, "rc=%d %s" % (rc, out[-300:]))
+
+rc, out = run([_with_pin(row("declared-none", "cut", "measured rc=0"), "no-packet:no directory under packets/, withdrawn")])
+arm("a pin cell may declare no-packet:<reason>", rc == 0, "rc=%d %s" % (rc, out[-300:]))
+
+rc, out = run([_with_pin(row("declared-bare", "cut", "measured rc=0"), "no-packet:")])
+arm("a bare no-packet: with no reason is still a finding", rc == 1 and "PIN_SHAPE" in out,
+    "rc=%d %s" % (rc, out[-300:]))
+
+print("checks=%d fails=%d" % (13, fails))
 print("SELFTEST_OK" if fails == 0 else "SELFTEST_FAILED")
 sys.exit(1 if fails else 0)
