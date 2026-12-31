@@ -188,15 +188,6 @@ def main(argv):
             _when = (cell(_r, rows[0], 'dispatched_at') or '').strip()
             if _acc in ACCEPTED and _when:
                 _last_accepted = max(_last_accepted, '%s (%s)' % (_when, _acc))
-        print("ACCEPTED_WRITER_NOTHING judged=0 verdict=NOT_APPLICABLE unjudged_by_design=older_than_cutoff "
-              "unjudged_rows=%d newer_than=%s older_rows_left_alone=%d "
-              "could_have_judged=%d newest_dispatch=%s: this gate reads the acceptance column and judges a row only "
-              "when it carries one of %d named accepted values; no row dispatched on or after %s carries one, so "
-              "nothing was judged and nothing passed. The last row that would have been judged is %s. The vocabulary "
-              "is the ACCEPTED tuple at the top of this file, an open list and not a pattern, so a new word for "
-              "landed work must be added there before this gate can see it"
-              % (_possible, BORN, older, _possible, _newest or '(none)', len(ACCEPTED), BORN,
-                 _last_accepted or '(none in the ledger)'))
         # Reachability, measured 2026-12-31: `accepted` is a word in ACCEPTED that no row carries and no tool writes.
         # The comment above says rows borrowed it until 2026-12-26 and the specific words replaced it; nothing in this
         # tree produces it now. A word the vocabulary offers and no writer reaches is a gate that can never go red for
@@ -213,12 +204,22 @@ def main(argv):
         for _w in ACCEPTED:
             _rows = _counts.get(_w, 0)
             if _rows == 0 and not _writers:
-                print("ACCEPTED_WRITER_REACH word=%s rows=0 writers=0 verdict=DEAD unreachable=yes - the vocabulary "
+                print("ACCEPTED_WRITER_REACH word=%s rows=0 writers=0 verdict=DEAD unreachable=yes "
+                      "evidence=no_diff_ever_added_it,no_tool_writes_it,borrowed_until_2026-12-26 - the vocabulary "
                       "offers this word and nothing in this tree writes it, so a green verdict here means the gate has "
                       "no way to fail, not that the work is done" % _w)
             elif _rows == 0:
                 print("ACCEPTED_WRITER_REACH word=%s rows=0 writers=%d verdict=UNEXERCISED - a writer exists and has "
                       "written nothing yet" % (_w, len(_writers)))
+        print("ACCEPTED_WRITER_NOTHING judged=0 verdict=NOT_APPLICABLE unjudged_by_design=older_than_cutoff "
+              "unjudged_rows=%d newer_than=%s older_rows_left_alone=%d "
+              "could_have_judged=%d newest_dispatch=%s: this gate reads the acceptance column and judges a row only "
+              "when it carries one of %d named accepted values; no row dispatched on or after %s carries one, so "
+              "nothing was judged and nothing passed. The last row that would have been judged is %s. The vocabulary "
+              "is the ACCEPTED tuple at the top of this file, an open list and not a pattern, so a new word for "
+              "landed work must be added there before this gate can see it"
+              % (_possible, BORN, older, _possible, _newest or '(none)', len(ACCEPTED), BORN,
+                 _last_accepted or '(none in the ledger)'))
         if _possible == 0:
             print("ACCEPTED_WRITER_CLOSED judged=0 possible=0 - the ledger holds no row with a dispatch date, so this "
                   "gate cannot open at all; it is closed, not neutral")
