@@ -117,8 +117,8 @@ def dispatch_acceptance():
 def main(argv):
     base = baseline()
     if "--all" in argv:
-        # One definition of a card, shared (tools/card_identity.py): TASK.md or SPEC.json, never LANDING.txt or
-        # MANIFEST.tsv. Measured 2026-12-31 14:34: this gate read a payload directory as a newly cut card because
+        # One definition of a card, shared (tools/card_identity.py): TASK.md, SPEC.md or SPEC.json - never LANDING.txt
+        # or MANIFEST.tsv. Measured 2026-12-31 14:34: this gate read a payload directory as a newly cut card because
         # another gate had asked it for a manifest.
         packets = sorted({p.parent for p in (ROOT / "packets").glob("*/*/*")
                           if p.is_dir() and card_identity.is_card(p)[0]})

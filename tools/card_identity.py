@@ -9,7 +9,9 @@ included `MANIFEST.tsv`) and demand a queue row; `check-card-acceptance` read it
 statements was true of that directory, and each gate was locally reasonable.
 
 The rule, and where each part comes from (main, 2026-12-31 14:41):
-  - `TASK.md` or `SPEC.json` carry CARD IDENTITY. A directory with one of them is a card.
+  - `TASK.md`, `SPEC.md` or `SPEC.json` carry CARD IDENTITY. A directory with one of them is a card. `SPEC.md` is in on
+    a measurement, not on taste: of the directories under packets/<stamp>/<name>, 257 carry SPEC.md and no TASK.md, so
+    leaving it out would silently stop 257 real cards being measured - the failure this module exists to prevent.
   - `LANDING.txt` does NOT: it records a state, not an identity. A payload that once received a landing note would
     otherwise be read as a card, which is the same mistake one size smaller.
   - `MANIFEST.tsv` NEVER: it is a record OF a directory's bytes, and every gate that demanded one of a non-card proved
