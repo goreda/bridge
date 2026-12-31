@@ -213,12 +213,40 @@ fi
 # four NOTHING verdicts and a green over four real verdicts are different animals, and until now the run could not
 # tell them apart: `PREPUSH_OK` read the same either way.
 gates=0
+# A gate that had nothing to judge, or could not judge, is counted here and never inside the pass count.
+not_measured=0
 nothing=0
 run_gate() {
     gates=$((gates + 1))
-    local _out _rc
+    local _out _rc _last _class _g
     _out=$("$@" 2>&1); _rc=$?
     [ -n "$_out" ] && printf '%s\n' "$_out"
+    # A RUN THAT LEAVES NO VERDICT HAS NOT BEEN SHOWN TO MEASURE ANYTHING (main, 2026-12-31). Measured that night:
+    # 50 gates ran, 14 of them left a line with counters and no pass/fail word, one had its verdict deleted by this
+    # script's own `>/dev/null`, and four could-not-measure exits returned 2 with no word from the family. Every one of
+    # those was read as a pass by the only reader there was. The class comes from tools/verdict-class.sh, which the
+    # threshold can be measured against, and the refusal names the class it found.
+    _g="${*##*/}"
+    _last=$(printf '%s\n' "$_out" | grep -v '^[[:space:]]*$' | tail -1)
+    _class=$(sh tools/verdict-class.sh "$_last")
+    case "$_class" in
+        none)
+            echo "PREPUSH_REFUSED $_g no verdict token class=none last='$(printf '%s' "$_last" | cut -c1-70)' - the last line this gate left is not a verdict, and a run that leaves no verdict has not been shown to measure anything (docs/bridge/GATE-MEASUREMENT-RULES.md rule 4)"
+            exit 1 ;;
+        ok)
+            if [ "$_rc" -ne 0 ]; then
+                echo "PREPUSH_REFUSED $_g verdict and exit disagree class=ok exit=$_rc - the word says pass and the code says stop (rule 1)"
+                exit 1
+            fi ;;
+        red)
+            if [ "$_rc" -eq 0 ]; then
+                echo "PREPUSH_REFUSED $_g verdict and exit disagree class=red exit=0 - the word says stop and the code says pass (rule 1)"
+                exit 1
+            fi ;;
+        not-measured)
+            not_measured=$((not_measured + 1))
+            notmeasured_names="${notmeasured_names:-}${notmeasured_names:+,}$_g" ;;
+    esac
     if printf '%s\n' "$_out" | grep -qE '_(NOTHING|NO_CUT|NO_CUT_PENDING|NO_SPEC)\b'; then
         nothing=$((nothing + 1))
         # A COUNT IS NOT A DIAGNOSIS (main, 2026-12-30 10:55): "two gates were not applicable" says nothing about which
@@ -294,6 +322,8 @@ run_gate python3 tools/check-public-locators.py || { echo "PREPUSH_REFUSED check
 BRIDGE_PRIVACY_VALUES="$values" run_gate python3 tools/check-bridge-privacy.py || { echo "PREPUSH_REFUSED check-bridge-privacy.py found a hit; a hit is a stop"; exit 1; }
 # A rule may not illustrate itself with a real coordinate (2026-12-23, three times in one day). The gate runs its own
 # proof first, so a gate that stopped being able to go red is caught here rather than trusted.
+run_gate python3 tools/test-prepush-verdict-refusal.py || { echo "PREPUSH_REFUSED the refusal's own proof fails - a silent gate is not refused, a red gate's code is lost, or a not-measured run is being counted as a pass"; exit 1; }
+run_gate python3 tools/test-verdict-class.py || { echo "PREPUSH_REFUSED the verdict threshold's own proof fails - a line that is not a verdict, or a not-measured word, is being read as a pass"; exit 1; }
 run_gate python3 tools/test-check-rule-examples.py || { echo "PREPUSH_REFUSED the rule-example gate's own proof fails"; exit 1; }
 run_gate python3 tools/check-rule-examples.py || { echo "PREPUSH_REFUSED check-rule-examples.py found a rule illustrated with a real coordinate; a hit is a stop"; exit 1; }
 # 2026-12-26 (main): a verdict provenance cell is a citation that resolves or a named measurement, never prose
@@ -418,6 +448,7 @@ mkdir -p "$(dirname "$notapp_file")" 2>/dev/null || true
 [ -s "$notapp_file" ] || printf 'at\tbase\tgates_ran\tgates_not_applicable\tnames\thead\n' >> "$notapp_file" 2>/dev/null || true
 printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(date -Iseconds)" "$(git rev-parse --short HEAD)" "$gates" "$nothing" \
     "${notapp_names:-none}" "$(git log -1 --format=%s | cut -c1-80)" >> "$notapp_file" 2>/dev/null || true
-echo "PREPUSH_OK gates_ran=$gates gates_not_applicable=$nothing gates_not_applicable_names=${notapp_names:-none} history=$notapp_file - the exit reads the gates, and a "
+echo "PREPUSH_OK gates_ran=$gates gates_not_applicable=$nothing gates_not_applicable_names=${notapp_names:-none} gates_not_measured=$not_measured gates_not_measured_names=${notmeasured_names:-none} history=$notapp_file - the exit reads the gates, and a "
+echo "  gates_not_measured counts runs that said NOTHING_TO_MEASURE, NOT_APPLICABLE or NOT_MEASURABLE: they are not passes, and they are not inside gates_ran's green"
 echo "  not-applicable count above zero means that many gates had nothing to judge: their lines name what they did not measure"
 
