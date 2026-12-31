@@ -167,6 +167,7 @@ tools/	tools/push-path-coverage.py
 tools/	tools/queue-state.py
 tools/	tools/regen-packet-manifest.py
 tools/	tools/return-count.py
+tools/	tools/return-to-custody.py
 tools/	tools/return_evidence.py
 tools/	tools/returned-no-return-debt.txt
 tools/	tools/round-log.py
@@ -243,6 +244,7 @@ tools/	tools/test-prepush-verdict-refusal.py
 tools/	tools/test-prepush-zero-scope.py
 tools/	tools/test-push-record-path.py
 tools/	tools/test-queue-state-header.py
+tools/	tools/test-return-to-custody.sh
 tools/	tools/test-row-width.py
 tools/	tools/test-scan-packet-secrets.py
 tools/	tools/test-verdict-class.py
