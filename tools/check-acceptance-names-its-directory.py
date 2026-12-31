@@ -132,6 +132,14 @@ def main(argv):
         # names itself so a reader cannot mistake it for a green.
         print("ACCEPTANCE_NAMES_DIR_NOT_APPLICABLE scope=%s - no packet directory in scope, so nothing was measured and nothing was judged" % mode)
         return 0
+    # --changed and explicit paths go through the same definition as the census (tools/card_identity.py): a directory
+    # that carries no card identity is not a card whose acceptance can fail. Measured 2026-12-31 14:47: --changed read a
+    # payload directory as a card and reddened it for `no_task_file`.
+    targets = [d for d in targets if card_identity.is_card(pathlib.Path(d) if pathlib.Path(d).is_dir() else ROOT / d)[0]]
+    if not targets:
+        print("ACCEPTANCE_NAMES_DIR_NOT_APPLICABLE scope=%s - no card directory in scope after the shared card definition, "
+              "so nothing was measured and nothing was judged" % mode)
+        return 0
     bad = []
     for d in targets:
         reason, head = check(d)
