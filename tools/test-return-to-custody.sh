@@ -16,13 +16,25 @@ TOOL="$HERE/return-to-custody.py"
 fails=0
 say() { printf '%s %s\n' "$1" "$2"; }
 
+# THE CRITERION MUST SAY THE SAME THING ON EVERY HOST (main, 2026-12-31 10:49). The first version of this file read
+# SELFTEST_OK only in a box that already carried two global settings: on a clean host it was checks=3 fails=3 (the
+# fixture's branch was `master`, so `show main:` was ambiguous), and with only init.defaultBranch=main it was fails=2
+# (the fixture was non-bare, so a push to its checked-out branch was denied). A criterion that depends on the reader's
+# git config is not a command, it is a hope. So the fixture is BARE with main as HEAD, and this run ignores the host's
+# global and system git configuration outright.
+export GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_SYSTEM=/dev/null
+export GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t
 base=$(mktemp -d)
-fixture="$base/fixture"
-git init -q "$fixture"
-mkdir -p "$fixture/originals"
-printf '# returns-custody (fixture)\n' > "$fixture/README.md"
-git -C "$fixture" add -A
-git -C "$fixture" -c user.name=t -c user.email=t@t commit -q -m 'fixture: empty custody'
+fixture="$base/fixture.git"
+git init -q --bare "$fixture"
+git -C "$fixture" symbolic-ref HEAD refs/heads/main
+seed="$base/seed"
+git clone -q "file://$fixture" "$seed" 2>/dev/null
+mkdir -p "$seed/originals"
+printf '# returns-custody (fixture)\n' > "$seed/README.md"
+git -C "$seed" add -A
+git -C "$seed" commit -q -m 'fixture: empty custody'
+git -C "$seed" push -q origin HEAD:main
 work="$base/work"
 git clone -q "file://$fixture" "$work"
 
