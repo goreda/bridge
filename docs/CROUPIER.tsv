@@ -3687,14 +3687,14 @@ returns/1ns-201/OPS-NOTE-REBASED.txt	goreda/bridge@10a3dbfd83f5a0eeaa96e572843e6
 returns/1ns-201/README.md	goreda/bridge@c79d0d2968dfaca9d49a95d6ffbb8c9818341741	1ns-201	2026-12-10T12:00:33+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-201/SHA256SUMS	goreda/bridge@c79d0d2968dfaca9d49a95d6ffbb8c9818341741	1ns-201	2026-12-10T12:00:33+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-201/Wireframe.swift	goreda/bridge@c79d0d2968dfaca9d49a95d6ffbb8c9818341741	1ns-201	2026-12-10T12:00:33+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-201/Wireframe201.diff	goreda/bridge@c79d0d2968dfaca9d49a95d6ffbb8c9818341741	1ns-201	2026-12-10T12:00:33+03:00	2026-12-12T14:34:12+03:00				
+returns/1ns-201/Wireframe201.diff	goreda/bridge@c79d0d2968dfaca9d49a95d6ffbb8c9818341741	1ns-201	2026-12-10T12:00:33+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/1ns-201/desk-copy-Wireframe.swift	goreda/bridge@c79d0d2968dfaca9d49a95d6ffbb8c9818341741	1ns-201	2026-12-10T12:00:33+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-201/main.swift	goreda/bridge@c79d0d2968dfaca9d49a95d6ffbb8c9818341741	1ns-201	2026-12-10T12:00:33+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-201/round2-rebased/CameraWireframeChecks.swift	goreda/bridge@3a7b886f36fc74ae2a71d0ffb37be4395d847bbe	1ns-201	2026-12-10T12:42:58+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-201/round2-rebased/README.md	goreda/bridge@3a7b886f36fc74ae2a71d0ffb37be4395d847bbe	1ns-201	2026-12-10T12:42:58+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-201/round2-rebased/SHA256SUMS	goreda/bridge@3a7b886f36fc74ae2a71d0ffb37be4395d847bbe	1ns-201	2026-12-10T12:42:58+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-201/round2-rebased/Wireframe.swift	goreda/bridge@3a7b886f36fc74ae2a71d0ffb37be4395d847bbe	1ns-201	2026-12-10T12:42:58+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-201/round2-rebased/Wireframe201.diff	goreda/bridge@3a7b886f36fc74ae2a71d0ffb37be4395d847bbe	1ns-201	2026-12-10T12:42:58+03:00	2026-12-12T14:34:12+03:00				
+returns/1ns-201/round2-rebased/Wireframe201.diff	goreda/bridge@3a7b886f36fc74ae2a71d0ffb37be4395d847bbe	1ns-201	2026-12-10T12:42:58+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/1ns-201/round2-rebased/main.swift	goreda/bridge@3a7b886f36fc74ae2a71d0ffb37be4395d847bbe	1ns-201	2026-12-10T12:42:58+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-201/round2-rebased/tip-Wireframe.swift	goreda/bridge@3a7b886f36fc74ae2a71d0ffb37be4395d847bbe	1ns-201	2026-12-10T12:42:58+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-202/DESK-NOTE-r2.txt	goreda/bridge@0dcaf33e6bf063719f0d6b1c8d1ebc6670bf8796	1ns-202	2026-12-10T12:20:00+03:00	2026-12-12T14:34:12+03:00				
@@ -4411,7 +4411,7 @@ returns/1ns-52/diffs/v71-results_combined.md.diff	goreda/bridge@eee8c326a36c04ba
 returns/1ns-52/diffs/v8-SHA256SUMS.diff	goreda/bridge@eee8c326a36c04bafbab3f1db84c3537215f8fb3	1ns-52	2026-12-08T06:38:55+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-52/diffs/v8-docs_results_combined_oracle.md.diff	goreda/bridge@eee8c326a36c04bafbab3f1db84c3537215f8fb3	1ns-52	2026-12-08T06:38:55+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-52/diffs/v8-research_hushu_lab_bench_run_bench.py.diff	goreda/bridge@eee8c326a36c04bafbab3f1db84c3537215f8fb3	1ns-52	2026-12-08T06:38:55+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-52/diffs/v8-wrappers_gorav_hushu_gorav.hpp.diff	goreda/bridge@eee8c326a36c04bafbab3f1db84c3537215f8fb3	1ns-52	2026-12-08T06:38:55+03:00	2026-12-12T14:34:12+03:00				
+returns/1ns-52/diffs/v8-wrappers_gorav_hushu_gorav.hpp.diff	goreda/bridge@eee8c326a36c04bafbab3f1db84c3537215f8fb3	1ns-52	2026-12-08T06:38:55+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/1ns-52/files/v7.1/README.md	goreda/bridge@eee8c326a36c04bafbab3f1db84c3537215f8fb3	1ns-52	2026-12-08T06:38:55+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-52/files/v7.1/SHA256SUMS	goreda/bridge@eee8c326a36c04bafbab3f1db84c3537215f8fb3	1ns-52	2026-12-08T06:38:55+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-52/files/v7.1/hushu_lab/bench/run_bench.py	goreda/bridge@eee8c326a36c04bafbab3f1db84c3537215f8fb3	1ns-52	2026-12-08T06:38:55+03:00	2026-12-12T14:34:12+03:00				
@@ -4427,15 +4427,15 @@ returns/1ns-53/RT-RULE-REVIEW.md	goreda/bridge@eee8c326a36c04bafbab3f1db84c35372
 returns/1ns-54/REPORT.md	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-54/diffs/CMakeLists.txt.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-54/diffs/include_hushu_hushu.h.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-54/diffs/src_core_api.cpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-54/diffs/src_core_chain.cpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-54/diffs/src_core_chain.hpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-54/diffs/src_core_stage.hpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
+returns/1ns-54/diffs/src_core_api.cpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
+returns/1ns-54/diffs/src_core_chain.cpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
+returns/1ns-54/diffs/src_core_chain.hpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
+returns/1ns-54/diffs/src_core_stage.hpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/1ns-54/diffs/src_dsp_fft.cpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-54/diffs/src_dsp_fft.hpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-54/diffs/src_stages_hit_detect.cpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-54/diffs/src_stages_hit_detect.hpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-54/diffs/src_stages_transient_restore_hd.cpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
+returns/1ns-54/diffs/src_stages_hit_detect.cpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
+returns/1ns-54/diffs/src_stages_hit_detect.hpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
+returns/1ns-54/diffs/src_stages_transient_restore_hd.cpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/1ns-54/diffs/tests_cpp_test_noalloc.cpp.diff	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-54/files/CMakeLists.txt	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-54/files/include/hushu/hushu.h	goreda/bridge@fe96882c9263c896e7b3917bb4f4f008b22d8118	1ns-54	2026-12-08T07:31:09+03:00	2026-12-12T14:34:12+03:00				
@@ -4486,7 +4486,7 @@ returns/1ns-56/logs/probe_tr_alignment_before_after.log	goreda/bridge@fe96882c92
 returns/1ns-57/REPORT.md	goreda/bridge@e2bf46db03e2dcdc48b3ec076d572b502a80c520	1ns-57	2026-12-08T07:56:04+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-57/diffs/CMakeLists.txt.diff	goreda/bridge@e2bf46db03e2dcdc48b3ec076d572b502a80c520	1ns-57	2026-12-08T07:56:04+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-57/diffs/hushu.h.diff	goreda/bridge@e2bf46db03e2dcdc48b3ec076d572b502a80c520	1ns-57	2026-12-08T07:56:04+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-57/diffs/hushu_gorav.hpp.diff	goreda/bridge@e2bf46db03e2dcdc48b3ec076d572b502a80c520	1ns-57	2026-12-08T07:56:04+03:00	2026-12-12T14:34:12+03:00				
+returns/1ns-57/diffs/hushu_gorav.hpp.diff	goreda/bridge@e2bf46db03e2dcdc48b3ec076d572b502a80c520	1ns-57	2026-12-08T07:56:04+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/1ns-57/diffs/test_gorav_wrapper.cpp.diff	goreda/bridge@e2bf46db03e2dcdc48b3ec076d572b502a80c520	1ns-57	2026-12-08T07:56:04+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-57/files/CMakeLists.txt	goreda/bridge@e2bf46db03e2dcdc48b3ec076d572b502a80c520	1ns-57	2026-12-08T07:56:04+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-57/files/include/hushu/hushu.h	goreda/bridge@e2bf46db03e2dcdc48b3ec076d572b502a80c520	1ns-57	2026-12-08T07:56:04+03:00	2026-12-12T14:34:12+03:00				
@@ -4537,7 +4537,7 @@ returns/1ns-61/REPORT-1ns-61.md	goreda/bridge@adebf71e8adb7f0fb265ce1169167c5d66
 returns/1ns-61/REPORT.md	goreda/bridge@adebf71e8adb7f0fb265ce1169167c5d668cc8b1	1ns-61	2026-12-08T08:58:50+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-61/diffs/CMakeLists.txt.diff	goreda/bridge@adebf71e8adb7f0fb265ce1169167c5d668cc8b1	1ns-61	2026-12-08T08:58:50+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-61/diffs/test_tr_pre_limit.cpp.diff	goreda/bridge@adebf71e8adb7f0fb265ce1169167c5d668cc8b1	1ns-61	2026-12-08T08:58:50+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-61/diffs/transient_restore_hd.cpp.diff	goreda/bridge@adebf71e8adb7f0fb265ce1169167c5d668cc8b1	1ns-61	2026-12-08T08:58:50+03:00	2026-12-12T14:34:12+03:00				
+returns/1ns-61/diffs/transient_restore_hd.cpp.diff	goreda/bridge@adebf71e8adb7f0fb265ce1169167c5d668cc8b1	1ns-61	2026-12-08T08:58:50+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/1ns-61/files/CMakeLists.txt	goreda/bridge@adebf71e8adb7f0fb265ce1169167c5d668cc8b1	1ns-61	2026-12-08T08:58:50+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-61/files/src/stages/transient_restore_hd.cpp	goreda/bridge@adebf71e8adb7f0fb265ce1169167c5d668cc8b1	1ns-61	2026-12-08T08:58:50+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/1ns-61/files/tests/cpp/test_tr_pre_limit.cpp	goreda/bridge@adebf71e8adb7f0fb265ce1169167c5d668cc8b1	1ns-61	2026-12-08T08:58:50+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
@@ -4591,7 +4591,7 @@ returns/1ns-65/grid_1000_1005.csv	goreda/bridge@79f6093f05027f12665e16829edbb425
 returns/1ns-65/grid_1005_1010.csv	goreda/bridge@79f6093f05027f12665e16829edbb42544da43aa	1ns-65	2026-12-08T10:29:27+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-65/grid_1010_1015.csv	goreda/bridge@79f6093f05027f12665e16829edbb42544da43aa	1ns-65	2026-12-08T10:29:27+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-65/grid_1015_1020.csv	goreda/bridge@79f6093f05027f12665e16829edbb42544da43aa	1ns-65	2026-12-08T10:29:27+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-65/rev7-to-rev8.diff	goreda/bridge@79f6093f05027f12665e16829edbb42544da43aa	1ns-65	2026-12-08T10:29:27+03:00	2026-12-12T14:34:12+03:00				
+returns/1ns-65/rev7-to-rev8.diff	goreda/bridge@79f6093f05027f12665e16829edbb42544da43aa	1ns-65	2026-12-08T10:29:27+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/1ns-66/EXECUTED-LOG.txt	goreda/bridge@79f6093f05027f12665e16829edbb42544da43aa	1ns-66	2026-12-08T10:29:27+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-66/REPORT-1ns-66.md	goreda/bridge@79f6093f05027f12665e16829edbb42544da43aa	1ns-66	2026-12-08T10:29:27+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-66/compare_cells.csv	goreda/bridge@79f6093f05027f12665e16829edbb42544da43aa	1ns-66	2026-12-08T10:29:27+03:00	2026-12-12T14:34:12+03:00				
@@ -4688,7 +4688,7 @@ returns/1ns-73/EXECUTED-LOG.txt	goreda/bridge@d9bdc268e622825cc6d4ace8517a21fd8f
 returns/1ns-73/FILE-TABLE.txt	goreda/bridge@d9bdc268e622825cc6d4ace8517a21fd8f62e8cd	1ns-73	2026-12-08T12:53:52+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-73/GREP-LOG.txt	goreda/bridge@d9bdc268e622825cc6d4ace8517a21fd8f62e8cd	1ns-73	2026-12-08T12:53:52+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-73/REPORT-1ns-73.md	goreda/bridge@d9bdc268e622825cc6d4ace8517a21fd8f62e8cd	1ns-73	2026-12-08T12:53:52+03:00	2026-12-12T14:34:12+03:00				
-returns/1ns-73/archive-1ns-68/1ns-68-vs-rev9.diff	goreda/bridge@d9bdc268e622825cc6d4ace8517a21fd8f62e8cd	1ns-73	2026-12-08T12:53:52+03:00	2026-12-12T14:34:12+03:00				
+returns/1ns-73/archive-1ns-68/1ns-68-vs-rev9.diff	goreda/bridge@d9bdc268e622825cc6d4ace8517a21fd8f62e8cd	1ns-73	2026-12-08T12:53:52+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/1ns-73/archive-1ns-68/tree/CMakeLists.txt	goreda/bridge@d9bdc268e622825cc6d4ace8517a21fd8f62e8cd	1ns-73	2026-12-08T12:53:52+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-73/archive-1ns-68/tree/include/hushu/hushu.h	goreda/bridge@d9bdc268e622825cc6d4ace8517a21fd8f62e8cd	1ns-73	2026-12-08T12:53:52+03:00	2026-12-12T14:34:12+03:00				
 returns/1ns-73/archive-1ns-68/tree/src/core/api.cpp	goreda/bridge@d9bdc268e622825cc6d4ace8517a21fd8f62e8cd	1ns-73	2026-12-08T12:53:52+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
@@ -5827,7 +5827,7 @@ returns/in2-152/REPORT.md	goreda/bridge@c31545a14b08c17c1a9cc06ed4fb509dac5b8344
 returns/in2-152/SHA256SUMS	goreda/bridge@c31545a14b08c17c1a9cc06ed4fb509dac5b8344	in2-152	2026-12-10T03:30:06+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-152/WireLogCollector.swift	goreda/bridge@c31545a14b08c17c1a9cc06ed4fb509dac5b8344	in2-152	2026-12-10T03:30:06+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-152/Wireframe.swift	goreda/bridge@c31545a14b08c17c1a9cc06ed4fb509dac5b8344	in2-152	2026-12-10T03:30:06+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-152/Wireframe152.diff	goreda/bridge@c31545a14b08c17c1a9cc06ed4fb509dac5b8344	in2-152	2026-12-10T03:30:06+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-152/Wireframe152.diff	goreda/bridge@c31545a14b08c17c1a9cc06ed4fb509dac5b8344	in2-152	2026-12-10T03:30:06+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-152/harness/TEST-LOG.txt	goreda/bridge@c31545a14b08c17c1a9cc06ed4fb509dac5b8344	in2-152	2026-12-10T03:30:06+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-152/harness/main.swift	goreda/bridge@c31545a14b08c17c1a9cc06ed4fb509dac5b8344	in2-152	2026-12-10T03:30:06+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-153-155/DESK-NOTE.txt	goreda/bridge@c31545a14b08c17c1a9cc06ed4fb509dac5b8344	in2-153,in2-155	2026-12-10T03:30:06+03:00	2026-12-12T14:34:12+03:00				
@@ -6489,7 +6489,7 @@ returns/in2-53/SHA256SUMS	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae
 returns/in2-53/SeekLandingStateMachine.swift	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-53	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-53/SeekLandingTests.diff	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-53	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-53/SeekLandingTests.swift	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-53	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-53/main.diff	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-53	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-53/main.diff	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-53	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-53/main.swift	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-53	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-53/run-before-swift5.log	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-53	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-53/run-plain.log	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-53	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00				
@@ -6547,7 +6547,7 @@ returns/in2-60/SHA256SUMS	goreda/bridge@9b4aaffd8217b4b92ac69e196d40d5c311689a2d
 returns/in2-60/cmp-evidence.txt	goreda/bridge@9b4aaffd8217b4b92ac69e196d40d5c311689a2d	in2-60	2026-12-08T17:50:05+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-60/log-swift5.txt	goreda/bridge@9b4aaffd8217b4b92ac69e196d40d5c311689a2d	in2-60	2026-12-08T17:50:05+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-60/log-swift6.txt	goreda/bridge@9b4aaffd8217b4b92ac69e196d40d5c311689a2d	in2-60	2026-12-08T17:50:05+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-61/EmbeddedCuePacket.diff	goreda/bridge@475d728987f5106f14002719faa261ce05ddbe6f	in2-61	2026-12-08T18:13:16+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-61/EmbeddedCuePacket.diff	goreda/bridge@475d728987f5106f14002719faa261ce05ddbe6f	in2-61	2026-12-08T18:13:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-61/EmbeddedCuePacket.swift	goreda/bridge@475d728987f5106f14002719faa261ce05ddbe6f	in2-61	2026-12-08T18:13:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-61/EmbeddedCuePacketTests.swift	goreda/bridge@475d728987f5106f14002719faa261ce05ddbe6f	in2-61	2026-12-08T18:13:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-61/README.md	goreda/bridge@475d728987f5106f14002719faa261ce05ddbe6f	in2-61	2026-12-08T18:13:16+03:00	2026-12-12T14:34:12+03:00				
@@ -6556,7 +6556,7 @@ returns/in2-61/cmp-evidence.txt	goreda/bridge@475d728987f5106f14002719faa261ce05
 returns/in2-61/log-swift5.txt	goreda/bridge@475d728987f5106f14002719faa261ce05ddbe6f	in2-61	2026-12-08T18:13:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-61/log-swift6.txt	goreda/bridge@475d728987f5106f14002719faa261ce05ddbe6f	in2-61	2026-12-08T18:13:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-61/new-tests-vs-old-product.txt	goreda/bridge@475d728987f5106f14002719faa261ce05ddbe6f	in2-61	2026-12-08T18:13:16+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-62/EmbeddedCuePacket.diff	goreda/bridge@ac6b249d0ff7641a2fb196435392f023eabb5a3c	in2-62	2026-12-08T18:45:28+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-62/EmbeddedCuePacket.diff	goreda/bridge@ac6b249d0ff7641a2fb196435392f023eabb5a3c	in2-62	2026-12-08T18:45:28+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-62/EmbeddedCuePacket.swift	goreda/bridge@ac6b249d0ff7641a2fb196435392f023eabb5a3c	in2-62	2026-12-08T18:45:28+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-62/EmbeddedCuePacketTests.swift	goreda/bridge@ac6b249d0ff7641a2fb196435392f023eabb5a3c	in2-62	2026-12-08T18:45:28+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-62/README.md	goreda/bridge@ac6b249d0ff7641a2fb196435392f023eabb5a3c	in2-62	2026-12-08T18:45:28+03:00	2026-12-12T14:34:12+03:00				
@@ -6565,7 +6565,7 @@ returns/in2-62/cmp-evidence.txt	goreda/bridge@ac6b249d0ff7641a2fb196435392f023ea
 returns/in2-62/log-swift5.txt	goreda/bridge@ac6b249d0ff7641a2fb196435392f023eabb5a3c	in2-62	2026-12-08T18:45:28+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-62/log-swift6.txt	goreda/bridge@ac6b249d0ff7641a2fb196435392f023eabb5a3c	in2-62	2026-12-08T18:45:28+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-62/new-tests-vs-old-product.txt	goreda/bridge@ac6b249d0ff7641a2fb196435392f023eabb5a3c	in2-62	2026-12-08T18:45:28+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-63/EmbeddedCuePacket.diff	goreda/bridge@149025716aab2851cbd0f5374849419399c35092	in2-63	2026-12-08T19:31:14+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-63/EmbeddedCuePacket.diff	goreda/bridge@149025716aab2851cbd0f5374849419399c35092	in2-63	2026-12-08T19:31:14+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-63/EmbeddedCuePacket.swift	goreda/bridge@149025716aab2851cbd0f5374849419399c35092	in2-63	2026-12-08T19:31:14+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-63/EmbeddedCuePacketTests.swift	goreda/bridge@149025716aab2851cbd0f5374849419399c35092	in2-63	2026-12-08T19:31:14+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-63/F3-probe-main.swift	goreda/bridge@149025716aab2851cbd0f5374849419399c35092	in2-63	2026-12-08T19:31:14+03:00	2026-12-12T14:34:12+03:00				
@@ -6576,7 +6576,7 @@ returns/in2-63/cmp-evidence.txt	goreda/bridge@149025716aab2851cbd0f5374849419399
 returns/in2-63/log-swift5.txt	goreda/bridge@149025716aab2851cbd0f5374849419399c35092	in2-63	2026-12-08T19:31:14+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-63/log-swift6.txt	goreda/bridge@149025716aab2851cbd0f5374849419399c35092	in2-63	2026-12-08T19:31:14+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-63/new-tests-vs-old-product.txt	goreda/bridge@149025716aab2851cbd0f5374849419399c35092	in2-63	2026-12-08T19:31:14+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-64/EmbeddedCuePacket.diff	goreda/bridge@331594c703cedf1397ef484490ccfce3843894ff	in2-64	2026-12-08T19:46:49+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-64/EmbeddedCuePacket.diff	goreda/bridge@331594c703cedf1397ef484490ccfce3843894ff	in2-64	2026-12-08T19:46:49+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-64/EmbeddedCuePacket.swift	goreda/bridge@331594c703cedf1397ef484490ccfce3843894ff	in2-64	2026-12-08T19:46:49+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-64/EmbeddedCuePacketTests.swift	goreda/bridge@331594c703cedf1397ef484490ccfce3843894ff	in2-64	2026-12-08T19:46:49+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-64/F4-F5-crash-probe-main.swift	goreda/bridge@331594c703cedf1397ef484490ccfce3843894ff	in2-64	2026-12-08T19:46:49+03:00	2026-12-12T14:34:12+03:00				
@@ -6590,7 +6590,7 @@ returns/in2-64/differential-old-product.txt	goreda/bridge@331594c703cedf1397ef48
 returns/in2-64/log-swift5.txt	goreda/bridge@331594c703cedf1397ef484490ccfce3843894ff	in2-64	2026-12-08T19:46:49+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-64/log-swift6.txt	goreda/bridge@331594c703cedf1397ef484490ccfce3843894ff	in2-64	2026-12-08T19:46:49+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-64/new-tests-vs-old-product.txt	goreda/bridge@331594c703cedf1397ef484490ccfce3843894ff	in2-64	2026-12-08T19:46:49+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-65/EmbeddedCuePacket.diff	goreda/bridge@a134c2bba4c2ca81150b33c49ce901d6c1586dde	in2-65	2026-12-08T20:16:31+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-65/EmbeddedCuePacket.diff	goreda/bridge@a134c2bba4c2ca81150b33c49ce901d6c1586dde	in2-65	2026-12-08T20:16:31+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-65/EmbeddedCuePacket.swift	goreda/bridge@a134c2bba4c2ca81150b33c49ce901d6c1586dde	in2-65	2026-12-08T20:16:31+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-65/EmbeddedCuePacketTests.swift	goreda/bridge@a134c2bba4c2ca81150b33c49ce901d6c1586dde	in2-65	2026-12-08T20:16:31+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-65/F6-probe-main.swift	goreda/bridge@a134c2bba4c2ca81150b33c49ce901d6c1586dde	in2-65	2026-12-08T20:16:31+03:00	2026-12-12T14:34:12+03:00				
@@ -6604,7 +6604,7 @@ returns/in2-65/log-swift5.txt	goreda/bridge@a134c2bba4c2ca81150b33c49ce901d6c158
 returns/in2-65/log-swift6.txt	goreda/bridge@a134c2bba4c2ca81150b33c49ce901d6c1586dde	in2-65	2026-12-08T20:16:31+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-65/new-tests-vs-old-product.txt	goreda/bridge@a134c2bba4c2ca81150b33c49ce901d6c1586dde	in2-65	2026-12-08T20:16:31+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-66/DEFECTS.md	goreda/bridge@63cb804e28130a59e87436579548fa8e59c0cb7b	in2-66	2026-12-08T20:55:47+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-66/PROPOSED-FIXES.diff	goreda/bridge@63cb804e28130a59e87436579548fa8e59c0cb7b	in2-66	2026-12-08T20:55:47+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-66/PROPOSED-FIXES.diff	goreda/bridge@63cb804e28130a59e87436579548fa8e59c0cb7b	in2-66	2026-12-08T20:55:47+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-66/README.md	goreda/bridge@63cb804e28130a59e87436579548fa8e59c0cb7b	in2-66	2026-12-08T20:55:47+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-66/SHA256SUMS	goreda/bridge@63cb804e28130a59e87436579548fa8e59c0cb7b	in2-66	2026-12-08T20:55:47+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-66/TENTH-INPUT-SHA256.txt	goreda/bridge@63cb804e28130a59e87436579548fa8e59c0cb7b	in2-66	2026-12-08T20:55:47+03:00	2026-12-12T14:34:12+03:00				
@@ -6736,7 +6736,7 @@ returns/in2-71/measure_seek0.py	goreda/bridge@59777691c366c4df08d9d71256c90896f5
 returns/in2-71/versions-and-sources.txt	goreda/bridge@59777691c366c4df08d9d71256c90896f508513e	in2-71	2026-12-09T00:55:23+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-72/README.md	goreda/bridge@59777691c366c4df08d9d71256c90896f508513e	in2-72	2026-12-09T00:55:23+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-72/SHA256SUMS	goreda/bridge@59777691c366c4df08d9d71256c90896f508513e	in2-72	2026-12-09T00:55:23+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-72/SRTParser.diff	goreda/bridge@59777691c366c4df08d9d71256c90896f508513e	in2-72	2026-12-09T00:55:23+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-72/SRTParser.diff	goreda/bridge@59777691c366c4df08d9d71256c90896f508513e	in2-72	2026-12-09T00:55:23+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-72/SRTParser.swift	goreda/bridge@59777691c366c4df08d9d71256c90896f508513e	in2-72	2026-12-09T00:55:23+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-72/SRTRunningCounterTests.swift	goreda/bridge@59777691c366c4df08d9d71256c90896f508513e	in2-72	2026-12-09T00:55:23+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-72/log-fixed-product-RunningCounterTests-swift5.txt	goreda/bridge@59777691c366c4df08d9d71256c90896f508513e	in2-72	2026-12-09T00:55:23+03:00	2026-12-12T14:34:12+03:00				
@@ -6780,7 +6780,7 @@ returns/in2-73/tables.md	goreda/bridge@163859c16b2d8dc472c82cd3fcfc19591443110c	
 returns/in2-74/README.md	goreda/bridge@163859c16b2d8dc472c82cd3fcfc19591443110c	in2-74	2026-12-09T01:25:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-74/SHA256SUMS	goreda/bridge@163859c16b2d8dc472c82cd3fcfc19591443110c	in2-74	2026-12-09T01:25:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-74/SRTInvalidTimingTests.swift	goreda/bridge@163859c16b2d8dc472c82cd3fcfc19591443110c	in2-74	2026-12-09T01:25:30+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-74/SRTParser.diff	goreda/bridge@163859c16b2d8dc472c82cd3fcfc19591443110c	in2-74	2026-12-09T01:25:30+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-74/SRTParser.diff	goreda/bridge@163859c16b2d8dc472c82cd3fcfc19591443110c	in2-74	2026-12-09T01:25:30+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-74/SRTParser.swift	goreda/bridge@163859c16b2d8dc472c82cd3fcfc19591443110c	in2-74	2026-12-09T01:25:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-74/in2-69-SRTR7Tests.in2-74-changed.swift	goreda/bridge@163859c16b2d8dc472c82cd3fcfc19591443110c	in2-74	2026-12-09T01:25:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-74/logs/n5-d65.txt	goreda/bridge@163859c16b2d8dc472c82cd3fcfc19591443110c	in2-74	2026-12-09T01:25:30+03:00	2026-12-12T14:34:12+03:00				
@@ -6943,7 +6943,7 @@ returns/in2-82/probes79.swift	goreda/bridge@47c65d7e847518604eed00cb10c744aef207
 returns/in2-82/src/AudioMediaTime_extract.swift	goreda/bridge@47c65d7e847518604eed00cb10c744aef207770d	in2-82	2026-12-09T04:28:14+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-82/src/CFFmpegStub.swift	goreda/bridge@47c65d7e847518604eed00cb10c744aef207770d	in2-82	2026-12-09T04:28:14+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-82/src/GorAVSeekContract.swift	goreda/bridge@47c65d7e847518604eed00cb10c744aef207770d	in2-82	2026-12-09T04:28:14+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-83/FIXES.diff	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-83	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-83/FIXES.diff	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-83	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-83/REPORT-in2-83.md	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-83	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-83/SHA256SUMS	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-83	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-83/after/SubtitleSchedule.swift	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-83	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
@@ -6957,7 +6957,7 @@ returns/in2-83/out/probes76-before-swift6.txt	goreda/bridge@f488b10741db182a23ed
 returns/in2-83/out/timings.txt	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-83	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-83/tests83.swift	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-83	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-84/INPUT-SHA256S.txt	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-84	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-84/PROPOSED-NOT-APPLIED.diff	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-84	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-84/PROPOSED-NOT-APPLIED.diff	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-84	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-84/REPORT-in2-84.md	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-84	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-84/SHA256SUMS	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-84	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-84/out/probes-swift5.txt	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-84	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
@@ -6978,7 +6978,7 @@ returns/in2-84/src/SubtitleSchedule.swift	goreda/bridge@f488b10741db182a23ed3b89
 returns/in2-84/src/SubtitleTrack.swift	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-84	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-84/src/VTTParser.swift	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-84	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-85/INPUT-SHA256S.txt	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-85	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-85/PROPOSED-NOT-APPLIED.diff	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-85	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-85/PROPOSED-NOT-APPLIED.diff	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-85	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-85/REPORT-in2-85.md	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-85	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-85/SHA256SUMS	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-85	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-85/gen85.swift	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-85	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
@@ -7063,7 +7063,7 @@ returns/in2-85/src/SubtitleSchedule.swift	goreda/bridge@f488b10741db182a23ed3b89
 returns/in2-85/src/SubtitleTrack.swift	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-85	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-85/src/VTTParser.swift	goreda/bridge@f488b10741db182a23ed3b8982c2a1127dbdc2c4	in2-85	2026-12-09T04:58:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-86/FILES.txt	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-86	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-86/FIXES.diff	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-86	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-86/FIXES.diff	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-86	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-86/REPORT-in2-86.md	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-86	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-86/SHA256SUMS	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-86	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-86/after/EmbeddedCuePacket.swift	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-86	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
@@ -7093,7 +7093,7 @@ returns/in2-87/out/old-s6.txt	goreda/bridge@91260d536ad3f1be79032e28a8290550582d
 returns/in2-87/out/table.txt	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-87	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-87/run87.sh	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-87	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-87/t87.swift	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-87	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-88/PROPOSED-NOT-APPLIED.diff	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-88	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-88/PROPOSED-NOT-APPLIED.diff	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-88	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-88/REPORT-in2-88.md	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-88	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-88/SHA256SUMS	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-88	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-88/after/VTTParser.swift	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-88	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
@@ -7211,7 +7211,7 @@ returns/in2-88/out/results88-fix-swift6.txt	goreda/bridge@91260d536ad3f1be79032e
 returns/in2-88/out/results88-swift5.txt	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-88	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-88/out/results88-swift6.txt	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-88	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-88/webvtt-index.bs	goreda/bridge@91260d536ad3f1be79032e28a8290550582d843c	in2-88	2026-12-09T05:31:27+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-89/FIXES.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-89/FIXES.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-89/REPORT-in2-89.md	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-89/SHA256SUMS	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-89/after/VTTParser.swift	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
@@ -7223,9 +7223,9 @@ returns/in2-89/gen88.swift	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb
 returns/in2-89/hunks/VTTParser.h1.swift	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-89/hunks/VTTParser.h2.swift	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-89/hunks/VTTParser.h3.swift	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-89/hunks/h1.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-89/hunks/h2.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-89/hunks/h3.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-89/hunks/h1.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
+returns/in2-89/hunks/h2.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
+returns/in2-89/hunks/h3.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-89/out/cid-g85-all-s5.txt	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-89/out/cid-g85-all-s6.txt	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-89/out/cid-g85-before-s5.txt	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-89	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
@@ -7291,7 +7291,7 @@ returns/in2-9/main.swift	goreda/bridge@bf1305a1f11afa1bfc3241793dce9ddc25941a4f	
 returns/in2-90/DESK-NOTE.txt	goreda/bridge@d2ac7dda1055a0952bcd7be9eb09dc040ee758f0	in2-90	2026-12-09T06:38:12+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-90/REPORT-in2-90.md	goreda/bridge@d2ac7dda1055a0952bcd7be9eb09dc040ee758f0	in2-90	2026-12-09T06:38:12+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-90/SHA256SUMS	goreda/bridge@d2ac7dda1055a0952bcd7be9eb09dc040ee758f0	in2-90	2026-12-09T06:38:12+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-90/STACK.diff	goreda/bridge@d2ac7dda1055a0952bcd7be9eb09dc040ee758f0	in2-90	2026-12-09T06:38:12+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-90/STACK.diff	goreda/bridge@d2ac7dda1055a0952bcd7be9eb09dc040ee758f0	in2-90	2026-12-09T06:38:12+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-90/base/ASSParser.swift	goreda/bridge@d2ac7dda1055a0952bcd7be9eb09dc040ee758f0	in2-90	2026-12-09T06:38:12+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-90/base/SHA256S.txt	goreda/bridge@d2ac7dda1055a0952bcd7be9eb09dc040ee758f0	in2-90	2026-12-09T06:38:12+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-90/base/SRTParser.swift	goreda/bridge@d2ac7dda1055a0952bcd7be9eb09dc040ee758f0	in2-90	2026-12-09T06:38:12+03:00	2026-12-12T14:34:12+03:00				
@@ -7448,7 +7448,7 @@ returns/in2-90/stack/SubtitleTrack.swift	goreda/bridge@d2ac7dda1055a0952bcd7be9e
 returns/in2-90/stack/VTTParser.swift	goreda/bridge@d2ac7dda1055a0952bcd7be9eb09dc040ee758f0	in2-90	2026-12-09T06:38:12+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-90/stack90.sh	goreda/bridge@d2ac7dda1055a0952bcd7be9eb09dc040ee758f0	in2-90	2026-12-09T06:38:12+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-90/table.tsv	goreda/bridge@d2ac7dda1055a0952bcd7be9eb09dc040ee758f0	in2-90	2026-12-09T06:38:12+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-91/FIXES.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-91/FIXES.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-91/REPORT-in2-91.md	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-91/SHA256SUMS	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-91/after/SubtitleSchedule.swift	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
@@ -7458,7 +7458,7 @@ returns/in2-91/cnt91.swift	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb
 returns/in2-91/diff91.swift	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-91/hunks/SubtitleSchedule.h1.swift	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-91/hunks/SubtitleSchedule.h2.swift	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-91/hunks/h1.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-91/hunks/h1.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-91/hunks/h2.diff	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-91/out/count91-all.txt	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-91/out/diff91-all-s5.txt	goreda/bridge@4d2bd16fada0b978e5143a91cb2a8af566830bb0	in2-91	2026-12-09T06:01:30+03:00	2026-12-12T14:34:12+03:00				
@@ -7565,7 +7565,7 @@ returns/in2-93/probes93.swift	goreda/bridge@d2ac7dda1055a0952bcd7be9eb09dc040ee7
 returns/in2-94/DESK-NOTE.txt	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-94	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-94/REPORT-in2-94.md	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-94	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-94/SHA256SUMS	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-94	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-94/STACK2.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-94	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-94/STACK2.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-94	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-94/base2/ASSParser.swift	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-94	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-94/base2/EmbeddedCuePacket.swift	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-94	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-94/base2/SRTParser.swift	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-94	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
@@ -7691,15 +7691,15 @@ returns/in2-95/REPORT-in2-95.md	goreda/bridge@bea40474c821309462793e896dcd77544f
 returns/in2-95/SHA256SUMS	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-95/buildmod.sh	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-95/buildprog.sh	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-95/diffs/ass.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-95/diffs/ctl.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-95/diffs/ass.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
+returns/in2-95/diffs/ctl.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-95/diffs/cue-CueBatchFixtureRows.swift.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-95/diffs/cue-SidecarFixtureRows.swift.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-95/diffs/cue-main.swift.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
-returns/in2-95/diffs/plan.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-95/diffs/srt.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-95/diffs/track.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-95/diffs/vtt-main.swift.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-95/diffs/plan.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
+returns/in2-95/diffs/srt.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
+returns/in2-95/diffs/track.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
+returns/in2-95/diffs/vtt-main.swift.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-95/edited/ass/ASSTests.swift	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-95/edited/ctl/SubtitleControllerTests.swift	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-95/edited/cue/CueBatchFixtureRows.swift	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
@@ -7897,7 +7897,7 @@ returns/in2-97/after/NBOC/VTTParser.swift	goreda/bridge@600229253d578ab2df5baf0f
 returns/in2-97/after/OB/VTTParser.swift	goreda/bridge@600229253d578ab2df5baf0fef4d4deb15f81e64	in2-97	2026-12-09T07:36:24+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-97/after/OC/VTTParser.swift	goreda/bridge@600229253d578ab2df5baf0fef4d4deb15f81e64	in2-97	2026-12-09T07:36:24+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-97/buildvar.sh	goreda/bridge@600229253d578ab2df5baf0fef4d4deb15f81e64	in2-97	2026-12-09T07:36:24+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-97/hunk-NB.diff	goreda/bridge@600229253d578ab2df5baf0fef4d4deb15f81e64	in2-97	2026-12-09T07:36:24+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-97/hunk-NB.diff	goreda/bridge@600229253d578ab2df5baf0fef4d4deb15f81e64	in2-97	2026-12-09T07:36:24+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-97/hunk-OB.diff	goreda/bridge@600229253d578ab2df5baf0fef4d4deb15f81e64	in2-97	2026-12-09T07:36:24+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-97/hunk-OC.diff	goreda/bridge@600229253d578ab2df5baf0fef4d4deb15f81e64	in2-97	2026-12-09T07:36:24+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-97/out/probe-A-swift5.txt	goreda/bridge@600229253d578ab2df5baf0fef4d4deb15f81e64	in2-97	2026-12-09T07:36:24+03:00	2026-12-12T14:34:12+03:00				

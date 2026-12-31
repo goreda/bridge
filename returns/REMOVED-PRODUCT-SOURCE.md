@@ -98,3 +98,61 @@ not applied backwards. That distinction is worth keeping: one is a lapse, the ot
 
 Removing a file from this tree does not remove it from history. The commits named above still carry the bytes, and what to
 do about that is the owner's decision (`todo-01MB2SEFTYABJ7YS5ZJ4YKSZWW`), not this file's.
+
+## 2026-12-31, third pass: 44 diffs, decided by their hunks
+
+These were classified by reading them, not by their names. A path test said four; the hunks said 44 - every one of them
+carries product source lines (`func`, `class`, `#include`), against relative paths (`orig.swift`, `before/VTTParser.swift`)
+that never name the product tree. The path is a hint; the hunk is the answer.
+
+The consequence, stated because it is a design fact and not a side effect: **a return whose payload is product code
+cannot live on the public bridge at all.** Such payloads go to the private side over i2i, under the owner's 25 Dec rule.
+The bridge keeps returns as records and routing; the payload moves. Where a return directory is left with no content, the
+row below says where its content is, and that row is the return's record.
+
+```
+return 1ns-201 | returns/1ns-201/Wireframe201.diff | 6249 B | 92 satir | sha256=762cb28787960abe5ba666736d17e814303004a1a21afac9c0a66c158ec56f0a | girdi: d41aa93e5 2026-12-10 12:00:33 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-201 | returns/1ns-201/round2-rebased/Wireframe201.diff | 6171 B | 92 satir | sha256=82cc5d4896cbfb015e3bb7bba0522d34b5754f0a8fc207d93b5d9404ccd38a4a | girdi: 16682cbc7 2026-12-10 12:42:58 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-52 | returns/1ns-52/diffs/v8-wrappers_gorav_hushu_gorav.hpp.diff | 276 B | 11 satir | sha256=ac95498d2c5f4b5bb84ed489a23a78641183a9016ecc46bc56369a6266cdc9dc | girdi: fa3660f41 2026-12-08 06:38:55 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-54 | returns/1ns-54/diffs/src_core_api.cpp.diff | 1577 B | 41 satir | sha256=8e1fe95af69dfd289f8df005a26f8bdfcbc08422c539ac50df584f861bf77659 | girdi: ed33deb06 2026-12-08 07:31:09 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-54 | returns/1ns-54/diffs/src_core_chain.cpp.diff | 1673 B | 46 satir | sha256=6c6be91b3e9b0d314780276a2f9c57e3e2e396eef7502fd1adea3d6c467d2122 | girdi: ed33deb06 2026-12-08 07:31:09 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-54 | returns/1ns-54/diffs/src_core_chain.hpp.diff | 1340 B | 30 satir | sha256=3e093dda0487d3216dca49468ac8677160ba4ab8a69538a414063d38a1eb6f38 | girdi: ed33deb06 2026-12-08 07:31:09 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-54 | returns/1ns-54/diffs/src_core_stage.hpp.diff | 1458 B | 35 satir | sha256=ec96b1f210675acc9cfd514ffe59735598f8547086c4c344bc12e7cb8fbb9487 | girdi: ed33deb06 2026-12-08 07:31:09 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-54 | returns/1ns-54/diffs/src_stages_hit_detect.cpp.diff | 7122 B | 169 satir | sha256=a1b5f613d31548f74301744b3afcaa80a869af69fb3088c1ef8af26f26748309 | girdi: ed33deb06 2026-12-08 07:31:09 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-54 | returns/1ns-54/diffs/src_stages_hit_detect.hpp.diff | 2900 B | 68 satir | sha256=68fe2079ec406a6895eaa8bab070eb1a1295dae2c58b119b59e252bbdf1262a9 | girdi: ed33deb06 2026-12-08 07:31:09 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-54 | returns/1ns-54/diffs/src_stages_transient_restore_hd.cpp.diff | 6296 B | 129 satir | sha256=e7e5e2ccd4f3b6dfd06643b2942f56ba6b9e8f55be9c1af8dd1a24662ee265ce | girdi: ed33deb06 2026-12-08 07:31:09 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-57 | returns/1ns-57/diffs/hushu_gorav.hpp.diff | 4249 B | 95 satir | sha256=7cd9f855dac4b7335e8eee9abd29676b4e0e36d0f837b3f63b62847bea2f946e | girdi: 483daab3a 2026-12-08 07:56:04 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-61 | returns/1ns-61/diffs/transient_restore_hd.cpp.diff | 1717 B | 36 satir | sha256=6722962dff4fcb7cce98b8769528089a5470e8736436fc5257737057917da47e | girdi: c34606ec0 2026-12-08 08:58:50 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-65 | returns/1ns-65/rev7-to-rev8.diff | 10022 B | 187 satir | sha256=e1bd8d324824f4ce00a1e38b475596833366d76d2e4f1e2f50bae3bb2e7468ac | girdi: 99a202186 2026-12-08 10:29:27 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return 1ns-73 | returns/1ns-73/archive-1ns-68/1ns-68-vs-rev9.diff | 5161 B | 90 satir | sha256=c3e2ebc9e5fc45b1ce22ee4bb13e2cd7af38ff713083c069a2a30eaa41f08a76 | girdi: c877e684a 2026-12-08 12:53:52 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-152 | returns/in2-152/Wireframe152.diff | 4701 B | 62 satir | sha256=952bc2152faf4bf5b70969bb6498e5be85007bb54fcb0d8e58f44be782a8660a | girdi: 90ec8f25d 2026-12-10 03:30:06 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-53 | returns/in2-53/main.diff | 1397 B | 28 satir | sha256=9435ba8b412b5ff47204b600a3cd103b952072b16d9a1f5dd3ab4c4d27825c70 | girdi: 60e8c2df8 2026-12-08 15:41:20 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-61 | returns/in2-61/EmbeddedCuePacket.diff | 874 B | 12 satir | sha256=42aba704ed7f6eece8e02f2fea284f33d8962a88b2605d8e07def07267d0112d | girdi: 3fd6a163f 2026-12-08 18:13:16 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-62 | returns/in2-62/EmbeddedCuePacket.diff | 1165 B | 14 satir | sha256=0a0e1d2c4d702f31bfdf4f8f6bc52a569923bfa059d2ddefd96e2366433bbcd9 | girdi: 5210bd580 2026-12-08 18:45:28 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-63 | returns/in2-63/EmbeddedCuePacket.diff | 1032 B | 21 satir | sha256=b3c01d6f0ed33fb70aa606b7f729d1f458a16457ddb66082e5f29a74d8d5b9b2 | girdi: a22b14d1b 2026-12-08 19:31:14 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-64 | returns/in2-64/EmbeddedCuePacket.diff | 4625 B | 80 satir | sha256=02eafa50c74ae2f96551d233e84727f39421a9d4712fc88201f03397922da05c | girdi: c3d19d6bc 2026-12-08 19:46:49 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-65 | returns/in2-65/EmbeddedCuePacket.diff | 1012 B | 15 satir | sha256=bdf82cac89467a6fc1611b82de5b664269e29b40dc34f7a03513cc499483f4ec | girdi: 13e8fdeb5 2026-12-08 20:16:31 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-66 | returns/in2-66/PROPOSED-FIXES.diff | 1740 B | 31 satir | sha256=e88d0e2d3330ddcbd7b2cd5f77779020152e603159a3673787624fc9e71cb23f | girdi: 6a0613d52 2026-12-08 20:55:47 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-72 | returns/in2-72/SRTParser.diff | 1716 B | 28 satir | sha256=c18cce6415993ebdae2e247f747c65a954ee6a2eef031a36bec7a28fda60c6d9 | girdi: ffdb48957 2026-12-09 00:55:23 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-74 | returns/in2-74/SRTParser.diff | 2304 B | 36 satir | sha256=7b427e5e5983fbdfe3bd049b6c58d3eb54147c8f74b5142ddcbe9f566660afc0 | girdi: 7826fd42d 2026-12-09 01:25:30 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-83 | returns/in2-83/FIXES.diff | 5526 B | 112 satir | sha256=83145fd176447af9e931666179ace8f290c3a8ac2794c295ade90fa03f5d6411 | girdi: a172f1a47 2026-12-09 04:58:16 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-84 | returns/in2-84/PROPOSED-NOT-APPLIED.diff | 1159 B | 18 satir | sha256=b006625d9abc9326ad6d50f4cb2458ea002511178cf9d5fdd68ac7f7e28d7024 | girdi: a172f1a47 2026-12-09 04:58:16 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-85 | returns/in2-85/PROPOSED-NOT-APPLIED.diff | 1766 B | 27 satir | sha256=5980b832e78f83d8ca820c165a46c36e7b97424c0ade2c254a86b5184ab3c952 | girdi: a172f1a47 2026-12-09 04:58:16 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-86 | returns/in2-86/FIXES.diff | 2515 B | 45 satir | sha256=6d1658119d45063f7e59ab5c24553f07ba7cc78256fbb648ef1a655ad378f5aa | girdi: 10cae0f4b 2026-12-09 05:31:27 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-88 | returns/in2-88/PROPOSED-NOT-APPLIED.diff | 2259 B | 35 satir | sha256=4b332b184504fb1bc270e88c60f87c664b8cd99303fdd69dccb3eb9eae798e6e | girdi: 10cae0f4b 2026-12-09 05:31:27 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-89 | returns/in2-89/FIXES.diff | 2259 B | 35 satir | sha256=2d8acda948b249ff34bc86b8b8b795262c87b98c8065777a4c44a3d13ff4c5b3 | girdi: 60e1f2ccb 2026-12-09 06:01:30 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-89 | returns/in2-89/hunks/h1.diff | 1045 B | 18 satir | sha256=5aa10f75b0faf863c38f2872faecac751d3eee239edbc632508acf10e143036e | girdi: 60e1f2ccb 2026-12-09 06:01:30 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-89 | returns/in2-89/hunks/h2.diff | 864 B | 12 satir | sha256=96b42cf72921eb889cf3ac28efa449623bf2edbd5531f6057ead9cb4f20bc659 | girdi: 60e1f2ccb 2026-12-09 06:01:30 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-89 | returns/in2-89/hunks/h3.diff | 609 B | 11 satir | sha256=36d175de58d23dbb3eaa0423fb8b880e0909c6ee7c56747ef8690fc5d4c40ca6 | girdi: 60e1f2ccb 2026-12-09 06:01:30 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-90 | returns/in2-90/STACK.diff | 27868 B | 490 satir | sha256=4264bdcbeb30f6d31d5d4e7b6fd5976e6a8c86bca51d844507699c806602170d | girdi: f0a648c87 2026-12-09 06:38:12 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-91 | returns/in2-91/FIXES.diff | 3592 B | 63 satir | sha256=4651fb13b8e0363678a38e73b062fc88cb3135213ca2d8c9e7dbec8fc411c6b2 | girdi: 60e1f2ccb 2026-12-09 06:01:30 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-91 | returns/in2-91/hunks/h1.diff | 1039 B | 22 satir | sha256=f9ff8e65d2b2f4c85e751bf379dc6893642826b21eaea203c062de2d2617908e | girdi: 60e1f2ccb 2026-12-09 06:01:30 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-94 | returns/in2-94/STACK2.diff | 6560 B | 108 satir | sha256=3d5706c2ea6d1e1d73d0fd0177f11048f44b01a2a9ac5ed133fd32a1bf22508b | girdi: 43bffcbcf 2026-12-09 07:05:16 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-95 | returns/in2-95/diffs/ass.diff | 504 B | 12 satir | sha256=26b1070223938f00c9282fc3e102b2fd6b1c1a2d2c1f3570cfb8231e46d1fb6f | girdi: 43bffcbcf 2026-12-09 07:05:16 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-95 | returns/in2-95/diffs/ctl.diff | 964 B | 21 satir | sha256=f564cbad13e610c08d50ba0963f563b92c988e1eb4a96f58ffd1226500426913 | girdi: 43bffcbcf 2026-12-09 07:05:16 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-95 | returns/in2-95/diffs/plan.diff | 432 B | 12 satir | sha256=dcae3d668b887b0d9d0f36d70b1a4818967822b1e38c13a441142318fc9542a5 | girdi: 43bffcbcf 2026-12-09 07:05:16 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-95 | returns/in2-95/diffs/srt.diff | 517 B | 12 satir | sha256=5e5df8bba7c9f530fc60a3adfc38a499843012298def4d2c4f05475c3cd8d67d | girdi: 43bffcbcf 2026-12-09 07:05:16 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-95 | returns/in2-95/diffs/track.diff | 436 B | 12 satir | sha256=a8f00050d347efae5f1ca92c045a519b3a4319572e8f2edfbe990084ee3676b8 | girdi: 43bffcbcf 2026-12-09 07:05:16 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-95 | returns/in2-95/diffs/vtt-main.swift.diff | 1378 B | 23 satir | sha256=9c98172c70f206903041a5976bf4cd64849706eec0982fe83895f23ddfe09095 | girdi: 43bffcbcf 2026-12-09 07:05:16 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+return in2-97 | returns/in2-97/hunk-NB.diff | 706 B | 11 satir | sha256=be83e9edc099477900359d80ca007578306bf0388ac9d2d36771a124ccff6d7e | girdi: e1afda892 2026-12-09 07:36:24 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+```
