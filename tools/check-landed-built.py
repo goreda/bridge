@@ -126,7 +126,8 @@ def judge(dispatch_rows, built_rows, cutoff, label, markers=None, owed=None):
                               'about a file the target does not compile - say whole-target (no exclude:, no sources:), '
                               'named-file, or gate-suite' % (label, card, v, m)], dict((k, 0) for k in MARKER_STATES)
         build[card] = r
-    findings, counted = [], {'built': 0, 'built-red': 0, 'recorded': 0, 'not-asked': 0}
+    findings, counted = [], {'built': 0, 'built-red': 0, 'recorded': 0, 'not-asked': 0,
+                             'stated-unmeasured': 0, 'stated-green': 0}
     owed_seen = []
     markers_counted = dict((k, 0) for k in MARKER_STATES)
     before = after = 0
@@ -181,7 +182,10 @@ def judge(dispatch_rows, built_rows, cutoff, label, markers=None, owed=None):
         if verdict in ('built', 'recorded'):
             counted[verdict] += 1
             continue
-        counted['not-asked'] += 1
+        # 2026-12-31 (desk cut, main): `not-asked` counts only the rows NOBODY ASKED. It used to be incremented here,
+        # before the DISPATCH `build=` axis was read, so a row that answers on its own row sat inside a number glossed
+        # "no compiler has seen them" - the gap-reads-as-a-decision failure. A row that answers is counted apart and
+        # printed with its own count; the parts must sum to landed_rows on every run.
         # 2026-12-31 (main): the ledger had no column for "did it build", so a row saying `landed` was asked for a
         # verdict the ledger could not hold. The axis exists now, on the DISPATCH row: `build=`.
         #   green run=<ref>        passes - and ONLY with the run named, because a green from another tree is the
@@ -190,20 +194,27 @@ def judge(dispatch_rows, built_rows, cutoff, label, markers=None, owed=None):
         #   unmeasured reason=<x>  passes - an unmeasured build stated with its reason is information, not a gap;
         #   nothing at all         red, as before.
         axis = (r.get('build') or '').strip()
+        # A row that ANSWERS on its own row is counted apart wherever it was written, because the answer is not a
+        # gap. `not-asked` is incremented on the fall-through only, so the parts sum to landed_rows on every run.
+        if axis.startswith('unmeasured') and 'reason=' in axis:
+            counted['stated-unmeasured'] += 1
+            print('%s LANDED_BUILD_UNMEASURED %s build=%s' % (label, card, axis))
+            continue
+        if axis.startswith('green') and 'run=' in axis:
+            counted['stated-green'] += 1
+            print('%s LANDED_BUILD_GREEN %s build=%s' % (label, card, axis))
+            continue
         if at_or_after:
-            if axis.startswith('unmeasured') and 'reason=' in axis:
-                print('%s LANDED_BUILD_UNMEASURED %s build=%s' % (label, card, axis))
-                continue
-            if axis.startswith('green') and 'run=' in axis:
-                print('%s LANDED_BUILD_GREEN %s build=%s' % (label, card, axis))
-                continue
             if axis.startswith('green'):
                 findings.append('%s LANDED_BUILD_GREEN_WITHOUT_RUN %s build=%r: a green that does not name the run '
                                 'at its own tree is a verdict about some other tree' % (label, card, axis))
+                counted['not-asked'] += 1
                 continue
+            counted['not-asked'] += 1
             findings.append('%s LANDED_NOT_BUILT %s status=%s written %s and no build verdict exists: from the '
                             'cutoff that row is `pushed-unbuilt`, not `landed`' % (label, card, status, ts))
         else:
+            counted['not-asked'] += 1
             print('%s LANDED_NOT_BUILT_BEFORE_CUTOFF %s status=%s written %s: counted, not failed - the row was '
                   'written under the old contract and the count is the finding' % (label, card, status, ts or 'undated'))
     return counted, findings, markers_counted
@@ -235,8 +246,23 @@ def selftest():
     cases.append(('not-needed beside a build verdict passes', d, b7, 0, 0))
     b8 = 'card\ttree\tbuild\tmembership\tmarker\na\tgorav\tbuilt\twhole-target\tnot-asked-please\n'
     cases.append(('a marker value outside the vocabulary is red', d, b8, 1, 0))
+    # 2026-12-31 (desk cut): the four arms the cut input specifies. Three of them need a DISPATCH row that carries the
+    # `build=` axis, so the fixture grows a column; the fourth is the parts-sum on the corpus, which is the invariant
+    # the line has to hold on every run - built + stated_unmeasured (+ stated_green) + not_asked = landed_rows.
+    d_ax = ('card\tdispatched_at\tstatus\tbuild\n'
+            'a\t2026-12-28T20:00:00+03:00\tlanded\t%s\n')
+    b_none = 'card\ttree\tbuild\tmembership\n'
+    cases.append(('a landed row that states build=unmeasured reason= is counted apart, not as not-asked',
+                  d_ax % 'unmeasured reason=x', b_none, 0, 0, 1, 0))
+    cases.append(('a landed row that states build=green run= is counted apart, not as not-asked',
+                  d_ax % 'green run=abc', b_none, 0, 0, 0, 1))
+    cases.append(('a landed row with an empty build cell is still not-asked and still red',
+                  d_ax % '', b_none, 1, 1, 0, 0))
     ok = True
-    for name, dispatch, built, want_rc, want_counted in cases:
+    for case in cases:
+        name, dispatch, built, want_rc, want_counted = case[:5]
+        want_stated = case[5] if len(case) > 5 else 0
+        want_green = case[6] if len(case) > 6 else 0
         dd = tempfile.mkdtemp()
         dp, bp = os.path.join(dd, 'd.tsv'), os.path.join(dd, 'b.tsv')
         io.open(dp, 'w', encoding='utf-8').write(dispatch)
@@ -245,11 +271,33 @@ def selftest():
                               '--cutoff', '2026-12-28T19:00:00+03:00', '--no-markers'], capture_output=True, text=True)
         counted, findings, _m = judge(read_dispatch(dp), read_tsv(bp)[1], '2026-12-28T19:00:00+03:00', 'T')
         got_counted = counted['not-asked'] if counted else -1
-        good = (out.returncode == want_rc and got_counted == want_counted)
-        print('%s %s (rc=%d want %d, not_asked=%d want %d)'
-              % ('OK  ' if good else 'FAIL', name, out.returncode, want_rc, got_counted, want_counted))
+        got_stated = counted['stated-unmeasured'] if counted else -1
+        got_green = counted['stated-green'] if counted else -1
+        good = (out.returncode == want_rc and got_counted == want_counted
+                and (counted is None or (got_stated == want_stated and got_green == want_green)))
+        print('%s %s (rc=%d want %d, not_asked=%d want %d, stated_unmeasured=%d want %d, stated_green=%d want %d)'
+              % ('OK  ' if good else 'FAIL', name, out.returncode, want_rc, got_counted, want_counted,
+                 got_stated, want_stated, got_green, want_green))
         ok = ok and good
-    print('SELFTEST_OK cases=%d' % len(cases) if ok else 'SELFTEST_RED')
+    # The corpus arm: the parts must sum to landed_rows on the real files, whatever the numbers are that day.
+    real = subprocess.run([sys.executable, __file__], capture_output=True, text=True, cwd=os.getcwd())
+    line = [l for l in real.stdout.splitlines() if l.startswith('LANDED_BUILT_OK')]
+    if line:
+        import re as _re
+        n = dict((k, int(v)) for k, v in _re.findall(r'(landed_rows|not_asked|stated_unmeasured|stated_green)=(\d+)', line[-1]))
+        built_file = sum(1 for r in read_tsv(os.path.join('docs', 'LANDED-UNBUILT-20261228.tsv'))[1]
+                         if (r.get('build') or '') in ('built', 'recorded'))
+        parts = built_file + n.get('stated_unmeasured', 0) + n.get('stated_green', 0) + n.get('not_asked', 0)
+        good = parts == n.get('landed_rows', -1)
+        print('%s the corpus parts sum to landed_rows (built_file=%d + stated_unmeasured=%d + stated_green=%d + '
+              'not_asked=%d = %d, landed_rows=%d)'
+              % ('OK  ' if good else 'FAIL', built_file, n.get('stated_unmeasured', 0), n.get('stated_green', 0),
+                 n.get('not_asked', 0), parts, n.get('landed_rows', -1)))
+        ok = ok and good
+    else:
+        print('FAIL the corpus arm could not read a LANDED_BUILT_OK line: %r' % real.stdout[-200:])
+        ok = False
+    print('SELFTEST_OK cases=%d' % (len(cases) + 1) if ok else 'SELFTEST_RED')
     return 0 if ok else 1
 
 
@@ -372,7 +420,12 @@ def main():
     if findings:
         print('LANDED_BUILT_RED landed_rows=%d findings=%d' % (total, len(findings)))
         return 1
-    print('LANDED_BUILT_OK landed_rows=%d findings=0 not_asked=%d' % (total, counted['not-asked']))
+    # The parts must sum to landed_rows, and the line says so by construction: built + recorded + stated_unmeasured
+    # (+ stated_green, printed only when a row carries it) + not_asked = landed_rows. `15` may not survive here.
+    _parts = '%snot_asked=%d stated_unmeasured=%d' % (
+        ('stated_green=%d ' % counted['stated-green']) if counted['stated-green'] else '',
+        counted['not-asked'], counted['stated-unmeasured'])
+    print('LANDED_BUILT_OK landed_rows=%d findings=0 %s' % (total, _parts))
     return 0
 
 
