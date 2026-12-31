@@ -1,0 +1,19 @@
+{
+ "integrator": "desk",
+ "target_tree": "instinct",
+ "pin_tree": "goreda/instinct",
+ "kind": "report",
+ "card_class": "pack",
+ "base": "f7204808507604f553415890c6eaa5a6d19b569f",
+ "base_ref": "refs/heads/lane/grain/mask-presented-frame",
+ "source_path": "archive/gor/Tests/gorTests/StreamInventoryFixtures/",
+ "payload_root": "files/StreamInventoryFixtures/",
+ "entries": 24,
+ "bytes": 716872,
+ "distinct_blobs": 22,
+ "excluded": [
+  "att.mkv (embedded NotoSansTelugu-CondensedThin.ttf, 189148 B)",
+  "aac/att.mkv (embedded f.ttf, 5000 B)"
+ ],
+ "reason": "no patch: this is a pack of test fixtures cut from goreda/instinct, not a change to any source. The pack ships 24 fixture bytes unchanged, its two font-bearing containers are excluded by name and not re-encoded, and the packet's own run.sh measures the set it ships."
+}
