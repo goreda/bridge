@@ -406,10 +406,15 @@ def main():
         print('LANDED_MARKERS %s other=%d rows=%d - named means the coordinate is in this file; named-in-private-key '
               'means the file and the marker are here and the tree they resolve in is in the private key'
               % (' '.join('%s=%d' % (v.replace('-', '_'), counts[v]) for v in AVAILABILITY), other, len(markers)))
-    print('LANDED_BUILT landed_rows=%d built=%d built_red=%d recorded=%d not_asked=%d cutoff=%s built_file=%s - '
-          'not_asked is a count, not a pass: those rows are in the tree and no compiler has seen them'
-          % (total, counted['built'], counted['built-red'], counted['recorded'], counted['not-asked'], a.cutoff,
-             os.path.basename(built_path)))
+    # The gloss line carries every part too (main, 2026-12-31): it is read BEFORE the verdict line, so a summary that
+    # does not add up here is the same asserted total one line earlier. `built` and `recorded` are printed apart
+    # because they are different facts - a compiler saw the bytes, versus the record says so - and the verdict line
+    # carries that same split rather than summing them back together.
+    print('LANDED_BUILT landed_rows=%d built=%d built_red=%d recorded=%d stated_unmeasured=%d stated_green=%d '
+          'not_asked=%d cutoff=%s built_file=%s - not_asked is a count, not a pass: those rows are in the tree and no '
+          'compiler has seen them'
+          % (total, counted['built'], counted['built-red'], counted['recorded'], counted['stated-unmeasured'],
+             counted['stated-green'], counted['not-asked'], a.cutoff, os.path.basename(built_path)))
     print('LANDED_MARKER_QUESTION %s - present/absent are measurements of the coordinate the landing names; '
           'not-measured says no instrument here could look and names the one that could; not-needed is a scope '
           'decision (a build verdict already answers the row) and not-asked is a GAP - nobody asked. They are counted '
@@ -424,8 +429,9 @@ def main():
     # (+ stated_green, printed only when a row carries it) + not_asked = landed_rows. `15` may not survive here.
     # Every part on the line, always (main, 2026-12-31): a total that carries only some of its parts is an asserted
     # sum, and the day the code and the line disagree the line looks right. A reader must be able to add it up here.
-    print('LANDED_BUILT_OK landed_rows=%d built=%d stated_unmeasured=%d stated_green=%d not_asked=%d findings=0'
-          % (total, counted['built'] + counted['recorded'], counted['stated-unmeasured'],
+    print('LANDED_BUILT_OK landed_rows=%d built=%d recorded=%d stated_unmeasured=%d stated_green=%d not_asked=%d '
+          'findings=0'
+          % (total, counted['built'], counted['recorded'], counted['stated-unmeasured'],
              counted['stated-green'], counted['not-asked']))
     return 0
 
