@@ -216,6 +216,11 @@ gates=0
 # A gate that had nothing to judge, or could not judge, is counted here and never inside the pass count.
 not_measured=0
 nothing=0
+# A gate that PASSED while its own line says its population was zero is counted here (main, 2026-12-31 10:14). It is
+# not the same animal as not_measured: that one says "I had nothing to measure", this one says "OK" over a scope of
+# zero, and until this counter existed the pass line read the same over a push where twelve gates had no population and
+# one where they had. It stays OUT of gates_ran's green and is named on the pass line with the fields it was read from.
+zero_scope=0
 run_gate() {
     gates=$((gates + 1))
     local _out _rc _last _class _g _gbase _a
@@ -243,6 +248,21 @@ run_gate() {
             if [ "$_rc" -ne 0 ]; then
                 echo "PREPUSH_REFUSED $_g verdict and exit disagree class=ok exit=$_rc - the word says pass and the code says stop (rule 1)"
                 exit 1
+            fi
+            # ZERO SCOPE UNDER AN OK (main, 2026-12-31 10:14). The fields read here are POPULATIONS everywhere in this
+            # repo - rows judged, packets read, cards in scope - and never finding counts, which are named findings=,
+            # bad=, violations=, red=, unrecognised= and are deliberately absent from the pattern. A gate that already
+            # said NOTHING/NO_CUT is counted in not_measured instead, so the two counters never name the same run.
+            # The population may sit on the verdict line or on the summary line above it: check-queue-row-agrees
+            # prints `QUEUE_AGREES scope=changed judged=0 ...` and then `QUEUE_AGREES_OK failed=0 ...`, and a counter
+            # that read only the last line missed exactly the gate main named. Two lines, not the whole output, so a
+            # per-row line cannot stand in for a scope.
+            _tail2=$(printf '%s\n' "$_out" | grep -v '^[[:space:]]*$' | tail -2)
+            if ! printf '%s\n' "$_out" | grep -qE '_(NOTHING|NO_CUT|NO_CUT_PENDING|NO_SPEC)\b' \
+               && printf '%s\n' "$_tail2" | grep -qE '(^|[^a-z_])(judged|packets|rows|cards|checked|measured|files_read)=0([^0-9]|$)'; then
+                zero_scope=$((zero_scope + 1))
+                zeroscope_names="${zeroscope_names:-}${zeroscope_names:+,}$_gbase"
+                zeroscope_fields="${zeroscope_fields:-}${zeroscope_fields:+,}$_gbase:$(printf '%s\n' "$_tail2" | grep -oE '(judged|packets|rows|cards|checked|measured|files_read)=0' | tr '\n' '+' | sed 's/+$//')"
             fi ;;
         red)
             if [ "$_rc" -eq 0 ]; then
@@ -460,8 +480,9 @@ mkdir -p "$(dirname "$notapp_file")" 2>/dev/null || true
 [ -s "$notapp_file" ] || printf 'at\tbase\tgates_ran\tgates_legacy_nothing_undercounts\tnames\thead\n' >> "$notapp_file" 2>/dev/null || true
 printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(date -Iseconds)" "$(git rev-parse --short HEAD)" "$gates" "$nothing" \
     "${notapp_names:-none}" "$(git log -1 --format=%s | cut -c1-80)" >> "$notapp_file" 2>/dev/null || true
-echo "PREPUSH_OK gates_ran=$gates gates_not_measured=$not_measured gates_not_measured_names=${notmeasured_names:-none} gates_legacy_nothing_undercounts=$nothing gates_legacy_nothing_undercounts_names=${notapp_names:-none} gates_legacy_nothing_undercounts_note=the-old-underscore-grep-undercounts-read-gates_not_measured history=$notapp_file - the exit reads the gates, and a "
+echo "PREPUSH_OK gates_ran=$gates gates_not_measured=$not_measured gates_not_measured_names=${notmeasured_names:-none} gates_zero_scope=$zero_scope gates_zero_scope_names=${zeroscope_names:-none} gates_zero_scope_fields=${zeroscope_fields:-none} gates_legacy_nothing_undercounts=$nothing gates_legacy_nothing_undercounts_names=${notapp_names:-none} gates_legacy_nothing_undercounts_note=the-old-underscore-grep-undercounts-read-gates_not_measured history=$notapp_file - the exit reads the gates, and a "
 echo "  gates_not_measured counts runs that said NOTHING_TO_MEASURE, NOT_APPLICABLE or NOT_MEASURABLE: they are not passes, and they are not inside gates_ran's green"
 echo "  gates_legacy_nothing_undercounts is the OLD grep and it undercounts: it matches only names ending exactly _NOTHING, because \\b does not hold after an underscore. It is kept, and named for its fault, so the question it answered can still be asked; gates_not_measured is the count to read"
 echo "  a gate that said it could not measure is named in gates_not_measured_names by its script basename, comma-joined"
+echo "  gates_zero_scope counts gates that PASSED while their own line carried a zero population (judged|packets|rows|cards|checked|measured|files_read=0); gates_zero_scope_names names them and gates_zero_scope_fields names the field each was read from. A zero population under an OK is not a pass over the thing the gate exists for, and it is not counted inside gates_ran's green"
 
