@@ -347,10 +347,29 @@ echo "== a row may not claim a landing it cannot name (rule, 2026-12-24)"
 # A control, not a count: it prints one warning per row that says "landed" with an empty landing_commit,
 # and exits 0, so the shape is visible on every precut run instead of passing silently.
 python3 tools/check-landing-claim.py || fail=1
+echo "== a landed row says what built it (2026-12-31)"
+# check-landed-built.py was written on 2026-12-28 and called by nothing, so it fired on nothing: a gate with no
+# caller is the same defect as a comment that names a cause the code never tests (main, 2026-12-31: wire it, do not
+# delete it, and let a red hold a delivery instead of a push). Its inputs are the ledger and docs/LANDED-UNBUILT-*.tsv,
+# both here, so the delivery path is where it belongs. rc 3 is "no build file in docs/": it could not measure, so it is
+# counted as not run - never a pass, and never a finding about a row.
+lbb_rc=0; lbb_out=$(python3 tools/check-landed-built.py 2>&1) || lbb_rc=$?
+printf '%s\n' "$lbb_out" | tail -n 1
+case $lbb_rc in
+  0) ;;
+  3) notrun "check-landed-built.py:no build file in docs/"; echo "NOT_RUN check-landed-built: no build file in docs/, so no landed row was asked what built it" ;;
+  *) fail=1 ;;
+esac
 # 2026-12-24: both of these ended in `| tail -1`, so precut saw tail's exit status and never the gate's -
 # a gate wired in as a comment, the same mistake rule 75 names. The pipe still trims the coordinate report's
 # volume, but the status is now read from the command, not from tail.
-pc_out=$(python3 tools/check-public-coordinates.py); [ $? -eq 0 ] || fail=1; printf '%s\n' "$pc_out" | tail -1
+# 2026-12-31: the capture and the test cannot be two statements under `set -e`. `pc_out=$(...)` alone is a statement
+# whose status is the gate's, so a non-zero gate killed the script on that line before `[ $? -eq 0 ]` could run: the
+# run stopped with rc=2 and never printed PRECUT GREEN or RED at all (measured on the tree at 26d7b5c91, both with
+# and without the landed-built step added below). A check that dies before the verdict line is the same defect as a
+# check nobody wired in. The status is captured on the guarded line, as every other gate here does.
+pc_rc=0; pc_out=$(python3 tools/check-public-coordinates.py) || pc_rc=$?
+[ "$pc_rc" -eq 0 ] || fail=1; printf '%s\n' "$pc_out" | tail -1
 # 2026-12-25: the gate resolves a pin only in a repository the run names, so a run with no trees reports the pins it
 # could not check and goes red. This line says which trees it was given, so that red is read as "no trees here" and
 # not as a new defect in the rows (main, 2026-12-25 01:19).
