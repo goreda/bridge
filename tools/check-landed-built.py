@@ -422,10 +422,11 @@ def main():
         return 1
     # The parts must sum to landed_rows, and the line says so by construction: built + recorded + stated_unmeasured
     # (+ stated_green, printed only when a row carries it) + not_asked = landed_rows. `15` may not survive here.
-    _parts = '%snot_asked=%d stated_unmeasured=%d' % (
-        ('stated_green=%d ' % counted['stated-green']) if counted['stated-green'] else '',
-        counted['not-asked'], counted['stated-unmeasured'])
-    print('LANDED_BUILT_OK landed_rows=%d findings=0 %s' % (total, _parts))
+    # Every part on the line, always (main, 2026-12-31): a total that carries only some of its parts is an asserted
+    # sum, and the day the code and the line disagree the line looks right. A reader must be able to add it up here.
+    print('LANDED_BUILT_OK landed_rows=%d built=%d stated_unmeasured=%d stated_green=%d not_asked=%d findings=0'
+          % (total, counted['built'] + counted['recorded'], counted['stated-unmeasured'],
+             counted['stated-green'], counted['not-asked']))
     return 0
 
 
