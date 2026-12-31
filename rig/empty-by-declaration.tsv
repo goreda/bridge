@@ -1,9 +1,0 @@
-# empty-by-declaration.tsv - targets that compile to NOTHING on a platform, declared by name.
-#
-# A target listed here is not a pass and not a red: it is a target whose sources are entirely inside a
-# conditional that is false on this platform, with no #else that compiles anything. Declaring it is the
-# only way to say so; leaving it undeclared makes apptarget print verdict=error EMPTY_MODULE <name>.
-#
-# Format, one per line, tab separated:  <target>	<platform>	<reason>
-# A line that no longer describes the tree (the target compiles something now) prints STALE_DECLARATION.
-GorAVMetalHarness	linux	GorAVMetalShellApp.run - the whole muxed A/V run on the Metal presenter path (open-before-audio-start order, one shared session identity, cancel-commit wired through pump admissions AND the presenter upload fence, audio-master pacing attach, and the structured teardown plus receipt-residual accounting on every error including cancellation) has NEVER executed on Linux: the single source file sits entirely inside #if canImport(AppKit) && canImport(CoreAudio) && canImport(Metal) with no #else, so the module has no symbols and nothing links it. RISK ACCEPTED: a defect in that orchestration - teardown order, cancellation propagation, pacing attach, residual accounting - is invisible to every Linux build and would first surface on a Mac run; a Linux green says nothing about this behaviour. STATES: this line IS the declaration; apptarget prints STALE_DECLARATION if the target ever compiles something on Linux (a body added later turns the gate red) and EMPTY_MODULE if the declaration is dropped while the module stays empty - so a reader tells 'declared empty' from 'gained a Linux body' by which of the two words appears, never by the line.

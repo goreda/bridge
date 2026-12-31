@@ -375,3 +375,12 @@ type checking only with the vendored package's atomics Clang module wired in, wh
 
 A Linux stop at `AppKit` therefore says nothing about the tree. On the Mac `AppKit` exists, that line passes, and the
 build reaches the seam. Use it as evidence that this host has no Apple SDK, never as evidence about the tree.
+
+## `empty-by-declaration.tsv` lives in the TESTED tree, and only there
+
+`rig/apptarget` reads the declaration from the tree it is measuring (`git show <ref>:rig/empty-by-declaration.tsv`),
+because "this module compiles to nothing on this platform, and here is why" is a statement about that tree. A copy kept
+here would be a second answer to the same question, and the day the two drifted the gate would speak the older one -
+measured 2026-12-31: the bridge carried a 785-byte short-reason copy while the approved file was 1,753 bytes with its
+risk and its states. The copy is deleted rather than generated: a generated copy is still a second file that can be
+stale. When the declaration changes, it changes in the tree that carries the module.

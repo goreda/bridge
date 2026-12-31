@@ -1,0 +1,9 @@
+2026-12-31T13:08:00Z - the moment the card's line references were read, at the return's own bytes
+
+base       goreda/bridge 626c7dd3088381530975db09972e46b58a78cff5 (the commit that pulled the return in)
+file       returns/review-port-back-engine-vs-delivery/RETURN.md
+sha256     71676d1998aab085f116a690da0f1cdefe9fd74cf402f795e33d071a034fdb1f
+size       2456 B
+lines      31
+read at    2026-12-31T13:08:00Z
+line 8     --- BEGIN LAB RETURN (1ns, 30 Ara 2026 17:10 +03) ---

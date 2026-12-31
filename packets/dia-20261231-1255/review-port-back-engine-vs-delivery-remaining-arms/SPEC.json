@@ -1,0 +1,23 @@
+{
+ "integrator": "desk",
+ "target_tree": "gorav",
+ "pin_tree": "goreda/gorav",
+ "kind": "report",
+ "card_class": "card",
+ "base": "f35f7310a",
+ "base_ref": "refs/heads/main",
+ "source_path": "returns/review-port-back-engine-vs-delivery/",
+ "payload_root": "files/",
+ "entries": 0,
+ "bytes": 0,
+ "distinct_blobs": 0,
+ "return_sha": "155262",
+ "archive_sha256": "fe19a8172fc29e80cc95d84f3150493313fea17f11c5fa4cff664e57615e827d",
+ "arms": [
+  "build the delivery slice at the return's sha and write the build arm",
+  "the first delivery copy and fc4ab1ec enter the packet"
+ ],
+ "excluded": [],
+ "reason": "no patch: this is a review card with two arms, one of which is an artifact request to 1ns. The packet carries the card text only; the return it reviews is already in returns/review-port-back-engine-vs-delivery/ and is cited rather than copied.",
+ "kind_note": "a review card with no patch: the two arms are measurements and an artifact request, so this packet declares itself a report. The landing input is named in TASK.md as `delivers:`."
+}
