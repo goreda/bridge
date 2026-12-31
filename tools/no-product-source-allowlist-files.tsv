@@ -213,6 +213,7 @@ tools/	tools/test-check-packet-carries-base.py
 tools/	tools/test-check-packet-manifest.py
 tools/	tools/test-check-packet-no-base-bytes.py
 tools/	tools/test-check-packet-product-source.py
+tools/	tools/test-check-packet-public-language.py
 tools/	tools/test-check-patch-queue-hunks.py
 tools/	tools/test-check-pins-carriage-ceiling.py
 tools/	tools/test-check-pins-carriage.py
@@ -238,6 +239,7 @@ tools/	tools/test-land-patch-diff-kind.sh
 tools/	tools/test-migrate-product-names.py
 tools/	tools/test-place-row.py
 tools/	tools/test-prepush-verdict-refusal.py
+tools/	tools/test-prepush-zero-scope.py
 tools/	tools/test-push-record-path.py
 tools/	tools/test-queue-state-header.py
 tools/	tools/test-row-width.py
