@@ -187,13 +187,14 @@ def main(argv):
             _when = (cell(_r, rows[0], 'dispatched_at') or '').strip()
             if _acc in ACCEPTED and _when:
                 _last_accepted = max(_last_accepted, '%s (%s)' % (_when, _acc))
-        print("ACCEPTED_WRITER_NOTHING judged=0 verdict=NOT_APPLICABLE newer_than=%s older_rows_left_alone=%d "
+        print("ACCEPTED_WRITER_NOTHING judged=0 verdict=NOT_APPLICABLE unjudged_by_design=older_than_cutoff "
+              "unjudged_rows=%d newer_than=%s older_rows_left_alone=%d "
               "could_have_judged=%d newest_dispatch=%s: this gate reads the acceptance column and judges a row only "
               "when it carries one of %d named accepted values; no row dispatched on or after %s carries one, so "
               "nothing was judged and nothing passed. The last row that would have been judged is %s. The vocabulary "
               "is the ACCEPTED tuple at the top of this file, an open list and not a pattern, so a new word for "
               "landed work must be added there before this gate can see it"
-              % (BORN, older, _possible, _newest or '(none)', len(ACCEPTED), BORN,
+              % (_possible, BORN, older, _possible, _newest or '(none)', len(ACCEPTED), BORN,
                  _last_accepted or '(none in the ledger)'))
         if _possible == 0:
             print("ACCEPTED_WRITER_CLOSED judged=0 possible=0 - the ledger holds no row with a dispatch date, so this "
