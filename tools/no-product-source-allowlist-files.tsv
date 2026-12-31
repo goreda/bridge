@@ -19,6 +19,7 @@ tools/	tools/bridge-push.sh
 tools/	tools/card-acceptance-baseline.txt
 tools/	tools/card-privacy-baseline.tsv
 tools/	tools/card-product-touch.py
+tools/	tools/card_identity.py
 tools/	tools/check-a-cut-has-an-owner.py
 tools/	tools/check-a-packet-commit-names-its-card.py
 tools/	tools/check-acceptance-names-its-directory.py

@@ -23,6 +23,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import card_identity  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HEADING = re.compile(r"^(#+)\s*(acceptance|definition of done|done means|done when|acceptance criterion)\b", re.I)
 ANY_HEADING = re.compile(r"^(#+)\s")
@@ -119,7 +122,10 @@ def main(argv):
             print("  a gate that cannot resolve its base is red and prints no count")
             return 2
     else:
-        targets = sorted({str(p.parent.relative_to(ROOT)) for p in (ROOT / "packets").rglob("TASK.md")})
+        # One definition of a card (tools/card_identity.py), so a payload directory is not measured as a card whose
+        # acceptance fails to name its own packet.
+        targets = sorted({str(p.parent.relative_to(ROOT)) for p in (ROOT / "packets").rglob("TASK.md")
+                          if card_identity.is_card(p.parent)[0]})
     if not targets:
         # Nothing to judge is not a refusal and not a pass: a push that adds no packet has no acceptance
         # section to read, and refusing it would stop work this rule has nothing to say about. The value

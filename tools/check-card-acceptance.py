@@ -28,6 +28,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import card_identity  # noqa: E402
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BASELINE = ROOT / "tools" / "card-acceptance-baseline.txt"
 ACCEPT_HEAD = re.compile(r"^#+\s*(acceptance|definition of done|done means|done when|acceptance criterion)\b", re.I)
@@ -114,8 +117,11 @@ def dispatch_acceptance():
 def main(argv):
     base = baseline()
     if "--all" in argv:
-        packets = sorted({p.parent for p in (ROOT / "packets").glob("*/*/TASK.md")} |
-                         {p.parent for p in (ROOT / "packets").glob("*/*/SPEC.md")})
+        # One definition of a card, shared (tools/card_identity.py): TASK.md or SPEC.json, never LANDING.txt or
+        # MANIFEST.tsv. Measured 2026-12-31 14:34: this gate read a payload directory as a newly cut card because
+        # another gate had asked it for a manifest.
+        packets = sorted({p.parent for p in (ROOT / "packets").glob("*/*/*")
+                          if p.is_dir() and card_identity.is_card(p)[0]})
     elif "--changed" in argv:
         packets = changed_packets()
         if packets is None:

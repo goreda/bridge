@@ -35,6 +35,9 @@ import sys as _sys
 _sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import gatebase  # noqa: E402
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import card_identity  # noqa: E402
 import gate_line
 
 ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve().parent.parent)
@@ -572,7 +575,10 @@ def worktree_dirs():
 # product-root-* as its BODY, and the gate counted each as a card and printed eight CUT_QUEUED_UNLABELLED lines
 # for one packet that has a DISPATCH row. Writing DISPATCH rows for those directories would have made the ledger
 # call a card something that is not one, which is worse than the gate being wrong.
-CARD_MARKERS = ("SPEC.md", "MANIFEST.tsv", "run.sh", "LANDING.txt")
+# One definition of a card, shared with the other gates that ask the same question (tools/card_identity.py). This set
+# used to carry MANIFEST.tsv, so a payload directory that another gate had asked for a manifest was read here as a card
+# and refused for having no queue row (measured 2026-12-31 14:34).
+CARD_MARKERS = card_identity.CARD_MARKERS
 
 
 def carries_marker(d):

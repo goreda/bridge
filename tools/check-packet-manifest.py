@@ -28,6 +28,9 @@ import pathlib
 import subprocess
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import card_identity  # noqa: E402
+
 _TRACKED = {}
 _BLOBS = {}
 _LISTING = {}
@@ -460,7 +463,9 @@ if changed:
                 _cand = _cand.parent
             if _chosen is None:
                 _chosen = root / "/".join(_parts[:3])
-            if _chosen.is_dir():
+            # Is it a card (tools/card_identity.py)? --changed fell back to packets/<stamp>/<name> for any changed path,
+            # so a payload subdirectory with no card identity was measured as a packet and demanded a MANIFEST.tsv.
+            if _chosen.is_dir() and card_identity.is_card(_chosen)[0]:
                 _dirs.add(_chosen)
     dirs = sorted(str(d) for d in _dirs)
     if not dirs:
