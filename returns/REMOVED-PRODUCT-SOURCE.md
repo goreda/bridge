@@ -1,8 +1,13 @@
 # Product source removed from this tree
 
-The owner's rule of 2026-12-25: product source does not travel in this public repository. Four files that carried it were
-removed on 2026-12-31. Each line is the whole record of what was there - the identity stays, the bytes do not, and the
-content is in the private record.
+The owner's rule of 2026-12-25: product source does not travel in this public repository.
+
+**Running total: 120 files removed, 2026-12-31.** The date splits into three passes, and the passes are what the numbers
+mean: 4 files first (the ones a gate finally saw), then 72 in languages no gate listed (C++, GLSL), then 44 diffs decided
+by their hunks. By the end of the second pass the file held 76 records; it now holds 120.
+
+Each line is the whole record of what was there - the identity stays, the bytes do not, and the content is in the private
+record.
 
 ```
 return in2-170 | returns/in2-170/v3/main-maintip-reference.swift.txt | 24713 B | 385 satir | sha256=68320fb7d6fb2746598b13eb9d3886a5239aa2d52882860ecc55ea216d04354a | girdi: c0a3221b2 2026-12-10 13:17 | icerik ozel kayitta: LANDING-RECORD-private.md
