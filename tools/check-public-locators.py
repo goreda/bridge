@@ -359,6 +359,24 @@ def read_identity():
 CERTIFICATE_SURFACE = 'docs/bridge/PRIVACY-CERTIFICATES.tsv'
 CERTIFICATE_COLUMN = 'manifest_sha256'
 
+def is_shallow():
+    """True when this checkout is shallow, and how many commits it can reach, in one place.
+
+    2026-12-31 (main 10:23): this gate resolves every hex token against the LOCAL git history. A depth-1 checkout
+    therefore cannot tell "this repository does not carry that token" (a leak) from "this graft cannot reach that
+    commit" (a measurement limit), and it reported the second as the first. Measured on 7d68c0222: `git clone --depth 1`
+    gave residue=24319 new=9068 surfaces_new=16 RED, and the same commit in a full clone gave residue=15020 new=0 OK -
+    9299 occurrences were real bridge commits the graft could not reach.
+    """
+    r = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--is-shallow-repository"], capture_output=True, text=True)
+    n = subprocess.run(["git", "-C", str(ROOT), "rev-list", "--count", "--all"], capture_output=True, text=True)
+    try:
+        commits = int(n.stdout.strip())
+    except ValueError:
+        commits = -1
+    return r.stdout.strip() == "true", commits
+
+
 def measure(files):
     """{surface: [(line, column, kind, token)]} - the locators this tree cannot open, per surface."""
     per_surface = {}
@@ -436,6 +454,16 @@ def measure(files):
     short_unresolved = {tok for hits in per_surface.values() for (_, _, kind, tok) in hits
                         if kind == 'hex' and tok not in reachable}
     product_short = in_product(short_unresolved)
+    # THE TWO MEANINGS OF `neither` (main, 2026-12-31 10:23). A token this checkout cannot resolve is either absent
+    # from the repository (a leak) or unreachable from this graft (a limit). In a full clone the first reading holds;
+    # in a shallow one the gate cannot tell them apart, so it says so instead of calling the second a leak.
+    shallow, commits_reachable = is_shallow()
+    depth_unresolved = (short_unresolved - product_short) if shallow else set()
+    if shallow:
+        print("PUBLIC_LOCATORS_DEPTH_UNRESOLVED shallow=yes tokens=%d commits_reachable=%d - this checkout is shallow, "
+              "so a hex token that resolves in no ref here may be a commit this graft cannot reach rather than a token "
+              "this repository does not carry. These are counted apart from the ceiling and the verdict says so."
+              % (len(depth_unresolved), commits_reachable))
     findings = {}
     cert_exempt = 0
     vis = repo_visibility()
@@ -503,7 +531,8 @@ def measure(files):
           % (len(short_unresolved) + len(bridge_short), len(product_short), len(bridge_short),
              len(short_unresolved) - len(product_short)))
     return findings, {'files': len(files), 'cells': cells, 'tokens': len(tokens), 'reachable': len(reachable),
-                      'packets': len(packets), 'declared': declared}
+                      'packets': len(packets), 'declared': declared, 'depth_unresolved': depth_unresolved,
+                      'shallow': shallow}
 
 
 def write_ceiling(findings, stats):
@@ -565,6 +594,17 @@ def main():
     if files is None:
         return 2
     findings, stats = measure(files)
+    depth = stats.pop('depth_unresolved', set())
+    if depth:
+        # The ceiling is a count of locators a surface carries; a token this checkout cannot resolve is not evidence
+        # that the surface carries one more, so it leaves the count and is reported by its own number. In a full clone
+        # this set is empty and nothing below changes.
+        before = sum(len(v) for v in findings.values())
+        findings = {rel: [h for h in hits if h[3] not in depth] for rel, hits in findings.items()}
+        findings = {rel: hits for rel, hits in findings.items() if hits}
+        print("PUBLIC_LOCATORS_DEPTH_EXCLUDED occurrences=%d remaining=%d - occurrences carried only by a token this "
+              "shallow checkout cannot resolve, left out of the ceiling count and named above"
+              % (before - sum(len(v) for v in findings.values()), sum(len(v) for v in findings.values())))
     if '--write-ceiling' in ARGV:
         return write_ceiling(findings, stats)
     if _IDENTITY_OUT:
@@ -685,10 +725,23 @@ def main():
             print('PUBLIC_LOCATORS_GREW surface=%s line=%d column=%s class=%s token=%s excess=%d'
                   % (rel, n, col, kind, tok, occ - was))
     new_count = sum(o for (_, o, _) in new) + sum(max(0, o - c) for (_, o, c, _, _) in grew) + len(unknown) + len(unstated)
-    print('PUBLIC_LOCATORS_LEGACY residue=%d ceiling=%d new=%d surfaces_new=%d surfaces_grew=%d slack=%d'
-          % (total, ceiling_total, new_count, len(new), len(grew), len(slack)))
-    print('PUBLIC_LOCATORS_%s' % ('OK' if not new_count else 'RED'))
-    return 0 if not new_count else 1
+    print('PUBLIC_LOCATORS_LEGACY residue=%d ceiling=%d new=%d surfaces_new=%d surfaces_grew=%d slack=%d '
+          'depth_unresolved=%d'
+          % (total, ceiling_total, new_count, len(new), len(grew), len(slack), len(depth)))
+    if new_count:
+        print('PUBLIC_LOCATORS_RED')
+        return 1
+    if depth:
+        # Not OK and not RED: the ceiling holds over everything this checkout can resolve, and the checkout could not
+        # resolve the tokens named above. A run that could not measure has not passed - and it has not found a leak
+        # either, which is the sentence the old word could not say.
+        print('PUBLIC_LOCATORS_NOT_MEASURABLE shallow=yes depth_unresolved_tokens=%d residue=%d ceiling=%d new=0 - the '
+              'ceiling holds over every token this checkout can resolve; %d token(s) it cannot resolve are named above, '
+              'and whether they are leaks or commits this graft cannot reach is not decided by this run. Re-run in a '
+              'full clone to get the verdict' % (len(depth), total, ceiling_total, len(depth)))
+        return 2
+    print('PUBLIC_LOCATORS_OK')
+    return 0
 
 
 if __name__ == '__main__':

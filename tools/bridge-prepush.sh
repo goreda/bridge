@@ -333,6 +333,10 @@ run_gate python3 tools/test-check-packet-product-source.py || { echo "PREPUSH_RE
 run_gate python3 tools/test-check-ledger-pins.py || { echo "PREPUSH_REFUSED the ledger pin gate's own proof fails - the dated named reference, the ceiling, or the bare-pin refusal is broken"; exit 1; }
 run_gate python3 tools/test-migrate-product-names.py || { echo "PREPUSH_REFUSED the migration rule's own proof fails - either a name inside a path is being substituted, or the seven broken locators from 2026-12-28 are no longer refused"; exit 1; }
 run_gate python3 tools/test-check-public-locators.py || { echo "PREPUSH_REFUSED the locator gate's own proof fails - its ten arms are the difference between a ceiling and a baseline, and a gate whose proof is red cannot judge anything"; exit 1; }
+# 2026-12-31 (main, 10:23): the locator gate resolves every hex token against the LOCAL history, so a depth-1
+# checkout reported "this graft cannot reach that commit" as "this repository does not carry it". The split's own
+# proof runs here: full clone OK, depth-1 clone NOT_MEASURABLE, and a token that resolves nowhere still RED.
+run_gate python3 tools/test-check-public-locators-depth.py || { echo "PREPUSH_REFUSED the locator depth split's own proof fails - either a shallow clone is called a leak again, or a real leak is no longer red"; exit 1; }
 run_gate python3 tools/test-check-bridge-restricted.py || { echo "PREPUSH_REFUSED the restricted-return class's own proof fails - the row that leaked, the count pair, or the pre-push refusal no longer behaves as measured"; exit 1; }
 run_gate python3 tools/check-artefact-ceilings.py || { echo "PREPUSH_REFUSED an artefact class of the coordinate migration rose above its ceiling without a named cause - a class nobody counts grows quietly"; exit 1; }
 run_gate python3 tools/test-check-correction-republishes.py || { echo "PREPUSH_REFUSED the correction-republication gate's own proof fails - either a note that lists the names it says are held privately is not refused, or removal stopped being green"; exit 1; }
