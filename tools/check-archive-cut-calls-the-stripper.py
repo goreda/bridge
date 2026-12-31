@@ -18,7 +18,10 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAKERS = re.compile(r'tar\s+-c|tarfile\.open\([^)]*[\'"]w|zipfile\.ZipFile\([^)]*[\'"]w|shutil\.make_archive\(')
-EXEMPT = {"strip-archive-credentials.py", "test-strip-archive-credentials.py", "cut-archive.sh",
+# cut-archive.sh is NOT exempt (main, 2026-12-31 14:04): it was, and that made the gate blind to the one tool the gate
+# exists for - the archive cutter. Removing its stripper call left the gate green, measured. It names the stripper in its
+# own text, so it passes on its merits like any other tool.
+EXEMPT = {"strip-archive-credentials.py", "test-strip-archive-credentials.py",
           "check-archive-cut-calls-the-stripper.py"}
 
 
@@ -35,7 +38,11 @@ def main():
         if not MAKERS.search(text):
             continue
         makers.append(name)
-        if name in EXEMPT or 'strip-archive-credentials' in text:
+        # A MENTION IS NOT A CALL (main, 2026-12-31 14:04, measured twice): the first version of this test looked for the
+        # string anywhere in the file, so a cutter whose call was deleted still passed - the name survived in its header
+        # comment. The call is a line that is not a comment and names the stripper.
+        calls = [l for l in text.splitlines() if 'strip-archive-credentials' in l and not l.strip().startswith('#')]
+        if name in EXEMPT or calls:
             ok += 1
             print("ARCHIVE_CUT_CALLS_STRIPPER %s" % name)
         else:
