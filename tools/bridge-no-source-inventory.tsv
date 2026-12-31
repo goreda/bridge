@@ -6,5 +6,16 @@
 # never part of the measured set and never part of a removal set. At zero the gate is in its
 # "no product source" state and stays there.
 dir	files	bytes
-tools	16	3637
-total	16	3637
+.github	1	12012
+GROUP-INBOX.md	1	703434
+deliveries	6	23545
+docs	10	193115
+fixtures	9	32537
+inputs	6	25333
+kits	6	19864
+packets	1170	4152295
+receipts	19	40902
+returns	184	1094125
+scripts	2	12353
+tools	245	2069782
+total	1659	8379297
