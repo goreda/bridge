@@ -161,4 +161,13 @@ return in2-95 | returns/in2-95/diffs/track.diff | 436 B | 12 satir | sha256=a8f0
 return in2-95 | returns/in2-95/diffs/vtt-main.swift.diff | 1378 B | 23 satir | sha256=9c98172c70f206903041a5976bf4cd64849706eec0982fe83895f23ddfe09095 | girdi: 43bffcbcf 2026-12-09 07:05:16 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
 return in2-97 | returns/in2-97/hunk-NB.diff | 706 B | 11 satir | sha256=be83e9edc099477900359d80ca007578306bf0388ac9d2d36771a124ccff6d7e | girdi: e1afda892 2026-12-09 07:36:24 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
 ```
+
+## 2026-12-31, after the third pass: one file whose name said text and whose bytes were Swift
+
+The three passes above each read a language list. This one was found by reading the content: a Swift
+generator saved under a `.txt` name, which no extension list could see and the classifier saw on its head
+bytes. 2,997 B of product source, removed in `01be70a99`.
+
+```
 return in2-69 | returns/in2-69/generator-shared.swift.txt | 2997 B | 44 satir | sha256=1f4da2ebadb2ef47c9332b6c4955467b52c9a9885c862f70aa542c7b65ed0d34 | girdi: fcd9c5ac2 2026-12-09 00:26:27 +0300 | icerik ozel kayitta: LANDING-RECORD-private.md
+```

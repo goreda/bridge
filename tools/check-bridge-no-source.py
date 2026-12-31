@@ -437,6 +437,10 @@ def write_inventory(swift, files, total, dirs):
              '# removal - a baseline left standing above the tree is itself a finding (BASELINE-STALE). This file is',
              '# never part of the measured set and never part of a removal set. At zero the gate is in its',
              '# "no product source" state and stays there.',
+             '# What it counts: tracked files whose head bytes classify as code (tools/source-classifier.py), minus the',
+             '# allow lists, rig/ and this file itself. A .md, .tsv, .json or .log is a record and never counts, so this',
+             '# total is not the tree byte count and never claims to be. It is derivable: --write-inventory at any commit',
+             '# reproduces that commit\'s rows byte for byte (measured 2026-12-31 at 46b6558d1 and 83d1fa859).',
              'dir\tfiles\tbytes']
     for d in sorted(dirs):
         lines.append('%s\t%d\t%d' % (d, dirs[d][0], dirs[d][1]))
