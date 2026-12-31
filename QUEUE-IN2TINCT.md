@@ -1860,4 +1860,10 @@ says so rather than cutting against an unattested snapshot.
 
 | card | state | why it is on the queue and what it is waiting for |
 | --- | --- | --- |
-| G-066-ten-bit-never-printed | `cut` | cut by main on 2027-01-01, card filed at `docs/cards/gorav/CARD-G-066.md` in goreda/instinct (6,615 B, 105 lines). It is on the queue because a card that says cut and sits on no queue row is a card nobody is working on, which is what `check-a-cut-has-an-owner.py` refused. No packet exists yet: the card names its own pins at the gorav tip and asks for a decode line, not for a file. Waiting for a packet to be cut against those pins, then a lab. |
+| G-066-ten-bit-never-printed | `blocked` | cut by main on 2027-01-01, card filed at `docs/cards/gorav/CARD-G-066.md` in goreda/instinct, now v6 (11,822 B, 176 lines, taken 2027-01-01 01:44 +03; the 6,615 B / 105 lines this row first carried was v2 and no longer exists). It is on the queue because a card that says cut and sits on no queue row is a card nobody is working on, which is what `check-a-cut-has-an-owner.py` refused. No packet exists yet, and the row is `blocked` rather than `cut` because the card cannot be measured until G-067 makes the link surface conditional on Linux. Waiting on G-067's lab run, then a packet against these pins. |
+
+## 2027-01-01 01:46 - G-067 filed as card and patch, waiting on a Linux lab
+
+| card | state | why it is on the queue and what it is waiting for |
+| --- | --- | --- |
+| G-067-cffmpeg-link-surface | `cut` | cut by main on 2027-01-01 and filed at `docs/cards/gorav/CARD-G-067.md` in goreda/instinct as v5 (17,567 B, 260 lines, taken 2027-01-01 01:45 +03), with the packet's own patch beside it as `docs/cards/gorav/CARD-G-067-link-surface.patch` (3,555 B, 53 lines), both in one commit because they are one packet. The patch is a card attachment and not product source: the product tree gets the change only through a lab run and a landing. No packet directory exists yet. Waiting on arm 1's after half on a Linux lab with the provider exported; arm 2a is a rig run; arm 2b is NOT_MEASURED for good on the card's own three reasons. This card is what unblocks G-066. |
