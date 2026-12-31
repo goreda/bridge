@@ -9,7 +9,9 @@
 #   ok            the run passed                       (_OK, verdict=OK)
 #   red           the run refused                      (_RED, verdict=RED)
 #   not-measured  the run had nothing to judge, or could not judge: NOTHING_TO_MEASURE, NOTHING, NOT_APPLICABLE,
-#                 NOT_MEASURABLE. This is NOT a pass. A count of these is reported apart from the passes, because a
+#                 NOT_MEASURABLE, NOT_RUN. This is NOT a pass. NOT_RUN was added on 2026-12-31 (main): a gate that
+#                 says it could not run was being refused as "no verdict token", which misnames the cause and, once
+#                 prepush lets such a gate continue, would have let the same line through unnamed. A count of these is reported apart from the passes, because a
 #                 night of counting showed that a thing nobody measured was being read as a thing that passed.
 #   none          not a verdict at all - the last line carries counters, prose or nothing. A run that leaves this has
 #                 not been shown to have measured anything, and prepush refuses it.
@@ -22,6 +24,6 @@ case "$tok" in
     verdict=RED)  echo red ;;
     *_OK)         echo ok ;;
     *_RED)        echo red ;;
-    *_NOTHING|*_NOTHING_TO_MEASURE|*_NOT_APPLICABLE|*_NOT_MEASURABLE) echo not-measured ;;
+    *_NOTHING|*_NOTHING_TO_MEASURE|*_NOT_APPLICABLE|*_NOT_MEASURABLE|*_NOT_RUN) echo not-measured ;;
     *)            echo none ;;
 esac

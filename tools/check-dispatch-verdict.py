@@ -478,7 +478,14 @@ def main():
         print('DISPATCH_VERDICT_NOT_MEASURABLE rows=%d findings=0 unmeasured=%d - fetch the history (git fetch '
               '--unshallow) and run again; this object set cannot answer the question' % (nrows, len(unmeasured)))
         return 3
-    print(gate_line.ok('DISPATCH_VERDICT', nrows, findings=0) if nrows else gate_line.nothing('DISPATCH_VERDICT', 'no dispatch rows in scope'))
+    # 2026-12-31 (main): `measured=` reads as rows JUDGED, and on this file most rows carry no status claim for the
+    # gate to check - 646 of 1093 read `unrecorded`. So the line says both numbers with their own names: rows read,
+    # and the ones that carried a claim to judge. A green over 1093 with 447 judged is a correct green; the old word
+    # invited the reading that all 1093 had been judged.
+    if nrows:
+        print('DISPATCH_VERDICT_OK rows=%d judged=%d findings=0 ref=%s' % (nrows, nrows - unrecorded, gate_line.ref()))
+    else:
+        print(gate_line.nothing('DISPATCH_VERDICT', 'no dispatch rows in scope'))
     return 0
 
 if __name__ == '__main__':

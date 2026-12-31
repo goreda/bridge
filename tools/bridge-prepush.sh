@@ -270,8 +270,15 @@ run_gate() {
                 exit 1
             fi ;;
         not-measured)
+            # 2026-12-31 (main): a gate that says NOT_RUN/NOTHING could not measure has not measured, but it also has
+            # not refused - and blocking the push on it made an honest "my input is missing" indistinguishable from a
+            # red. It continues on rc=0 or rc=2, it is counted, and its NAME goes on the pass line; anything else it
+            # exits with is still a stop. The guard against rc=2 becoming an opt-out is the twice-in-a-row rule below.
             not_measured=$((not_measured + 1))
-            notmeasured_names="${notmeasured_names:-}${notmeasured_names:+,}$_gbase" ;;
+            notmeasured_names="${notmeasured_names:-}${notmeasured_names:+,}$_gbase"
+            if [ "$_rc" -eq 0 ] || [ "$_rc" -eq 2 ]; then
+                _rc=0
+            fi ;;
     esac
     if printf '%s\n' "$_out" | grep -qE '_(NOTHING|NO_CUT|NO_CUT_PENDING|NO_SPEC)\b'; then
         nothing=$((nothing + 1))
@@ -493,12 +500,34 @@ bash tools/land-next-offer.sh --repo "$root" || echo "LAND_QUEUE_OFFER_UNMEASURE
 # line now carries the count beside the verdict, so a green with three silent gates cannot be mistaken for a green
 # with three verdicts, and the count is kept so the question "how many gates declared themselves closed this week"
 # has an answer that does not depend on anyone remembering.
+# A GATE NOT-MEASURED TWICE IN A ROW IS A DEFECT IN ITS OWN INPUT WIRING (main, 2026-12-31). One could-not-measure
+# is a fact about a push; the same gate twice is a fact about the gate, and it must not become a fourth quiet pass.
+# The previous run's names are read from the one-line-per-run log this writes, so the rule has no memory of its own.
+nm_file="${BRIDGE_NOT_MEASURED_LOG:-/workspace/bridge-rounds/GATES-NOT-MEASURED.tsv}"
+nm_prev="$(tail -1 "$nm_file" 2>/dev/null | cut -f3)"
 notapp_file="${BRIDGE_NOT_APPLICABLE_LOG:-/workspace/bridge-rounds/GATES-NOT-APPLICABLE.tsv}"
 mkdir -p "$(dirname "$notapp_file")" 2>/dev/null || true
 [ -s "$notapp_file" ] || printf 'at\tbase\tgates_ran\tgates_legacy_nothing_undercounts\tnames\thead\n' >> "$notapp_file" 2>/dev/null || true
 printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(date -Iseconds)" "$(git rev-parse --short HEAD)" "$gates" "$nothing" \
     "${notapp_names:-none}" "$(git log -1 --format=%s | cut -c1-80)" >> "$notapp_file" 2>/dev/null || true
-echo "PREPUSH_OK gates_ran=$gates gates_not_measured=$not_measured gates_not_measured_names=${notmeasured_names:-none} gates_zero_scope=$zero_scope gates_zero_scope_names=${zeroscope_names:-none} gates_zero_scope_fields=${zeroscope_fields:-none} gates_legacy_nothing_undercounts=$nothing gates_legacy_nothing_undercounts_names=${notapp_names:-none} gates_legacy_nothing_undercounts_note=the-old-underscore-grep-undercounts-read-gates_not_measured history=$notapp_file - the exit reads the gates, and a "
+# The twice-in-a-row check, run over the two lists as comma-separated sets: a name in both is a finding, printed
+# with the gate's name, and counted on the pass line so a rising number cannot hide in the gate list.
+nm_twice=""
+if [ -n "$nm_prev" ] && [ -n "${notmeasured_names:-}" ]; then
+    nm_twice="$(printf '%s\n' "$nm_prev" | tr ',' '\n' | while read -r _n; do
+        [ -n "$_n" ] || continue
+        case ",${notmeasured_names}," in *",$_n,"*) printf '%s,' "$_n" ;; esac
+    done)"
+    nm_twice="${nm_twice%,}"
+fi
+if [ -n "$nm_twice" ]; then
+    printf '%s\n' "$nm_twice" | tr ',' '\n' | while read -r _n; do
+        [ -n "$_n" ] || continue
+        echo "PREPUSH_NOT_MEASURED_TWICE $_n - this gate could not measure on the previous push either; that is a defect in its input wiring, not a pass"
+    done
+fi
+printf '%s\t%s\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$(git rev-parse --short=9 HEAD)" "${notmeasured_names:-none}" >> "$nm_file" 2>/dev/null || true
+echo "PREPUSH_OK gates_ran=$gates gates_not_measured=$not_measured gates_not_measured_twice=${nm_twice:-none} gates_not_measured_names=${notmeasured_names:-none} gates_zero_scope=$zero_scope gates_zero_scope_names=${zeroscope_names:-none} gates_zero_scope_fields=${zeroscope_fields:-none} gates_legacy_nothing_undercounts=$nothing gates_legacy_nothing_undercounts_names=${notapp_names:-none} gates_legacy_nothing_undercounts_note=the-old-underscore-grep-undercounts-read-gates_not_measured history=$notapp_file - the exit reads the gates, and a "
 echo "  gates_not_measured counts runs that said NOTHING_TO_MEASURE, NOT_APPLICABLE or NOT_MEASURABLE: they are not passes, and they are not inside gates_ran's green"
 echo "  gates_legacy_nothing_undercounts is the OLD grep and it undercounts: it matches only names ending exactly _NOTHING, because \\b does not hold after an underscore. It is kept, and named for its fault, so the question it answered can still be asked; gates_not_measured is the count to read"
 echo "  a gate that said it could not measure is named in gates_not_measured_names by its script basename, comma-joined"

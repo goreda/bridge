@@ -69,7 +69,19 @@ arm('a gate whose word and exit disagree is refused', "run_gate printf 'X_RED fi
     'verdict and exit disagree class=red exit=0')
 arm('a not-measured run is counted apart from the passes', "run_gate printf 'X_NOTHING_TO_MEASURE scope=none\\n'", 0,
     'HARNESS rc=0 gates=1 not_measured=1')
+# 2026-12-31 (main): a gate that says it could not run has not measured and has not refused. It continues on rc=2 and
+# is counted, named, apart from the passes - the same mechanism as the NOTHING family, not a new one. An rc it was
+# not given (anything but 0 and 2) is still a stop, so NOT_RUN cannot become an opt-out by exiting with an error.
+arm('a NOT_RUN gate that exits 2 continues, counted not-measured',
+    "run_gate sh -c 'printf \"X_NOT_RUN no product tree given\\n\"; exit 2'", 0,
+    'HARNESS rc=0 gates=1 not_measured=1', 'PREPUSH_REFUSED')
+arm('a NOT_RUN gate that exits 1 still stops the push',
+    "run_gate sh -c 'printf \"X_NOT_RUN input vanished\\n\"; exit 1'", 0,
+    'HARNESS rc=1 gates=1 not_measured=1', 'PREPUSH_REFUSED')
+arm('a NOT_RUN token is classed not-measured, not as no-verdict',
+    "run_gate sh -c 'printf \"X_NOT_RUN input vanished\\n\"; exit 2'", 0,
+    'not_measured=1', 'no verdict token')
 
-print('checks=5 fails=%d' % fails)
+print('checks=8 fails=%d' % fails)
 print('PREPUSH_VERDICT_REFUSAL_TESTS_OK' if fails == 0 else 'PREPUSH_VERDICT_REFUSAL_TESTS_FAILED')
 sys.exit(1 if fails else 0)
