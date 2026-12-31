@@ -3254,7 +3254,7 @@ packets/w-0261-strict-concurrency-test-hygiene/continuation-c8d3e29-20261104/SHA
 packets/w-0261-strict-concurrency-test-hygiene/continuation-c8d3e29-20261104/c8d3e29-w0261-unit-repair.diff	goreda/bridge@c1dca96198de9188829588fc401e6a83de34dcb1	w-0261-strict-concurrency-test-hygiene	2026-11-04T05:46:19+03:00					
 packets/w-0261-strict-concurrency-test-hygiene/continuation-c8d3e29-20261104/callgraph/PlaybackCore-FramePump-L531-1088.extract.swift	goreda/bridge@c1dca96198de9188829588fc401e6a83de34dcb1	w-0261-strict-concurrency-test-hygiene	2026-11-04T05:46:19+03:00					
 packets/w-0261-strict-concurrency-test-hygiene/continuation-c8d3e29-20261104/callgraph/TimingLedger.swift	goreda/bridge@c1dca96198de9188829588fc401e6a83de34dcb1	w-0261-strict-concurrency-test-hygiene	2026-11-04T05:46:19+03:00					
-packets/w-0261-strict-concurrency-test-hygiene/continuation-c8d3e29-20261104/logs/build-tests-ae35565a.log	goreda/bridge@c1dca96198de9188829588fc401e6a83de34dcb1	w-0261-strict-concurrency-test-hygiene	2026-11-04T05:46:19+03:00					
+packets/w-0261-strict-concurrency-test-hygiene/continuation-c8d3e29-20261104/logs/build-tests-ae35565a.log	goreda/bridge@c1dca96198de9188829588fc401e6a83de34dcb1	w-0261-strict-concurrency-test-hygiene	2026-11-04T05:46:19+03:00		2026-12-31			
 packets/w-0261-strict-concurrency-test-hygiene/continuation-c8d3e29-20261104/logs/postrun-provenance-815b4de4.log	goreda/bridge@c1dca96198de9188829588fc401e6a83de34dcb1	w-0261-strict-concurrency-test-hygiene	2026-11-04T05:46:19+03:00					
 packets/w-0261-strict-concurrency-test-hygiene/continuation-c8d3e29-20261104/logs/race-witness-runtime-6ebed44a.log	goreda/bridge@c1dca96198de9188829588fc401e6a83de34dcb1	w-0261-strict-concurrency-test-hygiene	2026-11-04T05:46:19+03:00					
 packets/w-0261-strict-concurrency-test-hygiene/continuation-c8d3e29-20261104/logs/swift-test-814a8b69.log	goreda/bridge@c1dca96198de9188829588fc401e6a83de34dcb1	w-0261-strict-concurrency-test-hygiene	2026-11-04T05:46:19+03:00					
@@ -5948,7 +5948,7 @@ returns/in2-170/v3/DESK-NOTE.txt	goreda/bridge@def91c3c4829ccb563fe9d2e2ef29cacf
 returns/in2-170/v3/REPORT.md	goreda/bridge@def91c3c4829ccb563fe9d2e2ef29cacf3784d7e	in2-170	2026-12-10T13:17:19+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-170/v3/SHA256SUMS	goreda/bridge@def91c3c4829ccb563fe9d2e2ef29cacf3784d7e	in2-170	2026-12-10T13:17:19+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-170/v3/SubtitleCueOutput.swift	goreda/bridge@def91c3c4829ccb563fe9d2e2ef29cacf3784d7e	in2-170	2026-12-10T13:17:19+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-170/v3/main-maintip-reference.swift.txt	goreda/bridge@def91c3c4829ccb563fe9d2e2ef29cacf3784d7e	in2-170	2026-12-10T13:17:19+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-170/v3/main-maintip-reference.swift.txt	goreda/bridge@def91c3c4829ccb563fe9d2e2ef29cacf3784d7e	in2-170	2026-12-10T13:17:19+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-170/v3/main-pass-printing.swift	goreda/bridge@eb4c9ce83c1a52dca61e831bc847c7807b0b79a3	in2-170	2026-12-10T16:39:40+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-170/v3/main.swift	goreda/bridge@def91c3c4829ccb563fe9d2e2ef29cacf3784d7e	in2-170	2026-12-10T13:17:19+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-170/v3/run-ops-20261210-linux.log	goreda/bridge@eb4c9ce83c1a52dca61e831bc847c7807b0b79a3	in2-170	2026-12-10T16:39:40+03:00	2026-12-12T14:34:12+03:00				
@@ -6476,7 +6476,7 @@ returns/in2-50/run-off.log	goreda/bridge@46594ce33bb0442cd23d5dcca428d81d4e15b5a
 returns/in2-50/run-on.log	goreda/bridge@46594ce33bb0442cd23d5dcca428d81d4e15b5a3	in2-50	2026-12-08T15:30:57+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-50/summary-diff.txt	goreda/bridge@46594ce33bb0442cd23d5dcca428d81d4e15b5a3	in2-50	2026-12-08T15:30:57+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-52/GorAVLogLines.swift	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-52	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-52/GorAVLogLines.visibility.diff	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-52	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-52/GorAVLogLines.visibility.diff	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-52	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-52/GorAVLogSink.swift	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-52	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-52/README.md	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-52	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-52/SHA256SUMS	goreda/bridge@262e7f1884859a78ef3f858017cd3a95269695ae	in2-52	2026-12-08T15:41:20+03:00	2026-12-12T14:34:12+03:00				
@@ -7695,7 +7695,7 @@ returns/in2-95/diffs/ass.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1
 returns/in2-95/diffs/ctl.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-95/diffs/cue-CueBatchFixtureRows.swift.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-95/diffs/cue-SidecarFixtureRows.swift.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
-returns/in2-95/diffs/cue-main.swift.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
+returns/in2-95/diffs/cue-main.swift.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00	2026-12-31			
 returns/in2-95/diffs/plan.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-95/diffs/srt.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				
 returns/in2-95/diffs/track.diff	goreda/bridge@bea40474c821309462793e896dcd77544fd1b3fd	in2-95	2026-12-09T07:05:16+03:00	2026-12-12T14:34:12+03:00				

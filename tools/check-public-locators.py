@@ -394,7 +394,21 @@ def measure(files):
                                                          .split('\n'), 1) if UNRESOLVED_HEX_MARK.search(line)}
         except OSError:
             declared_lines = set()
+        # A ROW THAT RECORDS A DELETION IS NOT A LOCATOR (measured 2026-12-31 14:24): removing four files left four ledger
+        # rows naming paths that no longer exist, and the gate called them addresses a reader cannot open. The ledger has
+        # `deleted_at` for exactly this - the row says the file was here, not that it is here - and the gate never read it.
+        deleted_rows = set()
+        if rel.endswith('CROUPIER.tsv'):
+            try:
+                for _n, _line in enumerate((ROOT / rel).read_text(encoding='utf-8', errors='replace').split('\n'), 1):
+                    _cells = _line.split('\t')
+                    if len(_cells) > 5 and _cells[5].strip():
+                        deleted_rows.add(_n)
+            except OSError:
+                pass
         for n, col, cell in fields_of(ROOT / rel):
+            if n in deleted_rows:
+                continue
             cells += 1
             cell_repos[(rel, n, col)] = set(REPO_NAME.findall(cell))
             line_repos.setdefault((rel, n), set()).update(REPO_NAME.findall(cell))
