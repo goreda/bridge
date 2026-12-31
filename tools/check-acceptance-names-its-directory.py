@@ -130,7 +130,7 @@ def main(argv):
     if bad and mode != "--all":
         for d, reason, head in bad:
             print("ACCEPTANCE_NAMES_DIR_RED %s %s%s" % (d, reason, (" head=%r" % head) if head else ""))
-        print("ACCEPTANCE_NAMES_DIR ok=%d bad=%d scope=%s" % (len(targets) - len(bad), len(bad), mode))
+        print("ACCEPTANCE_NAMES_DIR_OK ok=%d bad=%d scope=%s" % (len(targets) - len(bad), len(bad), mode))
         return 1
     if mode == "--all":
         for d, reason, head in bad[:5]:
@@ -138,7 +138,7 @@ def main(argv):
         print("ACCEPTANCE_NAMES_DIR_CENSUS ok=%d bad=%d total=%d (history is counted, not refused)"
               % (len(targets) - len(bad), len(bad), len(targets)))
         return 0
-    print("ACCEPTANCE_NAMES_DIR ok=%d bad=0 scope=%s" % (len(targets), mode))
+    print("ACCEPTANCE_NAMES_DIR_OK ok=%d bad=0 scope=%s" % (len(targets), mode))
     return 0
 
 
