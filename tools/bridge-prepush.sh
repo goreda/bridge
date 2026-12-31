@@ -292,6 +292,13 @@ run_gate python3 tools/check-bridge-no-source.py --changed || { echo "PREPUSH_RE
 # locator, and it counts only if this repository can open it. 64-hex digests and the two DISPATCH pin columns are exempt
 # by name, because a digest identifies content rather than resolving to a payload.
 run_gate python3 tools/test-check-pins-carriage.py || { echo "PREPUSH_REFUSED the pins-carriage gate's own proof fails - either a write to the private store stopped working, or the rows can be written back into the public tree"; exit 1; }
+# 2026-12-31 (main, 10:03): the debt gate measured 246 missing rows and exited 1, and NO PUSH PATH CALLED IT - prepush
+# ran only its own proof, so the debt was red on a line nobody read and green on the path that pushes. Wiring it in bare
+# would paint every push red and teach the next seat to reach for --no-verify, so it is wired in WITH a ceiling: RED only
+# when pin_rows rises above the one-line baseline, OK at or below it, and the number and the baseline print every run.
+# The baseline may only fall; tools/check-pins-carriage.py --write-baseline refuses to raise it.
+run_gate python3 tools/test-check-pins-carriage-ceiling.py || { echo "PREPUSH_REFUSED the pins-debt ceiling's own proof fails - either 247 rows over a 246 baseline is not RED, or a fall is not OK, so the ceiling cannot judge a push"; exit 1; }
+run_gate python3 tools/check-pins-carriage.py --ceiling tools/pins-carriage-baseline.tsv || { echo "PREPUSH_REFUSED the standing pins debt rose above its baseline in tools/pins-carriage-baseline.tsv - lower the debt, never the record; the baseline may only fall"; exit 1; }
 # The ledger pin gate: a pin must be a place a reader can open. Its oracle is the branches that exist on the remote, so
 # it is given the remote when this clone has one and told to use its remote-tracking refs when it does not - and it says
 # which it used on its coverage line. A run that cannot build the reader view refuses rather than passing.
