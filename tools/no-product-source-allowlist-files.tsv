@@ -116,6 +116,7 @@ tools/	tools/cut-packet-runnable-baseline.txt
 tools/	tools/derive-clearance.py
 tools/	tools/derive-status.py
 tools/	tools/dispatch-cell-debt.txt
+tools/	tools/dispatch-columns.py
 tools/	tools/dispatch-edit-check.py
 tools/	tools/dispatch-pins-unresolved-debt.tsv
 tools/	tools/dispatch-status.py
@@ -236,6 +237,7 @@ tools/	tools/test-check-verdict-source.py
 tools/	tools/test-check-verdict-targets.py
 tools/	tools/test-check_pins.py
 tools/	tools/test-coordinate-transform.py
+tools/	tools/test-dispatch-columns.py
 tools/	tools/test-enum-switches.py
 tools/	tools/test-gate-mutants.py
 tools/	tools/test-gatebase.py

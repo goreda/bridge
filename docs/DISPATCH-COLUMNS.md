@@ -1,5 +1,40 @@
 # DISPATCH.tsv columns
 
+<!-- BEGIN GENERATED COLUMNS - written by tools/dispatch-columns.py, never by hand -->
+
+| # | column |
+| --- | --- |
+| 1 | `card` |
+| 2 | `lab` |
+| 3 | `dispatched_at` |
+| 4 | `packet_commit` |
+| 5 | `superseded_packet_commit` |
+| 6 | `status` |
+| 7 | `verdict_source` |
+| 8 | `return_kind` |
+| 9 | `integrator` |
+| 10 | `target_tree` |
+| 11 | `landing_commit` |
+| 12 | `landing_verified` |
+| 13 | `verified_at` |
+| 14 | `arms_present` |
+| 15 | `pin_update` |
+| 16 | `cleared_by` |
+| 17 | `cleared_at` |
+| 18 | `clearance` |
+| 19 | `file_owner` |
+| 20 | `card_file` |
+| 21 | `acceptance` |
+| 22 | `not_run` |
+| 23 | `baseline` |
+| 24 | `pin_tree` |
+| 25 | `writer` |
+| 26 | `returned_at` |
+
+26 columns, numbered from the header row of `docs/DISPATCH.tsv`. The row that appended a column appends its row here in the same commit; `tools/dispatch-columns.py --check` is what makes that true.
+<!-- END GENERATED COLUMNS -->
+
+
 The ledger is read by gates, by the desk and by two labs. A cell that holds free text cannot be filtered: nobody
 can say in advance what will come out of it, and twice on 2026-12-25 something did come out of one - a private
 return note, a seat's internal detail, an application quote, a shortened digest, a peer timestamp.

@@ -148,6 +148,17 @@ def main(argv):
         # and a reader can tell "I looked and it is broken" from "I did not look".
         print("ACCEPTED_WRITER_NO_LEDGER docs/DISPATCH.tsv is empty, so this gate judged nothing judged=0 exit=77")
         return 77
+    # A COLUMN ASKED FOR BY NAME MUST EXIST (main, 2026-12-31 11:26). cell() answers "" when a name is absent, so a
+    # renamed or dropped column used to make this gate judge every row as blank-in-that-cell, or, worse, judge nothing
+    # and read as NOT_APPLICABLE. A ledger without the two cells this gate exists for is not a ledger it can pass:
+    # the refusal names the missing column, and it is a refusal, not a neutral answer.
+    _need = ("writer", "integrator")
+    _missing = [n for n in _need if n not in rows[0]]
+    if _missing:
+        print("ACCEPTED_WRITER_COLUMN_MISSING missing=%s header=%s - this gate asks for %s by name; a ledger without "
+              "them is not one it can pass, and a renamed column has to be red here rather than not-applicable"
+              % (",".join(_missing), ",".join(rows[0]), "/".join(_need)))
+        return 2
     findings, judged, older = judge(rows, rows[0], only)
     for f in findings:
         print(f)
