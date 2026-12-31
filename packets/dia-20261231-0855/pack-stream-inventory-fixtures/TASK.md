@@ -69,3 +69,15 @@ Command: `cd <this packet> && tar -cf - files/StreamInventoryFixtures | <compres
 
 - Licence: unrecorded in the tree, and that is the recorded state, not a pending check.
 - The pack's archive figures are a measurement of this packet's `files/` tree, not of the source directory.
+
+## Acceptance
+
+This packet is `packets/dia-20261231-0855/pack-stream-inventory-fixtures`, and its acceptance is written for that
+directory and for no other.
+
+What decides this card: the lab desk receives the pack and measures it against its own spec - 24 entries, 716,872
+bytes, 22 distinct blobs, the two containers with embedded fonts absent, and `run.sh` printing
+`STREAM_INVENTORY_PACK_MEASURED entries=24 bytes=716872 blobs=22` with a `source=packet=` line naming this directory.
+The card is accepted when the desk's own measurement of the shipped bytes agrees with those numbers, and it is
+`not-accepted` when any of them disagrees, with the disagreeing number named. Nothing else is in scope: this packet
+carries fixtures and their measurement, and it lands no product source.

@@ -1,0 +1,8 @@
+2026-12-31 09:00 +03 - the moment these bytes were read, by the croupier seat.
+
+Read from the working tree of goreda/instinct at the lane branch and rev that TASK.md and SPEC.md name, after
+sha256-comparing every file against the blob at that rev: 24 shipped, 0 mismatch. The two excluded containers were
+measured in the same pass and are absent from files/.
+
+The line column in files/pins.tsv carries "-" for the media files (a container has no line coordinate) and the JSON
+line count for the two JSON files; the sha256 column is the base blob digest of each shipped file.
