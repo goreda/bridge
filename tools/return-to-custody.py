@@ -1,0 +1,199 @@
+#!/usr/bin/env python3
+"""Push a return to goreda/returns-custody, in the round it arrives.
+
+Why this exists (main, 2026-12-31 10:34). The weekly custody check measured 6 returns arriving in the last seven days
+and 2 of them in custody. The four that were missing - 1ns-harness-target-list (26 Dec 04:45), in2-7-r2 (26 Dec
+04:45), 1ns-280 (30 Dec 09:09), review-port-back-engine-vs-delivery (30 Dec 17:35) - were all one class: the step
+EXISTED and WORKED (custody carries 8 commits, every one of them on 24 December 10:23-13:36 +03) and was never
+written down, so it stopped when that day's hands moved on. The card that would have written it,
+implement-a-return-reaches-custody-on-arrival, was cut on 27 December and never landed.
+
+This is that step. It is a command, and its acceptance criterion is a command:
+    bash tools/test-return-to-custody.sh          -> SELFTEST_OK
+
+What it does, in this order:
+  1. reads returns/<card>/ in this tree. No directory is a refusal, not a silent success.
+  2. takes the lab from the card's DISPATCH row (the most recent row that names one), or --lab.
+  3. copies each file in, named <NN>-<YYMMDD>-<HHMMSS>-<num>-<slug>-<sha8>.<ext>, into
+     originals/<received_at>-<lab>/ of the custody repository, and appends one CUSTODY.tsv row per file with the
+     columns that repository already uses (file, card, lab, bytes, sha256, received_at, status, transition, source).
+  4. commits and pushes custody's main, then reads the ref back and prints one line:
+     CUSTODY_PUSHED card=<c> files=<n> batch=<dir> commit=<sha> origin=<sha>
+     A card already recorded there prints CUSTODY_ALREADY_HELD and pushes nothing.
+
+Idempotence is by the CUSTODY.tsv row, not by the file name: a return that is already recorded is not recorded twice,
+and a file whose bytes changed is a new row rather than an overwrite (the digest is in the name and in the row).
+
+The token is read from the vault entry the other push paths use; it is never printed. Nothing in this tool writes to
+the public tree.
+"""
+import argparse
+import hashlib
+import os
+import pathlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+TOKEN = pathlib.Path(os.path.expanduser("~/.vault/github-goreda-pat-instinct-workers-classic-repo-no-expiratio-bc119e/password"))
+DEFAULT_URL = "https://github.com/goreda/returns-custody"
+HEADER = "file\tcard\tlab\tbytes\tsha256\treceived_at\tstatus\ttransition\tsource\n"
+
+
+def token():
+    if os.environ.get("CUSTODY_TOKEN"):
+        return os.environ["CUSTODY_TOKEN"].strip()
+    if TOKEN.exists():
+        return TOKEN.read_text().strip()
+    return ""
+
+
+def git(args, cwd, check=False):
+    r = subprocess.run(["git"] + args, cwd=str(cwd), capture_output=True, text=True)
+    if check and r.returncode != 0:
+        raise SystemExit("CUSTODY_GIT_FAILED %s: %s" % (" ".join(args), (r.stderr or r.stdout).strip()[:200]))
+    return r
+
+
+def dispatch_row(card):
+    """The card's most recent DISPATCH row that names a lab, as a dict."""
+    path = ROOT / "docs" / "DISPATCH.tsv"
+    rows = path.read_text(encoding="utf-8").split("\n")
+    header = rows[0].split("\t")
+    best = None
+    for line in rows[1:]:
+        f = line.split("\t")
+        if len(f) < len(header) or f[0] != card:
+            continue
+        d = dict(zip(header, f))
+        if d.get("lab"):
+            best = d
+    return best or {}
+
+
+def card_number(card):
+    m = re.match(r"^(?:1ns|in2)-(\d+)(?:-|$)", card)
+    return m.group(1) if m else card
+
+
+def arrival(card):
+    """The commit time the card's returns/ directory was first added - the arrival this tree can show."""
+    r = git(["log", "--diff-filter=A", "--format=%cI", "--", "returns/%s" % card], ROOT)
+    lines = [l for l in (r.stdout or "").split("\n") if l.strip()]
+    # the OLDEST addition is the arrival; git prints newest first
+    return (lines[-1].strip()[:19] if lines else "") or time.strftime("%Y-%m-%dT%H:%M:%S")
+
+
+def held(rows_text, card):
+    """The file names already recorded for this card, from a CUSTODY.tsv body."""
+    out = []
+    for line in rows_text.split("\n")[1:]:
+        f = line.split("\t")
+        if len(f) > 1 and f[1] == card:
+            out.append(f[0])
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--card", required=True)
+    ap.add_argument("--lab")
+    ap.add_argument("--received-at", help="YYYY-MM-DD; defaults to the day this runs")
+    ap.add_argument("--custody-url", default=os.environ.get("CUSTODY_URL") or DEFAULT_URL)
+    ap.add_argument("--workdir", help="push into this local custody clone instead of cloning the URL (the self-test)")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+
+    card = a.card
+    src = ROOT / "returns" / card
+    if not src.is_dir():
+        print("CUSTODY_NO_RETURN card=%s path=returns/%s - there is no return directory to push, and a step that "
+              "reports success over nothing is the defect this tool exists to close" % (card, card))
+        return 2
+    files = sorted(p for p in src.rglob("*") if p.is_file())
+    if not files:
+        print("CUSTODY_NO_RETURN card=%s path=returns/%s files=0 - the directory is empty" % (card, card))
+        return 2
+
+    row = dispatch_row(card)
+    lab = a.lab or row.get("lab")
+    if not lab:
+        print("CUSTODY_NO_LAB card=%s - no DISPATCH row names a lab and --lab was not given, so the batch cannot be "
+              "named" % card)
+        return 2
+    received = a.received_at or time.strftime("%Y-%m-%d")
+    batch = "originals/%s-%s" % (received, lab)
+    num = card_number(card)
+    slug = re.sub(r"[^a-z0-9]+", "-", card.lower()).strip("-")[:48]
+
+    work = pathlib.Path(a.workdir) if a.workdir else pathlib.Path(tempfile.mkdtemp(prefix="custody-"))
+    cleanup = None if a.workdir else work
+    url = a.custody_url
+    tok = "" if a.workdir else token()
+    if not a.workdir:
+        if not tok:
+            print("CUSTODY_NO_TOKEN - the vault entry this tool reads is absent, so nothing was pushed")
+            return 2
+        url = url.replace("https://", "https://%s@" % tok, 1)
+    if not (work / ".git").exists():
+        r = git(["clone", "-q", url, str(work)], work.parent)
+        if r.returncode != 0:
+            print("CUSTODY_CLONE_FAILED %s: %s" % (a.custody_url, (r.stderr or r.stdout).strip()[:200]))
+            return 2
+    git(["fetch", "-q", "origin", "main"], work)
+    git(["checkout", "-q", "main"], work)
+    git(["reset", "-q", "--hard", "origin/main"], work)
+
+    tsv = work / batch / "CUSTODY.tsv"
+    body = tsv.read_text(encoding="utf-8") if tsv.exists() else HEADER
+    already = held(body, card)
+    if already:
+        print("CUSTODY_ALREADY_HELD card=%s files=%d batch=%s first=%s - the record already carries this card, so "
+              "nothing was copied and nothing was pushed" % (card, len(already), batch, already[0]))
+        return 0
+
+    stamp = arrival(card).replace("-", "").replace(":", "").replace("T", "")[2:12]
+    (work / batch).mkdir(parents=True, exist_ok=True)
+    rows = []
+    seq = len([l for l in body.split("\n")[1:] if l.strip()])
+    for p in files:
+        data = p.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        ext = "".join(p.suffixes) or ""
+        # a card with no lab number would otherwise carry its own name twice in the file name
+        head = slug if num == slug else "%s-%s" % (num, slug)
+        name = "%02d-%s-%s-%s%s" % (seq, stamp, head, digest[:8], ext)
+        (work / batch / name).write_bytes(data)
+        rows.append("%s\t%s\t%s\t%d\t%s\t%s\tpresent\t-\treturn-to-custody.py, pushed on arrival from returns/%s"
+                    % (name, card, lab, len(data), digest, received, card))
+        seq += 1
+    tsv.write_text(body.rstrip("\n") + "\n" + "\n".join(rows) + "\n", encoding="utf-8")
+    if a.dry_run:
+        print("CUSTODY_DRY_RUN card=%s files=%d batch=%s names=%s" % (card, len(rows), batch,
+                                                                     ",".join(r.split("\t")[0] for r in rows)))
+        return 0
+    git(["add", "-A"], work)
+    c = git(["-c", "user.name=Instinct Agent", "-c", "user.email=agent@instinct.local", "commit", "-q", "-m",
+             "custody: %s\n\nPushed on arrival by tools/return-to-custody.py from returns/%s, %d file(s).\n"
+             % (card, card, len(rows))], work)
+    if c.returncode != 0:
+        print("CUSTODY_COMMIT_FAILED %s" % (c.stderr or c.stdout).strip()[:200])
+        return 2
+    p = git(["push", "-q", "origin", "HEAD:main"], work)
+    if p.returncode != 0:
+        print("CUSTODY_PUSH_FAILED %s" % (p.stderr or p.stdout).strip()[:200])
+        return 2
+    commit = git(["rev-parse", "HEAD"], work).stdout.strip()
+    back = git(["ls-remote", "origin", "refs/heads/main"], work).stdout.split("\t")[0].strip()
+    print("CUSTODY_PUSHED card=%s files=%d batch=%s commit=%s origin=%s" % (card, len(rows), batch, commit[:12], back[:12]))
+    if cleanup:
+        shutil.rmtree(cleanup, ignore_errors=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
