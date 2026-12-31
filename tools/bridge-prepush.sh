@@ -308,7 +308,6 @@ run_gate() {
 
 # The coverage counter and the push script must read one record file, and the write must be reachable. A counter that
 # reports zero because its writer sits after `exit 0` is measuring the writer, not the pushes.
-run_gate python3 tools/test-prepush-not-measured-twice.py || { echo "PREPUSH_REFUSED the twice rule's own arms fail - either an empty scope fires or a real repeat does not, and a rule that cannot tell them apart is the noise it replaced"; exit 1; }
 run_gate python3 tools/test-push-record-path.py || { echo "PREPUSH_REFUSED the push script and the coverage counter do not agree on one record file, or the write cannot run"; exit 1; }
 # A commit message says what changed, not where the product keeps it. The coordinate form is refused; the bare file
 # name stays, because naming the file a stub stands in for is legitimate and the last fifty commits showed it.

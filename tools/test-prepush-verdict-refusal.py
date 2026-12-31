@@ -82,6 +82,42 @@ arm('a NOT_RUN token is classed not-measured, not as no-verdict',
     "run_gate sh -c 'printf \"X_NOT_RUN input vanished\\n\"; exit 2'", 0,
     'not_measured=1', 'no verdict token')
 
-print('checks=8 fails=%d' % fails)
+# 2026-12-31 (main): the twice rule fired for thirteen gates because it compared NAMES. Its comparison is extracted
+# from the shipped script and run here, so a fire count of zero is never the proof - the two states it must tell apart
+# are measured. A gate handed an empty population twice does NOT fire; a non-empty own scope with the same reason DOES.
+def compare_source():
+    text = open(PREPUSH, encoding='utf-8').read()
+    i = text.index('nm_compare() {')
+    j = text.index('\n}\n', i) + 3
+    return text[i:j]
+
+
+def arm_twice(name, prev, now, want):
+    global fails
+    src = ("#!/bin/sh\n" + compare_source()
+           + "\nprintf 'OUT=%s\\n' \"$(nm_compare '" + prev + "' '" + now + "')\"\n")
+    f = tempfile.NamedTemporaryFile('w', suffix='.sh', delete=False, encoding='utf-8')
+    f.write(src)
+    f.close()
+    os.chmod(f.name, 0o755)
+    r = subprocess.run(['sh', f.name], capture_output=True, text=True)
+    out = (r.stdout + r.stderr).strip()
+    ok = ('OUT=%s' % want) in out
+    print(('OK   %s' % name) if ok else ('FAIL %s: want OUT=%r got %r' % (name, want, out[-200:])))
+    if not ok:
+        fails += 1
+
+
+arm_twice('an empty own scope twice does not fire',
+          'g.py:reason=NOTHING_TO_MEASURE:empty', 'g.py:reason=NOTHING_TO_MEASURE:empty', '')
+arm_twice('a non-empty own scope with the same reason fires',
+          'g.py:reason=NOTHING_TO_MEASURE:nonempty', 'g.py:reason=NOTHING_TO_MEASURE:nonempty',
+          'g.py:reason=NOTHING_TO_MEASURE:nonempty')
+arm_twice('the same gate with a different reason does not fire',
+          'g.py:reason=NOTHING_TO_MEASURE:nonempty', 'g.py:reason=NOT_RUN:nonempty', '')
+arm_twice('a gate that was measured last time does not fire',
+          'other.py:reason=NOTHING_TO_MEASURE:nonempty', 'g.py:reason=NOTHING_TO_MEASURE:nonempty', '')
+
+print('checks=12 fails=%d' % fails)
 print('PREPUSH_VERDICT_REFUSAL_TESTS_OK' if fails == 0 else 'PREPUSH_VERDICT_REFUSAL_TESTS_FAILED')
 sys.exit(1 if fails else 0)
