@@ -108,6 +108,7 @@ tools/	tools/check-supersede-self.py
 tools/	tools/check-verdict-source.py
 tools/	tools/check-verdict-targets.py
 tools/	tools/check_pins.py
+tools/	tools/classify-source.py
 tools/	tools/clearance_state.py
 tools/	tools/coordinate-count.py
 tools/	tools/coordinate-transform.py
@@ -180,6 +181,7 @@ tools/	tools/rule-numbers-retired.txt
 tools/	tools/scan-inbound.sh
 tools/	tools/scan-packet-secrets.py
 tools/	tools/spec-location-baseline.txt
+tools/	tools/strip-archive-credentials.py
 tools/	tools/supersede-self-known-bad.tsv
 tools/	tools/sync-check-pins.sh
 tools/	tools/sync-clearance-column.py
@@ -256,6 +258,7 @@ tools/	tools/test-returned-debt-writer.py
 tools/	tools/test-returns-arrived.py
 tools/	tools/test-row-width.py
 tools/	tools/test-scan-packet-secrets.py
+tools/	tools/test-strip-archive-credentials.py
 tools/	tools/test-verdict-class.py
 tools/	tools/test-verdict-source-stamps.py
 tools/	tools/tests/bridge-privacy/clean/docs/note.md
@@ -593,7 +596,6 @@ rig/	rig/SCHEMA.md
 rig/	rig/apptarget
 rig/	rig/cases/scenarios.txt
 rig/	rig/corpus/.gitignore
-rig/	rig/empty-by-declaration.tsv
 rig/	rig/gate
 rig/	rig/holes.json
 rig/	rig/manifests/default-tree.txt
