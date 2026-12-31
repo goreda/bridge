@@ -23,6 +23,7 @@ Usage: tools/check-packet-product-source.py [--write-baseline] [--gor-repo PATH]
 import os
 import argparse
 import pathlib
+import importlib.util
 import re
 import subprocess
 import sys
@@ -42,9 +43,26 @@ BASELINE = ROOT / "tools" / "packet-product-source-baseline.txt"
 FINGERPRINT = ROOT / "tools" / "packet-product-source-corpus.txt"
 BASIS_REGISTRY = ROOT / "docs" / "bridge" / "SOURCE-BASIS.tsv"
 UNDISPATCHED = ROOT / "docs" / "bridge" / "UNDISPATCHED-PACKETS.tsv"
-# 2026-12-24 (main): the list was the languages of one product. .js, .mjs, .c, .h and .metal were invisible,
-# and a middots .js is as much the product's source as a gorav .swift. Widened; nothing removed.
-EXT = (".swift", ".py", ".ts", ".mjs", ".lua", ".sh", ".js", ".c", ".h", ".metal")
+# The extension list is gone (2026-12-31). It answered "what is this file called" and the gate needs "is this code": the
+# three gates carried three different lists and the same extension got three answers. tools/classify-source.py answers by
+# content, with `code` / `not-code` / `unknown`, and `unknown` is never folded into `not-code` - it is counted and, above
+# the threshold below, it reds the gate instead of passing a file nobody judged.
+CLASSIFIER = pathlib.Path(__file__).with_name("classify-source.py")
+_spec = importlib.util.spec_from_file_location("classify_source", str(CLASSIFIER))
+_cs = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_cs)
+UNKNOWN_LIMIT = 0.20
+UNKNOWN = {"files": 0, "unknown": 0}
+
+
+def is_code_text(text):
+    """(decision, family, evidence) for bytes already in hand. Counts every unknown it sees, so the gate can say how much
+    of the population it left undecided instead of reporting a green over files it never judged."""
+    decision, family, evidence = _cs.classify_bytes(text.encode("utf-8", "replace") if isinstance(text, str) else text)
+    UNKNOWN["files"] += 1
+    if decision == "unknown":
+        UNKNOWN["unknown"] += 1
+    return decision, family, evidence
 BASIS = re.compile(r"2026-12-22|owner.{0,20}decision|decision.{0,30}(source|travel)", re.I)
 
 
@@ -55,8 +73,8 @@ def git(*args):
 def product_basenames(repo, only_ext=False):
     out = subprocess.run(["git", "-C", repo, "ls-tree", "-r", "--name-only", "HEAD"],
                          capture_output=True, text=True).stdout.splitlines()
-    if only_ext:
-        out = [p for p in out if p.endswith(EXT)]
+    # No extension filter (2026-12-31): the index is names, and the content decision happens where a packet file meets a
+    # name. Filtering names by extension here was the list this gate no longer carries.
     return {p.rsplit("/", 1)[-1] for p in out}
 
 
@@ -83,7 +101,13 @@ def carried(packet, index):
         meta, path = line.split("\t", 1)
         parts = meta.split()
         size, blob = int(parts[3]), parts[2]
-        if not path.endswith(EXT):
+        # bytes, not text: a packet carries archives and images, and `git cat-file -p` decodes as utf-8 when it is
+        # called with text=True (measured 2026-12-31 13:54: the first content-based run died on a gzip byte).
+        raw = subprocess.run(["git", "cat-file", "-p", blob], cwd=str(ROOT), capture_output=True).stdout
+        decision, family, evidence = is_code_text(raw)
+        text = raw.decode("utf-8", "replace")
+        if decision != "code":
+            # `unknown` is not `not-code`: it is counted, and the gate's own line carries the count.
             continue
         base = path.rsplit("/", 1)[-1]
         if "/Sources/" in path or "/gorav-tree/" in path:
@@ -92,7 +116,6 @@ def carried(packet, index):
         if base in index:
             out.append((path, size, index[base][0]))
             continue
-        text = git("cat-file", "-p", blob)
         if re.search(r"import\s+GorAV|GorAVCore|GorAV[A-Z][A-Za-z]+", text):
             out.append((path, size, "gorav-text"))
     return out
@@ -269,6 +292,11 @@ def main(argv=None):
     print("PRODUCT_SOURCE_BY_TREE " + " ".join("%s=%d/%dB" % (k, v[0], v[1]) for k, v in sorted(by_tree.items())))
     carrying = [p for p in packets if carried(p, index)]
     cls = {p: basis_by_packet[p].get("class", "") for p in carrying if p in basis_by_packet}
+    _ratio = (UNKNOWN["unknown"] / UNKNOWN["files"]) if UNKNOWN["files"] else 0.0
+    print("PRODUCT_SOURCE_CLASSIFIER files=%d unknown=%d unknown_ratio=%.3f limit=%.2f"
+          % (UNKNOWN["files"], UNKNOWN["unknown"], _ratio, UNKNOWN_LIMIT))
+    if _ratio > UNKNOWN_LIMIT:
+        print("PRODUCT_SOURCE_UNKNOWN_OVER_LIMIT %d of %d judged files were left unknown, above the %.2f limit" % (UNKNOWN["unknown"], UNKNOWN["files"], UNKNOWN_LIMIT))
     print("PRODUCT_SOURCE packets_carrying=%d files=%d bytes=%d unregistered=%d new=%d"
           % (len(carrying), total_files, total_bytes, len(findings), len(new)))
     corpus_mismatch = False
@@ -337,6 +365,16 @@ def main(argv=None):
         # returned 0, so a corpus the gate could not satisfy read as a green: the same fault as a gate that never
         # ran wearing the name of one that did. It exits 2 now, which is "could not measure", not "measured clean".
         return 2
+    # The classifier's own reading, on its own line: how many files it judged and how many it left unknown. `unknown` is
+    # never folded into `not-code`; above the limit it reds the gate, because a gate that silently drops a fifth of the
+    # population is green over files it never judged (main, 2026-12-31 13:28).
+    _ratio = (UNKNOWN["unknown"] / UNKNOWN["files"]) if UNKNOWN["files"] else 0.0
+    print("PRODUCT_SOURCE_CLASSIFIER files=%d unknown=%d unknown_ratio=%.3f limit=%.2f"
+          % (UNKNOWN["files"], UNKNOWN["unknown"], _ratio, UNKNOWN_LIMIT))
+    if _ratio > UNKNOWN_LIMIT:
+        new = True
+        print("PRODUCT_SOURCE_UNKNOWN_OVER_LIMIT %d of %d judged files were left unknown, above the %.2f limit: name "
+              "them or teach the classifier, do not pass them" % (UNKNOWN["unknown"], UNKNOWN["files"], UNKNOWN_LIMIT))
     print("PRODUCT_SOURCE_" + ("RED" if (new or stale) else "OK"))
     return 1 if (new or stale) else 0
 
