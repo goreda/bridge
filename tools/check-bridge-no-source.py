@@ -46,6 +46,7 @@ Exit: 0 nothing found in what this run measured, 1 a finding, 2 the run could no
 import argparse
 import hashlib
 import pathlib
+import importlib.util
 import re
 import subprocess
 import sys as _sys
@@ -56,9 +57,39 @@ import sys
 
 # 2026-12-30 (main): .metal is product source. A shader is source, and the product's own text sits inside it.
 # Measured the same day: a .metal file carrying GorAV text sat in the tree and this gate read files=13090
-# findings=0, because the extension was in neither SOURCE_EXT nor RECORD_EXT - invisible to the source test
+# findings=0, because the extension was in neither source list nor RECORD_EXT - invisible to the source test (the
+# source lists are gone since 2026-12-31: the decision is content, by tools/classify-source.py)
 # and to the record scan at once. Nine .metal files were in the tree when it was measured.
-SOURCE_EXT = ('.swift', '.c', '.h', '.m', '.mm', '.mjs', '.lua', '.metal')
+# The extension list is gone (2026-12-31). It answered "what is this file called"; this gate needs "is this code". Three
+# gates carried three different lists and the same extension got three answers - `.ts`, `.js` and `.rs` were in none of
+# them, so a TypeScript probe walked past a gate whose job is to stop it. tools/classify-source.py answers by content and
+# says `code` / `not-code` / `unknown`; `unknown` is counted here, never folded into `not-code`.
+CLASSIFIER = pathlib.Path(__file__).with_name('classify-source.py')
+if not CLASSIFIER.is_file():
+    # No silent fallback to names: a gate that cannot ask the classifier has not measured anything, and saying so is the
+    # only honest exit. It is the same rule as an empty scope: NOT_RUN, never green.
+    print('NO_SOURCE_NOT_RUN classifier absent: %s is missing, so this gate has no way to decide what code is' % CLASSIFIER)
+    raise SystemExit(2)
+_spec = importlib.util.spec_from_file_location('classify_source', str(CLASSIFIER))
+_cs = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(_cs)
+UNKNOWN = {'files': 0, 'unknown': 0}
+HEAD_BYTES = 65536
+
+
+def is_code_file(base, rel):
+    """True when the file's own bytes say `code`. Bounded to the head, because reading every tracked byte killed an
+    earlier version of this run on a tree with two .tar archives in it (measured 2026-12-25 01:26)."""
+    try:
+        with open(base / rel, 'rb') as fh:
+            blob = fh.read(HEAD_BYTES)
+    except OSError:
+        return False
+    decision, _family, _evidence = _cs.classify_bytes(blob)
+    UNKNOWN['files'] += 1
+    if decision == 'unknown':
+        UNKNOWN['unknown'] += 1
+    return decision == 'code'
 RULE4_FROM = '2026-12-27'
 WIDE_PATH = re.compile(r'Sources/|\.swift|archive/gor|Packages/gorav')
 # No word boundary after the day: a dispatch stamp reads 2026-12-20T03:41, and \b between '20' and 'T' never
@@ -66,6 +97,23 @@ WIDE_PATH = re.compile(r'Sources/|\.swift|archive/gor|Packages/gorav')
 ROW_DATE = re.compile(r'(\d{4}-\d{2}-\d{2})')
 
 PRODUCT_PATH = re.compile(r'(?:^|/)(?:archive/gor|Sources/|gorav-tree/|Packages/gorav)')
+# A MENTION IS NOT A USE (main, 2026-12-31 14:13). The head rule read a product path anywhere in the first 8 KiB, so a
+# packet's `run.sh` that runs `grep ... Sources/` was refused as product source - 97 of the 105 findings were bridge
+# tooling refused for naming a product, not for being one. This asks the question the rule meant: does the code import,
+# type, call or assign a product symbol.
+STRING_SPAN = re.compile(r"r?\"[^\"\n]*\"|r?'[^'\n]*'|`[^`]*`")
+
+
+def without_literals(text):
+    """The text with quoted spans removed, so a rule cannot match the text of a rule. Measured 2026-12-31 14:14: this gate
+    refused tools/check-packet-product-source.py and its own file, because both carry `import\\s+GorAV` as a REGEX - the
+    pattern matched the pattern. A file that describes a product symbol is not using one."""
+    return STRING_SPAN.sub('', text)
+
+
+PRODUCT_USE = re.compile(r'(?m)^\s*(import|from)\s+(GorAV|gorav|middots|kni)\b'
+                         r'|\bGorAV[A-Z]\w*[ \t]*[.(]|\b(middots|kni)[ \t]*[.(]'
+                         r'|\bimport\s+GorAV')
 FENCE = re.compile(r'^\s*```')
 DIFF_START = re.compile(r'^(diff --git |@@ -\d)')
 CODE = re.compile(r'^\s*(import\s+[A-Z]\w*|(public |private |internal |fileprivate |@\w+\s+)*(func|struct|class|enum|protocol|extension|actor)\s+\w|let\s+\w+\s*[:=]|var\s+\w+\s*[:=]|guard\s+let|if\s+let|#include\s|@interface\s|@implementation\s|function\s+\w+\()')
@@ -169,13 +217,11 @@ def tracked(root):
     return [f for f in p.stdout.splitlines() if f.strip()]
 
 
-def judge(path, text):
+def judge(path, text, code=False):
     low = path.lower()
-    name = path.rsplit('/', 1)[-1]
-    if low.endswith(SOURCE_EXT):
-        return ('WHOLE_SOURCE_FILE', 'a %s file' % name.rsplit('.', 1)[-1])
-    if low.endswith('.py') and PRODUCT_PATH.search(path):
-        return ('WHOLE_SOURCE_FILE', 'a python file under a product path')
+    if code:
+        # The decision is the classifier's, taken from the file's own bytes; the name is only how it is reported.
+        return ('WHOLE_SOURCE_FILE', 'code by content: %s' % path.rsplit('/', 1)[-1])
     if low.endswith(('.patch', '.diff')) and PRODUCT_PATH.search(text):
         return ('PRODUCT_DIFF', 'a diff that names a product path')
     lines = text.split('\n')
@@ -339,7 +385,7 @@ def product_inventory(root, allow):
     files, total, swift, dirs, unreadable = [], 0, 0, {}, []
     for rel in tracked(root):
         low = rel.lower()
-        if not (low.endswith(SOURCE_EXT) or (low.endswith('.py') and PRODUCT_PATH.search(rel))):
+        if not is_code_file(root, rel):
             continue
         if rel in allow:
             continue
@@ -405,7 +451,7 @@ def full_tree_count(root, allow, allow_r4=None):
     allow_r4 = allow_r4 if allow_r4 is not None else allow_r4_list()
     for rel in tracked(root):
         low = rel.lower()
-        if low.endswith(SOURCE_EXT) or (low.endswith('.py') and PRODUCT_PATH.search(rel)):
+        if is_code_file(root, rel):
             if rel in allow:
                 # The allow list exempts this path, so it is not a refusal here either: counting it made the
                 # note every push prints disagree with the verdict it rides with (measured at bfbcb0852:
@@ -419,7 +465,7 @@ def full_tree_count(root, allow, allow_r4=None):
                     head = fh.read(8192)
             except Exception:
                 continue
-            if PRODUCT_PATH.search(head):
+            if PRODUCT_USE.search(without_literals(head)):
                 n += 1
             continue
         if is_record(rel) and rel not in allow_r4 and rel not in ('tools/bridge-no-source-allow-r4.tsv', 'tools/bridge-no-source-allow.tsv'):
@@ -593,11 +639,13 @@ def main(argv=None):
         targets = tracked(root)
         base = root
     for rel in targets:
-        # A file is judged by its name first: a source file is refused without being read, and a file this gate has no
+        code_here = False
+        # A file is judged by its content first: a source file is refused without being read, and a file this gate has no
         # rule for is not read at all. Reading every tracked byte into memory killed the first version of this run on a
         # tree with two .tar archives in it (measured 2026-12-25 01:26 +03: the run was killed, rc=137).
         low = rel.lower()
-        if low.endswith(SOURCE_EXT) or (low.endswith('.py') and PRODUCT_PATH.search(rel)):
+        code_here = is_code_file(base, rel)
+        if code_here:
             # A source file counts as product source when it names a product path, in its own path or in its head. The
             # bridge carries source-shaped files that are not product source (fixtures, vendored tooling); a rule that
             # refused every .swift refused 17,877 files here, measured 2026-12-25 01:26 +03.
@@ -609,7 +657,7 @@ def main(argv=None):
                         head = fh.read(8192)
                 except Exception:
                     continue
-                if not PRODUCT_PATH.search(head):
+                if not PRODUCT_USE.search(without_literals(head)):
                     continue
                 text = ''
         elif low.endswith(('.md', '.txt', '.patch', '.diff')):
@@ -623,7 +671,7 @@ def main(argv=None):
         if rel in allow:
             print('NO_SOURCE_ALLOWED %s - %s' % (rel, allow[rel]))
             continue
-        got = judge(rel, text)
+        got = judge(rel, text, code=code_here)
         if got:
             findings += 1
             print('NO_SOURCE_REFUSED %s: %s: %s' % (rel, got[0], got[1]))

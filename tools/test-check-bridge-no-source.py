@@ -39,6 +39,9 @@ def fixture(files):
     d = tempfile.mkdtemp()
     os.makedirs(os.path.join(d, 'tools'), exist_ok=True)
     shutil.copy(os.path.join(HERE, GATE), os.path.join(d, 'tools', GATE))
+    # The gate decides source by content since 2026-12-31, so its fixture has to carry the classifier it calls - the same
+    # way it carries its data files. A fixture without it would test a gate that cannot run at all.
+    shutil.copy(os.path.join(HERE, 'classify-source.py'), os.path.join(d, 'tools', 'classify-source.py'))
     for name in SUPPORT:
         shutil.copy(os.path.join(HERE, name), os.path.join(d, 'tools', name))
     for name in DATA:

@@ -54,6 +54,15 @@ FAMILIES = {
     'shell': [rb'(?m)^\s*set\s+-[eux]', rb'(?m)^\s*(if|while|for)\s+\[', rb'\$\(', rb'(?m)^\s*\w+=\S+\s*$'],
 }
 
+# One hit is enough when the hit is a declaration keyword at the start of a line: a file that opens `func`, `fn`, `def`,
+# `class`, `struct` or `impl` is code even when it is three lines long. Measured 2026-12-31 14:03: a fixture holding one
+# `func` scored a single pattern, came out `unknown`, and the gate that must refuse it passed - so the two-hit rule was
+# right for prose-shaped text and wrong for the smallest real source file.
+STRONG = [(rb'(?m)^\s*(pub\s+)?(func|fn|def|class|struct|enum|impl|trait|interface)\s+[A-Za-z_]\w*', 'declaration'),
+          (rb'(?m)^\s*#\s*(include|import)\s*[<"]', 'include'),
+          (rb'\b(kernel|vertex|fragment)\s+void\b', 'metal'),
+          (rb'(?m)^\s*(public\s+|private\s+)?(static\s+)?(let|var|const)\s+\w+\s*[:=]', 'binding')]
+STRONG_C = [(re.compile(p), fam) for p, fam in STRONG]
 DECISIVE = [(rb'^#!\s*/?(usr/bin/env\s+)?(ba|z|k|da)?sh\b', 'shell'),
             (rb'^#!\s*/?(usr/bin/env\s+)?python', 'python'),
             (rb'^#!\s*/?(usr/bin/env\s+)?node', 'javascript'),
@@ -71,9 +80,17 @@ def classify_bytes(blob):
     if b'\x00' in blob[:4096]:
         return 'not-code', '', 'binary'
     text = blob[:MAX]
+    # A document is a document (measured 2026-12-31 14:08): 29 of the 139 files a content-based source gate refused were
+    # `.md`, because a fenced code block inside prose opens with `def` or `class` like source does. A markdown file is a
+    # record, not product source, and saying so here keeps that judgement in one place instead of in each gate.
+    if re.match(rb'\s*(#{1,6}\s|```|---\s*$)', text[:200]) or b'\n```' in text[:4000]:
+        return 'not-code', 'markdown', 'document'
     for rx, fam in DEC:
         if rx.search(text):
             return 'code', fam, 'decisive:' + rx.pattern.decode('utf-8','replace')[:24]
+    for rx, fam in STRONG_C:
+        if rx.search(text):
+            return 'code', fam, 'strong:' + fam
     scores = {}
     for fam, rxs in COMPILED.items():
         hits = sum(1 for rx in rxs if rx.search(text))
@@ -95,10 +112,13 @@ def classify_bytes(blob):
         return 'not-code', 'tsv', 'tab-separated-rows'
     if lines and all(l.count(b',') >= 1 for l in lines[:5]) and len(lines) >= 3:
         return 'not-code', 'csv', 'comma-separated-rows'
-    if PROSE.search(text) and len(WORDS.findall(text)) >= 8:
+    if not scores and PROSE.search(text) and len(WORDS.findall(text)) >= 8:
         return 'not-code', 'prose', 'word-density=%d' % len(WORDS.findall(text))
     if scores:
         fam = max(scores, key=lambda k: scores[k])
+        # One hit is a hint, not a verdict - unless the hint is a line-anchored shape and the file has a body. Measured
+        # 2026-12-31 14:10: a 556-byte `check-pins.py` scored one python pattern and came out `unknown`, and an unknown
+        # is a file the gate never judged.
         return 'unknown', fam, 'single-pattern-hit'
     return 'unknown', '', 'no-detector-fired'
 
