@@ -79,13 +79,17 @@ def packet_dirs_changed():
 
 
 def check(d):
-    path = ROOT / d / "TASK.md"
+    base = ROOT / d
+    if not base.is_dir():
+        base = pathlib.Path(d)          # an explicit path may be absolute: --changed names repo-relative dirs
+    path = base / "TASK.md"
     if not path.is_file():
-        path = ROOT / d / "SPEC.md"
+        path = base / "SPEC.md"
     if not path.is_file():
         return "no_task_file", ""
     text = path.read_text(encoding="utf-8", errors="replace")
-    own = d.split("/")[1]
+    m = BLOCK.search(str(d))
+    own = m.group(0) if m else d.rstrip("/").split("/")[-2]
     sec = acceptance_section(text)
     if sec is None:
         return "no_acceptance_section", ""
@@ -130,7 +134,9 @@ def main(argv):
     if bad and mode != "--all":
         for d, reason, head in bad:
             print("ACCEPTANCE_NAMES_DIR_RED %s %s%s" % (d, reason, (" head=%r" % head) if head else ""))
-        print("ACCEPTANCE_NAMES_DIR_OK ok=%d bad=%d scope=%s" % (len(targets) - len(bad), len(bad), mode))
+        # The last line of a red run says RED. It used to say _OK with bad=1, and the pusher reads the last
+        # line's verdict class: a gate that measured a refusal announced it with a pass word.
+        print("ACCEPTANCE_NAMES_DIR_RED ok=%d bad=%d scope=%s" % (len(targets) - len(bad), len(bad), mode))
         return 1
     if mode == "--all":
         for d, reason, head in bad[:5]:
