@@ -127,7 +127,8 @@ def main(argv):
         scope = "this tree"
     dirs = {d for d in dirs if os.path.isdir(d)}
     if not dirs:
-        print("CARD_MEASURED_AT_NOTHING no packet in %s, so this run measured no card" % scope)
+        print("CARD_MEASURED_AT_NOTHING packets=0 judged=0 scope=%s - no packet in this scope, so this run measured "
+              "no card; the same gate run without a scope judges the whole tree, which is why the scope is named here" % scope)
         return 0
     findings, judged, older = judge(dirs)
     for f in findings:

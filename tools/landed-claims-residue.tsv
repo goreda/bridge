@@ -1,6 +1,9 @@
 # Rows that broke one of check-landed-claims' rules before it was bound to prepush (main, 2026-12-31).
-# Key: card<TAB>sha256 of the row's exact text<TAB>note. A row that is edited drops its entry; the list may
-# only shrink, and every run prints what it still excuses.
+# Key: card<TAB>sha256 of the row's CLAIM (card, status, acceptance, verdict_source, verified_at)<TAB>note.
+# The key is the claim, not the bytes (main, 2026-12-31): a note or a wording edit keeps the entry, a
+# claim edit drops it, and a column appended to docs/DISPATCH.tsv drops nothing - measured, an empty
+# `build` column on all 1093 rows left this list intact. The list may only shrink, and every run prints
+# what it still excuses.
 # The four below are nothing-to-land rows with an empty verified_at: the state says the card has nothing to
 # land, and the state's own rule asks for the time its verdict was measured.
 implement-the-sub-file-paths-reader-is-called	7153f7d8892a9a5a76cd778c620b07062d997c5a988e1dab3d51b60cd9187f07	nothing-to-land with no verified_at, written before the gate was bound

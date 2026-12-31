@@ -260,7 +260,7 @@ run_gate() {
             # per-row line cannot stand in for a scope.
             _tail2=$(printf '%s\n' "$_out" | grep -v '^[[:space:]]*$' | tail -2)
             if ! printf '%s\n' "$_out" | grep -qE '_(NOTHING|NO_CUT|NO_CUT_PENDING|NO_SPEC)\b' \
-               && printf '%s\n' "$_tail2" | grep -qE '(^|[^a-z_])(judged|packets|rows|cards|checked|measured|files_read)=0([^0-9]|$)'; then
+               && printf '%s\n' "$_tail2" | grep -qE '(^|[^a-z_])(judged|packets|rows|cards|checked|measured|files_read|claims|cuts)=0([^0-9]|$)'; then
                 zero_scope=$((zero_scope + 1))
                 zeroscope_names="${zeroscope_names:-}${zeroscope_names:+,}$_gbase"
                 zeroscope_fields="${zeroscope_fields:-}${zeroscope_fields:+,}$_gbase:$(printf '%s\n' "$_tail2" | grep -oE '(judged|packets|rows|cards|checked|measured|files_read)=0' | tr '\n' '+' | sed 's/+$//')"
@@ -286,7 +286,7 @@ run_gate() {
             # so in its own counters, and being handed nothing twice is a fact about the scope, never a defect in the
             # gate. `scope_files=` on the line is push-wide context and is never the fire condition.
             _nm_own="nonempty"
-            if printf '%s\n' "$_tail_nm" | grep -qE '(^|[^a-z_])(judged|packets|rows|cards|checked|measured|files_read)=0([^0-9]|$)'; then
+            if printf '%s\n' "$_tail_nm" | grep -qE '(^|[^a-z_])(judged|packets|rows|cards|checked|measured|files_read|claims|cuts)=0([^0-9]|$)'; then
                 _nm_own="empty"
             fi
             notmeasured_pairs="${notmeasured_pairs:-}${notmeasured_pairs:+,}$_gbase:$_nm_reason:$_nm_own"

@@ -669,7 +669,8 @@ def main(argv):
         # gate that had measured correctly was read as "no verdict token". Same defect as a gate printing a count with
         # no verdict word - the verdict's place is a contract.
         note_manifest_only()
-        print(gate_line.nothing("CUT_QUEUED", "no cut in this run's diff and none stamped inside the window") + unseen
+        print(gate_line.nothing("CUT_QUEUED", "no cut in this run's diff and none stamped inside the window",
+                                cuts=0, judged=0) + unseen
               + ("" if not use_ref else " base=%s" % gatebase.resolve()))
         return 0
     cards = internal = 0

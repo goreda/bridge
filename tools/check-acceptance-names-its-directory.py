@@ -130,14 +130,15 @@ def main(argv):
         # Nothing to judge is not a refusal and not a pass: a push that adds no packet has no acceptance
         # section to read, and refusing it would stop work this rule has nothing to say about. The value
         # names itself so a reader cannot mistake it for a green.
-        print("ACCEPTANCE_NAMES_DIR_NOT_APPLICABLE scope=%s - no packet directory in scope, so nothing was measured and nothing was judged" % mode)
+        print("ACCEPTANCE_NAMES_DIR_NOT_APPLICABLE packets=0 judged=0 scope=%s - no packet directory in scope, so "
+              "nothing was measured and nothing was judged" % mode)
         return 0
     # --changed and explicit paths go through the same definition as the census (tools/card_identity.py): a directory
     # that carries no card identity is not a card whose acceptance can fail. Measured 2026-12-31 14:47: --changed read a
     # payload directory as a card and reddened it for `no_task_file`.
     targets = [d for d in targets if card_identity.is_card(pathlib.Path(d) if pathlib.Path(d).is_dir() else ROOT / d)[0]]
     if not targets:
-        print("ACCEPTANCE_NAMES_DIR_NOT_APPLICABLE scope=%s - no card directory in scope after the shared card definition, "
+        print("ACCEPTANCE_NAMES_DIR_NOT_APPLICABLE packets=0 judged=0 scope=%s - no card directory in scope after the shared card definition, "
               "so nothing was measured and nothing was judged" % mode)
         return 0
     bad = []

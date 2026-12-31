@@ -89,7 +89,8 @@ def main(argv):
             print("CUT_PACKET_RUNNABLE_RED %s has no run.sh, so the packet measures nothing" % d)
         return 1
     if not dirs:
-        print(gate_line.nothing("CUT_PACKET_RUNNABLE", "no new packet directory in this run's diff"))
+        print(gate_line.nothing("CUT_PACKET_RUNNABLE", "no new packet directory in this run's diff",
+                                packets=0, judged=0))
         return 0
     print(gate_line.ok("CUT_PACKET_RUNNABLE", len(dirs), unit="packets"))
     return 0
