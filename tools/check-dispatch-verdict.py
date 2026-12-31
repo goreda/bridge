@@ -261,12 +261,21 @@ def main():
         # every published cell except the Bridge pin columns is scanned for a hex fragment: twice tonight a
         # column was closed while another still carried one, and a check that watches one field watches nothing.
         pin_cols = {hdr.index(c) for c in ('card', 'packet_commit', 'superseded_packet_commit') if c in hdr}
+        # 2027-01-01 (the desk, after main landed check-landed-built's coordinate rule): the `build` cell now carries a
+        # run coordinate, because the sibling gate refuses a `green` that does not name the run it measured. Two gates
+        # asking one cell for opposite things is not a wording problem: a `run=<ref>` is a PIN POSITION, the same way
+        # packet_commit is, and it is masked here rather than the cell being rewritten to hide the coordinate. Prose
+        # hex in the same cell is still refused - only the token immediately after `run=` is exempt.
+        _build_i = hdr.index('build') if 'build' in hdr else None
         for j, cell in enumerate(cells):
             if j in pin_cols or j == li:
                 # the landing column is judged below, where its repository visibility is known: a hex there is a
                 # citation or an address, and a loop that refuses it first answers before the question is asked
                 continue
-            if re.search(r'(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{8,}(?![0-9a-f])', cell):
+            _scan = cell
+            if j == _build_i:
+                _scan = re.sub(r'run=([0-9a-f]{7,40}|refs/\S+)', 'run=<pin>', _scan)
+            if re.search(r'(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{8,}(?![0-9a-f])', _scan):
                 debt_or_finding(a.dispatch, n, card, 'CELL_HEX', cell, '%s carries %r' % (hdr[j], cell[:50]))
                 break
         # PIN_SHAPE: the two pin columns are exempt from CELL_HEX because a pin is meant to be a 40-hex commit id.

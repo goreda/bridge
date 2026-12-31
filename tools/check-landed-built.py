@@ -49,6 +49,7 @@ Exit: 0 = no finding, 1 = at least one finding, 3 = the build file is missing (n
 import argparse
 import io
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -70,6 +71,22 @@ AVAILABILITY = ('named', 'named-in-private-key', 'private-record')
 # for the thing the landing claims in the tree it claims. Different questions, different cells: a rewritten `build`
 # cell would delete a past measurement.
 MARKER_STATES = ('present', 'absent', 'not-measured', 'not-needed', 'not-asked')
+
+# 2027-01-01 (desk probe, main): a `green run=<value>` that carries any text satisfies a substring
+# test, so `run=nothing` read as a named run. A run is a COORDINATE or it is not a run: at least 7
+# hex characters (a sha, bare or inside <...>), or a refs/ path. Prose may surround it.
+COORD = re.compile(r'(?<![0-9a-f])[0-9a-f]{7,40}(?![0-9a-f])|refs/[^\s,;)]+|<[0-9a-f]{7,40}>')
+
+
+def coordinate(text):
+    m = COORD.search(text or '')
+    return m.group(0).lower() if m else ''
+
+
+def same_coordinate(a, b):
+    """Equal, or one is a prefix of the other (a 7-hex sha names the same tree as its full sha)."""
+    a, b = a.lower(), b.lower()
+    return bool(a) and bool(b) and (a in b or b in a)
 
 def read_tsv(path):
     rows, header = [], None
@@ -180,6 +197,22 @@ def judge(dispatch_rows, built_rows, cutoff, label, markers=None, owed=None):
             counted['built-red'] += 1
             continue
         if verdict in ('built', 'recorded'):
+            # 2027-01-01 (desk probe, main): a cell named `build` that no gate reads is prose wearing a
+            # measurement's name - and the day it disagrees with what_ran nobody notices. So the cell is
+            # read here too. Only COORDINATES are compared: the two records may legitimately say different
+            # things in words (one says what ran, the other what was seen), but the sha they name must be
+            # the same tree. An empty cell is not a finding: the built file answers for that row.
+            bcell = (r.get('build') or '').strip()
+            if bcell:
+                ccoord = coordinate(bcell)
+                wcoord = coordinate(b.get('what_ran') or '')
+                if not ccoord:
+                    findings.append('%s LANDED_BUILT_CELL_NO_COORDINATE %s build=%r: the cell says a build '
+                                    'happened and names no coordinate; a verdict about some tree is not a verdict '
+                                    'about this row\'s tree' % (label, card, bcell))
+                elif wcoord and not same_coordinate(ccoord, wcoord):
+                    findings.append('%s LANDED_BUILT_COORDINATE_MISMATCH %s build=%r vs what_ran names %s: the '
+                                    'words may differ, the coordinate may not' % (label, card, bcell, wcoord))
             counted[verdict] += 1
             continue
         # 2026-12-31 (desk cut, main): `not-asked` counts only the rows NOBODY ASKED. It used to be incremented here,
@@ -201,6 +234,13 @@ def judge(dispatch_rows, built_rows, cutoff, label, markers=None, owed=None):
             print('%s LANDED_BUILD_UNMEASURED %s build=%s' % (label, card, axis))
             continue
         if axis.startswith('green') and 'run=' in axis:
+            runval = axis.split('run=', 1)[1]
+            if not coordinate(runval):
+                findings.append('%s LANDED_BUILD_GREEN_RUN_NOT_A_COORDINATE %s build=%r: run= must name the tree '
+                                'the green was measured on - a sha (7+ hex, bare or in <...>) or a refs/ path; '
+                                'any other text is a green about no tree in particular' % (label, card, axis))
+                counted['not-asked'] += 1
+                continue
             counted['stated-green'] += 1
             print('%s LANDED_BUILD_GREEN %s build=%s' % (label, card, axis))
             continue
@@ -255,7 +295,27 @@ def selftest():
     cases.append(('a landed row that states build=unmeasured reason= is counted apart, not as not-asked',
                   d_ax % 'unmeasured reason=x', b_none, 0, 0, 1, 0))
     cases.append(('a landed row that states build=green run= is counted apart, not as not-asked',
-                  d_ax % 'green run=abc', b_none, 0, 0, 0, 1))
+                  d_ax % 'green run=abc1234', b_none, 0, 0, 0, 1))
+    # 2027-01-01 (desk probe, main): `run=` was a substring test - `run=nothing` read as a named run.
+    # The two arms below are the two directions: text that names no tree is red, a coordinate is green.
+    cases.append(('a green whose run= names no coordinate is red, and is not counted as stated',
+                  d_ax % 'green run=nothing', b_none, 1, 1, 0, 0))
+    cases.append(('a green whose run= is a refs/ path passes',
+                  d_ax % 'green run=refs/heads/lane/grain', b_none, 0, 0, 0, 1))
+    # 2027-01-01: a `build` cell on a row the built file already judged is read too. Words may differ,
+    # coordinates may not.
+    d_built = ('card\tdispatched_at\tstatus\tbuild\n'
+               'a\t2026-12-28T20:00:00+03:00\tlanded\t%s\n')
+    b_sha = ('card\ttree\tbuild\tmembership\twhat_ran\n'
+             'a\tgorav\tbuilt\twhole-target\tswift build rc=0 at abc1234, 31.9 s\n')
+    cases.append(('a built row whose cell names the same coordinate as what_ran passes',
+                  d_built % 'green run=abc1234 24 PASS', b_sha, 0, 0, 0, 0))
+    cases.append(('a built row whose cell names no coordinate is red',
+                  d_built % 'green product=x run=24 PASS', b_sha, 1, 0, 0, 0))
+    cases.append(('a built row whose cell names a different coordinate than what_ran is red',
+                  d_built % 'green run=def5678', b_sha, 1, 0, 0, 0))
+    cases.append(('a built row with an empty cell is not a finding: the built file answers for it',
+                  d_built % '', b_sha, 0, 0, 0, 0))
     cases.append(('a landed row with an empty build cell is still not-asked and still red',
                   d_ax % '', b_none, 1, 1, 0, 0))
     ok = True
