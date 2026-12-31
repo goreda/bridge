@@ -400,7 +400,6 @@ def _baseline_shrink(root, base_arg=None):
     return 0
 
 
-CARD_MARKERS = ("TASK.md", "SPEC.md", "SPEC.json", "LANDING.txt")
 FLAGS = {"--all", "--root", "--changed", "--write-baseline", "--base"}
 argv = sys.argv[1:]
 # An argument this gate does not understand is refused, never interpreted (rule 17, main 2026-12-23 13:09).
@@ -461,11 +460,7 @@ if changed:
                 _cand = _cand.parent
             if _chosen is None:
                 _chosen = root / "/".join(_parts[:3])
-            # IS IT A CARD (main, 2026-12-31 14:34). --changed fell back to packets/<stamp>/<name> for any changed path
-            # under packets/, so a payload subdirectory with no card identity was measured as a packet and demanded a
-            # MANIFEST.tsv - and giving it one made two other gates read it as a newly cut card. The marker set is the
-            # one cut-is-queued uses; a directory that carries none of these is not a card and is not this gate's.
-            if _chosen.is_dir() and any((_chosen / _m).is_file() for _m in CARD_MARKERS):
+            if _chosen.is_dir():
                 _dirs.add(_chosen)
     dirs = sorted(str(d) for d in _dirs)
     if not dirs:
