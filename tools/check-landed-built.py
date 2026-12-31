@@ -426,7 +426,8 @@ def main():
         print('LANDED_BUILT_RED landed_rows=%d findings=%d' % (total, len(findings)))
         return 1
     # The parts must sum to landed_rows, and the line says so by construction: built + recorded + stated_unmeasured
-    # (+ stated_green, printed only when a row carries it) + not_asked = landed_rows. `15` may not survive here.
+    # + stated_green + not_asked = landed_rows. `15` may not survive here, and neither may a part printed only when it
+    # is non-zero: a reader who does not see a field cannot tell "zero" from "absent" (main, 2026-12-31).
     # Every part on the line, always (main, 2026-12-31): a total that carries only some of its parts is an asserted
     # sum, and the day the code and the line disagree the line looks right. A reader must be able to add it up here.
     print('LANDED_BUILT_OK landed_rows=%d built=%d recorded=%d stated_unmeasured=%d stated_green=%d not_asked=%d '
