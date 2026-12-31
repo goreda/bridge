@@ -244,6 +244,7 @@ tools/	tools/test-place-row.py
 tools/	tools/test-prepush-verdict-refusal.py
 tools/	tools/test-prepush-zero-scope.py
 tools/	tools/test-push-record-path.py
+tools/	tools/test-queue-gates-nothing.py
 tools/	tools/test-queue-state-header.py
 tools/	tools/test-return-to-custody.sh
 tools/	tools/test-returns-arrived.py

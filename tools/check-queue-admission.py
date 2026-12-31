@@ -379,9 +379,13 @@ def main(argv):
         argv = [a for a in argv if a != "--ref"]
         dirs = argv[1:] or added_packets(root)
         if not dirs:
-            print("QUEUE_ADMISSION packets=0 judged=0 ok=0 red=0 legacy=0 by_patch=0 by_report=0 by_delivery=0")
             write_log(root, 0, 0, 0, 0, 0, 0, 0)
-            print("verdict=OK queue_admission packets=0 judged=0 ok=0 red=0 legacy=0 base=%s" % tree_id(root))
+            # AN EMPTY SCOPE IS NOT A PASS (main, 2026-12-31): a run that judged no packet prints what it looked for
+            # and what it found, and its verdict word says measured-nothing. It used to print verdict=OK over
+            # packets=0, which reads exactly like a clean run in the pass line.
+            print("QUEUE_ADMISSION_NOTHING_TO_MEASURE verdict=nothing packets=0 judged=0 ok=0 red=0 legacy=0 "
+                  "by_patch=0 by_report=0 by_delivery=0 base=%s - no packet in this scope, so nothing was admitted "
+                  "and nothing was refused" % tree_id(root))
             return 0
     else:
         dirs = argv[1:] or sorted(
@@ -486,6 +490,14 @@ def main(argv):
     # they get their own line and their own name, and the verdict line carries the code the process returns.
     print("QUEUE_ADMISSION_RECORD findings=%d oldest_h=%.1f - the refusal record this run wrote; bookkeeping, and it "
           "does not move the verdict, which reads red" % (findings, oldest_h))
+    if red == 0 and (ok + red + n_closed) == 0:
+        # The same rule one branch up: directories were read and none of them was judged, so this run measured
+        # nothing and says so instead of printing OK over judged=0.
+        print("QUEUE_ADMISSION_NOTHING_TO_MEASURE verdict=nothing packets=%d judged=0 ok=0 red=0 not_runnable=%d%s "
+              "legacy=%d base=%s - %d packet director%s read, none judged"
+              % (len(dirs), not_runnable, closed_part, legacy, tree_id(root), len(dirs),
+                 'y' if len(dirs) == 1 else 'ies'))
+        return 0
     print("verdict=%s queue_admission packets=%d judged=%d ok=%d red=%d not_runnable=%d%s legacy=%d base=%s exit=%d"
           % ("OK" if red == 0 else "RED", len(dirs), ok + red + n_closed, ok, red, not_runnable, closed_part, legacy,
              tree_id(root), 0 if red == 0 else 1))
