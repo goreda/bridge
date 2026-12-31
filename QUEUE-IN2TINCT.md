@@ -1855,3 +1855,9 @@ says so rather than cutting against an unattested snapshot.
 ## 2026-12-29 23:12 - in2-194 re-cut as implement-in2-194v2-surface-intent-consumer
 
 | implement-in2-194v2-surface-intent-consumer | `cut` | cut 2026-12-29 23:08 +03 in the 2312 batch as the re-cut of in2-194, which asked for a new file with no caller; this one asks for the named consumer of `decideSurfaceIntent` in the file that already decides it. The product patch travels to the lab over i2i and is not in the packet |
+
+## 2027-01-01 01:24 - G-066 filed as a card with no packet yet
+
+| card | state | why it is on the queue and what it is waiting for |
+| --- | --- | --- |
+| G-066-ten-bit-never-printed | `cut` | cut by main on 2027-01-01, card filed at `docs/cards/gorav/CARD-G-066.md` in goreda/instinct (6,615 B, 105 lines). It is on the queue because a card that says cut and sits on no queue row is a card nobody is working on, which is what `check-a-cut-has-an-owner.py` refused. No packet exists yet: the card names its own pins at the gorav tip and asks for a decode line, not for a file. Waiting for a packet to be cut against those pins, then a lab. |
