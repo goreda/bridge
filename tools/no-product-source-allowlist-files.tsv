@@ -234,10 +234,12 @@ tools/	tools/test-gatebase.py
 tools/	tools/test-land-patch-diff-kind.sh
 tools/	tools/test-migrate-product-names.py
 tools/	tools/test-place-row.py
+tools/	tools/test-prepush-verdict-refusal.py
 tools/	tools/test-push-record-path.py
 tools/	tools/test-queue-state-header.py
 tools/	tools/test-row-width.py
 tools/	tools/test-scan-packet-secrets.py
+tools/	tools/test-verdict-class.py
 tools/	tools/test-verdict-source-stamps.py
 tools/	tools/tests/bridge-privacy/clean/docs/note.md
 tools/	tools/tests/bridge-privacy/dirty/docs/home.md
@@ -289,6 +291,7 @@ tools/	tools/tests/spec-absolutes/contradictory/SPEC.md
 tools/	tools/tests/spec-absolutes/named/SPEC.md
 tools/	tools/tests/spec-absolutes/run.sh
 tools/	tools/tests/test-check-card-shape-three-lines.py
+tools/	tools/verdict-class.sh
 tools/	tools/verdict_source.py
 tools/	tools/verify-croupier.py
 tools/	tools/verify-origin.py
