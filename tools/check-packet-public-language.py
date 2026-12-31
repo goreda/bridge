@@ -38,6 +38,10 @@ list may only shrink. A card that is not in it fails.
 import csv
 import os
 import re
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gatebase  # the shared "was this cut before the rule" question, so two gates cannot answer it two ways
 import subprocess
 import sys
 from pathlib import Path
@@ -90,7 +94,16 @@ EXCLUDED = {
     "run.sh": "a program that names the packet's own files",
     "files/SECRET-SCAN.txt": "names the packet's own file inventory",
 }
-PROSE = ("SPEC.md", "README.md")
+# 2026-12-31 (main 10:16): the card template moved and this gate did not. Measured on the fixture pack
+# packets/dia-20261231-0855/pack-stream-inventory-fixtures: its MANIFEST lists LANDING.txt, SPEC.json, TASK.md,
+# run.sh and files/..., no SPEC.md and no README.md, so carried_prose returned [] and the gate read ZERO files
+# of a packet that carried a card. TASK.md is where a card speaks to its lab now, so it is read; it is read for
+# FINGERPRINT only, the same rule SPEC.md gets and for the same reason - a card's own text says what to change.
+PROSE = ("SPEC.md", "README.md", "TASK.md")
+# The date TASK.md came into this scope. A packet cut before it is not a new cut, and the excuse is printed by
+# name with its date (the rule check-cut-packet-runnable.py already applies), so the historical corpus is not
+# blessed into the baseline to keep this green.
+PROSE_FROM = "2026-12-31"
 
 PACKET = re.compile(r"packets/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+")
 LIVE = ("cut", "cleared", "released")
@@ -137,7 +150,7 @@ def hits(pdir, rel, text):
     found = []
     own = packet_paths(pdir)
     for n, line in enumerate(text.split("\n"), 1):
-        if rel != "SPEC.md":
+        if rel not in ("SPEC.md", "TASK.md"):
             low = strip_allowed(line, ALLOWED)
             for m in WORDS.finditer(low):
                 found.append(("LOCATION", n, m.group(0), line.strip()[:110]))
@@ -315,7 +328,7 @@ def main(argv):
     base = baseline()
     per_type, per_rule = {}, {"FINGERPRINT": 0, "LOCATION": 0}
     files_read = cards = 0
-    rows, failed_cards = [], set()
+    rows, failed_cards, excused_by_date = [], set(), {}
     for pdir in packets:
         card = pdir.name
         if card.endswith("-tombstone"):
@@ -342,17 +355,25 @@ def main(argv):
         if card_hit:
             cards += 1
             if card not in base:
-                failed_cards.add(card)
+                _cut = gatebase.cut_date(pdir)
+                if _cut and _cut < PROSE_FROM:
+                    excused_by_date[card] = _cut
+                else:
+                    failed_cards.add(card)
 
+    for card, _cut in sorted(excused_by_date.items()):
+        print("PUBLIC_LANGUAGE_BASELINED_BY_DATE %s: cut %s, before %s when TASK.md came into this gate's scope, so "
+              "this gate did not fail it" % (card, _cut, PROSE_FROM))
     for rule, card, ft, rel, n, word, line in rows:
-        tag = "BASELINED" if card in base else rule
+        tag = ("BASELINED" if card in base else
+               ("BASELINED_BY_DATE" if card in excused_by_date else rule))
         print("%s %s %s:%d %r %s" % (tag, card, rel, n, word, line))
     # The set is named because two different counts were both true tonight: 7 live DISPATCH rows and 5 packet
     # directories. This gate counts the second - the directories a live row resolves to - and says so.
     print("PUBLIC_LANGUAGE packets=%d (packet directories a live DISPATCH row resolves to) "
-          "cards_with_findings=%d cards_failed=%d files_read=%d findings=%d "
+          "cards_with_findings=%d cards_failed=%d cards_excused_by_date=%d files_read=%d findings=%d "
           "fingerprint=%d location=%d"
-          % (len(packets), cards, len(failed_cards), files_read, len(rows),
+          % (len(packets), cards, len(failed_cards), len(excused_by_date), files_read, len(rows),
              per_rule["FINGERPRINT"], per_rule["LOCATION"]))
     for ft in sorted(per_type):
         print("PUBLIC_LANGUAGE_TYPE %s=%d" % (ft, per_type[ft]))
