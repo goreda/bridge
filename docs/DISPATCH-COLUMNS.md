@@ -34,6 +34,15 @@
 26 columns, numbered from the header row of `docs/DISPATCH.tsv`. The row that appended a column appends its row here in the same commit; `tools/dispatch-columns.py --check` is what makes that true.
 <!-- END GENERATED COLUMNS -->
 
+## `docs/DISPATCH.tsv` is edited line by line, never through a csv round-trip
+
+A csv writer re-quotes cells on the way out, so a script that reads the file, changes fifteen cells and writes it back
+changes rows nobody touched: measured 2026-12-31, three rows came back with their quotes doubled while fifteen cells were
+being edited. The edit that is meant to touch one column touches that column: read the line, split on tab, replace the
+cell, join on tab. A tool that wants to prove it touched only what it meant compares the diff's line count to the number
+of cells it changed.
+
+
 
 The ledger is read by gates, by the desk and by two labs. A cell that holds free text cannot be filtered: nobody
 can say in advance what will come out of it, and twice on 2026-12-25 something did come out of one - a private

@@ -411,6 +411,9 @@ run_gate python3 tools/check-packet-manifest.py --changed || { echo "PREPUSH_REF
 # chain, not by hand: a product source outside files/ in a packet this push carries stops the push by name.
 run_gate python3 tools/check-packet-carries-base.py || { echo "PREPUSH_REFUSED check-packet-carries-base.py found a packet carrying product source outside files/, or a packet whose payload it cannot read; a hit is a stop"; exit 1; }
 run_gate python3 tools/check-cut-is-queued.py --ref || { echo "PREPUSH_REFUSED check-cut-is-queued.py --ref found a cut in this push whose card has no queue row; a card nobody queued is a card nobody is working on"; exit 1; }
+run_gate python3 tools/check-filter-claim.py || { echo "PREPUSH_REFUSED a document calls something filtered without naming both layers - a name filter cannot see inside a container"; exit 1; }
+run_gate python3 tools/test-check-filter-claim.py || { echo "PREPUSH_REFUSED the filter-claim gate's own proof fails - its arms are the only thing that keeps the word from being judged instead of the claim"; exit 1; }
+run_gate python3 tools/test-check-media-attachments.py || { echo "PREPUSH_REFUSED the container-attachment gate's own proof fails - an unreadable container must stay unmeasured, never clean"; exit 1; }
 run_gate python3 tools/dispatch-columns.py || { echo "PREPUSH_REFUSED the column table in docs/DISPATCH-COLUMNS.md is not the header row - run tools/dispatch-columns.py --write and put the table in this push"; exit 1; }
 run_gate python3 tools/test-dispatch-columns.py || { echo "PREPUSH_REFUSED the column table's own proof fails - a table nobody checks is a document, not a measurement"; exit 1; }
 run_gate python3 tools/test-queue-gates-nothing.py || { echo "PREPUSH_REFUSED the queue gates' empty-scope proof fails - a gate that prints OK over an empty scope reads as a pass in the line above"; exit 1; }

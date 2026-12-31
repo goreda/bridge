@@ -47,13 +47,23 @@ def main():
         ok2 = rc_dirty.returncode == 1 and 'MEDIA_ATTACHMENT ' in rc_dirty.stdout
         print(('OK  ' if ok1 else 'FAIL') + ' a container with no attachment is clean')
         print(('OK  ' if ok2 else 'FAIL') + ' a container with an embedded font is refused and named')
-        if not ok1 or not ok2:
+        # AN UNREADABLE CONTAINER IS NOT A CLEAN ONE (main, 2026-12-31 12:31). Without this arm `unmeasured=0` is a
+        # sentence nothing tests, and one day it is quietly false: a file ffprobe cannot read is exactly where an
+        # attachment would hide. A truncated container is the cheapest honest way to produce one.
+        broken = os.path.join(d, 'unreadable.mkv')
+        open(broken, 'wb').write(b'\x1a\x45\xdf\xa3' + b'not a real matroska body' * 8)
+        rc_broken = subprocess.run([sys.executable, CHECK, broken], capture_output=True, text=True)
+        ok3 = ('unmeasured=1' in rc_broken.stdout) and ('clean=0' in rc_broken.stdout)
+        print(('OK  ' if ok3 else 'FAIL') + ' an unreadable container is unmeasured, never clean')
+        if not ok1 or not ok2 or not ok3:
             print('clean_out=%s' % rc_clean.stdout.strip()[:300])
             print('dirty_out=%s' % rc_dirty.stdout.strip()[:300])
+            print('broken_out=%s' % rc_broken.stdout.strip()[:300])
             fails += 1
     finally:
         shutil.rmtree(d, ignore_errors=True)
-    print('checks=2 fails=%d' % fails)
+    print('checks=3 fails=%d' % fails)
+    print('MEDIA_ATTACHMENTS_TESTS_OK' if fails == 0 else 'MEDIA_ATTACHMENTS_TESTS_RED fails=%d' % fails)
     return 1 if fails else 0
 
 

@@ -54,6 +54,7 @@ tools/	tools/check-dispatch-verdict.py
 tools/	tools/check-enum-switches.py
 tools/	tools/check-feed-coordinates.py
 tools/	tools/check-field-comparisons.py
+tools/	tools/check-filter-claim.py
 tools/	tools/check-gate-artefacts.py
 tools/	tools/check-identity.sh
 tools/	tools/check-land-authority.py
@@ -205,6 +206,7 @@ tools/	tools/test-check-cut-packet-runnable.py
 tools/	tools/test-check-decls.py
 tools/	tools/test-check-dispatch-pins-debt.py
 tools/	tools/test-check-dispatch-verdict.py
+tools/	tools/test-check-filter-claim.py
 tools/	tools/test-check-gate-artefacts.py
 tools/	tools/test-check-kind-cell.py
 tools/	tools/test-check-landing-target-bridge.py
