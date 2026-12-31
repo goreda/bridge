@@ -218,6 +218,7 @@ tools/	tools/test-check-patch-queue-hunks.py
 tools/	tools/test-check-pins-carriage-ceiling.py
 tools/	tools/test-check-pins-carriage.py
 tools/	tools/test-check-placed.py
+tools/	tools/test-check-public-locators-depth.py
 tools/	tools/test-check-public-locators.py
 tools/	tools/test-check-queue-admission.py
 tools/	tools/test-check-queue-manifest-counts.py
