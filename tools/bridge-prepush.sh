@@ -218,7 +218,7 @@ not_measured=0
 nothing=0
 run_gate() {
     gates=$((gates + 1))
-    local _out _rc _last _class _g
+    local _out _rc _last _class _g _gbase _a
     _out=$("$@" 2>&1); _rc=$?
     [ -n "$_out" ] && printf '%s\n' "$_out"
     # A RUN THAT LEAVES NO VERDICT HAS NOT BEEN SHOWN TO MEASURE ANYTHING (main, 2026-12-31). Measured that night:
@@ -227,6 +227,12 @@ run_gate() {
     # those was read as a pass by the only reader there was. The class comes from tools/verdict-class.sh, which the
     # threshold can be measured against, and the refusal names the class it found.
     _g="${*##*/}"
+    # The NAME in the counter lines is the script's own basename (main, 2026-12-31): `${*##*/}` strips the directory
+    # from every argument and joins them, so the field read "python3 x.py" - an interpreter and a space, which made it
+    # unreadable as a list of gates. The refusal lines keep $_g, which names the whole command a reader would run.
+    _gbase=""
+    for _a in "$@"; do case "$_a" in *.py|*.sh) _gbase="$(basename "$_a")" ;; esac; done
+    [ -n "$_gbase" ] || _gbase="$(basename "$(printf '%s\n' "$@" | tail -1)")"
     _last=$(printf '%s\n' "$_out" | grep -v '^[[:space:]]*$' | tail -1)
     _class=$(sh tools/verdict-class.sh "$_last")
     case "$_class" in
@@ -245,15 +251,14 @@ run_gate() {
             fi ;;
         not-measured)
             not_measured=$((not_measured + 1))
-            notmeasured_names="${notmeasured_names:-}${notmeasured_names:+,}$_g" ;;
+            notmeasured_names="${notmeasured_names:-}${notmeasured_names:+,}$_gbase" ;;
     esac
     if printf '%s\n' "$_out" | grep -qE '_(NOTHING|NO_CUT|NO_CUT_PENDING|NO_SPEC)\b'; then
         nothing=$((nothing + 1))
         # A COUNT IS NOT A DIAGNOSIS (main, 2026-12-30 10:55): "two gates were not applicable" says nothing about which
         # two, and a count nobody can attribute is the same noise as a count with no population. The gate names itself,
         # and the name travels to the pass line and to the history.
-        _g="${*##*/}"
-        notapp_names="${notapp_names:-}${notapp_names:+,}$_g"
+        notapp_names="${notapp_names:-}${notapp_names:+,}$_gbase"
         _reason=$(printf '%s\n' "$_out" | grep -oE '[A-Z_]+_NOTHING[^:]*: [^.]*' | head -1 | cut -c1-140)
         notapp_reasons="${notapp_reasons:-}${notapp_reasons:+ | }${_g}: ${_reason:-no reason line printed}"
     fi
@@ -445,10 +450,11 @@ bash tools/land-next-offer.sh --repo "$root" || echo "LAND_QUEUE_OFFER_UNMEASURE
 # has an answer that does not depend on anyone remembering.
 notapp_file="${BRIDGE_NOT_APPLICABLE_LOG:-/workspace/bridge-rounds/GATES-NOT-APPLICABLE.tsv}"
 mkdir -p "$(dirname "$notapp_file")" 2>/dev/null || true
-[ -s "$notapp_file" ] || printf 'at\tbase\tgates_ran\tgates_not_applicable\tnames\thead\n' >> "$notapp_file" 2>/dev/null || true
+[ -s "$notapp_file" ] || printf 'at\tbase\tgates_ran\tgates_legacy_nothing_undercounts\tnames\thead\n' >> "$notapp_file" 2>/dev/null || true
 printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$(date -Iseconds)" "$(git rev-parse --short HEAD)" "$gates" "$nothing" \
     "${notapp_names:-none}" "$(git log -1 --format=%s | cut -c1-80)" >> "$notapp_file" 2>/dev/null || true
-echo "PREPUSH_OK gates_ran=$gates gates_not_applicable=$nothing gates_not_applicable_names=${notapp_names:-none} gates_not_measured=$not_measured gates_not_measured_names=${notmeasured_names:-none} history=$notapp_file - the exit reads the gates, and a "
+echo "PREPUSH_OK gates_ran=$gates gates_not_measured=$not_measured gates_not_measured_names=${notmeasured_names:-none} gates_legacy_nothing_undercounts=$nothing gates_legacy_nothing_undercounts_names=${notapp_names:-none} gates_legacy_nothing_undercounts_note=the-old-underscore-grep-undercounts-read-gates_not_measured history=$notapp_file - the exit reads the gates, and a "
 echo "  gates_not_measured counts runs that said NOTHING_TO_MEASURE, NOT_APPLICABLE or NOT_MEASURABLE: they are not passes, and they are not inside gates_ran's green"
-echo "  not-applicable count above zero means that many gates had nothing to judge: their lines name what they did not measure"
+echo "  gates_legacy_nothing_undercounts is the OLD grep and it undercounts: it matches only names ending exactly _NOTHING, because \\b does not hold after an underscore. It is kept, and named for its fault, so the question it answered can still be asked; gates_not_measured is the count to read"
+echo "  a gate that said it could not measure is named in gates_not_measured_names by its script basename, comma-joined"
 
