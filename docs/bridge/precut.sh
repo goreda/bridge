@@ -122,8 +122,19 @@ if [ -n "${PATCH_BASE_DIR:-}" ] && [ -n "$PKT_DIRS" ]; then
     [ -f "$d/files/card.patch" ] || continue
     base=$(awk -F'\t' 'NR==2{print $1}' "$d/files/pins.tsv" 2>/dev/null | grep -oE '[A-Za-z0-9_./-]+\.(swift|sh)' | head -1)
     bf="$PATCH_BASE_DIR/$(basename "${base:-none}")"
-    python3 tools/check-patch-overlap.py --base "$bf" "$d/files/card.patch"
-    case $? in 1) ovl=1 ;; 2) echo "PATCH_OVERLAP_UNMEASURED_NOTE $d (no base bytes for $base)" ;; esac
+    # 2026-12-31: the capture and the case cannot be two statements under `set -e`. `python3 ...` on its own is a
+    # statement whose status is the gate's, so rc=1 (an overlap finding) and rc=2 (no base bytes) killed the run here
+    # BEFORE the case could read them: on a cut that has a patch base, the overlap red never set ovl, the unmeasured
+    # note never printed, and the run ended with no PRECUT verdict line - the same defect as the check-public-coordinates
+    # line below, in the path that decides whether a card is cut. The status is captured on the guarded line, and a run
+    # that could not measure is a named not-run rather than a line nobody counts.
+    po_rc=0; python3 tools/check-patch-overlap.py --base "$bf" "$d/files/card.patch" || po_rc=$?
+    case $po_rc in
+      0) ;;
+      1) ovl=1 ;;
+      2) echo "PATCH_OVERLAP_UNMEASURED_NOTE $d (no base bytes for $base)"; notrun "check-patch-overlap.py:no base bytes for $base" ;;
+      *) echo "PATCH_OVERLAP_UNMEASURED_NOTE $d (the gate exited $po_rc)"; notrun "check-patch-overlap.py:exit=$po_rc" ;;
+    esac
   done
   [ "$ovl" -eq 0 ] || fail=1
 elif [ -z "$PKT_DIRS" ]; then
