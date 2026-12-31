@@ -2887,6 +2887,7 @@ the right path. Two commits, two pushes, and each one says what it is.
 Rule for the next withdrawal: withdraw first, replace second. Do not try to make one commit carry both, and do not
 write declarations for a packet that is being replaced rather than corrected.
 
-G-017 has landed, not pending: the parity gate and its negative control are on `goreda/gorav` main. The card text and
-that commit are on the private line; nothing in this tree carries a packet for it, and this line does not stamp it
-cut.
+G-017 has landed, not pending: what landed on `goreda/gorav` main is a MEASUREMENT - 5 PASS lines and two mutant
+negative controls, 4 and 5 mismatches - recorded in that tree. There is no gate there; a gate would be something that
+runs and can go red, and that tree has none. The card text and the commit are on the private line; nothing in this
+tree carries a packet for it, and this line does not stamp it cut.
