@@ -104,9 +104,22 @@ def main():
         cleared = [c for c in base.get(w, set()) if c not in unowned]
         for c in unowned:
             print('UNOWNED card=%s word=%s%s' % (c, w, ' NEW' if c in new else ''))
-        print('UNOWNED_COUNT word=%s rows=%d unowned=%d baseline=%d new=%d cleared=%d' %
-              (w, len(rw[w]), len(unowned), len(base.get(w, set())), len(new), len(cleared)))
+        if not rw[w]:
+            # 2027-01-02 (main): a word with no rows is not a measurement of zero. It printed
+            # `rows=0`, and prepush's zero-scope reader took that single field as the whole gate's
+            # scope, so a gate that had judged 27 rows was reported as passing over nothing. The
+            # word says so in words now, and the aggregate below is what a reader counts.
+            print('UNOWNED_COUNT word=%s population=none NOTHING_TO_MEASURE - no DISPATCH row carries this word today, so there is nothing here to judge' % w)
+        else:
+            print('UNOWNED_COUNT word=%s rows=%d unowned=%d baseline=%d new=%d cleared=%d' %
+                  (w, len(rw[w]), len(unowned), len(base.get(w, set())), len(new), len(cleared)))
         red += len(new)
+    total = sum(len(rw[w]) for w in WORDS)
+    print('UNOWNED_POPULATION rows=%d %s - rows is the sum over the three words, and it is the only number here that says whether this gate measured anything' %
+          (total, ' '.join('%s=%d' % (w, len(rw[w])) for w in WORDS)))
+    if not total:
+        print('UNOWNED_NOTHING_TO_MEASURE - no DISPATCH row carries any of the three words, so this gate judged nothing')
+        return 3
     if red:
         print('UNOWNED_RED new=%d - a card says it is cut or not landed and sits on no queue' % red)
         return 1
