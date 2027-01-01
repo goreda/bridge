@@ -43,7 +43,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import clearance_state as cs  # noqa: E402  (tools/ is the script directory)
 
 OPEN_STATUS = ('accepted-pending-landing', 'not-landed')
-LANDING_COLUMNS = ('landing_commit', 'landing_verified', 'landing_repo', 'landing_ref', 'landing_state')
+LANDING_COLUMNS = ('landing_commit', 'landing_verified', 'landing_repo', 'landing_ref', 'landing_state',
+                   'name_match', 'landing_evidence')
 SEP = '\x1f'
 RS = '\x1e'
 
@@ -182,12 +183,22 @@ def main(argv):
                 # the card stays open. The line exists so a reader can see the population the subject match missed.
                 body_only.sort()
                 body_hits.append((card, body_only[0][2], body_only[0][1], len(body_only)))
+                if 'name_match' in idx:
+                    cells[idx['name_match']] = 'body'
+            elif 'name_match' in idx:
+                cells[idx['name_match']] = 'none'
+            lines[n] = '\t'.join(cells)
             still_open.append(card)
             continue
         hits.sort()
         if len(hits) > 1:
             multi.append((card, len(hits)))
         date, sha, name, path = hits[0]
+        if 'name_match' in idx:
+            # What the scan measured, and nothing more: a name in a subject. `landing_state` is NOT written from a
+            # name match (main, 2027-01-01) - an empty landing_state says "not verified", and a cell filled to make
+            # a column look complete is worse than the empty cell.
+            cells[idx['name_match']] = 'subject'
         exists, refs = resolve(path, sha)
         if not exists:
             unresolvable.append((card, sha, name))
@@ -204,8 +215,6 @@ def main(argv):
             cells[idx['landing_repo']] = name
         if 'landing_ref' in idx:
             cells[idx['landing_ref']] = [r for r in refs if r.endswith('/main') or r.endswith('/master')][0]
-        if 'landing_state' in idx:
-            cells[idx['landing_state']] = state
         elif a.write:
             cells += [''] * (len(header) - len(cells))
         lines[n] = '\t'.join(cells)

@@ -34,8 +34,10 @@
 | 28 | `landing_repo` |
 | 29 | `landing_ref` |
 | 30 | `landing_state` |
+| 31 | `name_match` |
+| 32 | `landing_evidence` |
 
-30 columns, numbered from the header row of `docs/DISPATCH.tsv`. The row that appended a column appends its row here in the same commit; `tools/dispatch-columns.py --check` is what makes that true.
+32 columns, numbered from the header row of `docs/DISPATCH.tsv`. The row that appended a column appends its row here in the same commit; `tools/dispatch-columns.py --check` is what makes that true.
 <!-- END GENERATED COLUMNS -->
 
 ## `docs/DISPATCH.tsv` is edited line by line, never through a csv round-trip
