@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 GATE = os.path.join(HERE, 'check-returned-has-a-return.py')
 HDR = ['card', 'status', 'dispatched_at', 'packet_commit', 'card_file', 'verdict_source', 'receipt']
 fails = 0
+CHECKS = [0]
 
 
 def dg(text):
@@ -31,6 +32,7 @@ def dg(text):
 
 def arm(name, ok, detail=''):
     global fails
+    CHECKS[0] += 1
     print(('OK   ' if ok else 'FAIL ') + name + ('' if ok else ': ' + detail))
     if not ok:
         fails += 1
@@ -51,6 +53,38 @@ def build(root, old_digest_for_a):
     # the fixture's mistake, not the writer's
     open(os.path.join(d, 'tools', 'dispatched-at-debt.txt'), 'w', encoding='utf-8').write('row-a\t%s\n' % old_digest_for_a)
     return d
+
+
+def build_sibling(root):
+    """One card, two rows, two keys - both already in the debt file. The sibling case in one fixture."""
+    d = os.path.join(root, 'sibling')
+    os.makedirs(os.path.join(d, 'docs'), exist_ok=True)
+    os.makedirs(os.path.join(d, 'tools'), exist_ok=True)
+    rows = [
+        '\t'.join(['row-s', 'cut', '', 'c' * 40, 'docs/cards/s-one.md', '', '']),
+        '\t'.join(['row-s', 'cut', '', 'd' * 40, 'docs/cards/s-two.md', '', '']),
+    ]
+    open(os.path.join(d, 'docs', 'DISPATCH.tsv'), 'w', encoding='utf-8').write(
+        '\t'.join(HDR) + '\n' + '\n'.join(rows) + '\n')
+    open(os.path.join(d, 'tools', 'returned-no-return-debt.txt'), 'w', encoding='utf-8').write('')
+    open(os.path.join(d, 'tools', 'dispatched-at-debt.txt'), 'w', encoding='utf-8').write(
+        'row-s\t%s\nrow-s\t%s\n' % (dg('c' * 40 + '|docs/cards/s-one.md'), dg('d' * 40 + '|docs/cards/s-two.md')))
+    return d
+
+
+def rewrite_sibling_row(d):
+    """The approved cell rewrite: row-s's SECOND row moves to a new card_file, so its digest moves and its sibling's
+    does not. This is the shape that lost the sibling."""
+    path = os.path.join(d, 'docs', 'DISPATCH.tsv')
+    text = open(path, encoding='utf-8').read()
+    open(path, 'w', encoding='utf-8').write(text.replace('docs/cards/s-two.md', 'docs/cards/s-two-renamed.md'))
+
+
+def debt_rows(d, rel):
+    path = os.path.join(d, rel)
+    if not os.path.exists(path):
+        return 0
+    return len([ln for ln in open(path, encoding='utf-8').read().split('\n') if ln.strip() and not ln.startswith('#')])
 
 
 def run(d, *args):
@@ -86,10 +120,32 @@ def main():
         rc2, out2 = run(d)
         arm('the moved key itself is no longer counted', 'row-a' not in out2.split('RETURNED_NO_RETURN_RED')[0][-400:],
             out2[-200:])
+
+        # A CARD WITH TWO KEYS (main, 2027-01-01). The writer used to drop every line whose CARD was re-keyed, so a
+        # card carrying two keys lost its sibling and the next run reported the sibling as a NEW fault - a fault the
+        # writer created. This fixture is that case, and it stays here so the defect cannot come back quietly.
+        d2 = build_sibling(tmp)
+        rc, out = run(d2)
+        arm('a card with two keys is green before anything moves', rc == 0 and 'RETURNED_NO_RETURN_OK' in out,
+            'rc=%d %s' % (rc, out[-200:]))
+        rewrite_sibling_row(d2)
+        rc, out = run(d2)
+        arm('the re-keyed sibling reads as a moved key, not two faults', rc == 1 and 'new=1' in out,
+            'rc=%d %s' % (rc, out[-200:]))
+        rc, out = run(d2, '--write-debt')
+        kept = debt_rows(d2, 'tools/dispatched-at-debt.txt')
+        arm('the writer keeps the sibling line and adds the new key', kept == 2, 'lines=%d %s' % (kept, out[-300:]))
+        # the counter must equal what the file holds, not what the run read out of it: with the old writer the
+        # file held 1 line and total_after still printed 2, and an arm that asserts the literal 2 passes both.
+        arm('total_after equals the lines the file now holds', ('total_after=%d' % kept) in out,
+            'lines=%d %s' % (kept, out[-300:]))
+        rc, out = run(d2)
+        arm('the next run is green: the sibling did not become a new fault',
+            rc == 0 and 'RETURNED_NO_RETURN_OK' in out, 'rc=%d %s' % (rc, out[-200:]))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
-    print('checks=5 fails=%d' % fails)
+    print('checks=%d fails=%d' % (CHECKS[0], fails))
     print('DEBT_WRITER_TESTS_OK' if fails == 0 else 'DEBT_WRITER_TESTS_RED fails=%d' % fails)
     return 1 if fails else 0
 

@@ -163,13 +163,30 @@ def main():
             if keep:
                 old_text = path.read_text(encoding='utf-8') if path.exists() else ''
                 lines = [ln for ln in old_text.split('\n') if ln.strip()]
-                stale = {c for c, _ in keep}
-                lines = [ln for ln in lines if ln.split('\t')[0].strip() not in stale]
-                lines += ['%s\t%s' % (c, d) for c, d in keep]
+                # A DEBT KEY IS A PAIR, NOT A CARD (main, 2027-01-01). This dropped every line whose CARD was re-keyed
+                # in this run, so a card that carried two keys lost its sibling; the next run then reported the
+                # sibling as a NEW fault, and a fault the writer created is worse than the one it fixed. A line leaves
+                # the file only when its own (card, digest) pair is not live, and live is what this run wrote plus what
+                # the run already found in the file - `keep` alone is only this run's keys.
+                live = set(keep) | (seen if path == DEBT else seen_d)
+                lines = [ln for ln in lines
+                         if ln.startswith('#')
+                         or (ln.split('\t')[0].strip(), (ln.split('\t')[1].strip() if '\t' in ln else '')) in live]
+                present = {(ln.split('\t')[0].strip(), ln.split('\t')[1].strip())
+                           for ln in lines if '\t' in ln}
+                lines += ['%s\t%s' % (c, d) for c, d in keep if (c, d) not in present]
                 path.write_text('\n'.join(lines).rstrip('\n') + '\n', encoding='utf-8')
-        total = sum(len(v) for v in debt.values()) + sum(len(v) for v in debt_d.values())
-        print('DEBT_WRITTEN keys=%d refused=%d total_after=%d - every key this run wrote is printed above, so a '
-              'reader sees the growth instead of inferring it' % (added, refused, total))
+        # total_after counts what the FILES now hold, not what this run read out of them: the old number was the debt
+        # as read, so a run that wrote one key printed total_after=2 beside a file holding 1 line (main, 2027-01-01).
+        def _rows(p):
+            if not p.exists():
+                return 0
+            return len([ln for ln in p.read_text(encoding='utf-8').split('\n')
+                        if ln.strip() and not ln.startswith('#')])
+        total = _rows(DEBT) + _rows(DEBT_DISPATCHED)
+        print('DEBT_WRITTEN keys=%d refused=%d total_after=%d - every key this run wrote is printed above, and '
+              'total_after is counted from the two files as they now stand, so a reader sees the growth instead of '
+              'inferring it' % (added, refused, total))
         if refused:
             print('RETURNED_NO_RETURN_DEBT_WRITE_REFUSED refused=%d' % refused)
             return 1
