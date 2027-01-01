@@ -21,6 +21,15 @@ Rules:
   - the rows written before this contract are listed in tools/dispatch-verdict-baseline.txt; the list may only
     shrink. A row that still needs the exception is fine; a row that no longer needs it must leave the list, and
     a baseline left larger than the tree's need is its own finding.
+  - `card_file` is not text (main, 2027-01-01 15:56). A cell that opens with a path and states a byte size and a
+    line count makes a MEASURABLE claim, and it carries the queue ` @ <40-hex commit>` at its end: the gate reads
+    the blob at that commit, computes its sha256, and compares its size and line count with the cell's. The first
+    size/lines pair in the cell is the claim. Every queued row prints `card_file recomputed=... cell=...
+    match=yes|no`, and a disagreement is a finding - a summary is never written into a cell, it is recomputed from
+    the commit. A claim with no queue is CARD_FILE_NO_QUEUE, because numbers about bytes that nothing measures are
+    a sentence. The one thing this gate will not do is pretend: when the path is not in this repository at all, the
+    line says `match=n/a reason=path-not-in-this-repository` and the run counts it, so a fact this object set cannot
+    read is named rather than assumed.
 
 Exit 0 clean, 1 findings, 2 could not read its input.
 """
@@ -46,6 +55,46 @@ def split_status(cell):
     if m:
         return m.group(1), (m.group(2) if m.group(2) == 'unknown' else int(m.group(2)))
     return cell.strip(), None
+
+
+# 2027-01-01 (main, 15:56): the card_file cell was TEXT - 8 rows carried a path, a size and a line count, and
+# nothing read any of them. The ledger looked structural and had no gate behind that column. The queue is the form
+# that makes it structural: a path, the size and line count, and ` @ <40-hex commit>` at the end, so the gate can
+# open the bytes at that commit and compare instead of trusting the sentence.
+CARD_FILE_QUEUE = re.compile(r'\s+@\s+(\S+)\s*$')
+CARD_FILE_PATH = re.compile(r'^([^\s,]+)')
+CARD_FILE_PAIR = re.compile(r'([\d,]+)\s*B\b,\s*([\d,]+)\s*lines?\b')
+
+
+def parse_card_file(cell):
+    """What the cell claims, and what the gate is asked to open. One parser, four states:
+
+    empty      nothing written; no claim and no queue.
+    text       prose with no size-and-lines pair: a locator or a note, judged by the locator gate, not here.
+    claim      a path, a size and a line count with NO queue: the numbers are a claim nothing measures.
+    queued     the claim plus ` @ <commit>`: the gate recomputes it from the blob at that commit.
+    queue-shape / queue-no-claim  a queue that cannot be opened (not a 40-hex id) or that has nothing to compare.
+    """
+    text = cell.strip()
+    if not text:
+        return {'state': 'empty', 'path': '', 'size': None, 'lines': None, 'commit': ''}
+    m = CARD_FILE_PATH.match(text)
+    path = m.group(1) if m else ''
+    q = CARD_FILE_QUEUE.search(text)
+    commit = q.group(1) if q else ''
+    body = text[:q.start()] if q else text
+    pair = CARD_FILE_PAIR.search(body)
+    size = int(pair.group(1).replace(',', '')) if pair else None
+    lines = int(pair.group(2).replace(',', '')) if pair else None
+    if commit:
+        if not re.fullmatch(r'[0-9a-f]{40}', commit):
+            return {'state': 'queue-shape', 'path': path, 'size': size, 'lines': lines, 'commit': commit}
+        if size is None or lines is None:
+            return {'state': 'queue-no-claim', 'path': path, 'size': size, 'lines': lines, 'commit': commit}
+        return {'state': 'queued', 'path': path, 'size': size, 'lines': lines, 'commit': commit}
+    if size is not None and lines is not None:
+        return {'state': 'claim', 'path': path, 'size': size, 'lines': lines, 'commit': ''}
+    return {'state': 'text', 'path': path, 'size': None, 'lines': None, 'commit': ''}
 
 # 2026-12-30 (main, 11:33): `cut` was a missing WORD, not a made-up value - a card that is cut and has no return yet
 # had no state to stand in, so `unlanded` was used for it, which reads as "tried and did not land" and contradicted the
@@ -168,6 +217,19 @@ def main():
             if r.returncode == 0:
                 return True
         return False
+    def blob_at(sha, path):
+        """The bytes the queue names: the blob of `path` at `sha`, read out of the same object set `resolves` uses.
+
+        None means this object set cannot show those bytes at that commit - either the commit is not here or the path
+        is not in it. The caller decides which of the two is the row's fault, and says so in words on its line.
+        """
+        if len(sha) != 40 or any(c not in '0123456789abcdef' for c in sha.lower()):
+            return None
+        for d in trees:
+            r = subprocess.run(['git', '-C', d, 'cat-file', '-p', '%s:%s' % (sha, path)], capture_output=True)
+            if r.returncode == 0:
+                return r.stdout
+        return None
     no_commit_debt, no_commit_seen = {}, set()
     debt_path = pathlib.Path('tools/landed-no-landing-ref-debt.txt')
     if debt_path.exists():
@@ -237,6 +299,8 @@ def main():
     # 'shallow' (a --depth clone). Empty means the object set can answer and an unresolvable ref is the row's.
     blind = 'no-git-history' if not own_history else ('shallow' if shallow else '')
     findings, need, closed, unrecorded, short_rows = [], set(), 0, 0, 0
+    cf_queued, cf_ok, cf_na = 0, 0, 0
+    _cf_i = hdr.index('card_file') if 'card_file' in hdr else None
     VIS = repo_visibility()
     REACHABLE = sorted(reachable_ids())
     citations = 0
@@ -258,6 +322,59 @@ def main():
         card, landing = cells[0], cells[li].strip()
         status, _ = split_status(cells[ci])  # the count is read by tools/check-partial-return-is-counted.py
         verified = cells[vi].strip() if vi is not None and len(cells) > vi else ''
+        # card_file (main, 2027-01-01 15:56): the column is judged by the bytes, not by the sentence. The queue is read
+        # first, because the hex scan below must know that the token it is about to see is a PIN POSITION - the same
+        # narrow mask the build cell's `run=` got - and a mask is only safe when the thing it hides is judged here.
+        _cfq = {'state': 'empty', 'path': '', 'size': None, 'lines': None, 'commit': '', 'mask_at': None}
+        if _cf_i is not None and len(cells) > _cf_i:
+            _cfq = parse_card_file(cells[_cf_i])
+            _q = CARD_FILE_QUEUE.search(cells[_cf_i].strip())
+            if _q is not None and _cfq['state'] in ('queued', 'queue-shape', 'queue-no-claim'):
+                _cfq['mask_at'] = _q.start()
+            if _cfq['state'] == 'queue-shape':
+                findings.append('%s:%d CARD_FILE_QUEUE_SHAPE %s card_file ends with @ %r, which is not a 40-hex commit '
+                                'id: a queue is an address the gate opens, and a short id or a word cannot be opened'
+                                % (a.dispatch, n, card, _cfq['commit'][:40]))
+            elif _cfq['state'] == 'queue-no-claim':
+                findings.append('%s:%d CARD_FILE_QUEUE_NO_CLAIM %s card_file queues %s and states no size and line '
+                                'count to compare it with: the queue is a comparison, and a queue with nothing to '
+                                'compare measures nothing'
+                                % (a.dispatch, n, card, _cfq['commit'][:12]))
+            elif _cfq['state'] == 'queued':
+                cf_queued += 1
+                _blob = blob_at(_cfq['commit'], _cfq['path'])
+                if _blob is None:
+                    findings.append('%s:%d CARD_FILE_QUEUE_NO_BLOB %s card_file queues %s and %s is not in it: the '
+                                    'commit is not in this object set or the path is not in that commit, and either '
+                                    'way the cell is claiming bytes nothing here can show'
+                                    % (a.dispatch, n, card, _cfq['commit'][:12], _cfq['path']))
+                    print('card_file row=%d card=%s path=%s commit=%s recomputed=- cell=size=%d,lines=%d match=no '
+                          'reason=no-blob-at-that-commit' % (n, card, _cfq['path'], _cfq['commit'], _cfq['size'],
+                                                             _cfq['lines']))
+                else:
+                    _sha = hashlib.sha256(_blob).hexdigest()
+                    _size, _lines = len(_blob), _blob.count(b'\n')
+                    _match = (_size == _cfq['size'] and _lines == _cfq['lines'])
+                    print('card_file row=%d card=%s path=%s commit=%s recomputed=size=%d,lines=%d,sha256=%s '
+                          'cell=size=%d,lines=%d match=%s' % (n, card, _cfq['path'], _cfq['commit'], _size, _lines,
+                                                              _sha, _cfq['size'], _cfq['lines'],
+                                                              'yes' if _match else 'no'))
+                    if _match:
+                        cf_ok += 1
+                    else:
+                        findings.append('%s:%d CARD_FILE_QUEUE_MISMATCH %s card_file recomputed size=%d lines=%d at '
+                                        '%s and the cell says size=%d lines=%d'
+                                        % (a.dispatch, n, card, _size, _lines, _cfq['commit'][:12], _cfq['size'],
+                                           _cfq['lines']))
+            elif _cfq['state'] == 'claim':
+                if pathlib.Path(_cfq['path']).exists():
+                    findings.append('%s:%d CARD_FILE_NO_QUEUE %s card_file states %d B and %d lines for %s and carries '
+                                    'no @ <commit>: numbers about bytes that nothing measures are a sentence'
+                                    % (a.dispatch, n, card, _cfq['size'], _cfq['lines'], _cfq['path']))
+                else:
+                    cf_na += 1
+                    print('card_file row=%d card=%s path=%s commit=- recomputed=- cell=size=%d,lines=%d match=n/a '
+                          'reason=path-not-in-this-repository' % (n, card, _cfq['path'], _cfq['size'], _cfq['lines']))
         # every published cell except the Bridge pin columns is scanned for a hex fragment: twice tonight a
         # column was closed while another still carried one, and a check that watches one field watches nothing.
         pin_cols = {hdr.index(c) for c in ('card', 'packet_commit', 'superseded_packet_commit') if c in hdr}
@@ -279,6 +396,10 @@ def main():
             # `run=<hex>` in a build cell that asserts nothing and smuggle prose hex past the rule.
             if j == _build_i and cell.strip().startswith('green'):
                 _scan = re.sub(r'(?<![0-9a-z])run=([0-9a-f]{7,40}|refs/\S+)', 'run=<pin>', _scan, count=1)
+            # the card_file queue is the second PIN POSITION and no wider: only the queued token is masked, and only
+            # when the parser above judged it. A hex anywhere else in the same cell is still scanned.
+            if j == _cf_i and _cfq.get('mask_at') is not None:
+                _scan = cell.strip()[:_cfq['mask_at']] + ' @ <pin>'
             if re.search(r'(?<![0-9a-f])(?=[0-9a-f]*[a-f])[0-9a-f]{8,}(?![0-9a-f])', _scan):
                 debt_or_finding(a.dispatch, n, card, 'CELL_HEX', cell, '%s carries %r' % (hdr[j], cell[:50]))
                 break
@@ -491,9 +612,10 @@ def main():
         print(m)
     for f in findings:
         print(f)
-    print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d row_short=%d witnessed=%d superseded=%d superseded_unlevered=%d superseded_grandfathered=%d cell_debt=%d object_set=%s'
+    print('DISPATCH_VERDICT rows=%d closed=%d unrecorded=%d open=%d grandfathered=%d baseline=%d findings=%d row_short=%d witnessed=%d superseded=%d superseded_unlevered=%d superseded_grandfathered=%d cell_debt=%d card_file_queued=%d card_file_ok=%d card_file_na=%d object_set=%s'
           % (len([l for l in lines[1:] if l.strip()]), closed, unrecorded, len(need), len(need & set(baseline)), len(baseline), len(findings), short_rows, witnessed,
              superseded_seen['superseded'], superseded_seen['superseded-unlevered'], superseded_seen['grandfathered'], len(cell_debt_seen),
+             cf_queued, cf_ok, cf_na,
              ','.join(os.path.basename(os.path.abspath(d)) or d for d in trees) or 'NONE') + ' own_history=%s' % ('yes' if own_history else 'no'))
     # 2026-12-25 (main): bare pass token; the row count and the finding count go on the verdict line.
     # 2026-12-27: one verdict token per run. A run that could not measure may not also print OK - the two would be

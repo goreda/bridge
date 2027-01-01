@@ -171,6 +171,30 @@ Measured 2026-12-25: `landing_commit` is the only column with zero filled cells.
 `file_owner` on 1050, `verified_at` on 6, `cleared_by` on 4, `card_file` on 2. Those are sparse, not empty by
 design, and a sparse column is a different thing: it means the fact is recorded where it applies.
 
+## Column 20, `card_file`: the queue, not the sentence
+
+The file the lab was given. Until 2027-01-01 the cell was text: eight rows carried a path, a byte size and a line
+count and no tool read any of them, so the column looked structural with nothing behind it (OWED 32).
+
+A cell that states a byte size and a line count is a claim about bytes, and it carries the queue at its end:
+
+```
+<path>, <size> B, <lines> lines @ <40-hex commit>
+```
+
+`tools/check-dispatch-verdict.py` reads the blob at that commit, computes its sha256, and prints
+`card_file recomputed=size=...,lines=...,sha256=... cell=size=...,lines=... match=yes|no` for every queued row. A
+disagreement is `CARD_FILE_QUEUE_MISMATCH`; a claim with no queue is `CARD_FILE_NO_QUEUE`; a queue that is not a
+40-hex id is `CARD_FILE_QUEUE_SHAPE`. The first size/lines pair in the cell is the claim, so a cell that also records
+an earlier version states the current one first.
+
+One state is neither a pass nor a finding: when the path is not in this repository at all - the gorav cards filed in
+the private record - the run prints `match=n/a reason=path-not-in-this-repository` and counts it on the verdict line as
+`card_file_na`. Those rows keep their numbers and are named as unmeasured here rather than assumed measured.
+
+The queue token is exempt from the `CELL_HEX` scan and nothing else is: the mask is a pin position, the same narrow
+exemption the build cell's `run=` got, and a hex anywhere else in the same cell is still a finding.
+
 ## Column 21, `acceptance`: a written record, not a directory
 
 <!-- BEGIN GENERATED: acceptance values (docs/bridge/ACCEPTANCE-VALUES.tsv) -->

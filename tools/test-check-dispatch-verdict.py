@@ -18,9 +18,17 @@ Arms, all built on a minimal 23-column DISPATCH fixture:
      in a clone that CANNOT answer (shallow, no object set) -> NOT_MEASURED with its reason, never FAIL
   8. the same row with no .git under it                -> rc 3, NOT_MEASURABLE reason=no-git-history, never RED
   9. a cell finding in a tree with no history           -> still rc 1 RED: the reason word is not a blanket silence
+ 10. a queued card_file that agrees with the blob       -> rc 0, `card_file recomputed=... cell=... match=yes`
+ 11. the queue names the earlier commit of the file     -> rc 1, CARD_FILE_QUEUE_MISMATCH, with that commit's bytes
+ 12. the cell's byte count is not the blob's            -> rc 1, CARD_FILE_QUEUE_MISMATCH
+ 13. the size agrees, the line count does not           -> rc 1, CARD_FILE_QUEUE_MISMATCH
+ 14. a size and a line count with no queue              -> rc 1, CARD_FILE_NO_QUEUE
+ 15. a well-formed commit in no object set              -> rc 1, CARD_FILE_QUEUE_NO_BLOB
+ 16. a hex beside the queue in the same cell            -> rc 1, CELL_HEX: the mask is a pin position, not a cell
 
 Usage: tools/test-check-dispatch-verdict.py
 """
+import hashlib
 import os
 import shutil
 import subprocess
@@ -35,6 +43,7 @@ COLS = ['card', 'lab', 'dispatched_at', 'packet_commit', 'superseded_packet_comm
         'acceptance', 'not_run', 'baseline']
 fails = 0
 not_measured = 0
+CHECKS = [0]
 
 
 def row(card, status, reason, cleared_at="2026-12-29T11:20:00+03:00"):
@@ -78,6 +87,7 @@ def run(rows, cwd=None, extra=()):
 
 def arm(name, ok, detail=""):
     global fails
+    CHECKS[0] += 1
     print(("OK   %s" % name) if ok else ("FAIL %s: %s" % (name, detail)))
     if not ok:
         fails += 1
@@ -226,6 +236,97 @@ rc, out = run([_row_with_build("p2", "superseded", _lever,
 arm("a build cell that makes no green claim gets no mask, so the hex is refused",
     rc == 1 and "CELL_HEX" in out and "DISPATCH_VERDICT_RED" in out, "rc=%d %s" % (rc, out[-400:]))
 
-print("checks=%d fails=%d not_measured=%d" % (18, fails, not_measured))
+# THE card_file QUEUE (main, 2027-01-01 15:56, OWED 32). The cell was text: a path, a byte size and a line count
+# that no tool read, in a column that looked structural. The gate now opens the blob at the queued commit and compares.
+# Six ways of being wrong, each its own fixture, plus the control - and every arm asserts a DERIVED value (the size,
+# the line count, the sha256 of the bytes this test wrote), never a literal the broken version would also print: an arm
+# that only asserts `match=no` passes on a gate that never opened a blob.
+def _git(d, *args):
+    subprocess.run(['git', '-C', d, '-c', 'user.email=t@example.invalid', '-c', 'user.name=t'] + list(args),
+                   check=True, capture_output=True)
+
+
+CF_PATH = 'docs/cards/x.md'
+CF_V1 = 'first version of the card\nit has two lines\n'
+CF_V2 = 'first version of the card\nit has three lines now\nand a third\n'
+
+
+def _queue_repo(root):
+    """The card at two versions, so 'the wrong commit' has bytes to be wrong about."""
+    d = os.path.join(root, 'repo')
+    os.makedirs(os.path.join(d, 'docs', 'cards'))
+    _git(d, 'init', '-q')
+    open(os.path.join(d, CF_PATH), 'w', encoding='utf-8').write(CF_V1)
+    _git(d, 'add', '-A')
+    _git(d, 'commit', '-q', '-m', 'v1')
+    v1 = subprocess.run(['git', '-C', d, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    open(os.path.join(d, CF_PATH), 'w', encoding='utf-8').write(CF_V2)
+    _git(d, 'add', '-A')
+    _git(d, 'commit', '-q', '-m', 'v2')
+    v2 = subprocess.run(['git', '-C', d, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    return d, v1, v2
+
+
+def _run_queued(repo, cell):
+    cells = dict.fromkeys(COLS, "")
+    cells.update({'card': 'card-x', 'status': 'cut', 'card_file': cell})
+    p = os.path.join(repo, 'docs', 'DISPATCH.tsv')
+    open(p, 'w', encoding='utf-8').write("\t".join(COLS) + "\n" + "\t".join(cells[c] for c in COLS) + "\n")
+    r = subprocess.run([sys.executable, GATE, '--dispatch', p, '--baseline', os.path.join(repo, 'none.txt'),
+                        '--tree-path', repo], capture_output=True, text=True, cwd=repo)
+    return r.returncode, r.stdout + r.stderr
+
+
+_cf_tmp = tempfile.mkdtemp(prefix='card-file-queue-')
+try:
+    _repo, _v1, _v2 = _queue_repo(_cf_tmp)
+    _size, _lines = len(CF_V2.encode()), CF_V2.count('\n')
+    _sha = hashlib.sha256(CF_V2.encode()).hexdigest()
+    _v1size = len(CF_V1.encode())
+
+    def _cell(size, lines, commit, extra=''):
+        return '%s, %d B, %d lines%s @ %s' % (CF_PATH, size, lines, extra, commit)
+
+    rc, out = _run_queued(_repo, _cell(_size, _lines, _v2))
+    arm("a queued card_file that agrees with the blob is green, and the line carries the recomputed sha256",
+        rc == 0 and 'DISPATCH_VERDICT_OK' in out and 'match=yes' in out
+        and ('recomputed=size=%d,lines=%d,sha256=%s' % (_size, _lines, _sha)) in out,
+        "rc=%d %s" % (rc, out[-300:]))
+
+    rc, out = _run_queued(_repo, _cell(_size, _lines, _v1))
+    arm("the queue names the earlier commit of the same file: RED, with the bytes that commit carries",
+        rc == 1 and 'CARD_FILE_QUEUE_MISMATCH' in out and 'match=no' in out
+        and ('recomputed=size=%d,lines=%d' % (_v1size, CF_V1.count('\n'))) in out,
+        "rc=%d %s" % (rc, out[-300:]))
+
+    rc, out = _run_queued(_repo, _cell(_size + 7, _lines, _v2))
+    arm("the cell's byte count is not the blob's: RED",
+        rc == 1 and 'CARD_FILE_QUEUE_MISMATCH' in out
+        and ('cell=size=%d,lines=%d' % (_size + 7, _lines)) in out
+        and ('recomputed=size=%d,lines=%d' % (_size, _lines)) in out,
+        "rc=%d %s" % (rc, out[-300:]))
+
+    rc, out = _run_queued(_repo, _cell(_size, _lines + 1, _v2))
+    arm("the size agrees and the line count does not: still RED, because a check that stops at the first field it "
+        "compared is how a line count nobody reads stays wrong",
+        rc == 1 and 'CARD_FILE_QUEUE_MISMATCH' in out
+        and ('cell=size=%d,lines=%d' % (_size, _lines + 1)) in out,
+        "rc=%d %s" % (rc, out[-300:]))
+
+    rc, out = _run_queued(_repo, '%s, %d B, %d lines' % (CF_PATH, _size, _lines))
+    arm("a size and a line count with no queue: RED, because nothing measures a sentence",
+        rc == 1 and 'CARD_FILE_NO_QUEUE' in out, "rc=%d %s" % (rc, out[-300:]))
+
+    rc, out = _run_queued(_repo, _cell(_size, _lines, 'a' * 40))
+    arm("a well-formed commit in no object set this gate was given: RED",
+        rc == 1 and 'CARD_FILE_QUEUE_NO_BLOB' in out, "rc=%d %s" % (rc, out[-300:]))
+
+    rc, out = _run_queued(_repo, _cell(_size, _lines, _v2, extra=', taken at deadbeef01'))
+    arm("a hex beside the queue in the same cell is still CELL_HEX: the mask is a pin position, not a cell",
+        rc == 1 and 'CELL_HEX' in out and 'taken at deadbeef' in out, "rc=%d %s" % (rc, out[-300:]))
+finally:
+    shutil.rmtree(_cf_tmp, ignore_errors=True)
+
+print("checks=%d fails=%d not_measured=%d" % (CHECKS[0], fails, not_measured))
 print("SELFTEST_OK" if fails == 0 else "SELFTEST_FAILED")
 sys.exit(1 if fails else 0)
