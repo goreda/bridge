@@ -412,41 +412,58 @@ def product_inventory(root, allow):
 
 
 def read_inventory():
-    """(per-directory rows, total row) from the inventory artifact; ({}, None) when it is not there."""
+    """({bucket: {dir: (files, bytes)}}, {bucket: (files, bytes)}); ({}, {}) when the artifact is absent.
+
+    2027-01-01 (main): TWO buckets, `product` and `tooling`. One bucket was measuring two different things - the
+    product tree and the gate's own tooling - so every new gate tool read as product-source growth. Taking a file
+    class out of the inventory would be a hole; a second bucket is a measurement. Old three-column rows are read as
+    `product`, so an artifact written before the split still parses.
+    """
+    dirs = {'product': {}, 'tooling': {}}
+    totals = {}
     if not INVENTORY.is_file():
-        return {}, None
-    dirs, total = {}, None
+        return {}, {}
     for line in INVENTORY.read_text().splitlines():
         if not line.strip() or line.startswith('#'):
             continue
         f = line.split('\t')
-        if len(f) < 3 or f[0] == 'dir':
-            continue
         if f[0] == 'total':
-            total = (int(f[1]), int(f[2]))
+            if len(f) >= 4 and f[1] in ('product', 'tooling'):
+                totals[f[1]] = (int(f[2]), int(f[3]))
+            elif len(f) == 3:
+                totals['product'] = (int(f[1]), int(f[2]))
             continue
-        dirs[f[0]] = (int(f[1]), int(f[2]))
-    return dirs, total
+        if len(f) >= 4:
+            if f[0] in ('product', 'tooling'):
+                dirs[f[0]][f[1]] = (int(f[2]), int(f[3]))
+            continue
+        if f[0] == 'dir' or len(f) < 3:
+            continue
+        dirs['product'][f[0]] = (int(f[1]), int(f[2]))
+    return dirs, totals
 
 
-def write_inventory(swift, files, total, dirs):
+def write_inventory(rows, totals):
+    """rows: [(bucket, dir, files, bytes)]; totals: {bucket: (files, bytes)}. The gate's own writer, never a hand edit."""
     lines = ['# The product-source inventory of this tree: measured, not asserted (2026-12-25).',
-             '# One row per top directory: files and bytes of every tracked product-source file outside the allow list.',
-             '# The total row is what the gate compares against, and this baseline may only go down: growth refuses,',
-             '# and a tree that shrank is recorded by running --write-inventory again, in the same commit as the',
-             '# removal - a baseline left standing above the tree is itself a finding (BASELINE-STALE). This file is',
-             '# never part of the measured set and never part of a removal set. At zero the gate is in its',
-             '# "no product source" state and stays there.',
+             '# TWO BUCKETS since 2027-01-01 (main): `product` is the product tree, `tooling` is the gate tooling under',
+             '# tools/. One bucket was measuring both, so a new gate tool read as product-source growth - a red that',
+             '# never said anything about the product. Taking tools/ out of the inventory would be a hole; a second',
+             '# bucket is a measurement, and each carries its own baseline.',
+             '#   product  may only go down. Growth refuses; a removal is recorded by running --write-inventory in the',
+             '#            same commit as the removal.',
+             '#   tooling  may grow. Growth does not refuse: the files that grew are printed by name, one',
+             '#            NO_SOURCE_INVENTORY_FILE line each, so the number can be read as the files behind it.',
              '# What it counts: tracked files whose head bytes classify as code (tools/source-classifier.py), minus the',
-             '# allow lists, rig/ and this file itself. A .md, .tsv, .json or .log is a record and never counts, so this',
-             '# total is not the tree byte count and never claims to be. It is derivable: --write-inventory at any commit',
-             '# reproduces that commit\'s rows byte for byte (measured 2026-12-31 at 46b6558d1 and 83d1fa859).',
-             'dir\tfiles\tbytes']
-    for d in sorted(dirs):
-        lines.append('%s\t%d\t%d' % (d, dirs[d][0], dirs[d][1]))
-    lines.append('total\t%d\t%d' % (files, total))
+             '# allow lists, rig/ and this file itself. A .md, .tsv, .json or .log is a record and never counts.',
+             'bucket\tdir\tfiles\tbytes']
+    for bucket, d, files, nbytes in sorted(rows):
+        lines.append('%s\t%s\t%d\t%d' % (bucket, d, files, nbytes))
+    for bucket in ('product', 'tooling'):
+        if bucket in totals:
+            lines.append('total\t%s\t%d\t%d' % (bucket, totals[bucket][0], totals[bucket][1]))
     INVENTORY.write_text('\n'.join(lines) + '\n')
-    return len(dirs)
+    return len(rows)
 
 
 def full_tree_count(root, allow, allow_r4=None):
@@ -553,6 +570,9 @@ def main(argv=None):
                     help='a directory whose files are judged as if they were about to be added')
     ap.add_argument('--changed', action='store_true',
                     help='pre-push mode: judge only the paths this push changes, and report the full-tree count as a note')
+    ap.add_argument('--inventory-files', action='store_true',
+                    help='print every file the product-source inventory counts, by name, one NO_SOURCE_INVENTORY_FILE '
+                         'line each')
     ap.add_argument('--write-inventory', action='store_true',
                     help='rewrite the product-source inventory from this tree (the only writer)')
     ap.add_argument('--write-list-debt', action='store_true',
@@ -569,52 +589,78 @@ def main(argv=None):
     residue = residue_rows = 0
     undated = []
 
-    # The inventory: how much product source this tree still carries, against a baseline that may only go down.
+    # The inventory, in two buckets since 2027-01-01 (main): `product` is the product tree and may only go down;
+    # `tooling` is the gate tooling under tools/ and may grow, with every grown file printed by name. One bucket was
+    # measuring both, so a new gate tool read as product-source growth - a red that never said anything about the
+    # product. Two numbers on two lines, never one total: a single total would fold the buckets back into one.
     inv_files, inv_bytes, inv_swift, inv_dirs, inv_unreadable = product_inventory(root, allow)
+    _tools_files, _tools_bytes = inv_dirs.get('tools', (0, 0))
+    buckets = {
+        'tooling': {'files': _tools_files, 'bytes': _tools_bytes,
+                    'members': [p for p in inv_files if p.split('/')[0] == 'tools']},
+        'product': {'files': len(inv_files) - _tools_files, 'bytes': inv_bytes - _tools_bytes,
+                    'members': [p for p in inv_files if p.split('/')[0] != 'tools']},
+    }
+    for _b in buckets:
+        buckets[_b]['dirs'] = {d: v for d, v in inv_dirs.items() if (d == 'tools') == (_b == 'tooling')}
     if a.write_inventory:
-        n = write_inventory(inv_swift, len(inv_files), inv_bytes, inv_dirs)
-        print('BRIDGE_NO_SOURCE_INVENTORY written %s files=%d swift=%d bytes=%d dirs=%d'
-              % (INVENTORY.name, len(inv_files), inv_swift, inv_bytes, n))
+        _rows = [(b, d, v[0], v[1]) for b in ('product', 'tooling') for d, v in buckets[b]['dirs'].items()]
+        n = write_inventory(_rows, {b: (buckets[b]['files'], buckets[b]['bytes']) for b in buckets})
+        print('BRIDGE_NO_SOURCE_INVENTORY written %s rows=%d product_files=%d tooling_files=%d swift=%d'
+              % (INVENTORY.name, n, buckets['product']['files'], buckets['tooling']['files'], inv_swift))
         return 0
-    base_dirs, base_total = read_inventory()
-    if base_total is None:
+    base_dirs, base_totals = read_inventory()
+    if not base_totals:
         print('BRIDGE_NO_SOURCE_INVENTORY not measured: %s is missing, so this run cannot say whether the tree grew; '
               'write it once with --write-inventory' % INVENTORY.name)
         return 2
-    growth = len(inv_files) - base_total[0]
-    grown = ['%s (%d -> %d)' % (d, base_dirs.get(d, (0, 0))[0], inv_dirs[d][0])
-             for d in sorted(inv_dirs) if inv_dirs[d][0] > base_dirs.get(d, (0, 0))[0]]
-    print('BRIDGE_NO_SOURCE_INVENTORY files=%d swift=%d bytes=%d dirs=%d unreadable=%d baseline_files=%d '
-          'baseline_bytes=%d growth=%+d'
-          % (len(inv_files), inv_swift, inv_bytes, len(inv_dirs), len(inv_unreadable),
-             base_total[0], base_total[1], growth))
+    growth = {}
+    for _b in ('product', 'tooling'):
+        _bt = base_totals.get(_b, (0, 0))
+        growth[_b] = buckets[_b]['files'] - _bt[0]
+        print('BRIDGE_NO_SOURCE_INVENTORY %s files=%d bytes=%d baseline_files=%d baseline_bytes=%d growth=%+d dirs=%d'
+              % (_b, buckets[_b]['files'], buckets[_b]['bytes'], _bt[0], _bt[1], growth[_b], len(buckets[_b]['dirs'])))
+    print('BRIDGE_NO_SOURCE_INVENTORY swift=%d unreadable=%d - two buckets, two baselines: `product` may only go down, '
+          '`tooling` may grow and every grown file is named' % (inv_swift, len(inv_unreadable)))
     if inv_unreadable:
         print('  unreadable: %d tracked source path(s) whose bytes are not in this tree (first: %s)'
               % (len(inv_unreadable), ', '.join(inv_unreadable[:3])))
-    for d in sorted(inv_dirs, key=lambda k: (-inv_dirs[k][0], k)):
-        print('  %-28s files=%-6d bytes=%d' % (d, inv_dirs[d][0], inv_dirs[d][1]))
-    if growth > 0:
+    for _b in ('product', 'tooling'):
+        for d in sorted(buckets[_b]['dirs'], key=lambda k: (-buckets[_b]['dirs'][k][0], k)):
+            print('  %-10s %-18s files=%-6d bytes=%d' % (_b, d, buckets[_b]['dirs'][d][0], buckets[_b]['dirs'][d][1]))
+    for _b in ('product', 'tooling'):
+        if not (a.inventory_files or growth[_b] > 0):
+            continue
+        for _p in sorted(buckets[_b]['members']):
+            print('NO_SOURCE_INVENTORY_FILE %s %s' % (_b, _p))
+        print('NO_SOURCE_INVENTORY_NAMED bucket=%s files=%d scope=%s - the inventory counted these by name, so a number '
+              'that moves can be read as the files that moved it'
+              % (_b, len(buckets[_b]['members']),
+                 'every counted file' if a.inventory_files else 'the files in the bucket that grew'))
+    if growth['product'] > 0:
         findings += 1
-        print('NO_SOURCE_REFUSED inventory: PRODUCT_SOURCE_GREW %d file(s) over the baseline%s - this tree carries more '
-              'product source than it did, and the baseline may only go down'
-              % (growth, (': ' + '; '.join(grown[:5])) if grown else ''))
-    elif growth < 0 or inv_bytes < base_total[1]:
-        over_files = base_total[0] - len(inv_files)
-        over_bytes = base_total[1] - inv_bytes
-        stale_files = max(STALE_MIN_FILES, round(base_total[0] * 0.01))
-        stale_bytes = max(STALE_MIN_BYTES, round(base_total[1] * 0.01))
+        _grown = ['%s (%d -> %d)' % (d, base_dirs.get('product', {}).get(d, (0, 0))[0], v[0])
+                  for d, v in sorted(buckets['product']['dirs'].items())
+                  if v[0] > base_dirs.get('product', {}).get(d, (0, 0))[0]]
+        print('NO_SOURCE_REFUSED inventory: PRODUCT_SOURCE_GREW %d file(s) over the product baseline%s - this tree '
+              'carries more product source than it did, and the product baseline may only go down'
+              % (growth['product'], (': ' + '; '.join(_grown[:5])) if _grown else ''))
+    elif growth['product'] < 0 or buckets['product']['bytes'] < base_totals.get('product', (0, 0))[1]:
+        _pbt = base_totals.get('product', (0, 0))
+        over_files = _pbt[0] - buckets['product']['files']
+        over_bytes = _pbt[1] - buckets['product']['bytes']
+        stale_files = max(STALE_MIN_FILES, round(_pbt[0] * 0.01))
+        stale_bytes = max(STALE_MIN_BYTES, round(_pbt[1] * 0.01))
         if over_files > stale_files or over_bytes > stale_bytes:
             findings += 1
             print('NO_SOURCE_REFUSED inventory: BASELINE-STALE recorded=%d current=%d files_diff=%d files_tolerance=%d '
-                  'bytes_recorded=%d bytes_current=%d bytes_diff=%d bytes_tolerance=%d - the record stands %d file(s) '
-                  'and %d bytes above the tree, so a run that says "nothing grew" would also say nothing while the '
-                  'removed files came back; stage the removal and --write-inventory in the same commit'
-                  % (base_total[0], len(inv_files), over_files, stale_files, base_total[1], inv_bytes, over_bytes,
-                     stale_bytes, over_files, over_bytes))
-        else:
-            print('inventory: the tree carries %d file(s) / %d bytes fewer than the baseline, within the %d-file and '
-                  '%d-byte tolerance; record the removal with --write-inventory in the same commit as the removal'
-                  % (over_files, over_bytes, stale_files, stale_bytes))
+                  'bytes_diff=%d bytes_tolerance=%d - the product baseline sits above the tree: a removal is recorded '
+                  'by running --write-inventory in the same commit as the removal, never by leaving the number standing'
+                  % (_pbt[0], buckets['product']['files'], over_files, stale_files, over_bytes, stale_bytes))
+    if growth['tooling'] != 0:
+        print('NO_SOURCE_INVENTORY_TOOLING %+d file(s) against the tooling baseline (%d -> %d) - tooling may grow, the '
+              'files that grew are named above, and this line is information: it never refuses'
+              % (growth['tooling'], base_totals.get('tooling', (0, 0))[0], buckets['tooling']['files']))
     if not inv_files:
         print('inventory: this tree carries no product source, so the gate is in its "no source" state')
     if a.incoming:

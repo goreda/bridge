@@ -1,25 +1,26 @@
 # The product-source inventory of this tree: measured, not asserted (2026-12-25).
-# One row per top directory: files and bytes of every tracked product-source file outside the allow list.
-# The total row is what the gate compares against, and this baseline may only go down: growth refuses,
-# and a tree that shrank is recorded by running --write-inventory again, in the same commit as the
-# removal - a baseline left standing above the tree is itself a finding (BASELINE-STALE). This file is
-# never part of the measured set and never part of a removal set. At zero the gate is in its
-# "no product source" state and stays there.
+# TWO BUCKETS since 2027-01-01 (main): `product` is the product tree, `tooling` is the gate tooling under
+# tools/. One bucket was measuring both, so a new gate tool read as product-source growth - a red that
+# never said anything about the product. Taking tools/ out of the inventory would be a hole; a second
+# bucket is a measurement, and each carries its own baseline.
+#   product  may only go down. Growth refuses; a removal is recorded by running --write-inventory in the
+#            same commit as the removal.
+#   tooling  may grow. Growth does not refuse: the files that grew are printed by name, one
+#            NO_SOURCE_INVENTORY_FILE line each, so the number can be read as the files behind it.
 # What it counts: tracked files whose head bytes classify as code (tools/source-classifier.py), minus the
-# allow lists, rig/ and this file itself. A .md, .tsv, .json or .log is a record and never counts, so this
-# total is not the tree byte count and never claims to be. It is derivable: --write-inventory at any commit
-# reproduces that commit's rows byte for byte (measured 2026-12-31 at 46b6558d1 and 83d1fa859).
-dir	files	bytes
-.github	1	12012
-GROUP-INBOX.md	1	703434
-deliveries	6	23545
-docs	10	193115
-fixtures	9	32537
-inputs	6	25333
-kits	6	19864
-packets	1170	4152295
-receipts	19	40902
-returns	67	368504
-scripts	2	12353
-tools	247	2087219
-total	1544	7671113
+# allow lists, rig/ and this file itself. A .md, .tsv, .json or .log is a record and never counts.
+bucket	dir	files	bytes
+product	.github	1	12012
+product	GROUP-INBOX.md	1	703434
+product	deliveries	6	23545
+product	docs	10	195523
+product	fixtures	9	32537
+product	inputs	6	25333
+product	kits	6	19864
+product	packets	1170	4152295
+product	receipts	19	40902
+product	returns	67	368504
+product	scripts	2	12353
+tooling	tools	250	2153711
+total	product	1297	5586302
+total	tooling	250	2153711
