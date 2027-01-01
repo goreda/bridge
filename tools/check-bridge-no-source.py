@@ -618,8 +618,15 @@ def main(argv=None):
     for _b in ('product', 'tooling'):
         _bt = base_totals.get(_b, (0, 0))
         growth[_b] = buckets[_b]['files'] - _bt[0]
-        print('BRIDGE_NO_SOURCE_INVENTORY %s files=%d bytes=%d baseline_files=%d baseline_bytes=%d growth=%+d dirs=%d'
-              % (_b, buckets[_b]['files'], buckets[_b]['bytes'], _bt[0], _bt[1], growth[_b], len(buckets[_b]['dirs'])))
+        # 2027-01-01 (main): two numbers on one line, three apart, with no sentence saying why that is allowed, reads
+        # as a contradiction. The number is right and it was silent; this clause is the reason, on the same line.
+        _why = (' - growth is information for this bucket by design: a tooling file added is named below by path, and '
+                'the run does not refuse it, because tooling is machinery and not product source'
+                if _b == 'tooling' else
+                ' - growth refuses for this bucket: product source may only go down')
+        print('BRIDGE_NO_SOURCE_INVENTORY %s files=%d bytes=%d baseline_files=%d baseline_bytes=%d growth=%+d dirs=%d%s'
+              % (_b, buckets[_b]['files'], buckets[_b]['bytes'], _bt[0], _bt[1], growth[_b],
+                 len(buckets[_b]['dirs']), _why))
     # 2027-01-01 (main): `files=` alone does not say what it counts, so a reader of a diff sees "247" and supplies the
     # scope from memory. These three numbers say it: how many paths the index tracks in tools/, how many of them
     # classify as code, and how many the allow list drops - the last two are what turn "tracked" into "counted".

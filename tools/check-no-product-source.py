@@ -17,7 +17,14 @@ there are no shapes any more. Each row is one file:
 
     <sha256>\t<path>\t<reason>
 
-and the row excuses that path only while the bytes are the bytes the row names. Three outcomes, all counted on
+
+SELF-TEST STATE (measured 2027-01-01 on 72121c182, and on 15e0384c3 before it, with the same readings). `--self-test`
+ends with NO_PRODUCT_SOURCE_SELFTEST_FAIL and FIVE arms are red, by name: `unchanged_blessed`, `unseen_row`,
+`new_file_under_blessed_dir`, `marker_exemption` (unnamed_refused=False), `population_is_the_index`
+(tracked_counted=False). This is not a claim that the gate is broken and not a claim that it is fine: prepush does not
+run `--self-test`, so a red self-test can sit under a green NO_PRODUCT_SOURCE_OK line and nobody sees it. The count is
+five, not two - an earlier note in this repo's history said two and left three arms unnamed. Until each arm is either
+repaired or retired by name, this paragraph is the record.
 every run including the green one:
 
     excused   the path is in the table and its digest is the row's digest
