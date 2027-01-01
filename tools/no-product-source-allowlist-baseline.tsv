@@ -5,10 +5,13 @@
 # sha256 of the row itself (path, reason, scope): a count says a row grew, the digest says whether the
 # row it counts is the row that was decided on (main, 2027-01-01).
 # Growth refuses; shrinking is free and is recorded by running the same command again (main, 2026-12-30).
+# A row whose scope is `class` records `-` in the count column: a class has no count, so the column is
+# not a measurement for it and a file appearing under it moves nothing (main, 2027-01-01).
 tools/repair-legacy-bindings.py	1	a30c73e7b54190fbf205f27e6df09144463dfdd121bb114cc03a8ab5c482aad0
 tools/land-from-product.py	1	a4d4b80417e7ae801b51139bac7bb197ed87014b4bae5ac9a19d245ee5e8f6f2
 tools/test-land-from-product.py	1	ed41ca51df9a222baffc1d948fae80ad70d38a5674de3e40347c57afab834d5d
-tools/	324	610c4e3e5e1d79933a960b8152f5a1b482424c8664580a29407e8c20ef026735
+tools/tests/	50	1d0a94ca814e62533317d1cfe99d167fb48885cb7e393a5383870f2afabcc4ad
+tools/	-	7d0853a62c8b0ebdb7902eb087896314a1998cc85f0cd09fc767b320c48d5e06
 docs/	276	10090223575d9de97425e5b518823735e29894a6be4d67ba66c15ef298bbd5f2
 rig/	79	1a364e6137e95cf48f7d5c37a68ad4b64578afd52417f83c0100bc43e014b15e
 .github/	2	58e8dbad8b0eaf2609dfd23deb365fc6883e4c74ebd15c22e32b15755bcbf025

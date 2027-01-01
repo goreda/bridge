@@ -3,7 +3,8 @@
 tools/repair-legacy-bindings.py	the legacy-binding repair tool is a tool, not product source	guarded
 tools/land-from-product.py	the landing writer is a tool, not product source	guarded
 tools/test-land-from-product.py	the landing writer is a tool, not product source	guarded
-tools/	the bridge's own tools and gates: machinery, reviewed on every push, not product	guarded
+tools/tests/	the gates' own test fixtures: inputs written to fail a rule, not product source. No product code imports them (measured 2027-01-01: `import FixA|FixB|Fixtures` = 0 and no `bridge/tools/tests` reference in gorav, instinct, the delivery ref, kni, middots or middots-mailing). 50 files = 26 .swift + 2 .py + 18 .md + 2 .tsv + 2 .sh, and that 50 is a CAP: a new file here is red until the baseline is written again in the commit that adds it, because a fixture directory that grows without a decision is not a fixture	guarded
+tools/	the bridge's own tools and gates: a class, not a count - this directory carries no product source, so a new tool file moves no baseline, while a .swift or a product-using .py dropped here is still a finding	class
 docs/	the bridge's own documents and ledgers: paths, states and routing, which 2536 permits
 rig/	the rig's own harness
 .github/	the workflows that run the gates

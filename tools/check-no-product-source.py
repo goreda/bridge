@@ -60,7 +60,15 @@ ROOT = pathlib.Path(os.environ.get("CUT_ROOT") or pathlib.Path(__file__).resolve
 # What a row in the allow-list may excuse. A row is a path, a reason, and a class: without the class a prefix row
 # excused a source file by its address alone, which is how nine .metal files sat in this tree while this gate was
 # green (2026-12-30, measured). The classes are the gate's own two lists, plus "none" for a file that is neither.
-ALLOW_SCOPES = {"none", "guarded", "source"}
+ALLOW_SCOPES = {"none", "guarded", "source", "class"}
+# 2027-01-01 (main): `class` is the scope for a directory that carries no product source at all - the bridge's own
+# tools/ is the first one. A count-scoped row turned "a .py appeared under tools/" into an exemption increase, which
+# asserts that adding a tool file is a policy question about product source. It is not, and the counter made it one:
+# `EXEMPTION_GREW tools/ n=325 baseline=324` was the counter talking, not a leak. A class row therefore records no
+# count: it excuses a path only when this gate's own content test says the path is not product source, so a `.swift`
+# or a product-shaped `.py` dropped into tools/ is still a finding. What it excuses is printed on every run as a
+# measurement (EXEMPTED_BY_CLASS), never compared against a baseline, and a file that appears there moves neither
+# the baseline nor a decision.
 # 2026-12-30 (main): .metal joins the list. It is read as text and passed through the same byte rule as the
 # others, so a .metal that is not text falls to MEDIA_BYTES rather than counting as source.
 # The extension list is gone (2026-12-31): it answered "what is this file called" and three gates carried three
@@ -263,7 +271,8 @@ def load_allow(root):
         if scope not in ALLOW_SCOPES:
             errors.append("EXEMPTION_BAD_ALLOW_SCOPE %s:%d %r: the third column says %r, and a row may excuse only "
                           "%s (none = a file whose extension is not product source; guarded = .py/.swift as well; "
-                          "source = a source-shaped name as well)"
+                          "source = a source-shaped name as well; class = a directory that carries no product "
+                          "source at all, excused by content and never counted against a baseline)"
                           % (ALLOW, n, line[:70], scope, ", ".join(sorted(ALLOW_SCOPES))))
             continue
         rows.append((f[0].strip(), f[1].strip(), scope))
@@ -284,7 +293,11 @@ def allow_row_sha256(path, reason, scope):
 def load_allow_baseline(root, rows):
     """row -> (count, sha256) it was recorded at. A row with no recorded entry is recorded at (0, '') and may excuse
     nothing new until someone writes the number and the digest down. No rows means no baseline is needed: an empty
-    allow-list has nothing to grow."""
+    allow-list has nothing to grow.
+
+    A class row's count column is `-` and loads as None (2027-01-01, main): a class has no count to grow, so the
+    baseline records only the row's digest for it. The column is written by --write-allow-baseline, never by hand.
+    """
     if not rows:
         return {}, []
     p = pathlib.Path(root) / ALLOW_BASELINE
@@ -297,11 +310,13 @@ def load_allow_baseline(root, rows):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         f = line.split("\t")
-        if len(f) < 3 or not f[1].strip().isdigit() or not re.fullmatch(r"[0-9a-f]{64}", f[2].strip()):
-            return {}, ["EXEMPTION_BASELINE_BAD_ROW %s:%d %r: a row is path, count, sha256 - a baseline that records "
-                        "only a count cannot say whether the row it counts was edited"
+        if len(f) < 3 or not (f[1].strip().isdigit() or f[1].strip() == "-") \
+                or not re.fullmatch(r"[0-9a-f]{64}", f[2].strip()):
+            return {}, ["EXEMPTION_BASELINE_BAD_ROW %s:%d %r: a row is path, count (or `-` for a class row, which "
+                        "records no count), sha256 - a baseline that records only a count cannot say whether the row "
+                        "it counts was edited"
                         % (ALLOW_BASELINE, n, line[:70])]
-        out[f[0].strip()] = (int(f[1].strip()), f[2].strip())
+        out[f[0].strip()] = (int(f[1].strip()) if f[1].strip().isdigit() else None, f[2].strip())
     return out, []
 
 
@@ -364,7 +379,7 @@ def allow_class(rel, root=None):
     return "none"
 
 
-def allowed(rel, rows):
+def allowed(rel, rows, root=None):
     """A row that names this path excuses it; a prefix row excuses only the class it declares.
 
     2026-12-30 (main): the prefix rule ran before the extension test, so a product-source file dropped under an
@@ -382,6 +397,27 @@ def allowed(rel, rows):
             return row, reason, scope
         if not rel.startswith(row):
             continue
+        if scope == "class":
+            # A class row is a claim about the directory, not a blessing of every file in it (2027-01-01, main):
+            # the path is excused only when this gate cannot call it product source. Before this, a `.swift` under
+            # tools/ was excused by the prefix and only counted (prefix_hole tools/=243), never refused.
+            if root is None:
+                # No tree to read: the name is all there is, so a source-shaped name is refused rather than guessed
+                # clean. `.py` is not in that set, which is the point - a tool file is what the class exists for.
+                if pathlib.Path(rel).suffix.lower() in SOURCE_SHAPED_NAMES:
+                    continue
+                return row, reason, scope
+            if pathlib.Path(rel).suffix.lower() in TOOLING_LANGS:
+                # A tool file is the case the class exists for, so it is refused only when it uses the product -
+                # the one way a `.py` under tools/ becomes product source. Content the classifier calls `unknown`
+                # is excused here rather than folded into "source": a two-line tool reads as unknown, and refusing
+                # it would be the count talking again, which is the defect this row replaces.
+                if uses_product(root, rel):
+                    continue
+                return row, reason, scope
+            if is_product_source(rel, pathlib.Path(rel).name, root):
+                continue
+            return row, reason, scope
         if cls == "none" or scope == cls:
             return row, reason, scope
     return None
@@ -555,7 +591,7 @@ def scan(dirs, root):
             continue
         checked += 1
         sizes[rel] = f.stat().st_size
-        got = allowed(rel, allow)
+        got = allowed(rel, allow, root)
         if got:
             allowlisted += 1
             row = got[0]
@@ -563,7 +599,7 @@ def scan(dirs, root):
             per_row[row] = per_row.get(row, 0) + 1
             per_row_files.setdefault(row, []).append(rel)
             per_row_class[(row, cls)] = per_row_class.get((row, cls), 0) + 1
-            if row != rel and cls == "guarded":
+            if row != rel and cls == "guarded" and got[2] != "class":
                 # A GUARDED file excused by a prefix rather than by its own name: the machinery rule, and the
                 # hole it leaves. Counted per row so the number names what hides, not just how much.
                 prefix_hole += 1
@@ -707,6 +743,10 @@ def scan(dirs, root):
     for row, reason, scope in allow:
         n = per_row.get(row, 0)
         b, bdig = allow_base.get(row, (0, ""))
+        # A class row records `-` and loads as None: it has no count to grow or shrink, so the baseline holds only
+        # its digest. Reading the None as 0 here keeps the delta line arithmetic honest for the rows that do count.
+        if b is None:
+            b = 0
         dig = allow_row_sha256(row, reason, scope)
         allow_delta[row] = (n, b, n - b)
         if bdig and dig != bdig:
@@ -714,7 +754,7 @@ def scan(dirs, root):
             lines.append("EXEMPTION_ROW_EDITED %s baseline_sha256=%s found=%s (the exemption is a row and its sha256: "
                          "a row whose path, reason or scope was edited is a new decision, so it is written down again "
                          "with --write-allow-baseline in the commit that makes it)" % (row, bdig[:12], dig[:12]))
-        if n > b:
+        if scope != "class" and n > b:
             grew = sorted(p for p in per_row_files.get(row, []) if p not in base_files)
             if not grew:
                 grew = sorted(per_row_files.get(row, []))
@@ -728,7 +768,18 @@ def scan(dirs, root):
     for row, reason, scope in allow:
         n = per_row.get(row, 0)
         b, bdig = allow_base.get(row, (0, ""))
+        if b is None:
+            b = 0
         dig = allow_row_sha256(row, reason, scope)
+        if scope == "class":
+            # Printed as a measurement, not as a baseline: `n` is how many files this class excused on this commit,
+            # and it may rise or fall freely. What refuses here is the content test inside allowed(), not a count.
+            lines.append("EXEMPTED_BY_CLASS %s n=%d none=%d guarded=%d source=%d sha256=%s reason=%s (a class row: a "
+                         "directory that carries no product source, so a new tool file moves neither the baseline "
+                         "nor a decision; a source file dropped here is still a finding)"
+                         % (row, n, per_row_class.get((row, "none"), 0), per_row_class.get((row, "guarded"), 0),
+                            per_row_class.get((row, "source"), 0), dig[:12], reason))
+            continue
         lines.append("EXEMPTED_BY_PREFIX %s n=%d baseline=%d delta=%+d none=%d guarded=%d source=%d scope=%s "
                      "sha256=%s reason=%s"
                      % (row, n, b, n - b, per_row_class.get((row, "none"), 0),
@@ -925,6 +976,40 @@ def self_test():
     good = all(v for _n, v in res)
     print("SELFTEST allow_row_growth %s %s" % ("OK" if good else "FAIL", " ".join("%s=%s" % (n, v) for n, v in res)))
     ok = ok and good
+    # 8b. the class row (2027-01-01, main): a directory that carries no product source is a class, not a count. The
+    # two directions are the whole change - a second .py under it is GREEN with the baseline untouched, and a .swift
+    # is still refused, because the class says "no product source lives here", not "this path is blessed".
+    allow_cls = "machinery/\tthe bridge's own machinery, in this test tree\tclass\n"
+    _cdig = allow_row_sha256("machinery/", "the bridge's own machinery, in this test tree", "class")
+    py_body = 'import sys\nprint("harness")\n'
+    swift_body = "let n = 1\n"
+
+    def class_tree(extra=None):
+        tmp = tempfile.mkdtemp()
+        build(tmp, {"files/a/x.txt": body}, [], allow_rows=allow_cls,
+              allow_baseline="machinery/\t-\t%s\n" % _cdig)
+        m = pathlib.Path(tmp) / "machinery"
+        m.mkdir(parents=True, exist_ok=True)
+        (m / "harness.py").write_text(py_body, encoding="utf-8")
+        if extra:
+            (m / extra[0]).write_text(extra[1], encoding="utf-8")
+        return scan(["packets", "machinery"], tmp)
+
+    c, l, rc = class_tree()
+    class_at_start = rc == 0 and c["per_row"].get("machinery/", 0) == 1
+    c, l, rc = class_tree(("second.py", py_body))
+    class_growth_green = (rc == 0 and not any(x.startswith("EXEMPTION_GREW") for x in l)
+                          and c["per_row"].get("machinery/", 0) == 2)
+    c, l, rc = class_tree(("dropped.swift", swift_body))
+    class_refuses_source = rc == 1 and any(x.startswith("PRODUCT_SOURCE machinery/dropped.swift") for x in l)
+    c, l, rc = class_tree(("leaky.py", "import GorAV\n\nprint('tool that uses the product')\n"))
+    class_refuses_product_tool = rc == 1 and any(x.startswith("PRODUCT_SOURCE machinery/leaky.py") for x in l)
+    res = [("class_at_start", class_at_start), ("class_growth_green", class_growth_green),
+           ("class_refuses_source", class_refuses_source),
+           ("class_refuses_product_tool", class_refuses_product_tool)]
+    good = all(v for _n, v in res)
+    print("SELFTEST class_row_is_a_class %s %s" % ("OK" if good else "FAIL", " ".join("%s=%s" % (n, v) for n, v in res)))
+    ok = ok and good
     # 9. the population is the index, not the disk. Both directions, because one direction is what made the count
     # move in the first place: an untracked file must not move it, a `git add`ed one must.
     with tempfile.TemporaryDirectory() as tmp:
@@ -968,9 +1053,15 @@ def main(argv):
                "# tools/no-product-source-allowlist.tsv, the number of files that row excused on that commit AND the",
                "# sha256 of the row itself (path, reason, scope): a count says a row grew, the digest says whether the",
                "# row it counts is the row that was decided on (main, 2027-01-01).",
-               "# Growth refuses; shrinking is free and is recorded by running the same command again (main, 2026-12-30)."]
+               "# Growth refuses; shrinking is free and is recorded by running the same command again (main, 2026-12-30).",
+               "# A row whose scope is `class` records `-` in the count column: a class has no count, so the column is",
+               "# not a measurement for it and a file appearing under it moves nothing (main, 2027-01-01)."]
         for row, reason, scope in rows:
-            out.append("%s\t%d\t%s" % (row, counts["per_row"].get(row, 0), allow_row_sha256(row, reason, scope)))
+            # A class row records no count: `-` says the column is not a measurement for this row, so nobody reads a
+            # `0` as "nothing is excused there". The digest is still recorded, because editing the row's path,
+            # reason or scope is still a new decision (2027-01-01, main: the tools/ exemption is a class).
+            recorded = "-" if scope == "class" else "%d" % counts["per_row"].get(row, 0)
+            out.append("%s\t%s\t%s" % (row, recorded, allow_row_sha256(row, reason, scope)))
         (ROOT / ALLOW_BASELINE).write_text("\n".join(out) + "\n", encoding="utf-8")
         files_header = ["# Generated - do not hand-edit. Written by:",
                      "#     python3 tools/check-no-product-source.py --write-allow-baseline",
@@ -978,7 +1069,12 @@ def main(argv):
                      "# every path that row excused. The count file refuses growth; this list names the file that",
                      "# caused it, which is why the two are written by one command and never by a hand."]
         files_out = list(files_header)
-        for row, _reason, _scope in rows:
+        for row, _reason, scope in rows:
+            if scope == "class":
+                # A class row is left out of the file list for the same reason it records no count: the list exists to
+                # name the file that made a row grow, and a class row cannot grow. Listing its files here would move a
+                # tracked file on every new tool file, which is the same defect in a different column.
+                continue
             for rel in sorted(counts["per_row_files"].get(row, [])):
                 files_out.append("%s\t%s" % (row, rel))
         (ROOT / ALLOW_BASELINE_FILES).write_text("\n".join(files_out) + "\n", encoding="utf-8")
