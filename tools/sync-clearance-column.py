@@ -26,6 +26,7 @@ unsupported claims: one was a real defect and is fixed, and two are rows the key
 """
 import argparse
 import csv
+import io
 import pathlib
 import re
 import sys
@@ -276,9 +277,17 @@ def main():
     if a.check:
         print("CLEARANCE_COLUMN rows=%d mismatches=%d" % (len(rows) - 1, bad))
         return 1 if bad else 0
+    original = open(DISPATCH, encoding="utf-8").read().split("\n")
+    buf = io.StringIO()
+    w = csv.writer(buf, delimiter="\t", lineterminator="\n")
+    w.writerows(rows)
+    written = buf.getvalue().split("\n")
+    # A row whose clearance changes is a row whose line changes, and a legacy cell on that line loses the binding
+    # the column gate knows. The writer normalizes it (or moves the binding) before the file lands.
+    written, legacy = cs.carry_legacy(original, written)
     with open(DISPATCH, "w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerows(rows)
+        f.write("\n".join(written))
+    print(cs.legacy_report("CLEARANCE_WRITE", legacy))
     counts = {}
     for r in rows[1:]:
         counts[r[col]] = counts.get(r[col], 0) + 1

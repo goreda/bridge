@@ -24,6 +24,8 @@ import hashlib
 import os
 import sys
 
+import clearance_state as cs  # tools/ is the script directory
+
 COLUMNS = None
 
 
@@ -60,6 +62,10 @@ def main():
         print("verdict=GAP landing_row card=%s reason=no-baseline-column base=none" % a.card)
         return 2
     before = hashlib.sha256(open(a.dispatch, "rb").read()).hexdigest()[:12]
+    # The row this writes may carry a legacy cell. The write changes the row's line, so the legacy binding the
+    # column gate knows is about to point at a line that no longer exists: the writer brings the cell up to the
+    # contract here (or moves the binding), so the gate does not go red for a reason unrelated to the landing.
+    original = list(lines)
 
     verified = "witnessed" if ("fail=0" in a.witness and "RECEIPT" in a.witness.upper()) else "landed-unverified"
     hit = 0
@@ -86,6 +92,7 @@ def main():
     if hit > 1:
         print("verdict=RED landing_row card=%s reason=%d-rows base=%s" % (a.card, hit, before))
         return 1
+    lines, legacy = cs.carry_legacy(original, lines)
     if a.write:
         tmp = a.dispatch + ".tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
@@ -94,6 +101,7 @@ def main():
         after = hashlib.sha256(open(a.dispatch, "rb").read()).hexdigest()[:12]
     else:
         after = before
+    print(cs.legacy_report("LANDING_WRITE", legacy))
     print("verdict=OK landing_row card=%s commit=%s verified=%s base=%s after=%s write=%s"
           % (a.card, a.commit, verified, before, after, "yes" if a.write else "dry-run"))
     return 0

@@ -273,3 +273,62 @@ verdict for every file in it only when the target has no `exclude:` and no `sour
 A word joins this vocabulary when the desk needs to COUNT it, not when it needs to DESCRIBE it. `declined-at-base` and
 `pushed-unbuilt` are counted every night and join. A one-off event keeps its own sentence in the row and does not
 become a word unless the desk will total it.
+
+## Shared columns: their declared shape
+
+<!-- written by hand, 2027-01-01; the machine-readable form is docs/DISPATCH-COLUMN-SHAPES.tsv and
+     tools/check-column-shapes.py holds every row to it. This section is the prose a reader needs;
+     the TSV is what the gate reads. -->
+
+Eleven columns are read by eleven or more scripts (`docs/CELL-READERS.tsv`). A column read by that
+many gates is not a cell, it is a contract: its shape is declared once, in
+`docs/DISPATCH-COLUMN-SHAPES.tsv`, and one test holds every row to it. A word joins a vocabulary
+only by editing that file, which is the point - a word that arrives by being typed is a word nobody
+declared.
+
+| column | what it means | legal shape | written by |
+| --- | --- | --- | --- |
+| `card` | the card or row id; a file name appears where the row was opened from a file | letters, digits, `. _ + -`, no leading punctuation | the seat that opens the row |
+| `status` | where the row is in its life | the 21-word vocabulary in the spec | desk |
+| `packet_commit` | the commit that carries the packet | 7-40 hex, or empty; 15 rows that carried prose at the base commit keep it (named, counted, never written again) | croupier |
+| `dispatched_at` | when the request left the desk | ISO 8601 with `+HH:MM`; 280 rows that were like that at the base commit keep it (279 write the offset without a colon, 1 is a bare date) | desk |
+| `integrator` | who lands it | free text, no tabs | desk |
+| `landing_commit` | the commit the work landed in | 7-40 hex, or empty | croupier |
+| `target_tree` | which tree the work lands in | `gorav`, `middots`, `gor`, `bridge`, `instinct`, `kni`, or `goreda/<tree> [main]` | desk |
+| `verdict_source` | what the verdict rests on: a named measurement, not a word | free text, no tabs | desk |
+| `acceptance` | the row's acceptance state | the 14-word vocabulary in the spec | desk |
+| `landing_verified` | whether the landing was verified, and how | `unmeasured`, `witnessed`, `yes`, `no`, `recorded`, or empty | desk |
+| `lab` | which lab or seat the request went to | letters, digits, spaces, `.+()-` | desk |
+
+The test is red when a row breaks a declared shape, and it counts legacy values apart instead of
+failing them.
+
+Legacy means *this row was like that at the base commit*, not *this shape exists*. The base is
+`9f1d0eee2`; `docs/DISPATCH-COLUMN-LEGACY.tsv` names each legacy cell by the sha256 of the row line
+it sat on, and the test allows a legacy value only where that exact row carried it then. A row
+written after the base may only use the declared shape: write `+HH:MM`, not `+HHMM`, and write the
+commit, not `packet=<hex> unnamed`. A shape-keyed exemption would let a new row wear the exemption,
+raise the legacy counter and leave every gate green, which is a bypass with a receipt.
+
+The base is a commit, so a legacy row that is edited stops being legacy: its line changes, its
+sha256 no longer matches, and its old value is red until the row is rewritten in the declared shape.
+That is the intent - a row you touch is a row you bring up to the contract.
+
+Editing a legacy row brings it up to the contract; when a tool does the editing, the tool does the
+normalizing, and the gate is not loosened. Three writers rewrite ledger rows in place -
+`tools/sync-clearance-column.py`, `tools/write-landing-row.py`, `tools/return-to-custody.py` - and
+all three aim at rows that carry legacy cells: of the 295 legacy rows, 292 still have no
+`returned_at`, all 295 have no `landing_commit`, and 205 are in the clearance writer's live set.
+Measured before the fix: one landing write on a legacy row turned the column gate red for a reason
+that had nothing to do with the landing, which is how a gate stops being read. So each writer calls
+`clearance_state.carry_legacy` as it moves a row, which either normalizes the legacy value into the
+declared shape or, when the value cannot be normalized without inventing one, moves that row's
+binding to the new line. A binding is moved, never created, so the count can fall and cannot grow.
+Measured after: the clearance sync normalizes 8 cells and stays green; a landing on a `+HHMM` row
+normalizes and stays green; a landing on the bare-date row carries its binding and stays green.
+
+The `normalize` column of the spec says how each legacy shape is brought up: `+HHMM` gains its
+colon, `packet=<hex> unnamed` becomes the commit the column means. Two values have no lossless form -
+the bare date and the `no-packet:` prose - so those two rows keep their binding until a person writes
+them, and no tool invents a time or a commit for them. Re-basing the legacy
+baseline is an explicit act: regenerate the file at a new commit and say so in the row's `verdict_source`.

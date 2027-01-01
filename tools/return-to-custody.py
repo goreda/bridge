@@ -38,6 +38,8 @@ import sys
 import tempfile
 import time
 
+import clearance_state as cs  # tools/ is the script directory
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOKEN = pathlib.Path(os.path.expanduser("~/.vault/github-goreda-pat-instinct-workers-classic-repo-no-expiratio-bc119e/password"))
 DEFAULT_URL = "https://github.com/goreda/returns-custody"
@@ -108,6 +110,7 @@ def set_returned_at(card, stamp, dispatch_path, note):
         return 2
     path = pathlib.Path(dispatch_path) if dispatch_path else (ROOT / "docs" / "DISPATCH.tsv")
     lines = path.read_text(encoding="utf-8").split("\n")
+    original = list(lines)
     header = lines[0].split("\t")
     if "returned_at" not in header:
         print("DISPATCH_NO_COLUMN %s carries no returned_at column, so the arrival cannot be written" % path)
@@ -129,7 +132,11 @@ def set_returned_at(card, stamp, dispatch_path, note):
         return 0
     f[col] = stamp
     lines[target] = "\t".join(f)
+    # The row about to move may carry a legacy cell: normalize it here, or move its binding, so the column gate
+    # does not redden a returned_at write for a reason that has nothing to do with the arrival.
+    lines, legacy = cs.carry_legacy(original, lines)
     path.write_text("\n".join(lines), encoding="utf-8")
+    print(cs.legacy_report("RETURN_WRITE", legacy))
     print("DISPATCH_RETURNED_AT card=%s returned_at=%s row=%d note=%s" % (card, stamp, target + 1, note))
     return 0
 

@@ -846,3 +846,9 @@ rig/swift-check/	rig/swift-check/stubs/WebKit/WebKit.swift
 rig/swift-check/	rig/swift-check/stubs/XCTest/XCTest.swift
 rig/swift-check/	rig/swift-check/stubs/os/os.swift
 rig/swift-check/	rig/swift-check/swiftcheck.py
+tools/	tools/cell-readers.py	623625938458af2a0593cd7ac014d7cbc8df1086302402c53ff697a516c33a87
+tools/	tools/check-column-shapes.py	0b6fad8ae104b4acb75b54f6dbcb3a7fd653575166cf2fd610a0f72ab631048a
+tools/	tools/test-legacy-carry.py	529458e1479897c54aea258f127fa361aa99d1dc97381d28d5f53be47edb785d
+docs/	docs/CELL-READERS.tsv	0ed88b8087abc076ecc7dec9e0ce9c092c0df1df2ab47532cef915f320ec5729
+docs/	docs/DISPATCH-COLUMN-LEGACY.tsv	db8124d049e7143e141ad7119f71ffc258aaca49553c4771aafda9046bddfccc
+docs/	docs/DISPATCH-COLUMN-SHAPES.tsv	3743cc4dffe240e80d6a1d20464d3fd9962fcc6b07104354216f50473a977070
