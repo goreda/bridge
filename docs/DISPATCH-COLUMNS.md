@@ -31,8 +31,11 @@
 | 25 | `writer` |
 | 26 | `returned_at` |
 | 27 | `build` |
+| 28 | `landing_repo` |
+| 29 | `landing_ref` |
+| 30 | `landing_state` |
 
-27 columns, numbered from the header row of `docs/DISPATCH.tsv`. The row that appended a column appends its row here in the same commit; `tools/dispatch-columns.py --check` is what makes that true.
+30 columns, numbered from the header row of `docs/DISPATCH.tsv`. The row that appended a column appends its row here in the same commit; `tools/dispatch-columns.py --check` is what makes that true.
 <!-- END GENERATED COLUMNS -->
 
 ## `docs/DISPATCH.tsv` is edited line by line, never through a csv round-trip
@@ -356,3 +359,18 @@ colon, `packet=<hex> unnamed` becomes the commit the column means. Two values ha
 the bare date and the `no-packet:` prose - so those two rows keep their binding until a person writes
 them, and no tool invents a time or a commit for them. Re-basing the legacy
 baseline is an explicit act: regenerate the file at a new commit and say so in the row's `verdict_source`.
+
+## Boundary cases the product-source gate counts as PRODUCT_SOURCE, and why that count is right
+
+Two findings in `tools/no-product-source-debt.tsv` sit at the edge: they are not copies of a product file, and they
+are not excused either. The debt list is content-addressed, so the record of why lives here rather than as an
+allow-list row - an allow-list row would turn a content decision into a path rule and would keep excusing the path
+after the bytes changed (main, 2027-01-01).
+
+| path | sha256 at 2027-01-01 | why it is counted, and why it stays |
+| --- | --- | --- |
+| `returns/in2-3/refgen.py` | `9090ac448e296c8eef7340dd614fcf0e529fa5fdb04e0f675add5224818006f6` | an independent reference implementation of a public algorithm (ST 2084 PQ / mask array), written to measure the product, not a copy of product source; the gate counts it as PRODUCT_SOURCE and that count is correct - the record is the reason, not an exemption |
+| `returns/in2-P2/refgen.py` | `63c10c67eda78f931ce15185d61baa7338585e88fa3a498526617664ccbdaa2f` | an independent reference implementation of a public algorithm (ST 2084 PQ / mask array), written to measure the product, not a copy of product source; the gate counts it as PRODUCT_SOURCE and that count is correct - the record is the reason, not an exemption |
+
+The file bytes are not touched to carry this note: a one-line comment in either file changes its sha256, and a debt
+row whose digest moves is a new finding, not a covered one.
