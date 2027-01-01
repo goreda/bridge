@@ -620,6 +620,15 @@ def main(argv=None):
         growth[_b] = buckets[_b]['files'] - _bt[0]
         print('BRIDGE_NO_SOURCE_INVENTORY %s files=%d bytes=%d baseline_files=%d baseline_bytes=%d growth=%+d dirs=%d'
               % (_b, buckets[_b]['files'], buckets[_b]['bytes'], _bt[0], _bt[1], growth[_b], len(buckets[_b]['dirs'])))
+    # 2027-01-01 (main): `files=` alone does not say what it counts, so a reader of a diff sees "247" and supplies the
+    # scope from memory. These three numbers say it: how many paths the index tracks in tools/, how many of them
+    # classify as code, and how many the allow list drops - the last two are what turn "tracked" into "counted".
+    _trk = [r for r in tracked(root) if r.split('/')[0] == 'tools']
+    _code = [r for r in _trk if is_code_file(root, r)]
+    _dropped = [r for r in _code if r in allow]
+    print('BRIDGE_NO_SOURCE_INVENTORY_SCOPE bucket=tooling tracked=%d code=%d dropped_by_allow=%d counted=%d - the '
+          'counted number is what the baseline holds, and the three before it are what it is made of'
+          % (len(_trk), len(_code), len(_dropped), buckets['tooling']['files']))
     print('BRIDGE_NO_SOURCE_INVENTORY swift=%d unreadable=%d - two buckets, two baselines: `product` may only go down, '
           '`tooling` may grow and every grown file is named' % (inv_swift, len(inv_unreadable)))
     if inv_unreadable:
