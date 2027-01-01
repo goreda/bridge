@@ -319,6 +319,14 @@ The base is a commit, so a legacy row that is edited stops being legacy: its lin
 sha256 no longer matches, and its old value is red until the row is rewritten in the declared shape.
 That is the intent - a row you touch is a row you bring up to the contract.
 
+A hand edit is still an edit: two hand changes to `docs/DISPATCH.tsv` (the `landing_repo` form and moving the
+landing sha to the private record) changed 21 rows without carrying their bindings, and the gate went red on all 21
+with nothing wrong in the values. The gate was right; the edit was the fault. `tools/repair-legacy-bindings.py`
+repairs that class: it asks the gate's own question (which rows carry a legacy value with no binding), pairs each
+with an orphaned binding on (column, value), and moves it. The value has to be equal to pair, so a repair cannot
+change one, and the baseline is never re-seeded - 295 entries before, 295 after. Any future hand edit either carries
+its binding or runs this tool; the two columns that moved by hand now go through a tool as well.
+
 Editing a legacy row brings it up to the contract; when a tool does the editing, the tool does the
 normalizing, and the gate is not loosened. Three writers rewrite ledger rows in place -
 `tools/sync-clearance-column.py`, `tools/write-landing-row.py`, `tools/return-to-custody.py` - and

@@ -3,6 +3,7 @@
 # run from the repository root. It records, per row of tools/no-product-source-allowlist.tsv,
 # every path that row excused. The count file refuses growth; this list names the file that
 # caused it, which is why the two are written by one command and never by a hand.
+tools/repair-legacy-bindings.py	tools/repair-legacy-bindings.py
 tools/land-from-product.py	tools/land-from-product.py
 tools/test-land-from-product.py	tools/test-land-from-product.py
 tools/	tools/acceptance-transitions.py
