@@ -7,12 +7,16 @@ hand and nobody ran it, and `docs/review/CARD-LANDINGS.tsv` stopped on 2026-12-1
 could reach the ledger at all. A reader of the ledger was not blind; the bridge never made the measurement.
 
 What it does: for every row that is open (accepted-pending-landing / not-landed) and carries no landing_commit,
-search each product repo for a commit whose SUBJECT names the card, and write what resolves:
+search each product repo for a commit that names the card - the subject first, then the body - and write what resolves:
 
-    landing_commit    the commit that names the card
+    landing_commit    the commit whose SUBJECT names the card
     landing_verified  `resolved` - the only value this tool writes, because the only thing it measured is that
                       the commit exists and a remote branch carries it. It is not `witnessed`: nothing was run.
     landing_repo      which repo the commit is in, so the next reader does not have to guess the tree
+
+A card named only in a commit BODY is printed as LANDING_BODY_MATCH with match=body and is NOT written: a mention
+is not a landing, and the card stays open. The body pass exists so the scan's population is the population this
+tool claims to search, not so that a number comes out (2027-01-01, main).
 
 A sha that does not resolve, or resolves only on a local branch that no remote carries, is NEVER written. That is
 the gate `1234567` was missing: the column's rule is a shape, and a shape accepts a commit that does not exist.
@@ -41,6 +45,7 @@ import clearance_state as cs  # noqa: E402  (tools/ is the script directory)
 OPEN_STATUS = ('accepted-pending-landing', 'not-landed')
 LANDING_COLUMNS = ('landing_commit', 'landing_verified', 'landing_repo', 'landing_ref', 'landing_state')
 SEP = '\x1f'
+RS = '\x1e'
 
 
 def git(repo, *args):
@@ -48,16 +53,22 @@ def git(repo, *args):
 
 
 def index(repo):
-    """[(sha, date, subject)] for every commit this clone can see, newest first."""
-    out = git(repo, 'log', '--all', '--format=%H' + SEP + '%ci' + SEP + '%s')
+    """[(sha, date, subject, body)] for every commit this clone can see, newest first.
+
+    2027-01-01 (main): the scan matched the subject only, and the ledger scan then answered 0 landed while the
+    audit arm answered 19 for the same 32 cards - because these product commits name the change in the subject and
+    the card in the body. A tool that says it looks for a card and looks in one field is measuring a smaller
+    population than it claims. Both fields are read now, and every hit says which field it came from.
+    """
+    out = git(repo, 'log', '--all', '--format=%H' + SEP + '%ci' + SEP + '%s' + SEP + '%b' + RS)
     if out.returncode != 0:
         return None, (out.stderr or 'git log failed').strip().splitlines()[:1]
     rows = []
-    for line in out.stdout.split('\n'):
-        if not line.strip():
+    for record in out.stdout.split(RS):
+        if not record.strip():
             continue
-        parts = line.split(SEP, 2)
-        if len(parts) == 3:
+        parts = record.lstrip('\n').split(SEP, 3)
+        if len(parts) == 4:
             rows.append(tuple(parts))
     return rows, None
 
@@ -138,7 +149,7 @@ def main(argv):
     i_card, i_status = header.index('card'), header.index('status')
     idx = {c: header.index(c) for c in LANDING_COLUMNS if c in header}
 
-    landed, still_open, unresolvable, branch_hits, multi = [], [], [], [], []
+    landed, still_open, unresolvable, branch_hits, multi, body_hits = [], [], [], [], [], []
     for n, line in enumerate(lines):
         if n == 0 or not line.strip():
             continue
@@ -152,12 +163,19 @@ def main(argv):
             continue
         if cells[idx['landing_commit']].strip():
             continue
-        hits = []
+        hits, body_only = [], []
         for name, path, rows in repos:
-            for sha, date, subj in rows:
+            for sha, date, subj, body in rows:
                 if card and card in subj:
                     hits.append((date, sha, name, path))
+                elif card and card in body:
+                    body_only.append((date, sha, name, path))
         if not hits:
+            if body_only:
+                # A card named in a commit BODY is a mention, not a landing: the write path does not take it, and
+                # the card stays open. The line exists so a reader can see the population the subject match missed.
+                body_only.sort()
+                body_hits.append((card, body_only[0][2], body_only[0][1], len(body_only)))
             still_open.append(card)
             continue
         hits.sort()
@@ -186,7 +204,6 @@ def main(argv):
             cells += [''] * (len(header) - len(cells))
         lines[n] = '\t'.join(cells)
         landed.append((card, name, sha))
-
     if a.write and (landed or added):
         lines, legacy = cs.carry_legacy(original, lines, normalize=not added)
         io.open(a.dispatch, 'w', encoding='utf-8', newline='').write('\n'.join(lines))
@@ -205,12 +222,16 @@ def main(argv):
               % (card, name, sha[:9], ref))
     for card, n in multi:
         print('LANDING_MULTI card=%s commits=%d - the oldest is the landing' % (card, n))
-    print('LANDED_FROM_PRODUCT rows=%d landed_main=%d landed_branch=%d open=%d unresolvable=%d multi=%d repos=%d write=%s'
+    for card, name, sha, n in body_hits:
+        print('LANDING_BODY_MATCH card=%s repo=%s sha=%s commits=%d match=body - the card is named in a commit body, '
+              'which is a mention and not a landing; the card stays open' % (card, name, sha[:9], n))
+    print('LANDED_FROM_PRODUCT rows=%d landed_main=%d landed_branch=%d open=%d unresolvable=%d multi=%d body_match=%d '
+          'repos=%d write=%s'
           % (len(landed) + len(still_open) + len(unresolvable) + len(branch_hits), len(landed), len(branch_hits),
-             len(still_open) + len(branch_hits), len(unresolvable), len(multi), len(repos),
+             len(still_open) + len(branch_hits), len(unresolvable), len(multi), len(body_hits), len(repos),
              'yes' if a.write else 'check'))
     for card, name, sha in landed:
-        print('  LANDED %s %s %s' % (card, name, sha[:9]))
+        print('  LANDED %s %s %s match=subject' % (card, name, sha[:9]))
 
     if a.card_landings and a.write:
         written = regenerate_card_landings(a.card_landings, repos)
@@ -274,7 +295,7 @@ def regenerate_card_landings(path, repos):
             known.add(line.split('\t')[0].strip())
     found = {}
     for name, _path, rows in repos:
-        for sha, date, subj in rows:
+        for sha, date, subj, _body in rows:
             for card in known:
                 if card and card in subj:
                     found.setdefault((card, name, sha), (date, subj))

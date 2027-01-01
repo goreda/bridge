@@ -50,6 +50,13 @@ def main():
     try:
         gorav = make_repo(root, 'gorav', ['landed-card: the fence refuses instead of aborting'])
         middots = make_repo(root, 'middots', ['unrelated work'])
+        # a commit whose SUBJECT does not name a card and whose BODY does: a mention, not a landing
+        io.open(os.path.join(middots, 'file.txt'), 'a', encoding='utf-8').write('y\n')
+        sh('git', 'add', '-A', cwd=middots)
+        sh('git', 'commit', '-qm', 'unrelated: housekeeping', '-m',
+           'Card: body-only-card (1ns, cut 2026-12-20), measured in the lab and recorded there.', cwd=middots)
+        sh('git', 'push', '-q', 'origin', 'HEAD:refs/heads/main', cwd=middots)
+        sh('git', 'fetch', '-q', 'origin', cwd=middots)
         # a commit that exists only locally: no remote branch carries it
         sh('git', 'checkout', '-q', '-b', 'local-only', cwd=middots)
         io.open(os.path.join(middots, 'file.txt'), 'a', encoding='utf-8').write('x\n')
@@ -63,6 +70,7 @@ def main():
             'landed-card\taccepted-pending-landing\t\tunmeasured\t\t2026-12-20T00:00:00+03:00\n'
             'still-open\taccepted-pending-landing\t\tunmeasured\t\t2026-12-20T00:00:00+03:00\n'
             'hidden-card\taccepted-pending-landing\t\tunmeasured\t\t2026-12-20T00:00:00+03:00\n'
+            'body-only-card\taccepted-pending-landing\t\tunmeasured\t\t2026-12-20T00:00:00+03:00\n'
             'already\tnot-landed\tabc1234\tresolved\tgorav\t2026-12-20T00:00:00+03:00\n')
 
         def run(*extra):
@@ -72,7 +80,7 @@ def main():
                                   capture_output=True, text=True)
 
         rep = run()
-        good = 'LANDED_FROM_PRODUCT' in rep.stdout and 'landed_main=1' in rep.stdout and 'open=2' in rep.stdout
+        good = 'LANDED_FROM_PRODUCT' in rep.stdout and 'landed_main=1' in rep.stdout and 'open=3' in rep.stdout
         ok = ok and good
         print('%s a report run counts one landing and one open, and writes nothing' % ('OK  ' if good else 'FAIL'))
 
@@ -88,6 +96,13 @@ def main():
         good = by['still-open'][2] == '' and 'still-open' not in out
         ok = ok and good
         print('%s a card no commit names stays open' % ('OK  ' if good else 'FAIL'))
+
+        # the negative arm: a commit whose body names the card does not land it - match=body, the row stays open
+        good = (by['body-only-card'][2] == '' and 'LANDING_BODY_MATCH card=body-only-card' in out
+                and 'match=body' in out and 'body_match=1' in out)
+        ok = ok and good
+        print('%s a card named only in a commit body is match=body, not a landing, and stays open'
+              % ('OK  ' if good else 'FAIL'))
 
         hidden = sh('git', 'rev-parse', 'local-only', cwd=middots).strip()
         good = by['hidden-card'][2] == '' and 'LANDING_BRANCH' in out
