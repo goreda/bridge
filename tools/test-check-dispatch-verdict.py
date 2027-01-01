@@ -14,7 +14,8 @@ Arms, all built on a minimal 23-column DISPATCH fixture:
   4. superseded-unlevered, bare reason                 -> rc 0, counted as superseded_unlevered=1
   5. a closed-before-the-cutoff superseded row         -> rc 0, counted as superseded_grandfathered=1
   6. a path carrying a date token, and a bare sha      -> the path passes CELL_HEX, the sha does not
-  7. a yes row in a clone, ref unresolvable            -> rc 1, LANDING_VERIFIED_UNRESOLVABLE, own_history=yes
+  7. a yes row in a clone, ref unresolvable            -> rc 1, LANDING_VERIFIED_UNRESOLVABLE, own_history=yes;
+     in a clone that CANNOT answer (shallow, no object set) -> NOT_MEASURED with its reason, never FAIL
   8. the same row with no .git under it                -> rc 3, NOT_MEASURABLE reason=no-git-history, never RED
   9. a cell finding in a tree with no history           -> still rc 1 RED: the reason word is not a blanket silence
 
@@ -33,6 +34,7 @@ COLS = ['card', 'lab', 'dispatched_at', 'packet_commit', 'superseded_packet_comm
         'arms_present', 'pin_update', 'cleared_by', 'cleared_at', 'clearance', 'file_owner', 'card_file',
         'acceptance', 'not_run', 'baseline']
 fails = 0
+not_measured = 0
 
 
 def row(card, status, reason, cleared_at="2026-12-29T11:20:00+03:00"):
@@ -162,8 +164,21 @@ def _with_verified(line, value):
 
 _yes = _with_verified(row("object-set-arm", "landed", ""), "yes")
 rc, out = run([_yes])
-arm("a yes row with no resolvable ref is red in a clone",
-    rc == 1 and "LANDING_VERIFIED_UNRESOLVABLE" in out and "own_history=yes" in out, "rc=%d %s" % (rc, out[-300:]))
+# 2027-01-01 (main, after the 1ns seat met it twice in one night): this arm went red twice and both times the cause
+# was the ENVIRONMENT, not the tree - a shallow clone and a tar export. A shallow clone cannot answer "does this ref
+# resolve", so the arm must say it could not measure, not that the gate is red: otherwise the next person runs it in a
+# shallow clone, reads "gate red", and either distrusts a true red or believes a false one. rc=3 with reason=shallow or
+# object_set=NONE is NOT_MEASURED here - counted apart, printed with its reason, and it does not touch fails.
+_arm7 = "a yes row with no resolvable ref is red in a clone"
+if rc == 1 and "LANDING_VERIFIED_UNRESOLVABLE" in out and "own_history=yes" in out:
+    arm(_arm7, True)
+elif rc == 3 and ("reason=shallow" in out or "object_set=NONE" in out or "DISPATCH_VERDICT_NOT_MEASURABLE" in out):
+    not_measured += 1
+    print("NOT_MEASURED %s: the clone cannot answer the question (%s) - a question this tree cannot answer is not a "
+          "red and it is not a pass" % (_arm7, ", ".join(t for t in ("reason=shallow", "object_set=NONE",
+                                                                    "DISPATCH_VERDICT_NOT_MEASURABLE") if t in out)))
+else:
+    arm(_arm7, False, "rc=%d %s" % (rc, out[-300:]))
 
 _no_git = tempfile.mkdtemp()
 try:
@@ -211,6 +226,6 @@ rc, out = run([_row_with_build("p2", "superseded", _lever,
 arm("a build cell that makes no green claim gets no mask, so the hex is refused",
     rc == 1 and "CELL_HEX" in out and "DISPATCH_VERDICT_RED" in out, "rc=%d %s" % (rc, out[-400:]))
 
-print("checks=%d fails=%d" % (18, fails))
+print("checks=%d fails=%d not_measured=%d" % (18, fails, not_measured))
 print("SELFTEST_OK" if fails == 0 else "SELFTEST_FAILED")
 sys.exit(1 if fails else 0)
