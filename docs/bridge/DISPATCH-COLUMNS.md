@@ -173,8 +173,11 @@ design, and a sparse column is a different thing: it means the fact is recorded 
 
 ## Column 20, `card_file`: the queue, not the sentence
 
-The file the lab was given. Until 2027-01-01 the cell was text: eight rows carried a path, a byte size and a line
-count and no tool read any of them, so the column looked structural with nothing behind it (OWED 32).
+The file the lab was given. Until 2027-01-01 the cell was text: at 52b9e4603 its 8 non-empty cells were 4 carrying a
+path, a byte size and a line count together, 1 carrying a path and a byte count, and 3 carrying only a path, and no
+tool read any of them, so the column looked structural with nothing behind it (OWED 32). 8 is the count of non-empty
+cells and 4 is the count of cells that made the measurable claim; the two are different numbers and neither stands for
+the other.
 
 A cell that states a byte size and a line count is a claim about bytes, and it carries the queue at its end:
 

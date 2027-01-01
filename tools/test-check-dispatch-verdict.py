@@ -236,8 +236,9 @@ rc, out = run([_row_with_build("p2", "superseded", _lever,
 arm("a build cell that makes no green claim gets no mask, so the hex is refused",
     rc == 1 and "CELL_HEX" in out and "DISPATCH_VERDICT_RED" in out, "rc=%d %s" % (rc, out[-400:]))
 
-# THE card_file QUEUE (main, 2027-01-01 15:56, OWED 32). The cell was text: a path, a byte size and a line count
-# that no tool read, in a column that looked structural. The gate now opens the blob at the queued commit and compares.
+# THE card_file QUEUE (main, 2027-01-01 15:56, OWED 32). The cell was text: at 52b9e4603, 4 of its 8 non-empty cells
+# carried a path, a byte size and a line count together (the other 4 carried a path and a byte count, or only a path),
+# and no tool read any of them, in a column that looked structural. The gate now opens the blob at the queued commit and compares.
 # Six ways of being wrong, each its own fixture, plus the control - and every arm asserts a DERIVED value (the size,
 # the line count, the sha256 of the bytes this test wrote), never a literal the broken version would also print: an arm
 # that only asserts `match=no` passes on a gate that never opened a blob.

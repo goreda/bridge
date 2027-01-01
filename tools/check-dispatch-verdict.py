@@ -57,8 +57,10 @@ def split_status(cell):
     return cell.strip(), None
 
 
-# 2027-01-01 (main, 15:56): the card_file cell was TEXT - 8 rows carried a path, a size and a line count, and
-# nothing read any of them. The ledger looked structural and had no gate behind that column. The queue is the form
+# 2027-01-01 (main, 15:56): the card_file cell was TEXT - at 52b9e4603 its 8 non-empty cells were 4 carrying a path,
+# a byte size and a line count TOGETHER, 1 carrying a path and a byte count, and 3 carrying only a path - and nothing
+# read any of them. 8 is the count of non-empty cells; 4 is the count of cells making the measurable claim, and the
+# two numbers are not the same number. The ledger looked structural and had no gate behind that column. The queue is the form
 # that makes it structural: a path, the size and line count, and ` @ <40-hex commit>` at the end, so the gate can
 # open the bytes at that commit and compare instead of trusting the sentence.
 CARD_FILE_QUEUE = re.compile(r'\s+@\s+(\S+)\s*$')
