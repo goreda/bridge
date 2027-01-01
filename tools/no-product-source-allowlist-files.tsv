@@ -3,6 +3,8 @@
 # run from the repository root. It records, per row of tools/no-product-source-allowlist.tsv,
 # every path that row excused. The count file refuses growth; this list names the file that
 # caused it, which is why the two are written by one command and never by a hand.
+tools/land-from-product.py	tools/land-from-product.py
+tools/test-land-from-product.py	tools/test-land-from-product.py
 tools/	tools/acceptance-transitions.py
 tools/	tools/arm-exit.sh
 tools/	tools/arm-gate.py
@@ -20,6 +22,7 @@ tools/	tools/card-acceptance-baseline.txt
 tools/	tools/card-privacy-baseline.tsv
 tools/	tools/card-product-touch.py
 tools/	tools/card_identity.py
+tools/	tools/cell-readers.py
 tools/	tools/check-a-cut-has-an-owner.py
 tools/	tools/check-a-packet-commit-names-its-card.py
 tools/	tools/check-acceptance-names-its-directory.py
@@ -41,6 +44,7 @@ tools/	tools/check-card-shape.py
 tools/	tools/check-claim-fields.py
 tools/	tools/check-cleanup-open-cards.py
 tools/	tools/check-clearance-regrant.py
+tools/	tools/check-column-shapes.py
 tools/	tools/check-commit-coordinates.py
 tools/	tools/check-conflict-markers.py
 tools/	tools/check-correction-republishes.py
@@ -252,9 +256,9 @@ tools/	tools/test-enum-switches.py
 tools/	tools/test-gate-mutants.py
 tools/	tools/test-gatebase.py
 tools/	tools/test-land-patch-diff-kind.sh
+tools/	tools/test-legacy-carry.py
 tools/	tools/test-migrate-product-names.py
 tools/	tools/test-place-row.py
-tools/	tools/test-prepush-not-measured-twice.py
 tools/	tools/test-prepush-verdict-refusal.py
 tools/	tools/test-prepush-zero-scope.py
 tools/	tools/test-push-record-path.py
@@ -327,7 +331,10 @@ tools/	tools/write-landing-row.py
 tools/	tools/write-receipt-digest.py
 docs/	docs/ARCHITECT.md
 docs/	docs/CARD-TRIAGE-20261219.md
+docs/	docs/CELL-READERS.tsv
 docs/	docs/CROUPIER.tsv
+docs/	docs/DISPATCH-COLUMN-LEGACY.tsv
+docs/	docs/DISPATCH-COLUMN-SHAPES.tsv
 docs/	docs/DISPATCH-COLUMNS.md
 docs/	docs/DISPATCH-NOTES.tsv
 docs/	docs/DISPATCH.tsv
@@ -846,9 +853,3 @@ rig/swift-check/	rig/swift-check/stubs/WebKit/WebKit.swift
 rig/swift-check/	rig/swift-check/stubs/XCTest/XCTest.swift
 rig/swift-check/	rig/swift-check/stubs/os/os.swift
 rig/swift-check/	rig/swift-check/swiftcheck.py
-tools/	tools/cell-readers.py	623625938458af2a0593cd7ac014d7cbc8df1086302402c53ff697a516c33a87
-tools/	tools/check-column-shapes.py	0b6fad8ae104b4acb75b54f6dbcb3a7fd653575166cf2fd610a0f72ab631048a
-tools/	tools/test-legacy-carry.py	529458e1479897c54aea258f127fa361aa99d1dc97381d28d5f53be47edb785d
-docs/	docs/CELL-READERS.tsv	0ed88b8087abc076ecc7dec9e0ce9c092c0df1df2ab47532cef915f320ec5729
-docs/	docs/DISPATCH-COLUMN-LEGACY.tsv	db8124d049e7143e141ad7119f71ffc258aaca49553c4771aafda9046bddfccc
-docs/	docs/DISPATCH-COLUMN-SHAPES.tsv	3743cc4dffe240e80d6a1d20464d3fd9962fcc6b07104354216f50473a977070

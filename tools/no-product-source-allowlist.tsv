@@ -1,5 +1,7 @@
 # The bridge's own machinery, by prefix, each with a reason. This is the one path rule in this gate and it is
 # bounded by being small, printed on every run, and visible in a diff.
+tools/land-from-product.py	the landing writer is a tool, not product source	guarded
+tools/test-land-from-product.py	the landing writer is a tool, not product source	guarded
 tools/	the bridge's own tools and gates: machinery, reviewed on every push, not product	guarded
 docs/	the bridge's own documents and ledgers: paths, states and routing, which 2536 permits
 rig/	the rig's own harness
