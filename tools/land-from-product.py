@@ -142,7 +142,13 @@ def main(argv):
         header = header + added
         padded = ['\t'.join(header)]
         for line in lines[1:]:
-            cells = line.split('\t') if line.strip() else ['']
+            if not line.strip():
+                # An empty line is not a row. Padding it would write a row of empty cells, which is a ledger row
+                # with no card and no dispatched_at - check-returned-has-a-return reads that as a new violation
+                # (measured on the first --write run, 2027-01-01: DISPATCHED_AT_EMPTY_ROW docs/DISPATCH.tsv:1098).
+                padded.append(line)
+                continue
+            cells = line.split('\t')
             cells += [''] * (len(header) - len(cells))
             padded.append('\t'.join(cells))
         lines = padded

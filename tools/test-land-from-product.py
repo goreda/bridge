@@ -104,6 +104,14 @@ def main():
         print('%s a card named only in a commit body is match=body, not a landing, and stays open'
               % ('OK  ' if good else 'FAIL'))
 
+        # the column pad must not turn the trailing newline into a row of empty cells: that is a ledger row with no
+        # card and no dispatched_at, and check-returned-has-a-return reads it as a new violation
+        raw = io.open(dispatch, encoding='utf-8').read()
+        empty_rows = [l for l in raw.split('\n')[1:] if l.strip() and not l.split('\t')[0].strip()]
+        good = not empty_rows
+        ok = ok and good
+        print('%s the column pad leaves no row of empty cells' % ('OK  ' if good else 'FAIL'))
+
         hidden = sh('git', 'rev-parse', 'local-only', cwd=middots).strip()
         good = by['hidden-card'][2] == '' and 'LANDING_BRANCH' in out
         ok = ok and good
