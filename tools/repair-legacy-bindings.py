@@ -18,6 +18,7 @@ import hashlib
 import io
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -32,7 +33,13 @@ def main(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument('--dispatch', default='docs/DISPATCH.tsv')
     ap.add_argument('--legacy', default='docs/DISPATCH-COLUMN-LEGACY.tsv')
-    ap.add_argument('--write', action='store_true')
+    ap.add_argument('--rebind', '--write', dest='write', action='store_true',
+                    help='write the moved bindings (the writing side of the rule)')
+    ap.add_argument('--changed', action='store_true',
+                    help='only rows this branch changed against --against; the push side reads this')
+    ap.add_argument('--against', default='HEAD', help='the revision --changed compares the ledger to')
+    ap.add_argument('--check', action='store_true',
+                    help='verify only, never write: red when a changed row lost its binding')
     a = ap.parse_args(argv)
 
     raw = io.open(a.legacy, encoding='utf-8').read().split('\n')
@@ -47,6 +54,16 @@ def main(argv):
 
     new_lines = [l for l in io.open(a.dispatch, encoding='utf-8').read().split('\n') if l.strip()]
     head = new_lines[0].split('\t')
+    # --changed narrows the question to the rows this branch wrote. It is how the writing side asks "did the rows I
+    # just wrote carry their bindings", and how the push side asks the same question without touching the tree.
+    changed_only = set()
+    if a.changed:
+        old = subprocess.run(['git', 'show', '%s:%s' % (a.against, a.dispatch)], capture_output=True, text=True).stdout
+        if not old.strip():
+            print('REPAIR_REFUSED --changed cannot read %s:%s' % (a.against, a.dispatch))
+            return 2
+        before = {sha(l) for l in old.split('\n') if l.strip()}
+        changed_only = {sha(l) for l in new_lines[1:] if sha(l) not in before}
     i_card = head.index('card')
     current_hashes = {sha(l) for l in new_lines[1:]}
     rules = cs.spec_rules()
@@ -69,6 +86,8 @@ def main(argv):
             if not value or not re.match(leg, value):
                 continue
             if (h, column) in entries:
+                continue
+            if changed_only and h not in changed_only:
                 continue
             pool = orphans.get((column, value), [])
             if not pool:
@@ -93,8 +112,26 @@ def main(argv):
     for card, column, value, old_sha, new_sha in moved:
         print('MOVED card=%s column=%s value=%s before=%s after=%s value_changed=no'
               % (card, column, value, old_sha, new_sha))
-    print('REPAIR_LEGACY_BINDINGS moved=%d no_orphan=%d entries=%d write=%s'
-          % (len(moved), len(missing), len(entries), 'yes' if a.write else 'check'))
+    # The line says WHICH FILE it looked at (main, 2027-01-01): the scope is bound to docs/DISPATCH.tsv today, and a
+    # ledger split into two files would leave this gate quietly measuring half of it. A scope a reader can see is a
+    # scope someone can widen.
+    print('REPAIR_LEGACY_BINDINGS moved=%d no_orphan=%d entries=%d scope=%s window=%s write=%s'
+          % (len(moved), len(missing), len(entries), a.dispatch,
+             'changed-vs-%s' % a.against if a.changed else 'all', 'yes' if a.write else 'check'))
+    if moved and not a.write:
+        # The red names the rows and the command, so the fix is a copy, not a memory: a gate that says only "red"
+        # leaves the repair to whoever remembers what it was.
+        print('REPAIR_NEEDED %d row(s) changed without their binding in %s; fix: python3 tools/repair-legacy-bindings.py%s --rebind'
+              % (len(moved), a.dispatch, ' --changed --against %s' % a.against if a.changed else ''))
+        # 2027-01-01 (the croupier, on this tool's first push): the counter line above ends in `write=check`, which is
+        # not a verdict token, so prepush's classifier read the run as class=none and REFUSED it - a gate that measured
+        # and said so was refused for not saying so in the one word the threshold reads. One verdict line, last, like
+        # every other gate: the counters stay, and the class is the token.
+        print('REPAIR_LEGACY_BINDINGS_RED moved=%d no_orphan=%d entries=%d - a row changed without its binding'
+              % (len(moved), len(missing), len(entries)))
+        return 1
+    print('REPAIR_LEGACY_BINDINGS_OK moved=0 no_orphan=%d entries=%d write=%s'
+          % (len(missing), len(entries), 'yes' if a.write else 'check'))
     return 0
 
 

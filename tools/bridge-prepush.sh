@@ -332,6 +332,13 @@ run_gate python3 tools/check-commit-coordinates.py || { echo "PREPUSH_REFUSED ch
 # lost - luck, not a rule). `=======` alone is not a marker, because it is also a markdown H1 underline: a file is judged
 # a conflict only when it carries an opening or a closing marker, and then every marker line in it is named.
 run_gate python3 tools/check-conflict-markers.py --changed || { echo "PREPUSH_REFUSED check-conflict-markers.py found a conflict marker in a changed file; a marker in a record is a silent corruption"; exit 1; }
+# A ROW THAT MOVED MUST STILL CARRY ITS LEGACY BINDING (main, 2027-01-01). The gate asks only about the rows this
+# push changed, and it does not repair them: a gate that writes the tree it measures hides the answer to "why did
+# this tree change" inside the gate. Measured twice tonight: a hand edit to the ledger rewrote a row, the binding
+# stayed on the old line hash, and the column gate went red for a reason that had nothing to do with the edit.
+if printf '%s\n' "$touched" | grep -qx 'docs/DISPATCH.tsv'; then
+  run_gate python3 tools/repair-legacy-bindings.py --changed --against HEAD --check || { echo "PREPUSH_REFUSED a row this push changed lost its legacy binding; run: python3 tools/repair-legacy-bindings.py --changed --against HEAD --rebind"; exit 1; }
+fi
 run_gate python3 tools/gen-acceptance-doc.py --check || { echo "PREPUSH_REFUSED the acceptance vocabulary and the doc disagree; edit docs/bridge/ACCEPTANCE-VALUES.tsv and run tools/gen-acceptance-doc.py"; exit 1; }
 # An archive that leaves this box for another seat goes through the stripper (main, 2026-12-31 13:50). Measured today: the
 # stripper landed with green arms and nothing called it, so the cut step was still someone's memory - and the archive that
