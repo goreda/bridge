@@ -623,12 +623,38 @@ def main(argv=None):
     # 2027-01-01 (main): `files=` alone does not say what it counts, so a reader of a diff sees "247" and supplies the
     # scope from memory. These three numbers say it: how many paths the index tracks in tools/, how many of them
     # classify as code, and how many the allow list drops - the last two are what turn "tracked" into "counted".
-    _trk = [r for r in tracked(root) if r.split('/')[0] == 'tools']
-    _code = [r for r in _trk if is_code_file(root, r)]
-    _dropped = [r for r in _code if r in allow]
-    print('BRIDGE_NO_SOURCE_INVENTORY_SCOPE bucket=tooling tracked=%d code=%d dropped_by_allow=%d counted=%d - the '
-          'counted number is what the baseline holds, and the three before it are what it is made of'
-          % (len(_trk), len(_code), len(_dropped), buckets['tooling']['files']))
+    # 2027-01-01 (main): the line implied one arithmetic (`counted = code - dropped_by_allow`) and used another
+    # (`buckets[...]['files']`). They agree today, but an allow row that drops a path which is not code would make the
+    # four numbers on one line contradict each other. So the derivation is one source: counted comes from
+    # code - dropped_by_allow, and the bucket number is printed beside it and refused when the two disagree.
+    def _scope_line(bucket, members, drop):
+        _code = [r for r in members if is_code_file(root, r)]
+        _dropped = [r for r in _code if r in drop]
+        _counted = len(_code) - len(_dropped)
+        return _code, _dropped, _counted
+
+    _all = list(tracked(root))
+    _trk = [r for r in _all if r.split('/')[0] == 'tools']
+    _trk_p = [r for r in _all if r.split('/')[0] != 'tools']
+    _code, _dropped, _counted = _scope_line('tooling', _trk, allow)
+    _code_p, _dropped_p, _counted_p = _scope_line('product', _trk_p, allow)
+    print('BRIDGE_NO_SOURCE_INVENTORY_SCOPE bucket=tooling scope=%s tracked=%d code=%d dropped_by_allow=%d counted=%d '
+          '- scope: every tracked path whose first segment is tools/. counted = code - dropped_by_allow, the same '
+          'arithmetic this line shows' % ('tools/', len(_trk), len(_code), len(_dropped), _counted))
+    # The product bucket is a DIFFERENT population and saying otherwise would be the same defect in the other
+    # direction: it counts the files the content test calls product source, not every code file under the scope. So
+    # its line names that population and prints the scope's own tracked/code counts beside the number it holds.
+    print('BRIDGE_NO_SOURCE_INVENTORY_SCOPE bucket=product scope=%s tracked=%d code=%d dropped_by_allow=%d counted=%d '
+          '- scope: every tracked path whose first segment is NOT tools/ (the tooling bucket is the whole of tools/, '
+          'so the two scopes are disjoint and cover the index between them). counted is the files the content test '
+          'calls product source inside that scope, NOT code minus dropped_by_allow: product has no allow rows to drop '
+          'and a code file the content test clears is not product source'
+          % ('index minus tools/', len(_trk_p), len(_code_p), len(_dropped_p), buckets['product']['files']))
+    if _counted != buckets['tooling']['files']:
+        findings += 1
+        print('BRIDGE_NO_SOURCE_INVENTORY_COUNTED_MISMATCH bucket=tooling counted=%d bucket_files=%d - the line\'s '
+              'arithmetic (code - dropped_by_allow) and the bucket disagree, so the allow list drops a path that is '
+              'not code' % (_counted, buckets['tooling']['files']))
     print('BRIDGE_NO_SOURCE_INVENTORY swift=%d unreadable=%d - two buckets, two baselines: `product` may only go down, '
           '`tooling` may grow and every grown file is named' % (inv_swift, len(inv_unreadable)))
     if inv_unreadable:

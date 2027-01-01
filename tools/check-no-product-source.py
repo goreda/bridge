@@ -262,10 +262,21 @@ def load_allow(root):
     return rows, errors
 
 
+def allow_row_sha256(path, reason, scope):
+    """The exemption is a ROW, and this is the row's digest.
+
+    2027-01-01 (main): the baseline recorded a count and nothing else, so `n=322 -> 324` could not say which file was
+    added and an edited reason was invisible. A count cannot tell legitimate growth from a bypass; a row and its
+    sha256 can. Edit the path, the reason or the scope and the recorded digest no longer matches, which is a decision
+    that has to be written down again with --write-allow-baseline.
+    """
+    return hashlib.sha256(("%s\t%s\t%s" % (path, reason, scope)).encode("utf-8")).hexdigest()
+
+
 def load_allow_baseline(root, rows):
-    """row -> the count it was recorded at. A row with no recorded count is recorded at 0, so it may excuse nothing
-    new until someone writes the number down. No rows means no baseline is needed: an empty allow-list has nothing
-    to grow."""
+    """row -> (count, sha256) it was recorded at. A row with no recorded entry is recorded at (0, '') and may excuse
+    nothing new until someone writes the number and the digest down. No rows means no baseline is needed: an empty
+    allow-list has nothing to grow."""
     if not rows:
         return {}, []
     p = pathlib.Path(root) / ALLOW_BASELINE
@@ -278,9 +289,11 @@ def load_allow_baseline(root, rows):
         if not line.strip() or line.lstrip().startswith("#"):
             continue
         f = line.split("\t")
-        if len(f) < 2 or not f[1].strip().isdigit():
-            return {}, ["EXEMPTION_BASELINE_BAD_ROW %s:%d %r: a row is path, count" % (ALLOW_BASELINE, n, line[:70])]
-        out[f[0].strip()] = int(f[1].strip())
+        if len(f) < 3 or not f[1].strip().isdigit() or not re.fullmatch(r"[0-9a-f]{64}", f[2].strip()):
+            return {}, ["EXEMPTION_BASELINE_BAD_ROW %s:%d %r: a row is path, count, sha256 - a baseline that records "
+                        "only a count cannot say whether the row it counts was edited"
+                        % (ALLOW_BASELINE, n, line[:70])]
+        out[f[0].strip()] = (int(f[1].strip()), f[2].strip())
     return out, []
 
 
@@ -683,10 +696,16 @@ def scan(dirs, root):
     bad += len(base_errors)
     lines.extend(base_errors)
     allow_delta = {}
-    for row, _reason, _scope in allow:
+    for row, reason, scope in allow:
         n = per_row.get(row, 0)
-        b = allow_base.get(row, 0)
+        b, bdig = allow_base.get(row, (0, ""))
+        dig = allow_row_sha256(row, reason, scope)
         allow_delta[row] = (n, b, n - b)
+        if bdig and dig != bdig:
+            bad += 1
+            lines.append("EXEMPTION_ROW_EDITED %s baseline_sha256=%s found=%s (the exemption is a row and its sha256: "
+                         "a row whose path, reason or scope was edited is a new decision, so it is written down again "
+                         "with --write-allow-baseline in the commit that makes it)" % (row, bdig[:12], dig[:12]))
         if n > b:
             grew = sorted(p for p in per_row_files.get(row, []) if p not in base_files)
             if not grew:
@@ -700,10 +719,13 @@ def scan(dirs, root):
                          "and shrinking does not)" % (row, n, b, n - b, shown))
     for row, reason, scope in allow:
         n = per_row.get(row, 0)
-        b = allow_base.get(row, 0)
-        lines.append("EXEMPTED_BY_PREFIX %s n=%d baseline=%d delta=%+d none=%d guarded=%d source=%d scope=%s reason=%s"
+        b, bdig = allow_base.get(row, (0, ""))
+        dig = allow_row_sha256(row, reason, scope)
+        lines.append("EXEMPTED_BY_PREFIX %s n=%d baseline=%d delta=%+d none=%d guarded=%d source=%d scope=%s "
+                     "sha256=%s reason=%s"
                      % (row, n, b, n - b, per_row_class.get((row, "none"), 0),
-                        per_row_class.get((row, "guarded"), 0), per_row_class.get((row, "source"), 0), scope, reason))
+                        per_row_class.get((row, "guarded"), 0), per_row_class.get((row, "source"), 0), scope,
+                        dig[:12], reason))
         if n < b:
             lines.append("EXEMPTION_SHRANK %s n=%d baseline=%d delta=%+d (smaller than recorded, which is allowed: run "
                          "--write-allow-baseline to record the smaller number, because a baseline standing above the "
@@ -862,6 +884,8 @@ def self_test():
     # 8. the row that grew. A file dropped into an excused path is the hole of 2026-12-30, so the arm holds both
     # directions: at the recorded count the run passes, one file over it refuses and names the row and the file.
     allow = "machinery/\tthe bridge's own machinery, in this test tree\n"
+    _dig = allow_row_sha256("machinery/", "the bridge's own machinery, in this test tree", "none")
+    _other = allow_row_sha256("machinery/", "a reason nobody decided on", "none")
     body = "console.log('harness')\n"
 
     def machinery_tree(baseline, extra=None):
@@ -873,16 +897,23 @@ def self_test():
             (pathlib.Path(tmp) / "machinery" / extra).write_text(body, encoding="utf-8")
         return scan(["packets", "machinery"], tmp)
 
-    c, l, rc = machinery_tree("machinery/\t1\n")
+    c, l, rc = machinery_tree("machinery/\t1\t%s\n" % _dig)
     at_baseline = rc == 0 and not any(x.startswith("EXEMPTION_GREW") for x in l)
-    c, l, rc = machinery_tree("machinery/\t1\n", extra="extra.txt")
+    c, l, rc = machinery_tree("machinery/\t1\t%s\n" % _dig, extra="extra.txt")
     grown_refused = rc == 1 and any(x.startswith("EXEMPTION_GREW machinery/ n=2 baseline=1 delta=+1") for x in l)
-    c, l, rc = machinery_tree("machinery/\t5\n")
+    c, l, rc = machinery_tree("machinery/\t5\t%s\n" % _dig)
     shrunk_allowed = rc == 0 and any(x.startswith("EXEMPTION_SHRANK machinery/") for x in l)
     c, l, rc = machinery_tree(None)
     no_baseline_refused = rc == 1 and any(x.startswith("EXEMPTION_BASELINE_MISSING") for x in l)
+    # the row itself is the exemption: a baseline whose digest does not match the row it counts is refused, even at
+    # the same count, because the row that was decided on is not the row in the tree any more.
+    c, l, rc = machinery_tree("machinery/\t1\t%s\n" % _other)
+    edited_row_refused = rc == 1 and any(x.startswith("EXEMPTION_ROW_EDITED machinery/") for x in l)
+    c, l, rc = machinery_tree("machinery/\t1\n")
+    count_only_refused = rc == 1 and any(x.startswith("EXEMPTION_BASELINE_BAD_ROW") for x in l)
     res = [("at_baseline", at_baseline), ("grown_refused", grown_refused),
-           ("shrunk_allowed", shrunk_allowed), ("no_baseline_refused", no_baseline_refused)]
+           ("shrunk_allowed", shrunk_allowed), ("no_baseline_refused", no_baseline_refused),
+           ("edited_row_refused", edited_row_refused), ("count_only_refused", count_only_refused)]
     good = all(v for _n, v in res)
     print("SELFTEST allow_row_growth %s %s" % ("OK" if good else "FAIL", " ".join("%s=%s" % (n, v) for n, v in res)))
     ok = ok and good
@@ -926,10 +957,12 @@ def main(argv):
         out = ["# Generated - do not hand-edit. Written by:",
                "#     python3 tools/check-no-product-source.py --write-allow-baseline",
                "# run from the repository root, against the commit that carries this file. It records, per row of",
-               "# tools/no-product-source-allowlist.tsv, the number of files that row excused on that commit.",
+               "# tools/no-product-source-allowlist.tsv, the number of files that row excused on that commit AND the",
+               "# sha256 of the row itself (path, reason, scope): a count says a row grew, the digest says whether the",
+               "# row it counts is the row that was decided on (main, 2027-01-01).",
                "# Growth refuses; shrinking is free and is recorded by running the same command again (main, 2026-12-30)."]
-        for row, _reason, _scope in rows:
-            out.append("%s\t%d" % (row, counts["per_row"].get(row, 0)))
+        for row, reason, scope in rows:
+            out.append("%s\t%d\t%s" % (row, counts["per_row"].get(row, 0), allow_row_sha256(row, reason, scope)))
         (ROOT / ALLOW_BASELINE).write_text("\n".join(out) + "\n", encoding="utf-8")
         files_header = ["# Generated - do not hand-edit. Written by:",
                      "#     python3 tools/check-no-product-source.py --write-allow-baseline",

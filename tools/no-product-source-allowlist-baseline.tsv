@@ -1,24 +1,26 @@
 # Generated - do not hand-edit. Written by:
 #     python3 tools/check-no-product-source.py --write-allow-baseline
 # run from the repository root, against the commit that carries this file. It records, per row of
-# tools/no-product-source-allowlist.tsv, the number of files that row excused on that commit.
+# tools/no-product-source-allowlist.tsv, the number of files that row excused on that commit AND the
+# sha256 of the row itself (path, reason, scope): a count says a row grew, the digest says whether the
+# row it counts is the row that was decided on (main, 2027-01-01).
 # Growth refuses; shrinking is free and is recorded by running the same command again (main, 2026-12-30).
-tools/repair-legacy-bindings.py	1
-tools/land-from-product.py	1
-tools/test-land-from-product.py	1
-tools/	324
-docs/	276
-rig/	79
-.github/	2
-rig/swift-check/stubs/	0
-rig/swift-check/stubs-20261225a/	0
-rig/swift-check/stubs-20261226a/	0
-rig/swift-check/stubs-e/	0
-docs/bridge/	2
-docs/feed/	3
-rig/lib/	9
-rig/cases/	6
-rig/probes/	5
-rig/tests/	4
-rig/scenarios/	1
-rig/swift-check/	137
+tools/repair-legacy-bindings.py	1	a30c73e7b54190fbf205f27e6df09144463dfdd121bb114cc03a8ab5c482aad0
+tools/land-from-product.py	1	a4d4b80417e7ae801b51139bac7bb197ed87014b4bae5ac9a19d245ee5e8f6f2
+tools/test-land-from-product.py	1	ed41ca51df9a222baffc1d948fae80ad70d38a5674de3e40347c57afab834d5d
+tools/	324	610c4e3e5e1d79933a960b8152f5a1b482424c8664580a29407e8c20ef026735
+docs/	276	10090223575d9de97425e5b518823735e29894a6be4d67ba66c15ef298bbd5f2
+rig/	79	1a364e6137e95cf48f7d5c37a68ad4b64578afd52417f83c0100bc43e014b15e
+.github/	2	58e8dbad8b0eaf2609dfd23deb365fc6883e4c74ebd15c22e32b15755bcbf025
+rig/swift-check/stubs/	0	60583c902c3199418fefa8527053250fa004bc668b45048473744d9d38374360
+rig/swift-check/stubs-20261225a/	0	00b612f7de5bc7caf3251832638f9b0df16205bd4a25a531ac80b26fb4e738af
+rig/swift-check/stubs-20261226a/	0	e9824e2f79b31929b391e5d984f239a5728ceb04b2ea31e8457eaf60a173004a
+rig/swift-check/stubs-e/	0	df5797d3fa4d201285f3a8418153d887918b7502d03d4340bcedc1ed95fb3532
+docs/bridge/	2	4a526b32e9d196f5098bedc856e99f658b2468c5e0dc0bd4214c8eb9b17af5b3
+docs/feed/	3	17b492baec6cb486c38590a257a89663e7eb03f5ff70b171bef8a03e5df021d6
+rig/lib/	9	16e4c10f479c6095aac2c182afd88d0e385855068c17b9434a434c4a5e1d8fc5
+rig/cases/	6	e9264d510f6d0c7f720105cccec54e6c9f39dae1a5a0ef56b5a4bda7856b04d5
+rig/probes/	5	b94bc3dc1e275403a64d30c53dc0f587829f4e037b9bb6c36ff899aa6f8431e1
+rig/tests/	4	2896b01d4aed946108b82b9bd7d106a53d6d8856fa5e48031d52236f20abeec9
+rig/scenarios/	1	fa479d47b2c37cce065bfd363ee3f9c7d1ff242fa1ca6345335ab98e1fe86806
+rig/swift-check/	137	5f3310809e19669f8a1fd276a07a91c037a5b8413cffeff0a47fa0aeafa94b63
