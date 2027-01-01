@@ -129,7 +129,7 @@ def normalize_value(column, value, rules=None):
     return (new, 'normalized') if new != value else (value, 'unmovable')
 
 
-def carry_legacy(old_lines, new_lines, legacy_path=None, spec_path=None):
+def carry_legacy(old_lines, new_lines, legacy_path=None, spec_path=None, normalize=True):
     """Bring the legacy cells of every row a writer rewrote up to the contract, or move their binding.
 
     A writer that rewrites a row changes its line and with it the sha256 the baseline knows. Two honest outcomes:
@@ -137,8 +137,12 @@ def carry_legacy(old_lines, new_lines, legacy_path=None, spec_path=None):
     becomes the commit the column means), or move the existing binding from the old line to the new one when the
     value cannot be normalized without inventing one. A binding is only ever moved, never created, so the legacy
     count can fall but cannot grow, and the gate is not loosened by a single line.
+
+    `normalize=False` is for the writer that changed the SHAPE of the file without changing a cell - appending a
+    column rewrites every line, and normalizing on that pass would migrate 293 legacy values in one run for a
+    reason that has nothing to do with the tool's job. Bindings still move; no value is rewritten.
     """
-    rules = spec_rules(spec_path)
+    rules = spec_rules(spec_path) if normalize else {}
     base = load_legacy(legacy_path)
     header = new_lines[0].split('\t') if new_lines else []
     normalized = carried = 0
@@ -181,5 +185,8 @@ def legacy_report(tag, report):
     """One line a caller prints after a write, so the migration is visible and not a silent green."""
     if not report['normalized'] and not report['carried']:
         return '%s_LEGACY rows=0' % tag
-    parts = ['%s=%s->%s(%s)' % (c, v, n, h) for c, v, n, h in report['moved']]
+    shown = report['moved'][:5]
+    parts = ['%s=%s->%s(%s)' % (c, v, n, h) for c, v, n, h in shown]
+    if len(report['moved']) > len(shown):
+        parts.append('+%d more' % (len(report['moved']) - len(shown)))
     return '%s_LEGACY normalized=%d carried=%d %s' % (tag, report['normalized'], report['carried'], ' '.join(parts))

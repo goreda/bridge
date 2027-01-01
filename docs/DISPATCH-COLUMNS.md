@@ -297,7 +297,7 @@ declared.
 | `target_tree` | which tree the work lands in | `gorav`, `middots`, `gor`, `bridge`, `instinct`, `kni`, or `goreda/<tree> [main]` | desk |
 | `verdict_source` | what the verdict rests on: a named measurement, not a word | free text, no tabs | desk |
 | `acceptance` | the row's acceptance state | the 14-word vocabulary in the spec | desk |
-| `landing_verified` | whether the landing was verified, and how | `unmeasured`, `witnessed`, `yes`, `no`, `recorded`, or empty | desk |
+| `landing_verified` | whether the landing was verified, and how | `unmeasured`, `resolved`, `witnessed`, `yes`, `no`, `recorded`, or empty; `resolved` means the commit exists and main carries it, and `landing_ref` names the ref | desk, or `land-from-product.py` |
 | `lab` | which lab or seat the request went to | letters, digits, spaces, `.+()-` | desk |
 
 The test is red when a row breaks a declared shape, and it counts legacy values apart instead of
@@ -326,6 +326,30 @@ declared shape or, when the value cannot be normalized without inventing one, mo
 binding to the new line. A binding is moved, never created, so the count can fall and cannot grow.
 Measured after: the clearance sync normalizes 8 cells and stays green; a landing on a `+HHMM` row
 normalizes and stays green; a landing on the bare-date row carries its binding and stays green.
+
+## How a landing gets into the ledger
+
+`landing_commit` used to be written by hand, and the hand stopped: 19 cards the croupier found in origin still read
+`accepted-pending-landing`, because `docs/review/CARD-LANDINGS.tsv` stopped on 2026-12-12 and nothing carried a
+product commit back into `docs/DISPATCH.tsv`. The reader was not blind; the bridge never made the measurement.
+
+`tools/land-from-product.py` makes it. For every open row with no `landing_commit` it searches each product clone
+named on its command line for a commit whose subject names the card, and writes what resolves, in three states:
+
+| state | what it means | counts as |
+| --- | --- | --- |
+| `landed-main` | the commit exists and `origin/main` (or `master`) carries it | landed |
+| `landed-branch` | the commit exists and only a lane or delivery branch carries it | open |
+| (empty) | no commit names the card | open |
+
+The state is written to `landing_state`, the repo to `landing_repo`, and `landing_ref` always names the ref the
+answer was measured at - a `resolves` that does not name its ref cannot tell "this commit does not exist" from
+"this commit is not on main". `landing_verified` is `resolved`: the only thing measured is that the commit exists
+and main carries it, which is not a run. A sha that does not resolve, or that only a local branch holds, is never
+written. The same scan regenerates `docs/review/CARD-LANDINGS.tsv`, so the snapshot and the ledger cannot disagree.
+
+It runs per round, not on a bridge push: the thing that makes a landing is a push to a product repo, and the
+bridge never sees that push.
 
 The `normalize` column of the spec says how each legacy shape is brought up: `+HHMM` gains its
 colon, `packet=<hex> unnamed` becomes the commit the column means. Two values have no lossless form -

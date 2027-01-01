@@ -11,6 +11,8 @@
 # the writer then moves the row's legacy binding instead of inventing a value, and says so in its output.
 # A writer that moves a row calls clearance_state.carry_legacy: editing a legacy row brings it up to the contract,
 # and when a tool does the editing the tool does the normalizing - the gate is not loosened for it.
+# landing_verified=resolved: added 2027-01-01 with tools/land-from-product.py. It says the one thing that
+# tool measured - the commit exists and main carries it - and says nothing about a run. It is not `witnessed`.
 column	kind	rule	empty_ok	legacy_rule	writer	legacy	meaning	normalize
 card	text	^[A-Za-z0-9][A-Za-z0-9._+-]*$	no		the seat that opens the row		the card or row id; a file name appears where the row was opened from a file
 status	enum	enum:absent-at-tip,accepted-pending-landing,blocked,cut,declined-at-base,invalid-packet,landed,not-a-card,not-landed,parked,refused,retired,returned,returned partial(5),returned partial(unknown),returned-bytes-lost-after-delivery,superseded,superseded-unlevered,unrecorded,void,withdrawn	no		desk		where the row is in its life
@@ -21,5 +23,5 @@ landing_commit	hex	^[0-9a-f]{7,40}$	yes		croupier		the commit the work landed in
 target_tree	text	^(gorav|middots|gor|bridge|instinct|kni)$|^goreda/[a-z]+( [a-z]+)?$	yes		desk		which tree the work lands in
 verdict_source	text	^[^\t]+$	yes		desk		what the verdict rests on: a named measurement, not a word
 acceptance	enum	enum:accepted-pending-landing,cannot-land-here,declined,declined: the claimed behaviour is absent at the card base (61 -> 61 where the claim needs a drop),derived-not-verified,disputed,landed,no-ledger,nothing-to-land,pending-measurement,unjudgeable,unmeasurable-here,unrecorded,witnessed	no		desk		the row acceptance state
-landing_verified	enum	enum:no,recorded,unmeasured,witnessed,yes	yes		desk		whether the landing was verified, and how
+landing_verified	enum	enum:no,recorded,resolved,unmeasured,witnessed,yes	yes		desk		whether the landing was verified, and how; `resolved` means the commit exists and a main branch carries it (the tool that writes it names the ref in landing_ref)
 lab	text	^[A-Za-z0-9][A-Za-z0-9 .()+-]*$	no		desk		which lab or seat the request went to
