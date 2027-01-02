@@ -119,6 +119,12 @@ CLOSED = {'cut', 'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refuse
           # file:line) and landing_verified stays unmeasured. Without this word such a row had to choose
           # between `landed`, which claims a landing nobody can name, and `not-landed`, which says work is
           # outstanding when nothing is.
+          # 2027-01-02 (main, 03:54): a read-only review is a STATE, and none of the words available was true of it.
+          # `not-landed` says work is still pending when nothing is pending; `measurement-only` was the desk's first try
+          # and it was wrong, because a review that ran nothing is not a measurement of a run; and closing the row loses
+          # what came back. `review-only` says the one true thing: the lab read, it returned no patch, and there is no
+          # landing to wait for.
+          'review-only',
           'absent-at-tip',
           # 2026-12-28 (the desk): a lab took the card and DECLINED it on the pinned base, with a measurement. Not
           # `refused` (a gate or reviewer), not `not-landed` (work outstanding when the work was shown not to be
