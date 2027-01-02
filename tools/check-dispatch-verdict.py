@@ -153,7 +153,19 @@ CLOSED = {'cut', 'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refuse
           # 2026-12-28 (pushed by the croupier in 8d115226): a return arrived, was verified, and its bytes survive
           # nowhere. It is a state of the RETURN, not a reason attached to a retirement: the card is not retired for
           # being obsolete, it is unverifiable because the evidence is gone.
-          'returned-bytes-lost-after-delivery'}
+          'returned-bytes-lost-after-delivery',
+          # 2027-01-02 (main's order, the desk's word): a return arrived, its sha was measured against the return's
+          # own tested replay, and the card's acceptance line was met on the desk's own run - and it is not in the
+          # product. `returned` alone reads as "something came back"; `not-landed` says work is outstanding when the
+          # work is done. The word is `accepted-files-pending-landing`, born 2026-12-30 in
+          # check-accepted-has-a-writer.py with three refusals: no landing_commit, a measurement in verdict_source,
+          # and a dispatched_at. These four rows are its first use.
+          'accepted-files-pending-landing',
+          # 2027-01-02 (main, 04:12): the behaviour a return adds is already in the delivery tree, so there is nothing
+          # to land. Not `landed` (nothing landed tonight), not `not-landed` (no work is outstanding), not
+          # `already-present-at-tip` (that word is about a defect measured absent, this is about work measured done).
+          # Third card tonight in this shape, which is why it is a word and not a note.
+          'already-present-in-delivery-tree'}
 
 
 # ONE MACHINE, TWO GATES (main, 2026-12-30 10:32). The locator gate decided the question and this gate applies the
@@ -575,6 +587,18 @@ def main():
             unverified += 1
             print('%s:%d LANDED_UNVERIFIED %s verdict landed, landing_verified=unmeasured'
                   % (a.dispatch, n, card))
+        # 2027-01-02 (main, 04:02 +03): a filled landing_state with an empty landing_commit is a row that
+        # contradicts itself. DISPATCH-COLUMNS.md:352 defines the cell as a STATE - `landed-main` means "the commit
+        # exists and origin/main carries it" - so with no commit the cell asserts something nobody named. Two
+        # illnesses look identical here and only a product scan tells them apart: a card that never landed (empty
+        # the cell) and a card that landed with its commit cell lost (the state is true, the commit is missing).
+        # The scan of 2027-01-02 04:06 +03 answered `landed_main=0` over 28 open rows, so the 22 rows that carried
+        # the state were cleared and this rule keeps it from coming back.
+        _lstate = cells[hdr.index('landing_state')].strip() if 'landing_state' in hdr else ''
+        _lcommit = cells[hdr.index('landing_commit')].strip() if 'landing_commit' in hdr else ''
+        if _lstate and not _lcommit:
+            debt_or_finding(a.dispatch, n, card, 'LANDING_STATE_NO_COMMIT', _lstate,
+                            '%s carries landing_state=%r with an empty landing_commit' % (card, _lstate))
         elif status == 'landed' and verified not in ('yes', 'recorded', 'witnessed'):
             findings.append('%s:%d LANDED_NOT_VERIFIED %s verdict landed but landing_verified=%r'
                             % (a.dispatch, n, card, verified))

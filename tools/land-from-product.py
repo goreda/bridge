@@ -10,8 +10,12 @@ What it does: for every row that is open (accepted-pending-landing / not-landed)
 search each product repo for a commit that names the card - the subject first, then the body - and write what resolves:
 
     landing_commit    the commit whose SUBJECT names the card
-    landing_verified  `resolved` - the only value this tool writes, because the only thing it measured is that
-                      the commit exists and a remote branch carries it. It is not `witnessed`: nothing was run.
+    landing_verified  `witnessed` - the only value this tool writes, because the only thing it measured is that
+                      the commit exists and a remote branch carries it. It is not `yes` (the landing does not resolve
+                      in THIS repository) and not `recorded` (no debt row names a record elsewhere): a named lane
+                      measured the landing at a named time and the row carries both. Nothing was run, so it is not a
+                      build verdict either. Before 2027-01-02 this tool wrote `resolved`, a word it invented and
+                      that `tools/landing_verified.py` reads as unknown (main, 2027-01-02 04:13).
     landing_repo      which repo the commit is in, so the next reader does not have to guess the tree
 
 A card named only in a commit BODY is printed as LANDING_BODY_MATCH with match=body and is NOT written: a mention
@@ -42,7 +46,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import clearance_state as cs  # noqa: E402  (tools/ is the script directory)
 
-OPEN_STATUS = ('accepted-pending-landing', 'not-landed')
+# 2027-01-02: a return measured, its acceptance line met, no landing commit - the word the desk writes for it.
+# Without it here the landing tool would never see such a row, and a word nobody reads is a queue that never moves.
+OPEN_STATUS = ('accepted-pending-landing', 'not-landed', 'accepted-files-pending-landing')
 LANDING_COLUMNS = ('landing_commit', 'landing_verified', 'landing_repo', 'landing_ref', 'landing_state',
                    'name_match', 'landing_evidence')
 SEP = '\x1f'
@@ -210,7 +216,12 @@ def main(argv):
             branch_hits.append((card, name, sha, refs[0] if refs else '(no ref carries it)'))
             continue
         cells[idx['landing_commit']] = sha
-        cells[idx['landing_verified']] = 'resolved'
+        cells[idx['landing_verified']] = 'witnessed'
+        # a witnessed landing must name the lane and the time on the row, or the gate is right to refuse it
+        if 'verified_at' in idx and not (cells[idx['verified_at']] or '').strip():
+            cells[idx['verified_at']] = datetime.datetime.now().astimezone().strftime('%Y-%m-%dT%H:%M:%S%z')
+        if 'verdict_source' in idx and not (cells[idx['verdict_source']] or '').strip():
+            cells[idx['verdict_source']] = 'desk run ' + datetime.datetime.now().astimezone().strftime('%Y-%m-%dT%H:%M')
         if 'landing_repo' in idx:
             cells[idx['landing_repo']] = name
         if 'landing_ref' in idx:

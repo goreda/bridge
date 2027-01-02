@@ -43,6 +43,9 @@ import sys
 
 TERMINAL = ('returned', 'closed', 'landed', 'superseded', 'retired', 'declined', 'not-a-card-directory', 'withdrawn',
             'invalid-packet', 'unresolved-historical')
+# 2027-01-02: the card's behaviour is already in the delivery tree, so nothing is owed and nothing is
+# dispatched - a terminal row that no queue should carry.
+TERMINAL = TERMINAL + ('already-present-in-delivery-tree',)
 PACKET = re.compile(r'packets/[A-Za-z0-9._/-]+')
 SHA = re.compile(r'^[0-9a-f]{7,40}$')
 
