@@ -37,3 +37,10 @@ A push with a red accounting pin does not leave the machine, and a push with a g
 hook's line names every test file it ran, and the whole run stays inside a few seconds.
 
 This card is `packets/dia-20270102-0347/add-a-push-gate-to-kni`; its acceptance is measured against that directory and its `run.sh`.
+
+## The pin, and why it is not a pin row
+
+This card pins `goreda/kni` main `a6b86a4b9a8780ca448923491d69b74cd652295a`, carried in `SPEC.json` as `pin` with
+`pin_tree` `goreda/kni`. It has no row in `files/pins.tsv` because a row there names a file the packet ships and an
+anchor on one of that file's lines; this packet ships no product file (`kind: report`, `entries: 0`). The tree the pin
+names is measured in `files/measured-at.txt`, whose row `r1` is already in `files/pins.tsv`.
