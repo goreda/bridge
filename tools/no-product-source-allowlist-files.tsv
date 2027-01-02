@@ -337,6 +337,7 @@ rig/	rig/README.md
 rig/	rig/SCHEMA.md
 rig/	rig/apptarget
 rig/	rig/cases/scenarios.txt
+rig/	rig/check-missing-classifier.sh
 rig/	rig/corpus/.gitignore
 rig/	rig/gate
 rig/	rig/holes.json
@@ -423,6 +424,7 @@ rig/lib/	rig/lib/decisions.py
 rig/lib/	rig/lib/diag_parse.py
 rig/lib/	rig/lib/feed.py
 rig/lib/	rig/lib/holes.py
+rig/lib/	rig/lib/missingclass.py
 rig/lib/	rig/lib/replay.py
 rig/lib/	rig/lib/simulate.py
 rig/lib/	rig/lib/stubset.py
