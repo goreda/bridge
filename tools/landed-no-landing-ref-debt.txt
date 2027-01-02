@@ -1,3 +1,4 @@
 # Rows whose landing cannot be checked in this repository: card<TAB>sha256 of the status text<TAB>ref.
 # 'recorded' rows name the ref that lives elsewhere; 'unmeasured' rows have no record at all. Shrink-only.
 in2-222	78ee12c65d407ba0694df910c6b815938bf6119f7288bd720a48c98e11af57bc	product repository (private record)
+implement-media-title-reads-with-its-own-fallback	68752bf62253f655b49bd5e8d989fc11d439d0e90cccbca77f13180179706cea	product repository (private record)
