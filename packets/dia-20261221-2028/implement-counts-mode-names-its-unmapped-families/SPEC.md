@@ -3,6 +3,14 @@
 Project: gor. Kind: measure.
 Base: gor 0c4100db1
 
+**Correction, 2027-01-02 09:15 +03 - the base line above names a bridge commit, not a gor revision.**
+`0c4100db1` is an object in `goreda/bridge`; the gor tree does not contain it. The bytes this card measured are the
+gor delivery tree's `tools/check-structure.sh` at `a90add0ddd` (556 lines, 27444 B, sha256
+`08fff5a5...`), byte-identical to the `files/gate.sh` this packet carries, and the line claims below hold on those
+bytes. Read the base line as a pointer into the bridge, not into gor; the measurement does not depend on it.
+
+**The base blob this packet ships:** `files/gate.sh` sha256 `08fff5a53905e8170758221fda3d778d3514b26296dc4fad106e673781f099a9` is the base bytes, computed from `archive/gor/tools/check-structure.sh` at `a90add0ddd` (27444 B, 556 lines) - the tree file this card is written against, shipped unmodified, so a lab measures the base and never the change.
+
 One claim: in `--counts` mode the gate can place every violation it can emit on a `(path, rule)` key, and the families
 it cannot place are either unreachable in that mode or the mode's own refusal. The mode turns gate 12 off
 (`gate.sh:177`, `g12 = is_gor and files_list is None and not counts_mode`), so the nine `gate12:` families it emits in
