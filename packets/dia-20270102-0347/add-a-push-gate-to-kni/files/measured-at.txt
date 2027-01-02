@@ -1,0 +1,10 @@
+measured 2027-01-02 03:47 +03 at goreda/kni main a6b86a4b9.
+.git/hooks/pre-push: absent (ls: No such file or directory).
+push-time gate scripts under tools/: none (the gates there are run/content gates).
+test_suite_accounting_pins: in DEFAULT_MODULES of kni/tools/font_import/run_reader_suites.py (line 22);
+  it runs when that runner or unittest is invoked, never at push time.
+evidence, red for two days: goreda/kni 714cb5157 landed the OCR revision screen test file and did not register it, so
+  test_suite_accounting_pins read TEST_MODULES 434 against 435 files and named
+  kni.tests.test_ocr_revision_screen in neither the runner nor the pins file. Nobody saw it.
+evidence, the push that proved there is no gate: goreda/kni 8ca3a44ec was pushed while that test failed - the check
+  was run by hand, printed FAILED, and the push chain never called it. Fixed in goreda/kni a6b86a4b9.

@@ -1,0 +1,20 @@
+{
+ "integrator": "desk",
+ "target_tree": "kni",
+ "pin_tree": "goreda/kni",
+ "kind": "report",
+ "card_class": "card",
+ "base": "7c316262f",
+ "base_ref": "refs/heads/main",
+ "pin": "a6b86a4b9a8780ca448923491d69b74cd652295a",
+ "payload_root": "files/",
+ "entries": 0,
+ "bytes": 0,
+ "arms": [
+  "the gate is seen red on the tree before the fix and green after it, both named by commit",
+  "every run prints prepush: tests=<n> names=<modules>, so the population is stated and not implied"
+ ],
+ "excluded": [],
+ "reason": "no patch: this card asks for a pre-push hook in goreda/kni, a repository that today has none. The defect it answers is measured in files/measured-at.txt, and the two arms are the two directions the hook must be seen in.",
+ "kind_note": "a card with no patch: the deliverable is a pre-push hook in another repository, and the packet carries the card text and its measurement. It declares itself a report rather than a patch it does not hold."
+}
