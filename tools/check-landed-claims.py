@@ -131,6 +131,13 @@ def main(argv):
     now = datetime.datetime.now(datetime.timezone.utc)
     bad, pending, stale, landed, unmarked = [], 0, [], 0, []
     missing = []  # 2027-01-02: an acceptance the clock cannot date. Counted and printed as accepted_at_missing.
+    # 2027-01-02 (main, and the wording is croupier's): the level is debt, the growth is a decision. These rows
+    # cannot be dated - accepted_at and verified_at are both empty and deriving a date from dispatched_at is
+    # forbidden - so the LEVEL is not in the exit: a push is not blocked by thirteen cards that were already
+    # undated before it. GROWTH is: a run that finds more than this refuses on the push that added the row, so a
+    # fourteenth undated acceptance cannot arrive quietly. The level may only fall; a fall is recorded by lowering
+    # this constant in the same commit that lowers the count.
+    ACCEPTED_AT_MISSING_CEILING = 13
     # 2027-01-02 (main, 05:30): a row the clock cannot age leaves the stale population without saying so, and
     # `stale_accepted=0` then reads as "nothing stale". It is not: it is thirteen rows whose age could not be
     # decided. The two counters are the population together - the first counts what the clock could age, the
@@ -285,18 +292,32 @@ def main(argv):
           'beside the second.' % (len(stale), stale_unmeasurable))
     if new_landed or new_ntl or unstated or unknown_verified or residue_errors or SHORT_ROWS:
         print('LANDED_CLAIMS_RED landed_without_verification=%d nothing_to_land_unmeasured=%d '
-              'cannot_land_unstated=%d landing_verified_unknown=%d residue=%d row_short=%d accepted_at_missing=%d'
-              % (len(new_landed), len(new_ntl), len(unstated), len(unknown_verified), len(seen), len(SHORT_ROWS), len(missing)))
+              'cannot_land_unstated=%d landing_verified_unknown=%d residue=%d row_short=%d accepted_at_missing=%d accepted_at_missing_ceiling=%d'
+              % (len(new_landed), len(new_ntl), len(unstated), len(unknown_verified), len(seen), len(SHORT_ROWS), len(missing),
+                 ACCEPTED_AT_MISSING_CEILING))
     else:
-        print('LANDED_CLAIMS_OK landed_without_verification=0 nothing_to_land_unmeasured=0 cannot_land_unstated=0 landing_verified_unknown=0 residue=%d row_short=0 accepted_at_missing=%d' % (len(seen), len(missing)))
+        print('LANDED_CLAIMS_OK landed_without_verification=0 nothing_to_land_unmeasured=0 cannot_land_unstated=0 landing_verified_unknown=0 residue=%d row_short=0 accepted_at_missing=%d accepted_at_missing_ceiling=%d' % (len(seen), len(missing),
+                                                                    ACCEPTED_AT_MISSING_CEILING))
     # 2026-12-31 (main): the exit reads the same four counters the verdict line prints, and nothing else.
     # `bad` is the raw list and still holds the four named residue rows, so exiting on it would refuse the first
     # push after this gate was bound on rows nobody touched tonight; `new_landed` is that list after the residue
     # has been taken out, which is exactly what landed_without_verification counts. The rule for this file: a
-    # counter printed on the verdict line and a condition that decides the exit are the same number, never two.
+    # counter printed on the verdict line and a condition that decides the exit are the same number, never two -
+    # AMENDED 2027-01-02 (main): a counter may stand outside the exit only when it is explicitly a count of the
+    # unmeasurable, named as such on the same line, AND its growth is a refusal. The level is debt, the growth is a
+    # decision. Without the second half the rule would let any number walk out of the exit by calling itself
+    # unmeasurable.
     # A row this gate did not read is not a row this gate passed: `row_short` is on both the verdict line and this
     # condition, and it is the same list (2026-12-31, docs/bridge/GATE-MEASUREMENT-RULES.md rule 1).
-    return 1 if (new_landed or new_ntl or unstated or unknown_verified or SHORT_ROWS) else 0
+    # The unmeasurable counter's GROWTH joins the exit (2027-01-02). Its level does not: the rule above says a
+    # counter printed on the verdict line and a condition deciding the exit are the same number - and the amendment
+    # is that a counter may stand outside the exit only when it is named as a count of the unmeasurable AND its
+    # growth is a refusal. This is that growth test, and it is the residue ceiling's mechanism, not a second one.
+    accepted_grew = len(missing) > ACCEPTED_AT_MISSING_CEILING
+    if accepted_grew:
+        print('ACCEPTED_AT_MISSING_GREW accepted_at_missing=%d ceiling=%d - the count of acceptances this gate cannot '
+              'date went up; the level does not gate, the growth does' % (len(missing), ACCEPTED_AT_MISSING_CEILING))
+    return 1 if (new_landed or new_ntl or unstated or unknown_verified or SHORT_ROWS or accepted_grew) else 0
 
 
 if __name__ == '__main__':
