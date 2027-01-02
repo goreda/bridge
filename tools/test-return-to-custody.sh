@@ -97,7 +97,35 @@ else
     say FAIL "record-only: rc=$rc row=$row2 commits $before->$after"; fails=$((fails+1))
 fi
 
+# arm 6: a card that comes back a SECOND time with new files. Idempotence is by the row, not by the card - a tar
+# first and fixtures later is one card and two batches, and the card being recorded must not refuse the fixtures.
+second="$base/second"
+mkdir -p "$second"
+printf 'a second file for a card already recorded\n' > "$second/EXTRA.md"
+ledger3="$base/DISPATCH3.tsv"
+printf 'card\tlab\tstatus\treturned_at\n%s\t1ns\treturned\t\n' "$card" > "$ledger3"
+rows_before=$(git -C "$fixture" show main:"originals/2026-12-30-1ns/CUSTODY.tsv" 2>/dev/null | awk -F'\t' -v c="$card" '$2==c' | wc -l | tr -d ' ')
+before=$(git -C "$fixture" rev-list --count main)
+out=$(python3 "$TOOL" --card "$card" --dir "$second" --lab 1ns --received-at 2026-12-30 --dispatch "$ledger3" --workdir "$work" 2>&1); rc=$?
+after=$(git -C "$fixture" rev-list --count main)
+rows=$(git -C "$fixture" show main:"originals/2026-12-30-1ns/CUSTODY.tsv" 2>/dev/null | awk -F'\t' -v c="$card" '$2==c' | wc -l | tr -d ' ')
+# the card's rows must grow by exactly one: the first batch's files stay, the new file is one new row
+if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q '^CUSTODY_NEW_FILES' && [ "$after" -gt "$before" ] && [ "$rows" = "$((rows_before+1))" ]; then
+    say OK 'a card already recorded takes a new file as a new row'
+else
+    say FAIL "second batch: rc=$rc rows=$rows commits $before->$after out=$(printf '%s' "$out" | tail -1)"; fails=$((fails+1))
+fi
+
+before=$(git -C "$fixture" rev-list --count main)
+out=$(python3 "$TOOL" --card "$card" --dir "$second" --lab 1ns --received-at 2026-12-30 --dispatch "$ledger3" --workdir "$work" 2>&1); rc=$?
+after=$(git -C "$fixture" rev-list --count main)
+if [ "$rc" -eq 0 ] && printf '%s' "$out" | grep -q '^CUSTODY_ALREADY_HELD' && [ "$before" = "$after" ]; then
+    say OK 'the same file a second time is held: no new row, no new commit'
+else
+    say FAIL "held repeat: rc=$rc commits $before->$after out=$(printf '%s' "$out" | tail -1)"; fails=$((fails+1))
+fi
+
 rm -rf "$base"
-printf 'checks=5 fails=%d\n' "$fails"
+printf 'checks=7 fails=%d\n' "$fails"
 if [ "$fails" -ne 0 ]; then echo SELFTEST_FAIL; exit 1; fi
 echo SELFTEST_OK

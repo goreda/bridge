@@ -19,7 +19,8 @@ What it does, in this order:
      columns that repository already uses (file, card, lab, bytes, sha256, received_at, status, transition, source).
   4. commits and pushes custody's main, then reads the ref back and prints one line:
      CUSTODY_PUSHED card=<c> files=<n> batch=<dir> commit=<sha> origin=<sha>
-     A card already recorded there prints CUSTODY_ALREADY_HELD and pushes nothing.
+     A run whose every file is already recorded prints CUSTODY_ALREADY_HELD and pushes nothing;
+     a card that comes back with new files gets new rows and the files it already has are skipped.
 
 Idempotence is by the CUSTODY.tsv row, not by the file name: a return that is already recorded is not recorded twice,
 and a file whose bytes changed is a new row rather than an overwrite (the digest is in the name and in the row).
@@ -97,6 +98,22 @@ def held(rows_text, card):
         f = line.split("\t")
         if len(f) > 1 and f[1] == card:
             out.append(f[0])
+    return out
+
+
+def held_digests(rows_text, card):
+    """The sha256 values already recorded for this card, from a CUSTODY.tsv body.
+
+    Idempotence is by the ROW, not by the card: a card that came back once can come back again with more
+    files (a tar first, fixtures later), and each new file is a new row. Measured 2027-01-02: the tool
+    refused a card's second batch with CUSTODY_ALREADY_HELD while its own docstring said a file whose bytes
+    are new is a new row - the card was the population and the row was the fact.
+    """
+    out = set()
+    for line in rows_text.split("\n")[1:]:
+        f = line.split("\t")
+        if len(f) > 4 and f[1] == card:
+            out.add(f[4])
     return out
 
 
@@ -227,18 +244,29 @@ def main():
     tsv = work / batch / "CUSTODY.tsv"
     body = tsv.read_text(encoding="utf-8") if tsv.exists() else HEADER
     already = held(body, card)
-    if already:
-        print("CUSTODY_ALREADY_HELD card=%s files=%d batch=%s first=%s - the record already carries this card, so "
-              "nothing was copied and nothing was pushed" % (card, len(already), batch, already[0]))
+    held_sha = held_digests(body, card)
+    incoming = [(p, p.read_bytes()) for p in files]
+    incoming_sha = {hashlib.sha256(d).hexdigest() for _p, d in incoming}
+    if already and incoming_sha <= held_sha:
+        print("CUSTODY_ALREADY_HELD card=%s files=%d batch=%s first=%s - every file this run carries is already "
+              "recorded for this card (rows=%d), so nothing was copied and nothing was pushed"
+              % (card, len(incoming), batch, already[0], len(already)))
         return 0
+    if already:
+        print("CUSTODY_NEW_FILES card=%s rows=%d new=%d - the card is already recorded and %d of this run's %d files "
+              "are new, so only the new ones are written"
+              % (card, len(already), len(incoming_sha - held_sha), len(incoming_sha - held_sha), len(incoming)))
 
     stamp = arrival(card).replace("-", "").replace(":", "").replace("T", "")[2:12]
     (work / batch).mkdir(parents=True, exist_ok=True)
     rows = []
     seq = len([l for l in body.split("\n")[1:] if l.strip()])
-    for p in files:
-        data = p.read_bytes()
+    for p, data in incoming:
         digest = hashlib.sha256(data).hexdigest()
+        if digest in held_sha:
+            print("CUSTODY_SKIP_HELD card=%s file=%s sha256=%s - this row is already recorded, so it is not written "
+                  "twice" % (card, p.name, digest))
+            continue
         ext = "".join(p.suffixes) or ""
         # a card with no lab number would otherwise carry its own name twice in the file name
         head = slug if num == slug else "%s-%s" % (num, slug)
@@ -255,7 +283,13 @@ def main():
     for r in rows:
         f = r.split("\t")
         receipt.append("%s\t%s\t%s" % (f[0], f[3], f[4]))
-    (work / batch / "RECEIPT.txt").write_text("\n".join(receipt) + "\n", encoding="utf-8")
+    # A second batch for the same card must not overwrite the receipt of the first: the receipt is the record of
+    # everything in this batch directory, and the tool may be run more than once for one card.
+    rc_path = work / batch / "RECEIPT.txt"
+    if rc_path.exists() and rows:
+        prior = [l for l in rc_path.read_text(encoding="utf-8").split("\n") if l.strip()]
+        receipt = prior[:5] + prior[5:] + receipt[5:]
+    rc_path.write_text("\n".join(receipt) + "\n", encoding="utf-8")
     if a.dry_run:
         print("CUSTODY_DRY_RUN card=%s files=%d batch=%s names=%s" % (card, len(rows), batch,
                                                                      ",".join(r.split("\t")[0] for r in rows)))
