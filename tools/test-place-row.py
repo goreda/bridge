@@ -16,7 +16,11 @@ looking at it, so these cases hold the input to the table's own shape:
   4. the control: a clean re-point of the same row still works, leaves placed_at alone and writes
      repointed_at, so the guard does not refuse the work it is there to allow;
   5. a ledger row with more cells than the header is refused with STAMP_BAD_LEDGER and nothing is
-     written, because a table that already holds a broken field is not one to write into.
+     written, because a table that already holds a broken field is not one to write into;
+  6. a ledger carrying a DECLARATION block above its header - which is what docs/CROUPIER.tsv is, since
+     2026-12-28 - is read, the block survives byte for byte, and a row is placed under it. Before this arm
+     the tool refused its own ledger with "has no path, source repo@sha, ... column", and the writer would
+     have dropped the block.
 """
 import os
 import shutil
@@ -111,6 +115,24 @@ def main():
             and open(path, "rb").read() == before
         print("a ledger row with more cells than the header is refused rc=%d untouched=%s %s"
               % (rc, open(path, "rb").read() == before, "ok" if ok else "FAIL"))
+        bad += 0 if ok else 1
+
+        # 6: the ledger as it actually is - a DECLARATION block above the header, added 2026-12-28.
+        path = os.path.join(tmp, "declared.tsv")
+        block = ("# DECLARATION, 2026-12-28, at the head of the ledger because it is a fact about the ledger.\n"
+                 "#\n"
+                 "# 6463 of this file's data rows carry a pin that resolves in no ref of a fresh clone.\n"
+                 "\n")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(block)
+            f.write(HEAD)
+            f.write("%s\tgoreda/bridge@%s\t%s\t2026-12-23T09:03:32+03:00\t\t\t\t\n" % (MANIFEST, SHA, CARD))
+        rc, out = run(["--action", "place", "--path", SPEC, "--source", "goreda/bridge@" + NEW_SHA,
+                       "--card", CARD, "--ledger", path])
+        after = open(path, encoding="utf-8").read()
+        ok = rc == 0 and "STAMP_PLACED" in out and after.startswith(block) and len(rows_for(path, SPEC)) == 1
+        print("a DECLARATION block above the header is kept and a row is placed under it rc=%d kept=%s rows=%d %s"
+              % (rc, after.startswith(block), len(rows_for(path, SPEC)), "ok" if ok else "FAIL"))
         bad += 0 if ok else 1
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

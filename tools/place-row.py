@@ -70,14 +70,33 @@ def read_ledger(path):
     if not lines:
         print("STAMP_FAIL empty ledger at %s - a row cannot be written into nothing" % path)
         raise SystemExit(1)
-    head = lines[0].split("\t")
+    # 2027-01-02: the ledger carries a DECLARATION block above its header - docs/CROUPIER.tsv lines 1-32, added
+    # 2026-12-28 because the declaration is a fact about the ledger and not about a row. This function read lines[0]
+    # as the header, so it refused its own ledger ("has no path, source repo@sha, ... column") and the desk could not
+    # place a row at all; write_ledger, had it run, would have dropped the block. The header is the first line that is
+    # neither blank nor a comment, and the block above it is kept and written back byte for byte.
+    start = 0
+    while start < len(lines) and (not lines[start].strip() or lines[start].lstrip().startswith("#")):
+        start += 1
+    if start >= len(lines):
+        print("STAMP_FAIL %s has no header line: every line is blank or a comment" % path)
+        raise SystemExit(1)
+    preamble = lines[:start]
+    head = lines[start].split("\t")
     missing = [c for c in COLS if c not in head]
     if missing:
         print("STAMP_FAIL %s has no %s column" % (path, ", ".join(missing)))
         raise SystemExit(1)
     rows = []
-    for n, ln in enumerate(lines[1:], start=2):
+    for n, ln in enumerate(lines[start + 1:], start=start + 2):
         if not ln.strip():
+            # A blank line inside the table is part of the file. Keeping it as a marker and writing it back as an
+            # empty line is what makes a place touch one line instead of the whole file's shape - measured on
+            # 2027-01-02, when the first placement dropped the ledger's own blank line and the diff showed two lines
+            # changed for one row placed.
+            rows.append(None)
+            continue
+        if ln.lstrip().startswith("#"):
             continue
         r = ln.split("\t")
         if len(r) > len(head):
@@ -88,12 +107,13 @@ def read_ledger(path):
         while len(r) < len(head):
             r.append("")
         rows.append(r)
-    return head, rows
+    return head, rows, preamble
 
 
-def write_ledger(path, head, rows):
-    out = ["\t".join(head)]
-    out += ["\t".join(r) for r in rows]
+def write_ledger(path, head, rows, preamble=()):
+    out = list(preamble)
+    out.append("\t".join(head))
+    out += ["" if r is None else "\t".join(r) for r in rows]
     open(path, "w", encoding="utf-8").write("\n".join(out) + "\n")
 
 
@@ -129,9 +149,9 @@ def main(argv):
     clean("--card", a.card)
     clean("--now", a.now)
 
-    head, rows = read_ledger(a.ledger)
+    head, rows, preamble = read_ledger(a.ledger)
     i = {c: head.index(c) for c in COLS}
-    hits = [r for r in rows if r[i["path"]] == a.path]
+    hits = [r for r in rows if r is not None and r[i["path"]] == a.path]
     when = stamp(a.now)
 
     if a.action == "place":
@@ -148,7 +168,7 @@ def main(argv):
         row[i["card"]] = a.card
         row[i["placed_at"]] = when
         rows.append(row)
-        write_ledger(a.ledger, head, rows)
+        write_ledger(a.ledger, head, rows, preamble)
         # The landing writes what it landed against, on its own line (main, 2026-12-25): a tree and a ref read
         # here are the landing's own output, where a value filled in later by hand is a second measurement that
         # can disagree with the first - which is how a cell came to say "no" for cards that were in the product.
@@ -176,7 +196,7 @@ def main(argv):
     if row[i["placed_at"]] != placed_before:
         print("STAMP_MOVED_PLACED %s: the re-point touched placed_at, which it never may" % a.path)
         return 1
-    write_ledger(a.ledger, head, rows)
+    write_ledger(a.ledger, head, rows, preamble)
     print("STAMP_REPOINTED %s placed_at=%s repointed_at=%s"
           % (a.path, placed_before, row[i["repointed_at"]]))
     return 0
