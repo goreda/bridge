@@ -56,7 +56,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
-from stubset import verify_stubmod  # noqa: E402  (the modules answer which set they were built from)
+from stubset import verify_stubmod, set_identity  # noqa: E402  (the modules answer which set they were built from)
+from missingclass import classify_missing  # noqa: E402  (names a missing name, never judges)
 
 DIAG = re.compile(r"^(.*?):(\d+):(\d+): (error|warning): (.*)$")
 
@@ -263,6 +264,15 @@ printed_objc = 0
 
 
 _UNCITED_CACHE = None
+# Which uncited names were MEASURED as not used by the files under test, for this stub set. A bare-name
+# match is a proxy, and on 2026-12-31 it billed this file's own `run()`, `start()`, `stop()`, `close()`,
+# `epoch`, `value` and `wait` to AppKit/CoreMedia/CoreImage/XCTest: renaming each name out of its stub
+# module left the file compiling, so the file never used any of them. The verdict now comes from that
+# measurement (`rig/uncited-probe --cache`), and an unproven name still counts - fail-closed, because a
+# stub member written from recall is a claim nobody checked.
+_UNCITED_PROVEN = {}
+_UNCITED_PROVEN_ID = None
+_UNCITED_STALE = ""
 
 
 def uncited_stub_members():
@@ -315,7 +325,16 @@ def uncited_for(path):
     except OSError:
         return []
     hits = []
+    try:
+        _fsha = hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    except OSError:
+        _fsha = None
     for name, stubfile in uncited_stub_members().items():
+        # The verdict must be about THIS file: a cache keyed only by the stub set says "yesterday's file
+        # did not use AppKit.run", and tomorrow's file may. Measured against (stub set, file bytes) or
+        # ignored - never carried over.
+        if _fsha and _UNCITED_PROVEN.get((_fsha, name)) == "FALSE":
+            continue
         # A CALL site or a member reference, not a word in a comment or a string: `.name(` or `name(`
         # for a function, `.name` for a property. Matching the bare word made every file that says
         # "copy" in prose depend on CoreGraphics (measured while building this rule, 2026-12-29).
@@ -323,6 +342,42 @@ def uncited_for(path):
             hits.append((name, stubfile))
     return sorted(hits)
 
+
+
+def content_identity(tree, app_dir):
+    """The identity of WHAT IS CHECKED, not of a git object.
+
+    Same scheme as rig/full-rebuild: Package.swift plus every .swift file under the app directory,
+    sorted by path, each hashed, the list hashed into one value. A clone and a tarball of the same
+    bytes give the same answer, and no timestamp enters it.
+
+    Why: the rig's trees come out of tarballs, so they have no 40-hex identity, and a gate that refuses
+    to run on them measures nothing (measured 2026-12-30: /workspace/gor has no .git and perfile returned
+    NOT_RUN reason=identity-unrecorded). The scheme is printed next to the value, because a 64-hex content
+    identity and a 40-hex commit identity in the same field are two different things wearing one name.
+    """
+    root = Path(tree)
+    files = []
+    pkg = root / "Package.swift"
+    if pkg.is_file():
+        files.append(pkg)
+    app = Path(app_dir)
+    if not app.is_absolute():
+        app = root / app          # --app is given relative to the tree, and a relative path from the
+                                  # caller's cwd silently hashed only Package.swift (measured: adding a
+                                  # byte changed nothing, so the identity was not the identity)
+    if app.is_dir():
+        files.extend(sorted(app.rglob("*.swift")))
+    if not files:
+        return ""
+    h = hashlib.sha256()
+    for f in sorted(files, key=lambda x: str(x)):
+        rel = str(f.relative_to(root)) if str(f).startswith(str(root)) else str(f)
+        h.update(hashlib.sha256(f.read_bytes()).hexdigest().encode())
+        h.update(b"  ")
+        h.update(rel.encode())
+        h.update(b"\n")
+    return h.hexdigest()
 
 def main():
     ap = argparse.ArgumentParser()
@@ -344,6 +399,9 @@ def main():
                     help="a list of repo-relative paths, one per line: check only those files")
     ap.add_argument("--classify", action="store_true",
                     help="attribute every undefined name: product, stub or context")
+    ap.add_argument("--ffmpeg", default="",
+                    help="ffmpeg include DIRECTORY for the C shim; apptarget resolves it once and hands it "
+                         "down (a tarball is extracted there and the directory is what travels)")
     ap.add_argument("--xcc-flag", action="append", default=[],
                     help="extra -Xcc flag for the frontend (Clang stub module maps: IOKit, OpenGL)")
     ap.add_argument("--witness-fixture", default="",
@@ -373,6 +431,36 @@ def main():
 
     swiftc = Path(args.swift_home) / "usr" / "bin" / "swiftc"
     work = Path(args.work)
+    # The proven-unused list travels with the stub set it was measured against; a new set invalidates it.
+    global _UNCITED_STALE
+    try:
+        _prov = work / "uncited-verdicts.tsv"
+        if _prov.is_file():
+            _head = None
+            for _ln in _prov.read_text().splitlines():
+                if not _ln.strip():
+                    continue
+                if _ln.startswith("#"):
+                    if _ln.startswith("# stub_set="):
+                        _head = _ln.split("=", 1)[1].strip()
+                    continue
+                _p = _ln.split("\t")
+                if len(_p) >= 3:
+                    _UNCITED_PROVEN[(_p[0].strip(), _p[1].strip())] = _p[2].strip()
+            # The list is only worth what its provenance is: measured against THIS stub set, or ignored.
+            try:
+                _now = set_identity(Path(args.stubs))[1]
+            except Exception:
+                _now = None
+            if _head and _now and _head != _now:
+                _UNCITED_PROVEN.clear()
+                _UNCITED_STALE = "stub_set"
+                print("perfile: uncited-verdicts STALE reason=stub_set - measured against %s, this run uses "
+                      "%s; every uncited name counts again until rig/uncited-probe --cache re-measures it"
+                      % (_head, _now))
+            _UNCITED_PROVEN_ID = _head
+    except OSError:
+        pass
     stubmod = Path(args.stub_modules) if args.stub_modules else work / "stubmod"
     modout = Path(args.modules) if args.modules else work / "appmod"
     cache = work / "module-cache"
@@ -481,9 +569,27 @@ def main():
             cflags += ["-Xcc", "-fmodule-map-file=%s" % mm, "-Xcc", "-I%s" % d]
             if (d / "include").is_dir():
                 cflags += ["-Xcc", "-I%s" % (d / "include")]
-    ffinc = work / "ffmpeg-include" / ".ok"
-    if ffinc.is_file():
-        cflags += ["-Xcc", "-I%s" % ffinc.read_text().strip()]
+    # The include tree the C shim compiles against. apptarget resolves --ffmpeg once and now HANDS IT
+    # DOWN. Until 2026-12-31 it did not: it passed --ffmpeg as a directory, wrote no work marker, and
+    # perfile - which read only work/ffmpeg-include/.ok - built CFFmpeg with no include tree at all and
+    # reported the failure as a module-load RED on the product file. A flag that stops at the delegate
+    # is a flag the delegate never had, and the colour it produced described the instrument, not the code.
+    ffinc = None
+    if args.ffmpeg:
+        _p = Path(args.ffmpeg)
+        if _p.is_dir():
+            ffinc = _p
+        else:
+            print("perfile: REFUSED - --ffmpeg %s is not a directory; the include tree is a directory of "
+                  "headers (a tarball is extracted by the caller, which then hands the directory down)"
+                  % _p, file=sys.stderr)
+            return 2
+    else:
+        _m = work / "ffmpeg-include" / ".ok"
+        if _m.is_file():
+            ffinc = Path(_m.read_text().strip())
+    if ffinc is not None:
+        cflags += ["-Xcc", "-I%s" % ffinc]
     cflags += ["-Xcc", "-fmodule-map-file=%s" % (Path(args.stubs) / "IOKit/module.modulemap"),
                "-Xcc", "-I%s" % (Path(args.stubs) / "IOKit")]
 
@@ -493,7 +599,7 @@ def main():
     COMPILE_ENV["SWIFT_DETERMINISTIC_HASHING"] = "1"
     common = ["-module-name", app.name, "-package-name", "gorav", "-swift-version", "5",
               "-suppress-warnings", "-module-cache-path", str(cache),
-              "-I", str(stubmod), "-I", str(modout), "-I", str(stubout)] + \
+              "-I", str(stubmod), "-I", str(modout), "-I", str(stubout), "-I", str(work / "genmod")] + \
              [a for d in submods for a in ("-I", str(d))] + cflags
 
     if args.manifest:
@@ -579,6 +685,19 @@ def main():
     stub_member_index_file = {k: v for k, v in stubidx.items()}
     ambig_cache = {}
     clean = red = notreal = objc_files = 0
+    # The four numbers a reader needs, and the reason they are separate: a file that could not be loaded
+    # because a dependency module is missing was not type-checked at all, and must not be counted beside a
+    # file that was checked and failed (measured 2026-12-30: red=20 diagnostics=1 while 19 files carried
+    # MODULE-LOAD, so "20 files, 1 diagnostic" was the only sentence the line supported).
+    TRIED = PASS_REAL = PASS_STUB = UNRESOLVED = REAL_ERRORS = TIMEOUTS = 0
+    SHELL_FILES = 0
+    # Red files whose red is "the module would not build or load". They are red in the file count and
+    # must not be red in the exit code: the frontend never read the file, so a verdict about it would be
+    # a judgement without a measurement (main, 2026-12-31).
+    MODULE_LOAD_RED = 0
+    SHELL_LOADED = 0   # files whose module-load error named the shell (the dependency is transitive)
+    SHELL_MARK = "import GorAVEmbeddedShell"
+
     # A file whose diagnostics all belong to another class - a stub gap, the Linux platform surface, an
     # objc site, a cascade, an unresolved name - is neither clean nor red: it produced diagnostics and
     # none of them is a product defect. The summary names that bucket, because a reader who adds clean
@@ -702,20 +821,42 @@ def main():
     except Exception:
         _checkout = ""
     _measured = (args.tree_sha or _checkout).strip()
+    # Which scheme the identity belongs to, printed with it: `git` is a commit, `content` is a hash of
+    # the checked bytes. Two different things, two names.
+    if args.tree_sha:
+        _scheme = "git" if (len(args.tree_sha) == 40 and all(c in "0123456789abcdef" for c in args.tree_sha)) else "content"
+    elif _checkout:
+        _scheme = "git"
+    else:
+        _scheme = "content"
+        _measured = content_identity(args.tree, args.app)
     if _checkout and _measured and _checkout != _measured:
         print("perfile: TREE-MISMATCH measured=%s checkout=%s - the run was asked to judge one tree while the "
               "checkout is another; no verdict is produced" % (_measured, _checkout), file=sys.stderr)
         return 3
-    if len(_measured) != 40 or any(c not in "0123456789abcdef" for c in _measured):
+    _identity_ok = bool(_measured) and (_scheme == "content" or (len(_measured) == 40 and all(c in "0123456789abcdef" for c in _measured)))
+    if not _identity_ok:
         # stdout, not stderr: this line is the reason the run produced no verdict, and a caller that only
         # reads the tool's stdout (rig/gate does) then quotes the wrong reason - measured 2026-12-29, when
         # gate's "the instrument said" line showed the stub-modules line instead of this one.
-        print("perfile: NOT_RUN sha=%s reason=identity-unrecorded - the tree has no 40-hex identity, so no line "
-              "here can say which tree it is about" % (_measured or "unrecorded"))
+        print("perfile: NOT_RUN sha=%s sha_scheme=%s reason=identity-unrecorded - neither a 40-hex checkout nor a "
+              "content identity could be measured, so no line here can say which tree it is about"
+              % (_measured or "unrecorded", _scheme))
         return 3
 
+    missing_classes = {}
     for f in files:
         f_orig = rev.get(f, f)
+        # mode is per FILE, not per run: a file that never touches the macOS shell is type-checked
+        # against real modules, and calling that "checked with a stub" would understate it. The reverse
+        # is the dangerous one: a file that does touch the shell must never be reported as real.
+        try:
+            _src = Path(f).read_text(errors="replace")
+        except Exception:
+            _src = ""
+        _file_mode = "stub-shell" if SHELL_MARK in _src else "real"
+        if _file_mode == "stub-shell":
+            SHELL_FILES += 1
         platform_at_file_start = platform   # this file's own platform diagnostics, for the cascade rule below
         first_platform_line = ""            # and this file's own first one: a per-file rule needs a per-file reason
         # This file's own class counts, taken before it is processed: the NOT-REAL line names the classes
@@ -729,6 +870,7 @@ def main():
         except subprocess.TimeoutExpired:
             print("perfile: RED %s TIMEOUT" % f)
             red += 1
+            TRIED += 1; TIMEOUTS += 1
             continue
         hard = [l for l in out.splitlines() if ": error: " in l and not l.startswith(f_orig + ":")]
         own = [l for l in out.splitlines()
@@ -893,11 +1035,19 @@ def main():
             # The frontend failed before it could say anything about this file (a module that will not
             # load, a module map redefinition). Counting that as clean would be a false green.
             red += 1
+            MODULE_LOAD_RED += 1
             total += len(hard)
             if not first:
                 first = hard[0].split(": error: ", 1)[-1][:140]
-            print("perfile: RED %s MODULE-LOAD diagnostics=%d first=%s" % (
-                f_orig, len(hard), hard[0].split(": error: ", 1)[-1][:120]))
+            TRIED += 1; UNRESOLVED += 1
+            # mode from the error, not from the source: the dependency is transitive, so a file that
+            # never writes `import GorAVEmbeddedShell` still fails to load because of it.
+            _needs_shell = any("GorAVEmbeddedShell" in h for h in hard)
+            if _needs_shell:
+                SHELL_LOADED += 1
+            print("perfile: RED %s MODULE-LOAD mode=%s diagnostics=%d first=%s" % (
+                f_orig, "stub-shell" if _needs_shell else "real",
+                len(hard), hard[0].split(": error: ", 1)[-1][:120]))
             continue
         if real and platform > platform_at_file_start:
             # This file carries a platform diagnostic, so its ambiguities are downstream of it. Measured with
@@ -938,6 +1088,23 @@ def main():
                 elif m and name_declared_in_tree(name):
                     ctx.append(e)
                     context_names.add(name)
+                    # Declared in the tree but this file cannot see it: name WHY (owner card 2027-01-03).
+                    # Output only; the context counting above is untouched.
+                    if not os.environ.get("RIG_NO_MISSING_CLASSIFIER"):
+                        _nm = m.group(1)
+                        _parts = Path(f_orig).parts
+                        _tgt = ""
+                        for _i, _seg in enumerate(_parts[:-1]):
+                            if _seg in ("Tests", "Sources"):
+                                _tgt = _parts[_i + 1]
+                                break
+                        try:
+                            _cls, _why = classify_missing(args.tree, _nm, _tgt, f_orig)
+                        except Exception as _exc:
+                            _cls, _why = "unclassified", "classifier failed: %r" % (_exc,)
+                        missing_classes[_cls] = missing_classes.get(_cls, 0) + 1
+                        print("perfile: MISSING-NAME file=%s name=%s class=%s target=%s detail=%s"
+                              % (os.path.relpath(f_orig, args.tree), _nm, _cls, _tgt or "?", _why))
                 elif m and name_in_stubbed_module(name):
                     # Positive evidence: the name is in the source of a module this run stubbed, so the run
                     # could not see its declaration. The module is named with the symbol.
@@ -950,6 +1117,23 @@ def main():
                     if m:
                         product_names.add(m.group(1))
                         product_counts[m.group(1)] += 1
+                        # WHY the name is missing, named (owner card 2027-01-03). Output only: the
+                        # counting above is untouched, so no existing verdict can move.
+                        if not os.environ.get("RIG_NO_MISSING_CLASSIFIER"):
+                            _nm = m.group(1)
+                            _parts = Path(f_orig).parts
+                            _tgt = ""
+                            for _i, _seg in enumerate(_parts[:-1]):
+                                if _seg in ("Tests", "Sources"):
+                                    _tgt = _parts[_i + 1]
+                                    break
+                            try:
+                                _cls, _why = classify_missing(args.tree, _nm, _tgt, f_orig)
+                            except Exception as _exc:            # a classifier that crashes must not hide a red
+                                _cls, _why = "unclassified", "classifier failed: %r" % (_exc,)
+                            missing_classes[_cls] = missing_classes.get(_cls, 0) + 1
+                            print("perfile: MISSING-NAME file=%s name=%s class=%s target=%s detail=%s"
+                                  % (os.path.relpath(f_orig, args.tree), _nm, _cls, _tgt or "?", _why))
             # Every diagnostic that reached this point goes into exactly one of the three lists, so the
             # lists must add back up to what came in. This is the check a counter cannot make: a counter
             # can be moved without moving a diagnostic, a list cannot (measured 2026-12-25).
@@ -974,6 +1158,19 @@ def main():
             # UNRESOLVED_AGAINST_STUBS= is this file's product remainder after the carve-outs; diagnostics= is every error
             # this run attributed to the file. Two names, because the summary's count is a total: one word
             # for both is how a reader quotes 3 as 1432 (main, 2026-12-27).
+            # A missing module is not a product error, whichever path classified it here: the file was
+            # never type-checked. Measured 2026-12-30 on Export/Job.swift - it imports GorAVEmbeddedShell
+            # directly, its one diagnostic was `no such module`, and it landed in REAL_ERRORS while the
+            # same event landed in UNRESOLVED for the transitive dependents. Same event, one bucket.
+            if any("no such module" in e for e in real):
+                TRIED += 1; UNRESOLVED += 1
+                MODULE_LOAD_RED += 1
+                if any("GorAVEmbeddedShell" in e for e in real):
+                    SHELL_LOADED += 1
+                print("perfile: RED %s MODULE-LOAD mode=stub-shell diagnostics=%d first=%s" % (
+                    f_orig, len(real), real[0].split(": error: ", 1)[-1][:120]))
+                continue
+            TRIED += 1; REAL_ERRORS += 1
             print("perfile: RED %s UNRESOLVED_AGAINST_STUBS=%d diagnostics=%d unresolved=%d first=%s" % (
                 f_orig, len(real), own_count, len(unres), real[0].split(": error: ", 1)[-1][:120]))
             if args.names:
@@ -987,6 +1184,9 @@ def main():
                     PRINTED_CLASSES["real"] += 1
         elif own_count == 0:
             clean += 1
+            TRIED += 1
+            if _file_mode == "stub-shell": PASS_STUB += 1
+            else: PASS_REAL += 1
         else:
             # Diagnostics, none of them a product defect. Named, counted, and kept apart from clean: a file
             # with 85 stub-gap and cascade lines is not a file this gate found nothing in.
@@ -1014,6 +1214,16 @@ def main():
     # not the checkout's, this run measures something other than what it was pointed at: it prints both and
     # produces no verdict, exit non-zero. Not a red - nothing.
 
+    # IS THE BODY COMPILED OUT? That is the premise of the AppKit rule below, and until 2026-12-31 it was
+    # never measured - the rule used a proxy (the file mentions AppKit) and called a real measurement
+    # "not measured" (same file, same stub set, same tree: a planted type error WAS caught, so the guarded
+    # body had been compiled). The premise has a measurement: `canImport(AppKit)` is false exactly when
+    # AppKit cannot be imported from the search path this run hands the frontend. Ask the path, name it.
+    _search_dirs = [d for d in (stubmod, modout, stubout, work / "genmod") if d]
+    def _importable(_m):
+        return any((Path(d) / (_m + ".swiftmodule")).is_file() for d in _search_dirs)
+    _appkit_measured = 0
+
     _app = str(Path(args.app).resolve()) + "/"
     def _relname(p):
         return p[len(_app):] if p.startswith(_app) else p
@@ -1034,11 +1244,28 @@ def main():
                 _appkit = "import AppKit" in Path(_path).read_text(errors="ignore")
             except OSError:
                 _appkit = False
-            if _appkit:
+            if _appkit and not _importable("AppKit"):
                 _nm_pass += 1
                 print("perfile: NOT_MEASURABLE reason=appkit-surface-beyond-stubs sha=%s file=%s diagnostics=0 "
-                      "- the file imports AppKit and produced no diagnostic: on this host its body is compiled "
-                      "out, so the clean line is not a measurement of it" % (_measured, _relname(_path)))
+                      "- the file imports AppKit, produced no diagnostic, and AppKit is NOT importable from "
+                      "this run's module search path (%s), so canImport(AppKit) was false and the body never "
+                      "reached the frontend" % (_measured, _relname(_path), ", ".join(str(d) for d in _search_dirs)))
+            elif _appkit:
+                _appkit_measured += 1
+                _unc = uncited_for(_path)
+                if _unc:
+                    _nm_pass += 1
+                    print("perfile: NOT_MEASURABLE reason=uncited-stub-surface sha=%s file=%s declarations=%d "
+                          "names=%s - the body compiled against a stub surface written from recall, and no "
+                          "measurement says this file uses them, so the clean line is not a measurement of "
+                          "it (cache=%s; run rig/uncited-probe --cache to measure the negative space)"
+                          % (_measured, _relname(_path), len(_unc),
+                             ",".join("%s(%s)" % (n_, f_) for n_, f_ in _unc),
+                             _UNCITED_STALE or ("no_rows_for_this_file" if _UNCITED_PROVEN else "absent")))
+                else:
+                    _p += 1
+                    print("perfile: MEASURED sha=%s file=%s appkit=importable diagnostics=0 - the guarded body "
+                          "compiled against the stub surface on this run's search path" % (_measured, _relname(_path)))
             else:
                 _unc = uncited_for(_path)
                 if _unc:
@@ -1065,7 +1292,7 @@ def main():
             except OSError:
                 _appkit = False
             _only_gaps = bool(_cl) and all(k == "stub-gap" for k, v in _cl.items() if v)
-            if _only_gaps and _appkit:
+            if _only_gaps and _appkit and not _importable("AppKit"):
                 _nm += 1
                 print("perfile: NOT_MEASURABLE reason=appkit-surface-beyond-stubs sha=%s file=%s stub_gaps=%d "
                       "- every diagnostic is a stub gap in a file that imports AppKit; the surface it needs is "
@@ -1073,8 +1300,16 @@ def main():
                       % (_measured, _relname(_path), _cl.get("stub-gap", 0)))
             else:
                 print("perfile: NOT_RUN sha=%s file=%s reason=%s" % (_measured, _relname(_path), _why or "unclassified"))
+    if _appkit_measured:
+        print("perfile: appkit_measured=%d files whose AppKit-guarded body WAS compiled (AppKit is on this "
+              "run's search path), so their clean line is a measurement and not a compiled-out pass"
+              % _appkit_measured)
     print("perfile: coverage sha=%s decidable=%d/%d pass=%d fail=%d not_run=%d not_measurable=%d"
           % (_measured, _p + _f, _p + _f + _n + _nm_pass, _p, _f, _n - _nm, _nm + _nm_pass))
+    # fixed here, where the numbers are still the ones the coverage line printed: later code reuses `_p`
+    # for a subprocess result, and the exit rule below read that instead of a count (measured 2026-12-31).
+    _cov_measured = _p + _f
+    _cov_unmeasured = _n + _nm + _nm_pass
 
     for (nf, nd, sg, pl, ca, cx, un, ob) in notreal_files:
         print("perfile: NOT-REAL %s diagnostics=%d UNRESOLVED_AGAINST_STUBS=0 (stub-gaps=%d platform=%d cascade=%d context=%d "
@@ -1148,6 +1383,7 @@ def main():
         total, real_billed, accepted_total, max(0, total - platform - cascade - stubgap - context - unresolved - len(objc_sites)), platform,
         len(objc_sites), cascade, stubgap,
         context, unresolved, first or "-"))
+    print("perfile: warnings=NOT_COUNTED reason=-suppress-warnings")
 
     # The same rule module-pass enforces: every file counted must belong to the population,
     # and the count can never exceed it. Silence here meant two numbers could disagree on the
@@ -1247,9 +1483,9 @@ def main():
     except Exception:
         pass
     print("perfile: stub-set %s sha1=%s" % (_set_name(), _stub_id().rsplit("sha1 ", 1)[-1]))
-    print("perfile: provenance tree=%s stubs=%s sha1=%s perfile-sha1=%s stub-modules=%s modules=%s cache=%s "
-          "toolchain=%r locale=%r tz=%r hashing=deterministic witness=%s" % (
-              _tree_id(), _set_name(), _stub_id().rsplit("sha1 ", 1)[-1],
+    print("perfile: provenance tree=%s sha_scheme=%s stubs=%s sha1=%s perfile-sha1=%s stub-modules=%s modules=%s cache=%s "
+          "toolchain=%r locale=%r tz=%r hashing=deterministic witness=%s" % (_measured, _scheme,
+              _set_name(), _stub_id().rsplit("sha1 ", 1)[-1],
               hashlib.sha1(Path(__file__).read_bytes()).hexdigest()[:12],
               args.stub_modules or (str(work / "stubmod")),
               args.modules or (str(work / "appmod")), str(cache.resolve()), _tool,
@@ -1265,11 +1501,41 @@ def main():
         if stale:
             print("perfile: FAIL - the baseline has %d stale entries; it may only shrink" % len(stale))
             return 1
+    # The buckets must add up to the files tried. A bucket error is invisible file by file, because every
+    # line is internally consistent; the total is the only thing that shows it (measured 2026-12-30 on
+    # Export/Job.swift, where one event was counted in two different buckets).
+    _sum = PASS_REAL + PASS_STUB + UNRESOLVED + REAL_ERRORS + TIMEOUTS
+    print("perfile: typecheck tried=%d passed_real=%d passed_stub=%d unresolved=%d real_errors=%d timeouts=%d "
+          "shell_files=%d sum=%d/%d sum_ok=%s"
+          % (TRIED, PASS_REAL, PASS_STUB, UNRESOLVED, REAL_ERRORS, TIMEOUTS, max(SHELL_FILES, SHELL_LOADED),
+             _sum, TRIED, "yes" if _sum == TRIED else "no"))
+    if UNRESOLVED:
+        print("perfile: typecheck NOT_MEASURED reason=dependency_modules_unresolved dep=GorAVEmbeddedShell(AppKit) "
+              "files=%d - these files were not type-checked at all; they are not red, they are unmeasured"
+              % UNRESOLVED)
+    if MODULE_LOAD_RED:
+        print("perfile: MODULE_UNBUILDABLE files=%d - the module these files import could not be built or "
+              "loaded on this host, so the frontend never read them. That is NOT_MEASURED (rc=3), not a "
+              "defect: a verdict about code nobody compiled is a judgement without a measurement."
+              % MODULE_LOAD_RED)
     print("perfile: boundary: primary-file typecheck against stub surfaces on Linux, not a Mac build; "
           "objc sites are outside what this gate can check.")
     if CLASS_MISMATCH[0]:
         return 1
-    return 0 if red == 0 else 1
+    if red == 0:
+        # Nothing measured is not a pass. A run whose only files were NOT_MEASURABLE or NOT_RUN has no
+        # verdict, and returning 0 would hand one back: 0 means "measured, clean" (main, 2026-12-31 - this
+        # run printed not_measurable=1 and returned 0, which is the same sentence as a green line about a
+        # file nobody compiled).
+        if _cov_measured == 0 and _cov_unmeasured > 0:
+            return 3
+        return 0
+    # A red that is only "the module would not load" is not a judgement about the file. When every red
+    # file is one of those, the run measured nothing it can convict, so it answers 3 (did not finish),
+    # and a single real red still answers 1.
+    if MODULE_LOAD_RED >= red:
+        return 3
+    return 1
 
 
 if __name__ == "__main__":
