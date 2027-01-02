@@ -35,8 +35,10 @@ five, not two - an earlier reading of the same run said two and left three arms 
 repaired or retired by name, this paragraph is the record.
 
 A product-source path is not in the table at all: blessing it is the failure this replaces, not a special case of
-it. Those paths stay red until the owner decides, so the red line says `owner_pending=1` rather than presenting
-them as an unexplained failure.
+it. Those paths stay red until the owner decides. The red line names each one and says in words that the decision is
+the owner's. It carried `owner_pending=1` until 2027-01-02, a literal in the format string that printed the same
+number on every run - a field that reads like a count of pending decisions and is a constant is worse than no field,
+so it is gone: the count is `violations=` and the names are the PRODUCT_SOURCE lines above it.
 
 THE THREE-CLASS RULE (standing, main 2026-12-25): product code is recognised by identifier or syntax shape; tool
 output is recognised by transcript shape (a command and its stdout, gate lines, tabular rows); everything else is a
@@ -1121,7 +1123,7 @@ def main(argv):
     if rc:
         # The product-source paths are not a mystery to be solved by the next reader: they are the owner's
         # decision, and the line says so (main, 2026-12-25).
-        print("NO_PRODUCT_SOURCE_RED violations=%d changed=%d unseen=%d owner_pending=1 (product-source paths are "
+        print("NO_PRODUCT_SOURCE_RED violations=%d changed=%d unseen=%d (product-source paths are "
               "not blessed; the owner decides purge or individual justification, and a row saying 'product source, "
               "but excused' is the thing this gate exists to prevent)"
               % (counts["violations"], counts["changed"], counts["unseen"]))
