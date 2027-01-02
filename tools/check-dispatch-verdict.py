@@ -30,6 +30,15 @@ Rules:
     a sentence. The one thing this gate will not do is pretend: when the path is not in this repository at all, the
     line says `match=n/a reason=path-not-in-this-repository` and the run counts it, so a fact this object set cannot
     read is named rather than assumed.
+  - the object set is named on every summary line because a resolution is only a measurement when its scope is
+    printed. 2027-01-02: goreda/instinct joined the default set. The four gorav card rows (G-063, G-065, G-066,
+    G-067) state a size and a line count for a card filed in goreda/instinct, so without that clone in the set the
+    only honest line they could get was `match=n/a`, which is what they printed as `card_file_na=4`.
+  - a queued cell can fail to open for two different reasons, and they are not the same fact. If some tree in the
+    object set carries the path at HEAD and the blob is still not at the queued commit, the QUEUE is wrong and the
+    row is a finding (CARD_FILE_QUEUE_NO_BLOB). If no tree in the set carries the path at all, this object set
+    cannot read the cell: the row prints `match=n/a reason=path-not-in-this-object-set` and is counted, not refused.
+    A criterion that turns red on whichever clones a machine happens to have is a criterion about the machine.
 
 Exit 0 clean, 1 findings, 2 could not read its input.
 """
@@ -203,7 +212,7 @@ def main():
                     help='drop debt entries whose finding is gone, and print what was dropped')
     ap.add_argument('--tree-path', action='append', default=None,
                     help='a clone to resolve landing commits against; repeatable. Defaults to this repository '
-                         'and $HOME/work/{middots,gorav,gor}. The object set is printed with the summary, because '
+                         'and $HOME/work/{middots,gorav,gor,instinct}. The object set is printed with the summary, because '
                          'a resolution is only a measurement when its object set is named.')
     a = ap.parse_args()
     try:
@@ -234,7 +243,10 @@ def main():
                 continue
             card, _, digest = ln.partition('\t')
             baseline.setdefault(card, set()).add(digest.strip())
-    trees = a.tree_path or ['.'] + [os.path.join(os.path.expanduser('~'), 'work', d) for d in ('middots', 'gorav', 'gor')]
+    # 2027-01-02: 'instinct' joins the default set. The four gorav cards live in goreda/instinct, so a card_file
+    # queue that names one of their commits cannot be opened without that clone - and the only other line those
+    # rows could print was match=n/a, which says the object set could not read them rather than measuring them.
+    trees = a.tree_path or ['.'] + [os.path.join(os.path.expanduser('~'), 'work', d) for d in ('middots', 'gorav', 'gor', 'instinct')]
     def is_tree(d):
         # A clone carries .git/ as a directory; a linked worktree (git worktree add) carries .git as a FILE
         # that points at the main clone's gitdir. Dropping the worktree from the object set made the same
@@ -266,6 +278,20 @@ def main():
             if r.returncode == 0:
                 return r.stdout
         return None
+
+    def path_known(path):
+        """Whether any tree in the object set carries this path at its HEAD.
+
+        The question `blob_at` cannot answer on its own: a None means either the commit is not here or the path is
+        not in it, and only the second is the row's fault. A path no tree carries is a fact this object set cannot
+        read, so the row is counted as not measured rather than refused - a verdict that depends on which clones a
+        machine has is a verdict about the machine.
+        """
+        for d in trees:
+            r = subprocess.run(['git', '-C', d, 'cat-file', '-e', 'HEAD:%s' % path], capture_output=True)
+            if r.returncode == 0:
+                return True
+        return False
     no_commit_debt, no_commit_seen = {}, set()
     debt_path = pathlib.Path('tools/landed-no-landing-ref-debt.txt')
     if debt_path.exists():
@@ -379,10 +405,18 @@ def main():
             elif _cfq['state'] == 'queued':
                 cf_queued += 1
                 _blob = blob_at(_cfq['commit'], _cfq['path'])
-                if _blob is None:
-                    findings.append('%s:%d CARD_FILE_QUEUE_NO_BLOB %s card_file queues %s and %s is not in it: the '
-                                    'commit is not in this object set or the path is not in that commit, and either '
-                                    'way the cell is claiming bytes nothing here can show'
+                if _blob is None and not path_known(_cfq['path']):
+                    # 2027-01-02: the path is in no tree this gate was given. The row is not measured here, and the
+                    # line says which scope could not read it, because the same row is measured on a machine that
+                    # carries the clone (the four gorav cards in goreda/instinct are exactly this case).
+                    cf_na += 1
+                    print('card_file row=%d card=%s path=%s commit=%s recomputed=- cell=size=%d,lines=%d match=n/a '
+                          'reason=path-not-in-this-object-set' % (n, card, _cfq['path'], _cfq['commit'],
+                                                                  _cfq['size'], _cfq['lines']))
+                elif _blob is None:
+                    findings.append('%s:%d CARD_FILE_QUEUE_NO_BLOB %s card_file queues %s and %s is not in it: this '
+                                    'object set carries that path at HEAD and not at that commit, so the queue names '
+                                    'the wrong commit for the bytes the cell claims'
                                     % (a.dispatch, n, card, _cfq['commit'][:12], _cfq['path']))
                     print('card_file row=%d card=%s path=%s commit=%s recomputed=- cell=size=%d,lines=%d match=no '
                           'reason=no-blob-at-that-commit' % (n, card, _cfq['path'], _cfq['commit'], _cfq['size'],

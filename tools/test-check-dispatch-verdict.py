@@ -25,6 +25,15 @@ Arms, all built on a minimal 23-column DISPATCH fixture:
  14. a size and a line count with no queue              -> rc 1, CARD_FILE_NO_QUEUE
  15. a well-formed commit in no object set              -> rc 1, CARD_FILE_QUEUE_NO_BLOB
  16. a hex beside the queue in the same cell            -> rc 1, CELL_HEX: the mask is a pin position, not a cell
+ 17. the card is filed in another repository of the object set -> rc 0, match=yes: measured, not called missing
+     (this is the shape the four gorav rows need: their cards live in goreda/instinct and the table in goreda/bridge)
+ 18. the same row with that repository left out of the set     -> rc 0, match=n/a reason=path-not-in-this-object-set,
+     counted as card_file_na=1: not measured here, and never a pass
+ 19. the queue names a commit from before the card existed     -> rc 1, CARD_FILE_QUEUE_NO_BLOB: the object set carries
+     the path at HEAD and not at that commit, so the queue is wrong and the row is a finding
+
+Arms 11-15 print the gate's own finding line under a `RED` prefix, so the four negative arms (wrong commit, wrong byte
+count, wrong line count, missing queue) are read in the run output instead of being asserted in a comment.
 
 Usage: tools/test-check-dispatch-verdict.py
 """
@@ -278,6 +287,40 @@ def _run_queued(repo, cell):
     return r.returncode, r.stdout + r.stderr
 
 
+def _run_queued_trees(trees, dispatch_tree, cell):
+    """The row in one tree and the card in another: --tree-path is repeatable and the object set is the whole list."""
+    cells = dict.fromkeys(COLS, "")
+    cells.update({'card': 'card-x', 'status': 'cut', 'card_file': cell})
+    p = os.path.join(dispatch_tree, 'DISPATCH.tsv')
+    open(p, 'w', encoding='utf-8').write("\t".join(COLS) + "\n" + "\t".join(cells[c] for c in COLS) + "\n")
+    args = [sys.executable, GATE, '--dispatch', p, '--baseline', os.path.join(dispatch_tree, 'none.txt')]
+    for t in trees:
+        args += ['--tree-path', t]
+    r = subprocess.run(args, capture_output=True, text=True, cwd=dispatch_tree)
+    return r.returncode, r.stdout + r.stderr
+
+
+def _tree(root, name, files):
+    d = os.path.join(root, name)
+    os.makedirs(d)
+    _git(d, 'init', '-q')
+    for rel, text in files.items():
+        fp = os.path.join(d, rel)
+        os.makedirs(os.path.dirname(fp) or d, exist_ok=True)
+        open(fp, 'w', encoding='utf-8').write(text)
+    _git(d, 'add', '-A')
+    _git(d, 'commit', '-q', '-m', name)
+    sha = subprocess.run(['git', '-C', d, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+    return d, sha
+
+
+def _show_red(label, out):
+    """The gate's own finding line for a negative arm. Not a summary written afterwards: the gate's sentence."""
+    for ln in out.splitlines():
+        if 'CARD_FILE_' in ln:
+            print('RED   %s: %s' % (label, ln))
+
+
 _cf_tmp = tempfile.mkdtemp(prefix='card-file-queue-')
 try:
     _repo, _v1, _v2 = _queue_repo(_cf_tmp)
@@ -299,6 +342,7 @@ try:
         rc == 1 and 'CARD_FILE_QUEUE_MISMATCH' in out and 'match=no' in out
         and ('recomputed=size=%d,lines=%d' % (_v1size, CF_V1.count('\n'))) in out,
         "rc=%d %s" % (rc, out[-300:]))
+    _show_red('wrong commit', out)
 
     rc, out = _run_queued(_repo, _cell(_size + 7, _lines, _v2))
     arm("the cell's byte count is not the blob's: RED",
@@ -306,6 +350,7 @@ try:
         and ('cell=size=%d,lines=%d' % (_size + 7, _lines)) in out
         and ('recomputed=size=%d,lines=%d' % (_size, _lines)) in out,
         "rc=%d %s" % (rc, out[-300:]))
+    _show_red('wrong byte count', out)
 
     rc, out = _run_queued(_repo, _cell(_size, _lines + 1, _v2))
     arm("the size agrees and the line count does not: still RED, because a check that stops at the first field it "
@@ -313,18 +358,48 @@ try:
         rc == 1 and 'CARD_FILE_QUEUE_MISMATCH' in out
         and ('cell=size=%d,lines=%d' % (_size, _lines + 1)) in out,
         "rc=%d %s" % (rc, out[-300:]))
+    _show_red('wrong line count', out)
 
     rc, out = _run_queued(_repo, '%s, %d B, %d lines' % (CF_PATH, _size, _lines))
     arm("a size and a line count with no queue: RED, because nothing measures a sentence",
         rc == 1 and 'CARD_FILE_NO_QUEUE' in out, "rc=%d %s" % (rc, out[-300:]))
+    _show_red('missing queue', out)
 
     rc, out = _run_queued(_repo, _cell(_size, _lines, 'a' * 40))
     arm("a well-formed commit in no object set this gate was given: RED",
         rc == 1 and 'CARD_FILE_QUEUE_NO_BLOB' in out, "rc=%d %s" % (rc, out[-300:]))
+    _show_red('commit not in this object set', out)
 
     rc, out = _run_queued(_repo, _cell(_size, _lines, _v2, extra=', taken at deadbeef01'))
     arm("a hex beside the queue in the same cell is still CELL_HEX: the mask is a pin position, not a cell",
         rc == 1 and 'CELL_HEX' in out and 'taken at deadbeef' in out, "rc=%d %s" % (rc, out[-300:]))
+
+    # 2027-01-02: the four gorav card rows are filed in goreda/instinct while the table is in goreda/bridge, so the
+    # object set has to be able to answer about a path that lives in another repository - and has to say so, not
+    # refuse, when that repository is not among the clones this machine has.
+    _d1, _ = _tree(_cf_tmp, 'dispatch-tree', {'README': 'the table lives here, the card does not\n'})
+    _d2, _z = _tree(_cf_tmp, 'card-home', {'README': 'the card home, before the card\n'})
+    os.makedirs(os.path.join(_d2, 'docs', 'cards'), exist_ok=True)
+    open(os.path.join(_d2, CF_PATH), 'w', encoding='utf-8').write(CF_V2)
+    _git(_d2, 'add', '-A')
+    _git(_d2, 'commit', '-q', '-m', 'the card')
+    _a = subprocess.run(['git', '-C', _d2, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+
+    rc, out = _run_queued_trees([_d1, _d2], _d1, _cell(_size, _lines, _a))
+    arm("a card filed in another repository of the object set is measured, not called missing",
+        rc == 0 and 'match=yes' in out and 'card_file_ok=1' in out and 'card_file_na=0' in out,
+        "rc=%d %s" % (rc, out[-300:]))
+
+    rc, out = _run_queued_trees([_d1], _d1, _cell(_size, _lines, _a))
+    arm("the same row with that repository left out of the set is not measured, and the line says which scope could "
+        "not read it",
+        rc == 0 and 'match=n/a reason=path-not-in-this-object-set' in out and 'card_file_na=1' in out,
+        "rc=%d %s" % (rc, out[-300:]))
+
+    rc, out = _run_queued_trees([_d1, _d2], _d1, _cell(_size, _lines, _z))
+    arm("the queue names a commit from before the card existed: RED, because this set carries the path at HEAD",
+        rc == 1 and 'CARD_FILE_QUEUE_NO_BLOB' in out, "rc=%d %s" % (rc, out[-300:]))
+    _show_red('path not at the queued commit', out)
 finally:
     shutil.rmtree(_cf_tmp, ignore_errors=True)
 

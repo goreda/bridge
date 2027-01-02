@@ -191,9 +191,18 @@ disagreement is `CARD_FILE_QUEUE_MISMATCH`; a claim with no queue is `CARD_FILE_
 40-hex id is `CARD_FILE_QUEUE_SHAPE`. The first size/lines pair in the cell is the claim, so a cell that also records
 an earlier version states the current one first.
 
-One state is neither a pass nor a finding: when the path is not in this repository at all - the gorav cards filed in
-the private record - the run prints `match=n/a reason=path-not-in-this-repository` and counts it on the verdict line as
-`card_file_na`. Those rows keep their numbers and are named as unmeasured here rather than assumed measured.
+One state is neither a pass nor a finding: when no clone in the object set carries the path at all, the run prints
+`match=n/a reason=path-not-in-this-object-set` and counts it on the verdict line as `card_file_na`. Those rows keep
+their numbers and are named as unmeasured rather than assumed measured, and the summary line names the set that could
+not read them - a row that turns red on whichever clones a machine happens to have is a verdict about the machine.
+The same cell on a machine that carries the clone prints its `match=yes` line; two scopes, not a disagreement.
+
+Since 2027-01-02 the four gorav cards are measured rather than named. Their cards are filed in goreda/instinct while
+this table is in goreda/bridge, so `instinct` joined the default object set and each of those four cells carries, in
+its queue, the commit that took its copy. The commit id is not repeated in this document: it lives in the cell, where
+the gate reads it, and a hex written into public prose would be a locator nothing here can resolve. G-063, G-065,
+G-066 and G-067 all print `match=yes`, and the run reads `card_file_queued=6 card_file_ok=6 card_file_na=0`. Before
+that, the same four cells were `card_file_na=4`: they stated a size and a line count that nothing could open.
 
 The queue token is exempt from the `CELL_HEX` scan and nothing else is: the mask is a pin position, the same narrow
 exemption the build cell's `run=` got, and a hex anywhere else in the same cell is still a finding.
