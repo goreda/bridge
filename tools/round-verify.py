@@ -58,11 +58,21 @@ def batch_check(repo, specs):
     return res
 
 rows = []
+row_lines = []
 with open(f"{BR}/docs/CROUPIER.tsv", encoding="utf-8") as f:
-    f.readline()
-    for line in f:
-        if line.strip():
-            rows.append(line.rstrip("\n").split("\t"))
+    # 2027-01-02: the ledger carries a 32-line DECLARATION block above its header. This reader skipped one line and took
+    # every other non-blank line as a row, so the block's own sentences became one-field rows and the tool died with
+    # `IndexError: list index out of range` at the first `r[0], r[1]` - a traceback instead of a diagnosis, in a tool
+    # nobody had wired into prepush. The header is the first line that is neither blank nor a comment, and the lines
+    # above it are the file's, not the table's.
+    for n, line in enumerate(f, start=1):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        rows.append(line.rstrip("\n").split("\t"))
+        row_lines.append(n)
+if rows:
+    rows = rows[1:]          # the header line itself
+    row_lines = row_lines[1:]
 
 head = {}
 for line in git(BR, "ls-tree", "-r", "HEAD").splitlines():
@@ -82,7 +92,11 @@ pulled = sorted(ret_dirs - marked)
 # group specs per repo
 specs = {"bridge": [], "gorav": [], "instinct": []}
 row_spec = {}
-for r in rows:
+for r, rn in zip(rows, row_lines):
+    if len(r) < 2:
+        print("ROUND_VERIFY_BAD_ROW %s:%d has %d field(s); a row needs at least 2 (path, source repo@sha) and this "
+              "one has %s" % (f"{BR}/docs/CROUPIER.tsv", rn, len(r), ", ".join(repr(c) for c in r)))
+        raise SystemExit(2)
     path, src = r[0], r[1]
     if "@" not in src:
         continue
