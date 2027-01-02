@@ -27,6 +27,30 @@ def rows():
         return list(csv.DictReader(fh, delimiter='\t'))
 
 
+def git_out(args):
+    r = subprocess.run(['git'] + args, cwd=ROOT, capture_output=True, text=True)
+    return r.stdout.strip() if r.returncode == 0 else ''
+
+
+def clone_facts():
+    """Which clone this residue was counted in (main, 2027-01-02 05:33).
+
+    `residue_unresolvable` moves with how the tree was fetched, so the number is only a measurement when the fetch
+    travels with it: a one-refspec or shallow clone resolves far fewer of the same rows and reads as a message
+    defect that is not there. Same rule as the ceiling: a number printed without its population is not evidence.
+    """
+    commits = git_out(['rev-list', '--count', '--all']) or 'UNREAD'
+    refs = git_out(['for-each-ref', '--format=%(refname)']).splitlines()
+    shallow = git_out(['rev-parse', '--is-shallow-repository']) or 'UNKNOWN'
+    head = git_out(['rev-parse', '--short=9', 'HEAD']) or 'UNREAD'
+    origin = git_out(['rev-parse', '--short=9', 'origin/main']) or 'no-origin-main'
+    # The tracking ref is named as a tracking ref. This clone holds no origin remote (pushes go through a URL), so
+    # refs/remotes/origin/main lags whatever origin actually holds - printing it as "origin_main" would put a stale
+    # sha on a line about which clone measured what.
+    return ('clone=%s commits=%s refs=%d head=%s origin_main_ref=%s(local tracking ref, may lag origin)'
+            % ('shallow' if shallow == 'true' else 'full', commits, len(refs), head, origin))
+
+
 def main():
     checked = named = none = red = residue = new_rows = no_packet = 0
     # TWO DEBTS UNDER ONE CEILING (main, 2027-01-02 05:26): residue was one number made of two different facts - a
@@ -93,6 +117,8 @@ def main():
     print('PACKET_RESIDUE_SPLIT residue=%d residue_unresolvable=%d residue_message=%d - unresolvable: the commit is '
           'not in this clone, so no message could name the card here; message: the commit exists, carries the packet '
           'and names another job' % (residue, residue_unresolvable, residue_message))
+    print('PACKET_RESIDUE_CLONE %s - the unresolvable half is a fact about this clone, so the clone travels with it; '
+          'two runs in two clones are two measurements, not a disagreement' % clone_facts())
     # 2026-12-31 (main): --debt reports and does not refuse; the verdict says OK and names the mode, so a reader is
     # not told a refusing gate passed when it did not refuse.
     if '--debt' in sys.argv:
