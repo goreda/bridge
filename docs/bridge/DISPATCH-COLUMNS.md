@@ -202,7 +202,7 @@ exemption the build cell's `run=` got, and a hex anywhere else in the same cell 
 
 <!-- BEGIN GENERATED: acceptance values (docs/bridge/ACCEPTANCE-VALUES.tsv) -->
 
-One of 19 values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed`, `unrecorded`, `accepted-pending-landing`, `landed`, `derived-not-verified`, `unjudgeable`, `witnessed`, `nothing-to-land`, `no-ledger`, `unmeasurable-here`, `pending-measurement`, `stale-pin`, `accepted-patch-pending-landing`, `accepted-verdict-no-writer`, `declined`, `cannot-land-here` and `accepted-files-pending-landing`.
+One of 20 values, on every row, and no empty cell: `accepted`, `not-accepted`, `disputed`, `unrecorded`, `accepted-pending-landing`, `landed`, `derived-not-verified`, `unjudgeable`, `witnessed`, `nothing-to-land`, `no-ledger`, `unmeasurable-here`, `pending-measurement`, `stale-pin`, `accepted-patch-pending-landing`, `accepted-verdict-no-writer`, `declined`, `cannot-land-here`, `accepted-files-pending-landing` and `already-present-in-delivery-tree`.
 
 | value | written when | what it means |
 | --- | --- | --- |
@@ -225,6 +225,7 @@ One of 19 values, on every row, and no empty cell: `accepted`, `not-accepted`, `
 | `declined` | the lab matched the pinned file exactly on the pinned base and measured the claimed behaviour to be absent | the card is declined where it stands, not carried: the desk keeps the packet as the single byte record of that decision and the card does not return to the queue |
 | `cannot-land-here` | the card is accepted as a finding and there is no tree in which its change can land | accepted is not the same as landed: the row says where the change would go and why that place cannot take it, so nobody reads the acceptance as a landing |
 | `accepted-files-pending-landing` | the return arrived, its measurement is written, and the change is in the return as whole files with no landing commit | THIS IS THE NORMAL STATE OF EVERY LAB RETURN BEFORE IT LANDS, and until 2026-12-30 it had no word: rows borrowed `accepted`, which is historical since 2026-12-26, and a reader had to guess between two meanings. `landing_commit` MUST be blank for this word - if it is filled, the row is `landed` or `witnessed` and this word is wrong. Three refusals come with it, so the word cannot become a way out: a filled landing_commit, a row with no measurement (no n=, no rc=, no named NOT_RUN), and a blank dispatched_at are each red. tools/check-accepted-has-a-writer.py holds all three |
+| `already-present-in-delivery-tree` | the card's behaviour is already in the delivery tree, shown by file:line, so nothing is owed | main, 2027-01-02, coined for the four 21-Dec returns: written only where the row carries file:line evidence in the delivery tree and the return's sha256, and no queue entry follows from it. A card that cannot show the behaviour in the tree does not get this class - it is not a place for a card to avoid landing. |
 
 <!-- END GENERATED -->
 
