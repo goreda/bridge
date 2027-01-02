@@ -154,7 +154,7 @@ def _commit():
         return "unknown"
 
 
-print(f"commit {_commit()} | rows {len(rows)} | packets {len(head_packets)} unrowed {len(placed)} | deliveries {len(head_deliveries)} unrowed {len(placed_deliveries)} | returns {len(ret_dirs)} unmarked {len(pulled)}")
+print(f"commit {_commit()} | rows {len(rows)} | packets {len(head_packets)} unrowed {len(placed)} | deliveries {len(head_deliveries)} unrowed {len(placed_deliveries)} | returns {len(ret_dirs)} no_pull_evidence {len(pulled)}")
 for d in placed_deliveries:
     print("DELIVERY-MISSING", d)
 print("wrong sha: " + (" ".join(f"{k} {v}" for k, v in sorted(wrong.items())) if wrong else "bridge 0 gorav 0 instinct 0"))

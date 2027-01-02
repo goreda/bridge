@@ -288,3 +288,22 @@ refuses a card, the refusal goes into this column on the day it happens, with it
 when it happens cannot be recovered afterwards, and a record reconstructed from prose is the defect this column exists
 to end. The 785 `unrecorded` rows stay `unrecorded` permanently: that is the correct and final state for them, not a
 backlog to clear.
+
+## `docs/CROUPIER.tsv` column 5, `pulled_at`: hand-stamped, and it has no evidence source
+
+Not a DISPATCH column. It is written here because this file is the desk's column contract and the ledger has no other.
+
+`pulled_at` records when the desk decided a return had been pulled. Measured 2027-01-02: nothing in `tools/` writes it.
+5,650 data rows carry a value, across 28 distinct stamps, and **5,541 of them carry one stamp**,
+`2026-12-12T14:34:12+03:00`, written by the desk in three bulk commits (`73904ddda`, `fa990a1c5`, `f64b03fbe`); the most
+recent two values were written by hand in `d26738c14`. There is no lab acknowledgement behind it, no record arriving at
+the bridge, and no tool that produces it. The column is the desk's own belief, and it is named as one.
+
+The round's counter is therefore named for what it measures: **`no_pull_evidence`**, which was `unmarked` until
+2027-01-02. It counts return directories with no `pulled_at` mark. It does not fall when work is done, and it reads 7 at
+this commit: seven return directories that have ledger rows and no pull stamp. A future source of real pull evidence - a
+lab acknowledgement, a record arriving at the bridge - gets its OWN column and never this one. Two different facts do not
+share a name.
+
+The column itself stays: 109 of its values were written after the bulk stamp, and dropping the column would delete those
+records. "No evidence exists" and "no source of evidence exists" are not the same sentence.

@@ -84,7 +84,9 @@ def main():
             break
     m = re.search(r"packets (\d+) unrowed (\d+)", croup_first)
     d = re.search(r"deliveries (\d+) unrowed (\d+)", croup_first)
-    ret = re.search(r"returns (\d+) unmarked (\d+)", croup_first)
+    # 2027-01-02: the counter is named `no_pull_evidence`. Round lines written before the rename say
+    # `unmarked`, and those lines are the record - the reader accepts both names and writes the new one.
+    ret = re.search(r"returns (\d+) (?:unmarked|no_pull_evidence) (\d+)", croup_first)
     wrong = re.search(r"wrong sha: bridge (\d+) gorav (\d+) instinct (\d+)", (r.stdout or ""))
     head_rem = re.search(r"HEAD_REMAINDER files=(\d+)", (r.stdout or ""))
 
@@ -98,7 +100,9 @@ def main():
                                       else "queue holds %s card(s) cut and not landed; no new arrival" % pending)
     numbers = (
         "Base `%s`. placed %s (product files in HEAD that no ledger row covers; HEAD_REMAINDER files=%s), "
-        "pulled %s (return directories with no pulled mark; returns %s unmarked %s), deliveries %s unrowed %s, "
+        "pulled %s (return directories with no pull evidence; returns %s no_pull_evidence %s - the column is "
+        "hand-stamped and has no evidence source, so this number does not fall when work is done), "
+        "deliveries %s unrowed %s, "
         "wrong sha %s/%s/%s, queue pending %s full_packet %s not_built %s landing_assertion %s, "
         "pin_packets_2h %s cards_dispatched_2h %s returns_received_2h %s, pins unbound missing %s wrong %s, "
         "acceptance unrecorded %s accepted-pending-landing %s landed %s derived-not-verified %s unjudgeable %s "
