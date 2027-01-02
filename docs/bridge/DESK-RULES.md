@@ -65,3 +65,36 @@ they are `archive/gor/Packages/gorav/checks/*.expected` on the delivery branch o
 The rule: **a "not found" report names the repository and the ref it searched before it names an
 absence.** "Not in this tree" is a measurement; "does not exist" is a claim about every tree. The same
 holds for a path recalled rather than read: the path is a hint, the tree is the answer.
+
+## A row cites the return, not the message id (2027-01-02)
+
+The G-064 row was corrected to name the lab's return, and the correction carried the return message's id so a
+reader could go and find it. `check-bridge-privacy.py` refused the push: `hits=92668` against a baseline of
+92667, `MESSAGE_ID=1`. A message id is a restricted value on the public bridge, and a gate that had counted
+only the old rows would have let it through.
+
+The rule: **a row cites the return - its stamp, its measurement, its digest - and never the id.** The id lives
+in the private record. A citation that resolves is not the same thing as a value that identifies a person's
+conversation, and only one of the two may be public.
+
+## "The push is running" and "the push went through" are two different sentences (2027-01-02)
+
+Written three times in one night: a report said the push was under way, a reader took it as landed, and the
+row it carried was still the old one at the far end. The second sentence may be written only after the sha has
+been read back from origin, and a refusal is written as a refusal with its reason.
+
+The rule: **a push is reported in one of two states - refused, with the gate and its line, or read back from
+origin with the sha.** "Running" is a state of this desk's work, not a fact about the repository, and it never
+goes into a record as if it were one.
+
+## A tree cannot write something that lives in another tree (2027-01-02)
+
+`check-returned-has-a-return.py` refused G-064's row: `RETURNED_NO_RETURN_ROW`, because a row whose status is
+`returned` must name a `returns/` path this tree carries, and G-064's return bytes are in custody, not here -
+`goreda/returns-custody` says plainly that nothing in it may be copied into a public tree. The gate was right,
+the row was wrong, and the row's word was doing two jobs: "a peer returned the card" and "the bytes are in this
+tree". Only the first was true.
+
+The rule: **one word, one fact.** A row says what happened and where the bytes are, and when the two differ the
+row carries two statements, not one word that half-fits. The count that reads such rows has to join both sources -
+the tree and the custody repository - or a correction in one place moves the number in the other.
