@@ -22,6 +22,7 @@ Arms:
   6. the guard on that rule                        -> a runner naming a product path, or sourcing outside its own
                                                       packet, stays product source; a run.sh outside packets/ is not
                                                       covered
+  7. an allow row for a file the tree lacks        -> the CLASSES sentence names the class and the row
 """
 import os
 import pathlib
@@ -171,6 +172,20 @@ check('a run.sh outside a packet root is not covered by the rule',
       gate.packet_runner_is_tooling(pathlib.Path(d), 'elsewhere.sh') is False, 'expected False')
 shutil.rmtree(d, ignore_errors=True)
 
-print('checks=9 fails=%d' % fails)
+# 7. The sentence names its rows. `list=61` was a number a reader had to trust: the line said how many allow-list
+#    rows had drifted and not which ones, so the only way to find them was to run the gate again and read the
+#    NO_SOURCE_LIST lines. The arm plants one row that excuses a file the tree does not have and asserts the row's
+#    own key and class are on the CLASSES line (main, 2027-01-02 05:17).
+d = fixture({'packets/dia-20261228-9996/probe-list/TASK.md': '# card\n'})
+open(os.path.join(d, 'tools', 'bridge-no-source-allow-r4.tsv'), 'w').write(
+    'packets/gone-from-the-tree/probe.py\tclass 1: the path is the subject\tr4:content\n')
+rc, out = run(d)
+check('the allow-list sentence names the class and the row it read, not only how many',
+      'ALLOW_ROW_FILE_MISSING' in out and 'packets/gone-from-the-tree/probe.py' in out
+      and 'classes=ALLOW_ROW_FILE_MISSING:1' in out,
+      'rc=%d %s' % (rc, [l for l in out.splitlines() if 'CLASSES' in l or 'ALLOW_ROW' in l][:2]))
+shutil.rmtree(d, ignore_errors=True)
+
+print('checks=10 fails=%d' % fails)
 print('SELFTEST_OK' if fails == 0 else 'SELFTEST_FAILED')
 sys.exit(1 if fails else 0)

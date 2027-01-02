@@ -614,6 +614,24 @@ def write_list_debt(rows, old):
     LIST_DEBT.write_text('\n'.join(lines) + '\n', encoding='utf-8')
 
 
+def list_rows_sentence(rows):
+    """What the allow list was read for, as classes and the rows themselves (main, 2027-01-02 05:17).
+
+    The line printed `list=61` and nothing else, so a reader had to scroll for the rows and could not tell which
+    class of drift the number was made of. A count that cannot be turned into rows is a number a reader has to
+    trust; these are the rows.
+    """
+    if not rows:
+        return 'classes=none rows=none'
+    counts = {}
+    for _key, cls, _why in rows:
+        counts[cls] = counts.get(cls, 0) + 1
+    classes = ','.join('%s:%d' % (c, n) for c, n in sorted(counts.items()))
+    shown = [k for k, _c, _w in sorted(rows)[:5]]
+    more = '' if len(rows) <= 5 else ' (+%d more)' % (len(rows) - 5)
+    return 'classes=%s rows=%s%s' % (classes, ', '.join(shown), more)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument('--root', default='.')
@@ -996,7 +1014,7 @@ def main(argv=None):
               % (len(targets), findings, list_findings, list_bad, list_carried, list_new, list_fixed,
                  len(debt_errors), list_rose, full_tree_count(root, allow, allow_r4), _base,
                  1 if (findings or list_bad) else 0))
-        print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list_stale" counts facts about this gate\'s own allow list, which no longer matches the tree. The exit reads findings and list_bad, and list_bad is list_new + list_fixed + debt_errors + list_rose: the two classes are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
+        print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d %s - "findings" counts facts about the files in this tree; "list_stale" counts facts about this gate\'s own allow list, which no longer matches the tree. The exit reads findings and list_bad, and list_bad is list_new + list_fixed + debt_errors + list_rose: the two classes are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings, list_rows_sentence(list_rows)))
         # 2027-01-01 (main): the residue count is an exception that must be printed on every run, not one that lives
         # in the full-tree mode alone. In prepush mode this gate returned above the residue line, so a push saw only
         # "findings=0" and never how many rows carry a product path because they predate the rule - an exception
@@ -1042,7 +1060,7 @@ def main(argv=None):
           % (len(targets), findings, list_findings, list_bad, list_carried, list_new, list_fixed, len(debt_errors),
              list_rose, len(allow), len(sha_allow), len(sha_used), sha_unused, sha_cells + len(sha_covered),
              1 if (findings or list_bad) else 0))
-    print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d - "findings" counts facts about the files in this tree; "list_stale" counts facts about this gate\'s own allow list, which no longer matches the tree. The exit reads findings and list_bad, and list_bad is list_new + list_fixed + debt_errors + list_rose: the two classes are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings))
+    print('BRIDGE_NO_SOURCE_CLASSES tree=%d list=%d %s - "findings" counts facts about the files in this tree; "list_stale" counts facts about this gate\'s own allow list, which no longer matches the tree. The exit reads findings and list_bad, and list_bad is list_new + list_fixed + debt_errors + list_rose: the two classes are printed apart because a run that mixes them cannot say which one it refused.' % (findings, list_findings, list_rows_sentence(list_rows)))
     if findings or list_bad:
         print('BRIDGE_NO_SOURCE_RED findings=%d list_bad=%d - the exit reads these two numbers and no other'
               % (findings, list_bad))
