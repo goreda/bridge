@@ -132,6 +132,14 @@ Every cell below is empty now, and the reason for each is one sentence: no commi
 | `implement-work-line-counts-its-own-samples` | `landed-main` |
 | `implement-expire-trims-the-cadence-samples` | `landed-main` |
 
+> **Correction, 2027-01-02 06:52 +03 - this table predates the `f2a104a87` reading.** It was written before the gor lane
+> measured the delivery tree, and it says `landed-main` for four cards that the section below, twelve lines down, shows
+> are already present. The four are `implement-late-handoff-is-a-recorded-violation`,
+> `implement-impossible-headroom-is-not-published`, `implement-cadence-window-is-one-clock` and
+> `implement-work-line-counts-its-own-samples`; their dispatch rows carry `already-present-in-delivery-tree` and
+> `landing_verified=not-applicable`, and the truth is the section below, not this column. Nothing in the table is
+> deleted: a reader who stops here has to see that it is stale before believing it.
+
 ## Two of the four are already in the delivery tree
 
 Measured by the gor lane at `f2a104a87` (2027-01-02 04:12 +03), and the same positions appear in the tree this desk

@@ -11,7 +11,12 @@ and anything else is `unknown`: a red that names the word, never a silent "not v
 
 VERIFIED = ('witnessed', 'recorded', 'yes')
 NOT_VERIFIED = ('unmeasured', 'no')
-VALUES = VERIFIED + NOT_VERIFIED
+# 2027-01-02 (main, 06:51): a third reading, because two were not enough. `unmeasured` says a landing was owed and
+# nobody checked; `not-applicable` says there was nothing to land - the behaviour is already in the delivery tree, so
+# a landing would be a re-application. Filing the second under the first writes a debt where there is none, and a
+# field that reads as a debt gets chased by someone in a week.
+NOT_APPLICABLE = ('not-applicable',)
+VALUES = VERIFIED + NOT_VERIFIED + NOT_APPLICABLE
 
 
 def classify(value):
@@ -23,4 +28,6 @@ def classify(value):
         return 'verified'
     if v in NOT_VERIFIED:
         return 'not-verified'
+    if v in NOT_APPLICABLE:
+        return 'not-applicable'
     return 'unknown'
