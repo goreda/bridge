@@ -43,3 +43,25 @@ none, ask for one rather than inferring it.
 The same shape has now been found seven times in one night under different names - a count with no
 population, a population with no verdict word, a verdict word with no population. Each time the fix
 was not a new gate but a line that says what it counted.
+## A FREEZE is lifted by a measurement, not by inference (2027-01-02)
+
+The bridge push was frozen while a rig run was in progress, and the freeze rested on one sentence:
+the rig reads `goreda/bridge` main. When that sentence was put to the rig, the answer came back
+measured: the tree it compiles from is a `tar` snapshot with no `.git`, no remote and no fetch, so a
+push to bridge main changes no byte in it. The freeze was lifted on that answer and the four commits
+went out.
+
+The rule: **a freeze is lifted the same way it was set - by measuring the sentence the freeze rests
+on.** A reader who decides the reason "no longer applies" has lifted a rule by inference, and no one
+after them can tell that apart from a freeze that was quietly ignored. Ask the seat the reason names,
+and write down what it answered.
+
+## "File not found" asks which repository first (2027-01-02)
+
+Four times in one night a seat reported that a file did not exist, and four times the file existed in
+another repository or on another branch. The two witness baselines were never in `goreda/bridge`:
+they are `archive/gor/Packages/gorav/checks/*.expected` on the delivery branch of `goreda/instinct`.
+
+The rule: **a "not found" report names the repository and the ref it searched before it names an
+absence.** "Not in this tree" is a measurement; "does not exist" is a claim about every tree. The same
+holds for a path recalled rather than read: the path is a hint, the tree is the answer.
