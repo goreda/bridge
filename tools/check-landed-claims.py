@@ -34,6 +34,8 @@ import pathlib
 import re
 import sys
 import landing_verified as lv  # noqa: E402  (tools/ is the script directory)
+ACCEPTED_WORDS = ('accepted', 'accepted-pending-landing', 'accepted-files-pending-landing',
+                  'accepted-patch-pending-landing', 'accepted-verdict-no-writer')
 import row_width  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -128,6 +130,7 @@ def main(argv):
     quiet = '--quiet' in argv
     now = datetime.datetime.now(datetime.timezone.utc)
     bad, pending, stale, landed, unmarked = [], 0, [], 0, []
+    missing = []  # 2027-01-02: an acceptance the clock cannot date. Counted and printed as accepted_at_missing.
     bad_ntl = []  # nothing-to-land rows that break that state's own rule. Kept apart from `bad`:
                   # 2026-12-31 - one list printed under one sentence said `status says landed` about four
                   # rows whose status was returned, withdrawn or partial, and the count read as a landed debt.
@@ -196,12 +199,19 @@ def main(argv):
                 unstated.append((n, r))
                 print('CANNOT_LAND_UNSTATED line=%d %s: acceptance says it cannot land from here and the row does not '
                       'say why - the reason is the whole content of this state' % (n, r.get('card', '')))
-        if acc in ('accepted', 'accepted-pending-landing') and verified not in ('yes', 'recorded'):
+        if acc in ACCEPTED_WORDS and verified not in ('yes', 'recorded'):
             pending += 1
-            when = r.get('dispatched_at', '')
+            # 2027-01-02 (main, 04:13): the clock dates an ACCEPTANCE, so it reads `accepted_at` and only that. It
+            # used to read dispatched_at, which made a card accepted tonight print as accepted eleven days ago.
+            when = (r.get('accepted_at') or '').strip()
+            if not when:
+                # loud, not silent: a row that cannot be dated is a gap and it is counted
+                missing.append((n, r.get('card', '')))
+                continue
             try:
                 at = datetime.datetime.fromisoformat(when.replace('+0300', '+03:00').replace('+03:00', '+03:00'))
             except ValueError:
+                missing.append((n, r.get('card', '')))
                 continue
             age = (now - at.astimezone(datetime.timezone.utc)).days
             named = r.get('status') in NOT_WAITING or bool(BLOCKED_WORDS.search(r.get('verdict_source', '')))
@@ -246,16 +256,19 @@ def main(argv):
         for age, n, card in sorted(stale, reverse=True):
             print('STALE_ACCEPTED line=%d %s: accepted %d days ago, no landing commit, no named blocker'
                   % (n, card, age))
+    for n, card in missing:
+        print('ACCEPTED_AT_MISSING line=%d %s: the row carries an acceptance word and no accepted_at, so its '
+              'acceptance cannot be dated - the clock does not guess from dispatched_at' % (n, card))
     oldest = max((a for a, _n, _c in stale), default=0)
     print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_verification=%d accepted_pending_landing=%d pending_measurement=%d stale_pin=%d no_ledger=%d nothing_to_land=%d unmeasurable_here=%d cannot_land_here=%d '
-          'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d row_short=%d'
-          % (landed, witnessed, len(new_landed), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, cannot_land_here, len(stale), days, oldest, len(unj), len(SHORT_ROWS)))
+          'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d row_short=%d accepted_at_missing=%d'
+          % (landed, witnessed, len(new_landed), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, cannot_land_here, len(stale), days, oldest, len(unj), len(SHORT_ROWS), len(missing)))
     if new_landed or new_ntl or unstated or unknown_verified or residue_errors or SHORT_ROWS:
         print('LANDED_CLAIMS_RED landed_without_verification=%d nothing_to_land_unmeasured=%d '
-              'cannot_land_unstated=%d landing_verified_unknown=%d residue=%d row_short=%d'
-              % (len(new_landed), len(new_ntl), len(unstated), len(unknown_verified), len(seen), len(SHORT_ROWS)))
+              'cannot_land_unstated=%d landing_verified_unknown=%d residue=%d row_short=%d accepted_at_missing=%d'
+              % (len(new_landed), len(new_ntl), len(unstated), len(unknown_verified), len(seen), len(SHORT_ROWS), len(missing)))
     else:
-        print('LANDED_CLAIMS_OK landed_without_verification=0 nothing_to_land_unmeasured=0 cannot_land_unstated=0 landing_verified_unknown=0 residue=%d row_short=0' % len(seen))
+        print('LANDED_CLAIMS_OK landed_without_verification=0 nothing_to_land_unmeasured=0 cannot_land_unstated=0 landing_verified_unknown=0 residue=%d row_short=0 accepted_at_missing=%d' % (len(seen), len(missing)))
     # 2026-12-31 (main): the exit reads the same four counters the verdict line prints, and nothing else.
     # `bad` is the raw list and still holds the four named residue rows, so exiting on it would refuse the first
     # push after this gate was bound on rows nobody touched tonight; `new_landed` is that list after the residue

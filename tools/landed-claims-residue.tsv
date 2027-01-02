@@ -6,7 +6,10 @@
 # what it still excuses.
 # The four below are nothing-to-land rows with an empty verified_at: the state says the card has nothing to
 # land, and the state's own rule asks for the time its verdict was measured.
-implement-the-sub-file-paths-reader-is-called	7153f7d8892a9a5a76cd778c620b07062d997c5a988e1dab3d51b60cd9187f07	nothing-to-land with no verified_at, written before the gate was bound
-review-port-back-engine-vs-delivery	69f5145b806df6ea96d3d7fa04cce5370f62f3155be2575e8839dd0228468d2a	nothing-to-land with no verified_at, written before the gate was bound
-review-port-back-engine-vs-delivery	c9a428677facfa5fc9cb3336f922fd239b6abbd166b0a57494e94d68d05853b6	nothing-to-land with no verified_at, written before the gate was bound
-review-port-back-engine-vs-delivery	d621550c7a51af6c8006e80bc900b9250b0ec7a078f493acd35cb7fe50a45a2d	nothing-to-land with no verified_at, written before the gate was bound
+
+# Two numbers print in this gate and they are not the same number (main, 2027-01-02 04:19):
+#   residue          - the entries in THIS file: rows that broke a rule before the gate was bound.
+#                      Only shrinks, and every run prints what it still excuses by name.
+#   stale_accepted   - rows whose acceptance is older than the threshold and whose landing is missing.
+#                      Not excused by anything; printed by name on every run.
+# If the two ever print without their names, neither number means anything.
