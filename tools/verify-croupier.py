@@ -6,7 +6,9 @@ Prints the round's numbers and fails loudly on the four things this ledger exist
     rows                        every row in the ledger
     packets     <n> unrowed     packet files on main with no row
     deliveries  <n> unrowed     delivery files on main with no row
-    returns     <n> unmarked    return directories with no pulled mark
+    returns     <n> no_pull_evidence    return directories with no `pulled_at` mark; the column is
+                                        hand-stamped and has no evidence source, so this number does not
+                                        fall when work is done (docs/bridge/DISPATCH-COLUMNS.md)
     wrong sha                   rows whose PATH is gone from HEAD, or is empty there. The row's `source repo@sha`
                                 is a record of what was placed, not a verification input (main, 2026-12-22 12:07):
                                 a control file may legitimately change under its row, and re-pointing by hand every
@@ -591,7 +593,7 @@ def main():
     print(f"commit {_commit()} | rows {len(rows)} | packets {len(head_packets)} unrowed {len(placed)} "
           f"unreadable {len(unreadable)} | "
           f"deliveries {len(head_deliveries)} unrowed {len(placed_deliveries)} | "
-          f"returns {len(ret_dirs)} unmarked {len(pulled)}")
+          f"returns {len(ret_dirs)} no_pull_evidence {len(pulled)}")
     print("GROUPED_COVERAGE groups=%d counts_agree=%d mismatch=%d files_covered=%d files_under_mismatch=%d "
           "files_under_unreadable=%d dup_rows=%d"
           % (len(grouped), grouped_ok, len(mismatched), len(covered_files), files_under_mismatch,
