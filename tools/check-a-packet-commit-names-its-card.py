@@ -29,6 +29,11 @@ def rows():
 
 def main():
     checked = named = none = red = residue = new_rows = no_packet = 0
+    # TWO DEBTS UNDER ONE CEILING (main, 2027-01-02 05:26): residue was one number made of two different facts - a
+    # commit that does not exist in this clone, which no message could ever name, and a commit that exists and
+    # carries the packet but whose message names another job. They are counted apart so the ceiling can be argued
+    # about as what it is, and so a clone that is shallow or partial cannot be read as a message defect.
+    residue_unresolvable = residue_message = 0
     for r in rows():
         card = r.get('card', '').strip()
         cell = (r.get('packet_commit') or '').strip()
@@ -58,7 +63,8 @@ def main():
             red += 1
             print('PACKET_CELL_NOT_A_COMMIT card=%s value=%s' % (card, cell[:20]))
             continue
-        ok = bool(card) and card in message(cell)
+        msg = message(cell)
+        ok = bool(card) and card in msg
         if ok:
             named += 1
             continue
@@ -68,6 +74,10 @@ def main():
         # that did not exist when it was written.
         if written and written <= CUTOFF:
             residue += 1
+            if msg:
+                residue_message += 1
+            else:
+                residue_unresolvable += 1
             continue
         new_rows += 1
         red += 1
@@ -78,6 +88,11 @@ def main():
     print('PACKET_NAMES_CARD checked=%d named=%d packet_unnamed=%d no_packet=%d residue=%d residue_ceiling=%d '
           'new_rows_unnamed=%d red=%d cutoff=%s' %
           (checked, named, none, no_packet, residue, RESIDUE_CEILING, new_rows, red, CUTOFF))
+    # The two debts, named. residue = residue_unresolvable + residue_message, and each number is only about its own
+    # population: one is a fact about this clone, the other is a fact about the message.
+    print('PACKET_RESIDUE_SPLIT residue=%d residue_unresolvable=%d residue_message=%d - unresolvable: the commit is '
+          'not in this clone, so no message could name the card here; message: the commit exists, carries the packet '
+          'and names another job' % (residue, residue_unresolvable, residue_message))
     # 2026-12-31 (main): --debt reports and does not refuse; the verdict says OK and names the mode, so a reader is
     # not told a refusing gate passed when it did not refuse.
     if '--debt' in sys.argv:
