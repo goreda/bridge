@@ -137,7 +137,10 @@ def main(argv):
     # undated before it. GROWTH is: a run that finds more than this refuses on the push that added the row, so a
     # fourteenth undated acceptance cannot arrive quietly. The level may only fall; a fall is recorded by lowering
     # this constant in the same commit that lowers the count.
-    ACCEPTED_AT_MISSING_CEILING = 13
+    # 2027-01-02 (main, 09:12): the ceiling is the highest number of undated acceptances the desk has measured,
+    # and it fell 13 -> 4 the day nine rows were dated from their own return documents. It may only fall: if a
+    # fifth undated acceptance appears tomorrow, that row is a new defect and not a reason to raise the ceiling.
+    ACCEPTED_AT_MISSING_CEILING = 4
     # 2027-01-02 (main, 05:30): a row the clock cannot age leaves the stale population without saying so, and
     # `stale_accepted=0` then reads as "nothing stale". It is not: it is thirteen rows whose age could not be
     # decided. The two counters are the population together - the first counts what the clock could age, the
