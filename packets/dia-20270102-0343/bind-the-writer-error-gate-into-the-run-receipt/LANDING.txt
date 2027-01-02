@@ -1,0 +1,1 @@
+assert test bash packets/dia-20270102-0343/bind-the-writer-error-gate-into-the-run-receipt/run.sh prints WRITER_ERROR_BINDING arms=2 acceptance=1 producer_named=1 files=1, with a zero exit: two arms named in the card text, the acceptance sentence present once, the producer and its landing named twice, and no payload path claimed that the packet does not carry.

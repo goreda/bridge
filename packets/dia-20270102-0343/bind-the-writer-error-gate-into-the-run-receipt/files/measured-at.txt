@@ -1,0 +1,5 @@
+measured 2027-01-02 03:43 +03 at goreda/kni main 6f4ebd913 and goreda/bridge main 7c316262f.
+writer_error_gate.py --append-to: present, tests OK (kni/tests/test_writer_error_gate.py, 4 tests).
+written_vs_otf producer: not in goreda/kni at 6f4ebd913 (rg written_vs_otf finds the gate and the records only).
+glyphs+otf pair at run time: produced by main.rs 1826-1832 when require_master is set.
+RUN.sh: kni-kit/out8-runkit-v2/RUN.sh, 13336 B, blob 556e9e27 at goreda/kni 547ed9d4.

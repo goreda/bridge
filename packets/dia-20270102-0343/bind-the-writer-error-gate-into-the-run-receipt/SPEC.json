@@ -1,0 +1,20 @@
+{
+ "integrator": "desk",
+ "target_tree": "kni",
+ "pin_tree": "goreda/kni",
+ "kind": "report",
+ "card_class": "card",
+ "base": "7c316262f",
+ "base_ref": "refs/heads/main",
+ "pin": "6f4ebd9139154f1310a88262658d0bb8b69bdced",
+ "payload_root": "files/",
+ "entries": 0,
+ "bytes": 0,
+ "arms": [
+  "the run's receipt carries the appended gate line, and the engine's own lines are byte-identical",
+  "rows= in that line is the run's own glyph count from the .glyphs it read, not the corpus count 168"
+ ],
+ "excluded": [],
+ "reason": "no patch: this card binds an existing tool (writer_error_gate.py --append-to, landed at goreda/kni b85958e9e) into the run that holds the receipt. The measurement it needs, written_vs_otf, has no producer in the repository yet; the architect is landing one under kni/tools/, and the binding waits on that landing rather than on a guessed path.",
+ "kind_note": "a card with no patch: the binding is a hook in a run, and the tool it binds is already landed. It declares itself a report, as the review card of 2026-12-31 does, because a packet that ships no patch must not claim one."
+}
