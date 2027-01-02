@@ -53,14 +53,24 @@ def main(argv):
     if not lines:
         print("STAMP_EMPTY %s holds no rows - an empty ledger is not a clean one" % a.ledger)
         return 1
-    head = lines[0].split("\t")
+    # 2027-01-02: the header is the first line that is neither blank nor a comment. docs/CROUPIER.tsv has carried a
+    # 32-line DECLARATION block above its header since 2026-12-28, and reading lines[0] made this gate unable to open
+    # the ledger at all - it printed STAMP_NO_COLUMNS against every column it asked for. The same rule now lives in
+    # tools/place-row.py, which had the same defect on the write side.
+    start = 0
+    while start < len(lines) and (not lines[start].strip() or lines[start].lstrip().startswith("#")):
+        start += 1
+    head = lines[start].split("\t") if start < len(lines) else []
     missing = [c for c in NEEDED if c not in head]
     if missing:
         for c in missing:
             print("STAMP_NO_COLUMNS %s has no %s column" % (a.ledger, c))
         return 1
     i = {c: head.index(c) for c in NEEDED}
-    rows = [ln.split("\t") for ln in lines[1:] if ln.strip()]
+    # A comment or a blank line inside the table is not a row. Reading them as rows is what made the declaration
+    # block print 33 STAMP_UNPARSED findings the first time this gate could open the file at all (2027-01-02).
+    rows = [ln.split("\t") for ln in lines[start + 1:]
+            if ln.strip() and not ln.lstrip().startswith("#")]
     if not rows:
         print("STAMP_EMPTY %s holds no rows - an empty ledger is not a clean one" % a.ledger)
         return 1

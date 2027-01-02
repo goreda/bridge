@@ -141,12 +141,21 @@ def returned_pulled():
     lines = open(CROUPIER, encoding="utf-8").read().splitlines()
     if not lines:
         return set()
-    head = lines[0].split("\t")
+    # 2027-01-02: the header is the first line that is neither blank nor a comment. docs/CROUPIER.tsv has carried a
+    # 32-line DECLARATION block above its header since 2026-12-28, and reading lines[0] made this gate unable to open
+    # the ledger at all - it printed STAMP_NO_COLUMNS against every column it asked for. The same rule now lives in
+    # tools/place-row.py, which had the same defect on the write side.
+    start = 0
+    while start < len(lines) and (not lines[start].strip() or lines[start].lstrip().startswith("#")):
+        start += 1
+    head = lines[start].split("\t") if start < len(lines) else []
     if "card" not in head or "pulled_at" not in head:
         return set()
     ci, pi = head.index("card"), head.index("pulled_at")
     pulled = set()
-    for ln in lines[1:]:
+    for ln in lines[start + 1:]:
+        if not ln.strip() or ln.lstrip().startswith("#"):
+            continue
         if not ln.strip():
             continue
         cells = ln.split("\t")
@@ -166,13 +175,22 @@ def historical_rows():
     if not lines:
         print(f"PLACED_FAIL empty ledger at {CROUPIER} - a count of nothing is not a count")
         raise SystemExit(2)
-    head = lines[0].split("\t")
+    # 2027-01-02: the header is the first line that is neither blank nor a comment. docs/CROUPIER.tsv has carried a
+    # 32-line DECLARATION block above its header since 2026-12-28, and reading lines[0] made this gate unable to open
+    # the ledger at all - it printed STAMP_NO_COLUMNS against every column it asked for. The same rule now lives in
+    # tools/place-row.py, which had the same defect on the write side.
+    start = 0
+    while start < len(lines) and (not lines[start].strip() or lines[start].lstrip().startswith("#")):
+        start += 1
+    head = lines[start].split("\t") if start < len(lines) else []
     if "placement" not in head:
         print(f"PLACED_FAIL {CROUPIER} has no placement column - the historical re-pin mark cannot be read")
         raise SystemExit(2)
     i = head.index("placement")
     out = []
-    for ln in lines[1:]:
+    for ln in lines[start + 1:]:
+        if not ln.strip() or ln.lstrip().startswith("#"):
+            continue
         if not ln.strip():
             continue
         cells = ln.split("\t")

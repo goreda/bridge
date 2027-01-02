@@ -118,11 +118,24 @@ try:
     open(eled, "w", encoding="utf-8").write(HEAD + "\n")
     rc, out = run(CHECK, "--ledger", eled)
     check("an empty ledger is refused", rc != 0 and "STAMP_EMPTY" in out, out)
+    # 10. the ledger as it actually is: a DECLARATION block above the header. Until 2027-01-02 this gate read lines[0] as
+    # the header, so it refused docs/CROUPIER.tsv itself with STAMP_NO_COLUMNS on every column it asked for - and a gate
+    # that cannot open its ledger is not a green, it is a silence.
+    dled = os.path.join(tmp, "DECLARED.tsv")
+    with open(dled, "w", encoding="utf-8") as f:
+        f.write("# DECLARATION, 2026-12-28, at the head of the ledger because it is a fact about the ledger.\n"
+                "#\n"
+                "# 6463 of this file's data rows carry a pin that resolves in no ref of a fresh clone.\n"
+                "\n" + HEAD + "\n"
+                "packets/x/c/SPEC.md\tgoreda/bridge@a\tc\t%s\t\t\t\t\n" % T1)
+    rc, out = run(CHECK, "--ledger", dled)
+    check("a DECLARATION block above the header is read, and its own comment lines are not rows",
+          rc == 0 and "STAMP_NO_COLUMNS" not in out and "STAMP_UNPARSED" not in out and "STAMP_OK" in out, out)
 finally:
     import shutil
     shutil.rmtree(tmp, ignore_errors=True)
 
-print("checks=9 fails=%d" % fails)
+print("checks=10 fails=%d" % fails)
 if fails:
     print("SELFTEST_FAIL")
     sys.exit(1)

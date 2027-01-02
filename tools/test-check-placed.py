@@ -130,7 +130,29 @@ def main():
         else:
             print("FAIL case 7"); print(out); fails += 1
 
-    print("checks=7 fails=%d" % fails)
+    # 8. the ledger as it actually is: a DECLARATION block above the header. Until 2027-01-02 this gate read lines[0] as
+    # the header and printed "has no placement column" against docs/CROUPIER.tsv itself, so its green was a silence.
+    with tempfile.TemporaryDirectory() as root:
+        build(root, [], croupier_rows=[], returns_rows=[])
+        led = os.path.join(root, "docs", "CROUPIER.tsv")
+        body = open(led, encoding="utf-8").read()
+        with open(led, "w", encoding="utf-8") as f:
+            f.write("# DECLARATION, 2026-12-28, at the head of the ledger because it is a fact about the ledger.\n"
+                    "#\n"
+                    "# 6463 of this file's data rows carry a pin that resolves in no ref.\n"
+                    "\n" + body)
+        subprocess.run(["git", "-C", root, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qam", "declared"],
+                       check=True)
+        rc, out = run(root)
+        # The fixture is red on its own account (card-b has no packet), so this arm does not ask for rc=0: it asks
+        # whether the ledger was READ. "has no placement column" is what the gate printed before 2027-01-02, and
+        # PLACED_NAMES is a line it can only print after reading the header and the rows.
+        if "has no placement column" not in out and "PLACED_FAIL" not in out and "PLACED_NAMES" in out:
+            print("OK case 8: a DECLARATION block above the header is read, not refused")
+        else:
+            print("FAIL case 8"); print(out); fails += 1
+
+    print("checks=8 fails=%d" % fails)
     print("SELFTEST_OK" if fails == 0 else "SELFTEST_FAIL")
     return 0 if fails == 0 else 1
 
