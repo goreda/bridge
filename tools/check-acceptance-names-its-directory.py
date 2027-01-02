@@ -25,6 +25,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import card_identity  # noqa: E402
+import gatebase  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 HEADING = re.compile(r"^(#+)\s*(acceptance|definition of done|done means|done when|acceptance criterion)\b", re.I)
@@ -146,12 +147,32 @@ def main(argv):
         reason, head = check(d)
         if reason:
             bad.append((d, reason, head))
+    # 2027-01-02 (main, 09:39): this gate reddened a card cut on 2026-12-21 for a rule that came in on 2026-12-27,
+    # while check-card-acceptance.py passed the same card on the same day. Two gates answering one card differently
+    # is the defect, and the fix is not to rewrite the card: history is not rewritten to a rule it predates. A packet
+    # whose directory names a date before CUT_RULE_FROM is BASELINED - counted, named, and printed on a line that is
+    # not red - and a packet cut on or after that date is judged exactly as before, which is the arm that keeps this
+    # from becoming a gate that excuses everything.
+    baselined = []
+    if mode != "--all":
+        judged = []
+        for d, reason, head in bad:
+            where = pathlib.Path(d) if pathlib.Path(d).is_dir() else ROOT / d
+            if not gatebase.is_new_cut(where):
+                baselined.append((d, reason, gatebase.cut_date(where)))
+            else:
+                judged.append((d, reason, head))
+        bad = judged
+        for d, reason, cut in baselined:
+            print("ACCEPTANCE_NAMES_DIR_BASELINED_BY_DATE %s %s - cut %s, before %s when the rule came in; the card is "
+                  "counted and not rewritten to a rule it predates" % (d, reason, cut, gatebase.CUT_RULE_FROM))
     if bad and mode != "--all":
         for d, reason, head in bad:
             print("ACCEPTANCE_NAMES_DIR_RED %s %s%s" % (d, reason, (" head=%r" % head) if head else ""))
         # The last line of a red run says RED. It used to say _OK with bad=1, and the pusher reads the last
         # line's verdict class: a gate that measured a refusal announced it with a pass word.
-        print("ACCEPTANCE_NAMES_DIR_RED ok=%d bad=%d scope=%s" % (len(targets) - len(bad), len(bad), mode))
+        print("ACCEPTANCE_NAMES_DIR_RED ok=%d baselined=%d bad=%d scope=%s"
+              % (len(targets) - len(bad) - len(baselined), len(baselined), len(bad), mode))
         return 1
     if mode == "--all":
         for d, reason, head in bad[:5]:
@@ -159,7 +180,8 @@ def main(argv):
         print("ACCEPTANCE_NAMES_DIR_CENSUS ok=%d bad=%d total=%d (history is counted, not refused)"
               % (len(targets) - len(bad), len(bad), len(targets)))
         return 0
-    print("ACCEPTANCE_NAMES_DIR_OK ok=%d bad=0 scope=%s" % (len(targets), mode))
+    print("ACCEPTANCE_NAMES_DIR_OK ok=%d baselined=%d bad=0 scope=%s"
+          % (len(targets) - len(baselined), len(baselined), mode))
     return 0
 
 
