@@ -32,8 +32,18 @@ import subprocess
 import sys
 import tempfile
 
-SCOPE = ("G064_ARM_C_SCOPE parse + CLEAR only; composed bitmap and palette are not covered - the fixture's display sets "
-         "carry no composition object, so this line is true even when the arm is green")
+SCOPE_PHRASE = "not covered:"
+SCOPE = ("G064_ARM_C_SCOPE parse and CLEAR only; not covered: the composed bitmap and the palette - the fixture's "
+         "display sets carry no composition object, so this line is true even when the arm is green")
+
+
+def scope_declared(text):
+    """A green line that does not say what it does not cover is the defect this gate exists to refuse.
+
+    The sentence is a condition of passing, not a courtesy note: if the scope text ever loses the phrase, the run is red
+    rather than quietly green (2027-01-02, main).
+    """
+    return SCOPE_PHRASE in text
 
 # The packet's payload, pinned by identity. EXPECTED-c-parity.txt is deliberately NOT pinned: it is the reference the
 # comparison is against, and pinning it would turn the negative control (one byte changed in the reference) into an
@@ -75,6 +85,10 @@ def main(argv):
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
     print(SCOPE)
+    if not scope_declared(SCOPE):
+        print("G064_ARM_C_RED reason=scope_not_declared - a green line that does not say what it does not cover is the "
+              "defect this gate exists to refuse")
+        return 1
 
     if a.self_test:
         with tempfile.TemporaryDirectory() as t:
@@ -88,7 +102,9 @@ def main(argv):
             assert first_diff(ref, ref) is None, "self-test: equal bytes must compare equal"
             short = ref[:-1]
             assert first_diff(short, ref)[0] == len(short), "self-test: a truncation is a difference at its end"
-        print("G064_ARM_C_SELFTEST_OK checks=4 - the comparator finds one changed byte, its offset, and a truncation")
+            assert scope_declared(SCOPE), "self-test: the scope text must declare what it does not cover"
+            assert not scope_declared("parse and CLEAR only, all good"), "self-test: a scope text without the phrase must be refused"
+        print("G064_ARM_C_SELFTEST_OK checks=6 - the comparator finds one changed byte, its offset and a truncation, and the scope text must declare what it does not cover")
         return 0
 
     packet = a.packet
@@ -138,7 +154,7 @@ def main(argv):
             off, got, want = d
             print("G064_ARM_C_RED reason=output_differs offset=%d got=%r expected=%r" % (off, got, want))
             return 1
-        print("G064_ARM_C_PASS bytes=%d sha256=%s reference=%s swiftc=%s - the port's stdout is byte-identical to the "
+        print("G064_ARM_C_PASS bytes=%d sha256=%s reference=%s swiftc=%s not_covered=composed-bitmap-and-palette - the port's stdout is byte-identical to the "
               "reference the C arm produced" % (len(run.stdout), hashlib.sha256(run.stdout).hexdigest(), REFERENCE,
                                                 os.path.basename(swiftc)))
         return 0

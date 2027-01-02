@@ -102,6 +102,22 @@ def parse_card_file(cell):
 # had no state to stand in, so `unlanded` was used for it, which reads as "tried and did not land" and contradicted the
 # row. `cut` says what is true: the packet exists and nothing has come back. `unlanded` narrows to "a return came back
 # and did not land", and a row carrying it must be able to show the return it means.
+NOT_SCANNED = (
+    ("whether-a-verdict-source-sentence-is-true", "gap:opened:2027-01-02"),
+    ("whether-an-acceptance-was-earned", "gap:opened:2027-01-02"),
+    ("the-product-tree", "gap:opened:2027-01-02"),
+    ("a-named-landing-commit-in-the-product-repository", "gap:opened:2027-01-02"),
+)
+# 2027-01-02 (main): a class this gate does not read carries an owner or a date, never neither.
+NOT_SCANNED_OK = re.compile(r"^(owned-by:[A-Za-z0-9._-]+|gap:opened:\d{4}-\d{2}-\d{2})$")
+
+
+def not_scanned_cells(items):
+    """Render each unread class as name(owner-or-date), and name the ones that carry neither."""
+    bad = [name for name, why in items if not NOT_SCANNED_OK.match(why)]
+    return ["%s(%s)" % (name, why) for name, why in items], bad
+
+
 CLOSED = {'cut', 'landed', 'not-landed', 'returned', 'unlanded', 'held', 'refused', 'blocked', 'parked', 'cleared',
           'unrecorded', 'withdrawn', 'superseded', 'not-a-card', 'retired', 'void',
           # 2026-12-29 (main): a dispatched packet that never became runnable is a state, not silence.
@@ -645,7 +661,20 @@ def main():
     # and the ones that carried a claim to judge. A green over 1093 with 447 judged is a correct green; the old word
     # invited the reading that all 1093 had been judged.
     if nrows:
-        print('DISPATCH_VERDICT_OK rows=%d judged=%d findings=0 ref=%s' % (nrows, nrows - unrecorded, gate_line.ref()))
+        # 2027-01-02 (main): `judged=` says rows were looked at, not that they were clean, and the difference cost us four
+        # times in one night. So the verdict line names the classes this gate read and the classes it does not - and an
+        # unread class carries either the gate that reads it or the date its gap was opened, because an ownerless,
+        # undated 'not scanned' is exactly what we paid for four times tonight.
+        _cells, _bad = not_scanned_cells(NOT_SCANNED)
+        if _bad:
+            print('DISPATCH_VERDICT_RED rows=%d findings=%d row_short=%d unowned_not_scanned=%s - a class this gate does '
+                  'not read must name the gate that reads it (owned-by:<gate>) or the date its gap was opened '
+                  '(gap:opened:<date>)' % (nrows, len(findings), short_rows, ','.join(_bad)))
+            return 1
+        print('DISPATCH_VERDICT_OK rows=%d judged=%d findings=0 ref=%s scanned=%s not_scanned=%s'
+              % (nrows, nrows - unrecorded, gate_line.ref(),
+                 'status-vocabulary,acceptance-vocabulary,cell-hex,citations,card-file,landing-claim,row-width',
+                 ','.join(_cells)))
     else:
         print(gate_line.nothing('DISPATCH_VERDICT', 'no dispatch rows in scope'))
     return 0
