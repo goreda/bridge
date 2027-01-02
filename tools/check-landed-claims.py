@@ -131,6 +131,11 @@ def main(argv):
     now = datetime.datetime.now(datetime.timezone.utc)
     bad, pending, stale, landed, unmarked = [], 0, [], 0, []
     missing = []  # 2027-01-02: an acceptance the clock cannot date. Counted and printed as accepted_at_missing.
+    # 2027-01-02 (main, 05:30): a row the clock cannot age leaves the stale population without saying so, and
+    # `stale_accepted=0` then reads as "nothing stale". It is not: it is thirteen rows whose age could not be
+    # decided. The two counters are the population together - the first counts what the clock could age, the
+    # second what it could not - and a zero in the first is only honest beside the second.
+    stale_unmeasurable = 0
     bad_ntl = []  # nothing-to-land rows that break that state's own rule. Kept apart from `bad`:
                   # 2026-12-31 - one list printed under one sentence said `status says landed` about four
                   # rows whose status was returned, withdrawn or partial, and the count read as a landed debt.
@@ -205,13 +210,23 @@ def main(argv):
             # used to read dispatched_at, which made a card accepted tonight print as accepted eleven days ago.
             when = (r.get('accepted_at') or '').strip()
             if not when:
-                # loud, not silent: a row that cannot be dated is a gap and it is counted
+                # loud, not silent: a row that cannot be dated is a gap and it is counted - twice, because it is
+                # two facts: the acceptance has no date (accepted_at_missing) and its staleness cannot be decided
+                # (stale_unmeasurable). Dropping it from the stale list and printing 0 is a false green.
                 missing.append((n, r.get('card', '')))
+                stale_unmeasurable += 1
+                continue
+            if when == 'unmeasured':
+                # main, 2027-01-02 04:19: a date that was never recorded is written as `unmeasured`, not
+                # reconstructed. The cell is then dated - as undecided - so it is not missing; the clock still
+                # cannot age it, so it is undecidable and it belongs in stale_unmeasurable.
+                stale_unmeasurable += 1
                 continue
             try:
                 at = datetime.datetime.fromisoformat(when.replace('+0300', '+03:00').replace('+03:00', '+03:00'))
             except ValueError:
                 missing.append((n, r.get('card', '')))
+                stale_unmeasurable += 1
                 continue
             age = (now - at.astimezone(datetime.timezone.utc)).days
             named = r.get('status') in NOT_WAITING or bool(BLOCKED_WORDS.search(r.get('verdict_source', '')))
@@ -261,8 +276,13 @@ def main(argv):
               'acceptance cannot be dated - the clock does not guess from dispatched_at' % (n, card))
     oldest = max((a for a, _n, _c in stale), default=0)
     print('LANDED_CLAIMS landed=%d witnessed=%d landed_without_verification=%d accepted_pending_landing=%d pending_measurement=%d stale_pin=%d no_ledger=%d nothing_to_land=%d unmeasurable_here=%d cannot_land_here=%d '
-          'stale_accepted=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d row_short=%d accepted_at_missing=%d'
-          % (landed, witnessed, len(new_landed), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, cannot_land_here, len(stale), days, oldest, len(unj), len(SHORT_ROWS), len(missing)))
+          'stale_accepted=%d stale_unmeasurable=%d stale_after_days=%d oldest_stale_days=%d unjudgeable_excluded=%d row_short=%d accepted_at_missing=%d'
+          % (landed, witnessed, len(new_landed), pending, pending_measurement, stale_pin, no_ledger, nothing_to_land, unmeasurable, cannot_land_here, len(stale), stale_unmeasurable, days, oldest, len(unj), len(SHORT_ROWS), len(missing)))
+    # The pair, in one sentence, because either number alone misleads: the first counts the rows the clock could
+    # age, the second the rows it could not, and together they are the population a reader has to use.
+    print('STALE_POPULATION stale_accepted=%d stale_unmeasurable=%d - the first counts the rows the clock could age, '
+          'the second the rows it could not; together they are the population. A zero in the first is only honest '
+          'beside the second.' % (len(stale), stale_unmeasurable))
     if new_landed or new_ntl or unstated or unknown_verified or residue_errors or SHORT_ROWS:
         print('LANDED_CLAIMS_RED landed_without_verification=%d nothing_to_land_unmeasured=%d '
               'cannot_land_unstated=%d landing_verified_unknown=%d residue=%d row_short=%d accepted_at_missing=%d'
