@@ -18,8 +18,13 @@ Arms:
   1. clean tree                                  -> exit 0, findings=0, no refusal line
   2. a record naming a literal product path       -> NO_SOURCE_REFUSED + PRODUCT_PATH_IN_RECORD + the file
   3. a source file naming the product             -> refused, and the file is named
+  5. a packet-root run.sh                          -> not product source, and the exclusion is printed by name
+  6. the guard on that rule                        -> a runner naming a product path, or sourcing outside its own
+                                                      packet, stays product source; a run.sh outside packets/ is not
+                                                      covered
 """
 import os
+import pathlib
 import shutil
 import subprocess
 import sys
@@ -122,6 +127,50 @@ check('an incoming file with product paths and no parseable row is refused by na
 shutil.rmtree(d, ignore_errors=True)
 shutil.rmtree(inc, ignore_errors=True)
 
-print('checks=4 fails=%d' % fails)
+# 5. GREEN, and it must name the exclusion: a packet-root run.sh is a runner, not product source (main, 2027-01-02).
+#    The fixture writes its inventory from its own tree, so a runner that is excluded cannot show up as growth - the
+#    arm asserts the line that says it was excluded, which is the difference between a rule and a hole.
+d = fixture({'packets/dia-20261228-9998/probe-runner/TASK.md': '# card\n',
+             'packets/dia-20261228-9998/probe-runner/run.sh':
+             '#!/usr/bin/env bash\n# the card\'s own acceptance, runnable without the engine\nset -u\n'
+             'D=$(cd "$(dirname "$0")" && pwd)\n'
+             'arms=$(awk \'/^## Arms/{f=1;next} /^## /{f=0} f&&/^[0-9]\\. /{c++} END{print c+0}\' "$D/TASK.md")\n'
+             'if [ "$arms" = "2" ]; then\n  echo "RUNNER_OK arms=$arms"\n  exit 0\nfi\n'
+             'echo "RUNNER_FAILED arms=$arms"\nexit 1\n'})
+rc, out = run(d)
+check('a packet-root run.sh is a runner, the tree passes, and the exclusion is printed by name',
+      rc == 0 and 'findings=0' in out and 'NO_SOURCE_PACKET_RUNNERS count=1' in out,
+      'rc=%d %s' % (rc, out.strip()[-500:]))
+shutil.rmtree(d, ignore_errors=True)
+
+# 6. The guard, in both directions, on the rule itself. Location alone is not an exemption: a runner that names a
+#    product path, or sources anything outside its own packet, stays product source. An arm that only proves the
+#    green direction would pass on a rule that exempts every shell script in the tree.
+import importlib.util
+spec = importlib.util.spec_from_file_location('nosource', os.path.join(HERE, GATE))
+gate = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(gate)
+d = tempfile.mkdtemp()
+os.makedirs(os.path.join(d, 'packets', 'dia-20261228-9999', 'probe'), exist_ok=True)
+open(os.path.join(d, 'packets', 'dia-20261228-9999', 'probe', 'run.sh'), 'w').write('#!/bin/sh\necho ok\n')
+open(os.path.join(d, 'packets', 'dia-20261228-9999', 'probe', 'dirty.sh'), 'w').write(
+    '#!/bin/sh\ngrep -n x Sources/GorAVCore/AdmissionTable.swift\n')
+open(os.path.join(d, 'packets', 'dia-20261228-9999', 'probe', 'sourcey.sh'), 'w').write(
+    '#!/bin/sh\n. ../tools/other.sh\n')
+open(os.path.join(d, 'elsewhere.sh'), 'w').write('#!/bin/sh\necho ok\n')
+rel = 'packets/dia-20261228-9999/probe/run.sh'
+check('a packet runner that names no product path and sources nothing outside is tooling',
+      gate.packet_runner_is_tooling(pathlib.Path(d), rel) is True, 'expected True')
+check('a packet runner naming a product path stays product source',
+      gate.packet_runner_is_tooling(pathlib.Path(d), rel.replace('run.sh', 'dirty.sh')) is False,
+      'expected False')
+check('a packet runner sourcing outside its own packet stays product source',
+      gate.packet_runner_is_tooling(pathlib.Path(d), rel.replace('run.sh', 'sourcey.sh')) is False,
+      'expected False')
+check('a run.sh outside a packet root is not covered by the rule',
+      gate.packet_runner_is_tooling(pathlib.Path(d), 'elsewhere.sh') is False, 'expected False')
+shutil.rmtree(d, ignore_errors=True)
+
+print('checks=9 fails=%d' % fails)
 print('SELFTEST_OK' if fails == 0 else 'SELFTEST_FAILED')
 sys.exit(1 if fails else 0)

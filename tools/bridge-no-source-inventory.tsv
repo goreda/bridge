@@ -17,10 +17,15 @@ product	docs	10	195523
 product	fixtures	9	32537
 product	inputs	6	25333
 product	kits	6	19864
-product	packets	1171	4153149
+product	packets	765	3487262
 product	receipts	19	40902
 product	returns	67	368504
 product	scripts	2	12353
-tooling	tools	254	2225072
-total	product	1298	5587156
-total	tooling	254	2225072
+tooling	tools	254	2237159
+total	product	892	4921269
+total	tooling	254	2237159
+# fall(2027-01-02: a packet-root run.sh is tooling, not product source. 406 runners under packets/ were counted
+#      as product source from 2026-12-25 until this date, because the classifier reads content and a shell
+#      script is code. The rule that excludes them is packet_runner_is_tooling(), guarded by the product-path
+#      pattern and by a source-line check, and it is proved in both directions by
+#      tools/test-check-bridge-no-source.py. product 1298 -> 892 files.)

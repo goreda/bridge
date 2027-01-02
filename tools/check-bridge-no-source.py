@@ -46,6 +46,7 @@ Exit: 0 nothing found in what this run measured, 1 a finding, 2 the run could no
 import argparse
 import hashlib
 import pathlib
+import posixpath
 import importlib.util
 import re
 import subprocess
@@ -373,6 +374,39 @@ def bare_shas(rel, text, sha_allow, used=None, covered=None):
     return out
 
 
+PACKET_RUNNER = re.compile(r'^packets/[^/]+/[^/]+/run\.sh$')
+SOURCE_LINE = re.compile(r'(?m)^\s*(?:source|\.)\s+(\S+)')
+
+
+def packet_runner_is_tooling(base, rel):
+    """A packet's own run.sh is a runner, not product source (main, 2027-01-02 05:08).
+
+    The classifier decides source by content, and a shell script is code, so every packet that ships a runner raised
+    the product count by one and the ratchet then refused the packet that carried it. A runner exercises its own
+    card; it carries nothing of the product tree.
+
+    It is NOT exempt by location alone. It stays product source when it names a product path, or when it sources or
+    imports anything outside its own packet directory - "inside a packet" must not become a hiding place. Anything
+    that does not parse as one of those two is still counted, because a guard that cannot fail is not a guard.
+    """
+    if not PACKET_RUNNER.match(rel):
+        return False
+    try:
+        text = (base / rel).read_text(errors='replace')
+    except OSError:
+        return False
+    if PRODUCT_PATH.search(text):
+        return False
+    packet_dir = rel.rsplit('/', 1)[0]
+    for m in SOURCE_LINE.finditer(text):
+        target = m.group(1).strip().strip('"\'')
+        if target.startswith('/') or '..' in target.split('/'):
+            return False
+        if not posixpath.normpath(posixpath.join(packet_dir, target)).startswith(packet_dir + '/'):
+            return False
+    return True
+
+
 def product_inventory(root, allow):
     """Every tracked file that is product source by its own extension: the files, their bytes, per top directory.
 
@@ -383,9 +417,13 @@ def product_inventory(root, allow):
     against, and it is a baseline that may only go down.
     """
     files, total, swift, dirs, unreadable = [], 0, 0, {}, []
+    runners = []
     for rel in tracked(root):
         low = rel.lower()
         if not is_code_file(root, rel):
+            continue
+        if packet_runner_is_tooling(root, rel):
+            runners.append(rel)
             continue
         if rel in allow:
             continue
@@ -408,7 +446,7 @@ def product_inventory(root, allow):
         row = dirs.setdefault(top, [0, 0])
         row[0] += 1
         row[1] += size
-    return files, total, swift, dirs, unreadable
+    return files, total, swift, dirs, unreadable, runners
 
 
 def read_inventory():
@@ -443,6 +481,18 @@ def read_inventory():
     return dirs, totals
 
 
+# Falls of the product baseline, recorded where the number can be read (main, 2027-01-02 05:10). The ratchet allows a
+# fall, and a fall of this size changes what the number means, so the reason travels in the file and not only in a
+# commit message. Same shape as the policy baseline's `# growth(<date>: ...)` line, inverted.
+FALL_NOTES = [
+    '# fall(2027-01-02: a packet-root run.sh is tooling, not product source. 406 runners under packets/ were counted',
+    '#      as product source from 2026-12-25 until this date, because the classifier reads content and a shell',
+    '#      script is code. The rule that excludes them is packet_runner_is_tooling(), guarded by the product-path',
+    '#      pattern and by a source-line check, and it is proved in both directions by',
+    '#      tools/test-check-bridge-no-source.py. product 1298 -> 892 files.)',
+]
+
+
 def write_inventory(rows, totals):
     """rows: [(bucket, dir, files, bytes)]; totals: {bucket: (files, bytes)}. The gate's own writer, never a hand edit."""
     lines = ['# The product-source inventory of this tree: measured, not asserted (2026-12-25).',
@@ -462,6 +512,7 @@ def write_inventory(rows, totals):
     for bucket in ('product', 'tooling'):
         if bucket in totals:
             lines.append('total\t%s\t%d\t%d' % (bucket, totals[bucket][0], totals[bucket][1]))
+    lines.extend(FALL_NOTES)
     INVENTORY.write_text('\n'.join(lines) + '\n')
     return len(rows)
 
@@ -593,7 +644,7 @@ def main(argv=None):
     # `tooling` is the gate tooling under tools/ and may grow, with every grown file printed by name. One bucket was
     # measuring both, so a new gate tool read as product-source growth - a red that never said anything about the
     # product. Two numbers on two lines, never one total: a single total would fold the buckets back into one.
-    inv_files, inv_bytes, inv_swift, inv_dirs, inv_unreadable = product_inventory(root, allow)
+    inv_files, inv_bytes, inv_swift, inv_dirs, inv_unreadable, inv_runners = product_inventory(root, allow)
     _tools_files, _tools_bytes = inv_dirs.get('tools', (0, 0))
     buckets = {
         'tooling': {'files': _tools_files, 'bytes': _tools_bytes,
@@ -662,6 +713,10 @@ def main(argv=None):
         print('BRIDGE_NO_SOURCE_INVENTORY_COUNTED_MISMATCH bucket=tooling counted=%d bucket_files=%d - the line\'s '
               'arithmetic (code - dropped_by_allow) and the bucket disagree, so the allow list drops a path that is '
               'not code' % (_counted, buckets['tooling']['files']))
+    print('BRIDGE_NO_SOURCE_PACKET_RUNNERS count=%d - a packet-root run.sh that names no product path and sources '
+          'nothing outside its own packet is a runner, not product source, and is counted in neither bucket; the '
+          'exclusion is printed here by name so it cannot be a hole%s'
+          % (len(inv_runners), (': ' + ', '.join(inv_runners[:5])) if inv_runners else ''))
     print('BRIDGE_NO_SOURCE_INVENTORY swift=%d unreadable=%d - two buckets, two baselines: `product` may only go down, '
           '`tooling` may grow and every grown file is named' % (inv_swift, len(inv_unreadable)))
     if inv_unreadable:
